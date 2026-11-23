@@ -1,8 +1,10 @@
 {
-  "title": "Implementation plan",
-  "acceptance": null,
+  "title": "Fonts implementation plan",
+  "acceptance": "See what fonts look like, compare them, and know what they cover and allow.",
   "phases": {
     "0": "Repository and tooling",
+    "1": "Engine",
+    "2": "Window",
     "99": "Manual, operator only"
   }
 }
