@@ -18,13 +18,14 @@ Sections: 3 | Checklist items: 12
 
 ### Phase 2: Window
 
-Sections: 2 | Checklist items: 8
+Sections: 3 | Checklist items: 12
 
-| Status | Reference  | Deliverable         | Needs                         | Items |
-| ------ | ---------- | ------------------- | ----------------------------- | ----- |
-| [ ]    | D01 T01 §4 | Preview and compare | windows-host, display-session | 4     |
-| [ ]    | D01 T01 §5 | Install and remove  | windows-host, display-session | 4     |
+| Status | Reference  | Deliverable                  | Needs                         | Items |
+| ------ | ---------- | ---------------------------- | ----------------------------- | ----- |
+| [ ]    | D01 T01 §4 | Preview and compare          | windows-host, display-session | 4     |
+| [ ]    | D01 T01 §5 | Install and remove           | windows-host, display-session | 4     |
+| [ ]    | D01 T01 §6 | Every item of the OS roadmap | none                          | 4     |
 
-Progress: 0/5 verified sections, 1 ready to run now.
+Progress: 0/6 verified sections, 1 ready to run now.
 
-Checklist: 0/20 items completed (includes Commit items).
+Checklist: 0/24 items completed (includes Commit items).

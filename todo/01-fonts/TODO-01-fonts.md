@@ -37,6 +37,7 @@ title: "TODO-01 -- Fonts"
 | 3 | §3 | Collections and search | §1 | [ ] |
 | 4 | §4 | Preview and compare | §2, §3 | [ ] |
 | 5 | §5 | Install and remove | §4 | [ ] |
+| 6 | §6 | Every item of the OS roadmap | §5 | [ ] |
 
 ## 1. Font file reader
 
@@ -145,6 +146,26 @@ Per-user installing and removing that can be undone, and never of a system font.
 - [ ] Commit: `fonts: install`
 
 **Test checkpoint:** `python3 ../ImpossibleSDK/tools/prove.py .` exits 0 after the commit and the new tests fail when their production change is reverted.
+
+## 6. Every item of the OS roadmap
+
+The work moved here from the Impossible OS roadmap. Each of its items is built, or left out for a stated reason, so that nothing was lost in the move.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. List every item of `docs/os-roadmap/` in `docs/os-roadmap-answers.md`. Done when: the counts are equal.
+2. Build what is missing. Done when: no item is without an answer.
+
+- [ ] Answer each item with the test that shows it, the OS need that was declared for it, or the reason it is left out, in `docs/os-roadmap-answers.md`. Done when: `tests/test_roadmap.py` finds an answer for every item and fails on a removed one. Cheaper substitute: a summary.
+- [ ] Build the items that are missing and wanted. Done when: each has its own test. Cheaper substitute: noting them.
+- [ ] Declare what only Impossible OS can do in `app.json` under `needs`. Done when: each has an id and one sentence and the OS's check names it. Cheaper substitute: a note.
+- [ ] Commit: `fonts: every item of the OS roadmap is answered`
+
+**Test checkpoint:** `python3 ../ImpossibleSDK/tools/app_build.py .` exits 0 and the new tests fail when their production change is reverted.
 
 ## Verification
 
