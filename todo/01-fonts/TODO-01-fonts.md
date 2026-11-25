@@ -57,7 +57,7 @@ TrueType, OpenType and collections read with every offset checked. Outlines and 
 - [ ] Read variable axes and named styles. Done when: the same comparison passes. Cheaper substitute: the default.
 - [ ] Commit: `engine: font reader`
 
-**Test checkpoint:** `python3 ../ImpossibleSDK/tools/app_build.py .` exits 0 and the new tests fail when their production change is reverted.
+**Test checkpoint:** `python3 ../SDK/tools/app_build.py .` exits 0 and the new tests fail when their production change is reverted.
 
 ## 2. Coverage
 
@@ -77,7 +77,7 @@ Which characters, scripts and languages a font covers.
 - [ ] Compare two fonts' coverage. Done when: differences match a set model. Cheaper substitute: counts.
 - [ ] Commit: `engine: coverage`
 
-**Test checkpoint:** `python3 ../ImpossibleSDK/tools/app_build.py .` exits 0 and the new tests fail when their production change is reverted.
+**Test checkpoint:** `python3 ../SDK/tools/app_build.py .` exits 0 and the new tests fail when their production change is reverted.
 
 ## 3. Collections and search
 
@@ -97,7 +97,7 @@ Families, styles, favourites and filters over many fonts.
 - [ ] Find doubles and damaged files. Done when: planted ones are named with their reason. Cheaper substitute: skipping them.
 - [ ] Commit: `engine: library`
 
-**Test checkpoint:** `python3 ../ImpossibleSDK/tools/app_build.py .` exits 0 and the new tests fail when their production change is reverted.
+**Test checkpoint:** `python3 ../SDK/tools/app_build.py .` exits 0 and the new tests fail when their production change is reverted.
 
 ## 4. Preview and compare
 
@@ -121,7 +121,7 @@ Any text at many sizes, side by side, with a waterfall and a character grid.
 - [ ] Open a font file by argument and by drop. Done when: both show that file without installing it. Cheaper substitute: a list only.
 - [ ] Commit: `fonts: preview`
 
-**Test checkpoint:** `python3 ../ImpossibleSDK/tools/prove.py .` exits 0 after the commit and the new tests fail when their production change is reverted.
+**Test checkpoint:** `python3 ../SDK/tools/prove.py .` exits 0 after the commit and the new tests fail when their production change is reverted.
 
 ## 5. Install and remove
 
@@ -145,7 +145,7 @@ Per-user installing and removing that can be undone, and never of a system font.
 - [ ] Add the calls that needs to Impossible SDK's list, as a deliberate change there. Done when: the import check passes at its tier. Cheaper substitute: an unchecked call.
 - [ ] Commit: `fonts: install`
 
-**Test checkpoint:** `python3 ../ImpossibleSDK/tools/prove.py .` exits 0 after the commit and the new tests fail when their production change is reverted.
+**Test checkpoint:** `python3 ../SDK/tools/prove.py .` exits 0 after the commit and the new tests fail when their production change is reverted.
 
 ## 6. Every item of the OS roadmap
 
@@ -165,7 +165,7 @@ The work moved here from the Impossible OS roadmap. Each of its items is built, 
 - [ ] Declare what only Impossible OS can do in `app.json` under `needs`. Done when: each has an id and one sentence and the OS's check names it. Cheaper substitute: a note.
 - [ ] Commit: `fonts: every item of the OS roadmap is answered`
 
-**Test checkpoint:** `python3 ../ImpossibleSDK/tools/app_build.py .` exits 0 and the new tests fail when their production change is reverted.
+**Test checkpoint:** `python3 ../SDK/tools/app_build.py .` exits 0 and the new tests fail when their production change is reverted.
 
 ## Verification
 
