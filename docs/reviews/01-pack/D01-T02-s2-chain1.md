@@ -219,3 +219,43 @@ The first test against the pre-implementation tree stopped at import with Module
 - In the reader tests, individually omitting the missing-file, invalid-settings, table access, standalone face, required slot and empty coverage refusals turned each test red. All 15 isolated omissions together produced 16 assertion failures, counting both synchronization cases. The earlier staged hook accepted the renamed open Arial fixture and the earlier round's guard test accepted truncated measurements. Test_modes now checks each fixture before committing and after removal in a range.
 - At 7fb88d2, ten assertions were red for historical reports, absent or blank variable locations and a location on a static face. Explicit default is now required for a default variable face. The open Argon instance comparison passes. Both catalogue location tests exercise omission, empty string and whitespace.
 - I passed all 22 historical files touched by this migration to private() from git show c4a99e8, including the reports, Vanadium documentation and two slot records. Previously 16 passed through. The new check refused all 22 and all 22 copies shortened by ten bytes. Every surviving corrected counterpart passed. The same check caught a literal line measurement in Gold. The Gold builder now uses the selected Regular reference. A scratch rebuild matched the released hhea, OS/2 and hmtx tables byte for byte in all twelve static and variable fonts.
+
+## Writer note: completion gap repairs
+
+- Implemented: gap 1, recognize historical line reports and move the Gold reference to private measurements, in f7f8fdaf79fc8eb26226ca316a4969ccec88c4df at scripts/private_fonts.py:57; historical blob comparison and test_guard_formats -> all 44 detection checks passed and corrected files accepted
+- Implemented: gap 2, require explicit variable locations and reject locations on static faces, in f7f8fdaf79fc8eb26226ca316a4969ccec88c4df at tools/measure.py:83; test_missing_locations and test_variable_metrics -> location checks and all open Bold advances passed
+- Implemented: gap 3, record the initial refusal evidence and separate red replays including same-size corruption, in f7f8fdaf79fc8eb26226ca316a4969ccec88c4df at docs/reviews/01-pack/D01-T02-s2.md:212; isolated negative checks and test_private.py -> all 16 negative controls detected and 19 tests passed
+
+## Reconciliation review: astra (`gpt-6.3-astra` via `codex`)
+
+- Writer: codex
+- Writer model: gpt-6
+- Run: 2026-12-15T23:49:51Z
+- Candidate: f7f8fdaf79fc8eb26226ca316a4969ccec88c4df
+- Effort: low
+- Lenses: adversarial, integration, plan-delivery, record
+- Lines: 22
+- Digest: d7f808590ce84276
+
+1. **closed.** Historical measurement-bearing reports are refused.
+   Class: historical-report-detection
+   Evidence: Ran `private()` against the historical Calcium and Vanadium 1.100 reports from `8b0fa6a` and their repaired counterparts. Both historical reports returned `True`, and both corrected reports returned `False`. The detection repair is at `scripts/private_fonts.py:57`, with regressions at `tests/test_private.py:257` and the resolving record at `docs/reviews/01-pack/D01-T02-s2.md:225`.
+
+2. **closed.** Variable references require explicit locations.
+   Class: variable-location-validation
+   Evidence: `tools/measure.py:83` rejects missing or blank variable locations and locations on static faces. `tools/measure.py:269` enforces catalogue location presence. `tests/test_private.py:80` and `tests/test_private.py:89` exercise invalid locations and explicit instance selection. The resolving record is at `docs/reviews/01-pack/D01-T02-s2.md:226`.
+
+3. **open, P2.** Retrospective mutation checks do not establish the required pre-fix failures. (recurring: completion, reconciliation 1)
+   Class: refusal-red-evidence
+   Path: The writer submits the section for completion against the mandatory negative-before-fix checkpoint.
+   Evidence: traced `todo/01-pack/TODO-02-family-builds.md:112` and `docs/reviews/01-pack/D01-T02-s2.md:214`. The writer explicitly confirms that individual publication assertions never ran before implementation. The subsequent mutation checks at `docs/reviews/01-pack/D01-T02-s2.md:216` through `docs/reviews/01-pack/D01-T02-s2.md:219` demonstrate regression sensitivity but cannot establish the original execution sequence. The implemented record at `docs/reviews/01-pack/D01-T02-s2.md:227` therefore leaves the original evidence obligation unresolved.
+
+The section contract is unchanged between the two pinned commits. No additional repair regression or weakened test was identified. The supplied passing gate results were assessed as recorded evidence.
+
+LENS adversarial: clean
+LENS integration: clean
+LENS plan-delivery: findings
+LENS record: findings
+HIGHEST: P2
+RECURRING: 2
+RECONCILIATION: gaps
