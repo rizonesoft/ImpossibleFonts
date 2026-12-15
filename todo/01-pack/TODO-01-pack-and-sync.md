@@ -38,7 +38,9 @@ title: "TODO-01 -- Pack and Sync"
 
 ## 1. Rebuild command and pinned bases
 
-> **Started:** 2026-12-15T20:11:59Z
+> **Started:** 2026-12-15T20:24Z
+
+**Corrected 2026-12-15:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-15T20:11:59Z; its review chain is kept as `docs/reviews/01-pack/D01-T01-s1-chain1.md`.
 
 **Groomed 2026-12-15:** this section held the rebuild of all 35 families. The families are now in `TODO-02-family-builds.md`, and this section makes the command they share. The build scripts in `families/*/source/` were written for another machine: 11 families name its folders, and 18 have no base font beside them.
 
@@ -50,6 +52,10 @@ title: "TODO-01 -- Pack and Sync"
 
 **Corrected 2026-12-15:** The catalogue has no build commands yet. This section owns Molybdenum's command from `families/molybdenum/source/README.md` and the shared runner. T02 owns the remaining commands. Use the pinned build environment inside the runner so the checkpoint still works with only fontTools in the caller. Check executable tools by running their version command.
 
+**Corrected 2026-12-15:** The original start predates the committed Codex review route. The family READMEs identify inputs but do not supply all hashes. Hash the actual files. Distinguish checked-in paths (including other families) from versioned or commit-pinned HTTPS downloads. For archives identify the member, verify the archive before reading it and hash the member too. Never extract arbitrary paths.
+
+Support one or more slugs or `--all` as used by `TODO-02-family-builds.md`. Stage source files and verified inputs in a fresh work tree, create the output parents and run the recipe with the pinned Python interpreter. Compare the complete set of font outputs under `fonts/`, including WOFF2 inside the pinned environment. Compare collections face by face and non-SFNT formats byte for byte.
+
 Hold an exclusive nonblocking lock under `build/` through verification and comparison. Refuse contention, invalid or duplicate records, missing commands, unsafe paths, download failures, bad hashes, write errors, failed or timed-out builds and missing outputs with exit 1 and the affected input and reason. Validate before publishing a cache entry by atomic rename. Discard incomplete work on retry, preserve existing inputs and test failure followed by retry in `tests/test_rebuild.py`.
 
 **Build order:**
@@ -57,12 +63,13 @@ Hold an exclusive nonblocking lock under `build/` through verification and compa
 1. Write `pack/bases.json`. Done when: every family has its base, or says it has none.
 2. Write `tools/rebuild.py` and prove it on `families/molybdenum/`, which has no base. Done when: the rebuilt font equals the committed one.
 
-- [ ] Pin the build tools (`fonttools`, `skia-pathops`, `ttfautohint-py`, `fontmake`, `uharfbuzz`, `freetype-py`, `opentype-sanitizer`, `shapely`, `numpy`, `Pillow`) in `tools/requirements-build.txt`. Done when: `uv run` imports the libraries and runs the executables in a clean environment. Cheaper substitute: the newest versions.
+- [ ] Pin the build tools (`fonttools`, `skia-pathops`, `ttfautohint-py`, `fontmake`, `uharfbuzz`, `freetype-py`, `opentype-sanitizer`, `shapely`, `numpy`, `Pillow`, `brotli`, `pyclipper`) in `tools/requirements-build.txt`. Done when: `uv run` imports the libraries and runs the executables in a clean environment. Cheaper substitute: the newest versions.
 - [ ] Record the name, version, address and sha256 of every base font in `pack/bases.json`, from `docs/README.md` and `source/README.md` of each family. Done when: a test covers all 35, accepts an explicit empty list for original drawings and refuses any base without a hash. Cheaper substitute: a link in the docs.
 - [ ] Download a base into the ignored folder `build/bases/` in `tools/rebuild.py`, and refuse one whose hash differs. Done when: a changed byte in a stored base is refused by name. Cheaper substitute: trusting the address.
 - [ ] Record the Molybdenum drawing, hinting and finishing steps in `pack/families.json` as argument lists from `families/molybdenum/source/README.md`. Done when: an empty work directory yields both TTF and WOFF2. Cheaper substitute: copying released files.
 - [ ] Run the command that `pack/families.json` names under `build`, in `build/rebuild/<slug>/`, and stop its whole process group at a time limit. Done when: a build that hangs is ended and leaves `families/` untouched. Cheaper substitute: building in place.
 - [ ] Compare the result with the committed font table by table, leaving out `head.modified` and `head.checkSumAdjustment`, and print each table that differs. Done when: one moved point in one glyph is reported with its font and glyph name. Cheaper substitute: comparing file sizes.
+- [ ] Exercise the cache and comparison in `tests/test_rebuild.py` using offline fixtures and the dependencies installed by `.github/workflows/pack.yml`. Done when: a failed download publishes nothing, a retry verifies and caches the file, a corrupt cache fails by name and a missing or altered second output fails. Cheaper substitute: only testing the base-free family.
 - [ ] Commit: `tools: rebuild a family from its pinned base`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py molybdenum` prints `equal` and exits 0, and exits 1 after one point of one glyph is moved.
