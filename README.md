@@ -1,4 +1,15 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="identity/impossible-fonts/banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="identity/impossible-fonts/banner-light.png">
+  <img alt="Impossible Fonts: thirty-five system font families for Impossible OS, built from open fonts. Beside the name, a periodic table whose tiles are each set in the family they name, with Selenium UI highlighted." src="identity/impossible-fonts/banner-light.png" width="100%">
+</picture>
+
 # Impossible Fonts
+
+[![Pack](https://github.com/rizonesoft/ImpossibleFonts/actions/workflows/pack.yml/badge.svg?branch=main)](https://github.com/rizonesoft/ImpossibleFonts/actions/workflows/pack.yml)
+[![Site](https://github.com/rizonesoft/ImpossibleFonts/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/rizonesoft/ImpossibleFonts/actions/workflows/pages.yml)
+[![Licences](https://img.shields.io/badge/fonts-open%20licences-1B6FE0)](LICENSES.md)
+[![For Impossible OS](https://img.shields.io/badge/for-Impossible%20OS-1B6FE0)](https://github.com/rizonesoft/impossible-os)
 
 The 35 system font families of [Impossible OS](https://github.com/rizonesoft/impossible-os). Each one is built from an open font, improved, and named after a chemical element. Each stands in for a font that Windows programs and documents ask for, so a page keeps its look without a single proprietary file.
 
@@ -92,6 +103,7 @@ Managing fonts (the catalog, the Fonts folder, the viewer and the Settings page)
 | [`substitution/`](substitution/) | Which family stands in for which font, for Windows and for Linux |
 | [`site/`](site/) | The specimen website |
 | [`docs/`](docs/) | Working rules, and [the collection's own notes](docs/collection/README.md) |
+| [`identity/`](identity/impossible-fonts/) | This repository's icon, banners and social preview |
 | [`tools/`](tools/) | `pack.py` builds and checks the pack; `os_sync.py` compares it with the OS |
 
 ## How do I change a font?

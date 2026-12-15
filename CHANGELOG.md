@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.001 (15 December 2026)
 
 - The collection moves into the Impossible Fonts repository: families in `families/`, the website in `site/`, and the installable pack in `system/`, built by `tools/pack.py`.
 - Bismuth: the ten outline fonts were marked as restricted for embedding (fsType 4) although the Open Font License allows it. They now say installable (fsType 0), and so does the build script.
