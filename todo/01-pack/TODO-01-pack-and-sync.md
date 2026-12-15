@@ -134,10 +134,10 @@ Each file gets a unique registry value. Each face gets an independently unique v
 2. Describe them in `docs/manifest.md`. Done when: every field of the manifest has a row.
 
 - [ ] Write the registry value name of every file, such as `Argon Bold (TrueType)`, in `tools/pack.py`. Done when: the names are unique, and ten of them equal what Windows writes when those fonts are installed for one user. Cheaper substitute: the file name.
-- [ ] Write the index of each face in a collection, for `Neodymium-Regular.ttc` and its siblings. Done when: a test opens each face by its index and finds its name. Cheaper substitute: the order of the list.
-- [ ] Write the line metrics of each face: ascent, descent, line gap and units per em. Done when: they equal what `TTFont` reads. Cheaper substitute: leaving them to the OS.
-- [ ] Mark Selenium UI, Tellurium Mono, Neon, Iodine, Neodymium and Bismuth as `protected` in `pack/families.json`. Done when: a test names the six of the design document. Cheaper substitute: a list in the OS.
-- [ ] Describe every field in `docs/manifest.md` and raise `schema` when an existing one changes its meaning. Done when: a test fails for a field without a row. Cheaper substitute: comments in the code.
+- [x] Write the index of each face in a collection, for `Neodymium-Regular.ttc` and its siblings. Done when: a test opens each face by its index and finds its name. Cheaper substitute: the order of the list.
+- [x] Write the line metrics of each face: ascent, descent, line gap and units per em. Done when: they equal what `TTFont` reads. Cheaper substitute: leaving them to the OS.
+- [x] Mark Selenium UI, Tellurium Mono, Neon, Iodine, Neodymium and Bismuth as `protected` in `pack/families.json`. Done when: a test names the six of the design document. Cheaper substitute: a list in the OS.
+- [x] Describe every field in `docs/manifest.md` and raise `schema` when an existing one changes its meaning. Done when: a test fails for a field without a row. Cheaper substitute: comments in the code.
 - [ ] Commit: `pack: the manifest answers what the OS registry asks`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exits 0, and the new test fails when its production change is reverted.

@@ -3,6 +3,7 @@
   "families": [
     {
       "slug": "argon",
+      "protected": false,
       "name": "Argon",
       "role": "document",
       "replaces": "Arial, Helvetica",
@@ -16,6 +17,7 @@
     },
     {
       "slug": "titanium",
+      "protected": false,
       "name": "Titanium",
       "role": "document",
       "replaces": "Times New Roman, Times",
@@ -29,6 +31,7 @@
     },
     {
       "slug": "cobalt-mono",
+      "protected": false,
       "name": "Cobalt Mono",
       "role": "document",
       "replaces": "Courier New, Courier",
@@ -42,6 +45,7 @@
     },
     {
       "slug": "tellurium-mono",
+      "protected": true,
       "name": "Tellurium Mono",
       "role": "mono",
       "replaces": "Terminal fallback, console, default monospace",
@@ -55,6 +59,7 @@
     },
     {
       "slug": "carbon",
+      "protected": false,
       "name": "Carbon",
       "role": "document",
       "replaces": "Calibri",
@@ -68,6 +73,7 @@
     },
     {
       "slug": "calcium",
+      "protected": false,
       "name": "Calcium",
       "role": "document",
       "replaces": "Cambria",
@@ -81,6 +87,7 @@
     },
     {
       "slug": "germanium",
+      "protected": false,
       "name": "Germanium",
       "role": "document",
       "replaces": "Georgia",
@@ -94,6 +101,7 @@
     },
     {
       "slug": "vanadium",
+      "protected": false,
       "name": "Vanadium",
       "role": "document",
       "replaces": "Verdana",
@@ -107,6 +115,7 @@
     },
     {
       "slug": "selenium-ui",
+      "protected": true,
       "name": "Selenium UI",
       "role": "ui",
       "replaces": "Segoe UI",
@@ -120,6 +129,7 @@
     },
     {
       "slug": "indium",
+      "protected": false,
       "name": "Indium",
       "role": "document",
       "replaces": "Inter (and the default sans-serif)",
@@ -133,6 +143,7 @@
     },
     {
       "slug": "nickel-mono",
+      "protected": false,
       "name": "Nickel Mono",
       "role": "document",
       "replaces": "Consolas",
@@ -146,6 +157,7 @@
     },
     {
       "slug": "argon-narrow",
+      "protected": false,
       "name": "Argon Narrow",
       "role": "document",
       "replaces": "Arial Narrow",
@@ -161,6 +173,7 @@
     },
     {
       "slug": "platinum",
+      "protected": false,
       "name": "Platinum",
       "role": "document",
       "replaces": "Palatino Linotype, Palatino, Book Antiqua",
@@ -176,6 +189,7 @@
     },
     {
       "slug": "gold",
+      "protected": false,
       "name": "Gold",
       "role": "document",
       "replaces": "Garamond",
@@ -189,6 +203,7 @@
     },
     {
       "slug": "cesium",
+      "protected": false,
       "name": "Cesium",
       "role": "document",
       "replaces": "Century Gothic",
@@ -204,6 +219,7 @@
     },
     {
       "slug": "copper",
+      "protected": false,
       "name": "Copper",
       "role": "document",
       "replaces": "Comic Sans MS, Comic Sans",
@@ -217,6 +233,7 @@
     },
     {
       "slug": "manganese-math",
+      "protected": false,
       "name": "Manganese Math",
       "role": "math",
       "replaces": "Cambria Math",
@@ -230,6 +247,7 @@
     },
     {
       "slug": "iodine",
+      "protected": true,
       "name": "Iodine",
       "role": "icons",
       "replaces": "Segoe Fluent Icons, Segoe MDL2 Assets",
@@ -243,6 +261,7 @@
     },
     {
       "slug": "neon",
+      "protected": true,
       "name": "Neon",
       "role": "emoji",
       "replaces": "Segoe UI Emoji",
@@ -256,6 +275,7 @@
     },
     {
       "slug": "neodymium",
+      "protected": true,
       "name": "Neodymium",
       "role": "cjk",
       "replaces": "Microsoft YaHei, DengXian, JhengHei, Meiryo, Yu Gothic, Malgun Gothic, MS Gothic and 8 more CJK fonts",
@@ -269,6 +289,7 @@
     },
     {
       "slug": "tungsten-dings",
+      "protected": false,
       "name": "Tungsten Dings",
       "role": "symbols",
       "replaces": "Wingdings, Wingdings 2, Wingdings 3",
@@ -282,6 +303,7 @@
     },
     {
       "slug": "rhodium-web",
+      "protected": false,
       "name": "Rhodium Web",
       "role": "symbols",
       "replaces": "Webdings",
@@ -295,6 +317,7 @@
     },
     {
       "slug": "sulfur-symbol",
+      "protected": false,
       "name": "Sulfur Symbol",
       "role": "symbols",
       "replaces": "Symbol",
@@ -308,6 +331,7 @@
     },
     {
       "slug": "molybdenum",
+      "protected": false,
       "build": [
         ["python3", "-I", "source/build_molybdenum.py", "build/raw.ttf", "docs/molybdenum-mapping.csv"],
         ["python3", "-I", "-m", "ttfautohint", "--symbol", "--no-info", "--windows-compatibility", "build/raw.ttf", "build/hinted.ttf"],
@@ -326,6 +350,7 @@
     },
     {
       "slug": "thallium",
+      "protected": false,
       "name": "Thallium",
       "role": "document",
       "replaces": "Tahoma",
@@ -339,6 +364,7 @@
     },
     {
       "slug": "terbium",
+      "protected": false,
       "name": "Terbium",
       "role": "document",
       "replaces": "Trebuchet MS",
@@ -352,6 +378,7 @@
     },
     {
       "slug": "lutetium-mono",
+      "protected": false,
       "name": "Lutetium Mono",
       "role": "document",
       "replaces": "Lucida Console",
@@ -365,6 +392,7 @@
     },
     {
       "slug": "iridium",
+      "protected": false,
       "name": "Iridium",
       "role": "document",
       "replaces": "Impact",
@@ -379,6 +407,7 @@
     },
     {
       "slug": "francium",
+      "protected": false,
       "name": "Francium",
       "role": "document",
       "replaces": "Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond",
@@ -393,6 +422,7 @@
     },
     {
       "slug": "barium",
+      "protected": false,
       "name": "Barium",
       "role": "document",
       "replaces": "Bahnschrift",
@@ -407,6 +437,7 @@
     },
     {
       "slug": "argon-rounded",
+      "protected": false,
       "name": "Argon Rounded",
       "role": "document",
       "replaces": "Arial Rounded MT Bold",
@@ -421,6 +452,7 @@
     },
     {
       "slug": "boron",
+      "protected": false,
       "name": "Boron",
       "role": "document",
       "replaces": "Bookman Old Style",
@@ -436,6 +468,7 @@
     },
     {
       "slug": "cerium",
+      "protected": false,
       "name": "Cerium",
       "role": "document",
       "replaces": "Century Schoolbook",
@@ -451,6 +484,7 @@
     },
     {
       "slug": "silicon",
+      "protected": false,
       "name": "Silicon",
       "role": "document",
       "replaces": "Sitka (Small, Text, Subheading, Heading, Display, Banner)",
@@ -464,6 +498,7 @@
     },
     {
       "slug": "bismuth",
+      "protected": true,
       "name": "Bismuth",
       "role": "console",
       "replaces": "Terminal (bitmap)",

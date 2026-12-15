@@ -49,11 +49,17 @@ def plain(path):
 
 
 def face(font):
+    if "hhea" not in font or "head" not in font:
+        raise PackError("missing line metrics")
     name, os2 = font["name"], font["OS/2"]
+    hhea = font["hhea"]
+    suffix = "OpenType" if font.sfntVersion == "OTTO" else "TrueType"
 
     def text(*ids):
         return next((value for value in map(name.getDebugName, ids) if value), None)
     return {"family": text(16, 1), "style": text(17, 2), "gdi_family": text(1), "full_name": text(4), "postscript_name": text(6),
+            "registry_name": f"{text(4)} ({suffix})", "units_per_em": font["head"].unitsPerEm,
+            "ascent": hhea.ascent, "descent": hhea.descent, "line_gap": hhea.lineGap,
             "weight": os2.usWeightClass, "width": os2.usWidthClass, "italic": bool(os2.fsSelection & 1),
             "characters": len(font.getBestCmap() or {}), "embedding": os2.fsType}
 
@@ -80,10 +86,15 @@ def bitmap_faces(path):
                 record = data[offset:offset + size]
                 if len(record) != size:
                     raise PackError(f"{path.name} is cut short")
+                ascent, gap = struct.unpack_from("<H2xH", record, 74)
                 weight, charset, width, height = struct.unpack_from("<HBHH", record, 83)
                 name = struct.unpack_from("<I", record, 105)[0]
                 family = record[name:record.index(b"\0", name)].decode("ascii")
-                found.append({"family": family, "style": "Regular", "weight": weight, "charset": charset, "cell": [width, height]})
+                if not width or not height or not 0 < ascent <= height:
+                    raise PackError(f"{path.name}: invalid bitmap metrics")
+                found.append({"family": family, "style": "Regular", "weight": weight, "charset": charset, "cell": [width, height],
+                              "registry_name": f"{family} {width}x{height} (Raster)", "units_per_em": height,
+                              "ascent": ascent, "descent": ascent - height, "line_gap": gap})
             at += 8 + 12 * count
     except (struct.error, ValueError) as error:
         if isinstance(error, PackError):
@@ -141,7 +152,17 @@ def substitutes(root):
 def plan(root):
     """What system/ must hold: the manifest, and each path with its source file or its bytes."""
     fonts, families, holds, used, names = [], [], {}, {}, set()
+    file_values, face_values = set(), set()
+
+    def register(value, known):
+        if value.casefold() in known:
+            raise PackError(f"duplicate registry name: {value}")
+        known.add(value.casefold())
+        return value
+
     for family in catalogue(root):
+        if not isinstance(family.get("protected"), bool):
+            raise PackError(f"{family['slug']}: protected must be a boolean")
         home = root / "families" / family["slug"]
         files = sorted(path for pattern in INSTALLED for path in home.glob(pattern))
         if not files:
@@ -156,9 +177,18 @@ def plan(root):
             used[path.name.lower()] = family["slug"]
             holds[path.name] = path
             found = faces(path)
+            for index, item in enumerate(found):
+                item["index"] = index
+                register(item["registry_name"], face_values)
+            if path.suffix == ".fon":
+                value = found[0]["family"] + " (Raster)"
+            else:
+                suffix = found[0]["registry_name"].rsplit(" ", 1)[1]
+                value = " & ".join(item["full_name"] for item in found) + " " + suffix
             names |= {item.get(key) for item in found for key in ("family", "gdi_family", "full_name")}
-            fonts.append({"file": path.name, "slug": family["slug"], "bytes": path.stat().st_size, "sha256": digest(path), "faces": found})
-        families.append({key: family[key] for key in ("slug", "name", "role", "replaces", "version", "licence")})
+            fonts.append({"file": path.name, "slug": family["slug"], "bytes": path.stat().st_size, "sha256": digest(path), "faces": found,
+                          "registry_name": register(value, file_values)})
+        families.append({key: family[key] for key in ("slug", "name", "role", "replaces", "version", "licence", "protected")})
     postscript = [item["postscript_name"] for font in fonts for item in font["faces"] if "postscript_name" in item]
     twice = sorted({name for name in postscript if postscript.count(name) > 1})
     if twice:

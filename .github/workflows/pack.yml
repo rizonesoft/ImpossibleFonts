@@ -29,3 +29,61 @@ jobs:
       - run: python3 .claude/skills/font-family-builder/scripts/check_site.py site
       - if: github.event_name != 'pull_request'
         run: python3 tools/os_sync.py status
+
+  registry:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify per-user font names on a disposable Windows runner
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Unexpected checkout' }
+          $manifest = Get-Content -Raw system/manifest.json | ConvertFrom-Json
+          $files = @($manifest.fonts | Where-Object file -like '*.ttf' | Select-Object -First 10)
+          $files += @($manifest.fonts | Where-Object file -Match '\.(ttc|fon)$')
+          if ($files.Count -ne 14) { throw 'Expected ten TTFs, three collections and one bitmap library' }
+          $shell = New-Object -ComObject Shell.Application
+          $folder = $shell.Namespace((Resolve-Path system).Path)
+          $key = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts'
+          function Read-FontValues {
+            $values = @{}
+            if (Test-Path $key) {
+              $item = Get-Item $key
+              foreach ($name in $item.GetValueNames()) { $values[$name] = $item.GetValue($name) }
+            }
+            return $values
+          }
+          foreach ($font in $files) {
+            $file = $font.file
+            if ($file -notmatch '^[a-zA-Z0-9-]+\.(ttf|ttc|fon)$' -or $font.slug -notmatch '^[a-z0-9-]+$') {
+              throw "Invalid pack path $file"
+            }
+            $dir = @{'.ttf'='ttf'; '.ttc'='otc'; '.fon'='fon'}[[IO.Path]::GetExtension($file)]
+            foreach ($path in @("system/$file","families/$($font.slug)/fonts/$dir/$file")) {
+              if ((Get-FileHash -LiteralPath $path).Hash -ne $font.sha256) { throw "Unexpected bytes in $path" }
+            }
+            $before = Read-FontValues
+            if ($before.ContainsKey($font.registry_name)) { throw "Already installed $file" }
+            $entry = $folder.ParseName($file)
+            if (-not $entry) { throw "Shell cannot see $file" }
+            $entry.InvokeVerb('install')
+            $limit = [DateTime]::UtcNow.AddSeconds(25)
+            do {
+              Start-Sleep -Milliseconds 250
+              $after = Read-FontValues
+              $added = @($after.Keys | Where-Object {
+                -not $before.ContainsKey($_) -and [IO.Path]::GetFileName($after[$_]) -eq $file
+              })
+            } until ($added.Count -or [DateTime]::UtcNow -ge $limit)
+            if ($added.Count -ne 1 -or $added[0] -cne $font.registry_name) {
+              throw "$file expected '$($font.registry_name)' but Windows wrote '$added'"
+            }
+            if ((Get-FileHash -LiteralPath $after[$added[0]]).Hash -ne $font.sha256) { throw "Installed bytes differ for $file" }
+            Write-Output "$file verified as $added"
+          }

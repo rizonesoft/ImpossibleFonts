@@ -12,7 +12,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import pack  # noqa: E402
+import pack
 
 KEPT = ("sulfur-symbol", "molybdenum")
 
@@ -46,6 +46,28 @@ class Pack(unittest.TestCase):
         font = TTFont(path)
         change(font)
         font.save(path)
+
+    def test_registry_refusals_preserve_pack(self):
+        self.run_pack("build")
+        before = pack.listing(self.root / "system")
+        path = self.root / "pack/families.json"
+        data = json.loads(path.read_text())
+        data["families"][0]["protected"] = "false"
+        path.write_text(json.dumps(data))
+        self.refused("protected")
+        self.assertEqual(before, pack.listing(self.root / "system"))
+        data["families"][0]["protected"] = False
+        path.write_text(json.dumps(data))
+        def rename(font):
+            for record in font["name"].names:
+                if record.nameID == 4:
+                    record.string = "MOLYBDENUM REGULAR".encode(record.getEncoding())
+        self.edit("sulfur-symbol", rename)
+        self.refused("registry")
+        self.assertEqual(before, pack.listing(self.root / "system"))
+        self.edit("molybdenum", lambda font: font.__delitem__("hhea"))
+        self.refused("metrics")
+        self.assertEqual(before, pack.listing(self.root / "system"))
 
     def test_build_then_check(self):
         self.run_pack("build")
