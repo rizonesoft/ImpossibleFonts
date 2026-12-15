@@ -10,7 +10,7 @@ title: "TODO-02 -- Family Builds"
 
 > **Goal:** Every family can be changed and built again on this machine, and its promise about widths can be proved.
 
-> **Current state:** Measured 2026-12-15. No family has been rebuilt here. 13 families build without measurements of the font they replace; 22 need them, and those numbers were left out on purpose. The fonts they were read from are installed on this PC under `C:\Windows\Fonts`. FontForge is not installed and only Argon Narrow and the OTB files of Bismuth need it.
+> **Current state:** Measured 2026-12-16. Molybdenum rebuilt in T01 §1. The seven families below use open inputs. The private measurement inventory for sections 3 to 5 now covers 25 families including three originally assigned to section 1. The Windows references for those three are present. Argon Narrow and Bismuth have their own tooling work in section 6.
 
 ## Inputs
 
@@ -42,26 +42,34 @@ title: "TODO-02 -- Family Builds"
 
 ## 1. Families that need no measurements
 
-These are built from an open base and published facts alone. Molybdenum is the trial family of T01 section 1, and Argon Narrow and Bismuth have section 6.
+> **Started:** 2026-12-15T22:05:12Z
+
+**Corrected 2026-12-16:** The original ten included three families that require private measurements. Sulfur Symbol's source README reads its own released output for Symbol line spacing. Manganese Math's build script and Nickel Mono's tools contain values read from Cambria Math and Consolas. Sections 2 and 5 now own those inputs and all three rebuilds. Reversing this split requires independent open sources for those measurements. The original claim that no family had been rebuilt was superseded by T01 §1.
 
 **Phase:** 1
 **Needs:** none
 **Surface:** no
 
+**Threat model:** Linux and WSL with CPython 3.13 and 3.14 callers and pinned 3.13 builds. One source writer, concurrent runners excluded by the existing rebuild lock. Trusted reviewed scripts in ordinary directories without hostile local writers. Reject links, special files and escapes in staged trees. Treat downloads and archives as untrusted until verified against the pinned hashes.
+
+The comparison in `tools/rebuild.py` rejects every difference except the two ignored head fields. The old documentation alternative cannot satisfy the checkpoint. Fix the source until all outputs match, including web and variable fonts and every collection face. Preserve the installed pack. Never use the release as a build input. On bad inputs, timeout, failed recipe or mismatch require exit 1 naming the family and cause. Correct the source and retry from a clean staged tree under the existing lock. Use only verified bases and the pinned build environment in T01 §1.
+
 **Build order:**
 
 1. Give each family its `build` command in `pack/families.json`. Done when: `tools/rebuild.py` runs it without a hand.
-2. Explain or remove each difference. Done when: the list is empty or every line has a reason.
+2. Compare every output with `tools/rebuild.py`. Done when: all seven families are equal.
 
-- [ ] Replace fixed folders with arguments in the build sources of `iodine`, `neon`, `neodymium`, `manganese-math`, `sulfur-symbol`, `cobalt-mono`, `tellurium-mono`, `nickel-mono`, `carbon`, `titanium`. Done when: none of their files names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
-- [ ] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for all 10. Cheaper substitute: a note in the README.
+- [ ] Replace fixed folders with arguments in the build sources of `iodine`, `neon`, `neodymium`, `cobalt-mono`, `tellurium-mono`, `carbon`, `titanium`. Done when: all inputs and outputs resolve from the staged work directory and none of their files names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
+- [ ] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for all seven, including WOFF2 generation and Carbon independent of Calcium. Cheaper substitute: a note in the README.
 - [ ] Write or correct `source/README.md` of each, with the bases, the command and the time it takes. Done when: someone who follows only that file gets the same fonts. Cheaper substitute: the script as its own explanation.
-- [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal`, or `docs/rebuild.md` gives the table and the reason. Cheaper substitute: accepting a difference unread.
+- [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal` and a scratch glyph change fails by name before a successful retry. Cheaper substitute: accepting a difference unread.
 - [ ] Commit: `fonts: families that need no measurements`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py iodine neon neodymium manganese-math sulfur-symbol cobalt-mono tellurium-mono nickel-mono carbon titanium` exits 0, and exits 1 when one glyph of one of them is moved.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py iodine neon neodymium cobalt-mono tellurium-mono carbon titanium` exits 0, and exits 1 when one glyph of one of them is moved.
 
 ## 2. Private measurements of the replaced fonts
+
+**Corrected 2026-12-16:** Include the three families from section 1 in the former 22. Move the measured constants from Nickel Mono and Manganese Math out of tracked scripts and documentation into the private measurement workflow. Record only the necessary individual layout measurements, never a font table. Sulfur Symbol needs Symbol line spacing without using the released output.
 
 The widths and line heights of the replaced fonts are facts read from licensed copies on this PC. They are kept outside the repository, as the licence rules of the skill ask.
 
@@ -74,7 +82,7 @@ The widths and line heights of the replaced fonts are facts read from licensed c
 1. Write `tools/measure.py`. Done when: it reads one font into the private folder.
 2. Read them all. Done when: every family that claims a match has its numbers.
 
-- [ ] List in `pack/families.json` under `measured_from` which Windows file each style is compared with. Done when: each of the 22 families names its files, and a missing file is reported by name. Cheaper substitute: guessing from the family name.
+- [ ] List in `pack/families.json` under `measured_from` which Windows file each style is compared with. Done when: each of the 25 families names its files, and a missing file is reported by name. Cheaper substitute: guessing from the family name.
 - [ ] Read advance widths, line metrics and code points with the skill's `read_metrics.py` from `tools/measure.py` into the folder `paths.metrics` of `.conclave/local.toml`. Done when: the folder is outside the repository and the tool refuses one inside it. Cheaper substitute: a folder in `build/`.
 - [ ] Refuse to read outlines, hinting, kerning or bitmaps in `tools/measure.py`. Done when: a test shows that its output holds numbers and code points only. Cheaper substitute: trusting the caller.
 - [ ] Refuse a commit that holds such a file, in `tests/test_private.py`. Done when: a planted measurement file and a planted Windows font are both refused. Cheaper substitute: a line in `.gitignore`.
@@ -127,7 +135,7 @@ Silicon and Gold keep the widths of their base and match only the line height, w
 
 ## 5. Remaining families that match a replaced font
 
-The two symbol families share one source, kept in both folders today.
+**Corrected 2026-12-16:** Retain all build, documentation and equality obligations from section 1 for Manganese Math, Sulfur Symbol and Nickel Mono here, after section 2. Each must rebuild equal from verified bases and private measurements, without released outputs as inputs. Tungsten Dings and Rhodium Web share one source, kept in both folders today.
 
 **Phase:** 1
 **Needs:** none
@@ -138,14 +146,14 @@ The two symbol families share one source, kept in both folders today.
 1. Give each family its `build` command in `pack/families.json`. Done when: `tools/rebuild.py` runs it without a hand.
 2. Explain or remove each difference. Done when: the list is empty or every line has a reason.
 
-- [ ] Replace fixed folders with arguments in the build sources of `lutetium-mono`, `indium`, `tungsten-dings`, `rhodium-web`. Done when: none of their files names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
-- [ ] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for all 4. Cheaper substitute: a note in the README.
+- [ ] Replace fixed folders with arguments in the build sources of `manganese-math`, `sulfur-symbol`, `nickel-mono`, `lutetium-mono`, `indium`, `tungsten-dings`, `rhodium-web`. Done when: none of their files names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
+- [ ] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for all seven. Cheaper substitute: a note in the README.
 - [ ] Write or correct `source/README.md` of each, with the bases, the command and the time it takes. Done when: someone who follows only that file gets the same fonts. Cheaper substitute: the script as its own explanation.
 - [ ] Keep the shared symbol source once, in `families/tungsten-dings/source/`, and name it from `families/rhodium-web/`. Done when: `tools/rebuild.py` builds both from it. Cheaper substitute: two copies that drift.
 - [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal`, or `docs/rebuild.md` gives the table and the reason. Cheaper substitute: accepting a difference unread.
 - [ ] Commit: `fonts: remaining families that match a replaced font`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py lutetium-mono indium tungsten-dings rhodium-web` exits 0, and exits 1 when one glyph of one of them is moved.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py manganese-math sulfur-symbol nickel-mono lutetium-mono indium tungsten-dings rhodium-web` exits 0, and exits 1 when one glyph of one of them is moved.
 
 ## 6. Argon Narrow and the bitmap containers
 
