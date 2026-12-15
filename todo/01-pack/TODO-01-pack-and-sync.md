@@ -98,10 +98,10 @@ The OS fills its registry and its fallback lists from `system/manifest.json` (do
 
 ## 4. Site at its own address, linked with its siblings
 
-`fonts.impossibleos.co` waits for one DNS record (Heliograph job 1797362339720364-769b3a to the domains agent).
+`https://fonts.impossibleos.co/` is live since 2026-12-15: the DNS record, the custom domain, enforced HTTPS and the redirects from the old address and from http are in place, and the links here name it. What remains is the links from the three sibling sites, which were asked for by message the same day.
 
 **Phase:** 1
-**Needs:** third-party
+**Needs:** none
 **Surface:** no
 
 **Build order:**

@@ -15,7 +15,7 @@ Sections: 4 | Checklist items: 17
 | [ ]    | D01 T01 §1 | Family builds that run from this repository       | none                 | 4     |
 | [ ]    | D01 T01 §2 | First release taken by Impossible OS              | impossible-os-import | 4     |
 | [ ]    | D01 T01 §3 | Manifest the OS font catalog reads                | none                 | 5     |
-| [ ]    | D01 T01 §4 | Site at its own address, linked with its siblings | third-party          | 4     |
+| [ ]    | D01 T01 §4 | Site at its own address, linked with its siblings | none                 | 4     |
 
 ### Phase 2: Font quality
 
@@ -32,6 +32,6 @@ Sections: 8 | Checklist items: 29
 | [ ]    | D02 T02 §3 | Symbols and equations in Word                  | office                        | 3     |
 | [ ]    | D02 T02 §4 | Names checked before the first stable release  | owner-decision                | 3     |
 
-Progress: 0/12 verified sections, 8 ready to run now.
+Progress: 0/12 verified sections, 9 ready to run now.
 
 Checklist: 0/46 items completed (includes Commit items).
