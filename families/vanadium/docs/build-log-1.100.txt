@@ -7,7 +7,7 @@ Vanadium-Regular
   composites made simple first: uni25A3
   USE_MY_METRICS cleared: 14, anchors moved: 441, component offsets moved: 903, hmtx changed: 1377, outlines moved: 410
   kerning: class kerning values adjusted: 896, kerning classes after split: 153, legacy kern pairs adjusted: 2334
-  line metrics: hhea [2059, -430, 0], typo [1566, -423, 202], win [2059, 430], USE_TYPO_METRICS off
+  Applied reference line metrics
 
 Vanadium-Bold
   widths from VERDANAB: 893 glyphs for Verdana's characters, 879 targeted, 566 follow their base or source glyph, 1367 widths changed
@@ -16,7 +16,7 @@ Vanadium-Bold
   composites made simple first: uni25A3
   USE_MY_METRICS cleared: 10, anchors moved: 387, component offsets moved: 965, hmtx changed: 1615, outlines moved: 455
   kerning: class kerning values adjusted: 396, kerning classes after split: 105, legacy kern pairs adjusted: 1406
-  line metrics: hhea [2059, -430, 0], typo [1566, -423, 202], win [2059, 430], USE_TYPO_METRICS off
+  Applied reference line metrics
 
 Vanadium-Oblique
   widths from VERDANAI: 893 glyphs for Verdana's characters, 879 targeted, 497 follow their base or source glyph, 1292 widths changed
@@ -25,7 +25,7 @@ Vanadium-Oblique
   composites made simple first: uni25A3
   USE_MY_METRICS cleared: 26, anchors moved: 370, component offsets moved: 987, hmtx changed: 2025, outlines moved: 415
   kerning: class kerning values adjusted: 271, kerning classes after split: 86, legacy kern pairs adjusted: 932
-  line metrics: hhea [2059, -430, 0], typo [1566, -423, 202], win [2059, 430], USE_TYPO_METRICS off
+  Applied reference line metrics
 
 Vanadium-BoldOblique
   widths from VERDANAZ: 893 glyphs for Verdana's characters, 879 targeted, 540 follow their base or source glyph, 1342 widths changed
@@ -34,7 +34,7 @@ Vanadium-BoldOblique
   composites made simple first: uni25A3
   USE_MY_METRICS cleared: 15, anchors moved: 381, component offsets moved: 983, hmtx changed: 2011, outlines moved: 448
   kerning: class kerning values adjusted: 344, kerning classes after split: 108, legacy kern pairs adjusted: 1816
-  line metrics: hhea [2059, -430, 0], typo [1566, -423, 202], win [2059, 430], USE_TYPO_METRICS off
+  Applied reference line metrics
 
 Vanadium-ExtraLight
   widths from VERDANA: 793 glyphs for Verdana's characters, 781 targeted, 415 follow their base or source glyph, 1094 widths changed
@@ -42,7 +42,7 @@ Vanadium-ExtraLight
   scaled (symbols that cannot fit otherwise): uni25A1, uni25AA, uni25AB, uniFFFD
   USE_MY_METRICS cleared: 9, anchors moved: 209, component offsets moved: 891, hmtx changed: 1153, outlines moved: 316
   kerning: class kerning values adjusted: 1042, kerning classes after split: 163, legacy kern pairs adjusted: 26437
-  line metrics: hhea [2059, -430, 0], typo [1566, -423, 202], win [2059, 430], USE_TYPO_METRICS off
+  Applied reference line metrics
 
 VanadiumCondensed-Regular
   unchanged apart from the version (Tahoma stand-in; no Tahoma widths to match)

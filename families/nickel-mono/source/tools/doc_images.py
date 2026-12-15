@@ -16,7 +16,7 @@ SAMPLE = ["╭─ top " + "─" * (W_ - 8) + "╮",
 def pane(fp, title, var=None, size=26):
     f = ImageFont.truetype(fp, size, layout_engine=LAY)
     if var: f.set_variation_by_axes(var)
-    lh = int(size * 2398 / 2048)
+    lh = sum(f.getmetrics())
     img = Image.new("RGB", (int(size * 0.55 * 34) + 40, lh * len(SAMPLE) + 60), (13, 16, 23)); d = ImageDraw.Draw(img)
     d.text((16, 10), title, font=lab, fill=(170, 179, 197))
     for i, l in enumerate(SAMPLE):

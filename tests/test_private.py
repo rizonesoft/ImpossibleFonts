@@ -1,5 +1,9 @@
 """Offline tests use open drawings only. No Windows font goes into Git."""
+import contextlib
+import io
 import json
+import runpy
+from types import SimpleNamespace
 from pathlib import Path
 import sys
 import tempfile
@@ -13,6 +17,68 @@ import measure as m
 
 
 class Inventory(unittest.TestCase):
+    def test_reference_assignments(self):
+        styles = {
+            "argon": "Regular:arial Bold:arialbd Italic:ariali BoldItalic:arialbi",
+            "argon-narrow": "Regular:arialn Bold:arialnb Italic:arialni BoldItalic:arialnbi",
+            "argon-rounded": "Bold:arlrdbd",
+            "boron": "Regular:bookos Bold:bookosb Italic:bookosi BoldItalic:bookosbi",
+            "calcium": "Regular:cambria.ttc Bold:cambriab Italic:cambriai BoldItalic:cambriaz",
+            "carbon": "Regular:calibri Bold:calibrib Italic:calibrii BoldItalic:calibriz",
+            "cerium": "Regular:censcbk Bold:schlbkb Italic:schlbki BoldItalic:schlbkbi",
+            "cesium": "Regular:gothic Bold:gothicb Italic:gothici BoldItalic:gothicbi",
+            "cobalt-mono": "Regular:cour Bold:courbd Italic:couri BoldItalic:courbi",
+            "copper": "Regular:comic Bold:comicbd Italic:comici BoldItalic:comicz",
+            "francium": "Medium:framd MediumItalic:framdit Demi:fradm DemiItalic:fradmit Heavy:frahv HeavyItalic:frahvit MediumCond:framdcn DemiCond:fradmcn",
+            "germanium": "Regular:georgia Bold:georgiab Italic:georgiai BoldItalic:georgiaz",
+            "gold": "Regular:gara Bold:garabd Italic:garait",
+            "iridium": "Regular:impact",
+            "lutetium-mono": "Regular:lucon",
+            "manganese-math": "Regular:cambria.ttc",
+            "nickel-mono": "Regular:consola Bold:consolab Italic:consolai BoldItalic:consolaz",
+            "platinum": "Regular:pala Bold:palab Italic:palai BoldItalic:palabi",
+            "rhodium-web": "Regular:webdings",
+            "selenium-ui": "Regular:segoeui Bold:segoeuib Italic:segoeuii BoldItalic:segoeuiz Light:segoeuil LightItalic:seguili Semilight:segoeuisl SemilightItalic:seguisli Semibold:seguisb SemiboldItalic:seguisbi",
+            "sulfur-symbol": "Regular:symbol",
+            "terbium": "Regular:trebuc Bold:trebucbd Italic:trebucit BoldItalic:trebucbi",
+            "thallium": "Regular:tahoma Bold:tahomabd",
+            "titanium": "Regular:times Bold:timesbd Italic:timesi BoldItalic:timesbi",
+            "vanadium": "Regular:verdana Bold:verdanab Italic:verdanai BoldItalic:verdanaz ExtraLight:verdana",
+        }
+        for slug, records in m.inventory().items():
+            matches = dict(pair.split(":") for pair in styles.get(slug, "").split())
+            for key, record in records.items():
+                family, _, style = key.partition("-")
+                name = matches.get(style.replace("Oblique", "Italic"))
+                extras = {}
+                if slug == "tungsten-dings":
+                    name = {"TungstenDings": "wingding", "TungstenDings2": "wingdng2", "TungstenDings3": "wingdng3"}[family]
+                if family == "VanadiumCondensed":
+                    name = None
+                if slug == "barium":
+                    name = "bahnschrift"
+                    extras["location"] = style
+                if slug == "silicon":
+                    name = "SitkaVF-Italic" if "Italic" in key else "SitkaVF"
+                    extras["location"] = "default" if "[" in key else key.removeprefix("Silicon").removesuffix("-Regular")
+                if name == "cambria.ttc":
+                    extras["face"] = int(slug == "manganese-math")
+                if name is None:
+                    self.assertIsNone(record, key)
+                else:
+                    self.assertIsNotNone(record, key)
+                    expected = name if "." in name else name + ".ttf"
+                    self.assertEqual({**record, "file": record["file"].lower()}, {"file": expected.lower(), **extras}, key)
+
+    def test_variable_metrics(self):
+        from fontTools.varLib.instancer import instantiateVariableFont
+        src = ROOT / "families/argon/fonts/variable/Argon[wght].ttf"
+        with TTFont(src) as font:
+            bold = instantiateVariableFont(font, {"wght": 700})
+            expected = {str(cp): bold["hmtx"][g][0] for cp, g in bold.getBestCmap().items()}
+        self.assertNotEqual(m.read(src)["widths"], expected)
+        self.assertEqual(m.read(src, location="Bold")["widths"], expected)
+
     def test_styles(self):
         entries = json.loads((ROOT / "pack/families.json").read_text())["families"]
         measured = {f["slug"]: f["measured_from"] for f in entries if "measured_from" in f}
@@ -23,6 +89,8 @@ class Inventory(unittest.TestCase):
             self.assertEqual(set(records), expected, slug)
             self.assertTrue(any(records.values()), slug)
         self.assertEqual(measured["manganese-math"]["ManganeseMath-Regular"], {"file":"cambria.ttc","face":1})
+        self.assertTrue(all(v is None for k, v in measured["vanadium"].items() if "Condensed" in k))
+        self.assertEqual(measured["vanadium"]["Vanadium-ExtraLight"]["file"], "verdana.ttf")
         self.assertEqual(measured["calcium"]["Calcium-Regular"]["face"], 0)
 
 
@@ -130,6 +198,110 @@ class Private(unittest.TestCase):
         self.assertEqual(result["math"]["UpperLimitGapMin"], 83)
         self.assertNotIn("AxisHeight", result["math"])
 
+    def test_required_coverage_and_faces(self):
+        with self.assertRaisesRegex(ValueError, "missing.*slot"):
+            m.read(ROOT / "system/TungstenDings-Regular.ttf", slots={32, 256})
+        with self.assertRaisesRegex(ValueError, "face 99"):
+            m.read(self.src, face=99)
+        slots = m.slots_for("tungsten-dings", "TungstenDings-Regular")
+        self.assertIn(255, slots)
+        self.assertEqual(len(slots), 223)
+        self.assertEqual(len(m.slots_for("sulfur-symbol", "SulfurSymbol-Regular")), 188)
+
+    def test_invalid_settings_and_busy(self):
+        for paths in ("invalid", {"metrics": "~unknown.measurement.test.user"}):
+            with patch.object(m, "module") as loader:
+                loader.return_value.read_local_settings.return_value = {"paths": paths}
+                with self.assertRaises(ValueError):
+                    m.directory()
+        with patch.object(m, "directory", return_value=self.out), m.locked(self.out), patch.object(m, "collect") as collect:
+            self.assertEqual(m.main(), 1)
+            collect.assert_not_called()
+
+    def test_access(self):
+        from fontTools.ttLib.sfnt import SFNTReader
+        seen = set()
+        original = SFNTReader.__getitem__
+        def observe(reader, tag):
+            seen.add(str(tag))
+            return original(reader, tag)
+        with patch.object(SFNTReader, "__getitem__", observe), patch.object(m.Reference, "__init__", autospec=True,
+                side_effect=m.Reference.__init__) as opened:
+            m.read(self.src)
+        self.assertEqual(opened.call_count, 1)
+        self.assertTrue({"cmap", "hhea", "hmtx", "OS/2"} <= seen <= m.Reference.permitted, seen)
+
+    def test_guard_formats(self):
+        guard = m.module(ROOT / "scripts/private_fonts.py")
+        for clean in (Path(__file__), ROOT / "scripts/private_fonts.py"):
+            self.assertFalse(guard.private(clean.read_bytes()))
+        for source in (b'{"styles":{"Regular":{"arial_narrow_check":{},"hhea":[1,2,3]}}}',
+                       b'{"styles":{"Regular":{"advance_widths_outside_combining_marks":[1]}}}',
+                       b'{"private_metrics":1,"families":{}}',
+                       b'{"wingdings":{"upm":1,"ascent":1,"slots":{"20":{"adv":1}}}}',
+                       b'{"widths":{"32":1},"upm":1,"vert":{}}',
+                       b"U+code char  Cambria  Calcium  (per 1000 em)\nU+0020 space 1 2",
+                       b"OpenType MATH constants, in em (percent values as stored). Read from Cambria Math"):
+            self.assertTrue(guard.private(source))
+            self.assertTrue(guard.private(source[:-4]))
+
+    def execute(self, script, *args):
+        output = io.StringIO()
+        with patch.object(sys, "argv", list(map(str, (script, *args)))), contextlib.redirect_stdout(output), \
+                contextlib.redirect_stderr(output), patch.object(sys, "path", sys.path.copy()):
+            runpy.run_path(str(script), run_name="__main__")
+        return output.getvalue()
+
+    def test_verifier(self):
+        script = ROOT / "families/nickel-mono/source/tools/verify_nickel.py"
+        records = {"nickel-mono": {"NickelMono-Regular": {"file": "fixture.ttf"}}}
+        path = self.root / "fixture.ttf"
+        with patch.object(m, "WINDOWS", self.root), patch.object(m, "inventory", return_value=records), \
+                patch.object(m, "directory", return_value=self.out), patch.dict(m.os.environ):
+            path.write_bytes(self.src.read_bytes())
+            m.os.environ["IMPOSSIBLE_METRICS"] = m.publish(self.out, m.encode(m.collect())).stem
+            self.assertIn("width differences 0", self.execute(script, self.src, "Regular"))
+            with TTFont(self.src) as font:
+                font["hhea"].ascent = 13456
+                font["hmtx"]["space"] = (12345, 0)
+                font.save(path)
+            with self.assertRaisesRegex(ValueError, "stale"):
+                self.execute(script, self.src, "Regular")
+            m.os.environ["IMPOSSIBLE_METRICS"] = m.publish(self.out, m.encode(m.collect())).stem
+            report = self.execute(script, self.src, "Regular")
+            self.assertRegex(report, r"width differences [1-9]")
+            self.assertRegex(report, r"hhea\s+DIFFERENT")
+            self.assertNotRegex(report, "12345|13456")
+
+    def test_symbol_builders(self):
+        slots = m.slots_for("tungsten-dings", "TungstenDings-Regular")
+        for slug in ("tungsten-dings", "rhodium-web"):
+            src = ROOT / "families" / slug / "source"
+            build = runpy.run_path(str(src / "build_dings.py"))
+            data = src / "data"
+            bases = SimpleNamespace(record=lambda *_: ("notosans", "sample", build["draw_four_pane_window"]()))
+            ref = m.read(ROOT / "system/TungstenDings-Regular.ttf", slots=slots)
+            args = ("wingdings", SimpleNamespace(data=data), bases, {"wingdings": ref},
+                    json.loads((data / "overrides.json").read_text()), "1.000")
+            font, rows = build["build"](*args)
+            self.assertEqual(len(rows) + 1, 223)
+            self.assertEqual(font["cmap"].getcmap(3, 0).cmap[0xf0ff], "window.fourpane")
+            del ref["widths"]["255"]
+            with self.assertRaisesRegex(ValueError, "missing required slot FF"):
+                build["build"](*args)
+
+    def test_regenerated_pages(self):
+        for slug, script, arg, dest in (
+                ("nickel-mono", "tools/specimen.py", "nickel", self.root),
+                ("manganese-math", "gen_specimen.py", "fonts/ttf/ManganeseMath-Regular.ttf", self.root / "math.html"),
+                ("argon-narrow", "tools/specimen_gen.py", "fonts/ttf", self.root / "narrow.html")):
+            folder = ROOT / "families" / slug
+            self.execute(folder / "source" / script, arg if arg == "nickel" else folder / arg, dest)
+            result = (dest / "index.html" if dest == self.root else dest).read_bytes()
+            self.assertTrue(result == (folder / "specimen/index.html").read_bytes(), slug)
+            if arg == "nickel":
+                self.assertIn(b"--lh:normal", result)
+
     def test_public_disclosures(self):
         for slug in ("nickel-mono", "manganese-math", "argon-narrow"):
             folder = ROOT / "families" / slug
@@ -166,6 +338,7 @@ class CommitCheck(unittest.TestCase):
             path = repo / "renamed.bin"
             path.write_bytes(seed.read_bytes())
             git("add", ".")
+            self.assertEqual(hook().returncode, 0)
             git("commit", "-qm", "open")
             base = git("rev-parse", "HEAD")
             with TTFont(seed) as font:

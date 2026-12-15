@@ -14,7 +14,7 @@ Cerium Regular
   side bearings now tighter than before by more than 30 units (2048 upm): napostrophe 1628->1500, uni0388 1866->1614, uni0389 2093->1878, uni038A 1202->1026, uni038C 1890->1640, uni038E 1845->1722, uni038F 1915->1714, Xi 1573->1532, Sigma 1389->1251, beta 1188->1053, omega 1518->1296, uni03CE 1518->1296, uni2015 2048->1536, peseta 3060->2638, estimated 1642->1229, uni266A 1366->1024
   component offsets moved: 32, hmtx changed: 90, outlines moved: 67
   kerning: pairs adjusted: 68
-  line metrics: hhea [2019, -443, 0], typo [1516, -399, 276], win [2019, 442], USE_TYPO_METRICS off
+  Applied reference line metrics
   .notdef drawn as an empty box (TeX Gyre's is blank)
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
@@ -32,7 +32,7 @@ Cerium Italic
   side bearings now tighter than before by more than 30 units (2048 upm): uni00B5 1251->1180, uni038C 1819->1700, uni03B0 1174->1014, nu 1130->922, uni03C2 977->875, upsilon 1174->1014, phi 1415->1348, omega 1524->1427, uni03CB 1174->1014, uni03CD 1174->1014, uni03CE 1524->1427, uni2015 2048->1536, second 1180->819, exclamdbl 1303->1188, peseta 2945->2587, numero 2329->2122, estimated 1642->1229, approxequal 1241->1124, uni02BA 1180->819
   component offsets moved: 34, hmtx changed: 81, outlines moved: 60
   kerning: pairs adjusted: 63
-  line metrics: hhea [2019, -443, 0], typo [1515, -400, 276], win [1985, 441], USE_TYPO_METRICS off
+  Applied reference line metrics
   .notdef drawn as an empty box (TeX Gyre's is blank)
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
@@ -50,7 +50,7 @@ Cerium Bold
   side bearings now tighter than before by more than 30 units (2048 upm): uni0388 2011->1735, uni0389 2230->1925, uni038A 1341->1085, uni038C 2062->1706, uni038E 1915->1739, uni038F 2105->1737, uni0390 942->823, Delta 1565->1415, beta 1374->1245, lambda 1454->1272, uni03CA 942->823, uni2015 2048->1536, second 1018->682, peseta 3400->2920, numero 2540->2265, ohm 1706->1573, estimated 1659->1229, uni2191 1399->1024, uni2193 1399->1024, arrowupdn 1399->1024, arrowupdnbse 1399->1024, uni2206 1565->1253, uni220F 1782->1685, uni266A 1411->1024, uni02BA 1018->682
   component offsets moved: 33, hmtx changed: 93, outlines moved: 66
   kerning: pairs adjusted: 134
-  line metrics: hhea [2019, -443, 0], typo [1517, -400, 274], win [1978, 441], USE_TYPO_METRICS off
+  Applied reference line metrics
   .notdef drawn as an empty box (TeX Gyre's is blank)
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
@@ -68,6 +68,6 @@ Cerium Bold Italic
   side bearings now tighter than before by more than 30 units (2048 upm): longs 797->725, uni0389 2062->1993, uni038A 1190->1112, uni038C 2013->1765, uni038E 1890->1692, Gamma 1442->1370, Xi 1530->1458, uni03AD 1188->1012, uni03B0 1350->1182, epsilon 1188->1012, nu 1296->1094, uni03C2 1083->942, upsilon 1350->1182, omega 1642->1577, uni03CB 1350->1182, uni03CD 1350->1182, uni03CE 1642->1577, uni2015 2048->1536, second 1346->819, exclamdbl 1303->1236, peseta 3285->2846, numero 2544->2288, estimated 1659->1229, uni2191 1399->1024, uni2193 1399->1024, arrowupdn 1399->1024, arrowupdnbse 1399->1024, uni2206 1565->1253, uni220F 1782->1685, approxequal 1241->1124, uni02BA 1346->819
   component offsets moved: 33, hmtx changed: 84, outlines moved: 59
   kerning: pairs adjusted: 144
-  line metrics: hhea [2019, -443, 0], typo [1514, -394, 283], win [2018, 443], USE_TYPO_METRICS off
+  Applied reference line metrics
   .notdef drawn as an empty box (TeX Gyre's is blank)
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)

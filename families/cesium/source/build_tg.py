@@ -335,7 +335,7 @@ def main(key, src, metrics, out):
         log.append("  kerning: " + ', '.join(f"{k}: {v}" for k, v in sorted(kst.items())))
         v = refdata['vert']
         win = [f['OS/2'].usWinAscent, f['OS/2'].usWinDescent]
-        log.append(f"  line metrics: hhea {v['hhea']}, typo {v['typo']}, win {win}, USE_TYPO_METRICS off")
+        log.append("  Applied reference line metrics")
         if rebal:
             log.append(f"  win limits moved down from {list(rebal[0])} to {list(rebal[1])} (same total, so the same line spacing), "
                        f"so the basic descenders ({'gjpqy' if rebal_letters else BASIC_LOW}) are not cut off in older Windows apps")

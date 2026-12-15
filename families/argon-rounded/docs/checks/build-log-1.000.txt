@@ -3,19 +3,19 @@ Argon Rounded 1.000 build, 2026-12-15
 Argon Rounded Regular (from Argon Regular 1.100)
   stem of l 180: outer corners rounded with radius up to 90, inner corners up to 11; 23732 corners in 2245 glyphs
   advance widths: Argon's (Arial's at Regular and Bold, Argon's own between)
-  line metrics: hhea [1938, -432, 0], typo [1491, -430, 270], win [1938, 432], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Argon Rounded Medium (from Argon Medium 1.100)
   stem of l 213: outer corners rounded with radius up to 106, inner corners up to 13; 23803 corners in 2245 glyphs
   advance widths: Argon's (Arial's at Regular and Bold, Argon's own between)
-  line metrics: hhea [1938, -432, 0], typo [1491, -430, 270], win [1938, 432], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Argon Rounded SemiBold (from Argon SemiBold 1.100)
   stem of l 248: outer corners rounded with radius up to 124, inner corners up to 15; 23818 corners in 2244 glyphs
   advance widths: Argon's (Arial's at Regular and Bold, Argon's own between)
-  line metrics: hhea [1938, -432, 0], typo [1491, -430, 270], win [1938, 432], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Argon Rounded Bold (from Argon Bold 1.100)
@@ -24,5 +24,5 @@ Argon Rounded Bold (from Argon Bold 1.100)
   side bearings now tighter than before by more than 30 units: X 1366->1237, Y 1366->1280, underscore 1139->1024, x 1139->1067, overscore 1131->1024, Yacute 1366->1280, Ydieresis 1366->1280, Ycircumflex 1366->1280, Ygrave 1366->1280, Upsilon 1366->1280, Chi 1366->1237, Upsilondieresis 1366->1280, uni0425 1366->1237, uni0445 1139->1067, Ydotbelow 1366->1280, Yhookabove 1366->1280, Ytilde 1366->1280, uni0232 1366->1280, uni1E8A 1366->1237, uni1E8B 1139->1067, uni1E8C 1366->1237, uni1E8D 1139->1067, uni1E8E 1366->1280, uni1FE8 1366->1280, uni1FE9 1366->1280
   kerning: pairs adjusted: 595
   advance widths: Arial Rounded MT Bold's for every character it has
-  line metrics: hhea [1938, -432, 0], typo [1491, -430, 270], win [1938, 432], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)

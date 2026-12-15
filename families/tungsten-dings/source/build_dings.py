@@ -9,6 +9,7 @@ Glyph drawings come only from the open-source base fonts (SIL OFL 1.1) given wit
 Usage: build_dings.py --bases DIR --data DIR --out DIR [--version 1.000]
 """
 import argparse, json, os, datetime, unicodedata, csv
+from pathlib import Path
 from fontTools.ttLib import TTFont, newTable
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
@@ -36,7 +37,7 @@ VENDOR = 'RZNT'
 
 def load_map(path):
     m = {}
-    for tok in open(path).read().replace('\n', '|').split('|'):
+    for tok in Path(path).read_text().replace('\n', '|').split('|'):
         tok = tok.strip()
         if tok:
             a, b = tok.split(); m[int(a, 16)] = int(b, 16)
@@ -118,8 +119,10 @@ def build(fam, args, bases, metrics, overrides, version):
     names_used = {}
     for code in range(0x21, 0x100):
         key = '%02X' % code
+        if code not in slotmap and not ov.get(key, {}).get("draw"):
+            continue
         if str(code) not in M['widths']:
-            continue  # the original leaves this slot empty, so do we
+            raise ValueError(f"{fam}: missing required slot {key}")
         advance = M['widths'][str(code)]; o = ov.get(key, {})
         u = slotmap.get(code)
         if o.get('draw') == 'four_pane_window':
@@ -197,13 +200,12 @@ def main():
     ap.add_argument('--version', default='1.000'); ap.add_argument('--only', nargs='*')
     a = ap.parse_args()
     bases = Bases(a.bases)
-    from pathlib import Path
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
     from measure import selected
-    records = selected("tungsten-dings") | selected("rhodium-web")
+    records = selected(("tungsten-dings", "rhodium-web"))
     metrics = {fam: records[info["ps"]] for fam, info in FAMILIES.items()}
-    overrides = json.load(open(os.path.join(a.data, 'overrides.json')))
+    overrides = json.loads((Path(a.data) / 'overrides.json').read_text())
     os.makedirs(a.out, exist_ok=True)
     report = {}
     for fam in (a.only or FAMILIES):

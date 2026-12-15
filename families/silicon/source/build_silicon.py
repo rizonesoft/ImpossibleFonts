@@ -225,7 +225,7 @@ def main(src, out):
         log.append(f"\nSilicon {'Italic' if it else 'Roman'} (variable)")
         add_glyphs(vf, log)
         (a, d, g), (wa, wd) = set_vertical(vf)
-        log.append(f"  line metrics: typo = hhea {a}/{-d}/{g} (line {a + d + g}/1000), win {wa}/{wd}, USE_TYPO_METRICS on")
+        log.append("  Applied reference line metrics")
         if 'DSIG' in vf:
             del vf['DSIG']
         ps = 'Silicon-Italic' if it else 'Silicon-Regular'

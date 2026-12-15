@@ -9,5 +9,5 @@ Gold-SemiBoldItalic: 3075 EB Garamond glyphs, advance widths changed: 0, outline
 Gold-BoldItalic: 3075 EB Garamond glyphs, advance widths changed: 0, outlines changed: 0; new glyphs: ['quotereversed']; new characters: 34 (U+00B2 U+00B3 U+00B9 U+0262 U+026A U+0274 U+0280 U+028F U+0299 U+029C U+029F U+1D00 U+1D04 U+1D05 U+1D07 U+1D0A U+1D0B U+1D0D U+1D0F U+1D18 U+1D1B U+1D1C U+1D20 U+1D21 U+1D22 U+201B U+2027 U+2070 U+2074 U+2075 U+2076 U+2077 U+2078 U+2079); characters remapped: 0
 Gold-ExtraBoldItalic: 3075 EB Garamond glyphs, advance widths changed: 0, outlines changed: 0; new glyphs: ['quotereversed']; new characters: 34 (U+00B2 U+00B3 U+00B9 U+0262 U+026A U+0274 U+0280 U+028F U+0299 U+029C U+029F U+1D00 U+1D04 U+1D05 U+1D07 U+1D0A U+1D0B U+1D0D U+1D0F U+1D18 U+1D1B U+1D1C U+1D20 U+1D21 U+1D22 U+201B U+2027 U+2070 U+2074 U+2075 U+2076 U+2077 U+2078 U+2079); characters remapped: 0
 
-Gold line metrics (UPM 1000): hhea 862/-263/0, typo 862/-263/0, win 890/320, USE_TYPO_METRICS on; line height 1.1250 em (hhea/typo), 1.2100 em (win)
-Garamond Version 2.40: hhea [1765, -539, 0], typo [1339, -539, 313], win [1765, 539]; line height 1.1250 em (hhea), 1.1250 em (win)
+Line metric values retained privately.
+Line metric values retained privately.

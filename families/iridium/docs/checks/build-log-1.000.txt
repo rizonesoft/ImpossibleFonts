@@ -10,5 +10,5 @@ Iridium Regular (from Anton 2.116)
   widths: 513 glyphs carry the reference characters, 904 advance widths changed
   side bearings now tighter than before by more than 30 units: Jcircumflex 955->678, zcaron 790->719, jcircumflex.sc 955->678
   kerning: class kerning values adjusted: 51, kerning classes after split: 42, pairs adjusted: 236
-  line metrics: hhea [2066, -432, 0], typo [1619, -229, 343], win [2066, 432], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)

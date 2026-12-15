@@ -26,8 +26,10 @@ for key, (fam, ps, orig, folder, slug) in FAM.items():
     rows = report[key]
     docs = os.path.join(root, folder, 'docs'); os.makedirs(docs, exist_ok=True)
     review = os.path.join(docs, 'checks', 'review'); os.makedirs(review, exist_ok=True)
-    with open(os.path.join(data, key + '.txt')) as stream:
-        origslots = sorted(int(item.split()[0], 16) for item in stream.read().replace('\n', '|').split('|') if item.strip())
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+    from measure import slots_for
+    origslots = sorted(slots_for(folder, ps))
     filled = {int(r['slot'], 16): r for r in rows}
     # mapping CSV
     with open(os.path.join(docs, f'{slug}-mapping.csv'), 'w', newline='') as f:

@@ -49,7 +49,7 @@ def respace(f, refjson, log, keep=(), scale_cats=None, scale_limit=-40):
 def vertical(f, R, log):
     set_vertical(f, R)
     v = R['vert']
-    log.append(f"  line metrics: hhea {v['hhea']}, typo {v['typo']}, win {v['win']}, USE_TYPO_METRICS off")
+    log.append("  Applied reference line metrics")
 
 
 def set_names(f, *, legacy_family, legacy_style, typo_family, typo_style, ps, weight, italic, width=5,

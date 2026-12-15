@@ -14,4 +14,4 @@ EBGaramond-Italic[wght].ttf: glyphs added: quotereversed
   static Gold-SemiBoldItalic: instanced at wght 600, hinted
   static Gold-BoldItalic: instanced at wght 700, hinted
   static Gold-ExtraBoldItalic: instanced at wght 800, hinted
-line metrics: hhea and typo 862/-263/0 (Garamond's 1.125 em line), win 890/320, USE_TYPO_METRICS on
+  Applied reference line metrics

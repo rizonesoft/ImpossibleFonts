@@ -14,8 +14,7 @@ From version 1.100 Vanadium is metric-compatible with Verdana: text set in Verda
   Oblique and Bold Oblique (886 characters per style). Seven Verdana characters are not in Vanadium (U+058F, U+20BB,
   U+20BE, U+20F0, U+A788, U+FFE5, U+FFE6). Combining accents (U+0300 and similar) stay zero-width: Verdana gives them
   a width, but every modern text engine zeroes the width of a mark, and a wide mark would break accent placement.
-- **Line spacing.** The hhea, typo and win line values are Verdana's (ascent 2059, descent 430, line gap 0; typo
-  1566 / -423 / 202; USE_TYPO_METRICS off), so the line height is 2,489 units instead of DejaVu's 2,384.
+- **Line spacing.** The matched styles use the private Verdana line metrics.
 - **How.** Only the space around each glyph changed. Each outline was moved sideways, the width change shared between
   its two side bearings in proportion to them; accented letters follow their base letter; composites, mark anchors,
   ligature carets and maths accent positions moved with them. Kerning was adjusted so that every kerned pair keeps the
@@ -143,7 +142,7 @@ Added: `frac sups subs sinf numr dnom ordn zero ss01` (ExtraLight: `zero ss01` o
 - **Marks with no anchor** (about 4,000 per style, mostly spacing modifier letters and rare combining marks that DejaVu
   positions by overhang, not by anchor) move with their base glyph's right side bearing, so their placement can shift
   slightly. Marks positioned by anchors are unchanged.
-- **Clipping in older Windows apps.** Verdana's win ascent and descent (2059 / 430) are a little smaller than DejaVu's.
+- **Clipping in older Windows apps.** The reference clipping box is smaller than the one used in DejaVu Sans.
   In GDI apps that clip to them, a few stacked accents (Ǖ Ǘ Ǚ Ǜ Ȫ) and some descenders and comma-below marks in Bold
   (g j y by 12 units, Ģ ķ) can lose a pixel at the edge. DirectWrite, macOS and Linux do not clip.
 - **ExtraLight symbols are Book weight.** The 778 copied glyphs are noticeably heavier than ExtraLight text. They are

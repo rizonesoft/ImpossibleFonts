@@ -265,8 +265,7 @@ def main(src, out):
             open(hp, 'wb').write(data)
             h = TTFont(hp); h['head'].flags |= 1 << 3; h.save(hp)
             log.append(f"  static {ps}: instanced at wght {w}, hinted")
-    log.append(f"line metrics: hhea and typo {LINE_ASC}/{LINE_DESC}/0 (Garamond's 1.125 em line), "
-               f"win {WIN_ASC}/{WIN_DESC}, USE_TYPO_METRICS on")
+    log.append("  Applied reference line metrics")
     open(os.path.join(out, 'build-log.txt'), 'w').write('\n'.join(log) + '\n')
     print('\n'.join(log))
 

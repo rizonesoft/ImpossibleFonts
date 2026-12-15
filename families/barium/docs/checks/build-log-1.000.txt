@@ -9,7 +9,7 @@ Barium Light (from Barlow-Regular, for Bahnschrift Light)
   widths: 481 glyphs carry the reference characters, 432 advance widths changed
   side bearings now tighter than before by more than 30 units: none
   kerning: class kerning values adjusted: 3618, kerning classes after split: 394, pairs adjusted: 445
-  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Barium SemiLight (from Barlow-Regular, for Bahnschrift SemiLight)
@@ -21,7 +21,7 @@ Barium SemiLight (from Barlow-Regular, for Bahnschrift SemiLight)
   widths: 481 glyphs carry the reference characters, 426 advance widths changed
   side bearings now tighter than before by more than 30 units: none
   kerning: class kerning values adjusted: 4126, kerning classes after split: 416, pairs adjusted: 443
-  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Barium Regular (from Barlow-Medium, for Bahnschrift Regular)
@@ -33,7 +33,7 @@ Barium Regular (from Barlow-Medium, for Bahnschrift Regular)
   widths: 481 glyphs carry the reference characters, 432 advance widths changed
   side bearings now tighter than before by more than 30 units: none
   kerning: class kerning values adjusted: 4124, kerning classes after split: 414, pairs adjusted: 449
-  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Barium SemiBold (from Barlow-SemiBold, for Bahnschrift SemiBold)
@@ -45,7 +45,7 @@ Barium SemiBold (from Barlow-SemiBold, for Bahnschrift SemiBold)
   widths: 481 glyphs carry the reference characters, 392 advance widths changed
   side bearings now tighter than before by more than 30 units: none
   kerning: class kerning values adjusted: 3881, kerning classes after split: 408, pairs adjusted: 407
-  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Barium Bold (from Barlow-Bold, for Bahnschrift Bold)
@@ -57,7 +57,7 @@ Barium Bold (from Barlow-Bold, for Bahnschrift Bold)
   widths: 481 glyphs carry the reference characters, 399 advance widths changed
   side bearings now tighter than before by more than 30 units: none
   kerning: class kerning values adjusted: 4532, kerning classes after split: 428, pairs adjusted: 436
-  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Barium Light SemiCondensed (from BarlowSemiCondensed-Regular, for Bahnschrift Light SemiCondensed)
@@ -69,7 +69,7 @@ Barium Light SemiCondensed (from BarlowSemiCondensed-Regular, for Bahnschrift Li
   widths: 481 glyphs carry the reference characters, 410 advance widths changed
   side bearings now tighter than before by more than 30 units: none
   kerning: class kerning values adjusted: 5177, kerning classes after split: 452, pairs adjusted: 532
-  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Barium SemiLight SemiCondensed (from BarlowSemiCondensed-Regular, for Bahnschrift SemiLight SemiCondensed)
@@ -82,7 +82,7 @@ Barium SemiLight SemiCondensed (from BarlowSemiCondensed-Regular, for Bahnschrif
   widths: 481 glyphs carry the reference characters, 408 advance widths changed
   side bearings now tighter than before by more than 30 units: none
   kerning: class kerning values adjusted: 5184, kerning classes after split: 452, pairs adjusted: 532
-  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Barium SemiCondensed (from BarlowSemiCondensed-Medium, for Bahnschrift Regular SemiCondensed)
@@ -94,7 +94,7 @@ Barium SemiCondensed (from BarlowSemiCondensed-Medium, for Bahnschrift Regular S
   widths: 481 glyphs carry the reference characters, 373 advance widths changed
   side bearings now tighter than before by more than 30 units: none
   kerning: class kerning values adjusted: 4436, kerning classes after split: 427, pairs adjusted: 462
-  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Barium SemiBold SemiCondensed (from BarlowSemiCondensed-SemiBold, for Bahnschrift SemiBold SemiCondensed)
@@ -106,7 +106,7 @@ Barium SemiBold SemiCondensed (from BarlowSemiCondensed-SemiBold, for Bahnschrif
   widths: 481 glyphs carry the reference characters, 385 advance widths changed
   side bearings now tighter than before by more than 30 units: none
   kerning: class kerning values adjusted: 4914, kerning classes after split: 447, pairs adjusted: 479
-  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Barium Bold SemiCondensed (from BarlowSemiCondensed-SemiBold, for Bahnschrift Bold SemiCondensed)
@@ -119,7 +119,7 @@ Barium Bold SemiCondensed (from BarlowSemiCondensed-SemiBold, for Bahnschrift Bo
   widths: 481 glyphs carry the reference characters, 389 advance widths changed
   side bearings now tighter than before by more than 30 units: none
   kerning: class kerning values adjusted: 5121, kerning classes after split: 452, pairs adjusted: 479
-  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Barium Light Condensed (from BarlowCondensed-Regular, for Bahnschrift Light Condensed)
@@ -132,7 +132,7 @@ Barium Light Condensed (from BarlowCondensed-Regular, for Bahnschrift Light Cond
   widths: 481 glyphs carry the reference characters, 393 advance widths changed
   side bearings now tighter than before by more than 30 units: uni1EBE 850->774, uni1EC2 850->774
   kerning: class kerning values adjusted: 2607, kerning classes after split: 340, pairs adjusted: 411
-  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Barium SemiLight Condensed (from BarlowCondensed-Regular, for Bahnschrift SemiLight Condensed)
@@ -145,7 +145,7 @@ Barium SemiLight Condensed (from BarlowCondensed-Regular, for Bahnschrift SemiLi
   widths: 481 glyphs carry the reference characters, 388 advance widths changed
   side bearings now tighter than before by more than 30 units: none
   kerning: class kerning values adjusted: 3775, kerning classes after split: 407, pairs adjusted: 406
-  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Barium Condensed (from BarlowCondensed-Medium, for Bahnschrift Regular Condensed)
@@ -158,7 +158,7 @@ Barium Condensed (from BarlowCondensed-Medium, for Bahnschrift Regular Condensed
   widths: 481 glyphs carry the reference characters, 384 advance widths changed
   side bearings now tighter than before by more than 30 units: uni1EBE 840->774, uni1EC2 840->774
   kerning: class kerning values adjusted: 3567, kerning classes after split: 400, pairs adjusted: 408
-  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Barium SemiBold Condensed (from BarlowCondensed-Medium, for Bahnschrift SemiBold Condensed)
@@ -171,7 +171,7 @@ Barium SemiBold Condensed (from BarlowCondensed-Medium, for Bahnschrift SemiBold
   widths: 481 glyphs carry the reference characters, 376 advance widths changed
   side bearings now tighter than before by more than 30 units: none
   kerning: class kerning values adjusted: 3492, kerning classes after split: 401, pairs adjusted: 356
-  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Barium Bold Condensed (from BarlowCondensed-SemiBold, for Bahnschrift Bold Condensed)
@@ -184,5 +184,5 @@ Barium Bold Condensed (from BarlowCondensed-SemiBold, for Bahnschrift Bold Conde
   widths: 481 glyphs carry the reference characters, 351 advance widths changed
   side bearings now tighter than before by more than 30 units: none
   kerning: class kerning values adjusted: 3261, kerning classes after split: 373, pairs adjusted: 364
-  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)

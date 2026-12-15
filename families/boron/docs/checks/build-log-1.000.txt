@@ -14,7 +14,7 @@ Boron Regular
   side bearings now tighter than before by more than 30 units (2048 upm): napostrophe 1761->1537, uni0388 1860->1585, uni0389 2023->1749, uni038A 1081->823, uni038C 1882->1638, uni038E 1769->1520, uni038F 1849->1616, uni2015 2048->1536, peseta 3062->2796, careof 1905->1764, numero 2310->2171, estimated 1559->1229, infinity 1663->1460
   component offsets moved: 32, hmtx changed: 79, outlines moved: 58
   kerning: pairs adjusted: 431
-  line metrics: hhea [1929, -475, 0], typo [1467, -461, 263], win [1810, 494], USE_TYPO_METRICS off
+  Applied reference line metrics
   win limits moved down from [1831, 473] to [1810, 494] (same total, so the same line spacing), so the basic descenders (gjpqy(),;[]{}|) are not cut off in older Windows apps
   .notdef drawn as an empty box (TeX Gyre's is blank)
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
@@ -33,7 +33,7 @@ Boron Italic
   side bearings now tighter than before by more than 30 units (2048 upm): plusminus 1229->1124, divide 1229->1124, napostrophe 1802->1554, longs 696->624, mu.greek 1401->1270, rho 1186->1106, uni2015 2048->1536, second 1047->737, peseta 2980->2856, careof 1905->1775, estimated 1559->1229, uni220F 1761->1685, infinity 1696->1460, notequal 1229->1124, uni03F1 1186->1106, uni02BA 1047->737
   component offsets moved: 32, hmtx changed: 89, outlines moved: 53
   kerning: pairs adjusted: 532
-  line metrics: hhea [1929, -475, 0], typo [1467, -472, 252], win [1791, 475], USE_TYPO_METRICS off
+  Applied reference line metrics
   .notdef drawn as an empty box (TeX Gyre's is blank)
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
@@ -51,7 +51,7 @@ Boron Bold
   side bearings now tighter than before by more than 30 units (2048 upm): uni0388 1989->1733, uni0389 2193->1941, uni038A 1333->1085, uni038C 2075->1806, uni038E 1931->1767, uni038F 2015->1774, mu.greek 1591->1352, uni2015 2048->1536, second 1010->860, peseta 3308->3041, careof 2028->1858, l.script 1057->848, numero 2632->2269, estimated 1559->1229, uni2191 1378->1024, uni2193 1378->1024, arrowupdn 1378->1024, arrowupdnbse 1378->1024, uni2206 1745->1253, infinity 1761->1460, uni02BA 1010->860
   component offsets moved: 32, hmtx changed: 109, outlines moved: 65
   kerning: pairs adjusted: 700
-  line metrics: hhea [1929, -475, 0], typo [1468, -457, 266], win [1892, 508], USE_TYPO_METRICS off
+  Applied reference line metrics
   win limits moved down from [1927, 473] to [1892, 508] (same total, so the same line spacing), so the basic descenders (gjpqy(),;[]{}|) are not cut off in older Windows apps
   .notdef drawn as an empty box (TeX Gyre's is blank)
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
@@ -70,6 +70,6 @@ Boron Bold Italic
   side bearings now tighter than before by more than 30 units (2048 upm): registered 1597->1515, plusminus 1229->1124, divide 1229->1124, ldot 1049->900, napostrophe 2007->1843, longs 860->778, Theta 1638->1557, rho 1303->1229, uni2015 2048->1536, second 1116->778, peseta 3267->3149, careof 2089->1932, numero 2554->2357, estimated 1559->1229, uni2191 1378->1024, uni2193 1378->1024, arrowupdn 1378->1024, arrowupdnbse 1378->1024, uni2206 1475->1253, uni220F 1761->1685, infinity 1696->1460, notequal 1229->1124, uni02BA 1116->778
   component offsets moved: 36, hmtx changed: 148, outlines moved: 74
   kerning: pairs adjusted: 2190
-  line metrics: hhea [1929, -475, 0], typo [1467, -457, 267], win [1929, 473], USE_TYPO_METRICS off
+  Applied reference line metrics
   .notdef drawn as an empty box (TeX Gyre's is blank)
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)

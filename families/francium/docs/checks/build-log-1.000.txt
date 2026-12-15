@@ -12,7 +12,7 @@ Francium Medium (upright Libre Franklin, for FRAMD)
   widths: 587 glyphs carry the reference characters, 661 advance widths changed
   side bearings now tighter than before by more than 30 units: Aogonek 1371->1235, uni040E 1179->1051, Uhorn 1300->1218, uni1EE8 1300->1218, uni1EF0 1300->1218, uni1EEA 1300->1218, uni1EEC 1300->1218, uni1EEE 1300->1218, uni0211 745->679, uni1E5F 745->679
   kerning: class kerning values adjusted: 1889, kerning classes after split: 174, pairs adjusted: 35
-  line metrics: hhea [1877, -445, 0], typo [1434, -389, 368], win [1877, 445], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Francium Medium Italic (italic Libre Franklin, for FRAMDIT)
@@ -27,7 +27,7 @@ Francium Medium Italic (italic Libre Franklin, for FRAMDIT)
   widths: 583 glyphs carry the reference characters, 593 advance widths changed
   side bearings now tighter than before by more than 30 units: gcircumflex 1118->1039, gbreve 1118->1039, gdotaccent 1118->1039, Lcaron 1111->1000, Tcaron 1200->945, Zacute 1193->1077, Zdotaccent 1193->1077, Zcaron 1193->1077, AEacute 1893->1717, uni0403 1063->893, uni040E 1154->1056
   kerning: class kerning values adjusted: 2206, kerning classes after split: 190, pairs adjusted: 29
-  line metrics: hhea [1877, -445, 0], typo [1434, -389, 368], win [1877, 445], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Francium Demi (upright Libre Franklin, for FRADM)
@@ -42,7 +42,7 @@ Francium Demi (upright Libre Franklin, for FRADM)
   widths: 582 glyphs carry the reference characters, 635 advance widths changed
   side bearings now tighter than before by more than 30 units: Aogonek 1407->1245, Oslashacute 1393->1309, uni040E 1229->1105, uni0211 781->711, uni1E5F 781->711
   kerning: class kerning values adjusted: 1835, kerning classes after split: 171, pairs adjusted: 35
-  line metrics: hhea [1877, -445, 0], typo [1434, -389, 368], win [1877, 445], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Francium Demi Italic (italic Libre Franklin, for FRADMIT)
@@ -57,7 +57,7 @@ Francium Demi Italic (italic Libre Franklin, for FRADMIT)
   widths: 582 glyphs carry the reference characters, 527 advance widths changed
   side bearings now tighter than before by more than 30 units: quotesingle 452->390, yacute 1035->921, ydieresis 1035->921, Aogonek 1407->1260, gcircumflex 1156->1051, gbreve 1156->1051, gdotaccent 1156->1051, Lcaron 1144->1001, racute 781->720, rcaron 781->720, Tcaron 1244->1002, ycircumflex 1035->921, Zacute 1248->1173, zacute 950->885, Zdotaccent 1248->1173, zdotaccent 950->885, Zcaron 1248->1173, zcaron 950->885, AEacute 1971->1724, Oslashacute 1393->1318, uni0403 1104->943, uni040E 1210->1067, uni045E 1035->935, ygrave 1035->921
   kerning: class kerning values adjusted: 2045, kerning classes after split: 179, pairs adjusted: 29
-  line metrics: hhea [1877, -445, 0], typo [1434, -389, 368], win [1877, 445], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Francium Heavy (upright Libre Franklin, for FRAHV)
@@ -72,7 +72,7 @@ Francium Heavy (upright Libre Franklin, for FRAHV)
   widths: 582 glyphs carry the reference characters, 674 advance widths changed
   side bearings now tighter than before by more than 30 units: Aogonek 1449->1306, Lacute 1166->1103, Tcaron 1277->963, uni0403 1139->974, uni040E 1286->1163
   kerning: class kerning values adjusted: 1644, kerning classes after split: 165, pairs adjusted: 34
-  line metrics: hhea [1877, -445, 0], typo [1434, -389, 368], win [1877, 445], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Francium Heavy Italic (italic Libre Franklin, for FRAHVIT)
@@ -87,7 +87,7 @@ Francium Heavy Italic (italic Libre Franklin, for FRAHVIT)
   widths: 582 glyphs carry the reference characters, 548 advance widths changed
   side bearings now tighter than before by more than 30 units: yacute 1068->993, ydieresis 1068->993, Aogonek 1449->1290, uni0136 1400->1312, Lcaron 1168->1079, Tcaron 1277->1027, ycircumflex 1068->993, Zacute 1295->1184, Zdotaccent 1295->1184, Zcaron 1295->1184, AEacute 2038->1826, uni0403 1139->979, uni040E 1262->1121, ygrave 1068->993
   kerning: class kerning values adjusted: 1927, kerning classes after split: 176, pairs adjusted: 28
-  line metrics: hhea [1877, -445, 0], typo [1434, -389, 368], win [1877, 445], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Francium Medium Condensed (upright Libre Franklin, for FRAMDCN)
@@ -102,7 +102,7 @@ Francium Medium Condensed (upright Libre Franklin, for FRAMDCN)
   widths: 582 glyphs carry the reference characters, 672 advance widths changed
   side bearings now tighter than before by more than 30 units: Aogonek 1184->1012, Jcircumflex 683->628, Tcaron 1049->767, uni040E 1013->873, uni0211 638->558, uni1E5F 638->558
   kerning: class kerning values adjusted: 2083, kerning classes after split: 183, pairs adjusted: 35
-  line metrics: hhea [1877, -445, 0], typo [1434, -389, 368], win [1877, 445], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 Francium Demi Condensed (upright Libre Franklin, for FRADMCN)
@@ -117,7 +117,7 @@ Francium Demi Condensed (upright Libre Franklin, for FRADMCN)
   widths: 582 glyphs carry the reference characters, 621 advance widths changed
   side bearings now tighter than before by more than 30 units: yacute 919->733, ydieresis 919->733, Aogonek 1249->1047, Jcircumflex 728->663, rcaron 698->628, Tcaron 1103->802, Ycircumflex 1198->907, ycircumflex 919->733, Oslashacute 1236->1151, uni040E 1095->934, uni045E 919->733, ygrave 919->733
   kerning: class kerning values adjusted: 2281, kerning classes after split: 186, pairs adjusted: 35
-  line metrics: hhea [1877, -445, 0], typo [1434, -389, 368], win [1877, 445], USE_TYPO_METRICS off
+  Applied reference line metrics
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
 FranciumVariable[wght].ttf: Libre Franklin's design space (wght 100-900) and widths, scaled to 0.9434, renamed, Franklin Gothic's line spacing, soft hyphen and ff/ffi/ffl ligature code points mapped; unhinted

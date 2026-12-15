@@ -31,13 +31,9 @@ for italic in (False, True):
               f"({' '.join(f'U+{c:04X}' for c in newcp)}); characters remapped: {len(remap)}")
 v = TTFont(f'{gold}/ttf/Gold-Regular.ttf')
 u = v['head'].unitsPerEm
-print(f"\nGold line metrics (UPM {u}): hhea {v['hhea'].ascent}/{v['hhea'].descent}/{v['hhea'].lineGap}, "
-      f"typo {v['OS/2'].sTypoAscender}/{v['OS/2'].sTypoDescender}/{v['OS/2'].sTypoLineGap}, "
-      f"win {v['OS/2'].usWinAscent}/{v['OS/2'].usWinDescent}, USE_TYPO_METRICS {'on' if v['OS/2'].fsSelection & 128 else 'off'}; "
-      f"line height {(v['hhea'].ascent - v['hhea'].descent + v['hhea'].lineGap) / u:.4f} em (hhea/typo), "
-      f"{(v['OS/2'].usWinAscent + v['OS/2'].usWinDescent) / u:.4f} em (win)")
+print("Gold line metric comparison")
 for m in ms:
     d = json.load(open(m)); vt = d['vert']; U = d['upm']
     h = vt['hhea']
-    print(f"{d['name']} {d['version']}: hhea {h}, typo {vt['typo']}, win {vt['win']}; line height "
-          f"{(h[0] - h[1] + h[2]) / U:.4f} em (hhea), {(vt['win'][0] + vt['win'][1]) / U:.4f} em (win)")
+    same = (v["hhea"].ascent - v["hhea"].descent + v["hhea"].lineGap) * U == (h[0] - h[1] + h[2]) * u
+    print("Line height matches" if same else "Line height differs")

@@ -14,7 +14,7 @@ Calcium-Regular (widths and line spacing from Cambria Version 6.99)
   before squeezing, side bearings more than 30 units past the outline: M U Ugrave Uacute Ucircumflex Udieresis Utilde Umacron Ubreve Uring Uhungarumlaut Uogonek florin uni01D3 uni01D5 uni01D7 uni01D9 uni01DB uni1EE4 uni1EE6 uni2015 uni20A6
   outlines: USE_MY_METRICS cleared: 2, anchors moved: 632, component offsets moved: 365, hmtx changed: 556, outlines moved: 189
   kerning: class kerning values adjusted: 1375, kerning classes after split: 273, pairs adjusted: 1069
-  line spacing: hhea [1946, -455, 0], typo [1593, -455, 353], win [1946, 455], USE_TYPO_METRICS off (as Cambria)
+  Applied reference line metrics
   stacked marks kept under the Windows ascent 1946: uni1EAA(top 1946, marks x0.926) uni1EAE(top 1946, marks x0.818) uni1EB0(top 1946, marks x0.818) uni1EB2(top 1946, marks x0.75) uni1EB4(top 1932, marks x1.0) uni1EC4(top 1946, marks x0.926) uni1ED6(top 1946, marks x0.926) uni01D7(top 1946, marks x0.858) uni01D9(top 1946, marks x0.893) uni01DB(top 1946, marks x0.858)
   hinted with ttfautohint (Windows compatibility on)
 
@@ -32,7 +32,7 @@ Calcium-Bold (widths and line spacing from Cambria Bold Version 6.98)
   before squeezing, side bearings more than 30 units past the outline: florin uni02C9 tilde hungarumlaut exclamdbl uni20A6 uni20A9 uni20B1
   outlines: USE_MY_METRICS cleared: 2, anchors moved: 626, component offsets moved: 353, hmtx changed: 549, outlines moved: 179
   kerning: class kerning values adjusted: 1545, kerning classes after split: 278, pairs adjusted: 1025
-  line spacing: hhea [1946, -455, 0], typo [1593, -455, 353], win [1946, 455], USE_TYPO_METRICS off (as Cambria)
+  Applied reference line metrics
   stacked marks kept under the Windows ascent 1946: Aringacute(top 1946, marks x0.963) uni1EA4(top 1946, marks x0.947) uni1EA6(top 1946, marks x0.947) uni1EA8(top 1946, marks x0.898) uni1EAA(top 1946, marks x0.773) uni1EAE(top 1946, marks x0.72) uni1EB0(top 1946, marks x0.72) uni1EB2(top 1946, marks x0.72) uni1EB4(top 1946, marks x0.843) uni1EBE(top 1946, marks x0.947) uni1EC0(top 1946, marks x0.947) uni1EC2(top 1946, marks x0.898) uni1EC4(top 1946, marks x0.773) uni1ED0(top 1946, marks x0.947) uni1ED2(top 1946, marks x0.947) uni1ED4(top 1946, marks x0.898) uni1ED6(top 1946, marks x0.773) uni01D7(top 1946, marks x0.738) uni01D9(top 1946, marks x0.771) uni01DB(top 1946, marks x0.738)
   hinted with ttfautohint (Windows compatibility on)
 
@@ -50,7 +50,7 @@ Calcium-Italic (widths and line spacing from Cambria Italic Version 6.98)
   before squeezing, side bearings more than 30 units past the outline: M underscore florin tilde underscoredbl uni203E fraction lira uni20A6 uni20B1 uni20BD trademark
   outlines: USE_MY_METRICS cleared: 1, anchors moved: 684, component offsets moved: 430, hmtx changed: 581, outlines moved: 222
   kerning: class kerning values adjusted: 1706, kerning classes after split: 289, pairs adjusted: 3410
-  line spacing: hhea [1946, -455, 0], typo [1593, -455, 353], win [1946, 455], USE_TYPO_METRICS off (as Cambria)
+  Applied reference line metrics
   stacked marks kept under the Windows ascent 1946: uni1EAA(top 1946, marks x0.931) uni1EAE(top 1946, marks x0.813) uni1EB0(top 1946, marks x0.813) uni1EB2(top 1946, marks x0.746) uni1EB4(top 1940, marks x1.0) uni1EC4(top 1946, marks x0.931) uni1ED6(top 1946, marks x0.931) uni01D7(top 1946, marks x0.847) uni01D9(top 1946, marks x0.882) uni01DB(top 1946, marks x0.847)
   hinted with ttfautohint (Windows compatibility on)
 
@@ -68,6 +68,6 @@ Calcium-BoldItalic (widths and line spacing from Cambria Bold Italic Version 6.9
   before squeezing, side bearings more than 30 units past the outline: underscore sterling yen macron florin uni02C9 tilde hungarumlaut uni2015 underscoredbl uni203E lira uni20A6 uni20B1 uni20BD trademark uni2126 intersection
   outlines: anchors moved: 628, component offsets moved: 415, hmtx changed: 571, outlines moved: 208
   kerning: class kerning values adjusted: 1929, kerning classes after split: 310, pairs adjusted: 1642
-  line spacing: hhea [1946, -455, 0], typo [1593, -455, 353], win [1946, 455], USE_TYPO_METRICS off (as Cambria)
+  Applied reference line metrics
   stacked marks kept under the Windows ascent 1946: Aringacute(top 1946, marks x0.984) uni1EA4(top 1946, marks x0.939) uni1EA6(top 1946, marks x0.939) uni1EA8(top 1946, marks x0.891) uni1EAA(top 1946, marks x0.775) uni1EAE(top 1946, marks x0.731) uni1EB0(top 1946, marks x0.731) uni1EB2(top 1946, marks x0.731) uni1EB4(top 1946, marks x0.82) uni1EBE(top 1946, marks x0.939) uni1EC0(top 1946, marks x0.939) uni1EC2(top 1946, marks x0.891) uni1EC4(top 1946, marks x0.775) uni1ED0(top 1946, marks x0.939) uni1ED2(top 1946, marks x0.939) uni1ED4(top 1946, marks x0.891) uni1ED6(top 1946, marks x0.775) uni01D5(top 1931, marks x1.0) uni01D7(top 1946, marks x0.739) uni01D9(top 1946, marks x0.739) uni01DB(top 1946, marks x0.739)
   hinted with ttfautohint (Windows compatibility on)

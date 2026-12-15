@@ -196,13 +196,13 @@
       "measured_from": {
         "Vanadium-Bold": {"file": "verdanab.ttf"},
         "Vanadium-BoldOblique": {"file": "verdanaz.ttf"},
-        "Vanadium-ExtraLight": null,
+        "Vanadium-ExtraLight": {"file": "verdana.ttf"},
         "Vanadium-Oblique": {"file": "verdanai.ttf"},
         "Vanadium-Regular": {"file": "verdana.ttf"},
-        "VanadiumCondensed-Bold": {"file": "verdanab.ttf"},
-        "VanadiumCondensed-BoldOblique": {"file": "verdanaz.ttf"},
-        "VanadiumCondensed-Oblique": {"file": "verdanai.ttf"},
-        "VanadiumCondensed-Regular": {"file": "verdana.ttf"}
+        "VanadiumCondensed-Bold": null,
+        "VanadiumCondensed-BoldOblique": null,
+        "VanadiumCondensed-Oblique": null,
+        "VanadiumCondensed-Regular": null
       },
       "protected": false,
       "name": "Vanadium",

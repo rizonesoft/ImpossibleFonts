@@ -86,13 +86,12 @@ LIC = {
 
 F = {
  "nickel": dict(
-    title="Nickel Mono specimen", name="Nickel Mono", base="Inconsolata", lh=2398 / 2048,
+    title="Nickel Mono specimen", name="Nickel Mono", base="Inconsolata", lh="normal",
     replaces="Consolas", built="Inconsolata",
     search=("A type specimen for Nickel Mono, the Impossible OS monospaced font for text set in Consolas, built on "
             "Inconsolata. Two terminal panes compare it with Inconsolata on the same text, with a weight slider, italic "
             "and feature switches, then a glyph map, weights, sizes and install notes. Font specimen, type tester."),
-    lede="The Impossible OS monospaced font for text set in Consolas. Same character width and line spacing as "
-         "Consolas, eight weights with italics, and a full set of box drawing, blocks, Braille and Powerline.",
+    lede="Nickel Mono follows the Consolas grid for spacing characters. The 25 combining accents take no extra cell. Eight weights include obliques, box drawing, blocks, Braille and Powerline.",
     newfiles=[("NickelMono-Variable", "200 900", "normal"), ("NickelMono-VariableItalic", "200 900", "italic")],
     basefiles=[("Inconsolata-VF", "200 900", "normal")],
     newcmap=Path(__file__).resolve().parents[2] / "fonts/variable/NickelMono[wght].ttf",
@@ -195,7 +194,7 @@ page = f"""<!DOCTYPE html>
 <style>
 {face(F['name'], F['newfiles'])}
 {face(F['base'] + ' base', F['basefiles'])}
-:root{{color-scheme:light dark;--bg:{C['bg']};--ink:{C['ink']};--band:{C['band']};--bandink:{C['bandink']};--soft:{C['soft']};--acc:{C['acc']};--line:{C['line']};--term:#0d1017;--tink:#e9edf5;--lh:{F['lh']:.4f}}}
+:root{{color-scheme:light dark;--bg:{C['bg']};--ink:{C['ink']};--band:{C['band']};--bandink:{C['bandink']};--soft:{C['soft']};--acc:{C['acc']};--line:{C['line']};--term:#0d1017;--tink:#e9edf5;--lh:{F['lh']}}}
 :root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
 *{{box-sizing:border-box;min-width:0}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}}

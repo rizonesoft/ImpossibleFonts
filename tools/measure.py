@@ -75,6 +75,10 @@ def read(path, face=0, slots=None, math_fields=(), location=None):
     try:
         if not path.is_file() or path.is_symlink():
             raise ValueError("missing or unsafe reference")
+        with path.open("rb") as stream:
+            collection = stream.read(4) == b"ttcf"
+        if type(face) is not int or face < 0 or (face != 0 and not collection):
+            raise ValueError("invalid face")
         with Reference(path, fontNumber=face, lazy=True) as font:
             if location:
                 vary(font, location)
@@ -84,6 +88,8 @@ def read(path, face=0, slots=None, math_fields=(), location=None):
                     raise ValueError("missing symbol cmap")
                 # Only public slots are queried. No proprietary slot list is emitted.
                 public = {cp: table.cmap[0xf000 + cp] for cp in slots if 0xf000 + cp in table.cmap}
+                if public.keys() != slots:
+                    raise ValueError("missing required public slot")
                 font.getBestCmap = lambda: public
             # Each call owns a private module instance. Its only font handle
             # is the restricted, face-selected reader above.
@@ -111,10 +117,16 @@ def read(path, face=0, slots=None, math_fields=(), location=None):
 
 def directory():
     settings = module(ROOT / ".conclave/local_settings.py").read_local_settings(ROOT)
-    value = settings.get("paths", {}).get("metrics")
+    paths = settings.get("paths", {})
+    if not isinstance(paths, dict):
+        raise ValueError("invalid paths configuration")
+    value = paths.get("metrics")
     if not isinstance(value, str) or not value.strip():
         raise ValueError("configure paths.metrics outside the repository")
-    return Path(value).expanduser()
+    try:
+        return Path(value).expanduser()
+    except RuntimeError as exc:
+        raise ValueError("cannot expand paths.metrics") from exc
 
 
 @contextmanager
@@ -145,17 +157,21 @@ def filename(data):
 
 
 def publish(folder, data):
-    path = folder / filename(data)
     with locked(folder) as fd:
-        if not os.path.lexists(path):
-            tmp = os.open(folder, os.O_TMPFILE | os.O_RDWR, 0o600)
-            with os.fdopen(tmp, "wb") as stream:
-                stream.write(data)
-                stream.flush()
-                os.fsync(tmp)
-                os.link(f"/proc/self/fd/{tmp}", path.name, dst_dir_fd=fd, follow_symlinks=True)
-        os.fsync(fd)
-        verify(path, data)
+        return publish_locked(folder, fd, data)
+
+
+def publish_locked(folder, fd, data):
+    path = folder / filename(data)
+    if not os.path.lexists(path):
+        tmp = os.open(folder, os.O_TMPFILE | os.O_RDWR, 0o600)
+        with os.fdopen(tmp, "wb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(tmp)
+            os.link(f"/proc/self/fd/{tmp}", path.name, dst_dir_fd=fd, follow_symlinks=True)
+    os.fsync(fd)
+    verify(path, data)
     return path
 
 
@@ -205,12 +221,15 @@ MATH_FIELDS = (
 def slots_for(slug, name):
     if slug == "sulfur-symbol":
         with (ROOT / "families/sulfur-symbol/source/symbol-slots.csv").open(newline="") as stream:
-            return {int(row["code"], 16) for row in csv.DictReader(stream)}
+            # Adobe Symbol adds a Euro at A0. Windows Symbol has no such slot.
+            return {int(row["code"], 16) for row in csv.DictReader(stream)} - {0xA0}
     if slug in {"tungsten-dings", "rhodium-web"}:
         stem = {"TungstenDings": "wingdings", "TungstenDings2": "wingdings2",
                 "TungstenDings3": "wingdings3", "RhodiumWeb": "webdings"}[name.split("-")[0]]
         text = (ROOT / "families/tungsten-dings/source/data" / (stem + ".txt")).read_text()
-        return {int(pair.split()[0], 16) for pair in text.replace("\n", "|").split("|") if pair.strip()}
+        overrides = json.loads((ROOT / "families/tungsten-dings/source/data/overrides.json").read_text())
+        custom = {int(key, 16) for key, item in overrides.get(stem, {}).items() if "draw" in item}
+        return custom | {int(pair.split()[0], 16) for pair in text.replace("\n", "|").split("|") if pair.strip()}
     return None
 
 
@@ -273,6 +292,8 @@ def select(path, slug):
         if Path(path) != folder / filename(raw):
             raise ValueError("stale snapshot or wrong inventory")
         verify(Path(path), raw)
+        if isinstance(slug, tuple):
+            return {style: record for name in slug for style, record in data["families"][name].items()}
         return data["families"][slug]
 
 
@@ -286,8 +307,9 @@ def selected(slug):
 def main():
     try:
         folder = directory()
-        data = collect()
-        path = publish(folder, encode(data))
+        with locked(folder) as fd:
+            data = collect()
+            path = publish_locked(folder, fd, encode(data))
         count = sum(map(len, data["families"].values()))
         print(f"{len(data['families'])} families, {count} reference styles, private snapshot {path.name}")
     except (OSError, ValueError, TypeError, KeyError) as exc:

@@ -15,7 +15,8 @@ FAMILIES = re.compile(
 
 def measurements(obj):
     if isinstance(obj, dict):
-        if ("private_metrics" in obj or "widths" in obj and ("upm" in obj or "vert" in obj)
+        if ("advance_widths_outside_combining_marks" in obj or "arial_narrow_check" in obj and "hhea" in obj
+                or "private_metrics" in obj or "widths" in obj and ("upm" in obj or "vert" in obj)
                 or "slots" in obj and "upm" in obj and "ascent" in obj):
             return True
         return any(map(measurements, obj.values()))
@@ -54,11 +55,19 @@ def reference(data):
 
 
 def private(data):
+    # These older comparison reports predate the structured snapshots.
+    if re.search(rb"^(?:U\+code char  Cambria  Calcium|OpenType MATH constants, in em \(percent values as stored\))",
+                 data, re.MULTILINE):
+        return True
     if data.lstrip()[:1] in (b"{", b"[") or data.startswith((b"\xef\xbb\xbf", b"\xff\xfe", b"\xfe\xff")):
         try:
             return measurements(json.loads(data))
         except (ValueError, UnicodeError):
-            return False
+            # A truncated write can retain a recognizable measurement header.
+            keys = set(re.findall(rb'"([a-zA-Z_]+)"\s*:', data))
+            return (b"advance_widths_outside_combining_marks" in keys or {b"arial_narrow_check", b"hhea"} <= keys
+                    or b"private_metrics" in keys or {b"slots", b"upm"} <= keys
+                    or b"widths" in keys and bool({b"upm", b"vert"} & keys))
     return reference(data)
 
 

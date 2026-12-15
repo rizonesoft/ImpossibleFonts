@@ -2,11 +2,11 @@ Silicon 1.000 build, 2026-12-15, from Source Serif 4.004
 
 Silicon Roman (variable)
   added 19 composites: Ibreve U+012C ibreve U+012D Aringacute U+01FA aringacute U+01FB AEacute U+01FC aeacute U+01FD Oslashacute U+01FE oslashacute U+01FF IJ U+0132 ij U+0133 Tbar U+0166 tbar U+0167 interrobang U+203D plussuperior U+207A minussuperior U+207B equalsuperior U+207C plusinferior U+208A minusinferior U+208B equalinferior U+208C
-  line metrics: typo = hhea 757/-243/250 (line 1250/1000), win 1147/298, USE_TYPO_METRICS on
+  Applied reference line metrics
 
 Silicon Italic (variable)
   added 19 composites: Ibreve U+012C ibreve U+012D Aringacute U+01FA aringacute U+01FB AEacute U+01FC aeacute U+01FD Oslashacute U+01FE oslashacute U+01FF IJ U+0132 ij U+0133 Tbar U+0166 tbar U+0167 interrobang U+203D plussuperior U+207A minussuperior U+207B equalsuperior U+207C plusinferior U+208A minusinferior U+208B equalinferior U+208C
-  line metrics: typo = hhea 757/-243/250 (line 1250/1000), win 1147/298, USE_TYPO_METRICS on
+  Applied reference line metrics
 static Silicon Small: scaled or mirrored components drawn out as outlines (list from Bold Italic; the other styles are similar): exclamdown, glyph00493, questiondown, glyph00496, uni02BC, quotedblright, guilsinglright, guillemotright, parenright, bracketright, braceright, uni207E, glyph00567, greater, uni02BE, uni0375, Tbar, tbar, uni207A, uni207B, uni207C, uni208A, uni208B, uni208C; nested components flattened: 102 glyphs
 static Silicon Small: opsz 8.0 (Sitka Small is designed for 6.0 pt), Regular, Italic, Semibold, Semibold Italic, Bold, Bold Italic; hinted with ttfautohint
 static Silicon Text: scaled or mirrored components drawn out as outlines (list from Bold Italic; the other styles are similar): exclamdown, glyph00493, questiondown, glyph00496, uni02BC, quotedblright, guilsinglright, guillemotright, parenright, bracketright, braceright, uni207E, glyph00567, greater, uni02BE, uni0375, Tbar, tbar, uni207A, uni207B, uni207C, uni208A, uni208B, uni208C; nested components flattened: 102 glyphs

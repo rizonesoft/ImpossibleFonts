@@ -412,7 +412,7 @@ def build_style(src, metrics, out, style, log):
         log.append("  kerning: " + ', '.join(f"{k}: {v}" for k, v in sorted(kst.items())))
     R.set_vertical(f, ref)
     v = ref['vert']
-    log.append(f"  line spacing: hhea {v['hhea']}, typo {v['typo']}, win {v['win']}, USE_TYPO_METRICS off (as Cambria)")
+    log.append("  Applied reference line metrics")
     fit_tall(f, v['win'][0], log)
     # names and version
     set_name(f, 3, f"{VERSION};RZNT;{psn}")

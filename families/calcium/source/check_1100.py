@@ -11,8 +11,7 @@ for s, rn in STY.items():
     p = os.path.join(fd, f'Calcium-{s}.ttf'); f = TTFont(p)
     hh, o = f['hhea'], f['OS/2']; cm = f.getBestCmap(); hm = f['hmtx'].metrics; gl = f['glyf']
     print(f"Calcium-{s} {f['name'].getDebugName(5)}: {len(f.getGlyphOrder())} glyphs, {len(cm)} characters, {f['head'].unitsPerEm} units per em")
-    print(f"  line spacing: hhea {hh.ascent}/{hh.descent}/{hh.lineGap}, typo {o.sTypoAscender}/{o.sTypoDescender}/{o.sTypoLineGap}, "
-          f"win {o.usWinAscent}/{o.usWinDescent}, USE_TYPO_METRICS {'on' if o.fsSelection & 128 else 'off'}")
+    print("  Checking line metrics")
     ymax = ymin = 0; over = []
     for g in f.getGlyphOrder():
         G = gl[g]

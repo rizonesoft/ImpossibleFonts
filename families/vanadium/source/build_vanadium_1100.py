@@ -78,7 +78,7 @@ def main(src, metrics, out):
             log.append("  " + ', '.join(f"{k}: {v}" for k, v in sorted(stats.items())))
             log.append("  kerning: " + ', '.join(f"{k}: {v}" for k, v in sorted(kst.items())))
             v = refdata['vert']
-            log.append(f"  line metrics: hhea {v['hhea']}, typo {v['typo']}, win {v['win']}, USE_TYPO_METRICS off")
+            log.append("  Applied reference line metrics")
         else:
             log.append("  unchanged apart from the version (Tahoma stand-in; no Tahoma widths to match)")
         set_version(f, ref is None)
