@@ -25,6 +25,21 @@
       "python3",
       "tools/os_sync.py",
       "imported"
+    ],
+    "windows-host": [
+      "python3",
+      "tools/windows_host.py",
+      "windows"
+    ],
+    "office": [
+      "python3",
+      "tools/windows_host.py",
+      "word"
+    ],
+    "display-session": [
+      "python3",
+      "tools/windows_host.py",
+      "desktop"
     ]
   }
 }
