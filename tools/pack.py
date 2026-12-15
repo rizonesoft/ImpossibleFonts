@@ -15,8 +15,8 @@ import json
 import os
 import re
 import shutil
+import struct
 import sys
-import tempfile
 from pathlib import Path
 
 from fontTools.ttLib import TTCollection, TTFont
@@ -25,7 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 INSTALLED = ("fonts/ttf/*.ttf", "fonts/otc/*.ttc", "fonts/fon/*.fon")
 DESTINATION = "C:\\Impossible\\Fonts"
 REGISTRY = "impossible-os-font-substitutes.reg"
-PAIR = re.compile(r'^"([^"]+)"="([^"]+)"$', re.MULTILINE)
+PAIR = re.compile(r'"([^"]+)"="([^"]+)"')
+NOT_A_PAIR = re.compile(r"\s*(;.*)?|\[.*\]|Windows Registry Editor Version 5\.00|REGEDIT4")
 DEFAULTS = {"ui": "Selenium UI", "mono": "Tellurium Mono", "emoji": "Neon", "icons": "Iodine", "math": "Manganese Math",
             "console": "Bismuth 8x12", "cjk": {"ja": "Neodymium JP", "ko": "Neodymium KR", "zh-Hans": "Neodymium SC",
                                                "zh-Hant-TW": "Neodymium TC", "zh-Hant-HK": "Neodymium HK"}}
@@ -35,8 +36,15 @@ class PackError(ValueError):
     pass
 
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def digest(data):
+    return hashlib.sha256(data if isinstance(data, bytes) else data.read_bytes()).hexdigest()
+
+
+def plain(path):
+    """The path, when it is an ordinary file: a link would be imported as a link, not as the font it names."""
+    if path.is_symlink() or not path.is_file():
+        raise PackError(f"{path.name} is missing or not an ordinary file")
+    return path
 
 
 def face(font):
@@ -49,14 +57,58 @@ def face(font):
             "characters": len(font.getBestCmap() or {}), "embedding": os2.fsType}
 
 
+def bitmap_faces(path):
+    """The sizes in a Windows bitmap library (a 16-bit NE file whose FONT resources are FNT 2.0 or 3.0 records)."""
+    data, found = path.read_bytes(), []
+    try:
+        header = struct.unpack_from("<I", data, 0x3C)[0]
+        if data[:2] != b"MZ" or data[header:header + 2] != b"NE":
+            raise PackError(f"{path.name} is no Windows bitmap library")
+        at = header + struct.unpack_from("<H", data, header + 0x24)[0]
+        shift, at = struct.unpack_from("<H", data, at)[0], at + 2
+        while (kind := struct.unpack_from("<H", data, at)[0]):
+            count = struct.unpack_from("<H", data, at + 2)[0]
+            for number in range(count):
+                offset, _ = struct.unpack_from("<HH", data, at + 8 + 12 * number)
+                if kind != 0x8008:
+                    continue
+                offset <<= shift
+                size = struct.unpack_from("<I", data, offset + 2)[0]
+                record = data[offset:offset + size]
+                if len(record) != size:
+                    raise PackError(f"{path.name} is cut short")
+                weight, charset, width, height = struct.unpack_from("<HBHH", record, 83)
+                name = struct.unpack_from("<I", record, 105)[0]
+                family = record[name:record.index(b"\0", name)].decode("ascii")
+                found.append({"family": family, "style": "Regular", "weight": weight, "charset": charset, "cell": [width, height]})
+            at += 8 + 12 * count
+    except (struct.error, ValueError) as error:
+        if isinstance(error, PackError):
+            raise
+        raise PackError(f"{path.name} is cut short or damaged") from None
+    if not found:
+        raise PackError(f"{path.name} holds no font")
+    return found
+
+
 def faces(path):
     if path.suffix == ".fon":
-        return []  # a Windows bitmap library: Windows reads it, fontTools does not
+        return bitmap_faces(path)
     if path.suffix == ".ttc":
         with TTCollection(path, lazy=True) as collection:
-            return [face(font) for font in collection.fonts]
-    with TTFont(path, lazy=True) as font:
-        return [face(font)]
+            fonts = collection.fonts
+            variable, found = any("fvar" in font for font in fonts), [face(font) for font in fonts]
+    else:
+        with TTFont(path, lazy=True) as font:
+            variable, found = "fvar" in font, [face(font)]
+    if variable:
+        raise PackError(f"{path.name} is a variable font: only static ones are installed")
+    for item in found:
+        if not item["family"] or not item["full_name"] or not item["postscript_name"]:
+            raise PackError(f"{path.name}: a face has no family, full or PostScript name")
+        if item["embedding"]:
+            raise PackError(f"{path.name}: fsType {item['embedding']} restricts embedding")
+    return found
 
 
 def catalogue(root):
@@ -69,12 +121,23 @@ def catalogue(root):
 
 
 def substitutes(root):
-    return dict(PAIR.findall((root / "substitution" / REGISTRY).read_text(encoding="utf-8")))
+    """Every mapping of the registry file. A line that is neither one nor known furniture is refused, never skipped."""
+    found = {}
+    for number, line in enumerate(plain(root / "substitution" / REGISTRY).read_text(encoding="utf-8-sig").splitlines(), 1):
+        pair = PAIR.fullmatch(line.strip())
+        if not pair:
+            if not NOT_A_PAIR.fullmatch(line.strip()):
+                raise PackError(f"{REGISTRY} line {number} is not a substitution: {line.strip()}")
+            continue
+        if pair[1].lower() in {name.lower() for name in found}:
+            raise PackError(f"{REGISTRY} line {number} replaces {pair[1]} a second time")
+        found[pair[1]] = pair[2]
+    return found
 
 
-def build(root, out):
-    """Write the whole folder into the empty folder `out`, and refuse a pack that breaks a rule."""
-    fonts, families, used, names = [], [], {}, set()
+def plan(root):
+    """What system/ must hold: the manifest, and each path with its source file or its bytes."""
+    fonts, families, holds, used, names = [], [], {}, {}, set()
     for family in catalogue(root):
         home = root / "families" / family["slug"]
         files = sorted(path for pattern in INSTALLED for path in home.glob(pattern))
@@ -83,26 +146,17 @@ def build(root, out):
         if not family["licence_files"]:
             raise PackError(f"{family['slug']}: no licence file is listed")
         for licence in family["licence_files"]:
-            if not (home / licence).is_file():
-                raise PackError(f"{family['slug']}: the licence file {licence} is missing")
-            target = out / "licences" / family["slug"] / licence
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(home / licence, target)
-        for path in files:
+            holds[f"licences/{family['slug']}/{licence}"] = plain(home / licence)
+        for path in map(plain, files):
             if path.name.lower() in used:
                 raise PackError(f"{path.name} is in both {used[path.name.lower()]} and {family['slug']}: one folder holds them all")
             used[path.name.lower()] = family["slug"]
-            shutil.copyfile(path, out / path.name)
+            holds[path.name] = path
             found = faces(path)
-            for item in found:
-                if not item["family"] or not item["full_name"] or not item["postscript_name"]:
-                    raise PackError(f"{path.name}: a face has no family, full or PostScript name")
-                if item["embedding"]:
-                    raise PackError(f"{path.name}: fsType {item['embedding']} restricts embedding")
-                names |= {item["family"], item["gdi_family"], item["full_name"]}
+            names |= {item.get(key) for item in found for key in ("family", "gdi_family", "full_name")}
             fonts.append({"file": path.name, "slug": family["slug"], "bytes": path.stat().st_size, "sha256": digest(path), "faces": found})
         families.append({key: family[key] for key in ("slug", "name", "role", "replaces", "version", "licence")})
-    postscript = [item["postscript_name"] for font in fonts for item in font["faces"]]
+    postscript = [item["postscript_name"] for font in fonts for item in font["faces"] if "postscript_name" in item]
     twice = sorted({name for name in postscript if postscript.count(name) > 1})
     if twice:
         raise PackError(f"PostScript names used twice: {', '.join(twice)}")
@@ -113,35 +167,52 @@ def build(root, out):
     absent = sorted(what for what, name in wanted.items() if name not in names)
     if absent:
         raise PackError("no installed font has that name: " + "; ".join(absent))
-    shutil.copyfile(root / "substitution" / REGISTRY, out / REGISTRY)
-    manifest = {"schema": 1, "destination": DESTINATION, "defaults": DEFAULTS, "families": families, "fonts": sorted(fonts, key=lambda font: font["file"]),
-                "substitutes": dict(sorted(mapped.items()))}
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    return manifest
+    holds[REGISTRY] = plain(root / "substitution" / REGISTRY)
+    manifest = {"schema": 1, "destination": DESTINATION, "defaults": DEFAULTS, "families": families,
+                "fonts": sorted(fonts, key=lambda font: font["file"]), "substitutes": dict(sorted(mapped.items()))}
+    holds["manifest.json"] = (json.dumps(manifest, indent=1, ensure_ascii=False) + "\n").encode()
+    return manifest, holds
 
 
 def listing(folder):
-    return {path.relative_to(folder).as_posix(): digest(path) for path in folder.rglob("*") if path.is_file()} if folder.is_dir() else {}
+    """Every path under the folder: its hash, or None for anything that is not an ordinary file."""
+    return {path.relative_to(folder).as_posix(): None if path.is_symlink() else digest(path)
+            for path in folder.rglob("*") if path.is_symlink() or not path.is_dir()}
+
+
+def replace(root, holds):
+    """Put the new folder in place. The old one stays in build/ until the new one stands, and comes back if it cannot."""
+    work, system = root / "build/pack", root / "system"
+    fresh, retired = work / "new", work / "old"
+    if retired.exists() and not system.exists():
+        os.replace(retired, system)  # an earlier run was stopped between the two renames
+    shutil.rmtree(work, ignore_errors=True)
+    for name, source in holds.items():
+        target = fresh / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(source if isinstance(source, bytes) else source.read_bytes())
+    if system.exists():
+        os.replace(system, retired)
+    try:
+        os.replace(fresh, system)
+    except OSError:
+        if retired.exists():
+            os.replace(retired, system)
+        raise
+    shutil.rmtree(work, ignore_errors=True)
 
 
 def main(arguments=None, root=ROOT):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("build", "check"))
     command = parser.parse_args(arguments).command
-    system = root / "system"
-    with tempfile.TemporaryDirectory(prefix=".system-", dir=root) as scratch:
-        fresh = Path(scratch) / "system"
-        fresh.mkdir()
-        manifest = build(root, fresh)
-        new, old = listing(fresh), listing(system)
-        changed = sorted(name for name in new.keys() | old.keys() if new.get(name) != old.get(name))
-        if command == "check" and changed:
-            raise PackError(f"system/ is not what its sources build ({len(changed)} files, first {changed[0]}): run python3 tools/pack.py build")
-        if changed:
-            retired = Path(scratch) / "old"
-            if system.exists():
-                os.replace(system, retired)
-            os.replace(fresh, system)
+    manifest, holds = plan(root)
+    new, old = {name: digest(source) for name, source in holds.items()}, listing(root / "system")
+    changed = sorted(name for name in new.keys() | old.keys() if name not in old or old[name] != new.get(name))
+    if command == "check" and changed:
+        raise PackError(f"system/ is not what its sources build ({len(changed)} files, first {changed[0]}): run python3 tools/pack.py build")
+    if changed:
+        replace(root, holds)
     size = sum(font["bytes"] for font in manifest["fonts"])
     print(f"{len(manifest['families'])} families, {len(manifest['fonts'])} files, {sum(len(font['faces']) for font in manifest['fonts'])} faces, "
           f"{size / 1e6:.1f} MB, {len(manifest['substitutes'])} substitutes" + (f"; {len(changed)} files written" if changed else "; current"))

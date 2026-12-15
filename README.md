@@ -34,7 +34,7 @@ The 35 system font families of [Impossible OS](https://github.com/rizonesoft/imp
 | [Selenium UI](families/selenium-ui/docs/README.md) | Segoe UI | Selawik | OFL-1.1 |
 | [Iodine](families/iodine/docs/README.md) | Segoe Fluent Icons, Segoe MDL2 Assets | Fluent UI System Icons | MIT |
 | [Neon](families/neon/docs/README.md) | Segoe UI Emoji | Noto Color Emoji | OFL-1.1 |
-| [Neodymium](families/neodymium/docs/README.md) | Microsoft YaHei, DengXian, JhengHei, Meiryo and more | Noto Sans CJK | OFL-1.1 |
+| [Neodymium](families/neodymium/docs/README.md) | Microsoft YaHei and others | Noto Sans CJK | OFL-1.1 |
 | [Molybdenum](families/molybdenum/docs/README.md) | Marlett | None (all new drawings) | OFL-1.1 |
 | [Bismuth](families/bismuth/docs/README.md) | Terminal (bitmap) | Terminus and X11 misc-fixed | OFL-1.1 |
 
@@ -45,7 +45,7 @@ The 35 system font families of [Impossible OS](https://github.com/rizonesoft/imp
 | [Argon](families/argon/docs/README.md) | Arial, Helvetica | Arimo | OFL-1.1 |
 | [Titanium](families/titanium/docs/README.md) | Times New Roman, Times | Tinos | OFL-1.1 |
 | [Cobalt Mono](families/cobalt-mono/docs/README.md) | Courier New, Courier | Cousine | OFL-1.1 |
-| [Tellurium Mono](families/tellurium-mono/docs/README.md) | Terminal fallback, console, default monospace | Cascadia Code | OFL-1.1 |
+| [Tellurium Mono](families/tellurium-mono/docs/README.md) | Terminal fallback and others | Cascadia Code | OFL-1.1 |
 | [Carbon](families/carbon/docs/README.md) | Calibri | Carlito | OFL-1.1 |
 | [Calcium](families/calcium/docs/README.md) | Cambria | Caladea | OFL-1.1 |
 | [Germanium](families/germanium/docs/README.md) | Georgia | Gelasio | OFL-1.1 |
@@ -53,7 +53,7 @@ The 35 system font families of [Impossible OS](https://github.com/rizonesoft/imp
 | [Indium](families/indium/docs/README.md) | Inter (and the default sans-serif) | Inter | OFL-1.1 |
 | [Nickel Mono](families/nickel-mono/docs/README.md) | Consolas | Inconsolata | OFL-1.1 |
 | [Argon Narrow](families/argon-narrow/docs/README.md) | Arial Narrow | Liberation Sans Narrow | GPL-2.0-with-font-exception |
-| [Platinum](families/platinum/docs/README.md) | Palatino Linotype, Palatino, Book Antiqua | TeX Gyre Pagella | LPPL-1.3c |
+| [Platinum](families/platinum/docs/README.md) | Palatino Linotype and others | TeX Gyre Pagella | LPPL-1.3c |
 | [Gold](families/gold/docs/README.md) | Garamond | EB Garamond | OFL-1.1 |
 | [Cesium](families/cesium/docs/README.md) | Century Gothic | TeX Gyre Adventor | LPPL-1.3c |
 | [Copper](families/copper/docs/README.md) | Comic Sans MS, Comic Sans | Comic Neue | OFL-1.1 |
@@ -66,14 +66,14 @@ The 35 system font families of [Impossible OS](https://github.com/rizonesoft/imp
 | [Argon Rounded](families/argon-rounded/docs/README.md) | Arial Rounded MT Bold | Argon 1.100 | OFL-1.1 |
 | [Boron](families/boron/docs/README.md) | Bookman Old Style | TeX Gyre Bonum | LPPL-1.3c |
 | [Cerium](families/cerium/docs/README.md) | Century Schoolbook | TeX Gyre Schola | LPPL-1.3c |
-| [Silicon](families/silicon/docs/README.md) | Sitka (Small, Text, Subheading, Heading and more | Source Serif 4 | OFL-1.1 |
+| [Silicon](families/silicon/docs/README.md) | Sitka (Small and others | Source Serif 4 | OFL-1.1 |
 
 ### Maths and symbols
 
 | Family | Stands in for | Built from | Licence |
 | --- | --- | --- | --- |
 | [Manganese Math](families/manganese-math/docs/README.md) | Cambria Math | STIX Two Math | OFL-1.1 |
-| [Tungsten Dings](families/tungsten-dings/docs/README.md) | Wingdings, Wingdings 2, Wingdings 3 | Noto Sans Symbols 2 | OFL-1.1 |
+| [Tungsten Dings](families/tungsten-dings/docs/README.md) | Wingdings and others | Noto Sans Symbols 2 | OFL-1.1 |
 | [Rhodium Web](families/rhodium-web/docs/README.md) | Webdings | Noto Sans Symbols 2 | OFL-1.1 |
 | [Sulfur Symbol](families/sulfur-symbol/docs/README.md) | Symbol | STIX Two Math | OFL-1.1 |
 

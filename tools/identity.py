@@ -125,7 +125,7 @@ def main():
         for name, light, social in (("banner-light", True, False), ("banner-dark", False, False), ("social-preview", False, True)):
             tab = browser.new_page(viewport={"width": 1280, "height": 640 if social else 360}, device_scale_factor=1 if social else 2)
             tab.set_content(page(light, social), wait_until="networkidle")
-            if not tab.evaluate("async () => { await document.fonts.ready; return document.fonts.check(\"700 48px 'Plus Jakarta Sans'\") && [...document.fonts].every(f => f.status !== 'error') }"):
+            if not tab.evaluate("async () => { await document.fonts.ready; const f = [...document.fonts]; return ['700', '800'].every(w => f.some(x => x.family.includes('Plus Jakarta Sans') && x.weight === w && x.status === 'loaded')) && f.every(x => x.status !== 'error') }"):
                 sys.exit("identity: a font did not load, nothing to trust in that picture")
             tab.screenshot(path=str(HERE / f"{name}.png"))
             tab.close()

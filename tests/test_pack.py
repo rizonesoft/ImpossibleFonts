@@ -1,10 +1,12 @@
 """The pack's rules, on two small real families in a scratch copy."""
 import json
+import os
 import shutil
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from fontTools.ttLib import TTFont
 
@@ -69,7 +71,49 @@ class Pack(unittest.TestCase):
 
     def test_a_missing_licence_is_refused(self):
         (self.root / "families/molybdenum/OFL.txt").unlink()
-        self.refused("licence file OFL.txt is missing")
+        self.refused("OFL.txt is missing")
+
+    def test_a_link_is_not_a_font(self):
+        self.run_pack("build")
+        font = next((self.root / "system").glob("*.ttf"))
+        font.unlink()
+        font.symlink_to(next((self.root / "families").rglob(font.name)))
+        self.refused("is not what its sources build", "check")
+
+    def test_a_failed_build_keeps_the_old_pack(self):
+        self.run_pack("build")
+        before = pack.listing(self.root / "system")
+        self.edit("molybdenum", lambda font: setattr(font["head"], "fontRevision", 9.0))
+        real = os.replace
+
+        def full_disk(source, target):
+            if Path(source).name == "new":
+                raise OSError("no space left")
+            real(source, target)
+        with mock.patch.object(pack.os, "replace", full_disk), self.assertRaises(OSError):
+            self.run_pack("build")
+        self.assertEqual(pack.listing(self.root / "system"), before)
+
+    def test_a_variable_font_is_refused(self):
+        variable = next((ROOT / "families/nickel-mono/fonts/variable").glob("*.ttf"))
+        shutil.copyfile(variable, self.root / "families/molybdenum/fonts/ttf/Variable.ttf")
+        self.refused("is a variable font")
+
+    def test_a_substitution_is_never_skipped(self):
+        for text, words in (('"Symbol" = "Sulfur Symbol"', "is not a substitution"), ('"Symbol"="Sulfur Symbol"\n"SYMBOL"="Sulfur Symbol"', "a second time")):
+            self.registry.write_text(text, encoding="utf-8")
+            self.refused(words)
+
+    def test_the_bitmap_library_is_read(self):
+        library = ROOT / "families/bismuth/fonts/fon/Bismuth.fon"
+        found = pack.bitmap_faces(library)
+        self.assertEqual({face["family"] for face in found}, {"Bismuth"})
+        self.assertEqual(sorted(tuple(face["cell"]) for face in found),
+                         [(4, 6), (5, 12), (6, 8), (7, 12), (8, 8), (8, 12), (10, 18), (12, 16), (16, 8), (16, 12)])
+        short = self.root / "Short.fon"
+        short.write_bytes(library.read_bytes()[:-2000])
+        with self.assertRaisesRegex(pack.PackError, "cut short"):
+            pack.bitmap_faces(short)
 
     def test_an_unlisted_family_is_refused(self):
         (self.root / "families/unobtainium").mkdir()

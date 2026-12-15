@@ -57,8 +57,20 @@ class Sync(unittest.TestCase):
     def test_an_edited_copy_is_drift(self):
         self.assertEqual(self.state(self.pinned(self.first), "edited in the OS"), "drift")
 
-    def test_an_unknown_pin_is_drift(self):
-        self.assertEqual(self.state(self.pinned("0" * 40)), "drift")
+    def test_a_pin_that_is_no_commit_of_main_is_drift(self):
+        subprocess.run(["git", "-C", str(self.fonts), "checkout", "-q", "-b", "side"], check=True)
+        side = self.commit(self.fonts, {"other": "x"})
+        for pin in ("0" * 40, "HEAD", "main", self.first[:12], side):
+            self.assertEqual(self.state(self.pinned(pin)), "drift", pin)
+
+    def test_a_copy_that_lost_its_pin_is_drift(self):
+        self.commit(self.os, {f"{COPY}/{os_sync.MARK}": "x"})
+        self.assertEqual(self.state({}), "drift")
+        self.assertEqual(self.state(self.pinned(None)), "drift")
+
+    def test_exit_codes(self):
+        for state, wrong, missing in (("not-registered", 0, 1), ("not-imported", 0, 1), ("current", 0, 0), ("behind", 0, 0), ("drift", 1, 1)):
+            self.assertEqual((os_sync.verdict(state), os_sync.verdict(state, imported=True)), (wrong, missing), state)
 
 
 if __name__ == "__main__":

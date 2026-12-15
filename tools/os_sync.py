@@ -13,7 +13,7 @@ of the folder it copied. Both sides are read from committed main branches, never
     not-imported     registered, nothing copied yet
     current          the copy is system/ of this main, byte for byte
     behind           the copy is an older system/ of this repository       corrected by a release: the OS moves its pin
-    drift            the copy is not what its pin says                     corrected in the OS by pulling the pin again
+    drift            the copy is not what its pin says, or has no pin                  corrected in the OS by pulling the pin again
 """
 import argparse
 import json
@@ -24,6 +24,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+MARK = "impossible-os-font-substitutes.reg"  # only a copy of system/ holds this file
 SOURCE = "impossible-fonts"
 OS_REMOTE = "https://github.com/rizonesoft/impossible-os.git"
 
@@ -45,20 +46,33 @@ def compare(fonts, main, system, os_main):
     if raw is None:
         raise SyncError("the OS has no readable todo/imports.json")
     source = json.loads(raw).get("sources", {}).get(SOURCE)
+    if source is None or not source.get("commit"):
+        left = [name for name in git(system, "ls-tree", "-r", "--name-only", os_main).splitlines() if name.rsplit("/", 1)[-1] == MARK]
+        if left:
+            return "drift", f"{left[0].rpartition('/')[0]} holds a copy of the pack that no pin names"
     if source is None:
         return "not-registered", f"Impossible OS has no {SOURCE} source in todo/imports.json yet"
     pin = source.get("commit")
     if not pin:
         return "not-imported", f"registered at {source.get('path')}, nothing imported yet"
+    if not re.fullmatch(r"[0-9a-f]{40}", pin):
+        return "drift", f"the pin {pin!r} is not a full commit id, so it can come to mean another pack"
+    if git(fonts, "merge-base", "--is-ancestor", pin, main, check=False) is None:
+        return "drift", f"the pin {pin[:12]} is not on the main branch of this repository"
     pinned = git(fonts, "rev-parse", "--verify", "--quiet", f"{pin}:system", check=False)
     if pinned is None:
-        return "drift", f"the pin {pin[:12]} is no commit of this repository with a system/ folder"
+        return "drift", f"the pin {pin[:12]} has no system/ folder"
     copied = git(system, "rev-parse", "--verify", "--quiet", f"{os_main}:{source['path']}", check=False)
     if copied != pinned:
         return "drift", f"{source['path']} is tree {str(copied)[:12]}, its pin {pin[:12]} holds {pinned[:12]}"
     if pinned == git(fonts, "rev-parse", f"{main}:system"):
         return "current", f"the OS holds this pack ({pinned[:12]})"
     return "behind", f"the OS holds the pack of {pin[:12]}; main has a newer one"
+
+
+def verdict(state, imported=False):
+    """The exit code: `imported` asks whether a sound copy is there, `status` only whether something is wrong."""
+    return int(state not in ("current", "behind")) if imported else int(state == "drift")
 
 
 def status(imported=False):
@@ -68,24 +82,29 @@ def status(imported=False):
         git(scratch, "clone", "--quiet", "--bare", "--depth", "1", "--filter=blob:none", "--branch", "main", OS_REMOTE, "os.git")
         state, sentence = compare(ROOT, "origin/main", Path(scratch) / "os.git", "HEAD")
     print(f"{state}: {sentence}")
-    return int(state in ("not-registered", "not-imported") if imported else state == "drift")
+    return verdict(state, imported)
 
 
 def release(version, changes):
     if not re.fullmatch(r"\d+\.\d{3}", version) or not changes.strip() or "\n" in changes:
         raise SyncError("expected a version such as 2.001 and one line saying what changed")
-    if git(ROOT, "status", "--porcelain"):
-        raise SyncError("commit or remove the local changes first: a release is a commit")
+    commit = git(ROOT, "rev-parse", "HEAD")
+
+    def still():
+        if git(ROOT, "status", "--porcelain") or git(ROOT, "rev-parse", "HEAD") != commit:
+            raise SyncError("the checkout has local changes or has moved: a release is one checked commit")
+    still()
     subprocess.run([sys.executable, str(ROOT / "tools/pack.py"), "check"], check=True, cwd=ROOT)
+    still()
     git(ROOT, "fetch", "--quiet", "origin", "main")
-    commit, tag = git(ROOT, "rev-parse", "HEAD"), f"v{version}"
+    tag = f"v{version}"
     if commit != git(ROOT, "rev-parse", "origin/main"):
         raise SyncError("HEAD is not origin/main: push it, or check out main")
     existing = git(ROOT, "rev-parse", "--verify", "--quiet", f"refs/tags/{tag}^{{commit}}", check=False)
     if existing and existing != commit:
         raise SyncError(f"{tag} already names {existing[:12]}: a published tag never moves")
     if not existing:
-        git(ROOT, "tag", "-a", tag, "-m", f"Impossible Fonts {version}: {changes}")
+        git(ROOT, "tag", "-a", tag, "-m", f"Impossible Fonts {version}: {changes}", commit)
     git(ROOT, "push", "--quiet", "origin", f"refs/tags/{tag}")
     tree = git(ROOT, "rev-parse", f"{commit}:system")
     body = f"{tag}\ncommit {commit}\nsystem/ tree {tree}\n{changes}\n"

@@ -12,8 +12,8 @@ Impossible OS ships 35 font families from this repository, finds them through on
 | --- | --- | --- | --- |
 | The fonts and their facts | Shipped files | `system/` and its `manifest.json` | Impossible Fonts |
 | Where they live | `C:\Windows\Fonts` | `C:\Impossible\Fonts` | OS image build |
-| What is installed | `HKLM\...\CurrentVersion\Fonts`, `HKCU` for one user | The same two keys | OS font catalog |
-| What replaces a missing font | `HKLM\...\CurrentVersion\FontSubstitutes` | The same key, filled from the pack | OS font catalog |
+| What is installed | `CurrentVersion\Fonts` in `HKLM`, and `HKCU` for one user | The same keys | OS font catalog |
+| What replaces a missing font | `CurrentVersion\FontSubstitutes` | The same key, from the pack | OS font catalog |
 | Finding and loading | GDI, DirectWrite | One catalog under both | `08-graphics-ui/TODO-02` |
 | The Fonts folder | Explorer's view of the folder | File Manager's view of the folder | `09-desktop-shell/TODO-09` |
 | Looking at one file | `fontview.exe` | A small viewer opened by double-click | `11-apps/TODO-13` |
@@ -32,9 +32,9 @@ Impossible OS ships 35 font families from this repository, finds them through on
 | Action | Where | What happens |
 | --- | --- | --- |
 | Browse | Fonts folder | One tile per family with a live sample; open it to see its styles |
-| Preview | Double-click a font file | The viewer: names, version, licence, a waterfall of sizes, Install |
-| Install for me | Viewer, or right-click, Install | Copies to the user's own font folder and writes `HKCU`; no administrator |
-| Install for everyone | Right-click, Install for all users | Asks for elevation, copies to `C:\Impossible\Fonts`, writes `HKLM` |
+| Preview | Double-click a font file | The viewer: names, licence, sizes, Install |
+| Install for me | Viewer, or right-click, Install | Copies to the user's font folder, writes `HKCU`; no elevation |
+| Install for everyone | Right-click, for all users | Elevates, copies to `C:\Impossible\Fonts`, writes `HKLM` |
 | Install by dropping | Drag files onto the folder or the Settings page | The same as Install |
 | Delete | Fonts folder | Removes file and registry value; a system font is refused with the reason |
 | Hide and Show | Fonts folder | Hidden fonts leave the font lists of programs and still draw |
@@ -45,7 +45,7 @@ Every change sends `WM_FONTCHANGE`, so open programs update without a restart. A
 
 ## Which fonts may not be removed?
 
-The families the system itself draws with: Selenium UI, Tellurium Mono, Neon, Iodine, Neodymium and Bismuth. **Restore default font settings** brings back every file and registry value of the pack.
+The families the system itself draws with: Selenium UI, Tellurium Mono, Neon, Iodine, Neodymium and Bismuth. **Restore default font settings** brings back every file and registry value of the pack. The bytes come from the other system slot, or from the recovery image when that one is damaged too, and each is checked against the hash in the manifest before it is used.
 
 ## How are untrusted fonts kept from doing harm?
 
@@ -61,7 +61,7 @@ Measured on 2026-12-15 from the two sets of files:
 
 Selenium UI is width matched to Segoe UI, which is the OS's own target in `08-graphics-ui/TODO-02` section 1, so the new numbers are the wanted ones. The boot splash and crash screen draw from pictures made of Selawik at build time; those are made again.
 
-Tellurium Mono replaces Cascadia Code, its own base. Iodine does not replace the Fluent icon fonts yet: it covers Segoe's code points, and the OS asks for Fluent's.
+Tellurium Mono replaces Cascadia Code, its own base. Iodine does not replace the Fluent icon fonts yet: it answers to Segoe Fluent Icons, by Segoe's code points, while the OS draws from Fluent System Icons, another Microsoft font with its own code points.
 
 ## What is Bismuth for?
 
@@ -72,7 +72,7 @@ Bismuth is the bitmap font: ten pixel cells and all 256 characters of code page 
 The folder's git tree id is its identity, as it is for every import of the OS.
 
 - **Forward:** `tools/os_sync.py release` checks, tags and announces a pack. The OS moves its pin in one commit.
-- **Drift:** the OS refuses a commit whose copy differs from its pin, and a check here compares both main branches daily. The fix is to pull the pin again.
+- **Drift:** the OS refuses a commit whose copy differs from its pin, and a check here compares both main branches daily. A copy without a pin, or a pin that is no full commit id on main, counts as drift. The fix is to pull the pin again.
 - **Back:** a change the OS wants is proposed here as a pull request, built from source, released, and then imported.
 
 ## What did we decide against?

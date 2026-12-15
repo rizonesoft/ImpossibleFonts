@@ -181,7 +181,7 @@ case "${1:-}" in
       # project's helio identity).
       SID=$(T new-session -d -P -F '#{session_id}' -s "$SESSION" -x 200 -y 50 -c "$ROOT" \
         -e RUN_ENGINE=codex -e "CODEX_RUNNER_ROOT=$ROOT" -e "CODEX_RUNNER_SESSION=$SESSION" \
-        -e HELIO_AS=impossible/apps -e "HELIO_SESSION=$SESSION" \
+        -e HELIO_AS=impossible/fonts -e "HELIO_SESSION=$SESSION" \
         "unset HELIO_STORE; exec codex --no-daemon 'Read $BRIEF and work as it says.'" 9>&-) || exit 1
       exec 9>&-
       [[ $SID =~ ^\$[0-9]+$ ]] || { echo "tmux returned no session id" >&2; exit 1; }

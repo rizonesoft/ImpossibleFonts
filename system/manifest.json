@@ -924,7 +924,108 @@
    "slug": "bismuth",
    "bytes": 55872,
    "sha256": "67707b9ac4b9a4bf87f74c45cee19b9ea554d1c4cd3cfc3a9e4f40acdf87f41f",
-   "faces": []
+   "faces": [
+    {
+     "family": "Bismuth",
+     "style": "Regular",
+     "weight": 400,
+     "charset": 255,
+     "cell": [
+      4,
+      6
+     ]
+    },
+    {
+     "family": "Bismuth",
+     "style": "Regular",
+     "weight": 400,
+     "charset": 255,
+     "cell": [
+      6,
+      8
+     ]
+    },
+    {
+     "family": "Bismuth",
+     "style": "Regular",
+     "weight": 400,
+     "charset": 255,
+     "cell": [
+      8,
+      8
+     ]
+    },
+    {
+     "family": "Bismuth",
+     "style": "Regular",
+     "weight": 400,
+     "charset": 255,
+     "cell": [
+      16,
+      8
+     ]
+    },
+    {
+     "family": "Bismuth",
+     "style": "Regular",
+     "weight": 400,
+     "charset": 255,
+     "cell": [
+      5,
+      12
+     ]
+    },
+    {
+     "family": "Bismuth",
+     "style": "Regular",
+     "weight": 400,
+     "charset": 255,
+     "cell": [
+      7,
+      12
+     ]
+    },
+    {
+     "family": "Bismuth",
+     "style": "Regular",
+     "weight": 400,
+     "charset": 255,
+     "cell": [
+      8,
+      12
+     ]
+    },
+    {
+     "family": "Bismuth",
+     "style": "Regular",
+     "weight": 400,
+     "charset": 255,
+     "cell": [
+      16,
+      12
+     ]
+    },
+    {
+     "family": "Bismuth",
+     "style": "Regular",
+     "weight": 400,
+     "charset": 255,
+     "cell": [
+      12,
+      16
+     ]
+    },
+    {
+     "family": "Bismuth",
+     "style": "Regular",
+     "weight": 400,
+     "charset": 255,
+     "cell": [
+      10,
+      18
+     ]
+    }
+   ]
   },
   {
    "file": "Bismuth10x18-Regular.ttf",
