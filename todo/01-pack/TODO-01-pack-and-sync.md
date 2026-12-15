@@ -161,6 +161,10 @@ Each file gets a unique registry value. Each face gets an independently unique v
 
 The OS owns its missing links under D00 T10 section 34 of its own plan. The first request was 1797363053056270-adde98 on 2026-12-15 at 19:30:53 UTC. Follow up only if still missing after 2026-12-22 at 19:30:53 UTC. Keep the live checkpoint open until the links are present.
 
+**Corrected 2026-12-15:** Accept an active HTML anchor with text or image and only `https://fonts.impossibleos.co` with optional trailing slash, ignoring scheme and host case. Exclude comments, hidden and inert subtrees. A GitHub repository link alone does not count. The OS plan names repository links in its README, so explicitly request the Fonts site alongside any repository link if still missing at follow-up.
+
+Use a 15-second deadline and 4 MiB maximum per response. Exit 2 takes precedence over 1, retaining every confirmed omission. Test all six independent removals and combined removals, invalid URLs and markup, incorrect and absent Brand redirects, OS template substitution, rendered README and immutable commit selection, timeouts, oversized and interrupted bodies, mixed failure and retry. After the deadline recheck live. Record a successful new Heliograph message ID with each still missing file and insertion line. Never remind for restored links. Unreadable sources or failed delivery remain pending.
+
 **Build order:**
 
 1. Read the three sites. Done when: each state is recorded.
