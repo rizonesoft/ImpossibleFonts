@@ -14,7 +14,7 @@ Sections: 16 | Checklist items: 92
 | ------ | ---------- | --------------------------------------------------------- | -------------------- | ----- |
 | [x]    | D01 T01 §1 | Rebuild command and pinned bases                          | none                 | 8     |
 | [ ]    | D01 T01 §2 | First release taken by Impossible OS                      | impossible-os-import | 5     |
-| [ ]    | D01 T01 §3 | Registry facts in the manifest                            | none                 | 6     |
+| [x]    | D01 T01 §3 | Registry facts in the manifest                            | none                 | 6     |
 | [ ]    | D01 T01 §4 | Links between the four sites                              | none                 | 5     |
 | [ ]    | D01 T01 §5 | Coverage and fallback order in the manifest               | none                 | 6     |
 | [ ]    | D01 T02 §1 | Families that need no measurements                        | none                 | 5     |
@@ -57,6 +57,6 @@ Sections: 21 | Checklist items: 118
 | [ ]    | D02 T02 §11 | Greek and Cyrillic in the display families      | none                          | 6     |
 | [ ]    | D02 T02 §12 | Every remaining open point answered             | none                          | 6     |
 
-Progress: 1/37 verified sections, 1 withdrawn, 7 ready to run now.
+Progress: 2/37 verified sections, 1 withdrawn, 8 ready to run now.
 
-Checklist: 13/210 items completed (includes Commit items).
+Checklist: 14/210 items completed (includes Commit items).

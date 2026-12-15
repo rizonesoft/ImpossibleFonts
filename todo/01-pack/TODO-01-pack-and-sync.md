@@ -32,7 +32,7 @@ title: "TODO-01 -- Pack and Sync"
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Rebuild command and pinned bases | -- | [x] |
 | 2 | §2 | First release taken by Impossible OS | -- | [ ] |
-| 3 | §3 | Registry facts in the manifest | -- | [ ] |
+| 3 | §3 | Registry facts in the manifest | -- | [x] |
 | 4 | §4 | Links between the four sites | -- | [ ] |
 | 5 | §5 | Coverage and fallback order in the manifest | §3 | [ ] |
 
@@ -138,9 +138,12 @@ Each file gets a unique registry value. Each face gets an independently unique v
 - [x] Write the line metrics of each face: ascent, descent, line gap and units per em. Done when: they equal what `TTFont` reads. Cheaper substitute: leaving them to the OS.
 - [x] Mark Selenium UI, Tellurium Mono, Neon, Iodine, Neodymium and Bismuth as `protected` in `pack/families.json`. Done when: a test names the six of the design document. Cheaper substitute: a list in the OS.
 - [x] Describe every field in `docs/manifest.md` and raise `schema` when an existing one changes its meaning. Done when: a test fails for a field without a row. Cheaper substitute: comments in the code.
-- [ ] Commit: `pack: the manifest answers what the OS registry asks`
+- [x] Commit: `pack: the manifest answers what the OS registry asks`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exits 0, and the new test fails when its production change is reverted.
+
+> **Verified:** 2026-12-15 | §3 | 096aaa6f16a7ccc6f048fd4b90339c2075dcfac0
+> **Review:** `docs/reviews/d01-t01-s3.json`
 
 ## 4. Links between the four sites
 
