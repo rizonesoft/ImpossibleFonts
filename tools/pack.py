@@ -185,9 +185,13 @@ def plan(root):
                     raise PackError(f"{path.name}: expected one OEM bitmap family")
                 sizes = " ".join(f"{w}x{h}" for w, h in (item["cell"] for item in found))
                 value = f"{found[0]['family']} {sizes} (OEM 437)"
+            elif path.suffix == ".ttc":
+                # Windows Shell uses a 260-WCHAR buffer including the terminator,
+                # even for CFF collections. The OS face names remain complete.
+                joined = " & ".join(item["full_name"] for item in found) + " (TrueType)"
+                value = joined.encode("utf-16-le")[:259 * 2].decode("utf-16-le")
             else:
-                suffix = found[0]["registry_name"].rsplit(" ", 1)[1]
-                value = " & ".join(item["full_name"] for item in found) + " " + suffix
+                value = found[0]["registry_name"]
             names |= {item.get(key) for item in found for key in ("family", "gdi_family", "full_name")}
             fonts.append({"file": path.name, "slug": family["slug"], "bytes": path.stat().st_size, "sha256": digest(path), "faces": found,
                           "registry_name": register(value, file_values, "file")})

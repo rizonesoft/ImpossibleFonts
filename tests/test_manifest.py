@@ -105,9 +105,15 @@ class Manifest(unittest.TestCase):
                 self.assertEqual(face["registry_name"], label)
                 self.assertNotIn(label.casefold(), faces)
                 faces[label.casefold()] = (file, face["index"])
-            expected = (
-                " & ".join(labels) + f" ({suffix})" if labels else "Bismuth 4x6 6x8 8x8 16x8 5x12 7x12 8x12 16x12 12x16 10x18 (OEM 437)"
-            )
+            if file.endswith(".ttc"):
+                expected = (" & ".join(labels) + " (TrueType)")[:259]
+                self.assertEqual(
+                    len(expected), 233 if file == "Neodymium-Light.ttc" else 259
+                )
+            elif labels:
+                expected = label
+            else:
+                expected = "Bismuth 4x6 6x8 8x8 16x8 5x12 7x12 8x12 16x12 12x16 10x18 (OEM 437)"
             self.assertEqual(font["registry_name"], expected)
         self.assertEqual((len(values), len(faces)), (262, 308))
 

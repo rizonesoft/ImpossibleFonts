@@ -4587,7 +4587,7 @@
      "index": 14
     }
    ],
-   "registry_name": "Neodymium JP Bold & Neodymium KR Bold & Neodymium SC Bold & Neodymium TC Bold & Neodymium HK Bold & Neodymium Mono JP Bold & Neodymium Mono KR Bold & Neodymium Mono SC Bold & Neodymium Mono TC Bold & Neodymium Mono HK Bold & Neodymium UI JP Bold & Neodymium UI KR Bold & Neodymium UI SC Bold & Neodymium UI TC Bold & Neodymium UI HK Bold (OpenType)"
+   "registry_name": "Neodymium JP Bold & Neodymium KR Bold & Neodymium SC Bold & Neodymium TC Bold & Neodymium HK Bold & Neodymium Mono JP Bold & Neodymium Mono KR Bold & Neodymium Mono SC Bold & Neodymium Mono TC Bold & Neodymium Mono HK Bold & Neodymium UI JP Bold & Neodymium U"
   },
   {
    "file": "Neodymium-Light.ttc",
@@ -4776,7 +4776,7 @@
      "index": 9
     }
    ],
-   "registry_name": "Neodymium JP Light & Neodymium KR Light & Neodymium SC Light & Neodymium TC Light & Neodymium HK Light & Neodymium UI JP Light & Neodymium UI KR Light & Neodymium UI SC Light & Neodymium UI TC Light & Neodymium UI HK Light (OpenType)"
+   "registry_name": "Neodymium JP Light & Neodymium KR Light & Neodymium SC Light & Neodymium TC Light & Neodymium HK Light & Neodymium UI JP Light & Neodymium UI KR Light & Neodymium UI SC Light & Neodymium UI TC Light & Neodymium UI HK Light (TrueType)"
   },
   {
    "file": "Neodymium-Regular.ttc",
@@ -5055,7 +5055,7 @@
      "index": 14
     }
    ],
-   "registry_name": "Neodymium JP & Neodymium KR & Neodymium SC & Neodymium TC & Neodymium HK & Neodymium Mono JP & Neodymium Mono KR & Neodymium Mono SC & Neodymium Mono TC & Neodymium Mono HK & Neodymium UI JP & Neodymium UI KR & Neodymium UI SC & Neodymium UI TC & Neodymium UI HK (OpenType)"
+   "registry_name": "Neodymium JP & Neodymium KR & Neodymium SC & Neodymium TC & Neodymium HK & Neodymium Mono JP & Neodymium Mono KR & Neodymium Mono SC & Neodymium Mono TC & Neodymium Mono HK & Neodymium UI JP & Neodymium UI KR & Neodymium UI SC & Neodymium UI TC & Neodymium UI"
   },
   {
    "file": "Neon-Regular.ttf",
