@@ -110,11 +110,19 @@ The first pin proves the whole path: a release here, an import there, and equal 
 
 ## 3. Registry facts in the manifest
 
+> **Started:** 2026-12-15T20:44:45Z
+
 **Groomed 2026-12-15:** coverage and fallback moved to section 5. The OS fills its registry from `system/manifest.json`, so it must never have to open 262 files to do it.
 
 **Phase:** 1
 **Needs:** windows-host
 **Surface:** no
+
+**Threat model:** CPython 3.13 and 3.14 on Linux and WSL, one writer under the existing pack lock, trusted reviewed catalogue and local fonts, no hostile local writer. Preserve the pack's rejection of links and non-regular files. Verify Windows on an isolated GitHub-hosted Windows runner with one job per disposable profile, no shared state and no external font input.
+
+**Corrected 2026-12-15:** The design document requires a value per face and the checklist requires a name per file. Supply both. The file name for the registry joins distinct full names in collection order with ` & ` and the TrueType suffix. For bitmap resources identify each size by its cell dimensions. Use zero-based face indices, signed hhea ascent, descent and line gap, and head units per em. FNT resources instead use ascent, signed descent from cell height, external leading and units per em equal to the pixel cell height, documented as normalized pixel metrics. Keep schema 1 for additive fields.
+
+Test independently against every face in `tests/test_manifest.py`, including all bitmap sizes against the Bismuth source. Refuse case-insensitive duplicate value names, absent metrics and invalid protection flags before publishing. In `.github/workflows/pack.yml` verify ten TTFs on a disposable Windows worker through the per-user shell Install verb. Read HKCU before and after, reject pre-existing entries and mismatched file bytes or names, and fail on timeout. Never install into the operator profile. A retry gets a new disposable worker. The job must pass for the candidate.
 
 **Build order:**
 
