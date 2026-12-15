@@ -10,7 +10,7 @@ title: "TODO-02 -- Family Builds"
 
 > **Goal:** Every family can be changed and built again on this machine, and its promise about widths can be proved.
 
-> **Current state:** Measured 2026-12-16. Molybdenum rebuilt in T01 §1. The seven families below use open inputs. The private measurement inventory for sections 3 to 5 now covers 25 families including three originally assigned to section 1. The Windows references for those three are present. Argon Narrow and Bismuth have their own tooling work in section 6.
+> **Current state:** Measured 2026-12-16. Molybdenum rebuilt in T01 §1. The seven families below use open inputs. The private measurement inventory for sections 3 to 5 now covers 28 families including three originally assigned to section 1. The Windows references for those three are present. Argon Narrow and Bismuth have their own tooling work in section 6.
 
 ## Inputs
 
@@ -77,6 +77,8 @@ Build only from verified inputs. In a clean scratch run with released fonts and 
 
 ## 2. Private measurements of the replaced fonts
 
+> **Started:** 2026-12-15T23:10:59Z
+
 **Corrected 2026-12-16:** Include the three families from section 1 in the former 22. Move the measured constants from Nickel Mono and Manganese Math out of tracked scripts and documentation into the private measurement workflow. Record only the necessary individual layout measurements, never a font table. Sulfur Symbol needs Symbol line spacing without using the released output.
 
 The widths and line heights of the replaced fonts are facts read from licensed copies on this PC. They are kept outside the repository, as the licence rules of the skill ask.
@@ -85,18 +87,25 @@ The widths and line heights of the replaced fonts are facts read from licensed c
 **Needs:** windows-host
 **Surface:** no
 
+**Corrected 2026-12-16:** The earlier 25 counted Indium, which has no Windows counterpart. The 24 remaining families in sections 3 to 5 plus Argon Narrow, Cobalt Mono, Carbon and Titanium give 28. The latter three need measurements for the claims in section 7 only. Bismuth uses bitmap containers in section 6. Never read bitmap data. Record only actual reference styles, including the relevant Cambria collection face and variable reference files, and explicitly identify synthetic or unmatched styles. The live Windows probe passed. The local settings file is absent.
+
+**Threat model:** CPython 3.13 and 3.14 on WSL with local Linux storage and read-only licensed Windows inputs. Linux CI uses open fixtures. One trusted checkout writer, concurrent measurement processes using an exclusive nonblocking directory lock, no malicious concurrent filesystem mutation. Reject links, special objects, repository locations, traversal and unsafe output ownership. Treat malformed or missing inputs as errors. Protect against accidental commits of the measurement formats or Windows font files, including renamed files, not deliberate smuggling or arbitrary encodings.
+
+Use the existing local settings reader. Publish a single complete private numeric snapshot outside the repository. Use an anonymous temporary inode on Linux, sync it and link it once under a content-derived name, then sync the directory and read back. The link is the durable commit record. No partial name survives interruption and no existing file is replaced or removed. Reuse identical owned snapshots only. Return 1 naming the affected input or operation without measurements on failure. Retry under the same lock after correction. Prove contention, interrupted publication, full disk, conflicting targets and preservation of earlier snapshots. Keep measurements private until the dependent builds finish.
+
 **Build order:**
 
-1. Write `tools/measure.py`. Done when: it reads one font into the private folder.
-2. Read them all. Done when: every family that claims a match has its numbers.
+1. Inventory sources in `pack/families.json` and implement `tools/measure.py`. Done when: the restricted reader publishes all 28 families privately.
+2. Move existing private inputs out of tracked files and protect the index with `scripts/hooks/pre-commit`. Done when: private inputs are refused and clean files pass.
 
-- [ ] List in `pack/families.json` under `measured_from` which Windows file each style is compared with. Done when: each of the 25 families names its files, and a missing file is reported by name. Cheaper substitute: guessing from the family name.
-- [ ] Read advance widths, line metrics and code points with the skill's `read_metrics.py` from `tools/measure.py` into the folder `paths.metrics` of `.conclave/local.toml`. Done when: the folder is outside the repository and the tool refuses one inside it. Cheaper substitute: a folder in `build/`.
-- [ ] Refuse to read outlines, hinting, kerning or bitmaps in `tools/measure.py`. Done when: a test shows that its output holds numbers and code points only. Cheaper substitute: trusting the caller.
-- [ ] Refuse a commit that holds such a file, in `tests/test_private.py`. Done when: a planted measurement file and a planted Windows font are both refused. Cheaper substitute: a line in `.gitignore`.
+- [ ] List the 28 families and style references under `measured_from` in `pack/families.json` for sections 3 to 7. Done when: every reference resolves to its specified Windows filename and face and a missing file is reported by name. Cheaper substitute: guessing from a family name.
+- [ ] Configure `paths.metrics` in ignored `.conclave/local.toml` and use the local settings loader in `tools/measure.py` per the licence rules. Done when: the real run publishes all 28 outside the repository, refuses unsafe paths and passes the publication and recovery tests above. Cheaper substitute: a folder in build/.
+- [ ] Use the font builder's `read_metrics.py` from `tools/measure.py` for the licensed measurements. Done when: a table access test forbids outline, hint, kerning and bitmap reads, public symbol slot lists drive symbol measurements, Cambria Math uses the correct face and the output contains only numeric measurements and code points under schema keys. Cheaper substitute: inspecting output alone.
+- [ ] Migrate measured constants and records in `families/` per the Outcome and the correction above, including Nickel Mono, Manganese Math, Sulfur Symbol, Argon Narrow and both copies of slot_metrics.json. Done when: the private inputs have local replacements, tracked reports give counts only and affected consumers read private measurements or use independent open design inputs. Preserve the rebuild obligations in sections 3 to 6. Cheaper substitute: hiding tracked files.
+- [ ] Check staged content from `scripts/hooks/pre-commit` with regressions in `tests/test_private.py` per the licence rules. Done when: a planted measurement file and a Windows font are both refused by the staged check even after renaming, clean open files pass and tests never copy a Windows font into Git. Cheaper substitute: a line in .gitignore.
 - [ ] Commit: `tools: measure the replaced fonts privately`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exits 0, and the new test fails when its production change is reverted.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/measure.py` on WSL processes all 28 families. Verify private readback and a clean repeat. Run `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests`, require exit 0, and prove each new refusal with a negative test before the fix. Run pack check and confirm the installed tree is unchanged.
 
 ## 3. Sans families that match a replaced font
 
