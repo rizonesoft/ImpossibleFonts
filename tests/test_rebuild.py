@@ -5,10 +5,13 @@ import io
 import os
 import sys
 import tempfile
+import time
 import unittest
 import zipfile
 from pathlib import Path
 from unittest.mock import patch
+from urllib.error import HTTPError
+from urllib.parse import unquote
 
 from fontTools.ttLib import TTCollection, TTFont
 
@@ -36,28 +39,85 @@ class Rebuild(unittest.TestCase):
         self.assertEqual(len(recipes), 35)
         self.assertEqual(set(bases), set(recipes))
         self.assertEqual([k for k, v in bases.items() if not v], ["molybdenum"])
-        # Counts from the release inventories and family source instructions.
-        expected = {}
-        for n, names in [
-            (1, "selenium-ui nickel-mono manganese-math sulfur-symbol"),
-            (2, "argon tellurium-mono germanium gold iodine iridium silicon"),
-            (3, "neon"),
-            (5, "tungsten-dings bismuth"),
-            (6, "copper"),
-            (9, "vanadium neodymium"),
-            (18, "terbium"),
-            (19, "barium"),
-            (38, "indium"),
-            (
-                4,
-                (
-                    "titanium cobalt-mono carbon calcium argon-narrow platinum cesium rhodium-web "
-                    "thallium lutetium-mono francium argon-rounded boron cerium"
-                ),
-            ),
+        self.assertTrue(
+            all(step[:2] == ["python3", "-I"] for step in recipes["molybdenum"])
+        )
+        symbols = {
+            "NotoSansSymbols2-Regular.ttf",
+            "NotoSansSymbols[wght].ttf",
+            "NotoSansMath-Regular.ttf",
+            "NotoEmoji[wght].ttf",
+        }
+        expected = {
+            "rhodium-web": symbols,
+            "tungsten-dings": symbols | {"NotoSans[wdth,wght].ttf"},
+            "selenium-ui": {"selawik.glyphs"},
+            "neon": {"NotoEmoji[wght].ttf", "NotoColorEmoji.ttf", "Noto-COLRv1.ttf"},
+            "neodymium": {
+                "NotoSansCJK-" + s + ".ttc"
+                for s in ("Light", "Regular", "Bold", "VF.otf")
+            }
+            | {"NotoSans" + r + "-VF.otf" for r in ["HK", "JP", "KR", "SC", "TC"]},
+            "manganese-math": {"STIXTwoMath-Regular.ttf"},
+            "sulfur-symbol": {"STIXTwoMath_400Regular.ttf"},
+            "iodine": {"FluentSystemIcons-Regular.ttf", "FluentSystemIcons-Filled.ttf"},
+            "indium": {"InterVariable.ttf", "InterVariable-Italic.ttf"}
+            | {
+                f"{family}-{style}.ttf"
+                for family in ("Inter", "InterDisplay")
+                for weight in [
+                    "Thin",
+                    "ExtraLight",
+                    "Light",
+                    "Regular",
+                    "Medium",
+                    "SemiBold",
+                    "Bold",
+                    "ExtraBold",
+                    "Black",
+                ]
+                for style in (
+                    weight,
+                    "Italic" if weight == "Regular" else weight + "Italic",
+                )
+            },
+            "vanadium": {
+                family + style + ".ttf"
+                for family in ("DejaVuSans", "DejaVuSansCondensed")
+                for style in ("", "-Bold", "-Oblique", "-BoldOblique")
+            }
+            | {"DejaVuSans-ExtraLight.ttf"},
+        }
+        for key, family in [
+            ("argon", "Arimo"),
+            ("tellurium-mono", "CascadiaCode"),
+            ("germanium", "Gelasio"),
         ]:
-            expected.update(dict.fromkeys(names.split(), n))
-        self.assertEqual({k: len(v) for k, v in bases.items() if v}, expected)
+            expected[key] = {family + s + "[wght].ttf" for s in ("", "-Italic")}
+        for key, family in [
+            ("titanium", "Tinos"),
+            ("carbon", "Carlito"),
+            ("calcium", "Caladea"),
+            ("cobalt-mono", "Cousine"),
+        ]:
+            expected[key] = {
+                family + "-" + s + ".ttf"
+                for s in ("Regular", "Italic", "Bold", "BoldItalic")
+            }
+        for slug, entries in bases.items():
+            local = {
+                p.name
+                for p in (ROOT / "families" / slug / "source").rglob("*")
+                if p.suffix in {".ttf", ".otf", ".bdf", ".sfd"}
+            }
+            self.assertEqual(
+                {i["name"] for i in entries}, expected.get(slug, local), slug
+            )
+            for item in entries:
+                self.assertEqual(
+                    item["name"],
+                    unquote(Path(item.get("member", item["address"])).name),
+                )
         for entries in bases.values():
             for item in entries:
                 if not item["address"].startswith("https:"):
@@ -145,6 +205,10 @@ class Rebuild(unittest.TestCase):
         f.save(b / "x.ttf")
         for x, y in [(a, b), (b, a)]:
             self.assertIn("name", str(rb.compare(x, y)))
+        g = TTFont(src, recalcTimestamp=False)
+        g.flavor = "woff"
+        g.save(b / "x.ttf")
+        self.assertIn("container", str(rb.compare(a, b)))
         (a / "x.ttf").unlink()
         (b / "x.ttf").unlink()
         (a / "bitmap.bdf").write_bytes(b"a")
@@ -173,8 +237,15 @@ time.sleep(8)"""
             rb.command([sys.executable, "-c", code], self.root, 1)
         for pid in (self.root / "ids").read_text().split():
             stat = Path("/proc", pid, "stat")
-            if stat.exists():
-                self.assertEqual(stat.read_text().split()[2], "Z")
+            for _ in range(100):
+                try:
+                    if stat.read_text().split()[2] == "Z":
+                        break
+                except FileNotFoundError:
+                    break
+                time.sleep(0.01)
+            else:
+                self.fail(f"process {pid} survived teardown")
         rb.command([sys.executable, "-c", "pass"], self.root, 3)
 
     def fixture(self):
@@ -252,3 +323,87 @@ time.sleep(8)"""
         os.mkfifo(self.root / "families/molybdenum/source/pipe")
         with self.assertRaisesRegex(ValueError, "unsafe"):
             rb.run(self.root, ["molybdenum"])
+
+    def test_redirect(self):
+        body = io.BytesIO(b"ignored")
+        redirect = HTTPError(
+            self.item["address"], 302, "redirect", {"Location": "/next"}, body
+        )
+        with (
+            patch.object(
+                rb.OPENER, "open", side_effect=[redirect, io.BytesIO(self.data)]
+            ) as opened,
+            patch.object(body, "read", side_effect=AssertionError),
+        ):
+            self.assertEqual(
+                rb.base(self.root, self.item, ROOT).read_bytes(), self.data
+            )
+            self.assertTrue(body.closed)
+            self.assertEqual(opened.call_count, 2)
+
+    def test_slow_stream_and_expansion(self):
+        with (
+            patch.object(rb.time, "monotonic", side_effect=[0, 301]),
+            self.assertRaises(TimeoutError),
+        ):
+            self.fetch(self.data)
+        stream = io.BytesIO()
+        with zipfile.ZipFile(stream, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("base.ttf", b"x" * 2000)
+        data = stream.getvalue()
+        item = self.item | {
+            "member": "base.ttf",
+            "archive_sha256": hashlib.sha256(data).hexdigest(),
+            "sha256": hashlib.sha256(b"x" * 2000).hexdigest(),
+        }
+        with (
+            patch.object(rb, "LIMIT", 1000),
+            self.assertRaisesRegex(ValueError, "size limit"),
+        ):
+            self.fetch(data, item)
+        with (
+            patch.object(rb, "verify", wraps=rb.verify) as verify,
+            rb.Archives() as opened,
+        ):
+            for _ in range(2):
+                rb.base(self.root, item, ROOT, opened).unlink()
+            self.assertEqual(
+                sum(c.args[1] == item["archive_sha256"] for c in verify.call_args_list),
+                1,
+            )
+
+    def test_second_output(self):
+        recipes = self.fixture()
+        home = self.root / "families/molybdenum/fonts"
+        (home / "variable").mkdir()
+        web = next((ROOT / "families/molybdenum/fonts/woff2").glob("*.woff2"))
+        (home / "variable/test.woff2").write_bytes(web.read_bytes())
+        with self.assertRaisesRegex(ValueError, "test.woff2: missing"):
+            rb.run(self.root, ["molybdenum"])
+        recipes["molybdenum"][0][-1] += (
+            ";Path('fonts/variable/test.woff2').write_bytes(b'bad')"
+        )
+        with self.assertRaisesRegex(ValueError, "test.woff2: invalid"):
+            rb.run(self.root, ["molybdenum"])
+
+    def test_cancellation(self):
+        # Exercise the real signal handler inside a disposable runner.
+        pid = os.fork()
+        if pid == 0:
+            try:
+                rb.command(
+                    [
+                        sys.executable,
+                        "-c",
+                        "import os,signal,time;open('child','w').write(str(os.getpid()));os.kill(os.getppid(),signal.SIGTERM);time.sleep(2)",
+                    ],
+                    self.root,
+                    4,
+                )
+            except InterruptedError:
+                os._exit(0)
+            os._exit(1)
+        self.assertEqual(os.waitpid(pid, 0)[1], 0)
+        child = int((self.root / "child").read_text())
+        with self.assertRaises(ProcessLookupError):
+            os.kill(child, 0)

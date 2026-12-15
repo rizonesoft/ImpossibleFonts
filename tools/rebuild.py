@@ -14,8 +14,11 @@ import tarfile
 import tempfile
 import time
 import zipfile
+from contextlib import ExitStack
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.error import HTTPError
+from urllib.parse import urljoin, urlsplit
+from urllib.request import HTTPRedirectHandler, build_opener
 
 from fontTools.ttLib import TTCollection, TTFont
 
@@ -155,7 +158,63 @@ def publish(stream, path, digest, name):
     return path
 
 
-def base(cache, item, root):
+class ManualRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        # urllib otherwise consumes the entire intermediate body before following.
+        return None
+
+
+OPENER = build_opener(ManualRedirect())
+
+
+def urlopen(address, timeout):
+    for _ in range(10):
+        if urlsplit(address).scheme != "https":
+            raise ValueError("expected HTTPS download")
+        try:
+            return OPENER.open(address, timeout=timeout)
+        except HTTPError as error:
+            with error:
+                if error.code not in {301, 302, 303, 307, 308} or not error.headers.get(
+                    "Location"
+                ):
+                    raise
+                address = urljoin(address, error.headers["Location"])
+    raise ValueError("too many redirects")
+
+
+class Archives(ExitStack):
+    """Hold verified archive handles for one locked family build."""
+
+    def __init__(self):
+        super().__init__()
+        self.handles = {}
+
+    def open(self, cache, item, root):
+        digest = item["archive_sha256"]
+        if digest not in self.handles:
+            source = {
+                "name": item["name"],
+                "address": item["address"],
+                "sha256": digest,
+            }
+            path = base(cache, source, root)
+            opener = zipfile.ZipFile if zipfile.is_zipfile(path) else tarfile.open
+            self.handles[digest] = self.enter_context(opener(path))
+        z = self.handles[digest]
+        member = item["member"]
+        try:
+            if isinstance(z, zipfile.ZipFile):
+                return z.open(member)
+            entry = z.getmember(member)
+            if entry.isfile():
+                return z.extractfile(entry)
+        except KeyError as e:
+            raise ValueError(f"missing member {member}") from e
+        raise ValueError(f"invalid member {member}")
+
+
+def base(cache, item, root, archives=None):
     name, digest, address = item["name"], item["sha256"], item["address"]
     if not address.startswith("https://"):
         return verify(child(root, address), digest, name)
@@ -175,43 +234,57 @@ def base(cache, item, root):
         finally:
             signal.alarm(0)
             signal.signal(signal.SIGALRM, previous)
-    archive = base(
-        cache,
-        {"name": name, "address": address, "sha256": item["archive_sha256"]},
-        root,
-    )
-    member = item["member"]
-    if zipfile.is_zipfile(archive):
-        with zipfile.ZipFile(archive) as z:
-            if member not in z.namelist():
-                raise ValueError(f"missing member {member}")
-            with z.open(member) as stream:
-                return publish(stream, path, digest, name)
-    with tarfile.open(archive) as z:
-        for entry in z:
-            if entry.name == member and entry.isfile():
-                with z.extractfile(entry) as stream:
-                    return publish(stream, path, digest, name)
-    raise ValueError(f"missing member {member}")
+    if archives is None:
+        with Archives() as opened:
+            return base(cache, item, root, opened)
+    with archives.open(cache, item, root) as stream:
+        return publish(stream, path, digest, name)
 
 
 def command(argv, work, seconds=900):
-    proc = subprocess.Popen(argv, cwd=work, start_new_session=True)
+    # Defer cancellation through process creation and teardown so the lock
+    # cannot be released while a recipe still owns its work directory.
+    cancelled = False
+
+    def cancel(*_):
+        nonlocal cancelled
+        cancelled = True
+
+    handlers = {
+        sig: signal.signal(sig, cancel)
+        for sig in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT)
+    }
     try:
-        status = proc.wait(timeout=seconds)
-        if status:
-            raise ValueError(f"{argv}: exit {status}")
-    except subprocess.TimeoutExpired:
-        raise ValueError(f"{argv}: timed out") from None
-    finally:
+        proc = subprocess.Popen(argv, cwd=work, start_new_session=True)
         try:
-            os.killpg(proc.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        proc.wait()
+            deadline = time.monotonic() + seconds
+            while not cancelled:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise ValueError(f"{argv}: timed out")
+                try:
+                    status = proc.wait(timeout=min(remaining, 0.25))
+                except subprocess.TimeoutExpired:
+                    continue
+                if status:
+                    raise ValueError(f"{argv}: exit {status}")
+                break
+        finally:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            proc.wait()
+    finally:
+        for sig, handler in handlers.items():
+            signal.signal(sig, handler)
+    if cancelled:
+        raise InterruptedError(f"{argv}: cancelled")
 
 
 def differences(a, b):
+    if (a.flavor, a.sfntVersion) != (b.flavor, b.sfntVersion):
+        yield "container differs"
     for tag in sorted(set(a.reader.keys()) | set(b.reader.keys())):
         if tag not in a or tag not in b:
             yield f"{tag} missing on one side"
@@ -253,8 +326,11 @@ def compare(expected, actual):
                 for i, (f, g) in enumerate(zip(x, y)):
                     errors.extend(f"{name} face {i}: {d}" for d in differences(f, g))
         elif ext in (".ttf", ".otf", ".woff", ".woff2", ".otb"):
-            with TTFont(a) as x, TTFont(b) as y:
-                errors.extend(f"{name}: {d}" for d in differences(x, y))
+            try:
+                with TTFont(b) as y, TTFont(a) as x:
+                    errors.extend(f"{name}: {d}" for d in differences(x, y))
+            except Exception as e:
+                raise ValueError(f"{name}: invalid font: {e}") from e
         elif a.read_bytes() != b.read_bytes():
             errors.append(f"{name}: bytes differ")
     return errors
@@ -264,7 +340,7 @@ def rebuild(root, slug, steps, items):
     home = child(root, "families/" + slug)
     src = child(home, "source")
     list(tree(src))
-    list(tree(home / "fonts"))
+    outputs = list(tree(home / "fonts"))
     cache = child(root, "build/bases")
     cache.mkdir(exist_ok=True)
     for partial in cache.glob(".rebuild-*"):
@@ -273,14 +349,19 @@ def rebuild(root, slug, steps, items):
     if work.exists():
         list(tree(work))
         shutil.rmtree(work)
-    for folder in ("build", "docs", "base", "fonts/ttf", "fonts/woff2"):
+    for output in outputs:
+        (work / output.relative_to(home)).parent.mkdir(parents=True, exist_ok=True)
+    for folder in ("build", "docs", "base"):
         (work / folder).mkdir(parents=True)
     shutil.copytree(src, work / "source")
-    for item in items:
-        try:
-            shutil.copyfile(base(cache, item, root), work / "base" / item["name"])
-        except Exception as e:
-            raise ValueError(f"{item['name']}: {e}") from e
+    with Archives() as archives:
+        for item in items:
+            try:
+                shutil.copyfile(
+                    base(cache, item, root, archives), work / "base" / item["name"]
+                )
+            except Exception as e:
+                raise ValueError(f"{item['name']}: {e}") from e
     if not isinstance(steps, list):
         raise TypeError("invalid recipe")
     for step in steps:

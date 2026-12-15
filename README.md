@@ -115,6 +115,10 @@ uv run --no-project --with-requirements tools/requirements.txt python tools/pack
 uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests
 ```
 
+To check Molybdenum against its released TTF and WOFF2 on Linux or WSL, run `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py molybdenum`. The runner uses uv to load the pinned Python 3.13 environment, stages a fresh copy under `build/rebuild/molybdenum/` and reports the differing tables or `equal`. The released fonts stay untouched.
+
+The runner accepts several family slugs or `--all`. It lists missing recipes and exits 1 while other families await their build commands. Input hashes live in `pack/bases.json`. If a cached input fails verification, move the named file out of `build/bases/` and retry. A concurrent rebuild must finish before another can take the lock.
+
 In Claude Code, Codex or Antigravity the `font-family-builder` skill carries the whole method: licences, metrics, names, specimens and checks.
 
 ## Licence
