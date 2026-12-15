@@ -56,8 +56,12 @@ def reference(data):
 
 def private(data):
     # These older comparison reports predate the structured snapshots.
-    if re.search(rb"^(?:U\+code char  Cambria  Calcium|OpenType MATH constants, in em \(percent values as stored\))",
-                 data, re.MULTILINE):
+    if b"\0" not in data and re.search(
+            rb"^[^\n\r\x22\x27]*?\bhhea[ \t]+(?:(?:and typo|ascent:|descent:|lineGap:)[ \t]+)?"
+            rb"(?:\[?-?\d+[.,/]|-?\d+ -> )"
+            rb"|^- [^\n]+win ascent and descent \(\d+ / \d+\)"
+            rb"|^U\+code char  Cambria  Calcium|^OpenType MATH constants, in em \(percent values as stored\)",
+            data, re.MULTILINE):
         return True
     if data.lstrip()[:1] in (b"{", b"[") or data.startswith((b"\xef\xbb\xbf", b"\xff\xfe", b"\xfe\xff")):
         try:

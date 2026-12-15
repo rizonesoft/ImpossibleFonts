@@ -80,8 +80,12 @@ def read(path, face=0, slots=None, math_fields=(), location=None):
         if type(face) is not int or face < 0 or (face != 0 and not collection):
             raise ValueError("invalid face")
         with Reference(path, fontNumber=face, lazy=True) as font:
-            if location:
+            if "fvar" in font:
+                if not isinstance(location, str) or not location.strip():
+                    raise ValueError("missing variable location")
                 vary(font, location)
+            elif location is not None:
+                raise ValueError("variable location on static face")
             if slots is not None:
                 table = font["cmap"].getcmap(3, 0)
                 if table is None:
@@ -262,7 +266,9 @@ def inventory():
                     or not isinstance(record.get("file"), str) or Path(record["file"]).name != record["file"]
                     or Path(record["file"]).suffix.lower() not in {".ttf", ".ttc"}
                     or type(record.get("face", 0)) is not int or record.get("face", 0) < 0
-                    or ("location" in record and not isinstance(record["location"], str))):
+                    or ("location" in record) != (slug in {"barium", "silicon"})
+                    or ("location" in record and (not isinstance(record["location"], str)
+                                                   or not record["location"].strip()))):
                 raise ValueError(f"{slug}/{name}: malformed reference")
     return records
 

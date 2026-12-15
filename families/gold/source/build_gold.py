@@ -4,7 +4,7 @@ usage: python3 build_gold.py EBGARAMOND_DIR OUT_DIR
 
 EBGARAMOND_DIR: EBGaramond[wght].ttf and EBGaramond-Italic[wght].ttf from Google Fonts (version 1.003).
 Widths are EB Garamond's own: matching Monotype Garamond's widths would change the shape of the letters' spacing
-too much (see docs/README.md). Only Garamond's line spacing figures are used, written in below as numbers.
+too much (see docs/README.md). Only Garamond's line spacing figures are used, from the selected private snapshot.
 Writes OUT/variable, OUT/unhinted (statics), OUT/ttf (statics hinted with ttfautohint) and OUT/build-log.txt.
 """
 import sys, os, io, math, datetime
@@ -18,8 +18,6 @@ from fontTools.misc.timeTools import timestampNow
 
 VERSION = "1.000"
 UPM = 1000
-# Monotype Garamond 2.40 line metrics at 2048 units: hhea 1765/-539/0, win 1765/539, line = 1.125 em
-LINE_ASC, LINE_DESC = round(1765 * UPM / 2048), -round(539 * UPM / 2048)   # 862, -263
 # Windows clipping box: tall enough for Windows-1252 and Latin Extended-A at every weight (measured: 886 / -317)
 WIN_ASC, WIN_DESC = 890, 320
 WEIGHTS = [(400, 'Regular'), (500, 'Medium'), (600, 'SemiBold'), (700, 'Bold'), (800, 'ExtraBold')]
@@ -172,10 +170,11 @@ def rename(f, style_is_italic):
     f['head'].created = f['head'].modified = timestampNow()
 
 
-def set_vertical(f):
+def set_vertical(f, reference):
+    ascent, descent = (round(v * UPM / reference['upm']) for v in reference['hhea'][:2])
     hh, os2 = f['hhea'], f['OS/2']
-    hh.ascent, hh.descent, hh.lineGap = LINE_ASC, LINE_DESC, 0
-    os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = LINE_ASC, LINE_DESC, 0
+    hh.ascent, hh.descent, hh.lineGap = ascent, descent, 0
+    os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = ascent, descent, 0
     os2.usWinAscent, os2.usWinDescent = WIN_ASC, WIN_DESC
     os2.fsSelection |= 1 << 7   # USE_TYPO_METRICS stays on
     if 'MVAR' in f:
@@ -215,6 +214,10 @@ def static_names(s, fam_style, italic, weight):
 
 
 def main(src, out):
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+    from measure import selected
+    reference = selected("gold")["Gold-Regular"]
     log = [f"Gold {VERSION} build, {datetime.date.today()}"]
     for fn, italic in (('EBGaramond[wght].ttf', False), ('EBGaramond-Italic[wght].ttf', True)):
         f = TTFont(os.path.join(src, fn)); f.ensureDecompiled()
@@ -237,7 +240,7 @@ def main(src, out):
             added.append(underscoredbl(f))
         added.append(quotereversed(f, italic))
         log.append(f"{fn}: glyphs added: " + ', '.join(added))
-        set_vertical(f)
+        set_vertical(f, reference)
         rename(f, italic)
         f['maxp'].recalc(f) if hasattr(f['maxp'], 'recalc') else None
         vname = 'Gold-Italic[wght].ttf' if italic else 'Gold[wght].ttf'

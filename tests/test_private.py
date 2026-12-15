@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import re
 import runpy
 from types import SimpleNamespace
 from pathlib import Path
@@ -76,8 +77,27 @@ class Inventory(unittest.TestCase):
         with TTFont(src) as font:
             bold = instantiateVariableFont(font, {"wght": 700})
             expected = {str(cp): bold["hmtx"][g][0] for cp, g in bold.getBestCmap().items()}
-        self.assertNotEqual(m.read(src)["widths"], expected)
+        self.assertNotEqual(m.read(src, location="default")["widths"], expected)
+        for value in (None, "", " ", "NotAnInstance"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                m.read(src, location=value)
+        with self.assertRaises(ValueError):
+            m.read(ROOT / "system/Iodine-Regular.ttf", location="default")
         self.assertEqual(m.read(src, location="Bold")["widths"], expected)
+
+    def test_missing_locations(self):
+        path = ROOT / "pack/families.json"
+        entries = json.loads(path.read_text())
+        for slug, key in (("barium", "Barium-Bold"), ("silicon", "Silicon[opsz,wght]")):
+            record = next(f for f in entries["families"] if f["slug"] == slug)["measured_from"][key]
+            original = record.pop("location")
+            for value in (None, "", " "):
+                if value is not None:
+                    record["location"] = value
+                with self.subTest(key=key, value=value), patch.object(Path, "read_text", return_value=json.dumps(entries)):
+                    with self.assertRaisesRegex(ValueError, re.escape(key)):
+                        m.inventory()
+            record["location"] = original
 
     def test_styles(self):
         entries = json.loads((ROOT / "pack/families.json").read_text())["families"]
@@ -119,7 +139,7 @@ class Private(unittest.TestCase):
         self.assertEqual(result["hhea"], [1876, 0, 0])
         self.assertEqual(result["strike"][1], 65)
         self.assertNotIn("name", result)
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r"missing\.ttf"):
             m.read(self.root / "missing.ttf")
         with m.Reference(self.src, lazy=True) as font:
             for tag in ["glyf", "loca", "CFF ", "fpgm", "GPOS", "kern", "CBDT", "gvar", "prep"]:
@@ -146,7 +166,7 @@ class Private(unittest.TestCase):
         with m.locked(self.out), self.assertRaises(BlockingIOError):
             m.publish(self.out, data)
         for error in (OSError("disk full"), KeyboardInterrupt()):
-            with patch.object(m.os, "fsync", side_effect=error), self.assertRaises(type(error)):
+            with self.subTest(error=type(error).__name__), patch.object(m.os, "fsync", side_effect=error), self.assertRaises(type(error)):
                 m.publish(self.out, b"next")
             self.assertEqual(list(self.out.iterdir()), [path])
         self.assertEqual(m.publish(self.out, b"next").read_bytes(), b"next")
@@ -158,8 +178,11 @@ class Private(unittest.TestCase):
     def test_refuse_paths(self):
         alias = self.root / "alias"
         alias.symlink_to(self.out)
-        for where in (alias, ROOT / "build", self.out / "..", self.src):
-            with self.assertRaises((OSError, ValueError)):
+        public = self.root / "public"
+        public.mkdir()
+        public.chmod(0o755)
+        for where in (alias, ROOT / "build", self.out / "..", self.src, public, Path("relative")):
+            with self.subTest(where=where), self.assertRaises((OSError, ValueError)):
                 m.publish(where, b"test")
 
 
@@ -178,7 +201,7 @@ class Private(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "stale"):
                 m.selected("nickel-mono")
             data["families"]["nickel-mono"]["Regular"]["avg"] -= 1
-            for contents in [b"damaged", b'{"private_metrics":1,"families":{}}']:
+            for contents in [m.encode(data).replace(b"123", b"124"), b"damaged", b'{"private_metrics":1,"families":{}}']:
                 path.write_bytes(contents)
                 with self.assertRaisesRegex(ValueError, "damaged"):
                     m.selected("nickel-mono")
@@ -233,9 +256,14 @@ class Private(unittest.TestCase):
 
     def test_guard_formats(self):
         guard = m.module(ROOT / "scripts/private_fonts.py")
-        for clean in (Path(__file__), ROOT / "scripts/private_fonts.py"):
+        for clean in (Path(__file__), ROOT / "scripts/private_fonts.py", ROOT / "families/gold/source/build_gold.py"):
             self.assertFalse(guard.private(clean.read_bytes()))
-        for source in (b'{"styles":{"Regular":{"arial_narrow_check":{},"hhea":[1,2,3]}}}',
+        for source in (b"  line metrics: hhea [7, -2, 0], typo [7, -2, 0], win [7, 2]",
+                       b"line spacing: typo = hhea 8/-2/0 (line 10/10), win 8/2, USE_TYPO_METRICS on",
+                       b"line metrics: hhea and typo 8/-2/0 (line), win 8/2, USE_TYPO_METRICS on",
+                       b"hhea ascent: 7 -> 8\nhhea descent: -2 -> -3",
+                       b"- **Clipping in older Windows apps.** Verdana's win ascent and descent (8 / 2) are smaller.",
+                       b'{"styles":{"Regular":{"arial_narrow_check":{},"hhea":[1,2,3]}}}',
                        b'{"styles":{"Regular":{"advance_widths_outside_combining_marks":[1]}}}',
                        b'{"private_metrics":1,"families":{}}',
                        b'{"wingdings":{"upm":1,"ascent":1,"slots":{"20":{"adv":1}}}}',
