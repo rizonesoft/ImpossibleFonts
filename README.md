@@ -13,7 +13,7 @@
 
 The 35 system font families of [Impossible OS](https://github.com/rizonesoft/impossible-os). Each one is built from an open font, improved, and named after a chemical element. Each stands in for a font that Windows programs and documents ask for, so a page keeps its look without a single proprietary file.
 
-[See every family live](https://rizonesoft.github.io/ImpossibleFonts/) · [Impossible OS](https://impossibleos.co/) · [Impossible SDK](https://sdk.impossibleos.co/) · [Impossible Brand](https://rizonesoft.github.io/ImpossibleBrand/) · [Roadmap](todo/implementation-plan.md)
+[See every family live](https://fonts.impossibleos.co/) · [Impossible OS](https://impossibleos.co/) · [Impossible SDK](https://sdk.impossibleos.co/) · [Impossible Brand](https://rizonesoft.github.io/ImpossibleBrand/) · [Roadmap](todo/implementation-plan.md)
 
 > [!NOTE]
 > **Status:** the fonts are ready to use today. Impossible OS does not install them yet: it still ships Selawik and Cascadia Code.
