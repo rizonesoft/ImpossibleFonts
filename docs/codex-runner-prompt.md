@@ -14,7 +14,7 @@ The launcher has already checked for other writers before starting this session.
 
 ## Your rows
 
-**One row being built at a time, and nothing unshipped under a new one.** Keep the active row in `$(git rev-parse --git-dir)/codex-runner-row` until its stamp is pushed and green you withdraw the claim or you park the row. Resume that row before any new implementation, including after a candidate push or a restart. Check ownership as in step 4. If the claim lost, withdraw it, preserve the work and take the next ready row once step 5 allows it. If the active row waits on something outside this repository, park it (below) and take the next ready row. The only overlap is the read-only preparation below.
+**One row being built at a time, and nothing unshipped under a new one.** Keep the active row in `$(git rev-parse --git-dir)/codex-runner-row` until its stamp is pushed and green, you withdraw the claim or you park the row. Resume that row before any new implementation, including after a candidate push or a restart. Check ownership as in step 4. If the claim lost, withdraw it, preserve the work and take the next ready row once step 5 allows it. If the active row waits on something outside this repository, park it (below) and take the next ready row. The only overlap is the read-only preparation below.
 
 Before every section, run `helio --as impossible/fonts`. Handle every open request and handoff addressed to `impossible/fonts` oldest first, regardless of subject, following AGENTS.md through `landed`, `answer` with the commit and `done`. Then resume any unfinished section before choosing fresh work.
 
