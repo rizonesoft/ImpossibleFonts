@@ -8,13 +8,30 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 1: Pack and sync
 
-Sections: 2 | Checklist items: 8
+Sections: 4 | Checklist items: 17
 
-| Status | Reference  | Deliverable                                 | Needs                | Items |
-| ------ | ---------- | ------------------------------------------- | -------------------- | ----- |
-| [ ]    | D01 T01 §1 | Family builds that run from this repository | none                 | 4     |
-| [ ]    | D01 T01 §2 | First release taken by Impossible OS        | impossible-os-import | 4     |
+| Status | Reference  | Deliverable                                       | Needs                | Items |
+| ------ | ---------- | ------------------------------------------------- | -------------------- | ----- |
+| [ ]    | D01 T01 §1 | Family builds that run from this repository       | none                 | 4     |
+| [ ]    | D01 T01 §2 | First release taken by Impossible OS              | impossible-os-import | 4     |
+| [ ]    | D01 T01 §3 | Manifest the OS font catalog reads                | none                 | 5     |
+| [ ]    | D01 T01 §4 | Site at its own address, linked with its siblings | third-party          | 4     |
 
-Progress: 0/2 verified sections, 2 ready to run now.
+### Phase 2: Font quality
 
-Checklist: 0/8 items completed (includes Commit items).
+Sections: 8 | Checklist items: 28
+
+| Status | Reference  | Deliverable                                    | Needs                         | Items |
+| ------ | ---------- | ---------------------------------------------- | ----------------------------- | ----- |
+| [ ]    | D02 T01 §1 | Selenium UI at interface sizes                 | none                          | 4     |
+| [ ]    | D02 T01 §2 | Greek and Cyrillic in Selenium UI              | none                          | 4     |
+| [ ]    | D02 T01 §3 | Icons the OS asks for in Iodine                | none                          | 3     |
+| [ ]    | D02 T01 §4 | Bismuth on a real Windows console              | windows-host, display-session | 4     |
+| [ ]    | D02 T02 §1 | One checker run over all 35 families           | none                          | 3     |
+| [ ]    | D02 T02 §2 | Greek and Cyrillic where the original has them | none                          | 4     |
+| [ ]    | D02 T02 §3 | Symbols and equations in Word                  | office                        | 3     |
+| [ ]    | D02 T02 §4 | Names checked before the first stable release  | owner-decision                | 3     |
+
+Progress: 0/12 verified sections, 8 ready to run now.
+
+Checklist: 0/45 items completed (includes Commit items).

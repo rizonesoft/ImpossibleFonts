@@ -32,6 +32,8 @@ title: "TODO-01 -- Pack and Sync"
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Family builds that run from this repository | -- | [ ] |
 | 2 | §2 | First release taken by Impossible OS | -- | [ ] |
+| 3 | §3 | Manifest the OS font catalog reads | -- | [ ] |
+| 4 | §4 | Site at its own address, linked with its siblings | -- | [ ] |
 
 ## 1. Family builds that run from this repository
 
@@ -72,6 +74,47 @@ The first pin proves the whole path: a release here, an import there, and equal 
 - [ ] Commit: `pack: the first release is in Impossible OS`
 
 **Test checkpoint:** `python3 tools/os_sync.py status` prints `current` and exits 0.
+
+## 3. Manifest the OS font catalog reads
+
+The OS fills its registry and its fallback lists from `system/manifest.json` (docs/specs/2026-12-15-font-system-design.md), so it must never have to open 262 files to do it.
+
+**Phase:** 1
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Extend `tools/pack.py`. Done when: the new fields are in `system/manifest.json`.
+2. Describe them in `docs/manifest.md`. Done when: every field has a row.
+
+- [ ] Write the Windows registry value name of every face, such as `Argon Bold (TrueType)`, in `tools/pack.py`. Done when: the names are unique and equal what Windows writes when ten sample fonts are installed there. Cheaper substitute: the file name.
+- [ ] Write the Unicode ranges and code pages each face supports, from its OS/2 table and its real character map. Done when: a range is listed only when the font has characters in it. Cheaper substitute: copying the OS/2 bits.
+- [ ] Write the fallback order per script, with Neodymium ordered by language. Done when: a test resolves one sample word in each script to a named family. Cheaper substitute: one list for all.
+- [ ] Mark the families the system draws with as `protected`. Done when: the six of the design document are marked and a test names them. Cheaper substitute: a list in the OS.
+- [ ] Commit: `pack: the manifest answers what the OS catalog asks`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` and `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exit 0, and the new test fails when its production change is reverted.
+
+## 4. Site at its own address, linked with its siblings
+
+`fonts.impossibleos.co` waits for one DNS record (Heliograph job 1797362339720364-769b3a to the domains agent).
+
+**Phase:** 1
+**Needs:** third-party
+**Surface:** no
+
+**Build order:**
+
+1. Set the domain. Done when: the site answers there over HTTPS.
+2. Check the links both ways. Done when: each of the four sites names the other three.
+
+- [ ] Set the custom domain and enforce HTTPS on GitHub Pages. Done when: `https://fonts.impossibleos.co/` answers 200 and the old address redirects. Cheaper substitute: a link from the old address.
+- [ ] Change the address in `README.md`, `site/index.html` and the repository page. Done when: no file names `rizonesoft.github.io/ImpossibleFonts`. Cheaper substitute: leaving both.
+- [ ] Confirm that the Impossible OS, SDK and Brand sites link here. Done when: each page has the link on its main branch. Cheaper substitute: a message sent.
+- [ ] Commit: `site: fonts.impossibleos.co`
+
+**Test checkpoint:** `python3 .claude/skills/font-family-builder/scripts/check_site.py site` passes and `curl -sI https://fonts.impossibleos.co/` answers 200.
 
 ## Verification
 
