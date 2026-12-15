@@ -26,10 +26,14 @@ TMP=$(mktemp "$DIR/.tmp.XXXXXX") || { echo "plan advice: none (no temporary file
 P=
 trap 'rm -f "$TMP"; [ -z "$P" ] || kill -KILL -- "-$P" 2> /dev/null' EXIT
 trap 'exit 0' INT TERM HUP
+# SIGKILL runs no trap, so the kernel tells timeout when this script dies, and timeout ends its group. Without this a
+# killed runner left its adviser behind, and the launcher refused to start beside it (2026-12-15).
+BOUND=()
+if command -v setpriv > /dev/null; then BOUND=(setpriv --pdeathsig TERM); fi
 
 ask() {    # ask <command...>: its answer in TMP, true when it gave one; otherwise WHY says what happened
     command -v "$1" > /dev/null || { WHY="$1 is not installed"; return 1; }
-    timeout --kill-after=10 "$SECS" env -u ANTIGRAVITY_CONVERSATION_ID "$@" < /dev/null > "$TMP" 2> /dev/null &
+    "${BOUND[@]}" timeout --kill-after=10 "$SECS" env -u ANTIGRAVITY_CONVERSATION_ID "$@" < /dev/null > "$TMP" 2> /dev/null &
     P=$!
     wait "$P"
     local rc=$?
