@@ -375,6 +375,18 @@ esac
         self.assertEqual(marker.read_text(), "D01 T01 §2")
         self.assertIn("attach -t $42", self.calls())
 
+    def test_unsaved_work_resumes_only_for_an_active_row(self):
+        # 2026-12-16: a runner stopped inside a row with an uncommitted review, and no start could resume it.
+        self.advance_origin()
+        work = self.repo / "docs/codex-runner-prompt.md"
+        work.write_text("unfinished row")
+        (self.repo / ".git/codex-runner-row").write_text("D01 T02 §1")
+        code, output = self.start()
+        self.assertEqual(code, 0, output)
+        self.assertIn("new-session", self.calls())
+        self.assertEqual(work.read_text(), "unfinished row")
+        self.assertFalse((self.repo / "remote").exists(), "main moved under unsaved work")
+
 
 if __name__ == "__main__":
     unittest.main()

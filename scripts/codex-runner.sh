@@ -104,13 +104,15 @@ PY
 prepare_main() {
   local dirty
   dirty=$(git -C "$ROOT" status --porcelain --untracked-files=normal) || return 1
-  if [ -n "$dirty" ]; then
-    echo "Refusing a dirty main checkout. Local work left in place at $ROOT" >&2
+  # A run that ended inside a row leaves unsaved work. Its marker tells the runner to resume it.
+  if [ -n "$dirty" ] && [ ! -s "$ROOT/.git/codex-runner-row" ]; then
+    echo "Refusing a dirty main checkout without a runner row. Local work left in place at $ROOT" >&2
     return 1
   fi
   git -C "$ROOT" fetch -q origin main || return 1
   if git -C "$ROOT" merge-base --is-ancestor HEAD origin/main; then
-    git -C "$ROOT" merge --ff-only --no-overwrite-ignore origin/main
+    # Never move main under unsaved work: the runner merges origin/main itself once the row is committed.
+    [ -n "$dirty" ] || git -C "$ROOT" merge --ff-only --no-overwrite-ignore origin/main
   elif git -C "$ROOT" merge-base --is-ancestor origin/main HEAD; then
     # An interrupted row may have local commits. Its marker tells the runner to resume.
     if [ ! -s "$ROOT/.git/codex-runner-row" ]; then
