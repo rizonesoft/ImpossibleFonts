@@ -194,6 +194,10 @@ The OS chooses a font for a character the first one lacks. It can only do that w
 
 **Corrected 2026-12-15:** The original checklist left bitmap coverage, script selection and publication unspecified. Keep schema 1 additive. Pin Unicode categories and shaping in `tools/requirements.txt` to the build versions. Use fontTools block and script data. Treat a script with a mapped letter as a candidate even when only partially covered. Exclude Common, Inherited and Unknown from word testing. Distinguish partial coverage from language support.
 
+**Corrected 2026-12-15:** Six Windows symbol faces have no Unicode cmap. Publish empty letter coverage and identify symbol encoding. Use platform 3 encoding 0 for explicit symbol slots (prefer U+F000 plus byte), never infer Latin from low aliases. Test all six. Acquire the build lock before planning and keep it through comparison and publication. Prove a queued builder reads the corrected source.
+
+Exercise the installed order from the beginning against independent script inventory and expected first winners including collection indices, default script, unknown locale and missing glyph. Change a valid preference in a scratch pack, require drift, rebuild, resolve the changed winner, then restore and rebuild. Provide matching fixture defaults, families and policy. Test missing files, symlinks, hard links, FIFOs and wrong container and member types with bounded refusal, preserved installation and retry.
+
 **Build order:**
 
 1. Derive coverage in `tools/pack.py`. Done when: each face has block counts and code page data.
