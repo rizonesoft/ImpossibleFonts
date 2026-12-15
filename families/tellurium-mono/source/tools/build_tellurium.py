@@ -296,7 +296,7 @@ for src, italic in ((f"{base}/CascadiaCode[wght].ttf", False), (f"{base}/Cascadi
         # Each non-RIBBI weight is the regular face of its own legacy family.
         if not italic and wn != "Bold": fs |= 0x40
         os2.fsSelection = fs; s["head"].macStyle = mac
-        sp = f"{out}/ttf/{psn}.ttf"; os.makedirs(f"{out}/static", exist_ok=True)
+        sp = f"{out}/ttf/{psn}.ttf"; os.makedirs(f"{out}/ttf", exist_ok=True)
         s.save(sp); statics.append(sp)
 json.dump(all_logs, open(sys.argv[3], "w"), indent=1, default=str)
 print("\n".join(variable_files + statics))

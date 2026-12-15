@@ -13,10 +13,7 @@ icon at the same code points, so those apps show a matching picture instead of a
   "Modifications (c) 2026 Rizonetech / Impossible OS" added. MIT has no reserved names.
 - Manufacturer Rizonetech / Impossible OS (rizonetech.com), vendor ID `RZNT`, embedding allowed (fsType 0),
   font revision 1.001.
-- **No outlines come from Segoe Fluent Icons or Segoe MDL2 Assets.** Every Iodine icon is a Fluent UI System
-  Icons drawing, sometimes mirrored or turned. From Microsoft's Segoe fonts only the list of filled code
-  points, their names and their advance widths and icon size were read, and those files are not part of
-  Iodine. The code point names come from Microsoft Learn's public pages for the two fonts.
+- Microsoft Learn supplies the documented Segoe code points and names. All drawings come from Fluent UI System Icons. Iodine sets an em advance for each icon and fits the open drawing to that cell, including after rotation and reflection. The build uses no Segoe font files or measurements.
 
 ## Styles
 

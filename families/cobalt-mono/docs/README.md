@@ -38,7 +38,7 @@ break between rows, and there is no Braille, no Powerline and no shell prompt sy
 | Symbols for Legacy Computing | None | 118: the 60 sextants, the eighth lines and boxes, half and triangular shades, checker fills, diagonal fills and the 16 diagonal line pieces. |
 | Powerline U+E0A0 to U+E0A3, U+E0B0 to U+E0BF | None | All 20: branch, line number, padlock, column number, solid and thin arrows, half circles, triangles and slashes. Solid pieces bleed 40 units past their flat side so prompt segments meet with no hairline. Thin pieces are clipped to the cell so they never poke into the next row. |
 | Prompt symbols | None of these | 31: `✓ ✔ ✗ ✘ ✚ ❯ ➜ ⇒ ⇐ ⇔ ⚡ ⎇ ⌥ ⇧ ⌫ ⎋ ⌘ ★ ☆ ⚙ ⏎ ◆ ◇ ▶ ▷ ◀ ◁ ◉ ◯ ⏵ ⏴`, drawn at the font's own stem weight. |
-| Zero | Dotted only | Dotted stays the default. The `zero` feature gives a slashed zero, `ss01` ("Plain zero (Courier New look)") gives a plain zero for documents that should look like Courier New. |
+| Zero | Dotted only | Dotted by default. Use `zero` for a slashed zero or `ss01` (Plain zero) for a plain one. |
 
 In total 537 characters were added and the 48 box, block and shade characters Cousine already had
 were redrawn. Nothing else in Cousine changed: letters, numbers, punctuation,

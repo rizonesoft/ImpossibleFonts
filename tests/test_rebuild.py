@@ -1,12 +1,15 @@
 """Offline proofs of input integrity, isolation and comparison."""
 
+import csv
 import hashlib
 import io
 import os
+import re
 import sys
 import tempfile
 import time
 import unittest
+import xml.etree.ElementTree as ET
 import zipfile
 from contextlib import redirect_stderr
 from functools import partial
@@ -63,6 +66,15 @@ class Rebuild(unittest.TestCase):
         self.assertIn("second:", errors.getvalue())
         self.assertIn("invalid sha256", errors.getvalue())
 
+        for invalid, cause in [
+            ('{"second":[{"name":"a","name":"b"}]}', "second: duplicate name"),
+            ('{"other":[]}', "missing.*second.*unexpected.*other"),
+        ]:
+            (folder / "bases.json").write_text(invalid)
+            with patch.object(rb, "ROOT", self.root), redirect_stderr(io.StringIO()) as errors:
+                self.assertEqual(rb.main(["second"]), 1)
+            self.assertRegex(errors.getvalue(), cause)
+
     def test_open_recipes(self):
         recipes, _ = rb.catalogue(ROOT)
         for slug in "iodine neon neodymium cobalt-mono tellurium-mono carbon titanium".split():
@@ -77,7 +89,11 @@ class Rebuild(unittest.TestCase):
         with TTFont(ROOT / "system/Iodine-Regular.ttf") as font:
             em = font["head"].unitsPerEm
             cmap = font.getBestCmap()
-            self.assertEqual(len(cmap), 1019)
+            with (ROOT / "families/iodine/docs/codepoints.csv").open(newline="") as stream:
+                expected = {int(row["codepoint"], 16): row["iodine_glyph"]
+                            for row in csv.DictReader(stream) if row["iodine_glyph"]}
+            self.assertEqual(len(expected), 1017)
+            self.assertEqual(cmap, {**expected, 32: "space", 160: "space"})
             for cp, name in cmap.items():
                 advance, margin = font["hmtx"][name]
                 glyph = font["glyf"][name]
@@ -111,6 +127,13 @@ class Rebuild(unittest.TestCase):
                 self.assertEqual(bool(font["OS/2"].fsSelection & 0x40), regular, path.name)
 
     def test_replacement_names(self):
+        aliases = ET.parse(ROOT / "substitution/45-impossible-os-fonts.conf")
+        targets = ("Iodine", "Cobalt Mono", "Titanium", "Carbon", "Neon", "Tellurium Mono", "Neodymium")
+        forbidden = {alias.findtext("family") for alias in aliases.findall("alias")
+                     if alias.findtext("accept/family", "").startswith(targets)}
+        self.assertTrue({"Times", "Courier", "NSimSun", "MingLiU", "MingLiU_HKSCS", "GulimChe"} <= forbidden)
+        forbidden.update({"Segoe", "DengXian", "JhengHei"})
+        pattern = re.compile("|".join(map(re.escape, sorted(forbidden))), re.I)
         for slug in ("iodine", "cobalt-mono", "titanium", "carbon", "neon", "tellurium-mono", "neodymium"):
             for path in (ROOT / "families" / slug / "fonts").rglob("*"):
                 if not path.is_file():
@@ -118,7 +141,9 @@ class Rebuild(unittest.TestCase):
                 with (TTCollection(path, lazy=True) if path.suffix == ".ttc" else TTFont(path, lazy=True)) as data:
                     for font in getattr(data, "fonts", [data]):
                         for record in font["name"].names:
-                            self.assertNotRegex(record.toUnicode(), r"(?i)Segoe|Courier New|Times New Roman|Calibri|Microsoft YaHei|Meiryo|Malgun Gothic|Yu Gothic|JhengHei|DengXian|MS Gothic", path.name)
+                            self.assertNotRegex(record.toUnicode(), pattern, path.name)
+                            # Terminal maps to Bismuth first. Lowercase terminal describes the device.
+                            self.assertNotIn("Terminal", record.toUnicode(), path.name)
 
     def test_inventory(self):
         recipes, bases = rb.catalogue(ROOT)

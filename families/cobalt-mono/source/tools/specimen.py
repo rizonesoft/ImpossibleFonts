@@ -92,7 +92,7 @@ F = {
                ("Cousine-Bold", 700, "normal"), ("Cousine-BoldItalic", 700, "italic")],
     newcmap="work/cobalt/CobaltMono-Regular.ttf", basecmap="base/cousine/Cousine-Regular.ttf",
     weights=[(400, "Regular"), (700, "Bold")], variable=False,
-    features=[("zero", "Slashed zero"), ("ss01", "Plain zero (Courier New look)")],
+    features=[("zero", "Slashed zero"), ("ss01", "Plain zero")],
     stats=[("537", "characters added"), ("0", "widths changed"), ("2,819", "characters per style"), ("4", "styles")],
     improve=[
         ("Box drawing that joins", "All 128 box characters, on the true centre of the cell. Cousine had 40, sitting low, so frames broke between rows."),

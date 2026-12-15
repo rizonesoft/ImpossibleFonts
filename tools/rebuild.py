@@ -100,28 +100,39 @@ def validate(item):
 
 
 def catalogue(root):
-    def read(name):
+    # Preserve duplicate fields until we know which family owns each record.
+    class Pairs(list):
+        pass
+
+    def read(name, hook=unique):
         path = child(root, "pack/" + name)
         try:
-            return json.loads(path.read_text(encoding="utf8"), object_pairs_hook=unique)
+            return json.loads(path.read_text(encoding="utf8"), object_pairs_hook=hook)
         except ValueError as e:
             raise ValueError(f"{path}: {e}") from e
 
     families = read("families.json")["families"]
     recipes = unique((f["slug"], f.get("build")) for f in families)
-    bases = read("bases.json")
-    if not isinstance(bases, dict) or set(recipes) != set(bases):
-        raise ValueError("pack/bases.json must cover every family exactly once")
+    raw = read("bases.json", Pairs)
+    if not isinstance(raw, Pairs):
+        raise ValueError(f"pack/bases.json: expected records for {sorted(recipes)}")
+    bases = unique(raw)
+    if recipes.keys() != bases.keys():
+        missing = sorted(recipes.keys() - bases.keys())
+        extra = sorted(bases.keys() - recipes.keys())
+        raise ValueError(f"pack/bases.json: missing {missing}, unexpected {extra}")
     for slug, items in bases.items():
         if (
             not re.fullmatch("[a-z0-9-]+", slug)
-            or not isinstance(items, list)
+            or type(items) is not list
             or (not items) != (slug == "molybdenum")
         ):
             raise ValueError(f"{slug}: invalid base list")
         try:
-            for item in items:
-                validate(item)
+            for i, item in enumerate(items):
+                if isinstance(item, Pairs):
+                    items[i] = unique(item)
+                validate(items[i])
             unique((i["name"], i) for i in items)
         except ValueError as error:
             raise ValueError(f"{slug}: {error}") from error

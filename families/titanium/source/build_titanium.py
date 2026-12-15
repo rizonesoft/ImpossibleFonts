@@ -438,12 +438,11 @@ feature zero {{ lookup ZERO; }} zero;
             if hasattr(g, 'program'):
                 from fontTools.ttLib.tables import ttProgram
                 g.program = ttProgram.Program(); g.program.fromBytecode(b'')
-    unh = os.path.join(os.path.dirname(out_dir), 'build', 'unhinted', psn + '.ttf')
-    os.makedirs(os.path.dirname(unh), exist_ok=True)
+    unh = io.BytesIO()
     f.save(unh)
     hinted = os.path.join(out_dir, 'ttf', psn + '.ttf')
     os.makedirs(os.path.dirname(hinted), exist_ok=True)
-    ttfautohint.ttfautohint(in_file=unh, out_file=hinted, windows_compatibility=True, no_info=True,
+    ttfautohint.ttfautohint(in_buffer=unh.getvalue(), out_file=hinted, windows_compatibility=True, no_info=True,
                             hinting_range_max=50, increase_x_height=14, default_script='latn',
                             fallback_script='latn')
     hf = TTFont(hinted)
