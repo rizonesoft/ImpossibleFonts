@@ -10,17 +10,17 @@ title: "TODO-01 -- Pack and Sync"
 
 > **Goal:** Impossible OS always holds exactly the pack this repository released.
 
-> **Current state:** Measured 2026-12-15. `tools/pack.py` builds `system/` (35 families, 262 files, 166 MB) and `tools/os_sync.py status` reports `not-registered`: Impossible OS has no `impossible-fonts` source yet.
+> **Current state:** Measured 2026-12-15. `tools/pack.py` builds and checks `system/` (35 families, 262 files, 308 faces, 166 MB) and v2.001 is released. `tools/os_sync.py status` reports `not-registered`: Impossible OS has no `impossible-fonts` source yet. `https://fonts.impossibleos.co/` is live.
 
 ## Inputs
 
-- `tools/pack.py`, `tools/os_sync.py` and `pack/families.json`.
+- `tools/pack.py`, `tools/os_sync.py`, `pack/families.json` and `docs/specs/2026-12-15-font-system-design.md`.
 - Impossible OS `scripts/imports.py` and `todo/imports.json`, read only: the importer names a copy by its git tree id.
 
 ## Outcome
 
 - A changed byte in the OS copy is noticed within a day and corrected by pulling the pin again.
-- Any family can be rebuilt from its sources on this machine.
+- The OS catalog needs no fact that is not in `system/manifest.json`.
 
 **Adjacency:** all=not-applicable (font files and the tools that build them: no user data, accounts or settings)
 
@@ -30,14 +30,15 @@ title: "TODO-01 -- Pack and Sync"
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | Family builds that run from this repository | -- | [ ] |
+| 1 | §1 | Rebuild command and pinned bases | -- | [ ] |
 | 2 | §2 | First release taken by Impossible OS | -- | [ ] |
-| 3 | §3 | Manifest the OS font catalog reads | -- | [ ] |
-| 4 | §4 | Site at its own address, linked with its siblings | -- | [ ] |
+| 3 | §3 | Registry facts in the manifest | -- | [ ] |
+| 4 | §4 | Links between the four sites | -- | [ ] |
+| 5 | §5 | Coverage and fallback order in the manifest | §3 | [ ] |
 
-## 1. Family builds that run from this repository
+## 1. Rebuild command and pinned bases
 
-The build scripts in `families/*/source/` were written for another machine and name its folders, so no family can be rebuilt here yet.
+**Groomed 2026-12-15:** this section held the rebuild of all 35 families. The families are now in `TODO-02-family-builds.md`, and this section makes the command they share. The build scripts in `families/*/source/` were written for another machine: 11 families name its folders, and 18 have no base font beside them.
 
 **Phase:** 1
 **Needs:** none
@@ -45,19 +46,21 @@ The build scripts in `families/*/source/` were written for another machine and n
 
 **Build order:**
 
-1. Run one family end to end (`families/molybdenum/source/`). Done when: its fonts equal the committed ones table by table.
-2. Bring the others over in order of size. Done when: the list in `pack/families.json` has no family without a build command.
+1. Write `pack/bases.json`. Done when: every family has its base, or says it has none.
+2. Write `tools/rebuild.py` and prove it on `families/molybdenum/`, which has no base. Done when: the rebuilt font equals the committed one.
 
-- [ ] List the base font, its version, address and hash for each family in `pack/bases.json`. Done when: every base downloads to its recorded hash. Cheaper substitute: a link in the docs.
-- [ ] Give each family one build command that takes its folders as arguments, recorded in `pack/families.json`. Done when: no file under `families/*/source/` names `/mnt/project-files` or `/home/user`. Cheaper substitute: editing paths by hand.
-- [ ] Compare a rebuilt family with the committed one in `tools/rebuild.py`. Done when: all 35 families are equal, or the differing tables are listed with the reason. Cheaper substitute: comparing file sizes.
-- [ ] Commit: `pack: every family rebuilds from its sources`
+- [ ] Pin the build tools (`fonttools`, `skia-pathops`, `ttfautohint-py`, `fontmake`, `uharfbuzz`, `freetype-py`, `opentype-sanitizer`, `shapely`, `numpy`, `Pillow`) in `tools/requirements-build.txt`. Done when: `uv run` imports all of them in a clean environment. Cheaper substitute: the newest versions.
+- [ ] Record the name, version, address and sha256 of every base font in `pack/bases.json`, from `docs/README.md` and `source/README.md` of each family. Done when: a test finds an entry for all 35 and refuses one without a hash. Cheaper substitute: a link in the docs.
+- [ ] Download a base into the ignored folder `build/bases/` in `tools/rebuild.py`, and refuse one whose hash differs. Done when: a changed byte in a stored base is refused by name. Cheaper substitute: trusting the address.
+- [ ] Run the command that `pack/families.json` names under `build`, in `build/rebuild/<slug>/`, and stop its whole process group at a time limit. Done when: a build that hangs is ended and leaves `families/` untouched. Cheaper substitute: building in place.
+- [ ] Compare the result with the committed font table by table, leaving out `head.modified` and `head.checkSumAdjustment`, and print each table that differs. Done when: one moved point in one glyph is reported with its font and glyph name. Cheaper substitute: comparing file sizes.
+- [ ] Commit: `tools: rebuild a family from its pinned base`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py --all` exits 0 and fails when one glyph of one family is moved.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py molybdenum` prints `equal` and exits 0, and exits 1 after one point of one glyph is moved.
 
 ## 2. First release taken by Impossible OS
 
-The first pin proves the whole path: a release here, an import there, and equal tree ids.
+The first pin proves the whole path: a release here, an import there, and equal tree ids. The need is met by itself once the OS has imported the pack (`python3 tools/os_sync.py imported`).
 
 **Phase:** 1
 **Needs:** impossible-os-import
@@ -68,16 +71,39 @@ The first pin proves the whole path: a release here, an import there, and equal 
 1. Read the import back. Done when: `status` says `current`.
 2. Rehearse drift. Done when: the three states are seen in order.
 
-- [ ] Check that the commit the OS pinned is a released tag of this repository. Done when: `git tag --points-at` names it. Cheaper substitute: any commit of main.
+- [ ] Check with `git tag --points-at` that the commit the OS pinned is a released tag of this repository. Done when: it names a tag. Cheaper substitute: any commit of main.
 - [ ] Confirm the import with `tools/os_sync.py status`. Done when: it prints `current` against the OS main branch. Cheaper substitute: reading the OS files by eye.
-- [ ] Rehearse drift on a scratch clone of the OS: change one font, see `drift`, pull the pin, see `current`. Done when: the three states are recorded in the review. Cheaper substitute: trusting the unit test.
+- [ ] Rehearse drift on a scratch clone of the OS with `compare()` of `tools/os_sync.py`: change one font, then pull the pin again. Done when: `current`, `drift` and `current` are recorded in the review. Cheaper substitute: trusting the unit test.
+- [ ] Compare what the OS wired with the design document: defaults, substitutes, the protected families and all 35 families in `C:\Impossible\Fonts`, and send the gaps to `impossible/main`. Done when: each row of the ownership table has an OS section that names it, or a message. Cheaper substitute: assuming the request was followed.
 - [ ] Commit: `pack: the first release is in Impossible OS`
 
 **Test checkpoint:** `python3 tools/os_sync.py status` prints `current` and exits 0.
 
-## 3. Manifest the OS font catalog reads
+## 3. Registry facts in the manifest
 
-The OS fills its registry and its fallback lists from `system/manifest.json` (docs/specs/2026-12-15-font-system-design.md), so it must never have to open 262 files to do it.
+**Groomed 2026-12-15:** coverage and fallback moved to section 5. The OS fills its registry from `system/manifest.json`, so it must never have to open 262 files to do it.
+
+**Phase:** 1
+**Needs:** windows-host
+**Surface:** no
+
+**Build order:**
+
+1. Extend `plan()` in `tools/pack.py`. Done when: the fields are in `system/manifest.json`.
+2. Describe them in `docs/manifest.md`. Done when: every field of the manifest has a row.
+
+- [ ] Write the registry value name of every file, such as `Argon Bold (TrueType)`, in `tools/pack.py`. Done when: the names are unique, and ten of them equal what Windows writes when those fonts are installed for one user. Cheaper substitute: the file name.
+- [ ] Write the index of each face in a collection, for `Neodymium-Regular.ttc` and its siblings. Done when: a test opens each face by its index and finds its name. Cheaper substitute: the order of the list.
+- [ ] Write the line metrics of each face: ascent, descent, line gap and units per em. Done when: they equal what `TTFont` reads. Cheaper substitute: leaving them to the OS.
+- [ ] Mark Selenium UI, Tellurium Mono, Neon, Iodine, Neodymium and Bismuth as `protected` in `pack/families.json`. Done when: a test names the six of the design document. Cheaper substitute: a list in the OS.
+- [ ] Describe every field in `docs/manifest.md` and raise `schema` when an existing one changes its meaning. Done when: a test fails for a field without a row. Cheaper substitute: comments in the code.
+- [ ] Commit: `pack: the manifest answers what the OS registry asks`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exits 0, and the new test fails when its production change is reverted.
+
+## 4. Links between the four sites
+
+`https://fonts.impossibleos.co/` is live since 2026-12-15. What remains is the links from the three sibling sites, asked for by message the same day.
 
 **Phase:** 1
 **Needs:** none
@@ -85,20 +111,20 @@ The OS fills its registry and its fallback lists from `system/manifest.json` (do
 
 **Build order:**
 
-1. Extend `tools/pack.py`. Done when: the new fields are in `system/manifest.json`.
-2. Describe them in `docs/manifest.md`. Done when: every field has a row.
+1. Read the three sites. Done when: each state is recorded.
+2. Close or ask again. Done when: no link is missing without a message.
 
-- [ ] Write the Windows registry value name of every face, such as `Argon Bold (TrueType)`, in `tools/pack.py`. Done when: the names are unique and equal what Windows writes when ten sample fonts are installed there. Cheaper substitute: the file name.
-- [ ] Write the Unicode ranges and code pages each face supports, from its OS/2 table and its real character map. Done when: a range is listed only when the font has characters in it. Cheaper substitute: copying the OS/2 bits.
-- [ ] Write the fallback order per script, with Neodymium ordered by language. Done when: a test resolves one sample word in each script to a named family. Cheaper substitute: one list for all.
-- [ ] Mark the families the system draws with as `protected`. Done when: the six of the design document are marked and a test names them. Cheaper substitute: a list in the OS.
-- [ ] Commit: `pack: the manifest answers what the OS catalog asks`
+- [ ] Set the custom domain and enforce HTTPS on GitHub Pages. Done when: `https://fonts.impossibleos.co/` answers 200 and the old address redirects. Cheaper substitute: a link from the old address. Already shipped: 7f543cd.
+- [ ] Change the address in `README.md`, `site/index.html` and the repository page. Done when: no published file names `rizonesoft.github.io/ImpossibleFonts`. Cheaper substitute: leaving both. Already shipped: 7f543cd.
+- [ ] Write `tools/links.py`, which reads the README and the start page of Impossible OS, SDK and Brand from their main branches. Done when: it lists each missing link and exits 1. Cheaper substitute: looking once.
+- [ ] Ask again by `helio` for each link that is missing a week after the first message. Done when: the message names the file and the line the link belongs in. Cheaper substitute: editing the sibling.
+- [ ] Commit: `site: the four sites link to each other`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` and `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exit 0, and the new test fails when its production change is reverted.
+**Test checkpoint:** `python3 tools/links.py` exits 0 and fails when one address is removed from a copy of a page.
 
-## 4. Site at its own address, linked with its siblings
+## 5. Coverage and fallback order in the manifest
 
-`https://fonts.impossibleos.co/` is live since 2026-12-15: the DNS record, the custom domain, enforced HTTPS and the redirects from the old address and from http are in place, and the links here name it. What remains is the links from the three sibling sites, which were asked for by message the same day.
+The OS chooses a font for a character the first one lacks. It can only do that well if the pack says what each family covers.
 
 **Phase:** 1
 **Needs:** none
@@ -106,15 +132,17 @@ The OS fills its registry and its fallback lists from `system/manifest.json` (do
 
 **Build order:**
 
-1. Set the domain. Done when: the site answers there over HTTPS.
-2. Check the links both ways. Done when: each of the four sites names the other three.
+1. Write the coverage. Done when: each face has its ranges.
+2. Write the order. Done when: the sample words resolve.
 
-- [ ] Set the custom domain and enforce HTTPS on GitHub Pages. Done when: `https://fonts.impossibleos.co/` answers 200 and the old address redirects. Cheaper substitute: a link from the old address.
-- [ ] Change the address in `README.md`, `site/index.html` and the repository page. Done when: no file names `rizonesoft.github.io/ImpossibleFonts`. Cheaper substitute: leaving both.
-- [ ] Confirm that the Impossible OS, SDK and Brand sites link here. Done when: each page has the link on its main branch. Cheaper substitute: a message sent.
-- [ ] Commit: `site: fonts.impossibleos.co`
+- [ ] Write the Unicode blocks each face supports in `tools/pack.py`, from its character map. Done when: a block is listed only when the font has at least half of its assigned letters, and the count is beside it. Cheaper substitute: copying the bits of the OS/2 table.
+- [ ] Write the code pages each face supports, for programs that ask by character set. Done when: each equals the font's own OS/2 bits, or the difference is listed in `docs/manifest.md`. Cheaper substitute: leaving them out.
+- [ ] Write `pack/fallback.json`: for each script the families in order, with Neodymium ordered by language, Neon for emoji and the symbol fonts last. Done when: every family it names is installed. Cheaper substitute: one list for all.
+- [ ] Resolve a sample word in each script the pack covers in `tests/test_fallback.py`. Done when: each word is drawn by one named family with no missing character. Cheaper substitute: Latin only.
+- [ ] List the scripts no family covers in `docs/manifest.md`. Done when: Arabic, Hebrew, Thai and the Indic scripts each have a family or the word none. Cheaper substitute: silence.
+- [ ] Commit: `pack: what every family covers, and what comes next`
 
-**Test checkpoint:** `python3 .claude/skills/font-family-builder/scripts/check_site.py site` passes and `curl -sI https://fonts.impossibleos.co/` answers 200.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exits 0, and the new test fails when its production change is reverted.
 
 ## Verification
 

@@ -10,17 +10,18 @@ title: "TODO-02 -- Document Fonts"
 
 > **Goal:** A document made on Windows opens here with the same lines, the same characters and no gaps.
 
-> **Current state:** Measured 2026-12-15. The open points are listed in `docs/collection/README.md`: missing scripts in eleven families, no Franklin Gothic Book, and two families that no font checker has read.
+> **Current state:** Measured 2026-12-15. Ten text families lack Greek, Cyrillic or both. Francium has no Book style, and Franklin Gothic Book is on this PC to measure. Terbium and Lutetium Mono were never read by fontbakery. No family has been used in a real Windows program.
 
 ## Inputs
 
-- `docs/collection/README.md`, Open points.
+- `docs/collection/README.md`, Open points, and the rough edges in each `families/*/docs/README.md`.
 - The `font-family-builder` skill.
+- `docs/reviews/`.
 
 ## Outcome
 
 - No family is unchecked.
-- Every gap is closed or stated where a user looks.
+- Every gap is closed, or stated where a user looks.
 
 **Adjacency:** all=not-applicable (font files and the tools that build them: no user data, accounts or settings)
 
@@ -30,14 +31,22 @@ title: "TODO-02 -- Document Fonts"
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | One checker run over all 35 families | -- | [ ] |
-| 2 | §2 | Greek and Cyrillic where the original has them | §1 | [ ] |
-| 3 | §3 | Symbols and equations in Word | -- | [ ] |
-| 4 | §4 | Names checked before the first stable release | -- | [ ] |
+| 1 | §1 | One checker run over all 35 families | D01 T02 §7 | [ ] |
+| 2 | §2 | Greek and Cyrillic in Calcium | §1, D01 T02 §4 | [ ] |
+| 3 | §3 | Symbols and equations in Word | D01 T02 §1, D01 T02 §5 | [ ] |
+| 4 | §4 | Names checked before the first stable release | -- | [-] |
+| 5 | §5 | Variable fonts with names of their own | D01 T02 §3, D01 T02 §4 | [ ] |
+| 6 | §6 | Francium Book | §1, D01 T02 §3 | [ ] |
+| 7 | §7 | The whole pack in real Windows programs | D01 T01 §3 | [ ] |
+| 8 | §8 | Greek and Cyrillic in Germanium | §1, D01 T02 §4 | [ ] |
+| 9 | §9 | Cyrillic in Nickel Mono | §1, D01 T02 §1 | [ ] |
+| 10 | §10 | Cyrillic in the serif families | §1, D01 T02 §4 | [ ] |
+| 11 | §11 | Greek and Cyrillic in the display families | §1, §6, D01 T02 §3, D01 T02 §4 | [ ] |
+| 12 | §12 | Every remaining open point answered | §1, §3, §5, §6, §7 | [ ] |
 
 ## 1. One checker run over all 35 families
 
-The families were checked one by one, with different tools. fontbakery never ran on Terbium and Lutetium Mono.
+The families were checked one by one, with different tools and versions.
 
 **Phase:** 2
 **Needs:** none
@@ -49,14 +58,16 @@ The families were checked one by one, with different tools. fontbakery never ran
 2. Fix or explain. Done when: no failure is unexplained.
 
 - [ ] Run both checkers over all 262 files through `tools/quality.py`. Done when: a table per family is in `docs/quality/`. Cheaper substitute: the two missing families only.
-- [ ] Fix what is wrong in the build source and explain what comes from the base or from copied metrics. Done when: no failure is without a fix or a sentence. Cheaper substitute: a waiver for all.
+- [ ] Fix what is wrong in the build source. Done when: the second run no longer reports it. Cheaper substitute: editing the font file.
+- [ ] Explain in `docs/quality/` what comes from the base or from the copied line metrics. Done when: no failure is without a fix or a sentence. Cheaper substitute: a waiver for all.
+- [ ] Refuse a new failure in `.github/workflows/pack.yml`. Done when: a planted fault turns the run red. Cheaper substitute: running it by hand.
 - [ ] Commit: `fonts: one quality run over the whole pack`
 
-**Test checkpoint:** The new check fails on the old font and passes on the new one; `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/quality.py --check` exits 0, and exits 1 for a font with a planted fault.
 
-## 2. Greek and Cyrillic where the original has them
+## 2. Greek and Cyrillic in Calcium
 
-Calcium, Germanium, Iridium, Barium, Copper, Platinum, Boron, Cerium, Nickel Mono and Francium lack a script that the font they replace has, so a document mixes designs.
+**Groomed 2026-12-15:** this section held ten families. The others are in sections 8 to 11. Calcium stands in for Cambria, the heading font of many Word documents.
 
 **Phase:** 2
 **Needs:** none
@@ -64,15 +75,17 @@ Calcium, Germanium, Iridium, Barium, Copper, Platinum, Boron, Cerium, Nickel Mon
 
 **Build order:**
 
-1. Rank by use: Calcium first (Cambria). Done when: the order is in the section.
-2. Extend one family at a time. Done when: the list is done.
+1. Record what the original covers. Done when: the list has its public source.
+2. Draw one style, then the others. Done when: all are whole.
 
-- [ ] List, for each of the ten, the scripts the original has from its public documentation. Done when: every row has a source. Cheaper substitute: memory.
-- [ ] Add the missing alphabets to Calcium, Nickel Mono and Germanium in every style. Done when: widths match the original where it has the letter, measured as the skill says. Cheaper substitute: borrowing another family at run time.
-- [ ] Do the same for the other seven, or state in their docs why not. Done when: no family is without an answer. Cheaper substitute: silence.
-- [ ] Commit: `fonts: the scripts documents need`
+- [ ] List the scripts and letters the original of `calcium` covers, from its public documentation, in the family docs. Done when: each has its source. Cheaper substitute: memory.
+- [ ] Add monotonic Greek and the Russian, Ukrainian, Bulgarian, Serbian and Macedonian alphabets in all four styles. Done when: a test finds every letter of each alphabet in every style. Cheaper substitute: Regular only.
+- [ ] Match the widths of the original with the private measurements. Done when: `tools/widths.py` counts the new letters as equal. Cheaper substitute: the widths of the base.
+- [ ] Place accents and kern the new letters, and look at them at 9 to 16 px and large. Done when: the pictures are in the review. Cheaper substitute: default spacing.
+- [ ] Say in the docs that no native reader has reviewed them. Done when: the sentence is on the specimen page too. Cheaper substitute: silence.
+- [ ] Commit: `calcium: Greek and Cyrillic`
 
-**Test checkpoint:** The new check fails on the old font and passes on the new one; `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
 
 ## 3. Symbols and equations in Word
 
@@ -87,32 +100,209 @@ Sulfur Symbol and Manganese Math were never opened in Word, which has its own wa
 1. Make one document per font with the original names. Done when: both are in `tests/documents/`.
 2. Open them with the replacements. Done when: pictures are in the review.
 
-- [ ] Open a document that uses Symbol, Wingdings and Webdings. Done when: every character shows the meant symbol. Cheaper substitute: checking the character map.
-- [ ] Open a document with fractions, roots, integrals and matrices in Manganese Math. Done when: none is clipped or misplaced against the same page in Cambria Math. Cheaper substitute: one fraction.
+- [ ] Make `tests/documents/symbols.docx`, which uses Symbol, Wingdings 1 to 3 and Webdings. Done when: every used slot of the four is in it. Cheaper substitute: ten characters.
+- [ ] Open it in Word with our fonts in `tests/word_documents.py`. Done when: every character shows the meant symbol. Cheaper substitute: checking the character map.
+- [ ] Make `tests/documents/equations.docx` with fractions, roots, integrals, matrices and stretched accents. Done when: each of them is in it. Cheaper substitute: one fraction.
+- [ ] Open it with Manganese Math and with Cambria Math. Done when: none is clipped or misplaced against the other. Cheaper substitute: one picture.
+- [ ] Correct what differs in the build sources. Done when: a second opening is clean. Cheaper substitute: a note.
 - [ ] Commit: `fonts: symbols and equations proved in Word`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tests/word_documents.py` opens both documents in Word, exits 0, and fails when one symbol is mapped to the wrong slot.
 
 ## 4. Names checked before the first stable release
 
-Sixteen family names are also used by other fonts, such as Gold, Platinum, Tungsten and Neon. The repository is public, so this is the owner's to weigh.
+Sixteen family names are also used by other fonts.
 
 **Phase:** 2
-**Needs:** owner-decision
+**Needs:** none
 **Surface:** no
 
 **Build order:**
 
-1. Lay out the clashes. Done when: the owner has one table.
-2. Apply the answer. Done when: every name is kept or changed.
+1. List the clashes. Done when: the owner has one table.
 
-- [ ] List each clash with the other font, its maker, and whether the name is a registered trademark, with sources, in `docs/names.md`. Done when: every row has a source and a recommendation. Cheaper substitute: the old list.
-- [ ] Keep or rename each family as the owner decides, through the build source. Done when: the pack builds and no old name is left. Cheaper substitute: changing the file name.
+- [ ] List each clash in `docs/names.md`. Done when: every row has a source. Cheaper substitute: the old list.
 - [ ] Commit: `fonts: family names settled`
 
-**Test checkpoint:** The new check fails on the old font and passes on the new one; `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0.
+**Test checkpoint:** `test -s docs/names.md` exits 0.
+
+> **Withdrawn:** 2026-12-15 | the operator, 2026-12-15: "Keep, you can't trademark common names."
+
+## 5. Variable fonts with names of their own
+
+The variable fonts of Argon, Germanium, Gold and Tellurium Mono carry the family and PostScript names of the static ones, so a person who installs both gets a broken list. Francium, Indium, Nickel Mono and Selenium UI already call theirs Variable.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Rename them in the build source. Done when: the names differ.
+2. Say it. Done when: the docs and the site name them.
+
+- [ ] Give the variable fonts of `argon`, `germanium`, `gold` and `tellurium-mono` the family name with the word Variable in their build sources. Done when: no name of a variable font equals one of a static font. Cheaper substitute: a warning in the README.
+- [ ] Refuse such a clash in `tests/test_names.py` over all files under `families/*/fonts/`. Done when: the four old fonts fail it. Cheaper substitute: a list of exceptions.
+- [ ] Raise the version of the four and list the change in `CHANGELOG.md` and their docs. Done when: web pages that used the old name find the new one there. Cheaper substitute: a silent change.
+- [ ] Use the new names in the specimens. Done when: the pages show the same text as before. Cheaper substitute: leaving the old file.
+- [ ] Commit: `fonts: variable fonts have their own names`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exits 0, and the new test fails when its production change is reverted.
+
+## 6. Francium Book
+
+Franklin Gothic Book is a common Office font and nothing replaces it. The collection left it out because there was no copy to measure. This PC has both of its files.
+
+**Phase:** 2
+**Needs:** windows-host
+**Surface:** no
+
+**Build order:**
+
+1. Measure it. Done when: the private numbers exist.
+2. Build two styles. Done when: they are in the pack.
+
+- [ ] Measure `FRABK.TTF` and `FRABKIT.TTF` with `tools/measure.py`. Done when: the numbers are in the private folder. Cheaper substitute: the Medium widths.
+- [ ] Build Francium Book and Francium Book Italic from Libre Franklin in `families/francium/source/`. Done when: `tools/widths.py` counts them as equal. Cheaper substitute: a renamed Regular.
+- [ ] Map Franklin Gothic Book to it in `substitution/` for Windows and for fontconfig. Done when: `tools/pack.py build` puts both in `system/` with the mapping. Cheaper substitute: the docs only.
+- [ ] Show it on the specimen and in the docs, and take it off the list of gaps. Done when: no page says it is missing. Cheaper substitute: a changelog line.
+- [ ] Commit: `francium: Book and Book Italic`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+
+## 7. The whole pack in real Windows programs
+
+Every promise of the pack is about programs that ask for a Windows font. None has been seen to get ours. This runs on a PC that has the originals, so each is asked for by our own name and the substitution list is tested apart.
+
+**Phase:** 2
+**Needs:** windows-host, display-session
+**Surface:** no
+
+**Build order:**
+
+1. Write `tools/windows_fonts.py install`, `check` and `remove`. Done when: the PC is as it was afterwards.
+2. Look. Done when: each family is in the review.
+
+- [ ] Install all 262 files for this user only, and remove them again also after a failure. Done when: the list of installed fonts and the registry values equal the ones from before. Cheaper substitute: installing for all users.
+- [ ] Read every face back through GDI and DirectWrite. Done when: each has the family, style and weight of `system/manifest.json`. Cheaper substitute: counting files.
+- [ ] Link the styles: bold and italic of each four-style family come from its own files. Done when: no program draws a false bold or slant. Cheaper substitute: the Regular only.
+- [ ] Draw one line per family in a GDI and a DirectWrite window. Done when: none is clipped, and the known GDI clipping is listed with its characters. Cheaper substitute: a browser.
+- [ ] Check each row of `substitution/impossible-os-font-substitutes.reg` for a target Windows finds by that name. Done when: all rows resolve, without importing the file on this PC. Cheaper substitute: importing it.
+- [ ] Commit: `fonts: the pack proved in Windows programs`
+
+**Test checkpoint:** `python3 tools/windows_fonts.py check` exits 0 on this PC, and exits 1 when one family is missing.
+
+## 8. Greek and Cyrillic in Germanium
+
+The font it replaces has these letters, so a document that uses them mixes two designs today.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Record what the original covers. Done when: the list has its public source.
+2. Draw one style, then the others. Done when: all are whole.
+
+- [ ] List the scripts and letters the original of `germanium` covers, from its public documentation, in the family docs. Done when: each has its source. Cheaper substitute: memory.
+- [ ] Add monotonic Greek and the Russian, Ukrainian, Bulgarian, Serbian and Macedonian alphabets in the eight static styles. Done when: a test finds every letter of each alphabet in every style. Cheaper substitute: Regular only.
+- [ ] Match the widths of the original with the private measurements. Done when: `tools/widths.py` counts the new letters as equal. Cheaper substitute: the widths of the base.
+- [ ] Place accents and kern the new letters, and look at them at 9 to 16 px and large. Done when: the pictures are in the review. Cheaper substitute: default spacing.
+- [ ] Say in the docs that no native reader has reviewed them. Done when: the sentence is on the specimen page too. Cheaper substitute: silence.
+- [ ] Commit: `germanium: Greek and Cyrillic`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+
+## 9. Cyrillic in Nickel Mono
+
+The font it replaces has these letters, so a document that uses them mixes two designs today.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Record what the original covers. Done when: the list has its public source.
+2. Draw one style, then the others. Done when: all are whole.
+
+- [ ] List the scripts and letters the original of `nickel-mono` covers, from its public documentation, in the family docs. Done when: each has its source. Cheaper substitute: memory.
+- [ ] Add the Russian, Ukrainian, Bulgarian, Serbian and Macedonian alphabets in all 16 static styles, one cell wide. Done when: a test finds every letter of each alphabet in every style. Cheaper substitute: Regular only.
+- [ ] Match the widths of the original with the private measurements. Done when: `tools/widths.py` counts the new letters as equal. Cheaper substitute: the widths of the base.
+- [ ] Place accents and kern the new letters, and look at them at 9 to 16 px and large. Done when: the pictures are in the review. Cheaper substitute: default spacing.
+- [ ] Say in the docs that no native reader has reviewed them. Done when: the sentence is on the specimen page too. Cheaper substitute: silence.
+- [ ] Commit: `nickel-mono: Cyrillic`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+
+## 10. Cyrillic in the serif families
+
+The font it replaces has these letters, so a document that uses them mixes two designs today.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Record what the original covers. Done when: the list has its public source.
+2. Draw one style, then the others. Done when: all are whole.
+
+- [ ] List the scripts and letters the original of `platinum`, `boron`, `cerium` covers, from its public documentation, in the family docs. Done when: each has its source. Cheaper substitute: memory.
+- [ ] Add the Russian, Ukrainian, Bulgarian, Serbian and Macedonian alphabets in all four styles of each. Done when: a test finds every letter of each alphabet in every style. Cheaper substitute: Regular only.
+- [ ] Match the widths of the original with the private measurements. Done when: `tools/widths.py` counts the new letters as equal. Cheaper substitute: the widths of the base.
+- [ ] Place accents and kern the new letters, and look at them at 9 to 16 px and large. Done when: the pictures are in the review. Cheaper substitute: default spacing.
+- [ ] Say in the docs that no native reader has reviewed them. Done when: the sentence is on the specimen page too. Cheaper substitute: silence.
+- [ ] Commit: `fonts: Cyrillic for three serif families`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+
+## 11. Greek and Cyrillic in the display families
+
+The font it replaces has these letters, so a document that uses them mixes two designs today.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Record what the original covers. Done when: the list has its public source.
+2. Draw one style, then the others. Done when: all are whole.
+
+- [ ] List the scripts and letters the original of `barium`, `copper`, `iridium`, `francium` covers, from its public documentation, in the family docs. Done when: each has its source. Cheaper substitute: memory.
+- [ ] Add what the original has and ours lacks: Greek and Cyrillic in `barium`, `copper` and `iridium`, and Greek in `francium`. Done when: a test finds every letter of each alphabet in every style. Cheaper substitute: Regular only.
+- [ ] Match the widths of the original with the private measurements. Done when: `tools/widths.py` counts the new letters as equal. Cheaper substitute: the widths of the base.
+- [ ] Place accents and kern the new letters, and look at them at 9 to 16 px and large. Done when: the pictures are in the review. Cheaper substitute: default spacing.
+- [ ] Say in the docs that no native reader has reviewed them. Done when: the sentence is on the specimen page too. Cheaper substitute: silence.
+- [ ] Commit: `fonts: Greek and Cyrillic for the display families`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+
+## 12. Every remaining open point answered
+
+`docs/collection/README.md` and the rough edges in 35 family docs list what was left. What no section above closes is decided here, so that nothing stays open without a word.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Collect them. Done when: `docs/limits.md` has one row for each.
+2. Answer them. Done when: no row is empty.
+
+- [ ] Collect every rough edge and open point into `docs/limits.md`, with its family and what a user would notice. Done when: the count equals that of the docs, which a test compares. Cheaper substitute: a summary.
+- [ ] Close the cheap ones in the build source. Done when: each names its commit. Cheaper substitute: leaving them.
+- [ ] State the rest as limits with the reason, among them the three weights of Neodymium (owner, 2026-12-15), the GDI clipping and the letters no native reader has seen. Done when: each row has an answer. Cheaper substitute: the word later.
+- [ ] Name a default serif in `substitution/45-impossible-os-fonts.conf`, which sets a sans and a mono but no serif. Done when: `fc-match serif` gives Titanium where only our fonts are installed. Cheaper substitute: leaving it to the system.
+- [ ] Replace the Open points of `docs/collection/README.md` with a link to `docs/limits.md`. Done when: one list is left. Cheaper substitute: two lists.
+- [ ] Commit: `docs: every limit of the collection is stated`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exits 0, and the new test fails when its production change is reverted.
 
 ## Verification
 
-- Every open point of `docs/collection/README.md` is closed here or restated in the README.
+- `docs/limits.md` has no row without an answer.
 - `python3 scripts/todo-graph.py validate` and `python3 scripts/todo-graph.py plan --check` pass.

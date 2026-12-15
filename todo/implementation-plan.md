@@ -8,30 +8,53 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 1: Pack and sync
 
-Sections: 4 | Checklist items: 17
+Sections: 16 | Checklist items: 90
 
-| Status | Reference  | Deliverable                                       | Needs                | Items |
-| ------ | ---------- | ------------------------------------------------- | -------------------- | ----- |
-| [ ]    | D01 T01 §1 | Family builds that run from this repository       | none                 | 4     |
-| [ ]    | D01 T01 §2 | First release taken by Impossible OS              | impossible-os-import | 4     |
-| [ ]    | D01 T01 §3 | Manifest the OS font catalog reads                | none                 | 5     |
-| [ ]    | D01 T01 §4 | Site at its own address, linked with its siblings | none                 | 4     |
+| Status | Reference  | Deliverable                                               | Needs                | Items |
+| ------ | ---------- | --------------------------------------------------------- | -------------------- | ----- |
+| [ ]    | D01 T01 §1 | Rebuild command and pinned bases                          | none                 | 6     |
+| [ ]    | D01 T01 §2 | First release taken by Impossible OS                      | impossible-os-import | 5     |
+| [ ]    | D01 T01 §3 | Registry facts in the manifest                            | windows-host         | 6     |
+| [ ]    | D01 T01 §4 | Links between the four sites                              | none                 | 5     |
+| [ ]    | D01 T01 §5 | Coverage and fallback order in the manifest               | none                 | 6     |
+| [ ]    | D01 T02 §1 | Families that need no measurements                        | none                 | 5     |
+| [ ]    | D01 T02 §2 | Private measurements of the replaced fonts                | windows-host         | 5     |
+| [ ]    | D01 T02 §3 | Sans families that match a replaced font                  | none                 | 6     |
+| [ ]    | D01 T02 §4 | Serif and handwriting families that match a replaced font | none                 | 5     |
+| [ ]    | D01 T02 §5 | Remaining families that match a replaced font             | none                 | 6     |
+| [ ]    | D01 T02 §6 | Argon Narrow and the bitmap containers                    | none                 | 7     |
+| [ ]    | D01 T02 §7 | Width claims proved against the originals                 | windows-host         | 6     |
+| [ ]    | D01 T03 §1 | One source for the specimens                              | none                 | 5     |
+| [ ]    | D01 T03 §2 | Website for every reader and screen                       | none                 | 6     |
+| [ ]    | D01 T03 §3 | Downloads on the release page                             | none                 | 6     |
+| [ ]    | D01 T03 §4 | Guide for people who want to help                         | none                 | 5     |
 
 ### Phase 2: Font quality
 
-Sections: 8 | Checklist items: 31
+Sections: 19 | Checklist items: 101
 
-| Status | Reference  | Deliverable                                    | Needs                         | Items |
-| ------ | ---------- | ---------------------------------------------- | ----------------------------- | ----- |
-| [ ]    | D02 T01 §1 | Selenium UI at interface sizes                 | none                          | 4     |
-| [ ]    | D02 T01 §2 | Greek and Cyrillic in Selenium UI              | none                          | 4     |
-| [ ]    | D02 T01 §3 | Iodine built from the SDK's symbols            | none                          | 5     |
-| [ ]    | D02 T01 §4 | Bismuth on a real Windows console              | windows-host, display-session | 5     |
-| [ ]    | D02 T02 §1 | One checker run over all 35 families           | none                          | 3     |
-| [ ]    | D02 T02 §2 | Greek and Cyrillic where the original has them | none                          | 4     |
-| [ ]    | D02 T02 §3 | Symbols and equations in Word                  | office                        | 3     |
-| [ ]    | D02 T02 §4 | Names checked before the first stable release  | owner-decision                | 3     |
+| Status | Reference   | Deliverable                                   | Needs                         | Items |
+| ------ | ----------- | --------------------------------------------- | ----------------------------- | ----- |
+| [ ]    | D02 T01 §1  | Selenium UI at interface sizes                | none                          | 5     |
+| [ ]    | D02 T01 §2  | Greek in Selenium UI                          | none                          | 5     |
+| [ ]    | D02 T01 §3  | Iodine built from the SDK's symbols           | none                          | 5     |
+| [ ]    | D02 T01 §4  | Bismuth on a real Windows console             | windows-host, display-session | 5     |
+| [ ]    | D02 T01 §5  | Cyrillic in Selenium UI                       | none                          | 5     |
+| [ ]    | D02 T01 §6  | Drawn italic for Selenium UI                  | none                          | 6     |
+| [ ]    | D02 T01 §7  | Molybdenum measured against Marlett           | windows-host                  | 5     |
+| [ ]    | D02 T02 §1  | One checker run over all 35 families          | none                          | 5     |
+| [ ]    | D02 T02 §2  | Greek and Cyrillic in Calcium                 | none                          | 6     |
+| [ ]    | D02 T02 §3  | Symbols and equations in Word                 | office                        | 6     |
+| [-]    | D02 T02 §4  | Names checked before the first stable release | none                          | 2     |
+| [ ]    | D02 T02 §5  | Variable fonts with names of their own        | none                          | 5     |
+| [ ]    | D02 T02 §6  | Francium Book                                 | windows-host                  | 5     |
+| [ ]    | D02 T02 §7  | The whole pack in real Windows programs       | windows-host, display-session | 6     |
+| [ ]    | D02 T02 §8  | Greek and Cyrillic in Germanium               | none                          | 6     |
+| [ ]    | D02 T02 §9  | Cyrillic in Nickel Mono                       | none                          | 6     |
+| [ ]    | D02 T02 §10 | Cyrillic in the serif families                | none                          | 6     |
+| [ ]    | D02 T02 §11 | Greek and Cyrillic in the display families    | none                          | 6     |
+| [ ]    | D02 T02 §12 | Every remaining open point answered           | none                          | 6     |
 
-Progress: 0/12 verified sections, 9 ready to run now.
+Progress: 0/35 verified sections, 1 withdrawn, 6 ready to run now.
 
-Checklist: 0/48 items completed (includes Commit items).
+Checklist: 0/191 items completed (includes Commit items).

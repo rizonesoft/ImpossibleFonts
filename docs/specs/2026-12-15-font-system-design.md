@@ -47,6 +47,16 @@ Every change sends `WM_FONTCHANGE`, so open programs update without a restart. A
 
 The families the system itself draws with: Selenium UI, Tellurium Mono, Neon, Iodine, Neodymium and Bismuth. **Restore default font settings** brings back every file and registry value of the pack. The bytes come from the other system slot, or from the recovery image when that one is damaged too, and each is checked against the hash in the manifest before it is used.
 
+## Can the collection grow without breaking anything?
+
+Yes, and that is a rule of the design (owner, 2026-12-15), because a pack gains families and a person installs hundreds of fonts.
+
+- **No fixed number.** The catalog has no limit on families, faces or files in its code. Today's loader has eight slots; those remain only as names for the system's own jobs.
+- **The image follows its content.** The size of the OS image is worked out from what goes into it plus free space for updates, and a build that does not fit stops with the numbers. It never leaves a font out in silence. `manifest.json` gives the size of every file.
+- **Memory follows use.** A font costs a catalog entry until text needs it.
+- **A full disk refuses one font.** Installing checks the space first, writes to a temporary name and then renames, so a failure leaves the fonts that were there.
+- **An update keeps what people installed.** Their fonts and registry values are still there after the system switches to its other slot, and after a pack adds, renames or retires a family.
+
 ## How are untrusted fonts kept from doing harm?
 
 A font is a program in disguise and has been a common way into kernels. A user's font is parsed and drawn outside the kernel. Until that process exists, only fonts of the pack, whose hashes are in the manifest, are read by the kernel. A file that fails a bounds check is refused with a reason and never half loaded.
