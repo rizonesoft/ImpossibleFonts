@@ -49,8 +49,8 @@ def plain(path):
 
 
 def face(font):
-    if "hhea" not in font or "head" not in font:
-        raise PackError("missing line metrics")
+    if "hhea" not in font or "head" not in font or not 16 <= font["head"].unitsPerEm <= 16384:
+        raise PackError("missing or invalid line metrics")
     name, os2 = font["name"], font["OS/2"]
     hhea = font["hhea"]
     suffix = "OpenType" if font.sfntVersion == "OTTO" else "TrueType"
@@ -154,9 +154,9 @@ def plan(root):
     fonts, families, holds, used, names = [], [], {}, {}, set()
     file_values, face_values = set(), set()
 
-    def register(value, known):
+    def register(value, known, namespace):
         if value.casefold() in known:
-            raise PackError(f"duplicate registry name: {value}")
+            raise PackError(f"duplicate {namespace} registry name: {value}")
         known.add(value.casefold())
         return value
 
@@ -179,7 +179,7 @@ def plan(root):
             found = faces(path)
             for index, item in enumerate(found):
                 item["index"] = index
-                register(item["registry_name"], face_values)
+                register(item["registry_name"], face_values, "face")
             if path.suffix == ".fon":
                 value = found[0]["family"] + " (Raster)"
             else:
@@ -187,7 +187,7 @@ def plan(root):
                 value = " & ".join(item["full_name"] for item in found) + " " + suffix
             names |= {item.get(key) for item in found for key in ("family", "gdi_family", "full_name")}
             fonts.append({"file": path.name, "slug": family["slug"], "bytes": path.stat().st_size, "sha256": digest(path), "faces": found,
-                          "registry_name": register(value, file_values)})
+                          "registry_name": register(value, file_values, "file")})
         families.append({key: family[key] for key in ("slug", "name", "role", "replaces", "version", "licence", "protected")})
     postscript = [item["postscript_name"] for font in fonts for item in font["faces"] if "postscript_name" in item]
     twice = sorted({name for name in postscript if postscript.count(name) > 1})

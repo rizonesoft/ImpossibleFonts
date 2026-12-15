@@ -56,15 +56,42 @@ class Pack(unittest.TestCase):
         path.write_text(json.dumps(data))
         self.refused("protected")
         self.assertEqual(before, pack.listing(self.root / "system"))
-        data["families"][0]["protected"] = False
-        path.write_text(json.dumps(data))
+
+    def test_face_value_collision(self):
+        self.run_pack("build")
+        before = pack.listing(self.root / "system")
+
         def rename(font):
             for record in font["name"].names:
                 if record.nameID == 4:
                     record.string = "MOLYBDENUM REGULAR".encode(record.getEncoding())
         self.edit("sulfur-symbol", rename)
-        self.refused("registry")
+        self.refused("face registry")
         self.assertEqual(before, pack.listing(self.root / "system"))
+
+    def test_file_value_collision(self):
+        self.run_pack("build")
+        before = pack.listing(self.root / "system")
+        folder = self.root / "families/molybdenum/fonts/fon"
+        folder.mkdir()
+        for name in ("a.fon", "b.fon"):
+            shutil.copyfile(ROOT / "system/Bismuth.fon", folder / name)
+        # Distinct resource subsets of the same bitmap family.
+        sizes = pack.bitmap_faces(folder / "a.fon")
+        with mock.patch.object(pack, "bitmap_faces", side_effect=[sizes[:4], sizes[4:]]):
+            self.refused("file registry")
+        self.assertEqual(before, pack.listing(self.root / "system"))
+
+    def test_zero_em(self):
+        self.run_pack("build")
+        before = pack.listing(self.root / "system")
+        self.edit("molybdenum", lambda font: setattr(font["head"], "unitsPerEm", 0))
+        self.refused("metrics")
+        self.assertEqual(before, pack.listing(self.root / "system"))
+
+    def test_missing_metrics(self):
+        self.run_pack("build")
+        before = pack.listing(self.root / "system")
         self.edit("molybdenum", lambda font: font.__delitem__("hhea"))
         self.refused("metrics")
         self.assertEqual(before, pack.listing(self.root / "system"))

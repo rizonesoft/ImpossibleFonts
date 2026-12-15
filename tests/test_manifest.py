@@ -2,6 +2,7 @@
 
 import json
 import re
+import struct
 import unittest
 from pathlib import Path
 
@@ -35,6 +36,26 @@ class Manifest(unittest.TestCase):
         self.assertEqual(len(self.data["families"]), 35)
         for family in self.data["families"]:
             self.assertIs(family["protected"], family["slug"] in PROTECTED)
+
+    def test_bitmap_indices(self):
+        # Read the independent FONTDIR index built by Bismuth's writers.fon.
+        data = (ROOT / "system/Bismuth.fon").read_bytes()
+        header = struct.unpack_from("<I", data, 60)[0]
+        table = header + struct.unpack_from("<H", data, header + 36)[0]
+        shift, kind, count, offset = struct.unpack_from("<HHH4xH", data, table)
+        self.assertEqual((kind, count), (0x8007, 1))
+        start = offset << shift
+        total = struct.unpack_from("<H", data, start)[0]
+        faces = next(
+            f["faces"] for f in self.data["fonts"] if f["file"] == "Bismuth.fon"
+        )
+        self.assertEqual(len(faces), total)
+        cursor = start + 2
+        for face in faces:
+            ordinal = struct.unpack_from("<H", data, cursor)[0]
+            cell = struct.unpack_from("<HH", data, cursor + 2 + 86)
+            self.assertEqual((face["index"], face["cell"]), (ordinal - 1, list(cell)))
+            cursor = data.index(b"\0", cursor + 2 + 0x71 + 1) + 1
 
     def test_registry(self):
         values = set()
