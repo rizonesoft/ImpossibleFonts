@@ -1,0 +1,1287 @@
+{
+  "argon": [
+    {
+      "name": "Arimo[wght].ttf",
+      "version": "1.341",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/arimo/Arimo%5Bwght%5D.ttf",
+      "sha256": "e43898b143ec826ac8cb4034816458a7047fbe0836558de2a1f8c6223ae3e0ca"
+    },
+    {
+      "name": "Arimo-Italic[wght].ttf",
+      "version": "1.341",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/arimo/Arimo-Italic%5Bwght%5D.ttf",
+      "sha256": "a80fc54fd0233c1dfe298577c4d00f5ae81d5bb83510975e473c47e699b7f4ed"
+    }
+  ],
+  "titanium": [
+    {
+      "name": "Tinos-Regular.ttf",
+      "version": "1.340",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/tinos/Tinos-Regular.ttf",
+      "sha256": "60a0e8ef0c04dd5dd69ffe91025fa2ae5836cbd35600a82ba031977557e2cb61"
+    },
+    {
+      "name": "Tinos-Italic.ttf",
+      "version": "1.340",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/tinos/Tinos-Italic.ttf",
+      "sha256": "5942266ed398b155d7dc23e36833e7ec6be988f2439bdbeb8ef1bede808eaa91"
+    },
+    {
+      "name": "Tinos-Bold.ttf",
+      "version": "1.340",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/tinos/Tinos-Bold.ttf",
+      "sha256": "393269dbab8899f938db19783eca5eac92eb431f7ae0ab45b8349ca895f1a06b"
+    },
+    {
+      "name": "Tinos-BoldItalic.ttf",
+      "version": "1.340",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/tinos/Tinos-BoldItalic.ttf",
+      "sha256": "a5de79f0fe863ea0954757acb3d47b3ccd0a930ce3dd5b97230cd3866790a06e"
+    }
+  ],
+  "cobalt-mono": [
+    {
+      "name": "Cousine-Regular.ttf",
+      "version": "1.241",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/cousine/Cousine-Regular.ttf",
+      "sha256": "1da22250675fc4c42fcf3a9736c44bc0570516105331443b663fd5cfbd1412fe"
+    },
+    {
+      "name": "Cousine-Italic.ttf",
+      "version": "1.241",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/cousine/Cousine-Italic.ttf",
+      "sha256": "ea2a76ae3d0ece9cd59f0d30fdc08dd70e8f5f457beee5b0852a7b50c2286c7c"
+    },
+    {
+      "name": "Cousine-Bold.ttf",
+      "version": "1.241",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/cousine/Cousine-Bold.ttf",
+      "sha256": "17c8a7245156d2253531c9e529474937b09d9f641c5ae7695c5e33f22822eef4"
+    },
+    {
+      "name": "Cousine-BoldItalic.ttf",
+      "version": "1.241",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/cousine/Cousine-BoldItalic.ttf",
+      "sha256": "848e858726fee0ae27b754e4cd6a2755209bf1428a8c91f747696d58c33906c3"
+    }
+  ],
+  "tellurium-mono": [
+    {
+      "name": "CascadiaCode[wght].ttf",
+      "version": "2407.024",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/cascadiacode/CascadiaCode%5Bwght%5D.ttf",
+      "sha256": "30f2e14a5c389b346b1fce110c4ddcf0dc5ce8265faf5eca2ab7323f49dba590"
+    },
+    {
+      "name": "CascadiaCode-Italic[wght].ttf",
+      "version": "2407.024",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/cascadiacode/CascadiaCode-Italic%5Bwght%5D.ttf",
+      "sha256": "33559b4beb60523b824e25a416b5de2779a9bc7c7ce32ce128490b42acbf4681"
+    }
+  ],
+  "carbon": [
+    {
+      "name": "Carlito-Regular.ttf",
+      "version": "1.104",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/carlito/Carlito-Regular.ttf",
+      "sha256": "f6418f708baede9789daef5d458c0f53d2a888af9820e8062934e504fedc6595"
+    },
+    {
+      "name": "Carlito-Italic.ttf",
+      "version": "1.104",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/carlito/Carlito-Italic.ttf",
+      "sha256": "0b019225e58d702bfedcbd35c21696769f8ee115cb6343f84c2f240312450d1c"
+    },
+    {
+      "name": "Carlito-Bold.ttf",
+      "version": "1.104",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/carlito/Carlito-Bold.ttf",
+      "sha256": "bb5d20f79b82599ec72983597437373a80f2d2085fa91fc144fd74e876a594db"
+    },
+    {
+      "name": "Carlito-BoldItalic.ttf",
+      "version": "1.104",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/carlito/Carlito-BoldItalic.ttf",
+      "sha256": "b32928186c119599e03ca6a1ffc680fdcb7fac95772f4b95d989cf6cd3861517"
+    }
+  ],
+  "calcium": [
+    {
+      "name": "Caladea-Regular.ttf",
+      "version": "1.001",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/caladea/Caladea-Regular.ttf",
+      "sha256": "f1e899278b7b4491aba5b6a8253c4b04c050cc59b21865be5c37559a775153cd"
+    },
+    {
+      "name": "Caladea-Italic.ttf",
+      "version": "1.001",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/caladea/Caladea-Italic.ttf",
+      "sha256": "4359a8e24f748b6447b1ff6d7a174febe70961d29f8bb8634b56dacd740a3deb"
+    },
+    {
+      "name": "Caladea-Bold.ttf",
+      "version": "1.001",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/caladea/Caladea-Bold.ttf",
+      "sha256": "ae3cb2dcbc925809dd29d2a44e9802211cab66be541bacbfc9c08c74b27c3742"
+    },
+    {
+      "name": "Caladea-BoldItalic.ttf",
+      "version": "1.001",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/caladea/Caladea-BoldItalic.ttf",
+      "sha256": "ccabaa7b7e2fdf253d2b1a5fa699dd8a3df8d835a9eb285ad82631a677eb76c0"
+    }
+  ],
+  "germanium": [
+    {
+      "name": "Gelasio[wght].ttf",
+      "version": "1.008",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/gelasio/Gelasio%5Bwght%5D.ttf",
+      "sha256": "4daecea457258c9ebeb8bc99ed3fd24353618bfad3ea4b93fa0b5d0468fc04e4"
+    },
+    {
+      "name": "Gelasio-Italic[wght].ttf",
+      "version": "1.008",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/gelasio/Gelasio-Italic%5Bwght%5D.ttf",
+      "sha256": "52559e845a4d33514e5f93bb9ae7dbeae1894a53f2c565a15f18af40cd337c09"
+    }
+  ],
+  "vanadium": [
+    {
+      "name": "DejaVuSans-Bold.ttf",
+      "version": "2.37",
+      "address": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip",
+      "sha256": "e6476c1b80502924294eed40894c5b18e06c181444ca953e5334262df9c27724",
+      "member": "dejavu-fonts-ttf-2.37/ttf/DejaVuSans-Bold.ttf",
+      "archive_sha256": "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a"
+    },
+    {
+      "name": "DejaVuSans-BoldOblique.ttf",
+      "version": "2.37",
+      "address": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip",
+      "sha256": "eb436dca0c2594b73d8b603b892e374fdfd8d885d25ffb4f18df4c4c0b49e50f",
+      "member": "dejavu-fonts-ttf-2.37/ttf/DejaVuSans-BoldOblique.ttf",
+      "archive_sha256": "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a"
+    },
+    {
+      "name": "DejaVuSans-ExtraLight.ttf",
+      "version": "2.37",
+      "address": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip",
+      "sha256": "6cb0746a1f68d176bebe83752cee35ebdf726cb1a1e88a01fc038ddf76de9ea8",
+      "member": "dejavu-fonts-ttf-2.37/ttf/DejaVuSans-ExtraLight.ttf",
+      "archive_sha256": "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a"
+    },
+    {
+      "name": "DejaVuSans-Oblique.ttf",
+      "version": "2.37",
+      "address": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip",
+      "sha256": "4af75fa16ee6d3ad43e1ecec41862c24954af26a55c6bb1ebb27bd486a50f5f4",
+      "member": "dejavu-fonts-ttf-2.37/ttf/DejaVuSans-Oblique.ttf",
+      "archive_sha256": "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a"
+    },
+    {
+      "name": "DejaVuSans.ttf",
+      "version": "2.37",
+      "address": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip",
+      "sha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+      "member": "dejavu-fonts-ttf-2.37/ttf/DejaVuSans.ttf",
+      "archive_sha256": "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a"
+    },
+    {
+      "name": "DejaVuSansCondensed-Bold.ttf",
+      "version": "2.37",
+      "address": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip",
+      "sha256": "38098d0b8edd8430a0f53fb2831b5d36037563a998a620d3c87a4d7591766d20",
+      "member": "dejavu-fonts-ttf-2.37/ttf/DejaVuSansCondensed-Bold.ttf",
+      "archive_sha256": "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a"
+    },
+    {
+      "name": "DejaVuSansCondensed-BoldOblique.ttf",
+      "version": "2.37",
+      "address": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip",
+      "sha256": "43f9fd6b77edf174553cf94857c77c63de7ddb0c6751fd1390e73223518e128f",
+      "member": "dejavu-fonts-ttf-2.37/ttf/DejaVuSansCondensed-BoldOblique.ttf",
+      "archive_sha256": "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a"
+    },
+    {
+      "name": "DejaVuSansCondensed-Oblique.ttf",
+      "version": "2.37",
+      "address": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip",
+      "sha256": "dc3526fa25fae4278c4e34b47d4c049b6923421c70921032a0db11bfe9c1b0cf",
+      "member": "dejavu-fonts-ttf-2.37/ttf/DejaVuSansCondensed-Oblique.ttf",
+      "archive_sha256": "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a"
+    },
+    {
+      "name": "DejaVuSansCondensed.ttf",
+      "version": "2.37",
+      "address": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip",
+      "sha256": "8550cd5ca1acb65a8fc7877c46939cd0b4d909f8e7bc1e24716873d918c5e549",
+      "member": "dejavu-fonts-ttf-2.37/ttf/DejaVuSansCondensed.ttf",
+      "archive_sha256": "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a"
+    }
+  ],
+  "selenium-ui": [
+    {
+      "name": "selawik.glyphs",
+      "version": "1.001",
+      "address": "https://raw.githubusercontent.com/microsoft/Selawik/89362e84731d1f5777fa078fd4d5ebbd339e4378/Source%20files/Glyphs/selawik.glyphs",
+      "sha256": "a16e3ba2a2f383ffe205d1ba2acd5569ead2029dfc2ee3cb3dc942d83017b1a9"
+    }
+  ],
+  "indium": [
+    {
+      "name": "InterVariable-Italic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "d6f1f6a172d9e588438db9f986fd5cfad7b30f644374080a8a9d4d91e344586f",
+      "member": "InterVariable-Italic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterVariable.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "4989b125924991b90d05b2d16e0e388c48f7d5bb8b30539bbf9c755278d0ccaf",
+      "member": "InterVariable.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-Black.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "6342d3ea6dc088b43867f615e807d898adf100c93edb978b8e52c5eb71a264da",
+      "member": "extras/ttf/Inter-Black.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-BlackItalic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "1737f7d5b391520e9adcc3ea8c730a0854fe6fdd9b9c93c4100c89beb215a931",
+      "member": "extras/ttf/Inter-BlackItalic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-Bold.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "288316099b1e0a47a4716d159098005eef7c0066921f34e3200393dbdb01947f",
+      "member": "extras/ttf/Inter-Bold.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-BoldItalic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "948405a16cdc62701da5f4005ed068ca5f4d27061d98f7974ccfc37831d9581d",
+      "member": "extras/ttf/Inter-BoldItalic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-ExtraBold.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "e6756ad5690b77606aa62249a7b420d9902d45cae4b0048a24911fd4324b0a22",
+      "member": "extras/ttf/Inter-ExtraBold.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-ExtraBoldItalic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "31b58a00cb9e8d00cb936057285282310e81d2f834461264c543c96983af64a6",
+      "member": "extras/ttf/Inter-ExtraBoldItalic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-ExtraLight.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "f3c7079d9eb4a799251a844acea9eb55f99094479306e2ac1bee875dd9f7ae80",
+      "member": "extras/ttf/Inter-ExtraLight.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-ExtraLightItalic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "22fca887d9a9336e8a29601b19683947a57b53911c74e251c3657ee798635275",
+      "member": "extras/ttf/Inter-ExtraLightItalic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-Italic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "bbc051dd204b5019a1aa0bc0ae2aa8a05ab13e7a3f979fa357631dc7feb6833a",
+      "member": "extras/ttf/Inter-Italic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-Light.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "164414f0aacbe98a7e64addc43f7b3bfd2e32f7b90e101feeab227f14c371bda",
+      "member": "extras/ttf/Inter-Light.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-LightItalic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "c3f9efa776957eefaeac8a2991a990fd1bba6cb928dbaeab7abd0655f3a7693c",
+      "member": "extras/ttf/Inter-LightItalic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-Medium.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "97ad806f526e41546d46365bb3a393145f75b7b1568913db74549ad8b8dba872",
+      "member": "extras/ttf/Inter-Medium.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-MediumItalic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "51c2c8d7c36f7c26e6e2678b5c3069b329bde9a081154553b0f5bc2d4fc14075",
+      "member": "extras/ttf/Inter-MediumItalic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-Regular.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
+      "member": "extras/ttf/Inter-Regular.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-SemiBold.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "78a843fade9d4612a5567302fb595b56976eb5fcebf4fea5a5912d638bafcde3",
+      "member": "extras/ttf/Inter-SemiBold.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-SemiBoldItalic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "eff2930c3d3b35d3fcf5f76252b6baef4c3e907d9d2fde1d16cf5d417f8deef4",
+      "member": "extras/ttf/Inter-SemiBoldItalic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-Thin.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "22453f995345e5618d539315a8501f4c74ca41d1898ce44e7d1b8206f0d097d4",
+      "member": "extras/ttf/Inter-Thin.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "Inter-ThinItalic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "d89ffb2849ef91246283de40a929f671b6e0c8ad1c235701f9362fb0406b4cce",
+      "member": "extras/ttf/Inter-ThinItalic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-Black.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "25460b0d5b3afd9764d63cf838f94145af624f8d4c9d20e0f74116be42878b32",
+      "member": "extras/ttf/InterDisplay-Black.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-BlackItalic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "d4f3426d62f37f4960352201d109b07f4d50e689e321938770af1ca2d4729c67",
+      "member": "extras/ttf/InterDisplay-BlackItalic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-Bold.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "b74c8e0dd744b3347faca4c96bc7b2e32f7d6f62300a79b1d1a99331e44a5bc4",
+      "member": "extras/ttf/InterDisplay-Bold.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-BoldItalic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "71e7d3709238b1c21b107ba6433d3a87c6377041a507afd9cf7de3c36ab585f2",
+      "member": "extras/ttf/InterDisplay-BoldItalic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-ExtraBold.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "776d88313defcd42d33bc43bddcba6fc1e93ee3eaeca1c1ded2eacf2baec9d24",
+      "member": "extras/ttf/InterDisplay-ExtraBold.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-ExtraBoldItalic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "857cf06880d9fe99f9d588a64386b875c2d7001c43624e086d0b8424b55bf415",
+      "member": "extras/ttf/InterDisplay-ExtraBoldItalic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-ExtraLight.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "0d6606f81e4e5e98255e5194138229056380a74fcdebd779d4616d9ebc2819ed",
+      "member": "extras/ttf/InterDisplay-ExtraLight.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-ExtraLightItalic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "9d055889c083f1f8869a2a9ea1440da9168e996f589ae43a36415a27c857a37b",
+      "member": "extras/ttf/InterDisplay-ExtraLightItalic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-Italic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "20cf47556669f80d12966d2f5eac5054b7486ce5d076feb744dbe24842e2593b",
+      "member": "extras/ttf/InterDisplay-Italic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-Light.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "1d6072bc7807fa7bf08a6d273368f04ac68e77438258f32975057a61c8772811",
+      "member": "extras/ttf/InterDisplay-Light.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-LightItalic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "07d4f953666f6e60022fc2fd6e62c48fe616bff7f2bf7eeaaeebc8febd01bfc9",
+      "member": "extras/ttf/InterDisplay-LightItalic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-Medium.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "99665c256585aeaab2d06950c2d7715cca8fd7883c2d0e7a421b8b287e1f17de",
+      "member": "extras/ttf/InterDisplay-Medium.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-MediumItalic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "443cfbc6d8013dd0c6f4f2a3952ee02a3b84a1ba44fd1456419b7e4f96f8c2a2",
+      "member": "extras/ttf/InterDisplay-MediumItalic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-Regular.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "99614bda7ff423aaf470990692dd93613a5971ab4446e4a6d5a83b3d74865074",
+      "member": "extras/ttf/InterDisplay-Regular.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-SemiBold.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "0310d7a325896129730c6c8cf9a6e0f81ee258bedf77b1ff059b2a7b75f74e02",
+      "member": "extras/ttf/InterDisplay-SemiBold.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-SemiBoldItalic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "7ff566a2fb8e811f6c846050444c3638b7d370fa3aabd08758fb8a0a2012b1ee",
+      "member": "extras/ttf/InterDisplay-SemiBoldItalic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-Thin.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "52762c933467ae114fd5b862c8cffdc289c8f93ef4073782fec1238d3d4a66df",
+      "member": "extras/ttf/InterDisplay-Thin.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    },
+    {
+      "name": "InterDisplay-ThinItalic.ttf",
+      "version": "4.001",
+      "address": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "sha256": "c3fc28a382edd767041e5ce3cf669cf8b09a150cffbe2086f798e8c5097fd257",
+      "member": "extras/ttf/InterDisplay-ThinItalic.ttf",
+      "archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+    }
+  ],
+  "nickel-mono": [
+    {
+      "name": "Inconsolata[wdth,wght].ttf",
+      "version": "3.001",
+      "address": "families/nickel-mono/source/base/Inconsolata[wdth,wght].ttf",
+      "sha256": "23ded25b447074d00659392bf9b1123d89df55cb07b0ad9bfef3366d199b5fcb"
+    }
+  ],
+  "argon-narrow": [
+    {
+      "name": "Bold.sfd",
+      "version": "1.07.6",
+      "address": "families/argon-narrow/source/src/Bold.sfd",
+      "sha256": "3b0c24ae42f33ab911eb187d3c2888715777e6d8fe8d13176bd72917bd763fe4"
+    },
+    {
+      "name": "BoldItalic.sfd",
+      "version": "1.07.6",
+      "address": "families/argon-narrow/source/src/BoldItalic.sfd",
+      "sha256": "344a3fe5272e3e5ff6005628ce83a7167d5845e7428f471947280c68f62f3923"
+    },
+    {
+      "name": "Italic.sfd",
+      "version": "1.07.6",
+      "address": "families/argon-narrow/source/src/Italic.sfd",
+      "sha256": "98311e966a72639c1a7e1c46ec454fb34d432dd487aefd168b13fba07991c4e4"
+    },
+    {
+      "name": "Regular.sfd",
+      "version": "1.07.6",
+      "address": "families/argon-narrow/source/src/Regular.sfd",
+      "sha256": "f114a5b4b274c72b625e88c690a27f2ac097cec53071cf1e605bdca7ebc08fcc"
+    }
+  ],
+  "platinum": [
+    {
+      "name": "texgyrepagella-bold.otf",
+      "version": "2.501",
+      "address": "families/platinum/source/base/texgyrepagella-bold.otf",
+      "sha256": "dd4f9b69f0b24f1fb9be8634abf1fce2009e5c68a30842a3e9f5d6e535900abd"
+    },
+    {
+      "name": "texgyrepagella-bolditalic.otf",
+      "version": "2.501",
+      "address": "families/platinum/source/base/texgyrepagella-bolditalic.otf",
+      "sha256": "556fd64655a92bd9f5485ae2c03f7b9cdaf745a27a91d7edb3c3abde997206d2"
+    },
+    {
+      "name": "texgyrepagella-italic.otf",
+      "version": "2.501",
+      "address": "families/platinum/source/base/texgyrepagella-italic.otf",
+      "sha256": "069bb27f48eb98a741715227fc6e4b7baf3639c29fc13925f70d1ed8884ac29a"
+    },
+    {
+      "name": "texgyrepagella-regular.otf",
+      "version": "2.501",
+      "address": "families/platinum/source/base/texgyrepagella-regular.otf",
+      "sha256": "44e64260716d8f2bbe412baa1ee99b7c995190ac4573177c24def0b9200438c7"
+    }
+  ],
+  "gold": [
+    {
+      "name": "EBGaramond-Italic[wght].ttf",
+      "version": "1.003",
+      "address": "families/gold/source/base/EBGaramond-Italic[wght].ttf",
+      "sha256": "bba2c4499c93c9612b90b9825d32b07da52fce2fe57562a1eb6b833553f93c4e"
+    },
+    {
+      "name": "EBGaramond[wght].ttf",
+      "version": "1.003",
+      "address": "families/gold/source/base/EBGaramond[wght].ttf",
+      "sha256": "ef9512f92f6d579e5dc75af59a5a4b1b8b47d2eda89e00b954d44520e5369027"
+    }
+  ],
+  "cesium": [
+    {
+      "name": "texgyreadventor-bold.otf",
+      "version": "2.501",
+      "address": "families/cesium/source/base/texgyreadventor-bold.otf",
+      "sha256": "e373ae29c808c6d9149e3add46564f9acdb6ebfcd0ee311f6a55560226994720"
+    },
+    {
+      "name": "texgyreadventor-bolditalic.otf",
+      "version": "2.501",
+      "address": "families/cesium/source/base/texgyreadventor-bolditalic.otf",
+      "sha256": "d524c5596812aeee8fed5c81739056ada7a305b84591ea30e30c025b860b311d"
+    },
+    {
+      "name": "texgyreadventor-italic.otf",
+      "version": "2.501",
+      "address": "families/cesium/source/base/texgyreadventor-italic.otf",
+      "sha256": "1f21a5a07c207f70785dd6cbe4fcb2e0a3f60823b219efb01790a72d8a61b3cb"
+    },
+    {
+      "name": "texgyreadventor-regular.otf",
+      "version": "2.501",
+      "address": "families/cesium/source/base/texgyreadventor-regular.otf",
+      "sha256": "ee265c1c9728be9491c7f0d7fcdcb2f97bc35040a6dc1f9815265cee333e155b"
+    }
+  ],
+  "copper": [
+    {
+      "name": "ComicNeue-Bold.ttf",
+      "version": "2.003",
+      "address": "families/copper/source/base/ComicNeue-Bold.ttf",
+      "sha256": "3e7e5fccfd7e0788f317b43312151c1bd5cf058c9697a8d83eac3939050bd61e"
+    },
+    {
+      "name": "ComicNeue-BoldItalic.ttf",
+      "version": "2.003",
+      "address": "families/copper/source/base/ComicNeue-BoldItalic.ttf",
+      "sha256": "5c312c2a2fa64eee82f3b87fcfab8f3b12a5e59b043124401d322eb323cfbf16"
+    },
+    {
+      "name": "ComicNeue-Italic.ttf",
+      "version": "2.003",
+      "address": "families/copper/source/base/ComicNeue-Italic.ttf",
+      "sha256": "e06bfd1552f5c9464c5665733ffd69239b0593885dbb9e059688a5900f78cf98"
+    },
+    {
+      "name": "ComicNeue-Light.ttf",
+      "version": "2.003",
+      "address": "families/copper/source/base/ComicNeue-Light.ttf",
+      "sha256": "efb91c06dccc264f07f800c0691d40c94e8cfce6183daade0709268bec178f76"
+    },
+    {
+      "name": "ComicNeue-LightItalic.ttf",
+      "version": "2.003",
+      "address": "families/copper/source/base/ComicNeue-LightItalic.ttf",
+      "sha256": "a6d36baee09c7025916ddb517835458d15ef890291507197a54875ccc096b927"
+    },
+    {
+      "name": "ComicNeue-Regular.ttf",
+      "version": "2.003",
+      "address": "families/copper/source/base/ComicNeue-Regular.ttf",
+      "sha256": "a0ee5a37c8b27c4db0700137d928598b1e23b0089e1546a8961909176b779360"
+    }
+  ],
+  "manganese-math": [
+    {
+      "name": "STIXTwoMath-Regular.ttf",
+      "version": "2.12 b168a",
+      "address": "https://raw.githubusercontent.com/stipub/stixfonts/8365f8a99dc24d7e34542f8d008678a0cd92adff/fonts/static_ttf/STIXTwoMath-Regular.ttf",
+      "sha256": "562551b15b836e6e01d1b7350909baf3c8c8d83260c1190fbf4544333e6936de"
+    }
+  ],
+  "iodine": [
+    {
+      "name": "FluentSystemIcons-Filled.ttf",
+      "version": "2.0.348",
+      "address": "https://registry.npmjs.org/@fluentui/react-icons/-/react-icons-2.0.348.tgz",
+      "sha256": "0a3025d4ffe3fd403935ddc82528ba016bd0edcb7acf5288a9c8d49e752b9a8f",
+      "member": "package/lib/utils/fonts/FluentSystemIcons-Filled.ttf",
+      "archive_sha256": "9187e072fe9cc26874fc3edaec023a728c09676b47ff9a87c7ab7453de5d6554"
+    },
+    {
+      "name": "FluentSystemIcons-Regular.ttf",
+      "version": "2.0.348",
+      "address": "https://registry.npmjs.org/@fluentui/react-icons/-/react-icons-2.0.348.tgz",
+      "sha256": "8a8a6a93c3a41540ff88dfea6e070791f4513a0e26a72753cf55b5275fd7e1da",
+      "member": "package/lib/utils/fonts/FluentSystemIcons-Regular.ttf",
+      "archive_sha256": "9187e072fe9cc26874fc3edaec023a728c09676b47ff9a87c7ab7453de5d6554"
+    }
+  ],
+  "neon": [
+    {
+      "name": "NotoEmoji[wght].ttf",
+      "version": "3.002",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notoemoji/NotoEmoji%5Bwght%5D.ttf",
+      "sha256": "de6c18832938afc99caf132b39d6a30a19bac7f2e812e28db2535b4608d27551"
+    },
+    {
+      "name": "NotoColorEmoji.ttf",
+      "version": "2.057",
+      "address": "https://raw.githubusercontent.com/googlefonts/noto-emoji/3f09871afd5de7289104b2feb6192f5c196af32a/2D/fonts/NotoColorEmoji.ttf",
+      "sha256": "15671215ab769fdc7162a045d56fd7d7e477c51b04e6b3c761d914d8fdd6cc44"
+    },
+    {
+      "name": "Noto-COLRv1.ttf",
+      "version": "2.057",
+      "address": "https://raw.githubusercontent.com/googlefonts/noto-emoji/3f09871afd5de7289104b2feb6192f5c196af32a/2D/fonts/Noto-COLRv1.ttf",
+      "sha256": "b8e25ea68db82f9e4d0aee921f4420be2be39887bd5c893a2ad98710531f9d0c"
+    }
+  ],
+  "neodymium": [
+    {
+      "name": "NotoSansCJK-Light.ttc",
+      "version": "2.004",
+      "address": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTC/NotoSansCJK-Light.ttc",
+      "sha256": "872def437cf8b9c41bf1736da891e34a8c25b764c0c4a51418d3745570660f42"
+    },
+    {
+      "name": "NotoSansCJK-Regular.ttc",
+      "version": "2.004",
+      "address": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTC/NotoSansCJK-Regular.ttc",
+      "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
+    },
+    {
+      "name": "NotoSansCJK-Bold.ttc",
+      "version": "2.004",
+      "address": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTC/NotoSansCJK-Bold.ttc",
+      "sha256": "faa5f3656a78b2e2d450d27fe8382c778bc2b6bb5ea29c986664a6a435056ceb"
+    },
+    {
+      "name": "NotoSansCJK-VF.otf.ttc",
+      "version": "2.004",
+      "address": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/Variable/OTC/NotoSansCJK-VF.otf.ttc",
+      "sha256": "d3d8256cdec8dbcb3552284bc6b20c734dd60c2ee9df83b5758e34807c4bac32"
+    },
+    {
+      "name": "NotoSansHK-VF.otf",
+      "version": "2.004",
+      "address": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/Variable/OTF/Subset/NotoSansHK-VF.otf",
+      "sha256": "3432530bc55e0943f878a3b18bb062e7954654c04e9d66c2ae80b6eb62d176c6"
+    },
+    {
+      "name": "NotoSansJP-VF.otf",
+      "version": "2.004",
+      "address": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/Variable/OTF/Subset/NotoSansJP-VF.otf",
+      "sha256": "85e5ef353081175fb9f764f037c550dd4b5ad913cb030c0de98a5d4d4018014b"
+    },
+    {
+      "name": "NotoSansKR-VF.otf",
+      "version": "2.004",
+      "address": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/Variable/OTF/Subset/NotoSansKR-VF.otf",
+      "sha256": "e647f53b18a4823647a51bcbdac866617701a4dd8ce495bac2db5ecea88d8f21"
+    },
+    {
+      "name": "NotoSansSC-VF.otf",
+      "version": "2.004",
+      "address": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/Variable/OTF/Subset/NotoSansSC-VF.otf",
+      "sha256": "d13ed01ec8aa45d6178999b648e96fb92150683e9f8e2a581f2acf208dcbe44b"
+    },
+    {
+      "name": "NotoSansTC-VF.otf",
+      "version": "2.004",
+      "address": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/Variable/OTF/Subset/NotoSansTC-VF.otf",
+      "sha256": "a080726eee9d78ec74fd95184a79c58c3085f10713e26876aab0130f543e9120"
+    }
+  ],
+  "tungsten-dings": [
+    {
+      "name": "NotoSansSymbols2-Regular.ttf",
+      "version": "2.008",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosanssymbols2/NotoSansSymbols2-Regular.ttf",
+      "sha256": "7d5fb73b7ca67a6798101741f5d280a3d016a56a197afcd4199dbb57b4b82a21"
+    },
+    {
+      "name": "NotoSansSymbols[wght].ttf",
+      "version": "2.003",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosanssymbols/NotoSansSymbols%5Bwght%5D.ttf",
+      "sha256": "f7e7e04b4a24b6c78893d50cbfd2b2f6cae49617ab047bfef668d252adb128f7"
+    },
+    {
+      "name": "NotoSansMath-Regular.ttf",
+      "version": "3.000",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosansmath/NotoSansMath-Regular.ttf",
+      "sha256": "3f495fe933c06786e4d5f6d86b8ee70b6753a68ee3b9d87528726de0f6e2c47d"
+    },
+    {
+      "name": "NotoEmoji[wght].ttf",
+      "version": "3.002",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notoemoji/NotoEmoji%5Bwght%5D.ttf",
+      "sha256": "de6c18832938afc99caf132b39d6a30a19bac7f2e812e28db2535b4608d27551"
+    },
+    {
+      "name": "NotoSans[wdth,wght].ttf",
+      "version": "2.015",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosans/NotoSans%5Bwdth,wght%5D.ttf",
+      "sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d"
+    }
+  ],
+  "rhodium-web": [
+    {
+      "name": "NotoSansSymbols2-Regular.ttf",
+      "version": "2.008",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosanssymbols2/NotoSansSymbols2-Regular.ttf",
+      "sha256": "7d5fb73b7ca67a6798101741f5d280a3d016a56a197afcd4199dbb57b4b82a21"
+    },
+    {
+      "name": "NotoSansSymbols[wght].ttf",
+      "version": "2.003",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosanssymbols/NotoSansSymbols%5Bwght%5D.ttf",
+      "sha256": "f7e7e04b4a24b6c78893d50cbfd2b2f6cae49617ab047bfef668d252adb128f7"
+    },
+    {
+      "name": "NotoSansMath-Regular.ttf",
+      "version": "3.000",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosansmath/NotoSansMath-Regular.ttf",
+      "sha256": "3f495fe933c06786e4d5f6d86b8ee70b6753a68ee3b9d87528726de0f6e2c47d"
+    },
+    {
+      "name": "NotoEmoji[wght].ttf",
+      "version": "3.002",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notoemoji/NotoEmoji%5Bwght%5D.ttf",
+      "sha256": "de6c18832938afc99caf132b39d6a30a19bac7f2e812e28db2535b4608d27551"
+    }
+  ],
+  "sulfur-symbol": [
+    {
+      "name": "STIXTwoMath_400Regular.ttf",
+      "version": "2.12 b168a",
+      "address": "https://registry.npmjs.org/@expo-google-fonts/stix-two-math/-/stix-two-math-0.4.0.tgz",
+      "sha256": "c3377c20641ecee349677e3f6cc71a6405c30cda7171a4cbc4a1c3970cfff0b4",
+      "member": "package/400Regular/STIXTwoMath_400Regular.ttf",
+      "archive_sha256": "7eb88dbfe9fbd26a7ea5a14db71790353a82a74f0a8bb20c57948648ec00e5e4"
+    }
+  ],
+  "molybdenum": [],
+  "thallium": [
+    {
+      "name": "DejaVuSansCondensed-Bold.ttf",
+      "version": "2.37",
+      "address": "families/thallium/source/base/DejaVuSansCondensed-Bold.ttf",
+      "sha256": "38098d0b8edd8430a0f53fb2831b5d36037563a998a620d3c87a4d7591766d20"
+    },
+    {
+      "name": "DejaVuSansCondensed-BoldOblique.ttf",
+      "version": "2.37",
+      "address": "families/thallium/source/base/DejaVuSansCondensed-BoldOblique.ttf",
+      "sha256": "43f9fd6b77edf174553cf94857c77c63de7ddb0c6751fd1390e73223518e128f"
+    },
+    {
+      "name": "DejaVuSansCondensed-Oblique.ttf",
+      "version": "2.37",
+      "address": "families/thallium/source/base/DejaVuSansCondensed-Oblique.ttf",
+      "sha256": "dc3526fa25fae4278c4e34b47d4c049b6923421c70921032a0db11bfe9c1b0cf"
+    },
+    {
+      "name": "DejaVuSansCondensed.ttf",
+      "version": "2.37",
+      "address": "families/thallium/source/base/DejaVuSansCondensed.ttf",
+      "sha256": "8550cd5ca1acb65a8fc7877c46939cd0b4d909f8e7bc1e24716873d918c5e549"
+    }
+  ],
+  "terbium": [
+    {
+      "name": "FiraSans-Black.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-Black.ttf",
+      "sha256": "0ab27e9178d7f74898dd26e3a5f10eb7922bb2a88a2903e00796c4f7c7e08cc0"
+    },
+    {
+      "name": "FiraSans-BlackItalic.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-BlackItalic.ttf",
+      "sha256": "81bc0f5fac5b1ba562c1625319676e8202fec01b47e1e09b35db88210c30cf68"
+    },
+    {
+      "name": "FiraSans-Bold.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-Bold.ttf",
+      "sha256": "a4d8e149ecdd4874a0726eb0af894488b3b31c423d6b0017c8f415ed1b795b45"
+    },
+    {
+      "name": "FiraSans-BoldItalic.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-BoldItalic.ttf",
+      "sha256": "1b96c16db9819bcaa9d588068bb397bb6e977c4874965d3d50d789a1943757eb"
+    },
+    {
+      "name": "FiraSans-ExtraBold.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-ExtraBold.ttf",
+      "sha256": "0a26cff904d790f7ade2bffaf227b5fecdbeffdac1695fdbd640e086fe4e7152"
+    },
+    {
+      "name": "FiraSans-ExtraBoldItalic.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-ExtraBoldItalic.ttf",
+      "sha256": "eb26df1afeec1f817977c8729b4a1ba5ef07d7c821d39cbff6348e491c748f5f"
+    },
+    {
+      "name": "FiraSans-ExtraLight.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-ExtraLight.ttf",
+      "sha256": "f575442d8b863086599208c9b69d0e345a0936f3ec27b12b3fbc41526b56e838"
+    },
+    {
+      "name": "FiraSans-ExtraLightItalic.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-ExtraLightItalic.ttf",
+      "sha256": "f4d66af27c828a269d5df483a488404605957d0f4aeead8ebbc9a20dad24b115"
+    },
+    {
+      "name": "FiraSans-Italic.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-Italic.ttf",
+      "sha256": "a4204f9a8029c1c55daa5385ac95936f74abea3e232770f1fb2862a19d1dfa13"
+    },
+    {
+      "name": "FiraSans-Light.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-Light.ttf",
+      "sha256": "e2172f4a23e9be22f977c34de3897d890401bbc5e9c47df968dfa2c01fb32235"
+    },
+    {
+      "name": "FiraSans-LightItalic.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-LightItalic.ttf",
+      "sha256": "ca4228bdd77761e229e74e3e30f3a3786a75275b77e675decb75f7d356d7f7b4"
+    },
+    {
+      "name": "FiraSans-Medium.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-Medium.ttf",
+      "sha256": "cbc1842cbed8c1d1146ba7c9db97d8f28c9bedfd25f41c5b0e1259ca48622328"
+    },
+    {
+      "name": "FiraSans-MediumItalic.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-MediumItalic.ttf",
+      "sha256": "d892b7a6e874d839bc7e712b1d57cf64bcf8013ae143c3eab09e0fd9a0604411"
+    },
+    {
+      "name": "FiraSans-Regular.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-Regular.ttf",
+      "sha256": "c29556a2719bf613ef3d5e070e40d903a8965d9c081beca1375dc1e6e0f93c23"
+    },
+    {
+      "name": "FiraSans-SemiBold.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-SemiBold.ttf",
+      "sha256": "db0321f83eb3e9f527b8af384a1b3fefdc1039cf2b06fd39b3f61492bda9561c"
+    },
+    {
+      "name": "FiraSans-SemiBoldItalic.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-SemiBoldItalic.ttf",
+      "sha256": "97dc5696fe0aabcabf7e041527e0ca39215661cb8174cd1a92c01d9fe224c73d"
+    },
+    {
+      "name": "FiraSans-Thin.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-Thin.ttf",
+      "sha256": "cd9d582ffae151bc616b26cf84b3c4912d04363b9c5e1b3e599b66e0e7d532a4"
+    },
+    {
+      "name": "FiraSans-ThinItalic.ttf",
+      "version": "4.203",
+      "address": "families/terbium/source/base/FiraSans-ThinItalic.ttf",
+      "sha256": "7275879630990f5bc13a3c3fcd68eea1c902aa8827769de4985390104a71a149"
+    }
+  ],
+  "lutetium-mono": [
+    {
+      "name": "DejaVuSansMono-Bold.ttf",
+      "version": "2.37",
+      "address": "families/lutetium-mono/source/base/DejaVuSansMono-Bold.ttf",
+      "sha256": "bce60f1b4421acd9ea51ba6623d7024ecbe6817a953e3654df62a5e6bdf8f769"
+    },
+    {
+      "name": "DejaVuSansMono-BoldOblique.ttf",
+      "version": "2.37",
+      "address": "families/lutetium-mono/source/base/DejaVuSansMono-BoldOblique.ttf",
+      "sha256": "91713a71d550bba22c2a6b2bb2a9ad8f9a159e12e4e9f0a5b2677998ba21213e"
+    },
+    {
+      "name": "DejaVuSansMono-Oblique.ttf",
+      "version": "2.37",
+      "address": "families/lutetium-mono/source/base/DejaVuSansMono-Oblique.ttf",
+      "sha256": "742097840c541870e8d6dc5c9b37bb1ceeea6c0dedd1d475faf903ef9df734b0"
+    },
+    {
+      "name": "DejaVuSansMono.ttf",
+      "version": "2.37",
+      "address": "families/lutetium-mono/source/base/DejaVuSansMono.ttf",
+      "sha256": "b4a6c3e4faab8773f4ff761d56451646409f29abedd68f05d38c2df667d3c582"
+    }
+  ],
+  "iridium": [
+    {
+      "name": "Anton-Regular.ttf",
+      "version": "2.116",
+      "address": "families/iridium/source/anton/Anton-Regular.ttf",
+      "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab"
+    },
+    {
+      "name": "Argon-Bold.ttf",
+      "version": "1.100",
+      "address": "families/iridium/source/argon/Argon-Bold.ttf",
+      "sha256": "0dc471c2afb93688092f995170aea69d76fc53707a61c138fd7df280dda06352"
+    }
+  ],
+  "francium": [
+    {
+      "name": "Argon-Bold.ttf",
+      "version": "1.100",
+      "address": "families/francium/source/argon/Argon-Bold.ttf",
+      "sha256": "0dc471c2afb93688092f995170aea69d76fc53707a61c138fd7df280dda06352"
+    },
+    {
+      "name": "Argon-SemiBold.ttf",
+      "version": "1.100",
+      "address": "families/francium/source/argon/Argon-SemiBold.ttf",
+      "sha256": "16a4fb6ed16105a09e683b401e780bd9ee946bd3b715d1e2227cb85e6990a5a5"
+    },
+    {
+      "name": "LibreFranklin-Italic[wght].ttf",
+      "version": "3.000",
+      "address": "families/francium/source/librefranklin/LibreFranklin-Italic[wght].ttf",
+      "sha256": "b8d2f40203bd4d90fe3e805953d9b79d62a6486db756d984b0d8ef4435b367ba"
+    },
+    {
+      "name": "LibreFranklin[wght].ttf",
+      "version": "3.000",
+      "address": "families/francium/source/librefranklin/LibreFranklin[wght].ttf",
+      "sha256": "2329f394b10ed1c71107df20fddc11e2bb1b68c1ecbb385f975b36fd64a971f8"
+    }
+  ],
+  "barium": [
+    {
+      "name": "Argon-Bold.ttf",
+      "version": "1.100",
+      "address": "families/barium/source/argon/Argon-Bold.ttf",
+      "sha256": "0dc471c2afb93688092f995170aea69d76fc53707a61c138fd7df280dda06352"
+    },
+    {
+      "name": "Argon-Medium.ttf",
+      "version": "1.100",
+      "address": "families/barium/source/argon/Argon-Medium.ttf",
+      "sha256": "71f595de4a8d8d3bf5d096070ee06774fcde8ac22c7f60d0c6a3ee5c98120fda"
+    },
+    {
+      "name": "Argon-Regular.ttf",
+      "version": "1.100",
+      "address": "families/barium/source/argon/Argon-Regular.ttf",
+      "sha256": "d5e36bb0679b184d0af3cf9d6e8df38c6a48bfe4f5261b358b6947ac61bd24fc"
+    },
+    {
+      "name": "Argon-SemiBold.ttf",
+      "version": "1.100",
+      "address": "families/barium/source/argon/Argon-SemiBold.ttf",
+      "sha256": "16a4fb6ed16105a09e683b401e780bd9ee946bd3b715d1e2227cb85e6990a5a5"
+    },
+    {
+      "name": "Barlow-Bold.ttf",
+      "version": "1.408",
+      "address": "families/barium/source/barlow/Barlow-Bold.ttf",
+      "sha256": "84e6a4d61e7c3e21f3c50ea6a4f7e5303a3467864c038be6ea3759bab8d547f9"
+    },
+    {
+      "name": "Barlow-ExtraBold.ttf",
+      "version": "1.408",
+      "address": "families/barium/source/barlow/Barlow-ExtraBold.ttf",
+      "sha256": "5234d91030e1bb89525cbaccc4386892c3fe005a0582c705264ce3572d96a1a1"
+    },
+    {
+      "name": "Barlow-Medium.ttf",
+      "version": "1.408",
+      "address": "families/barium/source/barlow/Barlow-Medium.ttf",
+      "sha256": "f8906f762cb73dca441da034bc363b2d8e2e68bc10d5c05e58717646c20cc4b4"
+    },
+    {
+      "name": "Barlow-Regular.ttf",
+      "version": "1.408",
+      "address": "families/barium/source/barlow/Barlow-Regular.ttf",
+      "sha256": "95aa02c7c43096e0dd44d787ba6216864a67157e402adab59b35572e0c1577ea"
+    },
+    {
+      "name": "Barlow-SemiBold.ttf",
+      "version": "1.408",
+      "address": "families/barium/source/barlow/Barlow-SemiBold.ttf",
+      "sha256": "86577cb32f8abe3673db53ca0f4221e6856751a4f6730c867e00f720f8bb1fc5"
+    },
+    {
+      "name": "BarlowCondensed-Bold.ttf",
+      "version": "1.408",
+      "address": "families/barium/source/barlowcondensed/BarlowCondensed-Bold.ttf",
+      "sha256": "e476562ec9c1e16cf16475895b511f08c804f438cc9a9f80a44ea50a0eeb5b65"
+    },
+    {
+      "name": "BarlowCondensed-ExtraBold.ttf",
+      "version": "1.408",
+      "address": "families/barium/source/barlowcondensed/BarlowCondensed-ExtraBold.ttf",
+      "sha256": "724c9c25952d5f4a2d87185d9767aa006144c5f0d944dc05bf7d5d603551c260"
+    },
+    {
+      "name": "BarlowCondensed-Medium.ttf",
+      "version": "1.408",
+      "address": "families/barium/source/barlowcondensed/BarlowCondensed-Medium.ttf",
+      "sha256": "262bd143292ce479ee0cd09a42b47ab173fca8e9c6eb5ed0b5c8a845bc371d17"
+    },
+    {
+      "name": "BarlowCondensed-Regular.ttf",
+      "version": "1.408",
+      "address": "families/barium/source/barlowcondensed/BarlowCondensed-Regular.ttf",
+      "sha256": "583cec5da3b84bc4dc7c9c72e2a565c94d34e431518b19d7e250b7830ad5f996"
+    },
+    {
+      "name": "BarlowCondensed-SemiBold.ttf",
+      "version": "1.408",
+      "address": "families/barium/source/barlowcondensed/BarlowCondensed-SemiBold.ttf",
+      "sha256": "7b619d14bc2327509a9ef32b0890f709626f7ecc9ff61191c2a4314c5499d2d9"
+    },
+    {
+      "name": "BarlowSemiCondensed-Bold.ttf",
+      "version": "1.408",
+      "address": "families/barium/source/barlowsemicondensed/BarlowSemiCondensed-Bold.ttf",
+      "sha256": "5bd6757e459a110da81b44532f0f43058e2dab2401688abca84f2fdbde193cbb"
+    },
+    {
+      "name": "BarlowSemiCondensed-ExtraBold.ttf",
+      "version": "1.408",
+      "address": "families/barium/source/barlowsemicondensed/BarlowSemiCondensed-ExtraBold.ttf",
+      "sha256": "a8096d0dc3ff22ea015d63f436a6856a69e402c12da9991f4a40f2c0bedf44ee"
+    },
+    {
+      "name": "BarlowSemiCondensed-Medium.ttf",
+      "version": "1.408",
+      "address": "families/barium/source/barlowsemicondensed/BarlowSemiCondensed-Medium.ttf",
+      "sha256": "4998b693a190b76f2b11315844345a8546c1e2e6a320905507a9eed04edf8b48"
+    },
+    {
+      "name": "BarlowSemiCondensed-Regular.ttf",
+      "version": "1.408",
+      "address": "families/barium/source/barlowsemicondensed/BarlowSemiCondensed-Regular.ttf",
+      "sha256": "e8c7242f612b13d026e18a94b63b0fd079e91a3faf009d1b6981dbb5f16d1153"
+    },
+    {
+      "name": "BarlowSemiCondensed-SemiBold.ttf",
+      "version": "1.408",
+      "address": "families/barium/source/barlowsemicondensed/BarlowSemiCondensed-SemiBold.ttf",
+      "sha256": "bd299f4bc5b44d30be8d42e9bad3a5df7d66af1cd55d0ed72a8b8916360a1424"
+    }
+  ],
+  "argon-rounded": [
+    {
+      "name": "Argon-Bold.ttf",
+      "version": "1.100",
+      "address": "families/argon-rounded/source/argon/Argon-Bold.ttf",
+      "sha256": "0dc471c2afb93688092f995170aea69d76fc53707a61c138fd7df280dda06352"
+    },
+    {
+      "name": "Argon-Medium.ttf",
+      "version": "1.100",
+      "address": "families/argon-rounded/source/argon/Argon-Medium.ttf",
+      "sha256": "71f595de4a8d8d3bf5d096070ee06774fcde8ac22c7f60d0c6a3ee5c98120fda"
+    },
+    {
+      "name": "Argon-Regular.ttf",
+      "version": "1.100",
+      "address": "families/argon-rounded/source/argon/Argon-Regular.ttf",
+      "sha256": "d5e36bb0679b184d0af3cf9d6e8df38c6a48bfe4f5261b358b6947ac61bd24fc"
+    },
+    {
+      "name": "Argon-SemiBold.ttf",
+      "version": "1.100",
+      "address": "families/argon-rounded/source/argon/Argon-SemiBold.ttf",
+      "sha256": "16a4fb6ed16105a09e683b401e780bd9ee946bd3b715d1e2227cb85e6990a5a5"
+    }
+  ],
+  "boron": [
+    {
+      "name": "texgyrebonum-bold.otf",
+      "version": "2.004",
+      "address": "families/boron/source/base/texgyrebonum-bold.otf",
+      "sha256": "173710158270252ec1ddd5e69a07fc71853680c7188d67a84d794a465a4dff81"
+    },
+    {
+      "name": "texgyrebonum-bolditalic.otf",
+      "version": "2.004",
+      "address": "families/boron/source/base/texgyrebonum-bolditalic.otf",
+      "sha256": "bd037941d21149ea0d650286537a3266fadfb03f91b4a5a78848ea5781befac9"
+    },
+    {
+      "name": "texgyrebonum-italic.otf",
+      "version": "2.004",
+      "address": "families/boron/source/base/texgyrebonum-italic.otf",
+      "sha256": "518836a0e5bd71f644ae131185be53b04fadb30ef7dbdc483deb5f69bd1fe47d"
+    },
+    {
+      "name": "texgyrebonum-regular.otf",
+      "version": "2.004",
+      "address": "families/boron/source/base/texgyrebonum-regular.otf",
+      "sha256": "8ad5a53ae61d710fe1773f4ecc7fdf6dde7df1df59faa4492a24def95077d6b3"
+    }
+  ],
+  "cerium": [
+    {
+      "name": "texgyreschola-bold.otf",
+      "version": "2.005",
+      "address": "families/cerium/source/base/texgyreschola-bold.otf",
+      "sha256": "988c7b2a0ff0eae77d1df3338751b3c47a5e759117734a375b8e7f9de80e698b"
+    },
+    {
+      "name": "texgyreschola-bolditalic.otf",
+      "version": "2.005",
+      "address": "families/cerium/source/base/texgyreschola-bolditalic.otf",
+      "sha256": "95f085da44c04817771f2a3a754b6eeb442b9a79e79f51dc3b0612e3cc0d75cc"
+    },
+    {
+      "name": "texgyreschola-italic.otf",
+      "version": "2.005",
+      "address": "families/cerium/source/base/texgyreschola-italic.otf",
+      "sha256": "2f45b8c394037951aaec73d947f0b0c3af715950f8f207c9f4290ba37a53a4d2"
+    },
+    {
+      "name": "texgyreschola-regular.otf",
+      "version": "2.005",
+      "address": "families/cerium/source/base/texgyreschola-regular.otf",
+      "sha256": "935b82e25f56b1d1276ca82793205e8ce254fbb37ebd38bedf7388cef21fbf44"
+    }
+  ],
+  "silicon": [
+    {
+      "name": "SourceSerif4-Italic[opsz,wght].ttf",
+      "version": "4.004",
+      "address": "families/silicon/source/base/SourceSerif4-Italic[opsz,wght].ttf",
+      "sha256": "15fbc7e4679489a501998c3669272637a6646388ef7e4bd77eebb5bf967a1f42"
+    },
+    {
+      "name": "SourceSerif4[opsz,wght].ttf",
+      "version": "4.004",
+      "address": "families/silicon/source/base/SourceSerif4[opsz,wght].ttf",
+      "sha256": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b"
+    }
+  ],
+  "bismuth": [
+    {
+      "name": "4x6.bdf",
+      "version": "X11 cc8318b75a92",
+      "address": "families/bismuth/source/inputs/4x6.bdf",
+      "sha256": "cc8318b75a92f6209245ac771e891fa1b51a5c64e6eea0e0c85349eb89e8ef8b"
+    },
+    {
+      "name": "5x8.bdf",
+      "version": "X11 48efc995f832",
+      "address": "families/bismuth/source/inputs/5x8.bdf",
+      "sha256": "48efc995f83226e9db53bf21f6b7fb7512eab962dec0bc1e9a1ddaa571bde65a"
+    },
+    {
+      "name": "ter-u12n.bdf",
+      "version": "4.49.1",
+      "address": "families/bismuth/source/inputs/ter-u12n.bdf",
+      "sha256": "9e942cad8173fddf34fc8a784e9ec6d2d4cfb8b82363faf65f43b236fe2f5a99"
+    },
+    {
+      "name": "ter-u16n.bdf",
+      "version": "4.49.1",
+      "address": "families/bismuth/source/inputs/ter-u16n.bdf",
+      "sha256": "5197662b22bf9f3e68d4af9f969a7fefa3edae40dd82ae969a147381130fb4ae"
+    },
+    {
+      "name": "ter-u18n.bdf",
+      "version": "4.49.1",
+      "address": "families/bismuth/source/inputs/ter-u18n.bdf",
+      "sha256": "ada1ead9eb95f57f4686415eca7305a83d23e47e0a12b48512464c490ed04ab9"
+    }
+  ]
+}

@@ -308,6 +308,11 @@
     },
     {
       "slug": "molybdenum",
+      "build": [
+        ["python3", "-I", "source/build_molybdenum.py", "build/raw.ttf", "docs/molybdenum-mapping.csv"],
+        ["python3", "-m", "ttfautohint", "--symbol", "--no-info", "--windows-compatibility", "build/raw.ttf", "build/hinted.ttf"],
+        ["python3", "-I", "source/finish.py", "build/hinted.ttf", "fonts/ttf/Molybdenum-Regular.ttf", "fonts/woff2/Molybdenum-Regular.woff2"]
+      ],
       "name": "Molybdenum",
       "role": "window-symbols",
       "replaces": "Marlett",
