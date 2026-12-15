@@ -58,13 +58,23 @@ Support one or more slugs or `--all` as used by `TODO-02-family-builds.md`. Stag
 
 Hold an exclusive nonblocking lock under `build/` through verification and comparison. Refuse contention, invalid or duplicate records, missing commands, unsafe paths, download failures, bad hashes, write errors, failed or timed-out builds and missing outputs with exit 1 and the affected input and reason. Validate before publishing a cache entry by atomic rename. Discard incomplete work on retry, preserve existing inputs and test failure followed by retry in `tests/test_rebuild.py`.
 
+**Corrected 2026-12-15:** The plan review requires the following proof in `tests/test_rebuild.py` and the real checkpoint.
+
+- Check an independent inventory of every expected input. Only Molybdenum may have none. Reject omitted inputs, wrong members and wrong member digests.
+- Reject extra outputs, added or missing tables, non-outline changes, later-face and face-count differences and changed bitmap bytes. Prove both ignored head fields and a significant head change.
+- In a scratch copy change one drawing point with reference fonts unchanged, require exit 1 naming the glyph, then undo the drawing change and require equality.
+- Exercise lock contention during verification and comparison, interrupted publication, write and rename failures, intact valid inputs and retry. Test linked parents and leaves, special objects and escapes across source, cache, work and output trees. Require named failures and unchanged outside targets.
+- Bound each download to 300 seconds and 512 MiB and each expanded member to 512 MiB. Test stalls, oversized and truncated streams and retry offline.
+- Verify multiple recipes, later failure, unknown and duplicate selections. `--all` must name missing commands and fail while the catalogue is incomplete. Time out a bounded parent and child, verify both stop and rebuild again.
+- Use uv with CPython 3.13 for the build, report setup failures with the dependency and remedy, and prove the recipe with both 3.13 and 3.14 callers. T02 §6 checks and provisions `bdftopcf` and FontForge before the first Bismuth rebuild.
+
 **Build order:**
 
 1. Write `pack/bases.json`. Done when: every family has its base, or says it has none.
 2. Write `tools/rebuild.py` and prove it on `families/molybdenum/`, which has no base. Done when: the rebuilt font equals the committed one.
 
-- [ ] Pin the build tools (`fonttools`, `skia-pathops`, `ttfautohint-py`, `fontmake`, `uharfbuzz`, `freetype-py`, `opentype-sanitizer`, `shapely`, `numpy`, `Pillow`, `brotli`, `pyclipper`) in `tools/requirements-build.txt`. Done when: `uv run` imports the libraries and runs the executables in a clean environment. Cheaper substitute: the newest versions.
-- [ ] Record the name, version, address and sha256 of every base font in `pack/bases.json`, from `docs/README.md` and `source/README.md` of each family. Done when: a test covers all 35, accepts an explicit empty list for original drawings and refuses any base without a hash. Cheaper substitute: a link in the docs.
+- [ ] Pin the build tools (`fonttools`, `skia-pathops`, `ttfautohint-py`, `fontmake`, `uharfbuzz`, `freetype-py`, `opentype-sanitizer`, `shapely`, `numpy`, `Pillow`, `brotli`, `pyclipper`, `emoji`) in `tools/requirements-build.txt`. Done when: `uv run` imports the libraries and runs the executables in a clean environment. Cheaper substitute: the newest versions.
+- [ ] Record the name, version, address and sha256 of every base font in `pack/bases.json`, using each family’s docs, source README where present and build scripts, resolving missing provenance against the upstream release. Done when: a test covers all 35, accepts an explicit empty list for original drawings and refuses any base without a hash. Cheaper substitute: a link in the docs.
 - [ ] Download a base into the ignored folder `build/bases/` in `tools/rebuild.py`, and refuse one whose hash differs. Done when: a changed byte in a stored base is refused by name. Cheaper substitute: trusting the address.
 - [ ] Record the Molybdenum drawing, hinting and finishing steps in `pack/families.json` as argument lists from `families/molybdenum/source/README.md`. Done when: an empty work directory yields both TTF and WOFF2. Cheaper substitute: copying released files.
 - [ ] Run the command that `pack/families.json` names under `build`, in `build/rebuild/<slug>/`, and stop its whole process group at a time limit. Done when: a build that hangs is ended and leaves `families/` untouched. Cheaper substitute: building in place.

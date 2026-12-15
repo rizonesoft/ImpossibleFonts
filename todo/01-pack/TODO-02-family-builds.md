@@ -42,7 +42,7 @@ title: "TODO-02 -- Family Builds"
 
 ## 1. Families that need no measurements
 
-These are built from an open base and published facts alone. Molybdenum is the trial family of T01 section 1, and Argon Narrow has section 6.
+These are built from an open base and published facts alone. Molybdenum is the trial family of T01 section 1, and Argon Narrow and Bismuth have section 6.
 
 **Phase:** 1
 **Needs:** none
@@ -53,13 +53,13 @@ These are built from an open base and published facts alone. Molybdenum is the t
 1. Give each family its `build` command in `pack/families.json`. Done when: `tools/rebuild.py` runs it without a hand.
 2. Explain or remove each difference. Done when: the list is empty or every line has a reason.
 
-- [ ] Replace fixed folders with arguments in the build sources of `bismuth`, `iodine`, `neon`, `neodymium`, `manganese-math`, `sulfur-symbol`, `cobalt-mono`, `tellurium-mono`, `nickel-mono`, `carbon`, `titanium`. Done when: none of their files names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
-- [ ] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for all 11. Cheaper substitute: a note in the README.
+- [ ] Replace fixed folders with arguments in the build sources of `iodine`, `neon`, `neodymium`, `manganese-math`, `sulfur-symbol`, `cobalt-mono`, `tellurium-mono`, `nickel-mono`, `carbon`, `titanium`. Done when: none of their files names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
+- [ ] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for all 10. Cheaper substitute: a note in the README.
 - [ ] Write or correct `source/README.md` of each, with the bases, the command and the time it takes. Done when: someone who follows only that file gets the same fonts. Cheaper substitute: the script as its own explanation.
 - [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal`, or `docs/rebuild.md` gives the table and the reason. Cheaper substitute: accepting a difference unread.
 - [ ] Commit: `fonts: families that need no measurements`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py bismuth iodine neon neodymium manganese-math sulfur-symbol cobalt-mono tellurium-mono nickel-mono carbon titanium` exits 0, and exits 1 when one glyph of one of them is moved.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py iodine neon neodymium manganese-math sulfur-symbol cobalt-mono tellurium-mono nickel-mono carbon titanium` exits 0, and exits 1 when one glyph of one of them is moved.
 
 ## 2. Private measurements of the replaced fonts
 
@@ -149,7 +149,7 @@ The two symbol families share one source, kept in both folders today.
 
 ## 6. Argon Narrow and the bitmap containers
 
-Argon Narrow is built by a FontForge script, and so are the OTB files of Bismuth.
+**Corrected 2026-12-15:** Bismuth moves here from §1 because its first complete rebuild requires the FontForge OTB step. Check `bdftopcf -version` and provision it from xfonts-utils if absent before building the PCF files.
 
 **Phase:** 1
 **Needs:** none
@@ -160,15 +160,15 @@ Argon Narrow is built by a FontForge script, and so are the OTB files of Bismuth
 1. Give each family its `build` command in `pack/families.json`. Done when: `tools/rebuild.py` runs it without a hand.
 2. Explain or remove each difference. Done when: the list is empty or every line has a reason.
 
-- [ ] Replace fixed folders with arguments in the build sources of `argon-narrow`. Done when: none of their files names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
-- [ ] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for all 1. Cheaper substitute: a note in the README.
+- [ ] Replace fixed folders with arguments in the build sources of `argon-narrow` and `bismuth`. Done when: none of their files names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
+- [ ] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for both. Cheaper substitute: a note in the README.
 - [ ] Write or correct `source/README.md` of each, with the bases, the command and the time it takes. Done when: someone who follows only that file gets the same fonts. Cheaper substitute: the script as its own explanation.
 - [ ] Fetch a pinned FontForge AppImage into `build/tools/` from `tools/rebuild.py`. Done when: it runs without an administrator and a changed byte is refused. Cheaper substitute: asking for a system package.
 - [ ] Build the OTB files of Bismuth with it. Done when: all ten equal the committed ones. Cheaper substitute: leaving them out.
 - [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal`, or `docs/rebuild.md` gives the table and the reason. Cheaper substitute: accepting a difference unread.
 - [ ] Commit: `fonts: argon Narrow and the bitmap containers`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py argon-narrow` exits 0, and exits 1 when one glyph of one of them is moved.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py argon-narrow bismuth` exits 0, and exits 1 when one glyph of one of them is moved.
 
 ## 7. Width claims proved against the originals
 
