@@ -32,7 +32,7 @@ title: "TODO-02 -- Family Builds"
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | Families that need no measurements | T01 §1 | [ ] |
+| 1 | §1 | Families that need no measurements | T01 §1 | [x] |
 | 2 | §2 | Private measurements of the replaced fonts | T01 §1 | [ ] |
 | 3 | §3 | Sans families that match a replaced font | §1, §2 | [ ] |
 | 4 | §4 | Serif and handwriting families that match a replaced font | §1, §2 | [ ] |
@@ -68,9 +68,12 @@ Build only from verified inputs. In a clean scratch run with released fonts and 
 - [x] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for all seven, including WOFF2 generation and Carbon independent of Calcium. Cheaper substitute: a note in the README.
 - [x] Write or correct `source/README.md` of each, with the bases, the command and the time it takes. Done when: each documented command runs from clean inputs and produces the full matching inventory per findings 3 and 8. Cheaper substitute: the script as its own explanation.
 - [x] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal` and the negative checkpoint below proves the cause per findings 5 and 6. Cheaper substitute: accepting a difference unread.
-- [ ] Commit: `fonts: families that need no measurements`
+- [x] Commit: `fonts: families that need no measurements`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py iodine neon neodymium cobalt-mono tellurium-mono carbon titanium` exits 0. Move a TrueType drawing point in scratch source with references unchanged, require exit 1 naming family, file and glyph, then reverse and require equality for all seven. For CFF and CFF2 expect the collection face index and table. Run pack check and the unit suite.
+
+> **Verified:** 2026-12-16 | §1 | 31d931bde8215b0be2d65d65b6e7971d328d8448
+> **Review:** `docs/reviews/d01-t02-s1.json`
 
 ## 2. Private measurements of the replaced fonts
 
