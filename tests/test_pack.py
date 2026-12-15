@@ -1,5 +1,6 @@
 """The pack's rules, on real families in a scratch copy."""
 import fcntl
+import signal
 import threading
 import json
 import os
@@ -41,6 +42,9 @@ class Pack(unittest.TestCase):
                        for code in ("Latn", "default")]
         self.policy.write_text(json.dumps(self.routes))
 
+    def timeout(self, signum, frame):
+        self.fail("fallback.json refusal timed out")
+
     def test_policy_refusals(self):
         self.run_pack("build")
         before = pack.listing(self.root / "system")
@@ -61,7 +65,13 @@ class Pack(unittest.TestCase):
                     os.mkfifo(self.policy)
                 elif raw is not None:
                     self.policy.write_bytes(raw)
-                self.refused("fallback.json")
+                previous = signal.signal(signal.SIGALRM, self.timeout)
+                try:
+                    signal.alarm(5)
+                    self.refused("fallback.json")
+                finally:
+                    signal.alarm(0)
+                    signal.signal(signal.SIGALRM, previous)
                 self.assertEqual(pack.listing(self.root / "system"), before)
                 self.policy.unlink(missing_ok=True)
                 self.policy.write_bytes(good)

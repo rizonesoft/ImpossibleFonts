@@ -65,6 +65,8 @@ class Fallback(unittest.TestCase):
                         "Argon" if script in ("Grek", "Cyrl", "Hebr") else "Vanadium")
                     self.assertEqual(self.resolve(script, text), (expected, 0))
         self.assertEqual(self.resolve("Zyyy", "😀"), ("Neon", 0))
+        self.assertEqual(self.resolve("Zyyy", "∀"), ("Manganese Math", 0))
+        self.assertEqual(self.resolve("Zyyy", chr(0xe700)), ("Iodine", 0))
         self.assertIsNone(self.resolve("Zzzz", chr(0x10ffff)))
 
     def test_symbol_slots(self):
@@ -84,8 +86,30 @@ class Fallback(unittest.TestCase):
         self.assertEqual(len(symbols), 6)
         for order in self.routes.values():
             self.assertEqual(order[0], "Selenium UI")
-            self.assertEqual(order[-7], "Neon")
+            self.assertEqual(order[-9:-6], ["Neon", "Manganese Math", "Iodine"])
             self.assertEqual(set(order[-6:]), symbols)
+
+    def test_bad_preferences(self):
+        import tempfile
+        data = json.loads((SYSTEM / "manifest.json").read_text())
+        with tempfile.TemporaryDirectory() as scratch:
+            path = Path(scratch) / "pack/fallback.json"
+            path.parent.mkdir()
+            for script, locale, change in (("Hani", None, "swap"), ("Hang", "ko", "swap"),
+                                           ("Grek", None, "Barium"), ("default", None, "Vanadium")):
+                with self.subTest(script=script, locale=locale):
+                    routes = json.loads((ROOT / "pack/fallback.json").read_text())
+                    order = next(r["families"] for r in routes if (r["script"], r["locale"]) == (script, locale))
+                    if change == "swap":
+                        order[1], order[2] = order[2], order[1]
+                    elif script == "Grek":
+                        order[1:3] = [change]
+                    else:
+                        order.insert(1, change)
+                    path.write_text(json.dumps(routes))
+                    with self.assertRaisesRegex(pack.PackError, "fallback.json"):
+                        pack.fallback(Path(scratch), data["fonts"], data["families"],
+                                      {f["file"]: SYSTEM / f["file"] for f in data["fonts"]})
 
     def test_boundary(self):
         for n in (25, 26, 27):
@@ -106,11 +130,12 @@ class Fallback(unittest.TestCase):
                     data = font_data(file)
                     header = struct.unpack_from("<I", data, 60)[0]
                     table = header + struct.unpack_from("<H", data, header + 36)[0]
-                    shift, offset = struct.unpack_from("<H8xH", data, table)
-                    cursor = (offset << shift) + 2
-                    for _ in range(face["index"]):
-                        cursor = data.index(b"\0", cursor + 2 + 0x71 + 1) + 1
-                    first, last = data[cursor + 97:cursor + 99]
+                    shift, kind, count = struct.unpack_from("<HHH", data, table)
+                    self.assertEqual(kind, 0x8007)
+                    table += 2 + 8 + count * 12
+                    self.assertEqual(struct.unpack_from("<HH", data, table), (0x8008, 10))
+                    offset = struct.unpack_from("<H", data, table + 8 + 12 * face["index"])[0] << shift
+                    first, last = data[offset + 95:offset + 97]
                     self.assertEqual((first, last), (0, 255))
                     # Graphic aliases of the control bytes are not letters.
                     points = set(map(ord, bytes(range(first, last + 1)).decode("cp437")))

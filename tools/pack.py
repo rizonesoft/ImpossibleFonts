@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Build and check the font pack Impossible OS installs.
 
-    python3 tools/pack.py build     write system/ from families/, substitution/ and pack/families.json
+    python3 tools/pack.py build     write system/ from families/, substitution/ and pack/{families,fallback}.json
     python3 tools/pack.py check     fail when system/ is not exactly that, or a font breaks a pack rule
 
 system/ is what belongs in C:\\Impossible\\Fonts, flat, with the licences beside it. A consumer imports that one
 folder, so git's tree id for it is the pack's identity: an equal id means equal names and equal bytes. Static
 fonts only, because the variable ones share family names with them and only one of the two may be installed.
-Needs fontTools (tools/requirements.txt).
+Needs fontTools, unicodedata2 and uharfbuzz (tools/requirements.txt).
 """
 import argparse
 from collections import Counter
@@ -23,6 +23,7 @@ import struct
 import sys
 from pathlib import Path
 
+import uharfbuzz as hb
 import unicodedata2 as ucd
 from fontTools import unicodedata as unicode_data
 from fontTools.ttLib import TTCollection, TTFont
@@ -194,10 +195,30 @@ def substitutes(root):
     return found
 
 
-CJK = {"Bopo", "Hang", "Hani", "Hira", "Kana"}
+WORDS = {"Latn": "Hello", "Arab": "سلام", "Hebr": "שלום", "Armn": "Հայ", "Grek": "κόσμος",
+         "Cyrl": "мир", "Geor": "ენა", "Cans": "ᐃᓄᒃ", "Copt": "ϣϥ", "Ital": "𐌑𐌉", "Nkoo": "ߒߞߏ",
+         "Ogam": "᚛ᚋᚐᚊᚔ᚜", "Tfng": "ⴰⵎⴰⵏ", "Laoo": "ລາວ", "Lisu": "ꓡꓲꓢꓴ",
+         "Hani": "中文", "Bopo": "ㄓㄨ", "Hira": "さくら", "Kana": "カナ", "Hang": "한글"}
+CJK = {"Bopo": "zh-Hant-TW", "Hang": "ko", "Hani": "zh-Hans", "Hira": "ja", "Kana": "ja"}
 
 
-def fallback(root, fonts, families):
+def fallback(root, fonts, families, sources):
+    regular = {}
+
+    @cache
+    def load(file):
+        return sources[file].read_bytes()
+
+    def draws(name, word):
+        if name not in regular:
+            return False
+        file, index = regular[name]
+        buf = hb.Buffer()
+        buf.add_str(word)
+        buf.guess_segment_properties()
+        hb.shape(hb.Font(hb.Face(load(file), index)), buf)
+        return bool(buf.glyph_infos) and all(g.codepoint for g in buf.glyph_infos)
+
     def unique(pairs):
         obj = dict(pairs)
         if len(obj) != len(pairs):
@@ -219,13 +240,16 @@ def fallback(root, fonts, families):
     for font in fonts:
         for item in font["faces"]:
             name = item["family"]
+            if item["style"] == "Regular" and item["encoding"] == "unicode":
+                regular[name] = font["file"], item["index"]
             installed.setdefault(name, set()).update(item["scripts"])
             if roles[font["slug"]] in ("symbols", "window-symbols"):
                 symbols.add(name)
     scripts = set().union(*installed.values())
     needed = {(script, None) for script in scripts | {"default"}}
     cjk = DEFAULTS["cjk"]
-    needed.update((script, locale) for script in scripts & CJK for locale in cjk)
+    needed.update((script, locale) for script in scripts & CJK.keys() for locale in cjk)
+    tail = [DEFAULTS[key] for key in ("emoji", "math", "icons") if key in DEFAULTS]
     for route in routes:
         if not isinstance(route, dict) or set(route) != {"script", "locale", "families"}:
             raise PackError("fallback.json: invalid route")
@@ -237,16 +261,20 @@ def fallback(root, fonts, families):
             raise PackError(f"fallback.json: invalid families for {script}")
         if len(set(order)) != len(order) or not set(order) <= installed.keys():
             raise PackError(f"fallback.json: duplicate or uninstalled family for {script}: {order}")
-        boundary = len(order) - len(symbols) - 1
-        if (boundary < 1 or order[0] != DEFAULTS["ui"] or order[boundary] != DEFAULTS["emoji"]
-                or set(order[boundary + 1:]) != symbols):
+        boundary = len(order) - len(symbols) - len(tail)
+        if (boundary < 1 or order[0] != DEFAULTS["ui"] or order[boundary:boundary + len(tail)] != tail
+                or set(order[boundary + len(tail):]) != symbols):
             raise PackError(f"fallback.json: invalid UI, emoji or symbol order for {script}")
         choices = order[1:boundary]
         if script in CJK:
-            if set(choices) != set(cjk.values()) or (locale and choices[0] != cjk[locale]):
+            if set(choices) != set(cjk.values()) or not choices or choices[0] != cjk[locale or CJK[script]]:
                 raise PackError(f"fallback.json: wrong CJK order for {script}/{locale}")
-        if script != "default" and not any(script in installed[name] for name in order[:boundary]):
-            raise PackError(f"fallback.json: no matching family for {script}")
+        if script == "default":
+            if choices:
+                raise PackError("fallback.json: unexpected script family on default route")
+        elif (script not in WORDS or any(script not in installed[name] for name in choices)
+              or not any(draws(name, WORDS[script]) for name in order[:boundary])):
+            raise PackError(f"fallback.json: invalid family or unresolved sample for {script}/{locale}")
     if needed:
         raise PackError(f"fallback.json: missing routes {sorted(needed, key=str)}")
     return routes
@@ -311,7 +339,7 @@ def plan(root):
     if absent:
         raise PackError("no installed font has that name: " + "; ".join(absent))
     holds[REGISTRY] = plain(root / "substitution" / REGISTRY)
-    manifest = {"schema": 1, "fallback": fallback(root, fonts, families), "destination": DESTINATION, "defaults": DEFAULTS, "families": families,
+    manifest = {"schema": 1, "fallback": fallback(root, fonts, families, holds), "destination": DESTINATION, "defaults": DEFAULTS, "families": families,
                 "fonts": sorted(fonts, key=lambda font: font["file"]), "substitutes": dict(sorted(mapped.items()))}
     holds["manifest.json"] = (json.dumps(manifest, indent=1, ensure_ascii=False) + "\n").encode()
     return manifest, holds
