@@ -16,7 +16,7 @@ Sections: 16 | Checklist items: 93
 | [ ]    | D01 T01 §2 | First release taken by Impossible OS                      | impossible-os-import | 5     |
 | [x]    | D01 T01 §3 | Registry facts in the manifest                            | none                 | 6     |
 | [ ]    | D01 T01 §4 | Links between the four sites                              | impossible-os-links  | 5     |
-| [ ]    | D01 T01 §5 | Coverage and fallback order in the manifest               | none                 | 7     |
+| [x]    | D01 T01 §5 | Coverage and fallback order in the manifest               | none                 | 7     |
 | [ ]    | D01 T02 §1 | Families that need no measurements                        | none                 | 5     |
 | [ ]    | D01 T02 §2 | Private measurements of the replaced fonts                | windows-host         | 5     |
 | [ ]    | D01 T02 §3 | Sans families that match a replaced font                  | none                 | 6     |
@@ -57,6 +57,6 @@ Sections: 21 | Checklist items: 118
 | [ ]    | D02 T02 §11 | Greek and Cyrillic in the display families      | none                          | 6     |
 | [ ]    | D02 T02 §12 | Every remaining open point answered             | none                          | 6     |
 
-Progress: 2/37 verified sections, 1 withdrawn, 8 ready to run now.
+Progress: 3/37 verified sections, 1 withdrawn, 7 ready to run now.
 
-Checklist: 23/211 items completed (includes Commit items).
+Checklist: 24/211 items completed (includes Commit items).

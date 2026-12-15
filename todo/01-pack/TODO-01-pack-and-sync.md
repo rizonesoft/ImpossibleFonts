@@ -34,7 +34,7 @@ title: "TODO-01 -- Pack and Sync"
 | 2 | §2 | First release taken by Impossible OS | -- | [ ] |
 | 3 | §3 | Registry facts in the manifest | -- | [x] |
 | 4 | §4 | Links between the four sites | -- | [ ] |
-| 5 | §5 | Coverage and fallback order in the manifest | §3 | [ ] |
+| 5 | §5 | Coverage and fallback order in the manifest | §3 | [x] |
 
 ## 1. Rebuild command and pinned bases
 
@@ -209,9 +209,12 @@ Exercise the installed order from the beginning against independent script inven
 - [x] Validate policy before publication in `tools/pack.py`. Done when: invalid UTF-8, malformed JSON, duplicate keys or families, missing routes, bad order and absent families produce exit 1 naming the policy and reason, leave the installed pack intact and permit corrected retry in `tests/test_pack.py`. Cheaper substitute: trusting the JSON.
 - [x] Verify coverage and resolution in `tests/test_fallback.py` against the installed faces. Done when: independent counts, exact half and below, zero letters, both OS/2 words, bitmap resources, every script sample shaped with HarfBuzz in one ordered face without glyph zero, all five CJK preferences, emoji, symbols and final missing character are checked. Cheaper substitute: Latin cmap lookup alone.
 - [x] Document the schema and unavailable scripts in `docs/manifest.md` from the installed inventory. Done when: every new field is described and Arabic, Hebrew, Thai and Indic scripts have named families or none. Cheaper substitute: omitting gaps.
-- [ ] Commit: `pack: what every family covers, and what comes next`
+- [x] Commit: `pack: what every family covers, and what comes next`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exits 0, and the new test fails when its production change is reverted.
+
+> **Verified:** 2026-12-15 | §5 | ab02741dadaca37bec1966bccd1d1f73966467a7
+> **Review:** `docs/reviews/d01-t01-s5.json`
 
 ## Verification
 
