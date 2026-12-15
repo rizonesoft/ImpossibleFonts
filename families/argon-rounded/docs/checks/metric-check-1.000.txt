@@ -1,0 +1,14 @@
+ArgonRounded-Bold.ttf
+  advance width matches the reference style: 240
+  reference characters not in this font: 0
+  width differs (by design, see README): 1: U+03C0 pi
+  line spacing (hhea, typo, win) matches: yes
+ArgonRounded-Regular.ttf
+  advance widths: not matched in this weight (only line spacing)
+  line spacing (hhea, typo, win) matches: yes
+ArgonRounded-Medium.ttf
+  advance widths: not matched in this weight (only line spacing)
+  line spacing (hhea, typo, win) matches: yes
+ArgonRounded-SemiBold.ttf
+  advance widths: not matched in this weight (only line spacing)
+  line spacing (hhea, typo, win) matches: yes

@@ -1,0 +1,13 @@
+/usr/local/lib/python3.13/dist-packages/fontbakery/fonts_profile.py:103: UserWarning: Failed to load fontbakery.checks.vendorspecific.googlefonts.glyphsets.shape_languages: No module named 'glyphsets'
+  warnings.warn("Failed to load %s: %s" % (import_path, e))
+Start ... running 127 individual check executions.
+Neon-Regular.ttf: opentype/monospace: FAIL [mono-bad-panose, bad-numberOfHMetrics, mono-bad-post-isFixedPitch]
+Neon-Regular.ttf: opentype/post_table_version: WARN [post-table-version]
+Neon-Regular.ttf: cjk_not_enough_glyphs: WARN [cjk-not-enough-glyphs]
+Neon-Regular.ttf: contour_count: WARN [contour-count]
+Neon-Regular.ttf: file_size: WARN [large-font]
+Neon-Regular.ttf: fontdata_namecheck: ERROR [namecheck-service]
+Neon-Regular.ttf: gpos_kerning_info: WARN [lacks-kern-info]
+Neon-Regular.ttf: overlapping_path_segments: WARN [overlapping-path-segments]
+
+ ERROR: 1 FATAL: 0 FAIL: 1 WARN: 6 INFO: 3 SKIP: 44 PASS: 72

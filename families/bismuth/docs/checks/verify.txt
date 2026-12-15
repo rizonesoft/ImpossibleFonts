@@ -1,0 +1,62 @@
+PASS FON holds 10 raster fonts
+PASS 4x6 FON: face Bismuth, 256 glyphs match
+PASS 4x6 PSF2: header, 256 glyphs and Unicode table match
+PASS 4x6 PCF (and the BDF it was made from): 833 glyphs match
+PASS 4x6 TTF: FreeType at 6 px (hinted and unhinted) draws all 833 glyphs pixel-for-pixel with the right advance
+PASS 4x6 OTB: FreeType reads the 6 px strike, all 833 glyphs match
+PASS 4x6 TTF: OpenType Sanitizer File sanitized successfully!
+PASS 6x8 FON: face Bismuth, 256 glyphs match
+PASS 6x8 PSF2: header, 256 glyphs and Unicode table match
+PASS 6x8 PCF (and the BDF it was made from): 1314 glyphs match
+PASS 6x8 TTF: FreeType at 8 px (hinted and unhinted) draws all 1314 glyphs pixel-for-pixel with the right advance
+PASS 6x8 OTB: FreeType reads the 8 px strike, all 1314 glyphs match
+PASS 6x8 TTF: OpenType Sanitizer File sanitized successfully!
+PASS 8x8 FON: face Bismuth, 256 glyphs match
+PASS 8x8 PSF2: header, 256 glyphs and Unicode table match
+PASS 8x8 PCF (and the BDF it was made from): 1314 glyphs match
+PASS 8x8 TTF: FreeType at 8 px (hinted and unhinted) draws all 1314 glyphs pixel-for-pixel with the right advance
+PASS 8x8 OTB: FreeType reads the 8 px strike, all 1314 glyphs match
+PASS 8x8 TTF: OpenType Sanitizer File sanitized successfully!
+PASS 16x8 FON: face Bismuth, 256 glyphs match
+PASS 16x8 PSF2: header, 256 glyphs and Unicode table match
+PASS 16x8 PCF (and the BDF it was made from): 1314 glyphs match
+PASS 16x8 TTF: FreeType at 8 px (hinted and unhinted) draws all 1314 glyphs pixel-for-pixel with the right advance
+PASS 16x8 OTB: FreeType reads the 8 px strike, all 1314 glyphs match
+PASS 16x8 TTF: OpenType Sanitizer File sanitized successfully!
+PASS 5x12 FON: face Bismuth, 256 glyphs match
+PASS 5x12 PSF2: header, 256 glyphs and Unicode table match
+PASS 5x12 PCF (and the BDF it was made from): 1254 glyphs match
+PASS 5x12 TTF: FreeType at 12 px (hinted and unhinted) draws all 1254 glyphs pixel-for-pixel with the right advance
+PASS 5x12 OTB: FreeType reads the 12 px strike, all 1254 glyphs match
+PASS 5x12 TTF: OpenType Sanitizer File sanitized successfully!
+PASS 7x12 FON: face Bismuth, 256 glyphs match
+PASS 7x12 PSF2: header, 256 glyphs and Unicode table match
+PASS 7x12 PCF (and the BDF it was made from): 1254 glyphs match
+PASS 7x12 TTF: FreeType at 12 px (hinted and unhinted) draws all 1254 glyphs pixel-for-pixel with the right advance
+PASS 7x12 OTB: FreeType reads the 12 px strike, all 1254 glyphs match
+PASS 7x12 TTF: OpenType Sanitizer File sanitized successfully!
+PASS 8x12 FON: face Bismuth, 256 glyphs match
+PASS 8x12 PSF2: header, 256 glyphs and Unicode table match
+PASS 8x12 PCF (and the BDF it was made from): 1254 glyphs match
+PASS 8x12 TTF: FreeType at 12 px (hinted and unhinted) draws all 1254 glyphs pixel-for-pixel with the right advance
+PASS 8x12 OTB: FreeType reads the 12 px strike, all 1254 glyphs match
+PASS 8x12 TTF: OpenType Sanitizer File sanitized successfully!
+PASS 16x12 FON: face Bismuth, 256 glyphs match
+PASS 16x12 PSF2: header, 256 glyphs and Unicode table match
+PASS 16x12 PCF (and the BDF it was made from): 1254 glyphs match
+PASS 16x12 TTF: FreeType at 12 px (hinted and unhinted) draws all 1254 glyphs pixel-for-pixel with the right advance
+PASS 16x12 OTB: FreeType reads the 12 px strike, all 1254 glyphs match
+PASS 16x12 TTF: OpenType Sanitizer File sanitized successfully!
+PASS 12x16 FON: face Bismuth, 256 glyphs match
+PASS 12x16 PSF2: header, 256 glyphs and Unicode table match
+PASS 12x16 PCF (and the BDF it was made from): 1254 glyphs match
+PASS 12x16 TTF: FreeType at 16 px (hinted and unhinted) draws all 1254 glyphs pixel-for-pixel with the right advance
+PASS 12x16 OTB: FreeType reads the 16 px strike, all 1254 glyphs match
+PASS 12x16 TTF: OpenType Sanitizer File sanitized successfully!
+PASS 10x18 FON: face Bismuth, 256 glyphs match
+PASS 10x18 PSF2: header, 256 glyphs and Unicode table match
+PASS 10x18 PCF (and the BDF it was made from): 1254 glyphs match
+PASS 10x18 TTF: FreeType at 18 px (hinted and unhinted) draws all 1254 glyphs pixel-for-pixel with the right advance
+PASS 10x18 OTB: FreeType reads the 18 px strike, all 1254 glyphs match
+PASS 10x18 TTF: OpenType Sanitizer File sanitized successfully!
+failures: 0

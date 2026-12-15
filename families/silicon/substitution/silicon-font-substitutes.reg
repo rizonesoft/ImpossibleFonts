@@ -1,0 +1,19 @@
+Windows Registry Editor Version 5.00
+
+; Silicon 1.000: FontSubstitutes entries (15 December 2026).
+; Windows applies a substitute even when the original is installed, so import this only
+; where Sitka is NOT installed (such as Impossible OS). Install the Silicon static fonts first.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Sitka Small"="Silicon Small"
+"Sitka Text"="Silicon Text"
+"Sitka Subheading"="Silicon Subheading"
+"Sitka Heading"="Silicon Heading"
+"Sitka Display"="Silicon Display"
+"Sitka Banner"="Silicon Banner"
+"Sitka Small Semibold"="Silicon Small Semibold"
+"Sitka Text Semibold"="Silicon Text Semibold"
+"Sitka Subheading Semibold"="Silicon Subheading Semibold"
+"Sitka Heading Semibold"="Silicon Heading Semibold"
+"Sitka Display Semibold"="Silicon Display Semibold"
+"Sitka Banner Semibold"="Silicon Banner Semibold"

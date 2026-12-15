@@ -1,0 +1,64 @@
+Metric check against Trebuchet MS (advance widths and line spacing only)
+
+Made with source/tools/verify_respace.py STAGE1.ttf FINAL.ttf REF.json, where REF.json is read from your own licensed
+copy of Trebuchet MS by source/tools/msmetrics.py. The reference numbers themselves are not included.
+
+== Regular ==
+Terbium-Regular.ttf
+  width matches reference: 603
+  reference characters not in font: 96
+  outline identical: 1623
+  outline moved sideways only: 1107
+  outline exceptions: 2
+  unattached marks (no anchor; sit at the end of the advance): 164
+    of which moved with the right side bearing: 151
+  mark placements checked: 3923
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs the unspaced build): 6429
+    kerned pairs exact: 6429
+  outline exceptions: trademark estimated
+
+== Bold ==
+Terbium-Bold.ttf
+  width matches reference: 603
+  reference characters not in font: 96
+  outline identical: 1640
+  outline moved sideways only: 1088
+  outline exceptions: 4
+  unattached marks (no anchor; sit at the end of the advance): 164
+    of which moved with the right side bearing: 161
+  mark placements checked: 3923
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs the unspaced build): 6429
+    kerned pairs exact: 6429
+  outline exceptions: trademark estimated uni2116 uni2105
+
+== Italic ==
+Terbium-Italic.ttf
+  width matches reference: 603
+  reference characters not in font: 96
+  outline identical: 1632
+  outline moved sideways only: 1096
+  outline exceptions: 3
+  unattached marks (no anchor; sit at the end of the advance): 181
+    of which moved with the right side bearing: 181
+  mark placements checked: 3906
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs the unspaced build): 6082
+    kerned pairs exact: 6082
+  outline exceptions: trademark estimated uni2116
+
+== BoldItalic ==
+Terbium-BoldItalic.ttf
+  width matches reference: 603
+  reference characters not in font: 96
+  outline identical: 1634
+  outline moved sideways only: 1096
+  outline exceptions: 1
+  unattached marks (no anchor; sit at the end of the advance): 181
+    of which moved with the right side bearing: 181
+  mark placements checked: 3906
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs the unspaced build): 6082
+    kerned pairs exact: 6082
+  outline exceptions: estimated

@@ -1,0 +1,22 @@
+fontbakery check-universal --skip-network (fontbakery 1.1.0), 2026-12-15, SulfurSymbol-Regular.ttf.
+
+Run on the released font as it is: ERROR 18, FAIL 2. Every error is fontbakery failing to read a font whose only
+character maps are the symbol ones (it looks for a Unicode map and gets none); the same happens with Windows' own
+symbol fonts. The two FAILs were "freetype crash" (same cause) and "integer ppem if hinted", which was then fixed.
+
+So the checks were run again on a check-only copy with a Unicode map added (same glyphs and tables otherwise):
+  ERROR: 0 FATAL: 0 FAIL: 3 WARN: 2 INFO: 3 SKIP: 51 PASS: 68
+
+  opentype/monospace: FAIL [bad-numberOfHMetrics, mono-outliers, mono-bad-panose]
+  contour_count: WARN [contour-count]
+  family/win_ascent_and_descent: FAIL [descent]
+  gpos_kerning_info: WARN [lacks-kern-info]
+  whitespace_glyphs: FAIL [missing-whitespace-glyph-0x0020, missing-whitespace-glyph-0x00A0]
+
+Left as they are, with reasons:
+- whitespace_glyphs: a symbol font has its space at the symbol code point U+F020, not U+0020. Expected.
+- family/win_ascent_and_descent: the Windows line height is set to match Symbol's line spacing on purpose (so
+  documents keep their line breaks); a few tall glyphs reach a little below it (largest: 0.02 em, see build-log.txt).
+- opentype/monospace: fontbakery decides "monospaced" from the letters a-z, which are not mapped in a symbol font,
+  so the check misreads the font. Sulfur Symbol is proportional (post.isFixedPitch 0, PANOSE spacing 2).
+- contour_count, gpos_kerning_info: Greek letters and math signs drawn as STIX draws them; Symbol has no kerning.

@@ -1,0 +1,73 @@
+Calcium 1.100 build, 2026-12-15
+
+Calcium-Regular (widths and line spacing from Cambria Version 6.99)
+  hinting removed, scaled from 1000 to 2048 units per em
+  composites now pointing at the .pnum figures: none
+  figure kerning: 0 pair records copied to the proportional figures, 0 figure-to-figure pairs removed from the tabular defaults
+  figures: default figures now tabular; new pnum lookup 25 gives the proportional figures
+  squeezed sideways to fit Cambria's narrower width (sides kept clear): M x0.966 U x0.969 Uogonek x0.969 florin x0.850 uni2015 x0.822 uni20A6 x0.840
+  overhanging their width (negative side bearings; letters and florin squeezed no more than x0.85, symbols x0.72): florin (left -71, right -71)
+  611 characters shared with Cambria; 621 glyphs targeted; 547 widths changed; 12 glyphs follow their base or source glyph
+  combining marks kept at zero width: 22
+  code points sharing a glyph that Cambria spaces differently (majority width used): none
+  scaled (symbols that cannot fit otherwise): none
+  before squeezing, side bearings more than 30 units past the outline: M U Ugrave Uacute Ucircumflex Udieresis Utilde Umacron Ubreve Uring Uhungarumlaut Uogonek florin uni01D3 uni01D5 uni01D7 uni01D9 uni01DB uni1EE4 uni1EE6 uni2015 uni20A6
+  outlines: USE_MY_METRICS cleared: 2, anchors moved: 632, component offsets moved: 365, hmtx changed: 556, outlines moved: 189
+  kerning: class kerning values adjusted: 1375, kerning classes after split: 273, pairs adjusted: 1069
+  line spacing: hhea [1946, -455, 0], typo [1593, -455, 353], win [1946, 455], USE_TYPO_METRICS off (as Cambria)
+  stacked marks kept under the Windows ascent 1946: uni1EAA(top 1946, marks x0.926) uni1EAE(top 1946, marks x0.818) uni1EB0(top 1946, marks x0.818) uni1EB2(top 1946, marks x0.75) uni1EB4(top 1932, marks x1.0) uni1EC4(top 1946, marks x0.926) uni1ED6(top 1946, marks x0.926) uni01D7(top 1946, marks x0.858) uni01D9(top 1946, marks x0.893) uni01DB(top 1946, marks x0.858)
+  hinted with ttfautohint (Windows compatibility on)
+
+Calcium-Bold (widths and line spacing from Cambria Bold Version 6.98)
+  hinting removed, scaled from 1000 to 2048 units per em
+  composites now pointing at the .pnum figures: none
+  figure kerning: 0 pair records copied to the proportional figures, 0 figure-to-figure pairs removed from the tabular defaults
+  figures: default figures now tabular; new pnum lookup 25 gives the proportional figures
+  squeezed sideways to fit Cambria's narrower width (sides kept clear): florin x0.850 uni02C9 x0.852 exclamdbl each mark x0.796, closer together (instead of x0.722) uni20A6 x0.897 uni20A9 x0.948 uni20B1 x0.885
+  overhanging their width (negative side bearings; letters and florin squeezed no more than x0.85, symbols x0.72): florin (left -94, right -93) tilde (left -60, right -59) hungarumlaut (left -54, right -53)
+  601 characters shared with Cambria; 611 glyphs targeted; 539 widths changed; 15 glyphs follow their base or source glyph
+  combining marks kept at zero width: 22
+  code points sharing a glyph that Cambria spaces differently (majority width used): none
+  scaled (symbols that cannot fit otherwise): none
+  before squeezing, side bearings more than 30 units past the outline: florin uni02C9 tilde hungarumlaut exclamdbl uni20A6 uni20A9 uni20B1
+  outlines: USE_MY_METRICS cleared: 2, anchors moved: 626, component offsets moved: 353, hmtx changed: 549, outlines moved: 179
+  kerning: class kerning values adjusted: 1545, kerning classes after split: 278, pairs adjusted: 1025
+  line spacing: hhea [1946, -455, 0], typo [1593, -455, 353], win [1946, 455], USE_TYPO_METRICS off (as Cambria)
+  stacked marks kept under the Windows ascent 1946: Aringacute(top 1946, marks x0.963) uni1EA4(top 1946, marks x0.947) uni1EA6(top 1946, marks x0.947) uni1EA8(top 1946, marks x0.898) uni1EAA(top 1946, marks x0.773) uni1EAE(top 1946, marks x0.72) uni1EB0(top 1946, marks x0.72) uni1EB2(top 1946, marks x0.72) uni1EB4(top 1946, marks x0.843) uni1EBE(top 1946, marks x0.947) uni1EC0(top 1946, marks x0.947) uni1EC2(top 1946, marks x0.898) uni1EC4(top 1946, marks x0.773) uni1ED0(top 1946, marks x0.947) uni1ED2(top 1946, marks x0.947) uni1ED4(top 1946, marks x0.898) uni1ED6(top 1946, marks x0.773) uni01D7(top 1946, marks x0.738) uni01D9(top 1946, marks x0.771) uni01DB(top 1946, marks x0.738)
+  hinted with ttfautohint (Windows compatibility on)
+
+Calcium-Italic (widths and line spacing from Cambria Italic Version 6.98)
+  hinting removed, scaled from 1000 to 2048 units per em
+  composites now pointing at the .pnum figures: none
+  figure kerning: 43 pair records copied to the proportional figures, 6 figure-to-figure pairs removed from the tabular defaults
+  figures: default figures now tabular; existing pnum lookup(s) [8] retargeted to .pnum
+  squeezed sideways to fit Cambria's narrower width (sides kept clear): M x0.921 underscore x0.858 florin x0.850 underscoredbl x0.834 uni203E x0.773 lira x0.990 uni20A6 x0.730 uni20B1 x0.743 uni20BD x0.896 trademark x0.925
+  overhanging their width (negative side bearings; letters and florin squeezed no more than x0.85, symbols x0.72): florin (left -174, right -174) tilde (left 77, right -162) fraction (left -310, right -423)
+  601 characters shared with Cambria; 611 glyphs targeted; 569 widths changed; 17 glyphs follow their base or source glyph
+  combining marks kept at zero width: 23
+  code points sharing a glyph that Cambria spaces differently (majority width used): none
+  scaled (symbols that cannot fit otherwise): none
+  before squeezing, side bearings more than 30 units past the outline: M underscore florin tilde underscoredbl uni203E fraction lira uni20A6 uni20B1 uni20BD trademark
+  outlines: USE_MY_METRICS cleared: 1, anchors moved: 684, component offsets moved: 430, hmtx changed: 581, outlines moved: 222
+  kerning: class kerning values adjusted: 1706, kerning classes after split: 289, pairs adjusted: 3410
+  line spacing: hhea [1946, -455, 0], typo [1593, -455, 353], win [1946, 455], USE_TYPO_METRICS off (as Cambria)
+  stacked marks kept under the Windows ascent 1946: uni1EAA(top 1946, marks x0.931) uni1EAE(top 1946, marks x0.813) uni1EB0(top 1946, marks x0.813) uni1EB2(top 1946, marks x0.746) uni1EB4(top 1940, marks x1.0) uni1EC4(top 1946, marks x0.931) uni1ED6(top 1946, marks x0.931) uni01D7(top 1946, marks x0.847) uni01D9(top 1946, marks x0.882) uni01DB(top 1946, marks x0.847)
+  hinted with ttfautohint (Windows compatibility on)
+
+Calcium-BoldItalic (widths and line spacing from Cambria Bold Italic Version 6.98)
+  hinting removed, scaled from 1000 to 2048 units per em
+  composites now pointing at the .pnum figures: none
+  figure kerning: 32 pair records copied to the proportional figures, 3 figure-to-figure pairs removed from the tabular defaults
+  figures: default figures now tabular; existing pnum lookup(s) [8] retargeted to .pnum
+  squeezed sideways to fit Cambria's narrower width (sides kept clear): underscore x0.844 sterling x0.916 yen x0.927 florin x0.850 uni02C9 x0.739 uni2015 x0.809 underscoredbl x0.823 uni203E x0.799 lira x0.982 uni20A6 x0.752 uni20B1 x0.720 uni20BD x0.882 trademark x0.919 uni2126 x0.973 intersection x0.999
+  overhanging their width (negative side bearings; letters and florin squeezed no more than x0.85, symbols x0.72): macron (left 67, right -172) florin (left -212, right -212) tilde (left 38, right -204) hungarumlaut (left 46, right -197) uni20B1 (left 20, right 19)
+  601 characters shared with Cambria; 611 glyphs targeted; 564 widths changed; 19 glyphs follow their base or source glyph
+  combining marks kept at zero width: 23
+  code points sharing a glyph that Cambria spaces differently (majority width used): none
+  scaled (symbols that cannot fit otherwise): none
+  before squeezing, side bearings more than 30 units past the outline: underscore sterling yen macron florin uni02C9 tilde hungarumlaut uni2015 underscoredbl uni203E lira uni20A6 uni20B1 uni20BD trademark uni2126 intersection
+  outlines: anchors moved: 628, component offsets moved: 415, hmtx changed: 571, outlines moved: 208
+  kerning: class kerning values adjusted: 1929, kerning classes after split: 310, pairs adjusted: 1642
+  line spacing: hhea [1946, -455, 0], typo [1593, -455, 353], win [1946, 455], USE_TYPO_METRICS off (as Cambria)
+  stacked marks kept under the Windows ascent 1946: Aringacute(top 1946, marks x0.984) uni1EA4(top 1946, marks x0.939) uni1EA6(top 1946, marks x0.939) uni1EA8(top 1946, marks x0.891) uni1EAA(top 1946, marks x0.775) uni1EAE(top 1946, marks x0.731) uni1EB0(top 1946, marks x0.731) uni1EB2(top 1946, marks x0.731) uni1EB4(top 1946, marks x0.82) uni1EBE(top 1946, marks x0.939) uni1EC0(top 1946, marks x0.939) uni1EC2(top 1946, marks x0.891) uni1EC4(top 1946, marks x0.775) uni1ED0(top 1946, marks x0.939) uni1ED2(top 1946, marks x0.939) uni1ED4(top 1946, marks x0.891) uni1ED6(top 1946, marks x0.775) uni01D5(top 1931, marks x1.0) uni01D7(top 1946, marks x0.739) uni01D9(top 1946, marks x0.739) uni01DB(top 1946, marks x0.739)
+  hinted with ttfautohint (Windows compatibility on)

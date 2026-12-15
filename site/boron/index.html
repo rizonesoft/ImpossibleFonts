@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boron type specimen</title>
+<meta name="claude:search" content="A type specimen for the Boron serif font, a stand-in for Bookman Old Style built on TeX Gyre Bonum. Compare TeX Gyre Bonum and Boron side by side with OpenType features switched on, see what improved, the styles, a size waterfall and the full character set. Looks like a foundry specimen sheet.">
+<link rel="stylesheet" href="f/ui-fonts.css">
+<style>
+@font-face{font-family:"Boron";src:url(f/Boron-Regular.woff2) format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"TeX Gyre Bonum";src:url(f/texgyrebonum-regular.otf) format("opentype");font-weight:400;font-style:normal}
+@font-face{font-family:"Boron";src:url(f/Boron-Italic.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"TeX Gyre Bonum";src:url(f/texgyrebonum-italic.otf) format("opentype");font-weight:400;font-style:italic}
+@font-face{font-family:"Boron";src:url(f/Boron-Bold.woff2) format("woff2");font-weight:700;font-style:normal}
+@font-face{font-family:"TeX Gyre Bonum";src:url(f/texgyrebonum-bold.otf) format("opentype");font-weight:700;font-style:normal}
+@font-face{font-family:"Boron";src:url(f/Boron-BoldItalic.woff2) format("woff2");font-weight:700;font-style:italic}
+@font-face{font-family:"TeX Gyre Bonum";src:url(f/texgyrebonum-bolditalic.otf) format("opentype");font-weight:700;font-style:italic}
+
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#1b1712);--ink:light-dark(#201a13,#f1e9dc);--soft:light-dark(#e7dfd0,#2a231b);--acc:light-dark(#8a4b1c,#e3a26a);--mute:color-mix(in srgb,var(--ink) 62%,var(--bg))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Boron",serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,6vw,52px)} h2{font-size:clamp(28px,4vw,40px)} h3{font-size:24px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center;min-height:60vh}
+.lede{font-size:17px;max-width:60ch}
+.big{font-family:"Boron",serif;font-size:clamp(120px,20vw,260px);line-height:.95;margin:0;color:var(--ink)}
+.big .sc{font-feature-settings:"smcp";color:var(--acc)}
+.big i{font-style:italic;color:var(--acc)}
+.big small{display:block;font-size:.28em;font-feature-settings:"smcp","onum";color:var(--mute)}
+nav.scroll{display:flex;gap:20px;padding:12px max(5vw,16px);border-block:1px solid var(--soft);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600} nav a:hover{color:var(--acc)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:28px}
+.fact b{display:block;font-family:"Boron",serif;font-size:44px;font-weight:400;color:var(--acc);line-height:1}
+.fact span{font-size:14px;color:var(--mute)}
+.alt{background:var(--soft)}
+.ctls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:16px}
+.chk,.ctl{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+select,textarea,input[type=range]{font:inherit;font-size:16px;accent-color:var(--acc)}
+select,textarea{background:var(--bg);color:var(--ink);border:1px solid var(--mute);border-radius:6px;padding:8px}
+textarea{width:100%;min-height:72px;font-family:"Boron",serif}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.panel{background:var(--bg);border-radius:8px;padding:16px}
+.panel p{margin:8px 0 0;overflow-wrap:anywhere;line-height:1.35}
+.lab{display:block;font:600 13px/1.4 "Hanken Grotesk",sans-serif;color:var(--mute);font-style:normal}
+.wid{font-size:14px;color:var(--mute);margin-top:6px}
+.wid b{color:var(--acc)}
+.imp{padding-block:22px;border-top:1px solid var(--soft)}
+.note{max-width:68ch;margin:0 0 12px;color:var(--mute)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.smp{font-size:26px;line-height:1.3;margin:4px 0 0;overflow-wrap:anywhere}
+.pair>div:last-child .lab{color:var(--acc)}
+.wrow,.size{font-family:"Boron",serif;margin:0;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);font-size:28px;line-height:1.25;overflow-wrap:anywhere}
+.size{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:2px;font-family:"Boron",serif}
+.grid span{display:flex;align-items:center;justify-content:center;height:56px;font-size:28px;background:var(--bg);border-radius:4px;cursor:default}
+.grid span:hover{background:var(--acc);color:var(--bg)}
+#zoom{font-family:"Boron",serif;font-size:120px;line-height:1.1;min-height:140px;display:flex;align-items:center;gap:24px}
+#zoom span{font:14px/1.4 "Hanken Grotesk",sans-serif;color:var(--mute)}
+ul.rough li{margin-bottom:8px;max-width:72ch}
+pre,.scroll{overflow-x:auto}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.hero,.cmp,.pair{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}}
+</style></head><body>
+<div style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a></div>
+<header class="band"><div class="wrap hero">
+<div><h1>Boron</h1><p class="lede">A sturdy, wide old-style serif with a large x-height, for headings, notices, posters, school documents and friendly letters. Characters it shares with Bookman Old Style take Bookman Old Style’s width, and lines are spaced the same, so documents keep their line and page breaks. Built on TeX Gyre Bonum, with modern Greek accents, superscripts, fractions and the Windows box drawing set added.</p>
+<p class="lede" style="color:var(--mute);font-size:15px">Stand-in for Bookman Old Style · base TeX Gyre Bonum · GUST Font License (LPPL 1.3c) · version 1.000</p></div>
+<p class="big" aria-label="Boron sample">Aa<span class="sc">Rr</span><small>Small capitals 1984</small></p>
+</div></header>
+<nav class="scroll" aria-label="Sections"><a href="#compare">Compare</a><a href="#improved">What improved</a><a href="#styles">Styles</a><a href="#sizes">Sizes</a><a href="#glyphs">Characters</a><a href="#notes">Compatibility and rough edges</a></nav>
+<section class="band alt" id="compare"><div class="wrap">
+<h2>TeX Gyre Bonum and Boron, side by side</h2>
+<p class="note">Type anything and switch features on. The widths underneath differ on purpose: Boron takes Bookman Old Style’s widths, Bonum keeps its own.</p>
+<div class="ctls"><label class="ctl">Style <select id="st"><option value="400,normal">Regular</option><option value="400,italic">Italic</option><option value="700,normal">Bold</option><option value="700,italic">Bold Italic</option></select></label><label class="ctl">Size <input type="range" id="sz" min="12" max="72" value="32"><output id="szv">32</output></label></div>
+<div class="ctls"><label class="chk"><input type="checkbox" id="f-smcp" value="smcp"><span>Small caps</span></label><label class="chk"><input type="checkbox" id="f-c2sc" value="c2sc"><span>Caps to small caps</span></label><label class="chk"><input type="checkbox" id="f-onum" value="onum"><span>Old-style figures</span></label><label class="chk"><input type="checkbox" id="f-lnum" value="lnum"><span>Lining figures</span></label><label class="chk"><input type="checkbox" id="f-pnum" value="pnum"><span>Proportional figures</span></label><label class="chk"><input type="checkbox" id="f-tnum" value="tnum"><span>Tabular figures</span></label><label class="chk"><input type="checkbox" id="f-frac" value="frac"><span>Fractions</span></label><label class="chk"><input type="checkbox" id="f-zero" value="zero"><span>Slashed zero</span></label><label class="chk"><input type="checkbox" id="f-liga" value="liga" checked><span>Ligatures</span></label><label class="chk"><input type="checkbox" id="f-dlig" value="dlig"><span>Rare ligatures</span></label><label class="chk"><input type="checkbox" id="f-salt" value="salt"><span>Alternates</span></label></div>
+<textarea id="txt" aria-label="Sample text">Hamburgefonstiv — “Notice to parents” (1984) about the school fete. 0123456789</textarea>
+<div class="cmp" style="margin-top:16px">
+<div class="panel"><span class="lab">TeX Gyre Bonum</span><p id="pb" style="font-family:'TeX Gyre Bonum'"></p><div class="wid">Plain width: <b id="wb"></b></div></div>
+<div class="panel"><span class="lab" style="color:var(--acc)">Boron</span><p id="pn" style="font-family:'Boron'"></p><div class="wid">Plain width: <b id="wn"></b></div></div>
+</div></div></section>
+<section class="band" id="improved"><div class="wrap"><h2>What improved</h2>
+<div class="facts"><div class="fact"><b>555</b><span>of 558 shared characters with Bookman Old Style’s width in Regular (552 to 555 per style)</span></div><div class="fact"><b>0</b><span>mark placement differences after respacing</span></div><div class="fact"><b>185</b><span>new glyphs per style: 108 characters and 77 box drawing and symbols</span></div><div class="fact"><b>1,235</b><span>characters: Latin, Vietnamese, modern Greek, box drawing</span></div></div>
+<article class="imp"><h3>Bookman Old Style’s widths</h3><p class="note">Letters and figures already had Bookman Old Style’s widths. Arrows, math signs, Greek, № and a few rare letters did not, so lines with them ran to a different length. Wide symbols were scaled down to fit.</p>
+<div class="pair"><div><span class="lab">TeX Gyre Bonum</span><p class="smp" style="font-family:'TeX Gyre Bonum';font-feature-settings:normal;">№ 5, ↑ ↓, ≈ ∞, ± ÷ ≠ ≤ ≥, Π, ħ, a · b ◦ c</p></div>
+<div><span class="lab">Boron</span><p class="smp" style="font-family:'Boron';font-feature-settings:normal;">№ 5, ↑ ↓, ≈ ∞, ± ÷ ≠ ≤ ≥, Π, ħ, a · b ◦ c</p></div></div></article>
+<article class="imp"><h3>Modern Greek with accents</h3><p class="note">TeX Gyre Bonum had the Greek letters but no accented ones, so these fell back to another font. The accents are its own, placed by rule.</p>
+<div class="pair"><div><span class="lab">TeX Gyre Bonum</span><p class="smp" style="font-family:'TeX Gyre Bonum';font-feature-settings:normal;">Καλημέρα, Άγιος Όρος — άέήίόύώ ϊϋΐΰ ΎΏ</p></div>
+<div><span class="lab">Boron</span><p class="smp" style="font-family:'Boron';font-feature-settings:normal;">Καλημέρα, Άγιος Όρος — άέήίόύώ ϊϋΐΰ ΎΏ</p></div></div></article>
+<article class="imp"><h3>Superscripts, subscripts and fractions</h3><p class="note">Built from TeX Gyre Bonum’s own figures, so they match its weight and style.</p>
+<div class="pair"><div><span class="lab">TeX Gyre Bonum</span><p class="smp" style="font-family:'TeX Gyre Bonum';font-feature-settings:normal;">H₂O and CO₂, x⁴ + y⁵ = zⁿ, ⅓ cup, ⅝ inch, ℅ the office</p></div>
+<div><span class="lab">Boron</span><p class="smp" style="font-family:'Boron';font-feature-settings:normal;">H₂O and CO₂, x⁴ + y⁵ = zⁿ, ⅓ cup, ⅝ inch, ℅ the office</p></div></div></article>
+<article class="imp"><h3>Box drawing and DOS-era symbols</h3><p class="note">Bookman Old Style has the Windows WGL4 set of box lines, blocks and symbols; TeX Gyre Bonum had none. They are drawn new as simple shapes, with box lines running to the line limits so they join from line to line.</p>
+<div class="pair"><div><span class="lab">TeX Gyre Bonum</span><p class="smp" style="font-family:'TeX Gyre Bonum';font-feature-settings:normal;">┌─┬─┐ ╔═╦═╗ ░▒▓█ ▲►▼◄ ♠♣♥♦ ☺☻☼ ♀♂ ♫ ⌂</p></div>
+<div><span class="lab">Boron</span><p class="smp" style="font-family:'Boron';font-feature-settings:normal;">┌─┬─┐ ╔═╦═╗ ░▒▓█ ▲►▼◄ ♠♣♥♦ ☺☻☼ ♀♂ ♫ ⌂</p></div></div></article>
+<article class="imp"><h3>Small caps and figures, kept</h3><p class="note">TeX Gyre Bonum’s small caps, old-style and tabular figures, fractions and slashed zero keep working.</p>
+<div class="pair"><div><span class="lab">TeX Gyre Bonum</span><p class="smp" style="font-family:'TeX Gyre Bonum';font-feature-settings:"smcp","onum";">The Report of the UNESCO Board, 1984: 3,570 people</p></div>
+<div><span class="lab">Boron</span><p class="smp" style="font-family:'Boron';font-feature-settings:"smcp","onum";">The Report of the UNESCO Board, 1984: 3,570 people</p></div></div></article>
+</div></section>
+<section class="band alt" id="styles"><div class="wrap"><h2>Styles</h2><p class="wrow" style="font-weight:400;font-style:normal"><span class="lab">Regular</span>Quietly flowing rivers, 1984 · <span style="font-feature-settings:'smcp'">Volume the Second</span></p><p class="wrow" style="font-weight:400;font-style:italic"><span class="lab">Italic</span>Quietly flowing rivers, 1984 · <span style="font-feature-settings:'smcp'">Volume the Second</span></p><p class="wrow" style="font-weight:700;font-style:normal"><span class="lab">Bold</span>Quietly flowing rivers, 1984 · <span style="font-feature-settings:'smcp'">Volume the Second</span></p><p class="wrow" style="font-weight:700;font-style:italic"><span class="lab">Bold Italic</span>Quietly flowing rivers, 1984 · <span style="font-feature-settings:'smcp'">Volume the Second</span></p></div></section>
+<section class="band" id="sizes"><div class="wrap"><h2>Sizes</h2><p class="size" style="font-size:9px"><span class="lab">9 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:10px"><span class="lab">10 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:11px"><span class="lab">11 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:12px"><span class="lab">12 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:13px"><span class="lab">13 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:14px"><span class="lab">14 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:16px"><span class="lab">16 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:20px"><span class="lab">20 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:28px"><span class="lab">28 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:40px"><span class="lab">40 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p></div></section>
+<section class="band alt" id="glyphs"><div class="wrap"><h2>Characters</h2>
+<div class="tabs"><button id="t-all" aria-pressed="true">All 1,233 characters</button><button id="t-sc" aria-pressed="false">201 small caps</button></div>
+<div id="zoom" aria-live="polite">A<span>Point at a character to enlarge it.</span></div>
+<div class="grid" id="grid"></div></div></section>
+<section class="band" id="notes"><div class="wrap"><h2>Compatibility and rough edges</h2>
+<p class="note" style="color:var(--ink)">Widths were checked by script for every character and style against Bookman Old Style 2.35: 552 to 555 of the 558 shared characters match, and every kerned pair keeps its spacing. Line spacing is Bookman Old Style’s: lines are 1.174 em apart in browsers, macOS and Linux and 1.125 em apart in Windows apps.</p>
+<h3>Rough edges</h3><ul class="rough"><li>A few Greek and rare letters keep Bonum’s own width, because Bookman Old Style’s would make them run into their neighbours: Γ γ µ in Regular, and up to six letters in the other styles.</li><li>Some tall stacked capitals (Ǻ, Ẩ Ể Ổ) and comma-below letters reach past Bookman Old Style’s line limits and can be clipped in older Windows apps. Browsers, macOS and Linux do not clip.</li><li>No Cyrillic: use Titanium or Gold as the fallback. The Greek accents were placed by rule and have not been reviewed by a native reader.</li><li>The box drawing and symbol glyphs are plain geometric shapes, not drawn in Bonum’s own hand.</li><li>Hinting is ttfautohint’s, not hand-tuned.</li></ul>
+<footer><p>Fonts, docs and build scripts are in the impossible-fonts/boron folder, with the zip Boron-1.000.zip. Boron is based on TeX Gyre Bonum, licensed under the GUST Font License (LPPL 1.3c). Modifications © 2026 Rizonetech / Impossible OS. The TeX Gyre Bonum fonts on this page are the unmodified originals, for comparison.</p></footer>
+</div></section>
+<script>
+{
+const CPS=[33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 398, 402, 416, 417, 431, 432, 461, 462, 463, 464, 465, 466, 467, 468, 471, 472, 473, 474, 475, 476, 477, 486, 487, 490, 491, 496, 500, 501, 506, 507, 508, 509, 510, 511, 512, 513, 516, 517, 520, 521, 524, 525, 528, 529, 532, 533, 536, 537, 538, 539, 567, 600, 601, 697, 698, 702, 703, 710, 711, 713, 728, 729, 730, 731, 732, 733, 768, 769, 770, 771, 772, 774, 775, 776, 777, 778, 779, 780, 783, 785, 803, 806, 814, 815, 816, 817, 818, 884, 894, 900, 901, 902, 903, 904, 905, 906, 908, 910, 911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925, 926, 927, 928, 929, 931, 932, 933, 934, 935, 936, 937, 938, 939, 940, 941, 942, 943, 944, 945, 946, 947, 948, 949, 950, 951, 952, 953, 954, 955, 956, 957, 958, 959, 960, 961, 962, 963, 964, 965, 966, 967, 968, 969, 970, 971, 972, 973, 974, 977, 981, 982, 1009, 1013, 3647, 7491, 7495, 7496, 7497, 7501, 7503, 7504, 7506, 7510, 7511, 7512, 7515, 7692, 7693, 7694, 7695, 7716, 7717, 7718, 7719, 7722, 7723, 7726, 7727, 7734, 7735, 7736, 7737, 7746, 7747, 7748, 7749, 7750, 7751, 7768, 7769, 7770, 7771, 7772, 7773, 7778, 7779, 7788, 7789, 7790, 7791, 7808, 7809, 7810, 7811, 7812, 7813, 7826, 7827, 7831, 7840, 7841, 7842, 7843, 7844, 7845, 7846, 7847, 7848, 7849, 7850, 7851, 7852, 7853, 7854, 7855, 7856, 7857, 7858, 7859, 7860, 7861, 7862, 7863, 7864, 7865, 7866, 7867, 7868, 7869, 7870, 7871, 7872, 7873, 7874, 7875, 7876, 7877, 7878, 7879, 7880, 7881, 7882, 7883, 7884, 7885, 7886, 7887, 7888, 7889, 7890, 7891, 7892, 7893, 7894, 7895, 7896, 7897, 7898, 7899, 7900, 7901, 7902, 7903, 7904, 7905, 7906, 7907, 7908, 7909, 7910, 7911, 7912, 7913, 7914, 7915, 7916, 7917, 7918, 7919, 7920, 7921, 7922, 7923, 7924, 7925, 7926, 7927, 7928, 7929, 8208, 8209, 8211, 8212, 8213, 8214, 8215, 8216, 8217, 8218, 8219, 8220, 8221, 8222, 8224, 8225, 8226, 8229, 8230, 8240, 8241, 8242, 8243, 8249, 8250, 8251, 8252, 8253, 8254, 8255, 8256, 8260, 8261, 8262, 8274, 8276, 8304, 8308, 8309, 8310, 8311, 8312, 8313, 8314, 8315, 8316, 8317, 8318, 8319, 8320, 8321, 8322, 8323, 8324, 8325, 8326, 8327, 8328, 8329, 8330, 8331, 8332, 8333, 8334, 8353, 8355, 8356, 8358, 8359, 8360, 8361, 8363, 8364, 8369, 8451, 8453, 8467, 8470, 8471, 8472, 8478, 8480, 8482, 8486, 8487, 8494, 8531, 8532, 8533, 8534, 8535, 8536, 8537, 8538, 8539, 8540, 8541, 8542, 8543, 8592, 8593, 8594, 8595, 8596, 8597, 8616, 8706, 8710, 8719, 8721, 8722, 8723, 8725, 8727, 8729, 8730, 8734, 8735, 8738, 8745, 8747, 8776, 8800, 8801, 8804, 8805, 8902, 8960, 8962, 8976, 8992, 8993, 9001, 9002, 9250, 9251, 9472, 9474, 9484, 9488, 9492, 9496, 9500, 9508, 9516, 9524, 9532, 9552, 9553, 9554, 9555, 9556, 9557, 9558, 9559, 9560, 9561, 9562, 9563, 9564, 9565, 9566, 9567, 9568, 9569, 9570, 9571, 9572, 9573, 9574, 9575, 9576, 9577, 9578, 9579, 9580, 9600, 9604, 9608, 9612, 9616, 9617, 9618, 9619, 9632, 9633, 9642, 9643, 9644, 9650, 9658, 9660, 9668, 9674, 9675, 9679, 9688, 9689, 9702, 9786, 9787, 9788, 9792, 9794, 9824, 9827, 9829, 9830, 9834, 9835, 9901, 9902, 10214, 10215, 10877, 10878, 57344, 57345, 57346, 57347, 57348, 57349, 57350, 57351, 57352, 57353, 57354, 57355, 57356, 57357, 57359, 57360, 57361, 57362, 57363, 57364, 57365, 57366, 57367, 57368, 57369, 57370, 57371, 57372, 57373, 57374, 57375, 57376, 57377, 57378, 57379, 57380, 57381, 57382, 57383, 57384, 57385, 57386, 57388, 57389, 57390, 57391, 57392, 57393, 57394, 57395, 57396, 57397, 57398, 57399, 57400, 57401, 57402, 57403, 57404, 57405, 57406, 57407, 57408, 57409, 57410, 57411, 57412, 57413, 57414, 57415, 57416, 57417, 57418, 57419, 57420, 57421, 57422, 57424, 57425, 57426, 57427, 57428, 57429, 57430, 57431, 57432, 57433, 57434, 57435, 57436, 57437, 57438, 57439, 57440, 57441, 59395, 59904, 59905, 59906, 59907, 59908, 59909, 59910, 59911, 59912, 59913, 59914, 59915, 59916, 59917, 59918, 59919, 59920, 59921, 59924, 59925, 59926, 59927, 59928, 59929, 59930, 59931, 59932, 59933, 59934, 59935, 59937, 59938, 59939, 59940, 59941, 59942, 59943, 59944, 59945, 59946, 59947, 59948, 59949, 59950, 59951, 59952, 59953, 59954, 59955, 59956, 59957, 59958, 59959, 59960, 59961, 59962, 59963, 59964, 59965, 59966, 59967, 59968, 59969, 59970, 59971, 59972, 59973, 59974, 60162, 60163, 60164, 60165, 60168, 60169, 60170, 60173, 60175, 60176, 60177, 60178, 60181, 60182, 60183, 60185, 60190, 60191, 60200, 60201, 60202, 60203, 60206, 60207, 60208, 60209, 60210, 60213, 60214, 60218, 60219, 60224, 60227, 60232, 60233, 60236, 60237, 60242, 60246, 60247, 60250, 60257, 60259, 60260, 60261, 60262, 60263, 60267, 60270, 60271, 60286, 60416, 60422, 60423, 60424, 60425, 60426, 60427, 60428, 60429, 60430, 60432, 60433, 60434, 63032, 63033, 63034, 63035, 63036, 63037, 63038, 63039, 63040, 63041, 63043, 63044, 63045, 63046, 63047, 63048, 63049, 63050, 63051, 63052, 63085, 63086, 63087, 63088, 63089, 63090, 63091, 63092, 63093, 63095, 63096, 63097, 63098, 63099, 63100, 63101, 63102, 63103, 63104, 63105, 63106, 63107, 63108, 63109, 63110, 63111, 63112, 63113, 63114, 63115, 63116, 63117, 63118, 63119, 63120, 63121, 63122, 63123, 63124, 63125, 63126, 63127, 63128, 63129, 63130, 63131, 63133, 63134, 63135, 63136, 63137, 63138, 63139, 63140, 63141, 63142, 63143, 63144, 63145, 63146, 63147, 63148, 63149, 63166, 63196, 63198, 63268, 63280, 63281, 63282, 63283, 63284, 63285, 63286, 63287, 63288, 63289, 63329, 63330, 63331, 63332, 63333, 63334, 63335, 63336, 63337, 63338, 63339, 63340, 63341, 63342, 63343, 63344, 63345, 63346, 63347, 63348, 63349, 63350, 63351, 63352, 63353, 63354, 63394, 63456, 63457, 63458, 63459, 63460, 63461, 63462, 63463, 63464, 63465, 63466, 63467, 63468, 63469, 63470, 63471, 63472, 63473, 63474, 63475, 63476, 63477, 63478, 63480, 63481, 63482, 63483, 63484, 63485, 63486, 63487, 64256, 64257, 64258, 64259, 64260], LOW=[97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 248, 249, 250, 251, 252, 253, 254, 255, 257, 259, 261, 263, 265, 267, 269, 271, 273, 275, 277, 279, 281, 283, 285, 287, 289, 291, 293, 295, 297, 299, 301, 303, 307, 309, 311, 314, 316, 318, 320, 322, 324, 326, 328, 331, 333, 335, 337, 339, 341, 343, 345, 347, 349, 351, 353, 355, 357, 361, 363, 365, 367, 369, 371, 373, 375, 378, 380, 382, 417, 432, 487, 491, 501, 507, 509, 511, 513, 517, 521, 525, 529, 533, 537, 539, 600, 7693, 7695, 7717, 7719, 7723, 7735, 7737, 7747, 7749, 7751, 7769, 7771, 7773, 7779, 7789, 7791, 7809, 7811, 7813, 7827, 7831, 7841, 7843, 7845, 7847, 7849, 7851, 7853, 7855, 7857, 7859, 7861, 7863, 7865, 7867, 7869, 7871, 7873, 7875, 7877, 7879, 7881, 7883, 7885, 7887, 7889, 7891, 7893, 7895, 7897, 7899, 7901, 7903, 7905, 7907, 7909, 7911, 7913, 7915, 7917, 7919, 7921, 7923, 7925, 7927, 7929], VF=false, FL=["smcp", "c2sc", "onum", "lnum", "pnum", "tnum", "frac", "zero", "liga", "dlig", "salt"];
+const $=id=>document.getElementById(id);
+const feats=[...document.querySelectorAll('.chk input[value]')];
+function render(){
+  const t=$('txt').value, sz=$('sz').value; $('szv').textContent=sz;
+  const on=feats.filter(x=>x.checked).map(x=>x.value);
+  const fs=['kern'].concat(FL).map(f=>'"'+f+'" '+(on.includes(f)||f==='kern'?1:0)).join(',');
+  let w=400,st='normal';
+  let fv='normal';
+  if(VF){w=$('wt').value;$('wtv').textContent=w;st=$('it').checked?'italic':'normal';} else {[w,st]=$('st').value.split(',');}
+  if($('op')){fv='"opsz" '+$('op').value;$('opv').textContent=$('op').value;}
+  for(const [p,m] of [['pb','wb'],['pn','wn']]){
+    const el=$(p); el.textContent=t; Object.assign(el.style,{fontSize:sz+'px',fontWeight:w,fontStyle:st,fontFeatureSettings:fs,fontVariationSettings:fv,whiteSpace:'pre-wrap'});
+    const s=document.createElement('span'); s.textContent=t; Object.assign(s.style,{font:getComputedStyle(el).font,position:'absolute',visibility:'hidden',whiteSpace:'pre',fontFeatureSettings:'normal'});
+    document.body.appendChild(s); $(m).textContent=s.getBoundingClientRect().width.toFixed(1)+' px'; s.remove();
+  }
+}
+for(const id of ['txt','sz','st','wt','it','op']) if($(id)) $(id).addEventListener('input',render);
+feats.forEach(x=>x.addEventListener('change',render));
+document.fonts.ready.then(render); render();
+function grid(sc){
+  const list=sc?LOW:CPS;
+  $('grid').innerHTML=list.map(c=>'<span data-c="'+c+'"'+(sc?' style="font-feature-settings:\'smcp\'"':'')+'>&#'+c+';</span>').join('');
+  $('t-all').setAttribute('aria-pressed',!sc); $('t-sc').setAttribute('aria-pressed',sc);
+  $('grid').dataset.sc=sc?1:0;
+}
+$('t-all').addEventListener('click',()=>grid(false)); $('t-sc').addEventListener('click',()=>grid(true));
+$('grid').addEventListener('pointerover',e=>{
+  const c=e.target.dataset&&e.target.dataset.c; if(!c) return;
+  const ch=String.fromCodePoint(+c), z=$('zoom');
+  z.innerHTML=''; const g=document.createElement('b'); g.style.fontWeight='400'; g.textContent=ch;
+  if($('grid').dataset.sc==='1') g.style.fontFeatureSettings='"smcp"';
+  const i=document.createElement('span'); i.textContent='U+'+(+c).toString(16).toUpperCase().padStart(4,'0');
+  z.append(g,i);
+});
+grid(false);
+}
+</script></body></html>

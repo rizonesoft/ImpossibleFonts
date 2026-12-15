@@ -2,6 +2,6 @@
 
 ## Active TODOs
 
-- [TODO-01 -- Fonts](01-fonts/TODO-01-fonts.md)
+- [TODO-01 -- Pack and Sync](01-pack/TODO-01-pack-and-sync.md)
 
 ## Completed TODOs

@@ -1,0 +1,64 @@
+Regular prime advance 441 double prime advance 820
+Regular box (129, 0, 1108, 977) ring 115 disc 945 sb 130 stem 183
+Regular new Greek kerning pairs: 716
+    ΆΦ -23 (from AO)
+    ΆΩ -23 (from AO)
+    Άγ -38 (from Av)
+    Άν -38 (from Av)
+    Άτ -52 (from At)
+    ΈΦ -32 (from EO)
+    ΈΩ -32 (from EO)
+    Έά -37 (from Eo)
+    Έέ -28 (from Ec)
+    Έα -37 (from Eo)
+    Έγ -48 (from Ev)
+    Έδ -37 (from Eo)
+Regular added glyphs: 26 uni00AD uni2010 uni2011 onedotenleader twodotenleader uni2027 uni2219 minute filledbox uni2610 uni2611 uni2612 uni2713 uni2714 uni2717 uni2718 triagup triagdn triagrt triaglf uni2605 uni2606 uni2023 uni20BD uni20BF uni20BA
+Italic prime advance 471 double prime advance 820
+Italic box (139, 0, 1160, 977) ring 110 disc 878 sb 130 stem 178
+Italic new Greek kerning pairs: 800
+    ΆΦ -58 (from AO)
+    ΆΩ -58 (from AO)
+    Άγ -71 (from Av)
+    Άν -71 (from Av)
+    Άτ -57 (from At)
+    ΈΖ -10 (from EZ)
+    ΈΦ -33 (from EO)
+    ΈΩ -33 (from EO)
+    Έά -38 (from Eo)
+    Έέ -31 (from Ec)
+    Έή -17 (from En)
+    Έα -38 (from Eo)
+Italic added glyphs: 26 uni00AD uni2010 uni2011 onedotenleader twodotenleader uni2027 uni2219 minute filledbox uni2610 uni2611 uni2612 uni2713 uni2714 uni2717 uni2718 triagup triagdn triagrt triaglf uni2605 uni2606 uni2023 uni20BD uni20BF uni20BA
+Bold prime advance 445 double prime advance 835
+Bold box (121, 0, 1116, 992) ring 164 disc 967 sb 122 stem 264
+Bold new Greek kerning pairs: 800
+    ΆΦ -28 (from AO)
+    ΆΩ -28 (from AO)
+    Άγ -50 (from Av)
+    Άν -50 (from Av)
+    Άτ -63 (from At)
+    Ά' -161 (from A')
+    ΈΦ -35 (from EO)
+    ΈΩ -35 (from EO)
+    Έά -34 (from Eo)
+    Έέ -25 (from Ec)
+    Έα -34 (from Eo)
+    Έγ -53 (from Ev)
+Bold added glyphs: 26 uni00AD uni2010 uni2011 onedotenleader twodotenleader uni2027 uni2219 minute filledbox uni2610 uni2611 uni2612 uni2713 uni2714 uni2717 uni2718 triagup triagdn triagrt triaglf uni2605 uni2606 uni2023 uni20BD uni20BF uni20BA
+BoldItalic prime advance 449 double prime advance 809
+BoldItalic box (130, 0, 1170, 992) ring 158 disc 901 sb 122 stem 255
+BoldItalic new Greek kerning pairs: 800
+    ΆΦ -53 (from AO)
+    ΆΩ -53 (from AO)
+    Άγ -72 (from Av)
+    Άν -72 (from Av)
+    Άτ -66 (from At)
+    ΈΖ -10 (from EZ)
+    ΈΦ -37 (from EO)
+    ΈΩ -37 (from EO)
+    Έά -35 (from Eo)
+    Έέ -31 (from Ec)
+    Έή -10 (from En)
+    Έα -35 (from Eo)
+BoldItalic added glyphs: 26 uni00AD uni2010 uni2011 onedotenleader twodotenleader uni2027 uni2219 minute filledbox uni2610 uni2611 uni2612 uni2713 uni2714 uni2717 uni2718 triagup triagdn triagrt triaglf uni2605 uni2606 uni2023 uni20BD uni20BF uni20BA

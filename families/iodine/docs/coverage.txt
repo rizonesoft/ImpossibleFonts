@@ -1,0 +1,37 @@
+Iodine 1.000 coverage of the documented Segoe icon code points (Microsoft Learn lists).
+
+Documented slots (Fluent and MDL2 lists combined): 1578
+Filled in Iodine: 1017 (64%)
+Segoe Fluent Icons list: 1017 of 1574 filled
+Segoe MDL2 Assets list: 904 of 1386 filled
+Distinct drawings behind those slots: 605 (many slots share an icon)
+
+How each slot was matched:
+  whole: 891
+  exact: 95
+  hand: 25
+  prefix: 4
+  token: 2
+
+Transforms used (mirrored or turned Fluent icons):
+  mirror: 56
+  rot90: 11
+  rot180: 2
+  flipv: 1
+
+Gaps by group (561 slots, listed in gaps.csv):
+  Other Windows-specific: 145
+  IME and keyboard keys: 74
+  Signal, network and SIM: 64
+  Printing: 60
+  Devices and hardware: 45
+  Handwriting and text editing panel: 41
+  Status overlays and badges: 33
+  Phone and dialer: 28
+  Window snapping and task view: 18
+  Media and playback: 14
+  Controller buttons: 11
+  Battery and charging: 10
+  Partial stars and rating: 8
+  Sparkle and AI features: 7
+  Calculator: 3

@@ -1,0 +1,40 @@
+{
+  "family": "Argon",
+  "slug": "argon",
+  "version": "1.000",
+  "kind": "text",
+  "vendor": "XXXX",
+  "vendor_name": "Your Studio",
+  "vendor_url": "https://example.com",
+  "copyright_add": "Modifications (c) 2026 Your Studio",
+  "collection": "Example OS font collection",
+  "replaces": ["Arial"],
+  "substitutions": [["Arial", "Argon"]],
+  "generic": [],
+  "base": {
+    "name": "Arimo",
+    "version": "1.341",
+    "licence": "SIL Open Font License 1.1",
+    "licence_file": "OFL.txt",
+    "source_url": "https://github.com/google/fonts/tree/main/ofl/arimo",
+    "reserved_font_names": [],
+    "trademarks": ["Arimo is a trademark of Google"],
+    "vendors": ["Google", "Steve Matteson", "Monotype"],
+    "files": ["source/base/Arimo[wght].ttf"]
+  },
+  "forbid_names": ["Arimo"],
+  "metric_match": {
+    "comment": "style file -> private reference JSON from read_metrics.py (kept OUTSIDE the family folder); ':v' = line spacing only",
+    "refs_dir": "../private-metrics (outside the family folder)",
+    "styles": {"Argon-Regular.ttf": "ARIAL.json", "Argon-Bold.ttf": "ARIALBD.json", "Argon-Medium.ttf": "ARIAL.json:v"}
+  },
+  "sample": "The quick brown fox jumps over the lazy dog 0123456789",
+  "compare_text": "Hamburgefonstiv 0123456789 & ½ € ← →",
+  "intro": "A sans serif for documents that ask for Arial, with Arial's advance widths and line spacing.",
+  "improvements": [
+    "Arial's advance widths for every character the two share, so documents keep their line breaks.",
+    "New characters: box drawing, arrows and WGL4 symbols."
+  ],
+  "fc_tests": ["Arial=Argon", "Arial:bold=Argon"],
+  "licence_note": "SIL Open Font License 1.1. Argon is a modified version of Arimo; Arimo's copyright notice is kept."
+}

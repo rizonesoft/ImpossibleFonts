@@ -1,0 +1,26 @@
+Francium 1.000 (15 December 2026): changes from the base font.
+
+Francium is a MODIFIED VERSION of Libre Franklin 3.000 by Pablo Impallari, Rodrigo Fuenzalida and
+Nhung Nguyen (https://github.com/googlefonts/Libre-Franklin), licensed under the SIL Open Font License 1.1.
+It is not the original Libre Franklin, and its authors do not support or endorse it.
+The unmodified original variable fonts are included in source/librefranklin/.
+
+Changes made by Rizonetech / Impossible OS:
+- Eight static styles made from instances of the variable fonts: Medium (weight 560), Demi (690) and
+  Heavy (840), their italics, Medium Cond and Demi Cond. Each was narrowed with its stems kept at weight and
+  scaled so its proportions match the Franklin Gothic style of the same name.
+- Advance widths of every character a style shares with its Franklin Gothic style (583 to 588) set to that
+  style's widths, by moving side bearings; 75 to 145 glyphs per style narrowed with their stems kept at
+  weight, and some small marks scaled down evenly, where the width was too narrow. Kerning adjusted so kerned
+  pairs keep their spacing.
+- Line spacing (hhea, OS/2 typo and win values) set to Franklin Gothic's.
+- Characters added in every style: 48 box drawing and block elements drawn to the cell; 39 arrows and WGL4
+  symbols taken from Argon 1.100 (a modified Arimo, OFL) and scaled to weight; long s (ſ), ‼ ‛ ‗ ‾ ⁿ ℅ ﬀ ﬃ ﬄ
+  built from Libre Franklin's own parts; soft hyphen mapped to the hyphen.
+- Francium Variable and Francium Variable Italic: Libre Franklin's variable fonts with Libre Franklin's own
+  widths, scaled like the statics, renamed, with Franklin Gothic's line spacing and the soft hyphen and
+  ff/ffi/ffl code points mapped; unhinted.
+- Scaled to 2048 units per em; static styles hinted with ttfautohint.
+- New names (Francium, grouped like Office's Franklin Gothic families), vendor RZNT, version 1.000, embedding
+  permission set to installable; STAT table added.
+The build scripts in source/ make every change above from the unmodified originals; see source/build_francium.py.

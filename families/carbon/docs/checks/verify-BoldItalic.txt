@@ -1,0 +1,25 @@
+base /home/user/dl/carlito/Carlito-BoldItalic.ttf
+new  carbon/fonts/ttf/Carbon-BoldItalic.ttf
+glyph order: base glyphs keep their ids: True (2782 base, 26 added)
+advance widths/lsb changed: 0 []
+outlines/hinting bytes changed: 0 []
+hhea metrics changed: []
+OS/2 metrics changed: []
+head metrics changed: []
+post metrics changed: []
+fpgm unchanged: True
+prep unchanged: True
+cvt  unchanged: True
+gasp unchanged: True
+base cmap entries changed: 0 []
+new code points: 26 U+00AD U+2010 U+2011 U+2023 U+2024 U+2025 U+2027 U+2032 U+20BA U+20BD U+20BF U+2219 U+25A0 U+25B2 U+25BA U+25BC U+25C4 U+2605 U+2606 U+2610 U+2611 U+2612 U+2713 U+2714 U+2717 U+2718
+layout: 3097606 strings shaped with default features; 1626 differ
+   GREEK: 1571  e.g. ΆΏ ΆΦ ΆΩ Άγ Άν Άτ ΆὨ ΆὩ ΆὪ ΆὫ ΆὬ ΆὭ
+   COMMA+GREEK: 15  e.g. ,Χ ,τ Ώ, Γ, Φ, Ω, γ, δ, θ, ν, ρ, σ,
+   GREEK+SOLIDUS: 15  e.g. /ά /έ /α /δ /ε /ζ /θ /ξ /ρ /ς /σ /φ
+   GREEK+HYPHEN-MINUS: 11  e.g. -γ -λ -ν -χ Γ- Ξ- Σ- κ- λ- τ- χ-
+   FULL+GREEK: 11  e.g. .Φ .Ω .γ .ν .τ Ώ. Γ. Φ. Ω. γ. ν.
+   COLON+COMMA+FULL+GREEK+SPACE: 1  e.g. Ελληνικά: Γεια σου κόσμε, Τάκης, Υπουργός.
+   COLON+GREEK: 1  e.g. Γ:
+   GREEK+SEMICOLON: 1  e.g. Γ;
+RESULT: PASS (base glyphs, widths, metrics and cmap identical)

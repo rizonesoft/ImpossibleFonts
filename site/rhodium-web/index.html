@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rhodium Web specimen</title>
+<meta name="claude:search" content="A specimen for Rhodium Web, the Impossible OS symbol font that stands in for Webdings. Type into a box to see your keys turn into pictures, and search every slot by name, key or Unicode character. A blue font-foundry style page with a large picture grid.">
+<link rel="stylesheet" href="f/ui-fonts.css">
+<style>
+@font-face{font-family:"Rhodium Web";src:url(f/RhodiumWeb-Regular.woff2) format("woff2");font-display:block}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--sky:light-dark(#4fb3e8,#16466b);--on:light-dark(#10223a,#ffffff);--acc:#ff7a1a;--soft:light-dark(#eef5fb,#13243a);--line:light-dark(#d5e3ef,#24384f);--mute:color-mix(in srgb,var(--ink) 65%,var(--bg))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:700;line-height:1.05;margin:0 0 .35em}
+h1{font-size:clamp(40px,7vw,52px)}h2{font-size:clamp(28px,4vw,40px)}
+.hero{background:var(--sky);color:var(--on)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.tag{font:600 15px Outfit,Inter,sans-serif;margin:0 0 10px}.lede{font-size:17px;max-width:60ch;margin:0 0 22px}
+.big{font-family:"Rhodium Web";font-size:clamp(56px,9vw,120px);line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.facts b{display:block;font:600 26px/1.1 Outfit,Inter,sans-serif}.facts span{font-size:14px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:20px;max-width:1240px;margin:0 auto;padding:12px max(4vw,16px)}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--acc)}.scroll{overflow-x:auto}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static}}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px}
+.ctl label{display:flex;flex-direction:column;font-size:14px;gap:4px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{width:100%;resize:vertical}input[type=range]{padding:0;accent-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.out{font-size:var(--sz,56px);line-height:1.3;overflow-wrap:anywhere;padding:18px;background:var(--soft);border-radius:12px;margin-top:12px;min-height:1.6em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.cell{background:var(--soft);border-radius:10px;padding:10px 8px 8px;text-align:center;border:1px solid transparent;cursor:pointer;font:inherit;color:inherit}
+.cell:hover,.cell:focus-visible{border-color:var(--acc)}
+.cell .g{display:block;font-size:46px;line-height:1.25}
+.cell .k{display:block;font:600 13px Outfit,Inter,sans-serif}.cell .n{display:block;font-size:12px;color:var(--mute);line-height:1.3;height:2.6em;overflow:hidden}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--soft);border-radius:12px;padding:18px;margin-bottom:18px}
+.pick .g{font-size:110px;line-height:1}.pick dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 12px;margin:0}.pick dt{color:var(--mute)}.pick dd{margin:0;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+article{background:var(--soft);border-radius:12px;padding:20px}article h3{font:600 19px/1.3 Outfit,Inter,sans-serif;margin:0 0 .4em}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px}
+.note{color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a></div>
+<header class="band hero"><div class="wrap"><div>
+<p class="tag">Impossible OS fonts</p>
+<h1>Rhodium Web</h1>
+<p class="lede">A picture font built from Noto Sans Symbols 2 and its Noto companions, with every picture at the same keyboard slot as Webdings, so pages and documents that ask for Webdings show the right symbols again.</p>
+<div class="facts"><div><b>223 of 223</b><span>Webdings slots filled by Rhodium Web</span></div></div>
+</div><div class="big" aria-hidden="true">&#xF0FC;&#xF0EB;&#xF054;&#xF06E;&#xF059;&#xF0A4;</div></div></header>
+<nav><div class="scroll"><a href="#type">Type</a><a href="#slots">Every slot</a><a href="#use">Use it</a><a href="#about">About</a></div></nav>
+<section class="band" id="type"><div class="wrap">
+<h2>Type and watch the keys turn into symbols</h2>
+<div class="ctl"><label>Font<select id="fam"><option value="0">Rhodium Web (for Webdings)</option></select></label>
+<label>Size <input id="sz" type="range" min="24" max="140" value="56"></label></div>
+<textarea id="txt" rows="2" aria-label="Text to show">J K L ! " # $ % &amp; ( ) 0 1 2 3 4 5 6</textarea>
+<div class="out" id="out"></div>
+<p class="note">Each key you type is shown through the font's symbol code point (a key's character code plus F000), which is what Windows does for symbol fonts.</p>
+</div></section>
+<section class="band" id="slots" style="padding-top:0"><div class="wrap">
+<h2>Every slot</h2>
+<div class="ctl"><label>Search by name, key or code<input id="q" type="search" placeholder="arrow, hand, J, 0x4A, U+263A"></label></div>
+<div class="pick" id="pick" aria-live="polite"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+<section class="band" id="use" style="background:var(--soft)"><div class="wrap">
+<h2>Use it</h2>
+<div class="cols">
+<article><h3>In documents</h3><p>Pick the font and type, just as with the original: in Webdings, J is a smiling face. On Impossible OS the substitution rule makes documents that ask for the original use this font automatically.</p></article>
+<article><h3>On the web</h3><p>Load the WOFF2 and write each symbol by its code point, which works in every browser:</p>
+<pre>@font-face{font-family:"Rhodium Web";
+  src:url(RhodiumWeb-Regular.woff2) format("woff2")}
+.sym{font-family:"Rhodium Web"}
+
+&lt;span class="sym" aria-hidden="true"&gt;&amp;#xF04A;&lt;/span&gt;</pre></article>
+<article><h3>For accessibility</h3><p>A symbol font's text is still letters underneath, so a screen reader says "J" where a smiling face shows. Add a text label, or use the Unicode character from the slot list with an ordinary symbol font.</p></article>
+</div></div></section>
+<footer class="band" id="about"><div class="wrap">
+<h2>About</h2>
+<p>Version 1.000. Drawings from Noto Sans Symbols 2, Noto Sans Symbols, Noto Sans Math, Noto Sans and Noto Emoji (monochrome), all under the SIL Open Font License 1.1, placed and sized for each slot by Rizonetech / Impossible OS. No Microsoft outlines are used. The slot list comes from Unicode's published Wingdings and Webdings mappings.</p>
+<p class="note">Licence: SIL Open Font License 1.1. Vendor RZNT.</p>
+</div></footer>
+<script>
+{
+const FAMS=[["Rhodium Web", "Webdings", "webdings"]];
+const DATA={"webdings":[[33,128375,"spider"],[34,128376,"spider web"],[35,128370,"no piracy"],[36,128374,"dark sunglasses"],[37,127942,"trophy"],[38,127894,"military medal"],[39,128391,"linked paperclips"],[40,128488,"left speech bubble"],[41,128489,"right speech bubble"],[42,128496,"mood bubble"],[43,128497,"lightning mood bubble"],[44,127798,"hot pepper"],[45,127895,"reminder ribbon"],[46,128638,"checker board"],[47,128636,"very heavy solidus"],[48,128469,"minimize"],[49,128470,"maximize"],[50,128471,"overlap"],[51,9204,"black medium left-pointing triangle"],[52,9205,"black medium right-pointing triangle"],[53,9206,"black medium up-pointing triangle"],[54,9207,"black medium down-pointing triangle"],[55,9194,"black left-pointing double triangle"],[56,9193,"black right-pointing double triangle"],[57,9198,"black left-pointing double triangle with vertical bar"],[58,9197,"black right-pointing double triangle with vertical bar"],[59,9208,"double vertical bar"],[60,9209,"black square for stop"],[61,9210,"black circle for record"],[62,128474,"increase font size symbol"],[63,128499,"ballot box with ballot"],[64,128736,"hammer and wrench"],[65,127959,"building construction"],[66,127960,"house buildings"],[67,127961,"cityscape"],[68,127962,"derelict house building"],[69,127964,"desert"],[70,127981,"factory"],[71,127963,"classical building"],[72,127968,"house building"],[73,127958,"beach with umbrella"],[74,127965,"desert island"],[75,128739,"motorway"],[76,128269,"left-pointing magnifying glass"],[77,127956,"snow capped mountain"],[78,128065,"eye"],[79,128066,"ear"],[80,127966,"national park"],[81,127957,"camping"],[82,128740,"railway track"],[83,127967,"stadium"],[84,128755,"passenger ship"],[85,128364,"bullhorn with sound waves"],[86,128363,"bullhorn"],[87,128360,"right speaker"],[88,128264,"speaker"],[89,127892,"heart with tip on the left"],[90,127893,"bouquet of flowers"],[91,128492,"left thought bubble"],[92,128637,"very heavy reverse solidus"],[93,128493,"right thought bubble"],[94,128490,"two speech bubbles"],[95,128491,"three speech bubbles"],[96,11156,"four corner arrows circling anticlockwise"],[97,10004,"heavy check mark"],[98,128690,"bicycle"],[99,9633,"white square"],[100,128737,"shield"],[101,128230,"package"],[102,128753,"oncoming fire engine"],[103,9632,"black square"],[104,128657,"ambulance"],[105,128712,"circled information source"],[106,128745,"small airplane"],[107,128752,"satellite"],[108,128968,"reverse light four pointed pinwheel star"],[109,128372,"man in business suit levitating"],[110,9899,"medium black circle"],[111,128741,"motor boat"],[112,128660,"oncoming police car"],[113,128472,"clockwise right and left semicircle arrows"],[114,128473,"cancellation x"],[115,10067,"black question mark ornament"],[116,128754,"diesel locomotive"],[117,128647,"metro"],[118,128653,"oncoming bus"],[119,9971,"flag in hole"],[120,128711,"prohibited sign"],[121,8854,"circled minus"],[122,128685,"no smoking symbol"],[123,128494,"left anger bubble"],[124,124,"vertical line"],[125,128495,"right anger bubble"],[126,128498,"lightning mood"],[128,128697,"mens symbol"],[129,128698,"womens symbol"],[130,128713,"boys symbol"],[131,128714,"girls symbol"],[132,128700,"baby symbol"],[133,128125,"extraterrestrial alien"],[134,127947,"weight lifter"],[135,9975,"skier"],[136,127938,"snowboarder"],[137,127948,"golfer"],[138,127946,"swimmer"],[139,127940,"surfer"],[140,127949,"racing motorcycle"],[141,127950,"racing car"],[142,128664,"oncoming automobile"],[143,128480,"stock chart"],[144,128738,"oil drum"],[145,128176,"money bag"],[146,127991,"label"],[147,128179,"credit card"],[148,128106,"family"],[149,128481,"dagger knife"],[150,128482,"lips"],[151,128483,"speaking head in silhouette"],[152,10031,"pinwheel star"],[153,128388,"envelope with lightning"],[154,128389,"flying envelope"],[155,128387,"stamped envelope"],[156,128390,"pen over stamped envelope"],[157,128441,"document with text"],[158,128442,"document with text and picture"],[159,128443,"document with picture"],[160,128373,"sleuth or spy"],[161,128368,"mantelpiece clock"],[162,128445,"frame with tiles"],[163,128446,"frame with an x"],[164,128203,"clipboard"],[165,128466,"spiral note pad"],[166,128467,"spiral calendar pad"],[167,128214,"open book"],[168,128218,"books"],[169,128478,"rolled-up newspaper"],[170,128479,"page with circled text"],[171,128451,"card file box"],[172,128450,"card index dividers"],[173,128444,"frame with picture"],[174,127917,"performing arts"],[175,127900,"beamed ascending musical notes"],[176,127896,"musical keyboard with jacks"],[177,127897,"studio microphone"],[178,127911,"headphone"],[179,128191,"optical disc"],[180,127902,"film frames"],[181,128247,"camera"],[182,127903,"admission tickets"],[183,127916,"clapper board"],[184,128253,"film projector"],[185,128249,"video camera"],[186,128254,"portable stereo"],[187,128251,"radio"],[188,127898,"level slider"],[189,127899,"control knobs"],[190,128250,"television"],[191,128187,"personal computer"],[192,128421,"desktop computer"],[193,128422,"keyboard and mouse"],[194,128423,"three networked computers"],[195,128377,"joystick"],[196,127918,"video game"],[197,128379,"left hand telephone receiver"],[198,128380,"telephone receiver with page"],[199,128223,"pager"],[200,128385,"clamshell mobile phone"],[201,128384,"telephone on top of modem"],[202,128424,"printer"],[203,128425,"pocket calculator"],[204,128447,"black folder"],[205,128426,"black hard shell floppy disk"],[206,128476,"compression"],[207,128274,"lock"],[208,128275,"open lock"],[209,128477,"old key"],[210,128229,"inbox tray"],[211,128228,"outbox tray"],[212,128371,"hole"],[213,127779,"white sun"],[214,127780,"white sun with small cloud"],[215,127781,"white sun behind cloud"],[216,127782,"white sun behind cloud with rain"],[217,9729,"cloud"],[218,127783,"cloud with rain"],[219,127784,"cloud with snow"],[220,127785,"cloud with lightning"],[221,127786,"cloud with tornado"],[222,127788,"wind blowing face"],[223,127787,"fog"],[224,127772,"last quarter moon with face"],[225,127777,"thermometer"],[226,128715,"couch and lamp"],[227,128719,"bed"],[228,127869,"fork and knife with plate"],[229,127864,"cocktail glass"],[230,128718,"bellhop bell"],[231,128717,"shopping bags"],[232,9413,"circled latin capital letter p"],[233,9855,"wheelchair symbol"],[234,128710,"triangle with rounded corners"],[235,128392,"black pushpin"],[236,127891,"graduation cap"],[237,128484,"three rays above"],[238,128485,"three rays below"],[239,128486,"three rays left"],[240,128487,"three rays right"],[241,128746,"northeast-pointing airplane"],[242,128063,"chipmunk"],[243,128038,"bird"],[244,128031,"fish"],[245,128021,"dog"],[246,128008,"cat"],[247,128620,"leftwards rocket"],[248,128622,"rightwards rocket"],[249,128621,"upwards rocket"],[250,128623,"downwards rocket"],[251,128506,"world map"],[252,127757,"earth globe europe-africa"],[253,127759,"earth globe asia-australia"],[254,127758,"earth globe americas"],[255,128330,"dove of peace"]]};
+const hex=(n,w)=>n.toString(16).toUpperCase().padStart(w,'0');
+const keyOf=s=>s===0x20?'space':s<0x7F?String.fromCharCode(s):'Alt+0'+s;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fam=document.getElementById('fam'),txt=document.getElementById('txt'),out=document.getElementById('out'),sz=document.getElementById('sz'),q=document.getElementById('q'),grid=document.getElementById('grid'),pick=document.getElementById('pick');
+let cur=0;
+function face(){return '"'+FAMS[cur][0]+'"'}
+function render(){
+  out.style.fontFamily=face();out.style.setProperty('--sz',sz.value+'px');
+  out.textContent=[...txt.value].map(c=>{const n=c.codePointAt(0);return n>=0x21&&n<=0xFF?String.fromCharCode(0xF000+n):c}).join('');
+}
+function show(r){
+  pick.innerHTML='<div class="g" style="font-family:'+face()+'">'+String.fromCharCode(0xF000+r[0])+'</div><dl><dt>Slot</dt><dd>0x'+hex(r[0],2)+' (key '+esc(keyOf(r[0]))+')</dd><dt>Symbol code point</dt><dd>U+F0'+hex(r[0],2)+'</dd><dt>Unicode</dt><dd>'+(r[1]?'U+'+hex(r[1],4)+' '+esc(r[2]):esc(r[2]))+'</dd><dt>Original</dt><dd>'+esc(FAMS[cur][1])+'</dd></dl>';
+}
+function list(){
+  const t=q.value.trim().toLowerCase(),rows=DATA[FAMS[cur][2]];
+  const m=rows.filter(r=>!t||r[2].includes(t)||('0x'+hex(r[0],2)).toLowerCase()===t||('u+'+hex(r[1],4)).toLowerCase()===t||(t.length===1&&String.fromCharCode(r[0]).toLowerCase()===t)||keyOf(r[0]).toLowerCase()===t);
+  grid.innerHTML=m.map(r=>'<button class="cell" data-s="'+r[0]+'"><span class="g" style="font-family:'+face()+'" aria-hidden="true">'+String.fromCharCode(0xF000+r[0])+'</span><span class="k">'+esc(keyOf(r[0]))+' · 0x'+hex(r[0],2)+'</span><span class="n">'+esc(r[2])+'</span></button>').join('')||'<p>No slot matches.</p>';
+  if(m.length)show(m[0]);
+}
+grid.addEventListener('click',e=>{const b=e.target.closest('.cell');if(b)show(DATA[FAMS[cur][2]].find(r=>r[0]==b.dataset.s))});
+fam.addEventListener('change',()=>{cur=+fam.value;render();list()});
+txt.addEventListener('input',render);sz.addEventListener('input',render);q.addEventListener('input',list);
+render();list();
+}
+</script>
+</body></html>

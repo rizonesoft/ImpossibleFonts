@@ -1,0 +1,19 @@
+Windows Registry Editor Version 5.00
+
+; Barium 1.000: FontSubstitutes entries (15 December 2026).
+; Windows applies a substitute even when the original is installed, so import this only
+; where Bahnschrift is NOT installed (such as Impossible OS). Install Barium first.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Bahnschrift"="Barium"
+"Bahnschrift Light"="Barium Light"
+"Bahnschrift SemiLight"="Barium SemiLight"
+"Bahnschrift SemiBold"="Barium SemiBold"
+"Bahnschrift SemiCondensed"="Barium SemiCondensed"
+"Bahnschrift Light SemiCondensed"="Barium Light SemiCondensed"
+"Bahnschrift SemiLight SemiCondensed"="Barium SemiLight SemiCondensed"
+"Bahnschrift SemiBold SemiCondensed"="Barium SemiBold SemiCondensed"
+"Bahnschrift Condensed"="Barium Condensed"
+"Bahnschrift Light Condensed"="Barium Light Condensed"
+"Bahnschrift SemiLight Condensed"="Barium SemiLight Condensed"
+"Bahnschrift SemiBold Condensed"="Barium SemiBold Condensed"

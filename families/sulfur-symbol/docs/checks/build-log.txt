@@ -1,0 +1,37 @@
+line spacing matched to SulfurSymbol-Regular.ttf
+ascent 2059 descent 450
+fitted (x scale, y scale) numbersign 0.963 0.963
+fitted (x scale, y scale) suchthat 0.891 0.891
+fitted (x scale, y scale) omega1 0.948 0.948
+fitted (x scale, y scale) infinity 0.975 0.975
+fitted (x scale, y scale) carriagereturn 0.905 0.905
+fitted (x scale, y scale) product 0.889 0.889
+fitted (x scale, y scale) lozenge 0.787 0.787
+fitted (x scale, y scale) summation 0.965 0.965
+fitted (x scale, y scale) integral 0.709 1.0
+radical scaled 0.903
+radical rule 1579 1705
+arrowvertex stem x 547 686
+arrowhorizex shaft y 461 600
+parenlefttp stem centre 105 width 229 (STIX extender width 229 )
+parenrighttp stem centre 681 width 229 (STIX extender width 229 )
+bracketlefttp stem centre 172 width 229 (STIX extender width 229 )
+bracketrighttp stem centre 614 width 229 (STIX extender width 229 )
+bracelefttp stem centre 506 width 229 (STIX extender width 229 )
+bracerighttp stem centre 506 width 229 (STIX extender width 229 )
+integraltp stem centre 719 width 272 (STIX extender width 209 )
+brace stems left/right 506 506
+ink past line sigma1 -465 985
+ink past line phi -451 1403
+ink past line xi -467 1548
+ink past line zeta -465 1532
+ink past line bar -451 1446
+ink past line florin -481 1460
+ink past line weierstrass -455 1147
+ink past line product -451 1423
+ink past line radical -490 1705
+ink past line lozenge -477 1312
+ink past line summation -490 1545
+ink past line integral -463 1489
+ink overhang (left, right past advance) fraction -315 322
+ink overhang (left, right past advance) radical -376 0

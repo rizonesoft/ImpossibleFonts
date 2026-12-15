@@ -1,0 +1,149 @@
+# Barium 1.000
+
+Barium is the Impossible OS DIN-style sans: a plain, technical face for interfaces, signs, tables and
+dashboards. It stands in for **Bahnschrift** on systems where Bahnschrift is not installed: each of Barium's
+fifteen styles takes the widths of the Bahnschrift style of the same name, and lines are spaced like
+Bahnschrift's, so a layout set in Bahnschrift keeps its line breaks.
+
+- Version: 1.000 (15 December 2026).
+- Base: **Barlow** 1.408 by Jeremy Tribby (Google Fonts), in its three widths: Barlow, Barlow Semi Condensed and
+  Barlow Condensed. The unmodified files used are in `source/barlow/`, `source/barlowsemicondensed/` and
+  `source/barlowcondensed/`.
+- **Why Barlow and not D-DIN.** The collection's plan named D-DIN as the base. The only copy that could be
+  downloaded here was a small D-DIN Exp web font (231 characters) whose licence reserves its names, and the
+  other places that host D-DIN could not be reached, so it could not be used. Barlow is a well-kept OFL family
+  in the same DIN spirit (it was drawn after California licence plates and road signs), with no reserved
+  names, and it comes in three widths, which Bahnschrift needs.
+- Licence: **SIL Open Font License 1.1** (see `OFL.txt`). Checked:
+  - Modifying and redistributing is allowed under the OFL.
+  - Barlow declares no Reserved Font Name; Barium uses none of its names.
+  - The Barlow copyright line is kept, with "Modifications (c) 2026 Rizonetech / Impossible OS" added.
+  - 28 currency signs come from Argon (the collection's Arial stand-in, a modified Arimo, also OFL); the Arimo
+    copyright line is added to `OFL.txt` and the name table.
+  - "Bahnschrift" is Microsoft's font name; Barium does not use the word in any font name.
+- Name check: no font called Barium was found (MyFonts, Google Fonts, Fontsource, general web search). "Balium"
+  is a different name.
+
+## Styles
+
+| Weight | Normal width | SemiCondensed | Condensed |
+|--------|--------------|---------------|-----------|
+| Light (300) | Barium-Light | Barium-LightSemiCondensed | Barium-LightCondensed |
+| SemiLight (350) | Barium-SemiLight | Barium-SemiLightSemiCondensed | Barium-SemiLightCondensed |
+| Regular (400) | Barium-Regular | Barium-SemiCondensed | Barium-Condensed |
+| SemiBold (600) | Barium-SemiBold | Barium-SemiBoldSemiCondensed | Barium-SemiBoldCondensed |
+| Bold (700) | Barium-Bold | Barium-BoldSemiCondensed | Barium-BoldCondensed |
+
+These are the fifteen styles that Windows lists for Bahnschrift, and the names are grouped the same way: on
+Windows, "Barium", "Barium SemiCondensed" and "Barium Condensed" each have Regular and Bold (so the B button
+works), and the other weights are families of their own ("Barium Light", "Barium SemiBold Condensed" and so
+on), just like "Bahnschrift Light" and "Bahnschrift SemiBold Condensed". Design apps see one family, "Barium",
+with fifteen styles.
+
+Files: `fonts/ttf` (TrueType, hinted with ttfautohint for Windows), `fonts/woff2` (web). **No variable font**:
+Bahnschrift is a variable font, but Barlow's static weights are not drawn point for point alike, so they
+cannot be joined into one. The fifteen statics cover every named Bahnschrift style.
+
+## Specimen
+
+Interactive specimen (private page, open from your Claude account): https://claude.ai/artifact/4SCbz1PfQ2MATmZezK7wc4
+A copy of the page and its web fonts is in `specimen/` (open `specimen/index.html` in a browser).
+
+## What was improved
+
+![](images/barium-1-base-and-new.png)
+
+1. **Bahnschrift's widths and line spacing, style by style** (see Metric compatibility).
+2. **Bahnschrift's weights.** Barlow's weights do not line up with Bahnschrift's, so each Barium style starts
+   from the nearest Barlow weight and width and its strokes were made slightly thinner or thicker, chosen by
+   rendering the two side by side, until the text has the same darkness as the Bahnschrift style it replaces.
+3. **38 new characters per style**, for text that used to fall back to another font:
+   - 28 currency signs (₹ ₦ ₵ ₴ ₸ ₺ ₽ ₿ ₩ ₪ ₫ and others), taken from Argon and scaled to Barium's weight;
+   - №, ⁰, ― (horizontal bar), ∶ (ratio), Ṣ ṣ and the African Latin letters Ɔ ɔ Ǝ ǝ, built from Barlow's own
+     letters and marks.
+4. **Font tables cleaned up**: TrueType outlines at 2048 units per em (as Bahnschrift), hinting for Windows,
+   Bahnschrift-style family grouping, STAT table with weight and width axes, vendor ID RZNT, embedding set to
+   installable.
+
+## Metric compatibility with Bahnschrift
+
+Checked by script against the fifteen named Bahnschrift styles. Results are in
+`docs/checks/metric-check-1.000.txt`.
+
+- **Advance widths.** All 482 characters that Barium and Bahnschrift share take the exact width of the matching
+  Bahnschrift style, in every one of the fifteen styles. Bahnschrift has 414 more characters that Barium does
+  not (Greek, Cyrillic and some African Latin letters, see Coverage).
+- **Line spacing.** The hhea, typo and win values match Bahnschrift's, so lines are the same distance apart in
+  every app.
+- **How.** Each outline moved sideways, with the width change shared between its side bearings. Where a style
+  was on the whole narrower than its Barlow width, the letters were first narrowed with their stems kept at
+  weight. Where a single character's width was too narrow (34 to 59 glyphs per style, mostly J T W Y, %,
+  fractions and currency signs, listed in `docs/checks/build-log-1.000.txt`), it was narrowed the same way.
+  Kerning was adjusted so kerned pairs keep their spacing.
+- **Where matching Bahnschrift would harm Barlow's design:** nothing was left unmatched.
+- Only advance widths and line-spacing values were read from Bahnschrift (into a private file, with
+  `source/msmetrics.py`), plus the darkness of rendered text, compared side by side to pick each style's
+  stroke weight. No outline, kerning or other data was copied, and no Microsoft file is part of Barium, its
+  source or its zip.
+
+## Coverage
+
+563 characters per style (Barlow has 525): Western, Central and Eastern European Latin, Vietnamese, figures,
+a wide set of currency signs, punctuation and the basic math signs.
+
+Not covered, though Bahnschrift has them:
+- **Greek and Cyrillic** (about 390 characters). Barlow has neither, and drawing them is design work beyond this
+  release.
+- **Most African Latin letters**: Ɓ Ɗ Ɖ Ɛ ɛ Ƒ Ɣ ɣ Ƙ ƙ Ʋ ʋ Ƴ ƴ Ʒ ʃ and a few more. Only Ɔ ɔ Ǝ ǝ were added.
+
+## How it was checked
+
+- `fontbakery check-opentype` on all fifteen styles: 0 FAIL, 0 WARN (`docs/checks/fontbakery.txt`).
+- Metric check against Bahnschrift (`docs/checks/metric-check-1.000.txt`).
+- Every glyph drawn on proof sheets and looked over; waterfalls from 9 to 16 px with Windows-style hinting
+  (`docs/checks/waterfall-*.png`).
+
+## Known rough edges
+
+- The currency signs taken from Argon are Arial-like rather than DIN-like, and a few (₨, ₧) are wide.
+- Bahnschrift can be set at any weight and width in between the named styles; Barium has only the fifteen
+  named styles.
+
+## Install
+
+- **Windows:** select the fifteen files in `fonts/ttf`, right-click and choose Install for all users.
+- **Linux:** copy the .ttf files to `/usr/share/fonts/impossible-os/` (or `~/.local/share/fonts/`) and run
+  `fc-cache -f`.
+- **Web:** use the woff2 files, one `@font-face` rule per style, with `font-stretch` for the widths:
+
+```css
+@font-face {
+  font-family: "Barium";
+  src: url("Barium-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barium";
+  src: url("Barium-SemiBoldCondensed.woff2") format("woff2");
+  font-weight: 600;
+  font-stretch: 75%;
+  font-display: swap;
+}
+body { font-family: Bahnschrift, "Barium", sans-serif; }
+```
+
+SemiCondensed is `font-stretch: 87.5%` and Condensed is `75%`.
+
+## Substitution
+
+To have documents that ask for Bahnschrift use Barium:
+- **Linux (fontconfig):** copy `substitution/46-impossible-os-barium.conf` to `/etc/fonts/conf.d/` and run
+  `fc-cache -f`. Bahnschrift is still used where it is installed.
+- **Windows:** import `substitution/barium-font-substitutes.reg`. It adds twelve FontSubstitutes entries:
+  "Bahnschrift" to "Barium", and each of the eleven other Bahnschrift family names (such as "Bahnschrift Light
+  SemiCondensed") to the Barium family of the same name. Windows applies a substitute even when the original is
+  installed, so import it only where Bahnschrift is not installed.
+
+See `CHANGES-Barium.txt` for the list of changes from Barlow, and `source/` for the scripts that make them.

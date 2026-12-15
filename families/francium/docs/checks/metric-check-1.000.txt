@@ -1,0 +1,40 @@
+Francium-Medium.ttf
+  advance width matches the reference style: 588
+  reference characters not in this font: 69
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Francium-MediumItalic.ttf
+  advance width matches the reference style: 584
+  reference characters not in this font: 69
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Francium-Demi.ttf
+  advance width matches the reference style: 583
+  reference characters not in this font: 78
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Francium-DemiItalic.ttf
+  advance width matches the reference style: 583
+  reference characters not in this font: 79
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Francium-Heavy.ttf
+  advance width matches the reference style: 583
+  reference characters not in this font: 74
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Francium-HeavyItalic.ttf
+  advance width matches the reference style: 583
+  reference characters not in this font: 75
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Francium-MediumCond.ttf
+  advance width matches the reference style: 583
+  reference characters not in this font: 75
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Francium-DemiCond.ttf
+  advance width matches the reference style: 583
+  reference characters not in this font: 75
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes

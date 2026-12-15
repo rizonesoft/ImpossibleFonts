@@ -1,0 +1,102 @@
+Cerium-Regular.ttf
+  width matches reference: 554
+  kept at their own width (listed below): 4
+  reference characters not in font: 113
+  glyphs drawn after respacing (not compared): 77
+  hinting program changed: 1139
+  outline identical: 1104
+  outline moved sideways only: 78
+  outline exceptions: 11
+  unattached marks (no anchor; sit at the end of the advance): 2467
+    of which moved with the right side bearing: 413
+  mark placements checked: 0
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1210
+    kerned pairs exact: 1210
+  outline exceptions: .notdef estimated uni0388 uni0389 uni038A uni038C uni038E napostrophe careof uni2015 peseta
+   U+03AC uni03AC: keeps its own width, 1583 units (the reference width would make it run into its neighbours)
+   U+03B1 alpha: keeps its own width, 1583 units (the reference width would make it run into its neighbours)
+   U+03BE xi: keeps its own width, 1104 units (the reference width would make it run into its neighbours)
+   U+03C4 tau: keeps its own width, 1210 units (the reference width would make it run into its neighbours)
+Cerium-Italic.ttf
+  width matches reference: 547
+  kept at their own width (listed below): 11
+  reference characters not in font: 112
+  glyphs drawn after respacing (not compared): 77
+  hinting program changed: 1139
+  outline identical: 1112
+  outline moved sideways only: 66
+  outline exceptions: 15
+  unattached marks (no anchor; sit at the end of the advance): 2467
+    of which moved with the right side bearing: 336
+  mark placements checked: 0
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1169
+    kerned pairs exact: 1169
+  outline exceptions: .notdef estimated numero second uni0388 uni0389 uni038A uni038C uni038E uni038F napostrophe uni02BA uni2015 peseta uni220F
+   U+039E Xi: keeps its own width, 1573 units (the reference width would make it run into its neighbours)
+   U+03AC uni03AC: keeps its own width, 1630 units (the reference width would make it run into its neighbours)
+   U+03B1 alpha: keeps its own width, 1630 units (the reference width would make it run into its neighbours)
+   U+03B3 gamma: keeps its own width, 1227 units (the reference width would make it run into its neighbours)
+   U+03B6 zeta: keeps its own width, 993 units (the reference width would make it run into its neighbours)
+   U+03BC mu.greek: keeps its own width, 1421 units (the reference width would make it run into its neighbours)
+   U+03BE xi: keeps its own width, 1106 units (the reference width would make it run into its neighbours)
+   U+03C0 pi: keeps its own width, 1470 units (the reference width would make it run into its neighbours)
+   U+03C1 rho: keeps its own width, 1217 units (the reference width would make it run into its neighbours)
+   U+03C3 sigma: keeps its own width, 1292 units (the reference width would make it run into its neighbours)
+   U+03C4 tau: keeps its own width, 1231 units (the reference width would make it run into its neighbours)
+Cerium-Bold.ttf
+  width matches reference: 551
+  kept at their own width (listed below): 7
+  reference characters not in font: 113
+  glyphs drawn after respacing (not compared): 77
+  hinting program changed: 1139
+  outline identical: 1105
+  outline moved sideways only: 73
+  outline exceptions: 15
+  unattached marks (no anchor; sit at the end of the advance): 2467
+    of which moved with the right side bearing: 403
+  mark placements checked: 0
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1200
+    kerned pairs exact: 1200
+  outline exceptions: .notdef estimated numero second uni0388 uni0389 uni038A uni038C uni038E uni038F napostrophe uni02BA uni2015 peseta uni2206
+   U+00B5 uni00B5: keeps its own width, 1403 units (the reference width would make it run into its neighbours)
+   U+03A3 Sigma: keeps its own width, 1534 units (the reference width would make it run into its neighbours)
+   U+03AC uni03AC: keeps its own width, 1751 units (the reference width would make it run into its neighbours)
+   U+03B1 alpha: keeps its own width, 1751 units (the reference width would make it run into its neighbours)
+   U+03BE xi: keeps its own width, 1260 units (the reference width would make it run into its neighbours)
+   U+03C4 tau: keeps its own width, 1366 units (the reference width would make it run into its neighbours)
+   U+2113 l.script: keeps its own width, 1065 units (the reference width would make it run into its neighbours)
+Cerium-BoldItalic.ttf
+  width matches reference: 542
+  kept at their own width (listed below): 16
+  reference characters not in font: 112
+  glyphs drawn after respacing (not compared): 77
+  hinting program changed: 1139
+  outline identical: 1113
+  outline moved sideways only: 64
+  outline exceptions: 16
+  unattached marks (no anchor; sit at the end of the advance): 2467
+    of which moved with the right side bearing: 370
+  mark placements checked: 0
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1186
+    kerned pairs exact: 1186
+  outline exceptions: .notdef estimated numero second uni0388 uni0389 uni038A uni038C uni038E uni038F napostrophe uni02BA uni2015 peseta uni2206 uni220F
+   U+00B5 uni00B5: keeps its own width, 1403 units (the reference width would make it run into its neighbours)
+   U+0394 Delta: keeps its own width, 1565 units (the reference width would make it run into its neighbours)
+   U+03A3 Sigma: keeps its own width, 1534 units (the reference width would make it run into its neighbours)
+   U+03AC uni03AC: keeps its own width, 1890 units (the reference width would make it run into its neighbours)
+   U+03B1 alpha: keeps its own width, 1890 units (the reference width would make it run into its neighbours)
+   U+03B2 beta: keeps its own width, 1307 units (the reference width would make it run into its neighbours)
+   U+03B3 gamma: keeps its own width, 1405 units (the reference width would make it run into its neighbours)
+   U+03B6 zeta: keeps its own width, 1049 units (the reference width would make it run into its neighbours)
+   U+03BC mu.greek: keeps its own width, 1645 units (the reference width would make it run into its neighbours)
+   U+03BE xi: keeps its own width, 1212 units (the reference width would make it run into its neighbours)
+   U+03C0 pi: keeps its own width, 1669 units (the reference width would make it run into its neighbours)
+   U+03C1 rho: keeps its own width, 1403 units (the reference width would make it run into its neighbours)
+   U+03C3 sigma: keeps its own width, 1454 units (the reference width would make it run into its neighbours)
+   U+03C4 tau: keeps its own width, 1403 units (the reference width would make it run into its neighbours)
+   U+2113 l.script: keeps its own width, 1030 units (the reference width would make it run into its neighbours)
+   U+2126 ohm: keeps its own width, 1706 units (the reference width would make it run into its neighbours)

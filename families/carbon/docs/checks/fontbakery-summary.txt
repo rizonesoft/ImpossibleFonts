@@ -1,0 +1,22 @@
+new totals  {'ERROR': 4, 'FAIL': 16, 'INFO': 12, 'PASS': 248, 'SKIP': 140, 'WARN': 52}
+base totals {'ERROR': 4, 'FAIL': 17, 'INFO': 12, 'PASS': 243, 'SKIP': 148, 'WARN': 48}
+WARN  (base WARN ) same as base alt_caron  Lcaron is decomposed and therefore could not be checked. Please check manually.
+FAIL  (base FAIL ) same as base base_has_width  The following glyphs had zero advance width: 	- uni2669 (U+2669)
+FAIL  (base FAIL ) same as base case_mapping  The following glyphs lack their case-swapping counterparts:  | Glyph present in the font | Missing case-swapping counterpart | | :--- | :--- | | U+0265: LATIN S
+WARN  (base WARN ) same as base contour_count  This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of co
+FAIL  (base FAIL ) same as base family/win_ascent_and_descent  OS/2.usWinAscent value should be equal or greater than 2088, but got 1950 instead
+ERROR (base ERROR) same as base fontdata_namecheck  Failed to access: https://namecheck.fontdata.com/api/?q=Carbon. 		This check relies on the external service http://namecheck.fontdata.com via the internet. Whil
+WARN  (base WARN ) same as base ligature_carets  This font lacks caret position values for ligature glyphs on its GDEF table.
+WARN  (base WARN ) same as base linegaps  OS/2 sTypoLineGap is not equal to 0.
+WARN  (base WARN ) same as base math_signs_width  The most common width is 1020 among a set of 14 math glyphs. The following math glyphs have a different width, though:  Width = 1400: orthogonal 
+PASS  (base FAIL ) FIXED        opentype/STAT/ital_axis  
+WARN  (base WARN ) same as base opentype/gdef_mark_chars  The following mark characters could be in the GDEF mark glyph class: 	 uni0488 (U+0488), uni0489 (U+0489) and uni20DD (U+20DD)
+WARN  (base WARN ) same as base opentype/gdef_non_mark_chars  The following non-mark characters should not be in the GDEF mark glyph class: 	 U+02DE
+WARN  (base WARN ) same as base opentype/gdef_spacing_marks  The following glyphs seem to be spacing (because they have width > 0 on the hmtx table) so they may be in the GDEF mark glyph class by mistake, or they should h
+WARN  (base WARN ) same as base opentype/post_table_version  Post table format 3 use has niche use case problems.Please review the check rationale for additional details.
+FAIL  (base FAIL ) same as base os2_metrics_match_hhea  OS/2 sTypoAscender (1536) and hhea ascent (1950) must be equal.
+WARN  (base WARN ) same as base overlapping_path_segments  The following glyphs have overlapping path segments:  	* ordfeminine (U+00AA): L<<695.0,1184.0>--<517.0,1184.0>> has the same coordinates as a previous segment.
+WARN  (base PASS ) NEW          soft_hyphen  This font has a 'Soft Hyphen' character.
+WARN  (base WARN ) same as base stylisticset_description  The stylistic set ss01 lacks a description string on the 'name' table.
+WARN  (base WARN ) same as base typoascender_exceeds_Agrave  OS/2.sTypoAscender value should be greater than 1720, but got 1536 instead
+WARN  (base WARN ) same as base unreachable_glyphs  The following glyphs could not be reached by codepoint or substitution rules:  	- glyph00121  	- glyph00189  	- glyph00306  	- glyph00355  	- glyph00497  	- gly

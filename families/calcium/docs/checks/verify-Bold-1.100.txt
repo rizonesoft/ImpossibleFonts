@@ -1,0 +1,13 @@
+Calcium-Bold.ttf
+  reference characters not in font: 1720
+  width matches reference: 601
+  outline identical: 222
+  outline moved sideways only: 433
+  outline exceptions: 26
+  unattached marks (no anchor; sit at the end of the advance): 1972
+    of which moved with the right side bearing: 1777
+  mark placements checked: 1574
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 3264
+    kerned pairs exact: 3264
+  outline exceptions: Aringacute florin exclamdbl uni02C9 uni1EA4 uni1EA6 uni1EA8 uni1EAA uni1EAE uni1EB0 uni1EB2 uni1EB4 uni1EBE uni1EC0 uni1EC2 uni1EC4 uni1ED0 uni1ED2 uni1ED4 uni1ED6 uni01D7 uni01D9 uni01DB uni20B1 uni20A6 uni20A9

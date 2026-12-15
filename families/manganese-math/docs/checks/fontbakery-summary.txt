@@ -1,0 +1,15 @@
+fontbakery check-universal --skip-network (fontbakery in a local venv), Manganese Math vs STIX Two Math 2.12
+
+new totals {'FAIL': 2, 'INFO': 4, 'PASS': 74, 'SKIP': 39, 'WARN': 8}
+base totals {'FAIL': 3, 'INFO': 4, 'PASS': 73, 'SKIP': 39, 'WARN': 8}
+
+WARN opentype/gdef_mark_chars (base: WARN): The following mark characters could be in the GDEF mark glyph class: uni0300 (U+0300), uni0301 (U+0301), uni0302 (U+0302), uni0303 (U+0303), uni0304 (U+0304), uni0305 (U+0305), uni0306 (U+0306), uni0307 (U+0307), uni0308
+FAIL base_has_width (base: FAIL): The following glyphs had zero advance width: - uni20DD (U+20DD) - uni20DE (U+20DE) - uni20DF (U+20DF) - uni20E4 (U+20E4)
+FAIL case_mapping (base: FAIL): The following glyphs lack their case-swapping counterparts: | Glyph present in the font | Missing case-swapping counterpart | | :--- | :--- | | U+0180: LATIN SMALL LETTER B WITH STROKE | U+0243: LATIN CAPITAL LETTER B WI
+WARN contour_count (base: WARN): This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font fami
+WARN file_size (base: WARN): Font file is 1.4Mb; ideally it should be less than 1.0Mb
+WARN linegaps (base: WARN): hhea lineGap is not equal to 0.
+WARN overlapping_path_segments (base: WARN): The following glyphs have overlapping path segments: * u1D4FC.ss01: L<<231.0,-12.0>--<231.0,-12.0>> has the same coordinates as a previous segment. * u1D4C5.ssty: B<<262.0,396.0>-<262.0,396.0>-<262.0,396.0>> has the same
+WARN soft_hyphen (base: WARN): This font has a 'Soft Hyphen' character.
+WARN stylisticset_description (base: WARN): The stylistic set ss01 lacks a description string on the 'name' table.
+WARN typoascender_exceeds_Agrave (base: WARN): OS/2.sTypoAscender value should be greater than 826, but got 779 instead

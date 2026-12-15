@@ -1,0 +1,97 @@
+Cesium 2.000 build, 2026-12-15, from TeX Gyre Adventor 2.501
+
+Cesium Regular
+  new GDEF table: 57 combining marks filed as marks, 44 ligatures as ligatures
+  added 96 glyphs from the font's own parts: tonos uni03AC uni03AD uni03AE uni03AF uni03CC uni03CD uni03CE uni03CA uni03CB uni03AA uni03AB dieresistonos uni0390 uni03B0 uni0386 uni0388 uni0389 uni038A uni038C uni038E uni038F uni037E uni0387 uni0374 kgreenlandic napostrophe Tbar tbar uni02B9 uni02BA uni02C9 zero.superior four.superior five.superior six.superior seven.superior eight.superior nine.superior zero.inferior one.inferior two.inferior three.inferior four.inferior five.inferior six.inferior seven.inferior eight.inferior nine.inferior plus.superior plus.inferior minus.superior minus.inferior equal.superior equal.inferior parenleft.superior parenleft.inferior parenright.superior parenright.inferior n.mod a.mod b.mod d.mod e.mod g.mod k.mod m.mod o.mod p.mod t.mod u.mod v.mod uni2153 uni2154 uni2155 uni2156 uni2157 uni2158 uni2159 uni215A uni215B uni215C uni215D uni215E uni215F c.superior o.lowered careof exclamdbl twodotenleader overline quotereversed rupee franc peseta arrowupdnbse
+  Cyrillic: 94 letters drawn from Adventor's own Latin, small caps, Greek and figures
+  Cyrillic kerning: 842 pairs, from the Latin letters with the same sides (ink gaps kept); accent anchors for 429 base entries; 47 capitals added to capital spacing
+  Venda letters added (letter + circumflex below, split again by ccmp): uni1E12 uni1E13 uni1E3C uni1E3D uni1E4A uni1E4B uni1E70 uni1E71
+  ligatures moved from liga (on by default) to dlig (optional), so default text has Century Gothic's line lengths: I_J, f_f, f_f_i, f_f_l, f_i, f_k, f_l, i_j
+  frac replaced with a contextual one (any figures around a slash); numr, dnom, sups, subs, sinf and ordn added; denominator figures added: zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom
+  widths from GOTHIC: 608 glyphs for Century Gothic's characters, 606 targeted, 22 follow their base or source glyph, 253 widths changed
+  44 WGL4 shapes drawn new at Century Gothic's widths: house uni2550 uni2551 uni2552 uni2553 uni2554 uni2555 uni2556 uni2557 uni2558 uni2559 uni255A uni255B uni255C uni255D uni255E uni255F uni2560 uni2561 uni2562 uni2563 uni2564 uni2565 uni2566 uni2567 uni2568 uni2569 uni256A uni256B uni256C upblock dnblock lfblock rtblock triagrt triaglf invbullet invcircle smileface invsmileface sun female male musicalnotedbl
+  glyphs left at their own width (zero-width marks and the letters below): longs, Xi
+  zero-width combining marks now filed as marks in GDEF: none
+  nested components flattened: uni0390, uni03B0
+  keep their own width (the reference width would make them run into their neighbours): Xi, longs
+  dashes shortened to fit: uni2015
+  scaled symbols: approxequal, block, bulletoperator, careof, club, dkshade, estimated, infinity, integral, lozenge, ltshade, peseta, shade, spade, uni2215
+  side bearings now tighter than before by more than 30 units (2048 upm): plusminus 1475->1124, divide 1475->1124, napostrophe 1927->1254, uni0388 1432->1188, uni0389 1733->1489, uni038A 797->553, uni038C 2095->1780, uni038E 1698->1322, uni038F 1915->1713, uni0390 666->410, Lambda 1516->1438, uni03AF 666->410, uni03CA 666->410, uni041B 1516->1438, uni2015 2376->1536, fraction 1051->340, peseta 2650->2219, estimated 1772->1229, uni2206 1321->1253, product 2062->1685, uni2215 1051->340, bulletoperator 1065->567, radical 1317->1124, infinity 2015->1460, integral 1243->561, approxequal 1538->1124, notequal 1475->1124, lessequal 1493->1124, greaterequal 1493->1124, block 1638->1460, ltshade 1638->1460, shade 1638->1460, dkshade 1638->1495, H18543 1106->726, H18551 1106->726, lozenge 1440->1012, openbullet 1065->726, spade 1606->1092, club 1794->1354, diamond 1434->1038, fraction.alt 1051->340
+  anchors moved: 5, component offsets moved: 54, hmtx changed: 254, outlines moved: 180
+  kerning: pairs adjusted: 1379
+  line metrics: hhea [2060, -451, 0], typo [1536, -426, 229], win [1977, 463], USE_TYPO_METRICS off
+  win limits moved down from [1989, 451] to [1977, 463] (same total, so the same line spacing), so the basic descenders (gjpqy(),;[]{}|) are not cut off in older Windows apps
+  .notdef drawn as an empty box (TeX Gyre's is blank)
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Cesium Italic
+  new GDEF table: 57 combining marks filed as marks, 44 ligatures as ligatures
+  added 96 glyphs from the font's own parts: tonos uni03AC uni03AD uni03AE uni03AF uni03CC uni03CD uni03CE uni03CA uni03CB uni03AA uni03AB dieresistonos uni0390 uni03B0 uni0386 uni0388 uni0389 uni038A uni038C uni038E uni038F uni037E uni0387 uni0374 kgreenlandic napostrophe Tbar tbar uni02B9 uni02BA uni02C9 zero.superior four.superior five.superior six.superior seven.superior eight.superior nine.superior zero.inferior one.inferior two.inferior three.inferior four.inferior five.inferior six.inferior seven.inferior eight.inferior nine.inferior plus.superior plus.inferior minus.superior minus.inferior equal.superior equal.inferior parenleft.superior parenleft.inferior parenright.superior parenright.inferior n.mod a.mod b.mod d.mod e.mod g.mod k.mod m.mod o.mod p.mod t.mod u.mod v.mod uni2153 uni2154 uni2155 uni2156 uni2157 uni2158 uni2159 uni215A uni215B uni215C uni215D uni215E uni215F c.superior o.lowered careof exclamdbl twodotenleader overline quotereversed rupee franc peseta arrowupdnbse
+  Cyrillic: 94 letters drawn from Adventor's own Latin, small caps, Greek and figures
+  Cyrillic kerning: 822 pairs, from the Latin letters with the same sides (ink gaps kept); accent anchors for 429 base entries; 47 capitals added to capital spacing
+  Venda letters added (letter + circumflex below, split again by ccmp): uni1E12 uni1E13 uni1E3C uni1E3D uni1E4A uni1E4B uni1E70 uni1E71
+  ligatures moved from liga (on by default) to dlig (optional), so default text has Century Gothic's line lengths: I_J, f_f, f_f_i, f_f_l, f_i, f_k, f_l, i_j
+  frac replaced with a contextual one (any figures around a slash); numr, dnom, sups, subs, sinf and ordn added; denominator figures added: zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom
+  widths from GOTHICI: 608 glyphs for Century Gothic's characters, 602 targeted, 22 follow their base or source glyph, 250 widths changed
+  44 WGL4 shapes drawn new at Century Gothic's widths: house uni2550 uni2551 uni2552 uni2553 uni2554 uni2555 uni2556 uni2557 uni2558 uni2559 uni255A uni255B uni255C uni255D uni255E uni255F uni2560 uni2561 uni2562 uni2563 uni2564 uni2565 uni2566 uni2567 uni2568 uni2569 uni256A uni256B uni256C upblock dnblock lfblock rtblock triagrt triaglf invbullet invcircle smileface invsmileface sun female male musicalnotedbl
+  glyphs left at their own width (zero-width marks and the letters below): longs, uni0390, Xi, chi, uni03CA, litre
+  zero-width combining marks now filed as marks in GDEF: none
+  nested components flattened: uni0390, uni03B0
+  keep their own width (the reference width would make them run into their neighbours): Xi, chi, litre, longs, uni0390, uni03CA
+  dashes shortened to fit: uni2015
+  scaled symbols: approxequal, block, bulletoperator, club, dkshade, estimated, infinity, integral, lozenge, ltshade, peseta, shade, spade, uni2215
+  side bearings now tighter than before by more than 30 units (2048 upm): plusminus 1475->1124, uni00B5 1245->1180, divide 1475->1124, napostrophe 1927->1249, uni0388 1315->1188, uni0389 1616->1489, uni038A 680->553, uni038C 1985->1780, uni038E 1495->1322, uni038F 1817->1713, Lambda 1516->1438, uni03AC 1466->1399, uni03AD 991->866, uni03AF 680->410, alpha 1466->1399, delta 1427->1171, epsilon 991->866, uni0402 1382->1296, uni040B 1382->1296, uni0413 993->917, uni2015 2376->1536, exclamdbl 1147->971, fraction 1051->340, peseta 2650->2303, estimated 1772->1229, uni2206 1321->1253, product 2062->1685, uni2215 1051->340, bulletoperator 1065->567, radical 1317->1124, infinity 2015->1460, integral 1425->561, approxequal 1538->1124, notequal 1475->1124, lessequal 1493->1124, greaterequal 1493->1124, block 1638->1460, ltshade 1638->1460, shade 1638->1460, dkshade 1638->1495, H18543 1106->726, H18551 1106->726, lozenge 1440->1012, openbullet 1065->726, spade 1606->1092, club 1794->1354, diamond 1434->1038, fraction.alt 1051->340
+  anchors moved: 5, component offsets moved: 55, hmtx changed: 251, outlines moved: 180
+  kerning: pairs adjusted: 979
+  line metrics: hhea [2060, -451, 0], typo [1536, -426, 229], win [1977, 463], USE_TYPO_METRICS off
+  win limits moved down from [1989, 451] to [1977, 463] (same total, so the same line spacing), so the basic descenders (gjpqy(),;[]{}|) are not cut off in older Windows apps
+  .notdef drawn as an empty box (TeX Gyre's is blank)
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Cesium Bold
+  new GDEF table: 57 combining marks filed as marks, 44 ligatures as ligatures
+  added 96 glyphs from the font's own parts: tonos uni03AC uni03AD uni03AE uni03AF uni03CC uni03CD uni03CE uni03CA uni03CB uni03AA uni03AB dieresistonos uni0390 uni03B0 uni0386 uni0388 uni0389 uni038A uni038C uni038E uni038F uni037E uni0387 uni0374 kgreenlandic napostrophe Tbar tbar uni02B9 uni02BA uni02C9 zero.superior four.superior five.superior six.superior seven.superior eight.superior nine.superior zero.inferior one.inferior two.inferior three.inferior four.inferior five.inferior six.inferior seven.inferior eight.inferior nine.inferior plus.superior plus.inferior minus.superior minus.inferior equal.superior equal.inferior parenleft.superior parenleft.inferior parenright.superior parenright.inferior n.mod a.mod b.mod d.mod e.mod g.mod k.mod m.mod o.mod p.mod t.mod u.mod v.mod uni2153 uni2154 uni2155 uni2156 uni2157 uni2158 uni2159 uni215A uni215B uni215C uni215D uni215E uni215F c.superior o.lowered careof exclamdbl twodotenleader overline quotereversed rupee franc peseta arrowupdnbse
+  Cyrillic: 94 letters drawn from Adventor's own Latin, small caps, Greek and figures
+  Cyrillic kerning: 845 pairs, from the Latin letters with the same sides (ink gaps kept); accent anchors for 429 base entries; 47 capitals added to capital spacing
+  Venda letters added (letter + circumflex below, split again by ccmp): uni1E12 uni1E13 uni1E3C uni1E3D uni1E4A uni1E4B uni1E70 uni1E71
+  ligatures moved from liga (on by default) to dlig (optional), so default text has Century Gothic's line lengths: I_J, f_f, f_f_i, f_f_l, f_i, f_k, f_l, i_j
+  frac replaced with a contextual one (any figures around a slash); numr, dnom, sups, subs, sinf and ordn added; denominator figures added: zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom
+  widths from GOTHICB: 608 glyphs for Century Gothic's characters, 605 targeted, 32 follow their base or source glyph, 278 widths changed
+  44 WGL4 shapes drawn new at Century Gothic's widths: house uni2550 uni2551 uni2552 uni2553 uni2554 uni2555 uni2556 uni2557 uni2558 uni2559 uni255A uni255B uni255C uni255D uni255E uni255F uni2560 uni2561 uni2562 uni2563 uni2564 uni2565 uni2566 uni2567 uni2568 uni2569 uni256A uni256B uni256C upblock dnblock lfblock rtblock triagrt triaglf invbullet invcircle smileface invsmileface sun female male musicalnotedbl
+  glyphs left at their own width (zero-width marks and the letters below): uni0390, uni03AF, uni03CA
+  zero-width combining marks now filed as marks in GDEF: none
+  nested components flattened: uni0390, uni03B0
+  keep their own width (the reference width would make them run into their neighbours): uni0390, uni03AF, uni03CA
+  dashes shortened to fit: uni2015
+  scaled symbols: H18543, H18551, approxequal, block, bulletoperator, careof, club, dkshade, estimated, heart, infinity, integral, lozenge, ltshade, openbullet, shade, spade, uni2206, uni2215
+  side bearings now tighter than before by more than 30 units (2048 upm): braceleft 868->696, braceright 868->696, logicalnot 1606->1229, plusminus 1475->1124, divide 1475->1124, napostrophe 1761->1317, longs 573->491, uni0386 1675->1515, uni0388 1526->1228, uni0389 1853->1556, uni038A 1034->736, uni038C 2214->1793, uni038E 1862->1443, uni038F 2062->1824, Lambda 1516->1421, Xi 1393->1083, iota 850->491, uni041B 1516->1421, uni2015 2376->1536, uni2033 1040->737, fraction 1167->328, peseta 2611->2368, estimated 1735->1229, arrowup 1368->1024, arrowdown 1368->1024, arrowboth 2433->2048, arrowupdn 1368->1024, arrowupdnbse 1368->1024, uni2206 1325->1253, product 2062->1685, uni2215 1167->328, bulletoperator 1188->573, radical 1343->1124, infinity 2126->1460, integral 1276->561, approxequal 1538->1124, notequal 1475->1124, lessequal 1499->1124, greaterequal 1499->1124, revlogicalnot 1606->1229, block 1638->1460, ltshade 1638->1460, shade 1638->1460, dkshade 1638->1495, H18543 1188->726, H18551 1188->726, lozenge 1667->1012, openbullet 1188->726, spade 1933->1092, club 2081->1354, heart 1671->1210, diamond 1417->1038, fraction.alt 1167->328, uni02BA 1040->737
+  anchors moved: 24, component offsets moved: 51, hmtx changed: 291, outlines moved: 203
+  kerning: pairs adjusted: 1128
+  line metrics: hhea [2060, -451, 0], typo [1536, -426, 229], win [2030, 453], USE_TYPO_METRICS off
+  win limits moved down from [2032, 451] to [2030, 453] (same total, so the same line spacing), so the basic descenders (gjpqy) are not cut off in older Windows apps
+  .notdef drawn as an empty box (TeX Gyre's is blank)
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Cesium Bold Italic
+  new GDEF table: 57 combining marks filed as marks, 44 ligatures as ligatures
+  added 96 glyphs from the font's own parts: tonos uni03AC uni03AD uni03AE uni03AF uni03CC uni03CD uni03CE uni03CA uni03CB uni03AA uni03AB dieresistonos uni0390 uni03B0 uni0386 uni0388 uni0389 uni038A uni038C uni038E uni038F uni037E uni0387 uni0374 kgreenlandic napostrophe Tbar tbar uni02B9 uni02BA uni02C9 zero.superior four.superior five.superior six.superior seven.superior eight.superior nine.superior zero.inferior one.inferior two.inferior three.inferior four.inferior five.inferior six.inferior seven.inferior eight.inferior nine.inferior plus.superior plus.inferior minus.superior minus.inferior equal.superior equal.inferior parenleft.superior parenleft.inferior parenright.superior parenright.inferior n.mod a.mod b.mod d.mod e.mod g.mod k.mod m.mod o.mod p.mod t.mod u.mod v.mod uni2153 uni2154 uni2155 uni2156 uni2157 uni2158 uni2159 uni215A uni215B uni215C uni215D uni215E uni215F c.superior o.lowered careof exclamdbl twodotenleader overline quotereversed rupee franc peseta arrowupdnbse
+  Cyrillic: 94 letters drawn from Adventor's own Latin, small caps, Greek and figures
+  Cyrillic kerning: 869 pairs, from the Latin letters with the same sides (ink gaps kept); accent anchors for 429 base entries; 47 capitals added to capital spacing
+  Venda letters added (letter + circumflex below, split again by ccmp): uni1E12 uni1E13 uni1E3C uni1E3D uni1E4A uni1E4B uni1E70 uni1E71
+  ligatures moved from liga (on by default) to dlig (optional), so default text has Century Gothic's line lengths: I_J, f_f, f_f_i, f_f_l, f_i, f_k, f_l, i_j
+  frac replaced with a contextual one (any figures around a slash); numr, dnom, sups, subs, sinf and ordn added; denominator figures added: zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom
+  widths from GOTHICBI: 608 glyphs for Century Gothic's characters, 600 targeted, 32 follow their base or source glyph, 276 widths changed
+  44 WGL4 shapes drawn new at Century Gothic's widths: house uni2550 uni2551 uni2552 uni2553 uni2554 uni2555 uni2556 uni2557 uni2558 uni2559 uni255A uni255B uni255C uni255D uni255E uni255F uni2560 uni2561 uni2562 uni2563 uni2564 uni2565 uni2566 uni2567 uni2568 uni2569 uni256A uni256B uni256C upblock dnblock lfblock rtblock triagrt triaglf invbullet invcircle smileface invsmileface sun female male musicalnotedbl
+  glyphs left at their own width (zero-width marks and the letters below): uni0390, Xi, Sigma, uni03AC, uni03AF, alpha, chi, uni03CA
+  zero-width combining marks now filed as marks in GDEF: none
+  nested components flattened: uni0390, uni03B0
+  keep their own width (the reference width would make them run into their neighbours): Sigma, Xi, alpha, chi, uni0390, uni03AC, uni03AF, uni03CA
+  dashes shortened to fit: uni2015
+  scaled symbols: H18543, H18551, approxequal, block, bulletoperator, club, dkshade, estimated, heart, infinity, integral, lozenge, ltshade, openbullet, peseta, shade, spade, uni2215
+  side bearings now tighter than before by more than 30 units (2048 upm): braceleft 868->696, braceright 868->696, logicalnot 1606->1229, plusminus 1475->1124, divide 1475->1124, ldot 766->702, Lslash 983->901, napostrophe 1761->1294, longs 573->491, dieresistonos 1024->860, uni0388 1419->1228, uni0389 1747->1556, uni038A 928->736, uni038C 2116->1793, uni038E 1661->1507, uni038F 2005->1824, Lambda 1516->1434, Psi 1837->1682, uni03AD 1030->897, epsilon 1030->897, lambda 1487->1188, uni041B 1516->1440, uni0424 1737->1505, uni2015 2376->1536, uni2033 1040->737, fraction 1167->328, n.mod 844->684, peseta 2611->2385, litre 1169->983, estimated 1735->1229, arrowup 1368->1024, arrowdown 1368->1024, arrowboth 2433->2048, arrowupdn 1368->1024, arrowupdnbse 1368->1024, product 2062->1685, uni2215 1167->328, bulletoperator 1188->573, radical 1343->1124, infinity 2126->1460, integral 1491->561, approxequal 1538->1124, notequal 1475->1124, lessequal 1499->1124, greaterequal 1499->1124, revlogicalnot 1606->1229, block 1638->1460, ltshade 1638->1460, shade 1638->1460, dkshade 1638->1495, H18543 1188->726, H18551 1188->726, lozenge 1667->1012, openbullet 1188->726, spade 1933->1092, club 2081->1354, heart 1671->1210, diamond 1417->1038, fraction.alt 1167->328, uni02BA 1040->737
+  anchors moved: 10, component offsets moved: 54, hmtx changed: 280, outlines moved: 179
+  kerning: pairs adjusted: 1292
+  line metrics: hhea [2060, -451, 0], typo [1536, -426, 229], win [2058, 453], USE_TYPO_METRICS off
+  win limits moved down from [2060, 451] to [2058, 453] (same total, so the same line spacing), so the basic descenders (gjpqy) are not cut off in older Windows apps
+  .notdef drawn as an empty box (TeX Gyre's is blank)
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)

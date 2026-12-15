@@ -1,0 +1,10 @@
+Vanadium-Regular: glyphs 6253->6269, cmap 5918->5921, changed adv 0, changed outline/hints 0, cmap changed 0, GPOS same True, other tables changed []
+Vanadium-Bold: glyphs 6196->6212, cmap 5898->5901, changed adv 0, changed outline/hints 0, cmap changed 0, GPOS same True, other tables changed []
+Vanadium-Oblique: glyphs 5355->5517, cmap 5283->5432, changed adv 0, changed outline/hints 0, cmap changed 0, GPOS same True, other tables changed ['hhea']
+Vanadium-BoldOblique: glyphs 5413->5633, cmap 5341->5548, changed adv 0, changed outline/hints 0, cmap changed 0, GPOS same True, other tables changed ['hhea']
+Vanadium-ExtraLight: glyphs 2032->2824, cmap 1986->2539, changed adv 0, changed outline/hints 0, cmap changed 0, GPOS same True, other tables changed []
+VanadiumCondensed-Regular: glyphs 6253->6269, cmap 5918->5921, changed adv 0, changed outline/hints 0, cmap changed 0, GPOS same True, other tables changed ['hhea']
+VanadiumCondensed-Bold: glyphs 6196->6212, cmap 5898->5901, changed adv 0, changed outline/hints 0, cmap changed 0, GPOS same True, other tables changed ['hhea']
+VanadiumCondensed-Oblique: glyphs 5355->5517, cmap 5283->5432, changed adv 0, changed outline/hints 0, cmap changed 0, GPOS same True, other tables changed ['hhea']
+VanadiumCondensed-BoldOblique: glyphs 5413->5633, cmap 5341->5548, changed adv 0, changed outline/hints 0, cmap changed 0, GPOS same True, other tables changed ['hhea']
+TOTAL PROBLEMS 6

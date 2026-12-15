@@ -1,0 +1,5 @@
+Iridium-Regular.ttf
+  advance width matches the reference style: 513
+  reference characters not in this font: 170
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes

@@ -1,0 +1,93 @@
+# Changelog
+
+## Unreleased
+
+- The collection moves into the Impossible Fonts repository: families in `families/`, the website in `site/`, and the installable pack in `system/`, built by `tools/pack.py`.
+- Bismuth: the ten outline fonts were marked as restricted for embedding (fsType 4) although the Open Font License allows it. They now say installable (fsType 0), and so does the build script.
+- Calcium: the vendor ID is RZNT, like every other family, instead of NONE.
+
+## 2.000, 15 December 2026
+
+**25 new families**, so the collection has 35:
+- Nickel Mono 1.000 for Consolas (from Inconsolata)
+- Argon Narrow 1.000 for Arial Narrow (from Liberation Sans Narrow)
+- Platinum 1.000 for Palatino Linotype, Palatino, Book Antiqua (from TeX Gyre Pagella)
+- Gold 1.000 for Garamond (from EB Garamond)
+- Cesium 2.000 for Century Gothic (from TeX Gyre Adventor)
+- Copper 1.000 for Comic Sans MS, Comic Sans (from Comic Neue)
+- Manganese Math 1.000 for Cambria Math (from STIX Two Math)
+- Iodine 1.000 for Segoe Fluent Icons, Segoe MDL2 Assets (from Fluent UI System Icons)
+- Neon 1.000 for Segoe UI Emoji (from Noto Color Emoji)
+- Neodymium 1.000 for Microsoft YaHei, DengXian, JhengHei, Meiryo, Yu Gothic, Malgun Gothic, MS Gothic and 8 more CJK fonts (from Noto Sans CJK)
+- Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3 1.000 for Wingdings, Wingdings 2, Wingdings 3 (from Noto Sans Symbols 2 and other Noto fonts)
+- Rhodium Web 1.000 for Webdings (from Noto Sans Symbols 2 and other Noto fonts)
+- Sulfur Symbol 1.000 for Symbol (from STIX Two Math)
+- Molybdenum 1.000 for Marlett (from None (all new drawings))
+- Thallium 1.000 for Tahoma (from DejaVu Sans Condensed)
+- Terbium 1.000 for Trebuchet MS (from Fira Sans)
+- Lutetium Mono 1.000 for Lucida Console (from DejaVu Sans Mono)
+- Iridium 1.000 for Impact (from Anton)
+- Francium 1.000 for Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond (from Libre Franklin)
+- Barium 1.000 for Bahnschrift (from Barlow)
+- Argon Rounded 1.000 for Arial Rounded MT Bold (from Argon 1.100)
+- Boron 1.000 for Bookman Old Style (from TeX Gyre Bonum)
+- Cerium 1.000 for Century Schoolbook (from TeX Gyre Schola)
+- Silicon 1.000 for Sitka (Small, Text, Subheading, Heading, Display, Banner) (from Source Serif 4)
+- Bismuth 1.000 for Terminal (bitmap) (from Terminus and X11 misc-fixed)
+
+**Cesium 2.000**
+- Rebuilt on TeX Gyre Adventor (GUST Font License) instead of URW Gothic (AGPL-3.0 with URW's font exception), so web and Office embedding are no longer a grey area. Cesium 1.000 is retired.
+- Same letters as before (both come from URW's Gothic). Widths now match Century Gothic for 98.8 to 99.7% of the 652 characters they share (1.000: about 93.5%), with Century Gothic's line spacing.
+- 240 characters added per style (Cyrillic, modern Greek accents, Venda, superscripts, subscripts, fractions, WGL4 box drawing and symbols). Adventor's default ligatures moved to `dlig`.
+- New Cyrillic (94 letters per style, U+0400 to U+045F plus Ґ ґ): Adventor has none, and URW Gothic's could not be carried over, so it was drawn from Adventor's own Latin, small capitals, Greek and figures, at Century Gothic's widths, with kerning, accent anchors and capital spacing. Not yet reviewed by a native reader; no Bulgarian or Serbian local forms.
+
+**Calcium 1.100**
+- Same advance widths as Cambria in all four styles (Regular: all 611 shared characters, checked against Cambria 6.99; Bold, Italic and Bold Italic: 601 each, against Cambria 6.98), and Cambria's line spacing, at 2048 units per em.
+- Default figures are tabular, as in Cambria, with `pnum` for proportional figures.
+- Hinting is now automatic (ttfautohint), and a few symbols and spacing accents are narrower than Caladea drew them.
+
+**Argon 1.100**
+- Same advance widths and line spacing as Arial in all four styles, checked against Arial 7.07 itself.
+- Name IDs 7 and 10 no longer carry Google's trademark line.
+
+**Collection**
+- `45-impossible-os-fonts.conf` covers all 35 families (96 rules), checked with `fc-match`. Chinese, Japanese and Korean text that asks for sans-serif now gets the right Neodymium face first; Neon is the default emoji font; Terminal goes to Bismuth 8x12, then Tellurium Mono.
+- Tahoma now maps to Thallium, with Vanadium Condensed as the second choice (it was Vanadium Condensed alone).
+- `impossible-os-font-substitutes.reg` has 79 entries. Two optional files are new: `optional-marlett-molybdenum.reg` and `optional-terminal-bismuth.reg`.
+- Every family has its own substitution snippets now: fontconfig rules were added for the first eight families, and `.reg` files for the families that only had a text note.
+- Every family zip was rebuilt from its folder with one top folder named `<Family>-<version>/`. This removed stale check images from five zips and gave seven zips the top folder they lacked. Argon Rounded's zip is now `ArgonRounded-1.000.zip` (was `Argon-Rounded-1.000.zip`), like the other two-word names.
+- The website has all 35 families, with new groups for display, symbol and world fonts. The Argon specimen is the 1.100 page.
+
+## 1.100, 15 December 2026
+
+**Selenium UI 1.100**
+- Advance widths match Segoe UI in all ten styles, so text set in Segoe UI keeps its line breaks. The variable fonts follow the statics.
+- Line spacing (ascent, descent and line gap) matches Segoe UI.
+- Some italic letters are slightly narrower than in 1.000, to match Segoe UI Italic.
+
+**Vanadium 1.100**
+- Advance widths match Verdana in the four styles (Regular, Bold, Oblique, Bold Oblique).
+- Line spacing matches Verdana, so lines are taller than in 1.000.
+- Vanadium Condensed is unchanged and is not a Tahoma width match.
+
+**Germanium 1.100**
+- Checked against Georgia: advance widths match in the four styles.
+- Adds Medium (500) and SemiBold (600).
+- Line spacing matches Georgia, so lines are about 10% shorter than in 1.000. USE_TYPO_METRICS is off, as in Georgia.
+
+**Collection**
+- The Titanium, Germanium, Carbon and Calcium specimens now serve their interface fonts (Inter, Outfit, Hanken Grotesk) themselves instead of loading them from Google Fonts, so no page makes an outside request.
+- New website in `docs/`: the collection index and ten specimen pages, ready for GitHub Pages.
+- `substitution/45-impossible-os-fonts.conf` and `substitution/impossible-os-font-substitutes.reg` updated for 1.100 (Selenium UI now listed as a width match).
+- Release workflow and `tools/make-release-zips.sh` added.
+
+## 1.000, 15 December 2026
+
+First release of ten families: Argon (Arimo), Titanium (Tinos), Cobalt Mono (Cousine), Tellurium Mono (Cascadia Code), Carbon (Carlito), Calcium (Caladea), Germanium (Gelasio), Vanadium (DejaVu Sans), Selenium UI (Selawik) and Indium (Inter). Each with static, variable (where built) and web fonts, documentation, check reports, build scripts and a specimen page.
+
+Consistency review the same day:
+- Vendor ID set to RZNT in every font, including the unique-ID name.
+- Tellurium Mono ExtraLight, Light and SemiBold set the Regular flag like their sibling weights.
+- Indium's licence URL fields point to openfontlicense.org.
+- Family READMEs given the same structure.
+- Family zips rebuilt with one top folder each.

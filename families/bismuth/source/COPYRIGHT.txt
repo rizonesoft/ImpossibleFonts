@@ -1,0 +1,1 @@
+Copyright (C) 2020 Dimitar Toshkov Zhekov, with Reserved Font Name "Terminus Font" (12, 16 and 18 pixel cells). X11 misc-fixed 4x6 and 5x8 by Markus Kuhn and others, public domain (6 and 8 pixel cells). Modifications (c) 2026 Rizonetech / Impossible OS.

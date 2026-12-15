@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+; Iridium 1.000: FontSubstitutes entries (15 December 2026).
+; Windows applies a substitute even when the original is installed, so import this only
+; where Impact is NOT installed (such as Impossible OS). Install Iridium first.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Impact"="Iridium"

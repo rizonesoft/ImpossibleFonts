@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+; Impossible OS: Tungsten Dings answers for Wingdings, Wingdings 2 and Wingdings 3.
+; Windows applies a substitute even when the original is installed, so use this only where those fonts are not.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Wingdings"="Tungsten Dings"
+"Wingdings 2"="Tungsten Dings 2"
+"Wingdings 3"="Tungsten Dings 3"

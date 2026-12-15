@@ -1,0 +1,65 @@
+OpenType MATH constants, in em (percent values as stored). Read from Cambria Math for comparison only.
+40 of 56 constants now match Cambria Math.
+
+constant                                         STIX Manganese  Cambria  match
+ScriptPercentScaleDown                             70       73       73  yes
+ScriptScriptPercentScaleDown                       55       60       60  yes
+DelimitedSubFormulaMinHeight                    1.325    1.465    1.465  yes
+DisplayOperatorMinHeight                          1.8    1.221    1.221  yes
+MathLeading                                      0.15     0.15    0.146  no
+AxisHeight                                      0.258    0.258    0.286  no
+AccentBaseHeight                                 0.48     0.48    0.477  no
+FlattenedAccentBaseHeight                       0.656    0.656     0.61  no
+SubscriptShiftDown                               0.21    0.204    0.204  yes
+SubscriptTopMax                                 0.368    0.371    0.371  yes
+SubscriptBaselineDropMin                         0.16    0.156    0.156  yes
+SuperscriptShiftUp                               0.36    0.366    0.366  yes
+SuperscriptShiftUpCramped                       0.252      0.3      0.3  yes
+SuperscriptBottomMin                             0.12    0.117    0.117  yes
+SuperscriptBaselineDropMax                       0.23    0.225    0.225  yes
+SubSuperscriptGapMin                             0.15    0.146    0.146  yes
+SuperscriptBottomMaxWithSubscript                0.38    0.374    0.374  yes
+SpaceAfterScript                                 0.04    0.042    0.042  yes
+UpperLimitGapMin                                0.135    0.065    0.065  yes
+UpperLimitBaselineRiseMin                         0.3    0.244    0.244  yes
+LowerLimitGapMin                                0.135    0.065    0.065  yes
+LowerLimitBaselineDropMin                        0.67    0.605    0.605  yes
+StackTopShiftUp                                  0.47    0.459    0.459  yes
+StackTopDisplayStyleShiftUp                      0.78    0.757    0.757  yes
+StackBottomShiftDown                            0.385    0.376    0.376  yes
+StackBottomDisplayStyleShiftDown                 0.69    0.669    0.669  yes
+StackGapMin                                      0.15    0.195    0.195  yes
+StackDisplayStyleGapMin                           0.3    0.322    0.322  yes
+StretchStackTopShiftUp                            0.8    0.781    0.781  yes
+StretchStackBottomShiftDown                      0.59    0.576    0.576  yes
+StretchStackGapAboveMin                         0.068    0.068    0.065  no
+StretchStackGapBelowMin                         0.068    0.068    0.065  no
+FractionNumeratorShiftUp                        0.585    0.586    0.586  yes
+FractionNumeratorDisplayStyleShiftUp             0.64    0.757    0.757  yes
+FractionDenominatorShiftDown                    0.585    0.503    0.503  yes
+FractionDenominatorDisplayStyleShiftDown         0.64    0.669    0.669  yes
+FractionNumeratorGapMin                         0.068    0.068    0.065  no
+FractionNumDisplayStyleGapMin                    0.15    0.127    0.127  yes
+FractionRuleThickness                           0.068    0.068    0.065  no
+FractionDenominatorGapMin                       0.068    0.068    0.065  no
+FractionDenomDisplayStyleGapMin                  0.15    0.127    0.127  yes
+SkewedFractionHorizontalGap                      0.35    0.391    0.391  yes
+SkewedFractionVerticalGap                       0.068    0.068    0.065  no
+OverbarVerticalGap                              0.175    0.168    0.168  yes
+OverbarRuleThickness                            0.068    0.068    0.065  no
+OverbarExtraAscender                            0.068    0.068    0.065  no
+UnderbarVerticalGap                             0.175    0.168    0.168  yes
+UnderbarRuleThickness                           0.068    0.068    0.065  no
+UnderbarExtraDescender                          0.068    0.068    0.065  no
+RadicalVerticalGap                              0.085    0.081    0.081  yes
+RadicalDisplayStyleVerticalGap                   0.17    0.168    0.168  yes
+RadicalRuleThickness                            0.068    0.068    0.065  no
+RadicalExtraAscender                            0.078    0.078    0.065  no
+RadicalKernBeforeDegree                         0.065    0.065    0.065  yes
+RadicalKernAfterDegree                         -0.335   -0.312   -0.312  yes
+RadicalDegreeBottomRaisePercent                    55       65       65  yes
+
+Line metrics (em):
+STIX      hhea 0.762/-0.238/0.250  typo 0.762/-0.238/0.250  win 2.627/1.641
+Manganese hhea 0.779/-0.222/0.172  typo 0.779/-0.222/0.172  win 2.627/1.641
+Cambria   hhea 0.779/-0.222/0.172  typo 0.778/-0.222/0.172  win 3.117/2.463

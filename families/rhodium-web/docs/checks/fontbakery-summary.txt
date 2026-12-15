@@ -1,0 +1,15 @@
+fontbakery check-universal --skip-network (fontbakery 1.x in a local venv), 2026-12-15. Counts only for the originals.
+
+RhodiumWeb: ERROR: 17 FATAL: 0 FAIL: 1 WARN: 1 INFO: 3 SKIP: 43 
+  original (Webdings): ERROR: 19 FATAL: 1 FAIL: 4 WARN: 3 INFO: 3 SKIP: 48 
+
+What the results mean
+- The ERROR lines (17 or 18 per font, 19 for each original) are fontbakery checks that crash because they look for a
+  Unicode character map. Symbol fonts have only the Windows Symbol map (3,0), so those checks can't run. The originals
+  get the same errors, plus one FATAL.
+- FAIL freetype-crash: the check asks FreeType for U+2705 without selecting the font's symbol map, which a symbol font
+  doesn't have. The originals fail it the same way. FreeType itself renders every slot of every font with the symbol
+  map selected (checked with freetype-py: all filled slots rendered at 48 px).
+- WARN lacks-kern-info: symbol fonts don't kern, like the originals.
+- Fixed during the build: smart dropout control (prep table) for small sizes.
+- The originals' other FAILs (name records with trailing spaces, name ID 0 wording, and similar) don't occur here.

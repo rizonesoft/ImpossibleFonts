@@ -1,0 +1,28 @@
+{
+ "wingdings": {
+  "FF": {
+   "draw": "four_pane_window",
+   "note": "No Unicode character. The original shows a vendor logo; Impossible OS draws its own framed four-pane window instead."
+  }
+ },
+ "wingdings2": {
+  "54": {
+   "embolden": 22,
+   "note": "Bold form of slot 53 (both are U+2612 in Unicode's mapping)."
+  },
+  "58": {
+   "embolden": 22,
+   "note": "Bold form of slot 57 (both are U+29B8 in Unicode's mapping)."
+  },
+  "32": {
+   "prefer": "notoemoji",
+   "note": "Noto Emoji's upright clipboard is closer to the slot's upright picture than Noto Sans Symbols 2's tilted one."
+  }
+ },
+ "webdings": {
+  "A4": {
+   "prefer": "notoemoji",
+   "note": "Upright clipboard, as in the original slot."
+  }
+ }
+}

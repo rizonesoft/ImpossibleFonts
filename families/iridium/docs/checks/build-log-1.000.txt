@@ -1,0 +1,14 @@
+Iridium 1.000 build, 2026-12-15
+
+Iridium Regular (from Anton 2.116)
+  height: outlines squashed to 0.9074 so capitals are 1619 units tall (Anton's are 1760), horizontal strokes thickened by 22 units to keep their weight
+  made from the font's own glyphs: 9 ‗‾‛‼ⁿ℅ﬃﬄﬀ
+  symbols taken from Argon Bold 1.100 (scaled x1.149, emboldened 41): 31 ↔↕↨∟∩≡⌂⌐⌠⌡▪▫▬►◄○●◘◙◦☺☻☼♀♂♠♣♥♦♪♫
+  box drawing and block elements drawn to the cell: 48 ─│┌┐└┘├┤┬┴┼═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬▀▄█▌▐░▒▓
+  condensed to fit narrower reference widths (strokes kept at weight): 73 glyphs: quotedbl percent quotesingle asterisk comma period seven colon semicolon at J bracketleft bracketright k v w x y z dieresis ordfeminine guillemotleft degree ordmasculine guillemotright hbar Lslash lslash circumflex caron breve ring tilde hungarumlaut uni0394 pi quoteleft quoteright quotesinglbase uni201B quotedblleft quotedblright quotedblbase ellipsis perthousand guilsinglleft guilsinglright fraction uni2077 uni2087 franc uni2116 trademark partialdiff uni2215 radical integral uni2261 uni2302 uni2310 filledbox uni25A1 uni25AC uni25D8 uni25D9 uni2663 onequarter onehalf threequarters oneeighth threeeighths fiveeighths seveneighths
+  of these, partly scaled down evenly so counters stay open: percent asterisk comma dieresis guillemotleft guillemotright breve tilde hungarumlaut quoteleft quoteright quotesinglbase uni201B quotedblleft quotedblright quotedblbase ellipsis perthousand guilsinglleft guilsinglright fraction trademark uni2215 radical uni2261 uni2310 filledbox uni25A1 uni25AC uni25D8 uni25D9 uni2663
+  widths: 513 glyphs carry the reference characters, 904 advance widths changed
+  side bearings now tighter than before by more than 30 units: Jcircumflex 955->678, zcaron 790->719, jcircumflex.sc 955->678
+  kerning: class kerning values adjusted: 51, kerning classes after split: 42, pairs adjusted: 236
+  line metrics: hhea [2066, -432, 0], typo [1619, -229, 343], win [2066, 432], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)

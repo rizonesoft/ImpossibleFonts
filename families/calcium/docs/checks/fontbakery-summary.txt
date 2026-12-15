@@ -1,0 +1,12 @@
+new totals  {'ERROR': 4, 'FAIL': 4, 'INFO': 16, 'PASS': 298, 'SKIP': 134, 'WARN': 16}
+base totals {'ERROR': 4, 'FAIL': 11, 'INFO': 12, 'PASS': 283, 'SKIP': 142, 'WARN': 20}
+PASS  (base FAIL ) FIXED        case_mapping  
+WARN  (base WARN ) same as base contour_count  This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of co
+ERROR (base ERROR) same as base fontdata_namecheck  Failed to access: https://namecheck.fontdata.com/api/?q=Calcium. 		This check relies on the external service http://namecheck.fontdata.com via the internet. Whi
+WARN  (base WARN ) same as base math_signs_width  The most common width is 592 among a set of 14 math glyphs. The following math glyphs have a different width, though:  Width = 720: orthogonal 
+FAIL  (base FAIL ) same as base nested_components  The following glyphs have components which themselves are component glyphs: 	* Aacute 	* AEacute 	* Cacute 	* Eacute 	* uni0122 	* Iacute 	* uni0136 	* Lacute 	
+PASS  (base FAIL ) FIXED        no_mac_entries  
+PASS  (base FAIL ) FIXED        opentype/STAT/ital_axis  
+PASS  (base WARN ) FIXED        opentype/dsig  
+WARN  (base WARN ) same as base soft_hyphen  This font has a 'Soft Hyphen' character.
+WARN  (base WARN ) same as base unreachable_glyphs  The following glyphs could not be reached by codepoint or substitution rules:  	- Gcommaccent  	- NULL  	- horncomb.case 

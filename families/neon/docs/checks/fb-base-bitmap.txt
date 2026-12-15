@@ -1,0 +1,22 @@
+/usr/local/lib/python3.13/dist-packages/fontbakery/fonts_profile.py:103: UserWarning: Failed to load fontbakery.checks.vendorspecific.googlefonts.glyphsets.shape_languages: No module named 'glyphsets'
+  warnings.warn("Failed to load %s: %s" % (import_path, e))
+Start ... running 127 individual check executions.
+NotoColorEmoji.ttf: opentype/monospace: ERROR [failed-check]
+NotoColorEmoji.ttf: opentype/post_table_version: WARN [post-table-version]
+NotoColorEmoji.ttf: caps_vertically_centered: ERROR [failed-check]
+NotoColorEmoji.ttf: cmap/format_12: FAIL [no-cmap-4]
+NotoColorEmoji.ttf: empty_glyph_on_gid1_for_colrv0: ERROR [failed-check]
+NotoColorEmoji.ttf: empty_letters: ERROR [failed-check]
+NotoColorEmoji.ttf: family/win_ascent_and_descent: ERROR [error]
+NotoColorEmoji.ttf: file_size: FAIL [massive-font]
+NotoColorEmoji.ttf: fontdata_namecheck: ERROR [namecheck-service]
+NotoColorEmoji.ttf: freetype_rasterizer: FAIL [freetype-crash]
+NotoColorEmoji.ttf: hinting_impact: ERROR [failed-check]
+NotoColorEmoji.ttf: mandatory_glyphs: ERROR [failed-check]
+NotoColorEmoji.ttf: overlapping_path_segments: ERROR [error]
+NotoColorEmoji.ttf: required_tables: FAIL [required-tables, optional-tables]
+NotoColorEmoji.ttf: typoascender_exceeds_Agrave: ERROR [failed-check]
+NotoColorEmoji.ttf: whitespace_glyphs: FAIL [missing-whitespace-glyph-0x00A0]
+NotoColorEmoji.ttf: whitespace_ink: ERROR [failed-check]
+
+ ERROR: 11 FATAL: 0 FAIL: 5 WARN: 1 INFO: 1 SKIP: 58 PASS: 51

@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+; Boron 1.000: FontSubstitutes entries (15 December 2026).
+; Windows applies a substitute even when the original is installed, so import this only
+; where Bookman Old Style is NOT installed (such as Impossible OS). Install Boron first.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Bookman Old Style"="Boron"

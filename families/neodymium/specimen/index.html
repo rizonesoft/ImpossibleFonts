@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neodymium type specimen</title>
+<meta name="claude:search" content="A type specimen for Neodymium, the Impossible OS sans for Chinese, Japanese and Korean, built on Noto Sans CJK. Compare the base and Neodymium side by side, see the tighter UI line spacing, the five regional forms, a weight and size waterfall and sample characters. Looks like a foundry specimen sheet.">
+<link rel="stylesheet" href="f/ui-fonts.css">
+<style>
+@font-face{font-family:"Neodymium SC";src:url(f/NeodymiumSC.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Neodymium UI SC";src:url(f/NeodymiumUISC.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Base SC";src:url(f/BaseSC.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Neodymium TC";src:url(f/NeodymiumTC.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Neodymium UI TC";src:url(f/NeodymiumUITC.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Base TC";src:url(f/BaseTC.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Neodymium HK";src:url(f/NeodymiumHK.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Neodymium UI HK";src:url(f/NeodymiumUIHK.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Base HK";src:url(f/BaseHK.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Neodymium JP";src:url(f/NeodymiumJP.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Neodymium UI JP";src:url(f/NeodymiumUIJP.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Base JP";src:url(f/BaseJP.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Neodymium KR";src:url(f/NeodymiumKR.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Neodymium UI KR";src:url(f/NeodymiumUIKR.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Base KR";src:url(f/BaseKR.woff2) format("woff2");font-weight:100 900}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#111315,#eef0f2);--soft:light-dark(#e9ecef,#1f2328);--acc:light-dark(#b4261a,#ff8a7a);--mute:color-mix(in srgb,var(--ink) 62%,var(--bg))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Hanken Grotesk",sans-serif;font-weight:600;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,6vw,52px)} h2{font-size:clamp(28px,4vw,40px)} h3{font-size:24px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center;min-height:60vh}
+.lede{font-size:17px;max-width:60ch}
+.big{font-family:"Neodymium JP";font-weight:700;font-size:clamp(110px,18vw,240px);line-height:1;margin:0}
+.big small{display:block;font-family:"Neodymium KR";font-weight:300;font-size:.3em;color:var(--acc);margin-top:.2em}
+nav.scroll{display:flex;gap:20px;padding:12px max(5vw,16px);border-block:1px solid var(--soft);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;flex:none} nav a:hover{color:var(--acc)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:28px}
+.fact b{display:block;font-size:44px;font-weight:600;color:var(--acc);line-height:1}
+.fact span{font-size:14px;color:var(--mute)}
+.alt{background:var(--soft)}
+.ctls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:16px}
+.ctl{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px}
+select,textarea,input[type=range]{font:inherit;font-size:16px;accent-color:var(--acc)}
+select,textarea{background:var(--bg);color:var(--ink);border:1px solid var(--mute);border-radius:6px;padding:8px}
+textarea{width:100%;min-height:96px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.panel{background:var(--bg);border-radius:8px;padding:16px}
+.panel p{margin:8px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.lab{display:block;font:600 13px/1.4 "Hanken Grotesk",sans-serif;color:var(--mute)}
+.acc .lab{color:var(--acc)}
+.imp{padding-block:22px;border-top:1px solid var(--soft)}
+.alt .imp{border-color:color-mix(in srgb,var(--ink) 15%,transparent)}
+.note{max-width:68ch;margin:0 0 12px;color:var(--mute)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.para{font-size:20px;margin:6px 0 0;background:repeating-linear-gradient(var(--soft) 0 1px,transparent 1px 100%);background-size:100% 1lh}
+.alt .para{background-image:repeating-linear-gradient(color-mix(in srgb,var(--ink) 15%,transparent) 0 1px,transparent 1px 100%)}
+.menu{display:grid;gap:0;max-width:260px;border:1px solid var(--mute);border-radius:6px;padding:4px 0;font-size:15px;background:var(--bg)}
+.menu span{padding:0 14px}
+.frow{display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--soft);padding:6px 0}
+.frow .lab{width:3em;flex:none}.frow span:last-child{font-size:clamp(26px,4vw,40px);letter-spacing:.05em;overflow-wrap:anywhere}
+.wrow,.size{margin:0;padding:10px 0;border-top:1px solid var(--soft);line-height:1.3;overflow:hidden;white-space:nowrap}
+.wrow span,.size span{font:13px "Hanken Grotesk",sans-serif;color:var(--mute);display:inline-block;width:6.5em}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:2px}
+.grid span{display:flex;align-items:center;justify-content:center;height:56px;font-size:28px;background:var(--bg);border-radius:4px;cursor:default}
+.grid span:hover{background:var(--acc);color:var(--bg)}
+#zoom{font-size:120px;line-height:1.1;min-height:140px;display:flex;align-items:center;gap:24px}
+#zoom span{font:14px/1.4 "Hanken Grotesk",sans-serif;color:var(--mute)}
+ul.rough li{margin-bottom:8px;max-width:72ch}
+code{overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.hero,.cmp,.pair{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}}
+</style></head><body>
+<header class="band"><div class="wrap hero">
+<div><h1>Neodymium</h1><p class="lede">The Impossible OS sans for Chinese, Japanese and Korean. Adobe and Google's Pan-CJK design with all five regional forms, renamed for Impossible OS, plus new UI faces with tighter line spacing for menus, lists and dialogs.</p>
+<p class="lede" style="color:var(--mute);font-size:15px">Stand-in for Microsoft YaHei, JhengHei, Meiryo, Yu Gothic and Malgun Gothic · base Noto Sans CJK 2.004 · SIL Open Font License 1.1 · version 1.000</p>
+<div class="facts"><div class="fact"><b>44,810</b><span>code points per face</span></div><div class="fact"><b>5</b><span>regions: SC, TC, HK, JP, KR</span></div><div class="fact"><b>1.32 em</b><span>line in the new UI faces, down from 1.448</span></div></div></div>
+<p class="big" lang="ja" aria-label="Neodymium sample">永あ<small>한글 字体 Aa</small></p>
+</div></header>
+<nav class="scroll" aria-label="Sections"><a href="#compare">Compare</a><a href="#improved">What improved</a><a href="#styles">Styles</a><a href="#sizes">Sizes</a><a href="#glyphs">Characters</a><a href="#notes">Compatibility and rough edges</a></nav>
+<section class="band alt" id="compare"><div class="wrap">
+<h2>The base and Neodymium, side by side</h2>
+<p class="note">Pick a region and weight. The outlines are the same as the base; what changes is the name and, in the UI faces, the line spacing. Characters that aren't used elsewhere on this page aren't in the page's fonts and show in your system font.</p>
+<div class="ctls"><label class="ctl">Region <select id="rg"><option value="SC">SC</option><option value="TC">TC</option><option value="HK">HK</option><option value="JP">JP</option><option value="KR">KR</option></select></label><label class="ctl">Face <select id="fc"><option value="">Neodymium</option><option value="UI ">Neodymium UI</option></select></label><label class="ctl">Weight <input type="range" id="wt" min="100" max="900" step="100" value="400"><output id="wtv">400</output></label><label class="ctl">Size <input type="range" id="sz" min="12" max="48" value="22"><output id="szv">22</output></label></div>
+<textarea id="txt" aria-label="Sample text"></textarea>
+<div class="cmp" style="margin-top:16px">
+<div class="panel"><span class="lab" id="lb">Noto Sans CJK SC (base)</span><p id="pb"></p></div>
+<div class="panel acc"><span class="lab" id="ln">Neodymium SC</span><p id="pn"></p></div>
+</div></div></section>
+<section class="band" id="improved"><div class="wrap">
+<h2>What improved</h2>
+<div class="imp"><h3>UI faces with a tighter line</h3><p class="note">The base's 1.448 em line suits documents but makes menus and lists look loose. Each region now has a "Neodymium UI" face with ascent 1050 and descent 270 (1.32 em), measured to clear every ideograph, kana, hangul and Latin letter. The Windows clipping box is unchanged, so nothing is ever cut off. The lines behind the text mark each line's height.</p>
+<div class="pair"><div><span class="lab">Neodymium SC menu</span><div class="menu" style="font-family:'Neodymium SC'"><span>文件</span><span>编辑</span><span>视图</span><span>插入</span><span>格式</span><span>工具</span><span>窗口</span><span>帮助</span></div></div><div class="acc"><span class="lab">Neodymium UI SC menu</span><div class="menu" style="font-family:'Neodymium UI SC'"><span>文件</span><span>编辑</span><span>视图</span><span>插入</span><span>格式</span><span>工具</span><span>窗口</span><span>帮助</span></div></div></div></div>
+<div class="imp"><h3>SC</h3><div class="pair"><div><span class="lab">Neodymium SC, line 1.448 em</span><p class="para" lang="zh-Hans" style="font-family:'Neodymium SC'">设置 › 显示 › 缩放与布局<br>更改文本、应用等项目的大小<br>显示分辨率 1920 × 1080（推荐）<br>夜间模式将在日落时自动开启。</p></div><div class="acc"><span class="lab">Neodymium UI SC, line 1.32 em</span><p class="para" lang="zh-Hans" style="font-family:'Neodymium UI SC'">设置 › 显示 › 缩放与布局<br>更改文本、应用等项目的大小<br>显示分辨率 1920 × 1080（推荐）<br>夜间模式将在日落时自动开启。</p></div></div></div><div class="imp"><h3>TC</h3><div class="pair"><div><span class="lab">Neodymium TC, line 1.448 em</span><p class="para" lang="zh-Hant-TW" style="font-family:'Neodymium TC'">設定 › 顯示 › 縮放與版面配置<br>變更文字、應用程式等項目的大小<br>顯示器解析度 1920 × 1080（建議）<br>夜間模式將在日落時自動開啟。</p></div><div class="acc"><span class="lab">Neodymium UI TC, line 1.32 em</span><p class="para" lang="zh-Hant-TW" style="font-family:'Neodymium UI TC'">設定 › 顯示 › 縮放與版面配置<br>變更文字、應用程式等項目的大小<br>顯示器解析度 1920 × 1080（建議）<br>夜間模式將在日落時自動開啟。</p></div></div></div><div class="imp"><h3>HK</h3><div class="pair"><div><span class="lab">Neodymium HK, line 1.448 em</span><p class="para" lang="zh-Hant-HK" style="font-family:'Neodymium HK'">設定 › 顯示 › 縮放及版面配置<br>佢哋喺度食緊嘢，我哋遲啲先傾。<br>顯示器解像度 1920 × 1080（建議）<br>夜間模式會喺日落時自動開啟。</p></div><div class="acc"><span class="lab">Neodymium UI HK, line 1.32 em</span><p class="para" lang="zh-Hant-HK" style="font-family:'Neodymium UI HK'">設定 › 顯示 › 縮放及版面配置<br>佢哋喺度食緊嘢，我哋遲啲先傾。<br>顯示器解像度 1920 × 1080（建議）<br>夜間模式會喺日落時自動開啟。</p></div></div></div><div class="imp"><h3>JP</h3><div class="pair"><div><span class="lab">Neodymium JP, line 1.448 em</span><p class="para" lang="ja" style="font-family:'Neodymium JP'">設定 › ディスプレイ › 拡大縮小とレイアウト<br>テキスト、アプリ、その他の項目のサイズを変更する<br>ディスプレイの解像度 1920 × 1080（推奨）<br>夜間モードは日没時に自動でオンになります。</p></div><div class="acc"><span class="lab">Neodymium UI JP, line 1.32 em</span><p class="para" lang="ja" style="font-family:'Neodymium UI JP'">設定 › ディスプレイ › 拡大縮小とレイアウト<br>テキスト、アプリ、その他の項目のサイズを変更する<br>ディスプレイの解像度 1920 × 1080（推奨）<br>夜間モードは日没時に自動でオンになります。</p></div></div></div><div class="imp"><h3>KR</h3><div class="pair"><div><span class="lab">Neodymium KR, line 1.448 em</span><p class="para" lang="ko" style="font-family:'Neodymium KR'">설정 › 디스플레이 › 배율 및 레이아웃<br>텍스트, 앱 및 기타 항목의 크기 변경<br>디스플레이 해상도 1920 × 1080 (권장)<br>야간 모드는 일몰 시 자동으로 켜집니다.</p></div><div class="acc"><span class="lab">Neodymium UI KR, line 1.32 em</span><p class="para" lang="ko" style="font-family:'Neodymium UI KR'">설정 › 디스플레이 › 배율 및 레이아웃<br>텍스트, 앱 및 기타 항목의 크기 변경<br>디스플레이 해상도 1920 × 1080 (권장)<br>야간 모드는 일몰 시 자동으로 켜집니다.</p></div></div></div>
+<div class="imp"><h3>Names that say what they are</h3><p class="note">One family per region (Neodymium SC, TC, HK, JP, KR, plus Mono and UI), localised Chinese names renamed too, Light faces grouped with their region, and the outline table's own names changed to match for PDF tools. Collections share one copy of the outlines, so the 5 UI faces added only about 8 KB to each file.</p></div>
+</div></section>
+<section class="band alt" id="styles"><div class="wrap">
+<h2>Styles</h2>
+<p class="note">Static collections hold Light, Regular and Bold; the variable collection holds every weight from 100 to 900. Mono faces come in Regular and Bold.</p>
+<div id="wts"></div>
+<h3 style="margin-top:28px">Regional forms</h3>
+<p class="note">The same code points, written the way each region writes them.</p>
+<div class="frow"><span class="lab">SC</span><span lang="zh-Hans" style="font-family:'Neodymium SC'">直骨角写遍次今令关门化誤起冷糸説</span></div><div class="frow"><span class="lab">TC</span><span lang="zh-Hant-TW" style="font-family:'Neodymium TC'">直骨角写遍次今令关门化誤起冷糸説</span></div><div class="frow"><span class="lab">HK</span><span lang="zh-Hant-HK" style="font-family:'Neodymium HK'">直骨角写遍次今令关门化誤起冷糸説</span></div><div class="frow"><span class="lab">JP</span><span lang="ja" style="font-family:'Neodymium JP'">直骨角写遍次今令关门化誤起冷糸説</span></div><div class="frow"><span class="lab">KR</span><span lang="ko" style="font-family:'Neodymium KR'">直骨角写遍次今令关门化誤起冷糸説</span></div>
+</div></section>
+<section class="band" id="sizes"><div class="wrap">
+<h2>Sizes</h2>
+<div id="wf"></div>
+</div></section>
+<section class="band alt" id="glyphs"><div class="wrap">
+<h2>Characters</h2>
+<p class="note">A sample from each block, in the region you pick. Hover or tap one to see it large.</p>
+<div class="tabs" role="group" aria-label="Block" id="gt"></div>
+<div class="tabs" role="group" aria-label="Region" id="gr"></div>
+<div id="zoom"><b id="zg" style="font-weight:400">永</b><span id="zi"></span></div>
+<div class="grid" id="grid"></div>
+</div></section>
+<section class="band" id="notes"><div class="wrap">
+<h2>Compatibility and rough edges</h2>
+<ul class="rough">
+<li>Not metric-compatible with the Windows fonts it replaces. Ideographs, kana and hangul are 1 em wide in all of them, so CJK text keeps its width; Latin letters and line spacing differ.</li>
+<li>The UI faces' tighter line shows in browsers, DirectWrite and FreeType. GDI apps keep the 1.448 em line, because the Windows clipping box is left as it was.</li>
+<li>Latin coverage is thin, as in the base: 30 of 128 Latin Extended-A letters and no accented Greek, so Polish, Czech, Turkish or Greek falls back to Selenium UI or Indium. Vietnamese is complete.</li>
+<li>All faces in a collection share one outline table, so its internal name is NeodymiumJP for every face, as in the base (fontbakery flags this on the base too). Giving each face its own would add about 16 MB per face.</li>
+<li>No Mono faces in Light or in the variable collection; the base has none.</li>
+<li>About 58 MB for the three static collections; install only Regular and Bold if space matters.</li>
+</ul>
+</div></section>
+<footer class="band"><div class="wrap">Neodymium 1.000 · Impossible OS fonts · folder <code>neodymium/</code>, download <code>Neodymium-1.000.zip</code> · © 2014-2021 Adobe, modifications © 2026 Rizonetech / Impossible OS · SIL Open Font License 1.1 · web fonts on this page are subsets · UI type Hanken Grotesk (OFL).</div></footer>
+<script>
+{
+const R=["SC", "TC", "HK", "JP", "KR"],LANG={"SC": "zh-Hans", "TC": "zh-Hant-TW", "HK": "zh-Hant-HK", "JP": "ja", "KR": "ko"},SAMPLE={"SC": "设置 › 显示 › 缩放与布局\n更改文本、应用等项目的大小\n显示分辨率 1920 × 1080（推荐）\n夜间模式将在日落时自动开启。", "TC": "設定 › 顯示 › 縮放與版面配置\n變更文字、應用程式等項目的大小\n顯示器解析度 1920 × 1080（建議）\n夜間模式將在日落時自動開啟。", "HK": "設定 › 顯示 › 縮放及版面配置\n佢哋喺度食緊嘢，我哋遲啲先傾。\n顯示器解像度 1920 × 1080（建議）\n夜間模式會喺日落時自動開啟。", "JP": "設定 › ディスプレイ › 拡大縮小とレイアウト\nテキスト、アプリ、その他の項目のサイズを変更する\nディスプレイの解像度 1920 × 1080（推奨）\n夜間モードは日没時に自動でオンになります。", "KR": "설정 › 디스플레이 › 배율 및 레이아웃\n텍스트, 앱 및 기타 항목의 크기 변경\n디스플레이 해상도 1920 × 1080 (권장)\n야간 모드는 일몰 시 자동으로 켜집니다."},CH={"Kana": "ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ", "Hangul (every 27th)": "가갛갶걑걬겇겢경곘곳괎괩굄굟굺궕궰귋귦긁긜긷깒깭꺈꺣꺾껙껴꼏꼪꽅꽠꽻꾖꾱꿌꿧뀂뀝뀸끓끮낉낤낿냚냵널넫녆녡논놗놲뇍뇨눃눞눹뉔뉯늊능닀닛닶댑댬덇덢덽뎘뎳돎돩됄됟됺둕둰뒋뒦듁드듷딒딭땈땣땾떙떴뗏뗪똅똠똻뙖뙱뚌뚧뛂뛝뛸뜓뜮띉띤띿랚략럐럫렆렡렼롗롲뢍뢨룃룞룹뤔뤯륊륥릀릛릶맑맬먇먢먽멘멳몎목뫄뫟뫺묕묰뭋뭦뮁뮜뮷믒믭밈밣밾뱙뱴벏벪볅볠볻봖봱뵌뵧붂붝붸뷓뷮븉븤븿빚빵뺐뺫뻆뻡뻼뼗뼲뽍뽨뾃뾞뾹뿔뿯쀊쀥쁀쁛쁶삑사샇샢샽섘섳셎셩솄솟솺쇕쇰숋숦쉁쉜쉷슒슭싈싣싾쌙쌴썏썪쎅쎠쎻쏖쏱쐌쐧쑂쑝쑸쒓쒮쓉쓤쓿씚씵앐앫얆얡얼엗엲옍온왃왞왹요욯웊웥윀윛윶응읬잇잢잽쟘쟳젎젩졄졟졺좕좰죋죦줁줜줷쥒쥭즈즣즾짙짴쨏쨪쩅쩠쩻쪖쪱쫌쫧쬂쬝쬸쭓쭮쮉쮤쮿쯚쯵찐찫챆챡챼첗첲쳍쳨촃촞촹쵔쵯춊춥췀췛췶츑츬칇칢칽캘캳컎컩켄켟켺콕콰쾋쾦쿁쿜쿷퀒퀭큈큣큾킙킴탏탪턅턠턻텖텱톌톧퇂퇝퇸툓툮퉉퉤퉿튚튵틐틫팆팡팼퍗퍲펍펨폃폞폹퐔퐯푊푥풀풛풶퓑퓬픇픢픽하핳햎햩헄헟헺형혰홋홦횁횜횷훒훭휈휣휾흙흴힏", "Ideographs (every 37th)": "一严乊乯五亹仞伃伨位佲侗侼信倆倫偐偵傚傿僤儉儮兓典冝凂凧刌刱剖剻加勅勪匏匴卙卾厣又叭吒吷呜咁咦哋哰唕唺啟善喩嗎嗳嘘嘽噢嚇嚬囑囶圛址坥垊垯埔培堞塃塨墍墲壗壼夡奆奫妐妵姚姿娤婉婮媓媸嫝嬂嬧孌孱宖宻寠尅尪屏屴岙岾峣崈崭嵒嵷嶜巁左帋帰幕幺废廄廩弎弳彘彽徢忇忬怑怶恛悀悥惊惯愔愹慞憃憨懍懲戗戼扡抆披拐拵挚挿捤掉掮揓揸搝摂摧撌撱擖擻攠故敪斏斴旙旾昣晈晭暒暷曜朁朦杋杰枕枺柟栄栩桎桳梘梽棢椇椬楑楶榛槀槥樊樯橔橹檞櫃櫨欍欲歗歼殡毆毫氐氵汚汿沤泉泮洓洸浝涂涧淌深渖渻湠溅溪滏滴漙漾潣澈澭濒濷瀜灁灦炋炰烕烺焟煄煩熎熳燘燽爢片牬犑状狛猀猥獊獯玔玹珞球琨瑍瑲璗璼瓡甆甫畐畵疚疿痤瘉瘮癓癸皝盂盧県眱睖睻瞠矅矪砏破硙硾碣磈磭礒礷祜禁禦秋称稕稺穟窄窩竎竳笘笽筢箇箬篑篶簛籀籥粊粯糔糹紞絃絨綍網緗緼縡繆繫纐纵绚绿缤罉置羓羸翝耂耧职聱肖肻胠脅脪腏腴膙膾臣興舭艒艷芜苁苦茋茰荕荺莟菄菩萎萳葘葽蒢蓇蓬蔑蔶蕛薀薥藊藯蘔蘹虞蚃蚨蛍蛲蜗蜼蝡螆螫蟐蟵蠚蠿衤袉袮裓裸褝襂襧覌覱觖觻訠詅詪誏誴諙諾謣譈譭讒讷诜谁谦豋豰貕貺賟贄贩赎赳趘趽跢踇踬蹑蹶躛軀軥輊輯轔轹辞迃迨逍進遗遼邡郆郫鄐鄵酚酿醤釉釮鈓鈸鉝銂銧鋌鋱錖錻鍠鎅鎪鏏鏴鐙鐾鑣针钭铒铷锜镁镦開閰闕闺队附险階隳雘雽霢靇靬鞑鞶韛頀頥顊顯颔颹飞餃館饍饲馗馼駡騆騫驐驵骚骿髤鬉鬮魓魸鮝鯂鯧鰌鰱鱖鱻鲠鳅鳪鴏鴴鵙鵾鶣鷈鷭鸒鸷鹜麁麦黋黰鼕鼺齟龄", "Punctuation and fullwidth": "、。〃〄々〆〇〈〉《》「」『』【】〒〓〔〕〖〗〘〙〚〛〜〝〞〟！＂＃＄％＆＇（）＊＋，－．／０１２３４５６７８９：；＜＝＞？＠ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ［＼］＾＿｀ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ｛｜｝～", "Latin and Vietnamese": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖØÙÚÛÜàáâãäåæçèéêëìíîïñòóôõöøùúûüÿĀāĂăĐđŨũƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặ"},BASE={SC:'Noto Sans CJK SC',TC:'Noto Sans CJK TC',HK:'Noto Sans CJK HK',JP:'Noto Sans CJK JP',KR:'Noto Sans CJK KR'};
+const $=id=>document.getElementById(id);
+const rg=$('rg'),fc=$('fc'),wt=$('wt'),sz=$('sz'),txt=$('txt'),pb=$('pb'),pn=$('pn');
+let last=null;
+const upd=()=>{const r=rg.value;if(last!==r){if(!last||txt.value===SAMPLE[last])txt.value=SAMPLE[r];last=r}
+for(const [p,fam] of [[pb,'Base '+r],[pn,'Neodymium '+fc.value+r]]){p.textContent=txt.value;p.lang=LANG[r];p.style.fontFamily=`'${fam}'`;p.style.fontWeight=wt.value;p.style.fontSize=sz.value+'px'}
+$('lb').textContent=BASE[r]+' (base)';$('ln').textContent='Neodymium '+fc.value+r;$('wtv').textContent=wt.value;$('szv').textContent=sz.value};
+for(const e of [rg,fc,wt,sz,txt])e.addEventListener('input',upd);upd();
+const W={100:'Thin',300:'Light',350:'DemiLight',400:'Regular',500:'Medium',700:'Bold',900:'Black'};
+$('wts').innerHTML=Object.entries(W).map(([w,n])=>`<p class="wrow" lang="zh-Hans" style="font-family:'Neodymium SC';font-weight:${w};font-size:32px"><span>${n} ${w}</span>永和九年 字体 Neodymium</p>`).join('');
+$('wf').innerHTML=[10,12,14,16,20,28,40,64].map(s=>`<p class="size" lang="ja" style="font-family:'Neodymium UI JP';font-size:${s}px"><span>${s} px</span>ファイル 編集 表示 · 永和九年 · Settings</p>`).join('');
+const gt=$('gt'),gr=$('gr'),grid=$('grid'),zg=$('zg'),zi=$('zi');let cb=Object.keys(CH)[0],cr='SC';
+gt.innerHTML=Object.keys(CH).map(k=>`<button data-k="${k}">${k}</button>`).join('');
+gr.innerHTML=R.map(r=>`<button data-r="${r}">${r}</button>`).join('');
+const draw=()=>{const f=`'Neodymium ${cr}'`;grid.style.fontFamily=f;zg.style.fontFamily=f;grid.lang=LANG[cr];zg.lang=LANG[cr];grid.innerHTML=[...CH[cb]].map(c=>`<span>${c}</span>`).join('');
+for(const b of gt.children)b.setAttribute('aria-pressed',b.dataset.k===cb);for(const b of gr.children)b.setAttribute('aria-pressed',b.dataset.r===cr)};
+gt.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cb=b.dataset.k;draw()}});
+gr.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cr=b.dataset.r;draw()}});
+const show=e=>{const s=e.target.closest('#grid span');if(s){zg.textContent=s.textContent;zi.textContent='U+'+s.textContent.codePointAt(0).toString(16).toUpperCase()}};
+grid.addEventListener('mouseover',show);grid.addEventListener('click',show);draw();zi.textContent='U+6C38';
+}
+</script>
+</body></html>

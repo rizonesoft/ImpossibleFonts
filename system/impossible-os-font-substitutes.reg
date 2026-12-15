@@ -1,0 +1,102 @@
+Windows Registry Editor Version 5.00
+
+; Impossible OS fonts 2.000: FontSubstitutes entries for 34 families (15 December 2026).
+; IMPORTANT: Windows applies a substitute even when the original font is installed.
+; Import this file only on a system (such as Impossible OS) where the fonts named on the left are NOT
+; installed. On a stock Windows PC, delete the lines for fonts that are present before importing.
+; Width matches (the same line breaks): Argon, Titanium, Cobalt Mono, Carbon, Calcium, Germanium,
+; Vanadium (for Verdana), Selenium UI, Nickel Mono, Argon Narrow, Platinum (for Palatino Linotype),
+; Thallium, Terbium, Lutetium Mono, Iridium, Barium, Boron and Cerium. The others reflow text a little;
+; see each family's docs/README.md. Symbol fonts (Tungsten Dings, Rhodium Web, Sulfur Symbol, Iodine)
+; keep each symbol at the code point the original uses.
+; Two more entries are in their own optional files, because they need care:
+;   optional-marlett-molybdenum.reg  Windows draws window frames with Marlett; use only where Marlett is absent.
+;   optional-terminal-bismuth.reg    swaps "Terminal" from Tellurium Mono (outline) to the Bismuth bitmap font.
+; Install the fonts first, then import this file and sign out and back in.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Arial"="Argon"
+"Times New Roman"="Titanium"
+"Courier New"="Cobalt Mono"
+"Terminal"="Tellurium Mono"
+"Calibri"="Carbon"
+"Cambria"="Calcium"
+"Georgia"="Germanium"
+"Verdana"="Vanadium"
+"Segoe UI"="Selenium UI"
+"Inter"="Indium"
+"Consolas"="Nickel Mono"
+"Arial Narrow"="Argon Narrow"
+"Palatino Linotype"="Platinum"
+"Palatino"="Platinum"
+"Book Antiqua"="Platinum"
+"Garamond"="Gold"
+"Century Gothic"="Cesium"
+"Comic Sans MS"="Copper"
+"Comic Sans"="Copper"
+"Cambria Math"="Manganese Math"
+"Segoe Fluent Icons"="Iodine"
+"Segoe MDL2 Assets"="Iodine"
+"Segoe UI Emoji"="Neon"
+"Microsoft YaHei"="Neodymium SC"
+"Microsoft YaHei UI"="Neodymium UI SC"
+"DengXian"="Neodymium SC"
+"Microsoft JhengHei"="Neodymium TC"
+"Microsoft JhengHei UI"="Neodymium UI TC"
+"Meiryo"="Neodymium JP"
+"Meiryo UI"="Neodymium UI JP"
+"Yu Gothic"="Neodymium JP"
+"Yu Gothic UI"="Neodymium UI JP"
+"Malgun Gothic"="Neodymium KR"
+"MS Gothic"="Neodymium Mono JP"
+"NSimSun"="Neodymium Mono SC"
+"MingLiU"="Neodymium Mono TC"
+"MingLiU_HKSCS"="Neodymium Mono HK"
+"GulimChe"="Neodymium Mono KR"
+"Wingdings"="Tungsten Dings"
+"Wingdings 2"="Tungsten Dings 2"
+"Wingdings 3"="Tungsten Dings 3"
+"Webdings"="Rhodium Web"
+"Symbol"="Sulfur Symbol"
+"Tahoma"="Thallium"
+"Trebuchet MS"="Terbium"
+"Lucida Console"="Lutetium Mono"
+"Impact"="Iridium"
+"Franklin Gothic Medium"="Francium Medium"
+"Franklin Gothic Demi"="Francium Demi"
+"Franklin Gothic Heavy"="Francium Heavy"
+"Franklin Gothic Medium Cond"="Francium Medium Cond"
+"Franklin Gothic Demi Cond"="Francium Demi Cond"
+"Bahnschrift"="Barium"
+"Bahnschrift Light"="Barium Light"
+"Bahnschrift SemiLight"="Barium SemiLight"
+"Bahnschrift SemiBold"="Barium SemiBold"
+"Bahnschrift SemiCondensed"="Barium SemiCondensed"
+"Bahnschrift Light SemiCondensed"="Barium Light SemiCondensed"
+"Bahnschrift SemiLight SemiCondensed"="Barium SemiLight SemiCondensed"
+"Bahnschrift SemiBold SemiCondensed"="Barium SemiBold SemiCondensed"
+"Bahnschrift Condensed"="Barium Condensed"
+"Bahnschrift Light Condensed"="Barium Light Condensed"
+"Bahnschrift SemiLight Condensed"="Barium SemiLight Condensed"
+"Bahnschrift SemiBold Condensed"="Barium SemiBold Condensed"
+"Arial Rounded MT Bold"="Argon Rounded Bold"
+"Bookman Old Style"="Boron"
+"Century Schoolbook"="Cerium"
+"Sitka Small"="Silicon Small"
+"Sitka Text"="Silicon Text"
+"Sitka Subheading"="Silicon Subheading"
+"Sitka Heading"="Silicon Heading"
+"Sitka Display"="Silicon Display"
+"Sitka Banner"="Silicon Banner"
+"Sitka Small Semibold"="Silicon Small Semibold"
+"Sitka Text Semibold"="Silicon Text Semibold"
+"Sitka Subheading Semibold"="Silicon Subheading Semibold"
+"Sitka Heading Semibold"="Silicon Heading Semibold"
+"Sitka Display Semibold"="Silicon Display Semibold"
+"Sitka Banner Semibold"="Silicon Banner Semibold"
+
+; Optional: offer Tellurium Mono in the classic console (conhost) font list.
+; Check which names already exist under this key first and use the next free name of zeros
+; (for example "000" or "0000"), then remove the semicolons from the two lines below.
+;[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Console\TrueTypeFont]
+;"000"="Tellurium Mono"

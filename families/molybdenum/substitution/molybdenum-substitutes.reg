@@ -1,0 +1,7 @@
+Windows Registry Editor Version 5.00
+
+; Impossible OS: Molybdenum answers for Marlett.
+; Windows applies a substitute even when the original is installed, so use this only where Marlett is not.
+; Windows draws its own window frames with Marlett, so never add this on a Windows system that has Marlett.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Marlett"="Molybdenum"

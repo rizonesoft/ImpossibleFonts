@@ -1,0 +1,81 @@
+== Vanadium-Regular against Verdana VERDANA widths ==
+Vanadium-Regular.ttf
+  width matches reference: 886
+  combining mark kept zero width: 7
+  reference characters not in font: 7
+  hinting program changed: 1
+  outline identical: 5071
+  outline moved sideways only: 1130
+  outline exceptions: 5
+  unattached marks (no anchor; sit at the end of the advance): 4968
+    of which moved with the right side bearing: 3825
+  mark placements checked: 1324
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1217
+    kerned pairs exact: 1217
+  outline exceptions: H22073 H18543 H18551 H18533 uniFFFD
+
+== Vanadium-Bold against Verdana VERDANAB widths ==
+Vanadium-Bold.ttf
+  width matches reference: 886
+  combining mark kept zero width: 7
+  reference characters not in font: 7
+  outline identical: 4906
+  outline moved sideways only: 1237
+  outline exceptions: 6
+  unattached marks (no anchor; sit at the end of the advance): 5072
+    of which moved with the right side bearing: 4212
+  mark placements checked: 1220
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 721
+    kerned pairs exact: 721
+  outline exceptions: H22073 uni25A3 H18543 H18551 H18533 uniFFFD
+
+== Vanadium-Oblique against Verdana VERDANAI widths ==
+Vanadium-Oblique.ttf
+  width matches reference: 886
+  combining mark kept zero width: 7
+  reference characters not in font: 7
+  outline identical: 4280
+  outline moved sideways only: 1165
+  outline exceptions: 5
+  unattached marks (no anchor; sit at the end of the advance): 5067
+    of which moved with the right side bearing: 4260
+  mark placements checked: 1225
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 473
+    kerned pairs exact: 473
+  outline exceptions: H22073 uni25A3 H18543 H18551 H18533
+
+== Vanadium-BoldOblique against Verdana VERDANAZ widths ==
+Vanadium-BoldOblique.ttf
+  width matches reference: 886
+  combining mark kept zero width: 7
+  reference characters not in font: 7
+  outline identical: 4306
+  outline moved sideways only: 1255
+  outline exceptions: 5
+  unattached marks (no anchor; sit at the end of the advance): 5088
+    of which moved with the right side bearing: 4328
+  mark placements checked: 1204
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 788
+    kerned pairs exact: 788
+  outline exceptions: H22073 uni25A3 H18543 H18551 H18533
+
+== Vanadium-ExtraLight against Verdana VERDANA widths ==
+Vanadium-ExtraLight.ttf
+  width matches reference: 787
+  combining mark kept zero width: 6
+  reference characters not in font: 107
+  outline identical: 1787
+  outline moved sideways only: 971
+  outline exceptions: 4
+  unattached marks (no anchor; sit at the end of the advance): 4951
+    of which moved with the right side bearing: 3866
+  mark placements checked: 921
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1378
+    kerned pairs exact: 1378
+  outline exceptions: uniFFFD uni25A1 uni25AA uni25AB
+

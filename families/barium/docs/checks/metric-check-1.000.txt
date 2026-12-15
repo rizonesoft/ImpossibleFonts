@@ -1,0 +1,75 @@
+Barium-Light.ttf
+  advance width matches the reference style: 482
+  reference characters not in this font: 414
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Barium-SemiLight.ttf
+  advance width matches the reference style: 482
+  reference characters not in this font: 414
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Barium-Regular.ttf
+  advance width matches the reference style: 482
+  reference characters not in this font: 414
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Barium-SemiBold.ttf
+  advance width matches the reference style: 482
+  reference characters not in this font: 414
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Barium-Bold.ttf
+  advance width matches the reference style: 482
+  reference characters not in this font: 414
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Barium-LightSemiCondensed.ttf
+  advance width matches the reference style: 482
+  reference characters not in this font: 414
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Barium-SemiLightSemiCondensed.ttf
+  advance width matches the reference style: 482
+  reference characters not in this font: 414
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Barium-SemiCondensed.ttf
+  advance width matches the reference style: 482
+  reference characters not in this font: 414
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Barium-SemiBoldSemiCondensed.ttf
+  advance width matches the reference style: 482
+  reference characters not in this font: 414
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Barium-BoldSemiCondensed.ttf
+  advance width matches the reference style: 482
+  reference characters not in this font: 414
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Barium-LightCondensed.ttf
+  advance width matches the reference style: 482
+  reference characters not in this font: 414
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Barium-SemiLightCondensed.ttf
+  advance width matches the reference style: 482
+  reference characters not in this font: 414
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Barium-Condensed.ttf
+  advance width matches the reference style: 482
+  reference characters not in this font: 414
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Barium-SemiBoldCondensed.ttf
+  advance width matches the reference style: 482
+  reference characters not in this font: 414
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes
+Barium-BoldCondensed.ttf
+  advance width matches the reference style: 482
+  reference characters not in this font: 414
+  width differs (by design, see README): 0
+  line spacing (hhea, typo, win) matches: yes

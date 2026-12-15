@@ -1,0 +1,73 @@
+Cerium 1.000 build, 2026-12-15, from TeX Gyre Schola 2.005
+
+Cerium Regular
+  new GDEF table: 21 combining marks filed as marks, 19 ligatures as ligatures
+  added 108 glyphs from the font's own parts: minute second tonos uni03AC uni03AD uni03AE uni03AF uni03CC uni03CD uni03CE uni03CA uni03CB uni03AA uni03AB dieresistonos uni0390 uni03B0 uni0386 uni0388 uni0389 uni038A uni038C uni038E uni038F uni037E uni0387 uni0374 kgreenlandic napostrophe Tbar tbar uni02B9 uni02BA uni02C9 zero.superior four.superior five.superior six.superior seven.superior eight.superior nine.superior zero.inferior one.inferior two.inferior three.inferior four.inferior five.inferior six.inferior seven.inferior eight.inferior nine.inferior plus.superior plus.inferior minus.superior minus.inferior equal.superior equal.inferior parenleft.superior parenleft.inferior parenright.superior parenright.inferior n.mod a.mod b.mod d.mod e.mod g.mod k.mod m.mod o.mod p.mod t.mod u.mod v.mod uni2153 uni2154 uni2155 uni2156 uni2157 uni2158 uni2159 uni215A uni215B uni215C uni215D uni215E uni215F c.superior o.lowered careof exclamdbl twodotenleader overline quotereversed rupee franc uni2015 underscoredbl peseta uni2206 uni220F uni2215 uni2219 equivalence revlogicalnot arrowboth arrowupdn arrowupdnbse
+  widths from CENSCBK: 481 glyphs for Century Schoolbook's characters, 477 targeted, 2 follow their base or source glyph, 90 widths changed
+  77 WGL4 shapes drawn new at Century Schoolbook's widths: orthogonal intersection integral house integraltp integralbt uni2500 uni2502 uni250C uni2510 uni2514 uni2518 uni251C uni2524 uni252C uni2534 uni253C uni2550 uni2551 uni2552 uni2553 uni2554 uni2555 uni2556 uni2557 uni2558 uni2559 uni255A uni255B uni255C uni255D uni255E uni255F uni2560 uni2561 uni2562 uni2563 uni2564 uni2565 uni2566 uni2567 uni2568 uni2569 uni256A uni256B uni256C upblock dnblock block lfblock rtblock ltshade shade dkshade filledbox H22073 H18543 H18551 filledrect triagup triagrt triagdn triaglf circle H18533 invbullet invcircle smileface invsmileface sun female male spade club heart diamond musicalnotedbl
+  glyphs left at their own width (zero-width marks and the letters below): uni03AC, alpha, xi, tau
+  zero-width combining marks now filed as marks in GDEF: none
+  nested components flattened: uni0390, uni03B0
+  keep their own width (the reference width would make them run into their neighbours): alpha, tau, uni03AC, xi
+  dashes shortened to fit: uni2015
+  scaled symbols: careof, estimated, peseta
+  side bearings now tighter than before by more than 30 units (2048 upm): napostrophe 1628->1500, uni0388 1866->1614, uni0389 2093->1878, uni038A 1202->1026, uni038C 1890->1640, uni038E 1845->1722, uni038F 1915->1714, Xi 1573->1532, Sigma 1389->1251, beta 1188->1053, omega 1518->1296, uni03CE 1518->1296, uni2015 2048->1536, peseta 3060->2638, estimated 1642->1229, uni266A 1366->1024
+  component offsets moved: 32, hmtx changed: 90, outlines moved: 67
+  kerning: pairs adjusted: 68
+  line metrics: hhea [2019, -443, 0], typo [1516, -399, 276], win [2019, 442], USE_TYPO_METRICS off
+  .notdef drawn as an empty box (TeX Gyre's is blank)
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Cerium Italic
+  new GDEF table: 21 combining marks filed as marks, 19 ligatures as ligatures
+  added 108 glyphs from the font's own parts: minute second tonos uni03AC uni03AD uni03AE uni03AF uni03CC uni03CD uni03CE uni03CA uni03CB uni03AA uni03AB dieresistonos uni0390 uni03B0 uni0386 uni0388 uni0389 uni038A uni038C uni038E uni038F uni037E uni0387 uni0374 kgreenlandic napostrophe Tbar tbar uni02B9 uni02BA uni02C9 zero.superior four.superior five.superior six.superior seven.superior eight.superior nine.superior zero.inferior one.inferior two.inferior three.inferior four.inferior five.inferior six.inferior seven.inferior eight.inferior nine.inferior plus.superior plus.inferior minus.superior minus.inferior equal.superior equal.inferior parenleft.superior parenleft.inferior parenright.superior parenright.inferior n.mod a.mod b.mod d.mod e.mod g.mod k.mod m.mod o.mod p.mod t.mod u.mod v.mod uni2153 uni2154 uni2155 uni2156 uni2157 uni2158 uni2159 uni215A uni215B uni215C uni215D uni215E uni215F c.superior o.lowered careof exclamdbl twodotenleader overline quotereversed rupee franc uni2015 underscoredbl peseta uni2206 uni220F uni2215 uni2219 equivalence revlogicalnot arrowboth arrowupdn arrowupdnbse
+  widths from SCHLBKI: 481 glyphs for Century Schoolbook's characters, 470 targeted, 2 follow their base or source glyph, 81 widths changed
+  77 WGL4 shapes drawn new at Century Schoolbook's widths: orthogonal intersection integral house integraltp integralbt uni2500 uni2502 uni250C uni2510 uni2514 uni2518 uni251C uni2524 uni252C uni2534 uni253C uni2550 uni2551 uni2552 uni2553 uni2554 uni2555 uni2556 uni2557 uni2558 uni2559 uni255A uni255B uni255C uni255D uni255E uni255F uni2560 uni2561 uni2562 uni2563 uni2564 uni2565 uni2566 uni2567 uni2568 uni2569 uni256A uni256B uni256C upblock dnblock block lfblock rtblock ltshade shade dkshade filledbox H22073 H18543 H18551 filledrect triagup triagrt triagdn triaglf circle H18533 invbullet invcircle smileface invsmileface sun female male spade club heart diamond musicalnotedbl
+  glyphs left at their own width (zero-width marks and the letters below): Xi, uni03AC, alpha, gamma, zeta, mu.greek, xi, pi, rho, sigma, tau
+  zero-width combining marks now filed as marks in GDEF: none
+  nested components flattened: uni0390, uni03B0
+  keep their own width (the reference width would make them run into their neighbours): Xi, alpha, gamma, mu.greek, pi, rho, sigma, tau, uni03AC, xi, zeta
+  dashes shortened to fit: uni2015
+  scaled symbols: estimated, numero, peseta, second, uni02BA, uni220F
+  side bearings now tighter than before by more than 30 units (2048 upm): uni00B5 1251->1180, uni038C 1819->1700, uni03B0 1174->1014, nu 1130->922, uni03C2 977->875, upsilon 1174->1014, phi 1415->1348, omega 1524->1427, uni03CB 1174->1014, uni03CD 1174->1014, uni03CE 1524->1427, uni2015 2048->1536, second 1180->819, exclamdbl 1303->1188, peseta 2945->2587, numero 2329->2122, estimated 1642->1229, approxequal 1241->1124, uni02BA 1180->819
+  component offsets moved: 34, hmtx changed: 81, outlines moved: 60
+  kerning: pairs adjusted: 63
+  line metrics: hhea [2019, -443, 0], typo [1515, -400, 276], win [1985, 441], USE_TYPO_METRICS off
+  .notdef drawn as an empty box (TeX Gyre's is blank)
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Cerium Bold
+  new GDEF table: 21 combining marks filed as marks, 19 ligatures as ligatures
+  added 108 glyphs from the font's own parts: minute second tonos uni03AC uni03AD uni03AE uni03AF uni03CC uni03CD uni03CE uni03CA uni03CB uni03AA uni03AB dieresistonos uni0390 uni03B0 uni0386 uni0388 uni0389 uni038A uni038C uni038E uni038F uni037E uni0387 uni0374 kgreenlandic napostrophe Tbar tbar uni02B9 uni02BA uni02C9 zero.superior four.superior five.superior six.superior seven.superior eight.superior nine.superior zero.inferior one.inferior two.inferior three.inferior four.inferior five.inferior six.inferior seven.inferior eight.inferior nine.inferior plus.superior plus.inferior minus.superior minus.inferior equal.superior equal.inferior parenleft.superior parenleft.inferior parenright.superior parenright.inferior n.mod a.mod b.mod d.mod e.mod g.mod k.mod m.mod o.mod p.mod t.mod u.mod v.mod uni2153 uni2154 uni2155 uni2156 uni2157 uni2158 uni2159 uni215A uni215B uni215C uni215D uni215E uni215F c.superior o.lowered careof exclamdbl twodotenleader overline quotereversed rupee franc uni2015 underscoredbl peseta uni2206 uni220F uni2215 uni2219 equivalence revlogicalnot arrowboth arrowupdn arrowupdnbse
+  widths from SCHLBKB: 481 glyphs for Century Schoolbook's characters, 474 targeted, 2 follow their base or source glyph, 88 widths changed
+  77 WGL4 shapes drawn new at Century Schoolbook's widths: orthogonal intersection integral house integraltp integralbt uni2500 uni2502 uni250C uni2510 uni2514 uni2518 uni251C uni2524 uni252C uni2534 uni253C uni2550 uni2551 uni2552 uni2553 uni2554 uni2555 uni2556 uni2557 uni2558 uni2559 uni255A uni255B uni255C uni255D uni255E uni255F uni2560 uni2561 uni2562 uni2563 uni2564 uni2565 uni2566 uni2567 uni2568 uni2569 uni256A uni256B uni256C upblock dnblock block lfblock rtblock ltshade shade dkshade filledbox H22073 H18543 H18551 filledrect triagup triagrt triagdn triaglf circle H18533 invbullet invcircle smileface invsmileface sun female male spade club heart diamond musicalnotedbl
+  glyphs left at their own width (zero-width marks and the letters below): uni00B5, Sigma, uni03AC, alpha, xi, tau, l.script
+  zero-width combining marks now filed as marks in GDEF: none
+  nested components flattened: uni0390, uni03B0
+  keep their own width (the reference width would make them run into their neighbours): Sigma, alpha, l.script, tau, uni00B5, uni03AC, xi
+  dashes shortened to fit: uni2015
+  scaled symbols: estimated, numero, peseta, second, uni02BA, uni2206
+  side bearings now tighter than before by more than 30 units (2048 upm): uni0388 2011->1735, uni0389 2230->1925, uni038A 1341->1085, uni038C 2062->1706, uni038E 1915->1739, uni038F 2105->1737, uni0390 942->823, Delta 1565->1415, beta 1374->1245, lambda 1454->1272, uni03CA 942->823, uni2015 2048->1536, second 1018->682, peseta 3400->2920, numero 2540->2265, ohm 1706->1573, estimated 1659->1229, uni2191 1399->1024, uni2193 1399->1024, arrowupdn 1399->1024, arrowupdnbse 1399->1024, uni2206 1565->1253, uni220F 1782->1685, uni266A 1411->1024, uni02BA 1018->682
+  component offsets moved: 33, hmtx changed: 93, outlines moved: 66
+  kerning: pairs adjusted: 134
+  line metrics: hhea [2019, -443, 0], typo [1517, -400, 274], win [1978, 441], USE_TYPO_METRICS off
+  .notdef drawn as an empty box (TeX Gyre's is blank)
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Cerium Bold Italic
+  new GDEF table: 21 combining marks filed as marks, 19 ligatures as ligatures
+  added 108 glyphs from the font's own parts: minute second tonos uni03AC uni03AD uni03AE uni03AF uni03CC uni03CD uni03CE uni03CA uni03CB uni03AA uni03AB dieresistonos uni0390 uni03B0 uni0386 uni0388 uni0389 uni038A uni038C uni038E uni038F uni037E uni0387 uni0374 kgreenlandic napostrophe Tbar tbar uni02B9 uni02BA uni02C9 zero.superior four.superior five.superior six.superior seven.superior eight.superior nine.superior zero.inferior one.inferior two.inferior three.inferior four.inferior five.inferior six.inferior seven.inferior eight.inferior nine.inferior plus.superior plus.inferior minus.superior minus.inferior equal.superior equal.inferior parenleft.superior parenleft.inferior parenright.superior parenright.inferior n.mod a.mod b.mod d.mod e.mod g.mod k.mod m.mod o.mod p.mod t.mod u.mod v.mod uni2153 uni2154 uni2155 uni2156 uni2157 uni2158 uni2159 uni215A uni215B uni215C uni215D uni215E uni215F c.superior o.lowered careof exclamdbl twodotenleader overline quotereversed rupee franc uni2015 underscoredbl peseta uni2206 uni220F uni2215 uni2219 equivalence revlogicalnot arrowboth arrowupdn arrowupdnbse
+  widths from SCHLBKBI: 481 glyphs for Century Schoolbook's characters, 465 targeted, 2 follow their base or source glyph, 82 widths changed
+  77 WGL4 shapes drawn new at Century Schoolbook's widths: orthogonal intersection integral house integraltp integralbt uni2500 uni2502 uni250C uni2510 uni2514 uni2518 uni251C uni2524 uni252C uni2534 uni253C uni2550 uni2551 uni2552 uni2553 uni2554 uni2555 uni2556 uni2557 uni2558 uni2559 uni255A uni255B uni255C uni255D uni255E uni255F uni2560 uni2561 uni2562 uni2563 uni2564 uni2565 uni2566 uni2567 uni2568 uni2569 uni256A uni256B uni256C upblock dnblock block lfblock rtblock ltshade shade dkshade filledbox H22073 H18543 H18551 filledrect triagup triagrt triagdn triaglf circle H18533 invbullet invcircle smileface invsmileface sun female male spade club heart diamond musicalnotedbl
+  glyphs left at their own width (zero-width marks and the letters below): uni00B5, Delta, Sigma, uni03AC, alpha, beta, gamma, zeta, mu.greek, xi, pi, rho, sigma, tau, l.script, ohm
+  zero-width combining marks now filed as marks in GDEF: none
+  nested components flattened: uni0390, uni03B0
+  keep their own width (the reference width would make them run into their neighbours): Delta, Sigma, alpha, beta, gamma, l.script, mu.greek, ohm, pi, rho, sigma, tau, uni00B5, uni03AC, xi, zeta
+  dashes shortened to fit: uni2015
+  scaled symbols: estimated, numero, peseta, second, uni02BA, uni2206, uni220F
+  side bearings now tighter than before by more than 30 units (2048 upm): longs 797->725, uni0389 2062->1993, uni038A 1190->1112, uni038C 2013->1765, uni038E 1890->1692, Gamma 1442->1370, Xi 1530->1458, uni03AD 1188->1012, uni03B0 1350->1182, epsilon 1188->1012, nu 1296->1094, uni03C2 1083->942, upsilon 1350->1182, omega 1642->1577, uni03CB 1350->1182, uni03CD 1350->1182, uni03CE 1642->1577, uni2015 2048->1536, second 1346->819, exclamdbl 1303->1236, peseta 3285->2846, numero 2544->2288, estimated 1659->1229, uni2191 1399->1024, uni2193 1399->1024, arrowupdn 1399->1024, arrowupdnbse 1399->1024, uni2206 1565->1253, uni220F 1782->1685, approxequal 1241->1124, uni02BA 1346->819
+  component offsets moved: 33, hmtx changed: 84, outlines moved: 59
+  kerning: pairs adjusted: 144
+  line metrics: hhea [2019, -443, 0], typo [1514, -394, 283], win [2018, 443], USE_TYPO_METRICS off
+  .notdef drawn as an empty box (TeX Gyre's is blank)
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)

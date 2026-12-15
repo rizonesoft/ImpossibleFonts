@@ -1,0 +1,5 @@
+Tungsten Dings 1.000 against Wingdings
+Slots that hold a glyph in Wingdings: 223 (including the space)
+Filled in Tungsten Dings: 223 (including the space)
+Gaps: 0
+Drawn from: Noto Sans Symbols 2 169, Noto Sans Symbols 46, Noto Emoji 4, Noto Sans 1, Noto Sans Math 1, new drawing 1

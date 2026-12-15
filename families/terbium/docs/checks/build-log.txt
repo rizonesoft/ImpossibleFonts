@@ -1,0 +1,199 @@
+Terbium 1.000 build, 2026-12-15
+
+Terbium-Thin (from FiraSans-Thin.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-ThinItalic (from FiraSans-ThinItalic.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-ExtraLight (from FiraSans-ExtraLight.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-ExtraLightItalic (from FiraSans-ExtraLightItalic.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-Light (from FiraSans-Light.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-LightItalic (from FiraSans-LightItalic.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-Regular (from FiraSans-Regular.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-Italic (from FiraSans-Italic.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-Medium (from FiraSans-Medium.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-MediumItalic (from FiraSans-MediumItalic.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-SemiBold (from FiraSans-SemiBold.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-SemiBoldItalic (from FiraSans-SemiBoldItalic.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-Bold (from FiraSans-Bold.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-BoldItalic (from FiraSans-BoldItalic.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-ExtraBold (from FiraSans-ExtraBold.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-ExtraBoldItalic (from FiraSans-ExtraBoldItalic.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-Black (from FiraSans-Black.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-BlackItalic (from FiraSans-BlackItalic.ttf)
+  stage 1 added: Trebuchet coverage 23; improvements 9
+
+Terbium-Thin
+  widths: Trebuchet MS's width changes carried over in proportion (Regular); 613 glyphs targeted, 1190 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, trademark
+  anchors moved: 4618, component offsets moved: 1032, hmtx changed: 1266, outlines moved: 352
+  kerning: class kerning values adjusted: 40406, kerning classes after split: 3964, pairs adjusted: 286
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 16: estimated infinity radical percent at perthousand trademark endash endash.case infinity.case infinity.osf radical.osf percent.osf perthousand.osf radical.tf radical.tosf
+
+Terbium-ThinItalic
+  widths: Trebuchet MS's width changes carried over in proportion (Regular); 613 glyphs targeted, 1169 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, trademark, uni2116
+  anchors moved: 4540, component offsets moved: 988, hmtx changed: 1219, outlines moved: 377
+  kerning: class kerning values adjusted: 42110, kerning classes after split: 4226, pairs adjusted: 234
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 31: scaron estimated infinity radical uni2116 percent at perthousand Euro trademark dcroat germandbls endash uni1EA5 uni1EA9 uni1ED5 ohorn uni1EDB uni1EE3 uni1EDD uni1EDF uni1EE1 endash.case Euro.osf infinity.case infinity.osf radical.osf percent.osf perthousand.osf radical.tf radical.tosf
+
+Terbium-ExtraLight
+  widths: Trebuchet MS's width changes carried over in proportion (Regular); 613 glyphs targeted, 1122 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, trademark
+  anchors moved: 4273, component offsets moved: 997, hmtx changed: 1169, outlines moved: 341
+  kerning: class kerning values adjusted: 46284, kerning classes after split: 4009, pairs adjusted: 514
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 19: estimated infinity radical uni2116 percent at perthousand uni0458 trademark endash questiondown.case endash.case infinity.case infinity.osf radical.osf percent.osf perthousand.osf radical.tf radical.tosf
+
+Terbium-ExtraLightItalic
+  widths: Trebuchet MS's width changes carried over in proportion (Regular); 613 glyphs targeted, 1117 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, trademark, uni2116
+  anchors moved: 4270, component offsets moved: 960, hmtx changed: 1178, outlines moved: 362
+  kerning: class kerning values adjusted: 49837, kerning classes after split: 4346, pairs adjusted: 440
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 41: scaron Scircumflex Scaron estimated infinity S radical uni2116 scircumflex Scommaaccent percent at uni0405 perthousand questiondown Euro trademark uniFB06 dcroat germandbls Sacute Scedilla asterisk endash uni1E60 uni1E62 Sacute.loclPLK uni1EA5 uni1EA9 uni1ED1 uni1ED5 questiondown.case endash.case Euro.osf infinity.case infinity.osf radical.osf percent.osf perthousand.osf radical.tf radical.tosf
+
+Terbium-Light
+  widths: Trebuchet MS's width changes carried over in proportion (Regular); 613 glyphs targeted, 1121 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, trademark
+  anchors moved: 4253, component offsets moved: 994, hmtx changed: 1157, outlines moved: 338
+  kerning: class kerning values adjusted: 47384, kerning classes after split: 4040, pairs adjusted: 514
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 23: tau estimated infinity radical uni2116 percent at perthousand questiondown uni0458 trademark question asterisk endash questiondown.case endash.case infinity.case infinity.osf radical.osf percent.osf perthousand.osf radical.tf radical.tosf
+
+Terbium-LightItalic
+  widths: Trebuchet MS's width changes carried over in proportion (Regular); 613 glyphs targeted, 1115 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, trademark, uni2116
+  anchors moved: 4267, component offsets moved: 965, hmtx changed: 1149, outlines moved: 360
+  kerning: class kerning values adjusted: 49648, kerning classes after split: 4329, pairs adjusted: 401
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 51: scaron s Scircumflex Scaron estimated infinity S dollar radical uni2116 scircumflex Scommaaccent scedilla percent at uni0405 perthousand sacute questiondown uni0455 Euro trademark uniFB06 dcroat germandbls Sacute Scedilla question asterisk scommaaccent endash uni1E60 uni1E62 Sacute.loclPLK uni1EA5 uni1EA9 uni1ED1 uni1ED5 uni1E61 uni1E63 sacute.loclPLK endash.case dollar.osf Euro.osf infinity.case infinity.osf radical.osf percent.osf perthousand.osf radical.tf radical.tosf
+
+Terbium-Regular
+  widths: Trebuchet MS's own widths; 613 glyphs targeted, 1114 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, trademark
+  anchors moved: 4208, component offsets moved: 995, hmtx changed: 1195, outlines moved: 330
+  kerning: class kerning values adjusted: 45266, kerning classes after split: 3986, pairs adjusted: 503
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 41: percent asterisk question at s ordfeminine ordmasculine onequarter threequarters questiondown sacute scircumflex scedilla scaron scommaaccent uni0424 endash perthousand Euro uni2116 trademark estimated oneeighth threeeighths fiveeighths radical infinity uni1ED3 sacute.loclPLK uni1E61 uni1E63 questiondown.case endash.case Euro.osf infinity.case infinity.osf radical.osf percent.osf perthousand.osf radical.tf radical.tosf
+
+Terbium-Italic
+  widths: Trebuchet MS's own widths; 613 glyphs targeted, 1103 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, trademark, uni2116
+  anchors moved: 4203, component offsets moved: 959, hmtx changed: 1144, outlines moved: 347
+  kerning: class kerning values adjusted: 47932, kerning classes after split: 4277, pairs adjusted: 445
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 72: quotedbl dollar percent quotesingle asterisk question at P S s section questiondown germandbls dcroat ohungarumlaut Sacute sacute Scircumflex scircumflex Scedilla scedilla Scaron scaron Scommaaccent scommaaccent Rho uni0405 uni0437 uni0455 endash daggerdbl perthousand uni2032 uni2033 Euro uni20BD uni2116 trademark estimated product radical infinity uni1E54 uni1E56 uni1E60 uni1E62 Sacute.loclPLK uni1EA5 uni1EA9 uni1EAB uni025C uni1ED1 uni1ED5 uni1E61 uni1E63 sacute.loclPLK uni04DF emdash.case endash.case dollar.osf Euro.osf uni20BD.osf infinity.case infinity.osf product.osf radical.osf percent.osf perthousand.osf radical.tf radical.tosf section.osf daggerdbl.osf
+
+Terbium-Medium
+  widths: Trebuchet MS's width changes carried over in proportion (0.67 Regular + 0.33 Bold); 613 glyphs targeted, 1091 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, trademark, uni2116
+  anchors moved: 4098, component offsets moved: 978, hmtx changed: 1163, outlines moved: 325
+  kerning: class kerning values adjusted: 45748, kerning classes after split: 3976, pairs adjusted: 521
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 62: threeeighths scaron s gdotaccent lslash ordfeminine Scircumflex Scaron estimated infinity g onequarter uni0424 S oneeighth paragraph threequarters uni2116 scircumflex emdash Scommaaccent scedilla percent at uni0405 perthousand sacute questiondown gbreve uni0455 Euro trademark ordmasculine gcircumflex fiveeighths Sacute Upsilontonos Scedilla question onehalf asterisk scommaaccent endash gcommaaccent Sacute.loclPLK uni1E60 uni1E62 uni01F5 gcaron uni1ED1 uni1ED3 sacute.loclPLK uni1E61 uni1E63 questiondown.case emdash.case endash.case Euro.osf infinity.case infinity.osf percent.osf perthousand.osf
+
+Terbium-MediumItalic
+  widths: Trebuchet MS's width changes carried over in proportion (0.67 Regular + 0.33 Bold); 613 glyphs targeted, 1097 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, trademark, uni2116
+  anchors moved: 4125, component offsets moved: 968, hmtx changed: 1145, outlines moved: 347
+  kerning: class kerning values adjusted: 48621, kerning classes after split: 4290, pairs adjusted: 466
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 64: threeeighths scaron s gdotaccent Scircumflex Scaron estimated infinity g daggerdbl uni0424 guillemotright S quotedbl uni20A7 uni2116 scircumflex emdash uni2033 Scommaaccent scedilla percent at dagger uni0405 perthousand sacute questiondown gbreve uni0455 trademark ordmasculine germandbls uni2032 gcircumflex fiveeighths Sacute Scedilla question guillemotleft asterisk scommaaccent endash gcommaaccent uni1E60 uni1E62 Sacute.loclPLK uni01F5 gcaron uni0261 uni1E61 uni1E63 sacute.loclPLK uni210A questiondown.case endash.case guillemotleft.case guillemotright.case infinity.case infinity.osf percent.osf perthousand.osf dagger.osf daggerdbl.osf
+
+Terbium-SemiBold
+  widths: Trebuchet MS's width changes carried over in proportion (0.33 Regular + 0.67 Bold); 613 glyphs targeted, 1089 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, trademark, uni2116
+  anchors moved: 4088, component offsets moved: 962, hmtx changed: 1174, outlines moved: 329
+  kerning: class kerning values adjusted: 45280, kerning classes after split: 3966, pairs adjusted: 523
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 65: threeeighths scaron s gdotaccent lslash uni2105 Scircumflex Scaron estimated infinity g onequarter daggerdbl uni0424 S oneeighth Alphatonos paragraph threequarters uni2116 scircumflex Phi emdash Scommaaccent scedilla percent at dagger uni0405 perthousand sacute questiondown gbreve uni0455 trademark ordmasculine gcircumflex fiveeighths Sacute Upsilontonos Scedilla question backslash onehalf asterisk scommaaccent endash gcommaaccent Sacute.loclPLK uni1E60 uni1E62 uni01F5 gcaron sacute.loclPLK uni1E61 uni1E63 questiondown.case emdash.case endash.case infinity.case infinity.osf percent.osf perthousand.osf dagger.osf daggerdbl.osf
+
+Terbium-SemiBoldItalic
+  widths: Trebuchet MS's width changes carried over in proportion (0.33 Regular + 0.67 Bold); 613 glyphs targeted, 1107 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, trademark
+  anchors moved: 3980, component offsets moved: 943, hmtx changed: 1155, outlines moved: 340
+  kerning: class kerning values adjusted: 47558, kerning classes after split: 4205, pairs adjusted: 494
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 56: gdotaccent ordfeminine uni2105 Scircumflex Scaron estimated infinity g daggerdbl uni0424 guillemotright S quotedbl uni20A7 slash paragraph uni2116 emdash uni2033 Scommaaccent percent at dagger uni0405 perthousand questiondown gbreve trademark ordmasculine uni2032 gcircumflex Sacute Scedilla question guillemotleft endash Iotatonos gcommaaccent uni1E60 uni1E62 Sacute.loclPLK uni01F5 gcaron uni0261 uni210A questiondown.case emdash.case endash.case guillemotleft.case guillemotright.case infinity.case infinity.osf percent.osf perthousand.osf dagger.osf daggerdbl.osf
+
+Terbium-Bold
+  widths: Trebuchet MS's own widths; 613 glyphs targeted, 1097 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, trademark, uni2105, uni2116
+  anchors moved: 4198, component offsets moved: 982, hmtx changed: 1156, outlines moved: 330
+  kerning: class kerning values adjusted: 42743, kerning classes after split: 3860, pairs adjusted: 524
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 66: percent question at S backslash g s paragraph onequarter onehalf threequarters questiondown gcircumflex gbreve gdotaccent gcommaaccent lslash Sacute sacute Scircumflex scircumflex Scedilla scedilla Scaron scaron Scommaaccent scommaaccent Alphatonos Upsilontonos Phi uni0405 uni0424 uni0455 endash emdash dagger daggerdbl perthousand uni2033 uni20A7 uni2105 uni2116 trademark estimated oneeighth threeeighths fiveeighths seveneighths infinity Sacute.loclPLK uni1E60 uni1E62 uni01F5 gcaron sacute.loclPLK uni1E61 uni1E63 questiondown.case emdash.case endash.case infinity.case infinity.osf percent.osf perthousand.osf dagger.osf daggerdbl.osf
+
+Terbium-BoldItalic
+  widths: Trebuchet MS's own widths; 613 glyphs targeted, 1100 widths changed
+  scaled (symbols that cannot fit otherwise): estimated
+  anchors moved: 4191, component offsets moved: 977, hmtx changed: 1155, outlines moved: 352
+  kerning: class kerning values adjusted: 47711, kerning classes after split: 4260, pairs adjusted: 467
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 58: quotedbl percent slash question at S g ordfeminine guillemotleft paragraph ordmasculine guillemotright questiondown gcircumflex gbreve gdotaccent gcommaaccent Sacute Scircumflex Scedilla Scaron Scommaaccent Epsilontonos Etatonos Iotatonos Omicrontonos Upsilontonos uni0405 uni0424 endash emdash dagger daggerdbl perthousand uni2032 uni2033 uni20A7 uni2105 uni2116 trademark estimated infinity uni1E60 uni1E62 Sacute.loclPLK uni01F5 gcaron uni0261 uni210A emdash.case endash.case guillemotleft.case infinity.case infinity.osf percent.osf perthousand.osf dagger.osf daggerdbl.osf
+
+Terbium-ExtraBold
+  widths: Trebuchet MS's width changes carried over in proportion (Bold); 613 glyphs targeted, 1094 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, trademark, uni2105, uni2116
+  anchors moved: 4208, component offsets moved: 985, hmtx changed: 1186, outlines moved: 324
+  kerning: class kerning values adjusted: 42256, kerning classes after split: 3865, pairs adjusted: 531
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 70: threeeighths scaron s section gdotaccent lslash uni2105 Scircumflex Scaron estimated infinity seveneighths g onequarter daggerdbl uni0424 S uni20A7 oneeighth slash Alphatonos paragraph threequarters uni2116 scircumflex Phi emdash uni2033 Scommaaccent scedilla percent at dagger uni0405 perthousand sacute questiondown gbreve uni0455 trademark ordmasculine gcircumflex fiveeighths Sacute Upsilontonos Scedilla question backslash onehalf scommaaccent endash gcommaaccent Sacute.loclPLK uni1E60 uni1E62 uni01F5 gcaron sacute.loclPLK uni1E61 uni1E63 questiondown.case emdash.case endash.case infinity.case infinity.osf percent.osf perthousand.osf section.osf dagger.osf daggerdbl.osf
+
+Terbium-ExtraBoldItalic
+  widths: Trebuchet MS's width changes carried over in proportion (Bold); 613 glyphs targeted, 1102 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, uni2116
+  anchors moved: 4193, component offsets moved: 968, hmtx changed: 1169, outlines moved: 355
+  kerning: class kerning values adjusted: 47540, kerning classes after split: 4229, pairs adjusted: 494
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 63: threeeighths gdotaccent Etatonos ordfeminine uni2105 Scircumflex Scaron estimated infinity g daggerdbl uni0424 guillemotright S quotedbl uni20A7 slash Epsilontonos uni044E Omicrontonos paragraph uni2116 emdash Thorn uni2033 Scommaaccent percent at dagger uni0405 perthousand questiondown gbreve trademark ordmasculine uni2032 gcircumflex fiveeighths Sacute Upsilontonos Scedilla question guillemotleft endash Iotatonos gcommaaccent uni1E60 uni1E62 Sacute.loclPLK uni01F5 gcaron uni0261 uni03F7 uni210A emdash.case endash.case guillemotleft.case infinity.case infinity.osf percent.osf perthousand.osf dagger.osf daggerdbl.osf
+
+Terbium-Black
+  widths: Trebuchet MS's width changes carried over in proportion (Bold); 613 glyphs targeted, 1108 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, trademark, uni2105, uni2116
+  anchors moved: 4123, component offsets moved: 969, hmtx changed: 1189, outlines moved: 324
+  kerning: class kerning values adjusted: 40910, kerning classes after split: 3802, pairs adjusted: 537
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 83: threeeighths scaron s section gdotaccent lslash ordfeminine uni2105 Scircumflex M Scaron estimated infinity seveneighths g onequarter daggerdbl uni0424 S uni20A7 oneeighth slash Alphatonos paragraph threequarters uni2116 scircumflex Phi emdash uni2033 Scommaaccent scedilla percent at dagger uni0405 uni20A3 perthousand sacute questiondown gbreve uni0455 trademark ordmasculine dcroat germandbls gcircumflex fiveeighths Sacute Upsilontonos Scedilla question backslash onehalf scommaaccent endash Mu gcommaaccent uni1E3E uni1E40 Sacute.loclPLK uni1E60 uni1E62 uni01F5 gcaron sacute.loclPLK uni1E61 uni1E63 uni03FA questiondown.case emdash.case endash.case infinity.case infinity.osf percent.osf perthousand.osf infinity.tf infinity.tosf section.osf dagger.osf daggerdbl.osf section.tf section.tosf
+
+Terbium-BlackItalic
+  widths: Trebuchet MS's width changes carried over in proportion (Bold); 613 glyphs targeted, 1098 widths changed
+  scaled (symbols that cannot fit otherwise): estimated, trademark, uni2116
+  anchors moved: 4162, component offsets moved: 959, hmtx changed: 1156, outlines moved: 352
+  kerning: class kerning values adjusted: 46436, kerning classes after split: 4174, pairs adjusted: 461
+  line metrics: hhea and typo Trebuchet MS's values; win values with the same total, moved down so ASCII descenders are not clipped; USE_TYPO_METRICS off
+  glyphs whose side bearing goes negative by more than 30 units: 65: threeeighths gdotaccent Etatonos ordfeminine uni2105 Scircumflex Scaron estimated infinity g daggerdbl uni0424 guillemotright S quotedbl uni20A7 slash Epsilontonos uni044E Omicrontonos paragraph threequarters uni2116 emdash Thorn uni2033 Scommaaccent percent at dagger uni0405 perthousand questiondown gbreve trademark ordmasculine uni2032 gcircumflex fiveeighths Sacute Upsilontonos Scedilla question guillemotleft endash Omegatonos Iotatonos gcommaaccent uni1E60 uni1E62 Sacute.loclPLK uni01F5 gcaron uni0261 uni03F7 uni210A emdash.case endash.case guillemotleft.case infinity.case infinity.osf percent.osf perthousand.osf dagger.osf daggerdbl.osf

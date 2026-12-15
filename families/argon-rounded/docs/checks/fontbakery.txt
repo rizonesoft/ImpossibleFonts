@@ -1,0 +1,77 @@
+/usr/local/lib/python3.13/dist-packages/fontbakery/fonts_profile.py:103: UserWarning: Failed to load fontbakery.checks.vendorspecific.googlefonts.glyphsets.shape_languages: No module named 'glyphsets'
+  warnings.warn("Failed to load %s: %s" % (import_path, e))
+Start ... running 188 individual check executions.
+ >> opentype/fsselection
+    Checking OS/2 fsSelection value.
+    with ArgonRounded-Bold.ttf
+
+    Rationale:                                                                
+                                                                                
+    The OS/2.fsSelection field is a bit field used to specify the stylistic     
+    qualities of the font - in particular, it specifies to some operating       
+    systems whether the font is italic (bit 0), bold (bit 5) or regular (bit    
+    6).                                                                         
+                                                                                
+    This check verifies that the fsSelection field is set correctly for the     
+    font style. For a family of static fonts created in GlyphsApp, this is set  
+    by using the style linking checkboxes in the exports settings.              
+                                                                                
+    Additionally, the bold and italic bits in OS/2.fsSelection must match the   
+    bold and italic bits in head.macStyle per the OpenType spec.                
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+               https://github.com/fonttools/fontbakery/pull/2382
+
+    FAIL fsSelection Bold flag False does not match font style Bold [code:      
+         bad-BOLD]                                                              
+    FAIL fsSelection Regular flag True does not match font style Bold [code:    
+         bad-REGULAR]                                                           
+
+    Result: FAIL
+
+ >> opentype/mac_style
+    Checking head.macStyle value.
+    with ArgonRounded-Bold.ttf
+
+    Rationale:                                                                
+                                                                                
+    The values of the flags on the macStyle entry on the 'head' OpenType table  
+    that describe whether a font is bold and/or italic must be coherent with    
+    the actual style of the font as inferred by its filename.                   
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    FAIL head macStyle BOLD bit should be set. [code: bad-BOLD]                 
+
+    Result: FAIL
+
+
+Total:
+    ERROR: 0
+    FATAL: 0
+    FAIL: 2
+    WARN: 0
+    INFO: 0
+    SKIP: 66
+    PASS: 120
+
+
+
+    Meaning of check results:
+
+    An ERROR is something wrong with FontBakery itself, possibly a bug.
+    A  FATAL is an extremely severe issue that must be addressed immediately.
+    A  FAIL is a problem with the font that must be fixed.
+    A  WARN is something that you should consider addressing.
+    An INFO result simply prints something useful. Typically stats.
+    A  PASS means the font looks good for the given checking routine.
+And a  SKIP happens when the check does not apply to the given font.
+
+    If you get ERRORs, please help us improve the tool by reporting them at
+    https://github.com/fonttools/fontbakery/issues (but other kinds of bug
+    reports and/or feature requests are also always welcome, of course!)
+
+
+
+DONE!
+  [] 0%

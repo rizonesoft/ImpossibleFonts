@@ -1,0 +1,75 @@
+{
+ "Regular": {
+  "ligatures": [
+   {
+    "calt_index": 1,
+    "kept": [
+     277
+    ],
+    "moved": 111
+   },
+   {
+    "calt_index": 2,
+    "kept": [
+     277,
+     279,
+     281,
+     391,
+     392
+    ],
+    "moved": 111
+   }
+  ],
+  "rescaled": 595,
+  "masters": {
+   "200": {
+    "lt": 94,
+    "st": 94
+   },
+   "400": {
+    "lt": 208,
+    "st": 208
+   },
+   "700": {
+    "lt": 264,
+    "st": 264
+   }
+  },
+  "added": 67,
+  "variable": 41,
+  "flat": 26,
+  "fallback": [],
+  "missing_after": []
+ },
+ "Italic": {
+  "ligatures": [
+   {
+    "calt_index": 1,
+    "kept": [
+     275
+    ],
+    "moved": 111
+   }
+  ],
+  "rescaled": 595,
+  "masters": {
+   "200": {
+    "lt": 94,
+    "st": 94
+   },
+   "400": {
+    "lt": 208,
+    "st": 208
+   },
+   "700": {
+    "lt": 264,
+    "st": 264
+   }
+  },
+  "added": 67,
+  "variable": 41,
+  "flat": 26,
+  "fallback": [],
+  "missing_after": []
+ }
+}

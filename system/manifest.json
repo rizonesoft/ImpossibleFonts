@@ -1,0 +1,6055 @@
+{
+ "schema": 1,
+ "destination": "C:\\Impossible\\Fonts",
+ "defaults": {
+  "ui": "Selenium UI",
+  "mono": "Tellurium Mono",
+  "emoji": "Neon",
+  "icons": "Iodine",
+  "math": "Manganese Math",
+  "console": "Bismuth 8x12",
+  "cjk": {
+   "ja": "Neodymium JP",
+   "ko": "Neodymium KR",
+   "zh-Hans": "Neodymium SC",
+   "zh-Hant-TW": "Neodymium TC",
+   "zh-Hant-HK": "Neodymium HK"
+  }
+ },
+ "families": [
+  {
+   "slug": "argon",
+   "name": "Argon",
+   "role": "document",
+   "replaces": "Arial, Helvetica",
+   "version": "1.100",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "argon-narrow",
+   "name": "Argon Narrow",
+   "role": "document",
+   "replaces": "Arial Narrow",
+   "version": "1.000",
+   "licence": "GPL-2.0-with-font-exception"
+  },
+  {
+   "slug": "argon-rounded",
+   "name": "Argon Rounded",
+   "role": "document",
+   "replaces": "Arial Rounded MT Bold",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "barium",
+   "name": "Barium",
+   "role": "document",
+   "replaces": "Bahnschrift",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "bismuth",
+   "name": "Bismuth",
+   "role": "console",
+   "replaces": "Terminal (bitmap)",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "boron",
+   "name": "Boron",
+   "role": "document",
+   "replaces": "Bookman Old Style",
+   "version": "1.000",
+   "licence": "LPPL-1.3c"
+  },
+  {
+   "slug": "calcium",
+   "name": "Calcium",
+   "role": "document",
+   "replaces": "Cambria",
+   "version": "1.100",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "carbon",
+   "name": "Carbon",
+   "role": "document",
+   "replaces": "Calibri",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "cerium",
+   "name": "Cerium",
+   "role": "document",
+   "replaces": "Century Schoolbook",
+   "version": "1.000",
+   "licence": "LPPL-1.3c"
+  },
+  {
+   "slug": "cesium",
+   "name": "Cesium",
+   "role": "document",
+   "replaces": "Century Gothic",
+   "version": "2.000",
+   "licence": "LPPL-1.3c"
+  },
+  {
+   "slug": "cobalt-mono",
+   "name": "Cobalt Mono",
+   "role": "document",
+   "replaces": "Courier New, Courier",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "copper",
+   "name": "Copper",
+   "role": "document",
+   "replaces": "Comic Sans MS, Comic Sans",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "francium",
+   "name": "Francium",
+   "role": "document",
+   "replaces": "Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "germanium",
+   "name": "Germanium",
+   "role": "document",
+   "replaces": "Georgia",
+   "version": "1.100",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "gold",
+   "name": "Gold",
+   "role": "document",
+   "replaces": "Garamond",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "indium",
+   "name": "Indium",
+   "role": "document",
+   "replaces": "Inter (and the default sans-serif)",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "iodine",
+   "name": "Iodine",
+   "role": "icons",
+   "replaces": "Segoe Fluent Icons, Segoe MDL2 Assets",
+   "version": "1.000",
+   "licence": "MIT"
+  },
+  {
+   "slug": "iridium",
+   "name": "Iridium",
+   "role": "document",
+   "replaces": "Impact",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "lutetium-mono",
+   "name": "Lutetium Mono",
+   "role": "document",
+   "replaces": "Lucida Console",
+   "version": "1.000",
+   "licence": "Bitstream-Vera"
+  },
+  {
+   "slug": "manganese-math",
+   "name": "Manganese Math",
+   "role": "math",
+   "replaces": "Cambria Math",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "molybdenum",
+   "name": "Molybdenum",
+   "role": "window-symbols",
+   "replaces": "Marlett",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "neodymium",
+   "name": "Neodymium",
+   "role": "cjk",
+   "replaces": "Microsoft YaHei, DengXian, JhengHei, Meiryo, Yu Gothic, Malgun Gothic, MS Gothic and 8 more CJK fonts",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "neon",
+   "name": "Neon",
+   "role": "emoji",
+   "replaces": "Segoe UI Emoji",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "nickel-mono",
+   "name": "Nickel Mono",
+   "role": "document",
+   "replaces": "Consolas",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "platinum",
+   "name": "Platinum",
+   "role": "document",
+   "replaces": "Palatino Linotype, Palatino, Book Antiqua",
+   "version": "1.000",
+   "licence": "LPPL-1.3c"
+  },
+  {
+   "slug": "rhodium-web",
+   "name": "Rhodium Web",
+   "role": "symbols",
+   "replaces": "Webdings",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "selenium-ui",
+   "name": "Selenium UI",
+   "role": "ui",
+   "replaces": "Segoe UI",
+   "version": "1.100",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "silicon",
+   "name": "Silicon",
+   "role": "document",
+   "replaces": "Sitka (Small, Text, Subheading, Heading, Display, Banner)",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "sulfur-symbol",
+   "name": "Sulfur Symbol",
+   "role": "symbols",
+   "replaces": "Symbol",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "tellurium-mono",
+   "name": "Tellurium Mono",
+   "role": "mono",
+   "replaces": "Terminal fallback, console, default monospace",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "terbium",
+   "name": "Terbium",
+   "role": "document",
+   "replaces": "Trebuchet MS",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "thallium",
+   "name": "Thallium",
+   "role": "document",
+   "replaces": "Tahoma",
+   "version": "1.000",
+   "licence": "Bitstream-Vera"
+  },
+  {
+   "slug": "titanium",
+   "name": "Titanium",
+   "role": "document",
+   "replaces": "Times New Roman, Times",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "tungsten-dings",
+   "name": "Tungsten Dings",
+   "role": "symbols",
+   "replaces": "Wingdings, Wingdings 2, Wingdings 3",
+   "version": "1.000",
+   "licence": "OFL-1.1"
+  },
+  {
+   "slug": "vanadium",
+   "name": "Vanadium",
+   "role": "document",
+   "replaces": "Verdana",
+   "version": "1.100",
+   "licence": "Bitstream-Vera"
+  }
+ ],
+ "fonts": [
+  {
+   "file": "Argon-Bold.ttf",
+   "slug": "argon",
+   "bytes": 654136,
+   "sha256": "0dc471c2afb93688092f995170aea69d76fc53707a61c138fd7df280dda06352",
+   "faces": [
+    {
+     "family": "Argon",
+     "style": "Bold",
+     "gdi_family": "Argon",
+     "full_name": "Argon Bold",
+     "postscript_name": "Argon-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 3170,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Argon-BoldItalic.ttf",
+   "slug": "argon",
+   "bytes": 677864,
+   "sha256": "8c85b67b9d24275cf5f541914ff45289e6b1b82f284fd5029de04977e2eef45a",
+   "faces": [
+    {
+     "family": "Argon",
+     "style": "Bold Italic",
+     "gdi_family": "Argon",
+     "full_name": "Argon Bold Italic",
+     "postscript_name": "Argon-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 3170,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Argon-Italic.ttf",
+   "slug": "argon",
+   "bytes": 660256,
+   "sha256": "72f6690ba19c6aefa28e3c6b9c9ecf21c580759614aec75943cd7ebd34c4b789",
+   "faces": [
+    {
+     "family": "Argon",
+     "style": "Italic",
+     "gdi_family": "Argon",
+     "full_name": "Argon Italic",
+     "postscript_name": "Argon-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 3170,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Argon-Medium.ttf",
+   "slug": "argon",
+   "bytes": 633236,
+   "sha256": "71f595de4a8d8d3bf5d096070ee06774fcde8ac22c7f60d0c6a3ee5c98120fda",
+   "faces": [
+    {
+     "family": "Argon",
+     "style": "Medium",
+     "gdi_family": "Argon Medium",
+     "full_name": "Argon Medium",
+     "postscript_name": "Argon-Medium",
+     "weight": 500,
+     "width": 5,
+     "italic": false,
+     "characters": 3170,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Argon-MediumItalic.ttf",
+   "slug": "argon",
+   "bytes": 669600,
+   "sha256": "c839baa941ddb125cc112dd403e124d8e5608210d9f9523419ed452ebd399280",
+   "faces": [
+    {
+     "family": "Argon",
+     "style": "Medium Italic",
+     "gdi_family": "Argon Medium",
+     "full_name": "Argon Medium Italic",
+     "postscript_name": "Argon-MediumItalic",
+     "weight": 500,
+     "width": 5,
+     "italic": true,
+     "characters": 3170,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Argon-Regular.ttf",
+   "slug": "argon",
+   "bytes": 643136,
+   "sha256": "d5e36bb0679b184d0af3cf9d6e8df38c6a48bfe4f5261b358b6947ac61bd24fc",
+   "faces": [
+    {
+     "family": "Argon",
+     "style": "Regular",
+     "gdi_family": "Argon",
+     "full_name": "Argon",
+     "postscript_name": "Argon-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 3170,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Argon-SemiBold.ttf",
+   "slug": "argon",
+   "bytes": 654388,
+   "sha256": "16a4fb6ed16105a09e683b401e780bd9ee946bd3b715d1e2227cb85e6990a5a5",
+   "faces": [
+    {
+     "family": "Argon",
+     "style": "SemiBold",
+     "gdi_family": "Argon SemiBold",
+     "full_name": "Argon SemiBold",
+     "postscript_name": "Argon-SemiBold",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 3170,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Argon-SemiBoldItalic.ttf",
+   "slug": "argon",
+   "bytes": 675168,
+   "sha256": "2eb39d1ddabeed67b8846fe9841f5bbc255c29a30afdf42714fcd4002471aeb5",
+   "faces": [
+    {
+     "family": "Argon",
+     "style": "SemiBold Italic",
+     "gdi_family": "Argon SemiBold",
+     "full_name": "Argon SemiBold Italic",
+     "postscript_name": "Argon-SemiBoldItalic",
+     "weight": 600,
+     "width": 5,
+     "italic": true,
+     "characters": 3170,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "ArgonNarrow-Bold.ttf",
+   "slug": "argon-narrow",
+   "bytes": 102820,
+   "sha256": "8c48f874c36406f1152d13abe3597598f1dc48e504be05896b7caa0a17e8a183",
+   "faces": [
+    {
+     "family": "Argon Narrow",
+     "style": "Bold",
+     "gdi_family": "Argon Narrow",
+     "full_name": "Argon Narrow Bold",
+     "postscript_name": "ArgonNarrow-Bold",
+     "weight": 700,
+     "width": 3,
+     "italic": false,
+     "characters": 695,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "ArgonNarrow-BoldItalic.ttf",
+   "slug": "argon-narrow",
+   "bytes": 106056,
+   "sha256": "1205c8e995a231412bd5222768891e89717142f14b6af02038b227cae4a45b1e",
+   "faces": [
+    {
+     "family": "Argon Narrow",
+     "style": "Bold Italic",
+     "gdi_family": "Argon Narrow",
+     "full_name": "Argon Narrow Bold Italic",
+     "postscript_name": "ArgonNarrow-BoldItalic",
+     "weight": 700,
+     "width": 3,
+     "italic": true,
+     "characters": 695,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "ArgonNarrow-Italic.ttf",
+   "slug": "argon-narrow",
+   "bytes": 103920,
+   "sha256": "f99bad0ad09c07a943e52c99dc4bf7e57f332c976fa169bcd904270fa84e6579",
+   "faces": [
+    {
+     "family": "Argon Narrow",
+     "style": "Italic",
+     "gdi_family": "Argon Narrow",
+     "full_name": "Argon Narrow Italic",
+     "postscript_name": "ArgonNarrow-Italic",
+     "weight": 400,
+     "width": 3,
+     "italic": true,
+     "characters": 695,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "ArgonNarrow-Regular.ttf",
+   "slug": "argon-narrow",
+   "bytes": 102024,
+   "sha256": "80def70a12695711ad98323223e8cb544b3d1a8abc8a53bd0a6d01ddc5961663",
+   "faces": [
+    {
+     "family": "Argon Narrow",
+     "style": "Regular",
+     "gdi_family": "Argon Narrow",
+     "full_name": "Argon Narrow",
+     "postscript_name": "ArgonNarrow-Regular",
+     "weight": 400,
+     "width": 3,
+     "italic": false,
+     "characters": 695,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "ArgonRounded-Bold.ttf",
+   "slug": "argon-rounded",
+   "bytes": 653040,
+   "sha256": "7d4a45088c6b2e4a9c97a4ec15f37d8a01d65edfc212e6e172108feaa66fb58b",
+   "faces": [
+    {
+     "family": "Argon Rounded",
+     "style": "Bold",
+     "gdi_family": "Argon Rounded Bold",
+     "full_name": "Argon Rounded Bold",
+     "postscript_name": "ArgonRounded-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 3170,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "ArgonRounded-Medium.ttf",
+   "slug": "argon-rounded",
+   "bytes": 653192,
+   "sha256": "69144e7c37b67165e5683623ff8c4f8706e75db973feb4cb33d7a49db556bd44",
+   "faces": [
+    {
+     "family": "Argon Rounded",
+     "style": "Medium",
+     "gdi_family": "Argon Rounded Medium",
+     "full_name": "Argon Rounded Medium",
+     "postscript_name": "ArgonRounded-Medium",
+     "weight": 500,
+     "width": 5,
+     "italic": false,
+     "characters": 3170,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "ArgonRounded-Regular.ttf",
+   "slug": "argon-rounded",
+   "bytes": 649500,
+   "sha256": "aa34d8c4dfb957aea658fa32401f96a5d44d7a8492719ffc3f9d69745972f456",
+   "faces": [
+    {
+     "family": "Argon Rounded",
+     "style": "Regular",
+     "gdi_family": "Argon Rounded",
+     "full_name": "Argon Rounded",
+     "postscript_name": "ArgonRounded-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 3170,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "ArgonRounded-SemiBold.ttf",
+   "slug": "argon-rounded",
+   "bytes": 654084,
+   "sha256": "9f03364b80655c858918100cc79d7c2a3829141dbe6c279d6475fa3e272e8969",
+   "faces": [
+    {
+     "family": "Argon Rounded",
+     "style": "SemiBold",
+     "gdi_family": "Argon Rounded SemiBold",
+     "full_name": "Argon Rounded SemiBold",
+     "postscript_name": "ArgonRounded-SemiBold",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 3170,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Barium-Bold.ttf",
+   "slug": "barium",
+   "bytes": 145440,
+   "sha256": "b4894d42d86af07e163ff55520f93fa7178433a2aecbc5c79a47a3b67a1dc33e",
+   "faces": [
+    {
+     "family": "Barium",
+     "style": "Bold",
+     "gdi_family": "Barium",
+     "full_name": "Barium Bold",
+     "postscript_name": "Barium-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 563,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Barium-BoldCondensed.ttf",
+   "slug": "barium",
+   "bytes": 142528,
+   "sha256": "a367d0a8867ae99d3a763b9e1d59d4724647f0afc3d4103ad34fa3d87e437149",
+   "faces": [
+    {
+     "family": "Barium",
+     "style": "Bold Condensed",
+     "gdi_family": "Barium Condensed",
+     "full_name": "Barium Condensed Bold",
+     "postscript_name": "Barium-BoldCondensed",
+     "weight": 700,
+     "width": 3,
+     "italic": false,
+     "characters": 563,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Barium-BoldSemiCondensed.ttf",
+   "slug": "barium",
+   "bytes": 147312,
+   "sha256": "dbd831953507a574646fe8d8f6be8e185fa8397aeddb2d4130d8442a8c794503",
+   "faces": [
+    {
+     "family": "Barium",
+     "style": "Bold SemiCondensed",
+     "gdi_family": "Barium SemiCondensed",
+     "full_name": "Barium SemiCondensed Bold",
+     "postscript_name": "Barium-BoldSemiCondensed",
+     "weight": 700,
+     "width": 4,
+     "italic": false,
+     "characters": 563,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Barium-Condensed.ttf",
+   "slug": "barium",
+   "bytes": 139356,
+   "sha256": "2d54c8d2cd5739ba3a9ffd1c1a3f6ad404a1fdd774636b37becac2475b87a0a9",
+   "faces": [
+    {
+     "family": "Barium",
+     "style": "Condensed",
+     "gdi_family": "Barium Condensed",
+     "full_name": "Barium Condensed",
+     "postscript_name": "Barium-Condensed",
+     "weight": 400,
+     "width": 3,
+     "italic": false,
+     "characters": 563,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Barium-Light.ttf",
+   "slug": "barium",
+   "bytes": 137696,
+   "sha256": "da2ae19cfd3fe6324cec16ba56cb6f0705e20fa88cd90c197660bb914a9c50b1",
+   "faces": [
+    {
+     "family": "Barium",
+     "style": "Light",
+     "gdi_family": "Barium Light",
+     "full_name": "Barium Light",
+     "postscript_name": "Barium-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 563,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Barium-LightCondensed.ttf",
+   "slug": "barium",
+   "bytes": 132556,
+   "sha256": "0078bc4c5f02372c2d71ff5bdaf9734cb39f7da2a65136110c909c452841d5e7",
+   "faces": [
+    {
+     "family": "Barium",
+     "style": "Light Condensed",
+     "gdi_family": "Barium Light Condensed",
+     "full_name": "Barium Light Condensed",
+     "postscript_name": "Barium-LightCondensed",
+     "weight": 300,
+     "width": 3,
+     "italic": false,
+     "characters": 563,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Barium-LightSemiCondensed.ttf",
+   "slug": "barium",
+   "bytes": 144888,
+   "sha256": "4b974f6d6e389635e804d0803584486f948efaeac72702e3f053ff8be9526071",
+   "faces": [
+    {
+     "family": "Barium",
+     "style": "Light SemiCondensed",
+     "gdi_family": "Barium Light SemiCondensed",
+     "full_name": "Barium Light SemiCondensed",
+     "postscript_name": "Barium-LightSemiCondensed",
+     "weight": 300,
+     "width": 4,
+     "italic": false,
+     "characters": 563,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Barium-Regular.ttf",
+   "slug": "barium",
+   "bytes": 139940,
+   "sha256": "e41c43aba643b56af3e7e6f2d6d329eab43e2a1f65ba7f5a3a1876897d6a35b9",
+   "faces": [
+    {
+     "family": "Barium",
+     "style": "Regular",
+     "gdi_family": "Barium",
+     "full_name": "Barium",
+     "postscript_name": "Barium-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 563,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Barium-SemiBold.ttf",
+   "slug": "barium",
+   "bytes": 141996,
+   "sha256": "79461b1a97e0a688da722f5ff4b1797f6686fcbc28015e45912147ba6d70469d",
+   "faces": [
+    {
+     "family": "Barium",
+     "style": "SemiBold",
+     "gdi_family": "Barium SemiBold",
+     "full_name": "Barium SemiBold",
+     "postscript_name": "Barium-SemiBold",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 563,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Barium-SemiBoldCondensed.ttf",
+   "slug": "barium",
+   "bytes": 141028,
+   "sha256": "0b10bbe852040cfb339946e599cbe6efedb4a7f437efd392e9cb29ad2c0203d4",
+   "faces": [
+    {
+     "family": "Barium",
+     "style": "SemiBold Condensed",
+     "gdi_family": "Barium SemiBold Condensed",
+     "full_name": "Barium SemiBold Condensed",
+     "postscript_name": "Barium-SemiBoldCondensed",
+     "weight": 600,
+     "width": 3,
+     "italic": false,
+     "characters": 563,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Barium-SemiBoldSemiCondensed.ttf",
+   "slug": "barium",
+   "bytes": 146428,
+   "sha256": "c82fd76ae121eef962cfd69b62488cf073b6b8ef2fe83704ad75aa3e3ac2b6d2",
+   "faces": [
+    {
+     "family": "Barium",
+     "style": "SemiBold SemiCondensed",
+     "gdi_family": "Barium SemiBold SemiCondensed",
+     "full_name": "Barium SemiBold SemiCondensed",
+     "postscript_name": "Barium-SemiBoldSemiCondensed",
+     "weight": 600,
+     "width": 4,
+     "italic": false,
+     "characters": 563,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Barium-SemiCondensed.ttf",
+   "slug": "barium",
+   "bytes": 141960,
+   "sha256": "72153f595c1451b9434bc31a0458baf95565fa17cb65dd1f7a8540cb8c872c52",
+   "faces": [
+    {
+     "family": "Barium",
+     "style": "SemiCondensed",
+     "gdi_family": "Barium SemiCondensed",
+     "full_name": "Barium SemiCondensed",
+     "postscript_name": "Barium-SemiCondensed",
+     "weight": 400,
+     "width": 4,
+     "italic": false,
+     "characters": 563,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Barium-SemiLight.ttf",
+   "slug": "barium",
+   "bytes": 139664,
+   "sha256": "64230c9e52e6de71e91717182977682021e461f29dbcb4c4e19a36f6150fcde1",
+   "faces": [
+    {
+     "family": "Barium",
+     "style": "SemiLight",
+     "gdi_family": "Barium SemiLight",
+     "full_name": "Barium SemiLight",
+     "postscript_name": "Barium-SemiLight",
+     "weight": 350,
+     "width": 5,
+     "italic": false,
+     "characters": 563,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Barium-SemiLightCondensed.ttf",
+   "slug": "barium",
+   "bytes": 138548,
+   "sha256": "9fda21c2b6567a6c7d63cb6e19001b8886d86099ccd3617d6861c926a003cf5a",
+   "faces": [
+    {
+     "family": "Barium",
+     "style": "SemiLight Condensed",
+     "gdi_family": "Barium SemiLight Condensed",
+     "full_name": "Barium SemiLight Condensed",
+     "postscript_name": "Barium-SemiLightCondensed",
+     "weight": 350,
+     "width": 3,
+     "italic": false,
+     "characters": 563,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Barium-SemiLightSemiCondensed.ttf",
+   "slug": "barium",
+   "bytes": 142960,
+   "sha256": "cbabba627d92e141a4c11dc8f6fef31d23c4b2900ba3ad13e3c3ee68418026d4",
+   "faces": [
+    {
+     "family": "Barium",
+     "style": "SemiLight SemiCondensed",
+     "gdi_family": "Barium SemiLight SemiCondensed",
+     "full_name": "Barium SemiLight SemiCondensed",
+     "postscript_name": "Barium-SemiLightSemiCondensed",
+     "weight": 350,
+     "width": 4,
+     "italic": false,
+     "characters": 563,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Bismuth.fon",
+   "slug": "bismuth",
+   "bytes": 55872,
+   "sha256": "67707b9ac4b9a4bf87f74c45cee19b9ea554d1c4cd3cfc3a9e4f40acdf87f41f",
+   "faces": []
+  },
+  {
+   "file": "Bismuth10x18-Regular.ttf",
+   "slug": "bismuth",
+   "bytes": 119616,
+   "sha256": "56896e491d348777de73f293169d0537365e7351e5ca740577fbe84da75dd13f",
+   "faces": [
+    {
+     "family": "Bismuth 10x18",
+     "style": "Regular",
+     "gdi_family": "Bismuth 10x18",
+     "full_name": "Bismuth 10x18 Regular",
+     "postscript_name": "Bismuth10x18-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1253,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Bismuth12x16-Regular.ttf",
+   "slug": "bismuth",
+   "bytes": 113500,
+   "sha256": "5c2ff71a7b5bac7c88e07d560882d5ffa5b9c8bcd4911fca61b601c901951dfe",
+   "faces": [
+    {
+     "family": "Bismuth 12x16",
+     "style": "Regular",
+     "gdi_family": "Bismuth 12x16",
+     "full_name": "Bismuth 12x16 Regular",
+     "postscript_name": "Bismuth12x16-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1253,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Bismuth16x12-Regular.ttf",
+   "slug": "bismuth",
+   "bytes": 103420,
+   "sha256": "6056792eec8d3c51f48099ae022db04b00e79847cdb1c035b40d7e830ee82e97",
+   "faces": [
+    {
+     "family": "Bismuth 16x12",
+     "style": "Regular",
+     "gdi_family": "Bismuth 16x12",
+     "full_name": "Bismuth 16x12 Regular",
+     "postscript_name": "Bismuth16x12-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1253,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Bismuth16x8-Regular.ttf",
+   "slug": "bismuth",
+   "bytes": 101300,
+   "sha256": "08e98e79f97ce83b819cff18a49296966cd3bfd36aaea8097dccca5fee7ea92e",
+   "faces": [
+    {
+     "family": "Bismuth 16x8",
+     "style": "Regular",
+     "gdi_family": "Bismuth 16x8",
+     "full_name": "Bismuth 16x8 Regular",
+     "postscript_name": "Bismuth16x8-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1313,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Bismuth4x6-Regular.ttf",
+   "slug": "bismuth",
+   "bytes": 58552,
+   "sha256": "5a65375f4968429c78da7088b6eecb8a8683eaf1e76c88c4cc300b3419ae7ce3",
+   "faces": [
+    {
+     "family": "Bismuth 4x6",
+     "style": "Regular",
+     "gdi_family": "Bismuth 4x6",
+     "full_name": "Bismuth 4x6 Regular",
+     "postscript_name": "Bismuth4x6-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 832,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Bismuth5x12-Regular.ttf",
+   "slug": "bismuth",
+   "bytes": 104260,
+   "sha256": "b7b51b38242d3fcb30c39ebe721072204743b9e42bf808f924f659d4ad4a499e",
+   "faces": [
+    {
+     "family": "Bismuth 5x12",
+     "style": "Regular",
+     "gdi_family": "Bismuth 5x12",
+     "full_name": "Bismuth 5x12 Regular",
+     "postscript_name": "Bismuth5x12-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1253,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Bismuth6x8-Regular.ttf",
+   "slug": "bismuth",
+   "bytes": 96752,
+   "sha256": "17f5727de75455cf6588740a5c4821aa360bd5aa1d852fcbf7dd82e65bccdaad",
+   "faces": [
+    {
+     "family": "Bismuth 6x8",
+     "style": "Regular",
+     "gdi_family": "Bismuth 6x8",
+     "full_name": "Bismuth 6x8 Regular",
+     "postscript_name": "Bismuth6x8-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1313,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Bismuth7x12-Regular.ttf",
+   "slug": "bismuth",
+   "bytes": 106328,
+   "sha256": "743df5746c7ec06325e704330df3ffef6808384d1819e7891d89d8229816bd88",
+   "faces": [
+    {
+     "family": "Bismuth 7x12",
+     "style": "Regular",
+     "gdi_family": "Bismuth 7x12",
+     "full_name": "Bismuth 7x12 Regular",
+     "postscript_name": "Bismuth7x12-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1253,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Bismuth8x12-Regular.ttf",
+   "slug": "bismuth",
+   "bytes": 99428,
+   "sha256": "f7fb2099bd6cf6c0fa7ff4696ddc541682f74d3744a9a1ebec40eaffe5fc458b",
+   "faces": [
+    {
+     "family": "Bismuth 8x12",
+     "style": "Regular",
+     "gdi_family": "Bismuth 8x12",
+     "full_name": "Bismuth 8x12 Regular",
+     "postscript_name": "Bismuth8x12-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1253,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Bismuth8x8-Regular.ttf",
+   "slug": "bismuth",
+   "bytes": 98376,
+   "sha256": "75848af2de91c02fc4fc4905bb8bb3b908d88895599f6647c014ba3983081976",
+   "faces": [
+    {
+     "family": "Bismuth 8x8",
+     "style": "Regular",
+     "gdi_family": "Bismuth 8x8",
+     "full_name": "Bismuth 8x8 Regular",
+     "postscript_name": "Bismuth8x8-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1313,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Boron-Bold.ttf",
+   "slug": "boron",
+   "bytes": 364792,
+   "sha256": "947db4031cebcb68bb8d454fb17ac045c50304fe95c2a53a37ca3f3139d51e3a",
+   "faces": [
+    {
+     "family": "Boron",
+     "style": "Bold",
+     "gdi_family": "Boron",
+     "full_name": "Boron Bold",
+     "postscript_name": "Boron-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 1235,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Boron-BoldItalic.ttf",
+   "slug": "boron",
+   "bytes": 400856,
+   "sha256": "8d01b4f6ed8b8b2558f2130dafef69844023db11d5d8ca80fe722047c6c30983",
+   "faces": [
+    {
+     "family": "Boron",
+     "style": "Bold Italic",
+     "gdi_family": "Boron",
+     "full_name": "Boron Bold Italic",
+     "postscript_name": "Boron-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 1235,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Boron-Italic.ttf",
+   "slug": "boron",
+   "bytes": 370800,
+   "sha256": "18b777cbf46db477459c87e81855384e4d8aee4e33cd61de4ffc69581b0bbddf",
+   "faces": [
+    {
+     "family": "Boron",
+     "style": "Italic",
+     "gdi_family": "Boron",
+     "full_name": "Boron Italic",
+     "postscript_name": "Boron-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 1235,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Boron-Regular.ttf",
+   "slug": "boron",
+   "bytes": 354096,
+   "sha256": "a168d0cce27eed6c94e227963f0172b71fdfba19be2749940d83e1f835e61cbb",
+   "faces": [
+    {
+     "family": "Boron",
+     "style": "Regular",
+     "gdi_family": "Boron",
+     "full_name": "Boron Regular",
+     "postscript_name": "Boron-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1235,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Calcium-Bold.ttf",
+   "slug": "calcium",
+   "bytes": 164480,
+   "sha256": "7e58f762f92e68af4be11bd4cea8d7057f3bc66aed60da53f5327aa3b4494a32",
+   "faces": [
+    {
+     "family": "Calcium",
+     "style": "Bold",
+     "gdi_family": "Calcium",
+     "full_name": "Calcium Bold",
+     "postscript_name": "Calcium-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 624,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Calcium-BoldItalic.ttf",
+   "slug": "calcium",
+   "bytes": 165468,
+   "sha256": "486d57137cc72292a304e654835ff29c191b6ae3ebd6f275d472e81c8efc76ff",
+   "faces": [
+    {
+     "family": "Calcium",
+     "style": "Bold Italic",
+     "gdi_family": "Calcium",
+     "full_name": "Calcium Bold Italic",
+     "postscript_name": "Calcium-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 624,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Calcium-Italic.ttf",
+   "slug": "calcium",
+   "bytes": 152196,
+   "sha256": "a6303ba81dccb6c26ac8676883c888be48c3c8e9894d65511d4df1ace9ded375",
+   "faces": [
+    {
+     "family": "Calcium",
+     "style": "Italic",
+     "gdi_family": "Calcium",
+     "full_name": "Calcium Italic",
+     "postscript_name": "Calcium-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 624,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Calcium-Regular.ttf",
+   "slug": "calcium",
+   "bytes": 149824,
+   "sha256": "7e88c87528924619ddc0557aaa3746c4146b324ea2544e162da3fe0c446eee69",
+   "faces": [
+    {
+     "family": "Calcium",
+     "style": "Regular",
+     "gdi_family": "Calcium",
+     "full_name": "Calcium",
+     "postscript_name": "Calcium-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 624,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Carbon-Bold.ttf",
+   "slug": "carbon",
+   "bytes": 687188,
+   "sha256": "a483cb4cc00436485bd522a5d52e0c2c310cd964ce10938a3ec8c14a9a602c10",
+   "faces": [
+    {
+     "family": "Carbon",
+     "style": "Bold",
+     "gdi_family": "Carbon",
+     "full_name": "Carbon Bold",
+     "postscript_name": "Carbon-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 2143,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Carbon-BoldItalic.ttf",
+   "slug": "carbon",
+   "bytes": 812964,
+   "sha256": "14d721febea9633b5db4a58b9fcbda4152b4ef42967fa940454a5795d2c07bf2",
+   "faces": [
+    {
+     "family": "Carbon",
+     "style": "Bold Italic",
+     "gdi_family": "Carbon",
+     "full_name": "Carbon Bold Italic",
+     "postscript_name": "Carbon-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 2143,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Carbon-Italic.ttf",
+   "slug": "carbon",
+   "bytes": 619680,
+   "sha256": "6bcca84bdf677e75cd53892cf37a0c7ca67c184e7b0c29631c057c84779f45c7",
+   "faces": [
+    {
+     "family": "Carbon",
+     "style": "Italic",
+     "gdi_family": "Carbon",
+     "full_name": "Carbon Italic",
+     "postscript_name": "Carbon-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 2143,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Carbon-Regular.ttf",
+   "slug": "carbon",
+   "bytes": 632280,
+   "sha256": "eaa3166e84d452f94d8f29dec7173af78398ef310f0430600254f5243e835c3f",
+   "faces": [
+    {
+     "family": "Carbon",
+     "style": "Regular",
+     "gdi_family": "Carbon",
+     "full_name": "Carbon",
+     "postscript_name": "Carbon-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 2143,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Cerium-Bold.ttf",
+   "slug": "cerium",
+   "bytes": 418904,
+   "sha256": "fe43cb90e6f8022e3712c4837cdf2f79796b9a42ceb1eb05105eab3f3edc7518",
+   "faces": [
+    {
+     "family": "Cerium",
+     "style": "Bold",
+     "gdi_family": "Cerium",
+     "full_name": "Cerium Bold",
+     "postscript_name": "Cerium-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 1235,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Cerium-BoldItalic.ttf",
+   "slug": "cerium",
+   "bytes": 433348,
+   "sha256": "eba7b969df457255044218df93ffc8e97baff5bb6aa881238ba3bee9aa05d738",
+   "faces": [
+    {
+     "family": "Cerium",
+     "style": "Bold Italic",
+     "gdi_family": "Cerium",
+     "full_name": "Cerium Bold Italic",
+     "postscript_name": "Cerium-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 1235,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Cerium-Italic.ttf",
+   "slug": "cerium",
+   "bytes": 412016,
+   "sha256": "1cb9455f5e5c982a4559ba49eba86f7ce642b3d659c7c9b900d401902bf4aed7",
+   "faces": [
+    {
+     "family": "Cerium",
+     "style": "Italic",
+     "gdi_family": "Cerium",
+     "full_name": "Cerium Italic",
+     "postscript_name": "Cerium-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 1235,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Cerium-Regular.ttf",
+   "slug": "cerium",
+   "bytes": 385564,
+   "sha256": "3a97b1110ac98b4eb34d9f406e613f30e6c3c2529cad5cb98cc85426270ce43c",
+   "faces": [
+    {
+     "family": "Cerium",
+     "style": "Regular",
+     "gdi_family": "Cerium",
+     "full_name": "Cerium Regular",
+     "postscript_name": "Cerium-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1235,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Cesium-Bold.ttf",
+   "slug": "cesium",
+   "bytes": 394164,
+   "sha256": "f222914a9796d7499231e9712c498323507d65118f6aba05a5dc3e9e887e894b",
+   "faces": [
+    {
+     "family": "Cesium",
+     "style": "Bold",
+     "gdi_family": "Cesium",
+     "full_name": "Cesium Bold",
+     "postscript_name": "Cesium-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 1439,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Cesium-BoldItalic.ttf",
+   "slug": "cesium",
+   "bytes": 403708,
+   "sha256": "2810fc2547dd3ec320c870d556b53c8d316d465e2dc64e3d1fb8a716ec7d3064",
+   "faces": [
+    {
+     "family": "Cesium",
+     "style": "Bold Italic",
+     "gdi_family": "Cesium",
+     "full_name": "Cesium Bold Italic",
+     "postscript_name": "Cesium-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 1439,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Cesium-Italic.ttf",
+   "slug": "cesium",
+   "bytes": 412316,
+   "sha256": "d5d4ca1de9f20ba621d18199dce6b460daf2d4e4d055836c26f6dbcb07d9a74a",
+   "faces": [
+    {
+     "family": "Cesium",
+     "style": "Italic",
+     "gdi_family": "Cesium",
+     "full_name": "Cesium Italic",
+     "postscript_name": "Cesium-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 1439,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Cesium-Regular.ttf",
+   "slug": "cesium",
+   "bytes": 401260,
+   "sha256": "2fdc25608a13d448b827297d73e0fec44168ba6bc53fd80284e811ccab5f1b6e",
+   "faces": [
+    {
+     "family": "Cesium",
+     "style": "Regular",
+     "gdi_family": "Cesium",
+     "full_name": "Cesium Regular",
+     "postscript_name": "Cesium-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1439,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "CobaltMono-Bold.ttf",
+   "slug": "cobalt-mono",
+   "bytes": 355508,
+   "sha256": "b66ffbb9794d7f1722beaeae9edfd390b78f1d9419dc317306a3e51c0e4d7598",
+   "faces": [
+    {
+     "family": "Cobalt Mono",
+     "style": "Bold",
+     "gdi_family": "Cobalt Mono",
+     "full_name": "Cobalt Mono Bold",
+     "postscript_name": "CobaltMono-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 2819,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "CobaltMono-BoldItalic.ttf",
+   "slug": "cobalt-mono",
+   "bytes": 365760,
+   "sha256": "3b7dfa717ce2fb631618fb5550ec22df3d417907973b1d0d6e9758f02fa6bdf2",
+   "faces": [
+    {
+     "family": "Cobalt Mono",
+     "style": "Bold Italic",
+     "gdi_family": "Cobalt Mono",
+     "full_name": "Cobalt Mono Bold Italic",
+     "postscript_name": "CobaltMono-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 2819,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "CobaltMono-Italic.ttf",
+   "slug": "cobalt-mono",
+   "bytes": 364304,
+   "sha256": "30e16e31ee149be3a886c776544627b89ed00217cff8a12d3f99cfb4118d61e6",
+   "faces": [
+    {
+     "family": "Cobalt Mono",
+     "style": "Italic",
+     "gdi_family": "Cobalt Mono",
+     "full_name": "Cobalt Mono Italic",
+     "postscript_name": "CobaltMono-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 2819,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "CobaltMono-Regular.ttf",
+   "slug": "cobalt-mono",
+   "bytes": 354208,
+   "sha256": "86eece0952bb1a73216aa3887862571817d50bcb642b60d44a71f8740879f0e1",
+   "faces": [
+    {
+     "family": "Cobalt Mono",
+     "style": "Regular",
+     "gdi_family": "Cobalt Mono",
+     "full_name": "Cobalt Mono Regular",
+     "postscript_name": "CobaltMono-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 2819,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Copper-Bold.ttf",
+   "slug": "copper",
+   "bytes": 79652,
+   "sha256": "e30d740fa3f60de9e0449df1de835db9c7851ab4d2803dcc3c145ba1646e9ccf",
+   "faces": [
+    {
+     "family": "Copper",
+     "style": "Bold",
+     "gdi_family": "Copper",
+     "full_name": "Copper Bold",
+     "postscript_name": "Copper-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 461,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Copper-BoldItalic.ttf",
+   "slug": "copper",
+   "bytes": 79676,
+   "sha256": "83eca0a35cc8b312a4baafa9dc6598ce8467bea5ede9a02f47d450fed596925e",
+   "faces": [
+    {
+     "family": "Copper",
+     "style": "Bold Italic",
+     "gdi_family": "Copper",
+     "full_name": "Copper Bold Italic",
+     "postscript_name": "Copper-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 463,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Copper-Italic.ttf",
+   "slug": "copper",
+   "bytes": 78608,
+   "sha256": "bbbbacd40a82178e38dcfbdc769589c181a151fc9bf85c48a05add4d8b6b02e1",
+   "faces": [
+    {
+     "family": "Copper",
+     "style": "Italic",
+     "gdi_family": "Copper",
+     "full_name": "Copper Italic",
+     "postscript_name": "Copper-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 463,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Copper-Light.ttf",
+   "slug": "copper",
+   "bytes": 84288,
+   "sha256": "f21d9e417ff0b5c4498964256a74973d36f17d9d1a305a0c30659869a55e9924",
+   "faces": [
+    {
+     "family": "Copper",
+     "style": "Light",
+     "gdi_family": "Copper Light",
+     "full_name": "Copper Light",
+     "postscript_name": "Copper-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 461,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Copper-LightItalic.ttf",
+   "slug": "copper",
+   "bytes": 77012,
+   "sha256": "bc25083bb9862bcda972b69049c6e58b0664e205ea5af3868af19949f21cc929",
+   "faces": [
+    {
+     "family": "Copper",
+     "style": "Light Italic",
+     "gdi_family": "Copper Light",
+     "full_name": "Copper Light Italic",
+     "postscript_name": "Copper-LightItalic",
+     "weight": 300,
+     "width": 5,
+     "italic": true,
+     "characters": 463,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Copper-Regular.ttf",
+   "slug": "copper",
+   "bytes": 82464,
+   "sha256": "f220b900dbb7cbf3cbbd757b66cf63f2722cd1ba08eff72b73604bd4d71674e5",
+   "faces": [
+    {
+     "family": "Copper",
+     "style": "Regular",
+     "gdi_family": "Copper",
+     "full_name": "Copper",
+     "postscript_name": "Copper-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 461,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Francium-Demi.ttf",
+   "slug": "francium",
+   "bytes": 190108,
+   "sha256": "a565b74a2f130b91a591d2c94049a0b73fbefa7b75e224829f11647b16f9e4ba",
+   "faces": [
+    {
+     "family": "Francium",
+     "style": "Demi",
+     "gdi_family": "Francium Demi",
+     "full_name": "Francium Demi",
+     "postscript_name": "Francium-Demi",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 1016,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Francium-DemiCond.ttf",
+   "slug": "francium",
+   "bytes": 192316,
+   "sha256": "9c5c8536c6d39f716c98e3bea4b86f4a11669389c70f4a031d2980d330933265",
+   "faces": [
+    {
+     "family": "Francium",
+     "style": "Demi Condensed",
+     "gdi_family": "Francium Demi Cond",
+     "full_name": "Francium Demi Condensed",
+     "postscript_name": "Francium-DemiCond",
+     "weight": 600,
+     "width": 3,
+     "italic": false,
+     "characters": 1016,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Francium-DemiItalic.ttf",
+   "slug": "francium",
+   "bytes": 206040,
+   "sha256": "38472012e84e6063c8501a0253e2e11b394627ee9584e5d8cd308ec52d76cc5d",
+   "faces": [
+    {
+     "family": "Francium",
+     "style": "Demi Italic",
+     "gdi_family": "Francium Demi",
+     "full_name": "Francium Demi Italic",
+     "postscript_name": "Francium-DemiItalic",
+     "weight": 600,
+     "width": 5,
+     "italic": true,
+     "characters": 1016,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Francium-Heavy.ttf",
+   "slug": "francium",
+   "bytes": 188756,
+   "sha256": "15917f8af743a884bae9b39ee976c003c932b23e2868a7be9d0dd3421313fd4d",
+   "faces": [
+    {
+     "family": "Francium",
+     "style": "Heavy",
+     "gdi_family": "Francium Heavy",
+     "full_name": "Francium Heavy",
+     "postscript_name": "Francium-Heavy",
+     "weight": 800,
+     "width": 5,
+     "italic": false,
+     "characters": 1016,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Francium-HeavyItalic.ttf",
+   "slug": "francium",
+   "bytes": 208340,
+   "sha256": "202e128c8112e910fc6f9547e1a99a9341488b1e7b783f56c0b31c3c69b99c2b",
+   "faces": [
+    {
+     "family": "Francium",
+     "style": "Heavy Italic",
+     "gdi_family": "Francium Heavy",
+     "full_name": "Francium Heavy Italic",
+     "postscript_name": "Francium-HeavyItalic",
+     "weight": 800,
+     "width": 5,
+     "italic": true,
+     "characters": 1016,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Francium-Medium.ttf",
+   "slug": "francium",
+   "bytes": 186560,
+   "sha256": "705708f9778fb7db55b6c0cdf3b48236f05b79cab53166ff6d1f60c6b66c2351",
+   "faces": [
+    {
+     "family": "Francium",
+     "style": "Medium",
+     "gdi_family": "Francium Medium",
+     "full_name": "Francium Medium",
+     "postscript_name": "Francium-Medium",
+     "weight": 500,
+     "width": 5,
+     "italic": false,
+     "characters": 1016,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Francium-MediumCond.ttf",
+   "slug": "francium",
+   "bytes": 187936,
+   "sha256": "9df7eae5b45e18d477598762ada3949d88be34e08a0ae6c1250b6fbac9c0b744",
+   "faces": [
+    {
+     "family": "Francium",
+     "style": "Medium Condensed",
+     "gdi_family": "Francium Medium Cond",
+     "full_name": "Francium Medium Condensed",
+     "postscript_name": "Francium-MediumCond",
+     "weight": 500,
+     "width": 3,
+     "italic": false,
+     "characters": 1016,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Francium-MediumItalic.ttf",
+   "slug": "francium",
+   "bytes": 205620,
+   "sha256": "bdd9a7648cf18e7809fb605c6d9dc56f952ca155fdcb54d3ebd381d421be31f8",
+   "faces": [
+    {
+     "family": "Francium",
+     "style": "Medium Italic",
+     "gdi_family": "Francium Medium",
+     "full_name": "Francium Medium Italic",
+     "postscript_name": "Francium-MediumItalic",
+     "weight": 500,
+     "width": 5,
+     "italic": true,
+     "characters": 1016,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Germanium-Bold.ttf",
+   "slug": "germanium",
+   "bytes": 279880,
+   "sha256": "4adb9ae5b24128c095aaba4842309157ac30fb31caac911a73d8934e389bda50",
+   "faces": [
+    {
+     "family": "Germanium",
+     "style": "Bold",
+     "gdi_family": "Germanium",
+     "full_name": "Germanium Bold",
+     "postscript_name": "Germanium-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 927,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Germanium-BoldItalic.ttf",
+   "slug": "germanium",
+   "bytes": 297772,
+   "sha256": "9d9b1779290bfbbdab28dc4fa5961c235b57812b19176557fb57caf0b741e307",
+   "faces": [
+    {
+     "family": "Germanium",
+     "style": "Bold Italic",
+     "gdi_family": "Germanium",
+     "full_name": "Germanium Bold Italic",
+     "postscript_name": "Germanium-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 927,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Germanium-Italic.ttf",
+   "slug": "germanium",
+   "bytes": 301204,
+   "sha256": "1da52ccf5d37835cf917e09ac15b24b20ea991b8ed130067dc29f34af3ea8266",
+   "faces": [
+    {
+     "family": "Germanium",
+     "style": "Italic",
+     "gdi_family": "Germanium",
+     "full_name": "Germanium Italic",
+     "postscript_name": "Germanium-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 927,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Germanium-Medium.ttf",
+   "slug": "germanium",
+   "bytes": 282444,
+   "sha256": "9370fd40d6a30c0307de9c55ae666185d6e2b8b1d482d5becd50703936945154",
+   "faces": [
+    {
+     "family": "Germanium",
+     "style": "Medium",
+     "gdi_family": "Germanium Medium",
+     "full_name": "Germanium Medium",
+     "postscript_name": "Germanium-Medium",
+     "weight": 500,
+     "width": 5,
+     "italic": false,
+     "characters": 927,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Germanium-MediumItalic.ttf",
+   "slug": "germanium",
+   "bytes": 296088,
+   "sha256": "09325957eb2dcb320a88d002074f19886d865cb714fa1fe476a15e4ca8e35a49",
+   "faces": [
+    {
+     "family": "Germanium",
+     "style": "Medium Italic",
+     "gdi_family": "Germanium Medium",
+     "full_name": "Germanium Medium Italic",
+     "postscript_name": "Germanium-MediumItalic",
+     "weight": 500,
+     "width": 5,
+     "italic": true,
+     "characters": 927,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Germanium-Regular.ttf",
+   "slug": "germanium",
+   "bytes": 282308,
+   "sha256": "4f2c0b6bf3180f2c6f3b54a45b343035e3604cf5dbfb7cc8c62d37b2660d0c9a",
+   "faces": [
+    {
+     "family": "Germanium",
+     "style": "Regular",
+     "gdi_family": "Germanium",
+     "full_name": "Germanium Regular",
+     "postscript_name": "Germanium-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 927,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Germanium-SemiBold.ttf",
+   "slug": "germanium",
+   "bytes": 282716,
+   "sha256": "552668300fc142e005c076257b128d24768b2c34ca09ea4825503702d4db9182",
+   "faces": [
+    {
+     "family": "Germanium",
+     "style": "SemiBold",
+     "gdi_family": "Germanium SemiBold",
+     "full_name": "Germanium SemiBold",
+     "postscript_name": "Germanium-SemiBold",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 927,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Germanium-SemiBoldItalic.ttf",
+   "slug": "germanium",
+   "bytes": 298912,
+   "sha256": "eb9e8b1f9a597f3c645f1b581987faefc0a6785cf20d14371b1bddf075ba0f2f",
+   "faces": [
+    {
+     "family": "Germanium",
+     "style": "SemiBold Italic",
+     "gdi_family": "Germanium SemiBold",
+     "full_name": "Germanium SemiBold Italic",
+     "postscript_name": "Germanium-SemiBoldItalic",
+     "weight": 600,
+     "width": 5,
+     "italic": true,
+     "characters": 927,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Gold-Bold.ttf",
+   "slug": "gold",
+   "bytes": 704188,
+   "sha256": "655d7c9c67140b9dc0d180b6a2aeb79725bf29f1cb2b6a6bb4d0b3a21895f038",
+   "faces": [
+    {
+     "family": "Gold",
+     "style": "Bold",
+     "gdi_family": "Gold",
+     "full_name": "Gold Bold",
+     "postscript_name": "Gold-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 2093,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Gold-BoldItalic.ttf",
+   "slug": "gold",
+   "bytes": 651328,
+   "sha256": "a01716eef1ab062b0496694bbd638f3e3b38df5dc9204147302398ddad57d449",
+   "faces": [
+    {
+     "family": "Gold",
+     "style": "Bold Italic",
+     "gdi_family": "Gold",
+     "full_name": "Gold Bold Italic",
+     "postscript_name": "Gold-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 2006,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Gold-ExtraBold.ttf",
+   "slug": "gold",
+   "bytes": 713244,
+   "sha256": "bdcdc61b5afdfc0a7e23a1f8df170258ce760fa247020c60852fb9e63047e153",
+   "faces": [
+    {
+     "family": "Gold",
+     "style": "ExtraBold",
+     "gdi_family": "Gold ExtraBold",
+     "full_name": "Gold ExtraBold",
+     "postscript_name": "Gold-ExtraBold",
+     "weight": 800,
+     "width": 5,
+     "italic": false,
+     "characters": 2093,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Gold-ExtraBoldItalic.ttf",
+   "slug": "gold",
+   "bytes": 649872,
+   "sha256": "79ddfdb0bfd9e85e52e412911f2519cc5dba0320768c6ff7a99fe356a4fae0da",
+   "faces": [
+    {
+     "family": "Gold",
+     "style": "ExtraBold Italic",
+     "gdi_family": "Gold ExtraBold",
+     "full_name": "Gold ExtraBold Italic",
+     "postscript_name": "Gold-ExtraBoldItalic",
+     "weight": 800,
+     "width": 5,
+     "italic": true,
+     "characters": 2006,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Gold-Italic.ttf",
+   "slug": "gold",
+   "bytes": 645380,
+   "sha256": "77be965ab20b7a35a5a8db8af754fbe29ae2addc1641881876e21aeda988761c",
+   "faces": [
+    {
+     "family": "Gold",
+     "style": "Italic",
+     "gdi_family": "Gold",
+     "full_name": "Gold Italic",
+     "postscript_name": "Gold-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 2006,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Gold-Medium.ttf",
+   "slug": "gold",
+   "bytes": 690088,
+   "sha256": "84dbd135ebf6f4b02210a397074d56218bb13be5a6544ae1ab0c1a84b0ef1e5a",
+   "faces": [
+    {
+     "family": "Gold",
+     "style": "Medium",
+     "gdi_family": "Gold Medium",
+     "full_name": "Gold Medium",
+     "postscript_name": "Gold-Medium",
+     "weight": 500,
+     "width": 5,
+     "italic": false,
+     "characters": 2093,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Gold-MediumItalic.ttf",
+   "slug": "gold",
+   "bytes": 655996,
+   "sha256": "744b5a7f1ccd240f71a0cfa5e2bb1b65ed33a72e3b113e2e14eb0a8d42b950e2",
+   "faces": [
+    {
+     "family": "Gold",
+     "style": "Medium Italic",
+     "gdi_family": "Gold Medium",
+     "full_name": "Gold Medium Italic",
+     "postscript_name": "Gold-MediumItalic",
+     "weight": 500,
+     "width": 5,
+     "italic": true,
+     "characters": 2006,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Gold-Regular.ttf",
+   "slug": "gold",
+   "bytes": 697704,
+   "sha256": "4de2f19718d0d07ab6590f2f73a9fae612733d7760c628bf586528f69e2a726a",
+   "faces": [
+    {
+     "family": "Gold",
+     "style": "Regular",
+     "gdi_family": "Gold",
+     "full_name": "Gold Regular",
+     "postscript_name": "Gold-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 2093,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Gold-SemiBold.ttf",
+   "slug": "gold",
+   "bytes": 702992,
+   "sha256": "f9f367aac5896339dc2ded40f4d3932e56f8702b87c01f47c971580466162d00",
+   "faces": [
+    {
+     "family": "Gold",
+     "style": "SemiBold",
+     "gdi_family": "Gold SemiBold",
+     "full_name": "Gold SemiBold",
+     "postscript_name": "Gold-SemiBold",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 2093,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Gold-SemiBoldItalic.ttf",
+   "slug": "gold",
+   "bytes": 646496,
+   "sha256": "11b7c503f90b7fbf8b3df1812054320b0a3869a4138e9c0f13f7b8b62d784008",
+   "faces": [
+    {
+     "family": "Gold",
+     "style": "SemiBold Italic",
+     "gdi_family": "Gold SemiBold",
+     "full_name": "Gold SemiBold Italic",
+     "postscript_name": "Gold-SemiBoldItalic",
+     "weight": 600,
+     "width": 5,
+     "italic": true,
+     "characters": 2006,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-Black.ttf",
+   "slug": "indium",
+   "bytes": 417756,
+   "sha256": "0c32f07428faca8d6c56151ec6f724630e075a2db7fd5255e065626cc123d7ef",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "Black",
+     "gdi_family": "Indium Black",
+     "full_name": "Indium Black",
+     "postscript_name": "Indium-Black",
+     "weight": 900,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-BlackItalic.ttf",
+   "slug": "indium",
+   "bytes": 425832,
+   "sha256": "28286fdc76deec0c6d75c29bfbaa2a7dcd0eb9b6df8239c654359276b3039d78",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "Black Italic",
+     "gdi_family": "Indium Black",
+     "full_name": "Indium Black Italic",
+     "postscript_name": "Indium-BlackItalic",
+     "weight": 900,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-Bold.ttf",
+   "slug": "indium",
+   "bytes": 418268,
+   "sha256": "db26ff07272c5a400974250b960f1ff03fb136bfbf055a5e53d6f8459abd638d",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "Bold",
+     "gdi_family": "Indium",
+     "full_name": "Indium Bold",
+     "postscript_name": "Indium-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-BoldItalic.ttf",
+   "slug": "indium",
+   "bytes": 423148,
+   "sha256": "e164eaf95fcb97287b35e7b1018babdcc1cc3651cd3437632cc2d5450958cb06",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "Bold Italic",
+     "gdi_family": "Indium",
+     "full_name": "Indium Bold Italic",
+     "postscript_name": "Indium-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-ExtraBold.ttf",
+   "slug": "indium",
+   "bytes": 419464,
+   "sha256": "ad3e2aa5e8dc818af469ad5cbf6f7c49c01fc46141fcd826ea4cea5d6d61b867",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "ExtraBold",
+     "gdi_family": "Indium ExtraBold",
+     "full_name": "Indium ExtraBold",
+     "postscript_name": "Indium-ExtraBold",
+     "weight": 800,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-ExtraBoldItalic.ttf",
+   "slug": "indium",
+   "bytes": 426100,
+   "sha256": "436a0d17d48c22e6530db78e9543317e6af68466ae86bd447a87a9abe19efbac",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "ExtraBold Italic",
+     "gdi_family": "Indium ExtraBold",
+     "full_name": "Indium ExtraBold Italic",
+     "postscript_name": "Indium-ExtraBoldItalic",
+     "weight": 800,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-ExtraLight.ttf",
+   "slug": "indium",
+   "bytes": 412444,
+   "sha256": "db02d877b4740aa42ecc8e0dfed3b88fd1ea73d05d7892f334fc1f127e6dfbae",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "ExtraLight",
+     "gdi_family": "Indium ExtraLight",
+     "full_name": "Indium ExtraLight",
+     "postscript_name": "Indium-ExtraLight",
+     "weight": 200,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-ExtraLightItalic.ttf",
+   "slug": "indium",
+   "bytes": 418064,
+   "sha256": "8d3ad1bd2457568f2b4e08624dd102a0ce06b509969fdc1e11f3e583d7ccccf5",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "ExtraLight Italic",
+     "gdi_family": "Indium ExtraLight",
+     "full_name": "Indium ExtraLight Italic",
+     "postscript_name": "Indium-ExtraLightItalic",
+     "weight": 200,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-Italic.ttf",
+   "slug": "indium",
+   "bytes": 415248,
+   "sha256": "e5a42d41118720c5745ce9c53ffa5425c11cd7df72727e4d9fb21abbccb2ce20",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "Italic",
+     "gdi_family": "Indium",
+     "full_name": "Indium Italic",
+     "postscript_name": "Indium-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-Light.ttf",
+   "slug": "indium",
+   "bytes": 410628,
+   "sha256": "b459cdfd8075377ee794ef0e11dd75ea3c9d42a35ea1b40d05b42e21d2845de3",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "Light",
+     "gdi_family": "Indium Light",
+     "full_name": "Indium Light",
+     "postscript_name": "Indium-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-LightItalic.ttf",
+   "slug": "indium",
+   "bytes": 417296,
+   "sha256": "c4aade4a4c760d2422269757acfb8e685d3bb74520223c10784c1d4d9650b409",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "Light Italic",
+     "gdi_family": "Indium Light",
+     "full_name": "Indium Light Italic",
+     "postscript_name": "Indium-LightItalic",
+     "weight": 300,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-Medium.ttf",
+   "slug": "indium",
+   "bytes": 415124,
+   "sha256": "12de6b62eea8ac9bbe235623243b27783acc45579ff72d8632456ef427974064",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "Medium",
+     "gdi_family": "Indium Medium",
+     "full_name": "Indium Medium",
+     "postscript_name": "Indium-Medium",
+     "weight": 500,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-MediumItalic.ttf",
+   "slug": "indium",
+   "bytes": 421292,
+   "sha256": "9328472435d0c708a94b0cd34854f11279c594478ea17e2cb9aeb9fb14760c51",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "Medium Italic",
+     "gdi_family": "Indium Medium",
+     "full_name": "Indium Medium Italic",
+     "postscript_name": "Indium-MediumItalic",
+     "weight": 500,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-Regular.ttf",
+   "slug": "indium",
+   "bytes": 409464,
+   "sha256": "bec1ca83c6ce68910b4f9106ce7c8f454dffb449f6a2c664e5f7d18f01c288df",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "Regular",
+     "gdi_family": "Indium",
+     "full_name": "Indium Regular",
+     "postscript_name": "Indium-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-SemiBold.ttf",
+   "slug": "indium",
+   "bytes": 417428,
+   "sha256": "d422cfad2051d5388af5c71ed7dab3a9dcb0afa9f8c586e67f4d6828ed95c8d8",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "SemiBold",
+     "gdi_family": "Indium SemiBold",
+     "full_name": "Indium SemiBold",
+     "postscript_name": "Indium-SemiBold",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-SemiBoldItalic.ttf",
+   "slug": "indium",
+   "bytes": 421820,
+   "sha256": "8235f4ce06fe8f2ea6baf23deb8fc53d5087374d36e27c08aea1cacc76b7b917",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "SemiBold Italic",
+     "gdi_family": "Indium SemiBold",
+     "full_name": "Indium SemiBold Italic",
+     "postscript_name": "Indium-SemiBoldItalic",
+     "weight": 600,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-Thin.ttf",
+   "slug": "indium",
+   "bytes": 404508,
+   "sha256": "f5ade03acf434940e8ffd7ad0b600caa3d7953f12428dc18d446ce9f05dc2aff",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "Thin",
+     "gdi_family": "Indium Thin",
+     "full_name": "Indium Thin",
+     "postscript_name": "Indium-Thin",
+     "weight": 100,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Indium-ThinItalic.ttf",
+   "slug": "indium",
+   "bytes": 411308,
+   "sha256": "5ea9dfba9b1377fd50d87aa77972797aaff1488b2e6ea89b2f7beffad3ae9644",
+   "faces": [
+    {
+     "family": "Indium",
+     "style": "Thin Italic",
+     "gdi_family": "Indium Thin",
+     "full_name": "Indium Thin Italic",
+     "postscript_name": "Indium-ThinItalic",
+     "weight": 100,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-Black.ttf",
+   "slug": "indium",
+   "bytes": 415292,
+   "sha256": "a7c05f6ac58f86bb5187ecd8e90cf573d3e785c94eccbfde933642a0dc20290e",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "Black",
+     "gdi_family": "Indium Display Black",
+     "full_name": "Indium Display Black",
+     "postscript_name": "IndiumDisplay-Black",
+     "weight": 900,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-BlackItalic.ttf",
+   "slug": "indium",
+   "bytes": 422532,
+   "sha256": "0a6da393d5b3d09689ecf476cbd40af6bcba95202e48ff51c108fc8f207e64b8",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "Black Italic",
+     "gdi_family": "Indium Display Black",
+     "full_name": "Indium Display Black Italic",
+     "postscript_name": "IndiumDisplay-BlackItalic",
+     "weight": 900,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-Bold.ttf",
+   "slug": "indium",
+   "bytes": 416604,
+   "sha256": "3dcf389170030106dd17c2118a932ea422fcad21aca8a67415aeae04a65e886b",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "Bold",
+     "gdi_family": "Indium Display",
+     "full_name": "Indium Display Bold",
+     "postscript_name": "IndiumDisplay-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-BoldItalic.ttf",
+   "slug": "indium",
+   "bytes": 421900,
+   "sha256": "7e491f10b77000dc915c53027f5208c2145e4bf303c0b72da58ca0e0b243cf7c",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "Bold Italic",
+     "gdi_family": "Indium Display",
+     "full_name": "Indium Display Bold Italic",
+     "postscript_name": "IndiumDisplay-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-ExtraBold.ttf",
+   "slug": "indium",
+   "bytes": 417392,
+   "sha256": "920676c57bed82ffbf735f74380e4ec933b5f5c0dc492d2a44512e5104c080a5",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "ExtraBold",
+     "gdi_family": "Indium Display ExtraBold",
+     "full_name": "Indium Display ExtraBold",
+     "postscript_name": "IndiumDisplay-ExtraBold",
+     "weight": 800,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-ExtraBoldItalic.ttf",
+   "slug": "indium",
+   "bytes": 424556,
+   "sha256": "b83c3f1ebb2225a320ce8e888ac9ac19081e82e0873de031dd763da20424651c",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "ExtraBold Italic",
+     "gdi_family": "Indium Display ExtraBold",
+     "full_name": "Indium Display ExtraBold Italic",
+     "postscript_name": "IndiumDisplay-ExtraBoldItalic",
+     "weight": 800,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-ExtraLight.ttf",
+   "slug": "indium",
+   "bytes": 404968,
+   "sha256": "18d2f8f41f72dc56928a5cb8989e3a5d468809d2525667c60915505c6bf53a34",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "ExtraLight",
+     "gdi_family": "Indium Display ExtraLight",
+     "full_name": "Indium Display ExtraLight",
+     "postscript_name": "IndiumDisplay-ExtraLight",
+     "weight": 200,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-ExtraLightItalic.ttf",
+   "slug": "indium",
+   "bytes": 411252,
+   "sha256": "bac46bf8b3182f5b2d5821512529b243b43ca5fb9d85a55926774b25a150549c",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "ExtraLight Italic",
+     "gdi_family": "Indium Display ExtraLight",
+     "full_name": "Indium Display ExtraLight Italic",
+     "postscript_name": "IndiumDisplay-ExtraLightItalic",
+     "weight": 200,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-Italic.ttf",
+   "slug": "indium",
+   "bytes": 412748,
+   "sha256": "b5d00843bea7a3d1e0a8961e89250cf4766828c5a7c41fcc6b490429b98ee3ed",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "Italic",
+     "gdi_family": "Indium Display",
+     "full_name": "Indium Display Italic",
+     "postscript_name": "IndiumDisplay-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-Light.ttf",
+   "slug": "indium",
+   "bytes": 410852,
+   "sha256": "beb84b0f67b3712be956eb78659976e69f7ee00a5ebf27bc8fc0b884aba9e69c",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "Light",
+     "gdi_family": "Indium Display Light",
+     "full_name": "Indium Display Light",
+     "postscript_name": "IndiumDisplay-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-LightItalic.ttf",
+   "slug": "indium",
+   "bytes": 416372,
+   "sha256": "d961cf24a208c7504b206c920df601f26ef182c1219b1f4692dc5c51ff677cdd",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "Light Italic",
+     "gdi_family": "Indium Display Light",
+     "full_name": "Indium Display Light Italic",
+     "postscript_name": "IndiumDisplay-LightItalic",
+     "weight": 300,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-Medium.ttf",
+   "slug": "indium",
+   "bytes": 414396,
+   "sha256": "d38bb96cda60de3aa7d345ffbfaa715f70cf6e7ac2513ca0217774e5c2b0ce8a",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "Medium",
+     "gdi_family": "Indium Display Medium",
+     "full_name": "Indium Display Medium",
+     "postscript_name": "IndiumDisplay-Medium",
+     "weight": 500,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-MediumItalic.ttf",
+   "slug": "indium",
+   "bytes": 420048,
+   "sha256": "d5aff9469483bdc12c55547e18b35b8db6ece3c0c2ad4ba85b9b84c60d2836aa",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "Medium Italic",
+     "gdi_family": "Indium Display Medium",
+     "full_name": "Indium Display Medium Italic",
+     "postscript_name": "IndiumDisplay-MediumItalic",
+     "weight": 500,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-Regular.ttf",
+   "slug": "indium",
+   "bytes": 406752,
+   "sha256": "3b30f926a2696002219989d3961479d20beed86fcc9118b7fc54209d77bbf8dc",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "Regular",
+     "gdi_family": "Indium Display",
+     "full_name": "Indium Display Regular",
+     "postscript_name": "IndiumDisplay-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-SemiBold.ttf",
+   "slug": "indium",
+   "bytes": 416220,
+   "sha256": "e534252d6a6d969af40aa408edba0ced4247ba5e457f30008d03461a118403bd",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "SemiBold",
+     "gdi_family": "Indium Display SemiBold",
+     "full_name": "Indium Display SemiBold",
+     "postscript_name": "IndiumDisplay-SemiBold",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-SemiBoldItalic.ttf",
+   "slug": "indium",
+   "bytes": 422312,
+   "sha256": "70a8c08890b4ef8b00001eb28ed779b10b16713ab5e13411cfb45dcbbe38da4d",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "SemiBold Italic",
+     "gdi_family": "Indium Display SemiBold",
+     "full_name": "Indium Display SemiBold Italic",
+     "postscript_name": "IndiumDisplay-SemiBoldItalic",
+     "weight": 600,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-Thin.ttf",
+   "slug": "indium",
+   "bytes": 400692,
+   "sha256": "77a2bfa0f87fdfc391cdc443839d54ab7ac9383a4addd963be59fab9e591ae8d",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "Thin",
+     "gdi_family": "Indium Display Thin",
+     "full_name": "Indium Display Thin",
+     "postscript_name": "IndiumDisplay-Thin",
+     "weight": 100,
+     "width": 5,
+     "italic": false,
+     "characters": 2852,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "IndiumDisplay-ThinItalic.ttf",
+   "slug": "indium",
+   "bytes": 406448,
+   "sha256": "a28e40fc8e38c9e0de1753a2bee05e8da5c980e7654f6bfd71729536a68fa3a9",
+   "faces": [
+    {
+     "family": "Indium Display",
+     "style": "Thin Italic",
+     "gdi_family": "Indium Display Thin",
+     "full_name": "Indium Display Thin Italic",
+     "postscript_name": "IndiumDisplay-ThinItalic",
+     "weight": 100,
+     "width": 5,
+     "italic": true,
+     "characters": 2816,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Iodine-Regular.ttf",
+   "slug": "iodine",
+   "bytes": 148492,
+   "sha256": "83969c6c1233d0052d84916b55b018dd48a7d069d90799a26dba3daa7562e241",
+   "faces": [
+    {
+     "family": "Iodine",
+     "style": "Regular",
+     "gdi_family": "Iodine",
+     "full_name": "Iodine Regular",
+     "postscript_name": "Iodine-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1019,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Iridium-Regular.ttf",
+   "slug": "iridium",
+   "bytes": 192172,
+   "sha256": "641c991e6562ec299e58204bf85f4744597191e96c2bae97b547d9bdc142a2b6",
+   "faces": [
+    {
+     "family": "Iridium",
+     "style": "Regular",
+     "gdi_family": "Iridium",
+     "full_name": "Iridium",
+     "postscript_name": "Iridium-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1066,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "LutetiumMono-Bold.ttf",
+   "slug": "lutetium-mono",
+   "bytes": 326548,
+   "sha256": "b4ca397a4a3de7ca0d28d7337847e766dd1bb668b9e8cce156f0fd3361ffff5a",
+   "faces": [
+    {
+     "family": "Lutetium Mono",
+     "style": "Bold",
+     "gdi_family": "Lutetium Mono",
+     "full_name": "Lutetium Mono Bold",
+     "postscript_name": "LutetiumMono-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 3266,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "LutetiumMono-BoldOblique.ttf",
+   "slug": "lutetium-mono",
+   "bytes": 308376,
+   "sha256": "b73829ca69d9479229ada207cd112cd4817ae291b4243c9e67685e3c820feccc",
+   "faces": [
+    {
+     "family": "Lutetium Mono",
+     "style": "Bold Oblique",
+     "gdi_family": "Lutetium Mono",
+     "full_name": "Lutetium Mono Bold Oblique",
+     "postscript_name": "LutetiumMono-BoldOblique",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 2954,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "LutetiumMono-Oblique.ttf",
+   "slug": "lutetium-mono",
+   "bytes": 312484,
+   "sha256": "526ab2aaca1a02cad4339f218b223606a799f2a676eabd67ca8b1c46be38ad8e",
+   "faces": [
+    {
+     "family": "Lutetium Mono",
+     "style": "Oblique",
+     "gdi_family": "Lutetium Mono",
+     "full_name": "Lutetium Mono Oblique",
+     "postscript_name": "LutetiumMono-Oblique",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 3016,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "LutetiumMono-Regular.ttf",
+   "slug": "lutetium-mono",
+   "bytes": 331192,
+   "sha256": "ff83f27ea907f8bfb4cac9c891b46a81dfedd508174da5a9f9e0d09d2b7d458b",
+   "faces": [
+    {
+     "family": "Lutetium Mono",
+     "style": "Regular",
+     "gdi_family": "Lutetium Mono",
+     "full_name": "Lutetium Mono",
+     "postscript_name": "LutetiumMono-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 3327,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "ManganeseMath-Regular.ttf",
+   "slug": "manganese-math",
+   "bytes": 1477348,
+   "sha256": "1cbcde7befc6bbd6b033a790ad7f53ae39c3aa527b318152d82f429940dac9be",
+   "faces": [
+    {
+     "family": "Manganese Math",
+     "style": "Regular",
+     "gdi_family": "Manganese Math",
+     "full_name": "Manganese Math Regular",
+     "postscript_name": "ManganeseMath-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 4621,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Molybdenum-Regular.ttf",
+   "slug": "molybdenum",
+   "bytes": 9572,
+   "sha256": "1ced8e998be95ee8c5c003e8d1b864bdd56e7dcae5c4ce2507986237afe6280e",
+   "faces": [
+    {
+     "family": "Molybdenum",
+     "style": "Regular",
+     "gdi_family": "Molybdenum",
+     "full_name": "Molybdenum Regular",
+     "postscript_name": "Molybdenum-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 0,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Neodymium-Bold.ttc",
+   "slug": "neodymium",
+   "bytes": 20058772,
+   "sha256": "53bc329a38499d612d39d2f1e97ab346f4e4b026d2adc7407ef8defcd62ffe7a",
+   "faces": [
+    {
+     "family": "Neodymium JP",
+     "style": "Bold",
+     "gdi_family": "Neodymium JP",
+     "full_name": "Neodymium JP Bold",
+     "postscript_name": "NeodymiumJP-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium KR",
+     "style": "Bold",
+     "gdi_family": "Neodymium KR",
+     "full_name": "Neodymium KR Bold",
+     "postscript_name": "NeodymiumKR-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium SC",
+     "style": "Bold",
+     "gdi_family": "Neodymium SC",
+     "full_name": "Neodymium SC Bold",
+     "postscript_name": "NeodymiumSC-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium TC",
+     "style": "Bold",
+     "gdi_family": "Neodymium TC",
+     "full_name": "Neodymium TC Bold",
+     "postscript_name": "NeodymiumTC-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium HK",
+     "style": "Bold",
+     "gdi_family": "Neodymium HK",
+     "full_name": "Neodymium HK Bold",
+     "postscript_name": "NeodymiumHK-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium Mono JP",
+     "style": "Bold",
+     "gdi_family": "Neodymium Mono JP",
+     "full_name": "Neodymium Mono JP Bold",
+     "postscript_name": "NeodymiumMonoJP-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium Mono KR",
+     "style": "Bold",
+     "gdi_family": "Neodymium Mono KR",
+     "full_name": "Neodymium Mono KR Bold",
+     "postscript_name": "NeodymiumMonoKR-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium Mono SC",
+     "style": "Bold",
+     "gdi_family": "Neodymium Mono SC",
+     "full_name": "Neodymium Mono SC Bold",
+     "postscript_name": "NeodymiumMonoSC-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium Mono TC",
+     "style": "Bold",
+     "gdi_family": "Neodymium Mono TC",
+     "full_name": "Neodymium Mono TC Bold",
+     "postscript_name": "NeodymiumMonoTC-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium Mono HK",
+     "style": "Bold",
+     "gdi_family": "Neodymium Mono HK",
+     "full_name": "Neodymium Mono HK Bold",
+     "postscript_name": "NeodymiumMonoHK-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium UI JP",
+     "style": "Bold",
+     "gdi_family": "Neodymium UI JP",
+     "full_name": "Neodymium UI JP Bold",
+     "postscript_name": "NeodymiumUIJP-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium UI KR",
+     "style": "Bold",
+     "gdi_family": "Neodymium UI KR",
+     "full_name": "Neodymium UI KR Bold",
+     "postscript_name": "NeodymiumUIKR-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium UI SC",
+     "style": "Bold",
+     "gdi_family": "Neodymium UI SC",
+     "full_name": "Neodymium UI SC Bold",
+     "postscript_name": "NeodymiumUISC-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium UI TC",
+     "style": "Bold",
+     "gdi_family": "Neodymium UI TC",
+     "full_name": "Neodymium UI TC Bold",
+     "postscript_name": "NeodymiumUITC-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium UI HK",
+     "style": "Bold",
+     "gdi_family": "Neodymium UI HK",
+     "full_name": "Neodymium UI HK Bold",
+     "postscript_name": "NeodymiumUIHK-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Neodymium-Light.ttc",
+   "slug": "neodymium",
+   "bytes": 18170396,
+   "sha256": "f4df2b7c8ebe21c095fab85cfe0122a75b89523a007945d25c0b17bb7b53f63a",
+   "faces": [
+    {
+     "family": "Neodymium JP",
+     "style": "Light",
+     "gdi_family": "Neodymium JP Light",
+     "full_name": "Neodymium JP Light",
+     "postscript_name": "NeodymiumJP-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium KR",
+     "style": "Light",
+     "gdi_family": "Neodymium KR Light",
+     "full_name": "Neodymium KR Light",
+     "postscript_name": "NeodymiumKR-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium SC",
+     "style": "Light",
+     "gdi_family": "Neodymium SC Light",
+     "full_name": "Neodymium SC Light",
+     "postscript_name": "NeodymiumSC-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium TC",
+     "style": "Light",
+     "gdi_family": "Neodymium TC Light",
+     "full_name": "Neodymium TC Light",
+     "postscript_name": "NeodymiumTC-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium HK",
+     "style": "Light",
+     "gdi_family": "Neodymium HK Light",
+     "full_name": "Neodymium HK Light",
+     "postscript_name": "NeodymiumHK-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium UI JP",
+     "style": "Light",
+     "gdi_family": "Neodymium UI JP Light",
+     "full_name": "Neodymium UI JP Light",
+     "postscript_name": "NeodymiumUIJP-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium UI KR",
+     "style": "Light",
+     "gdi_family": "Neodymium UI KR Light",
+     "full_name": "Neodymium UI KR Light",
+     "postscript_name": "NeodymiumUIKR-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium UI SC",
+     "style": "Light",
+     "gdi_family": "Neodymium UI SC Light",
+     "full_name": "Neodymium UI SC Light",
+     "postscript_name": "NeodymiumUISC-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium UI TC",
+     "style": "Light",
+     "gdi_family": "Neodymium UI TC Light",
+     "full_name": "Neodymium UI TC Light",
+     "postscript_name": "NeodymiumUITC-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium UI HK",
+     "style": "Light",
+     "gdi_family": "Neodymium UI HK Light",
+     "full_name": "Neodymium UI HK Light",
+     "postscript_name": "NeodymiumUIHK-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Neodymium-Regular.ttc",
+   "slug": "neodymium",
+   "bytes": 19492796,
+   "sha256": "ed6eb3e2f000d28143f7201e208c97ce1e6a8555829545d6ffa25af721a85955",
+   "faces": [
+    {
+     "family": "Neodymium JP",
+     "style": "Regular",
+     "gdi_family": "Neodymium JP",
+     "full_name": "Neodymium JP",
+     "postscript_name": "NeodymiumJP-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium KR",
+     "style": "Regular",
+     "gdi_family": "Neodymium KR",
+     "full_name": "Neodymium KR",
+     "postscript_name": "NeodymiumKR-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium SC",
+     "style": "Regular",
+     "gdi_family": "Neodymium SC",
+     "full_name": "Neodymium SC",
+     "postscript_name": "NeodymiumSC-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium TC",
+     "style": "Regular",
+     "gdi_family": "Neodymium TC",
+     "full_name": "Neodymium TC",
+     "postscript_name": "NeodymiumTC-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium HK",
+     "style": "Regular",
+     "gdi_family": "Neodymium HK",
+     "full_name": "Neodymium HK",
+     "postscript_name": "NeodymiumHK-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium Mono JP",
+     "style": "Regular",
+     "gdi_family": "Neodymium Mono JP",
+     "full_name": "Neodymium Mono JP",
+     "postscript_name": "NeodymiumMonoJP-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium Mono KR",
+     "style": "Regular",
+     "gdi_family": "Neodymium Mono KR",
+     "full_name": "Neodymium Mono KR",
+     "postscript_name": "NeodymiumMonoKR-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium Mono SC",
+     "style": "Regular",
+     "gdi_family": "Neodymium Mono SC",
+     "full_name": "Neodymium Mono SC",
+     "postscript_name": "NeodymiumMonoSC-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium Mono TC",
+     "style": "Regular",
+     "gdi_family": "Neodymium Mono TC",
+     "full_name": "Neodymium Mono TC",
+     "postscript_name": "NeodymiumMonoTC-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium Mono HK",
+     "style": "Regular",
+     "gdi_family": "Neodymium Mono HK",
+     "full_name": "Neodymium Mono HK",
+     "postscript_name": "NeodymiumMonoHK-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium UI JP",
+     "style": "Regular",
+     "gdi_family": "Neodymium UI JP",
+     "full_name": "Neodymium UI JP",
+     "postscript_name": "NeodymiumUIJP-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium UI KR",
+     "style": "Regular",
+     "gdi_family": "Neodymium UI KR",
+     "full_name": "Neodymium UI KR",
+     "postscript_name": "NeodymiumUIKR-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium UI SC",
+     "style": "Regular",
+     "gdi_family": "Neodymium UI SC",
+     "full_name": "Neodymium UI SC",
+     "postscript_name": "NeodymiumUISC-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium UI TC",
+     "style": "Regular",
+     "gdi_family": "Neodymium UI TC",
+     "full_name": "Neodymium UI TC",
+     "postscript_name": "NeodymiumUITC-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    },
+    {
+     "family": "Neodymium UI HK",
+     "style": "Regular",
+     "gdi_family": "Neodymium UI HK",
+     "full_name": "Neodymium UI HK",
+     "postscript_name": "NeodymiumUIHK-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 44810,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Neon-Regular.ttf",
+   "slug": "neon",
+   "bytes": 7133056,
+   "sha256": "82a87cc7738963a9806c3a22b5c9d940a30af6e85273d514e5f5aba74cc4b3ba",
+   "faces": [
+    {
+     "family": "Neon",
+     "style": "Regular",
+     "gdi_family": "Neon",
+     "full_name": "Neon",
+     "postscript_name": "Neon-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1509,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "NickelMono-Black.ttf",
+   "slug": "nickel-mono",
+   "bytes": 219712,
+   "sha256": "27541ff22f511b30addb28b557f5d5977d30806af08a6801f2f3ade043c38636",
+   "faces": [
+    {
+     "family": "Nickel Mono",
+     "style": "Black",
+     "gdi_family": "Nickel Mono Black",
+     "full_name": "Nickel Mono Black",
+     "postscript_name": "NickelMono-Black",
+     "weight": 900,
+     "width": 6,
+     "italic": false,
+     "characters": 1295,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "NickelMono-BlackItalic.ttf",
+   "slug": "nickel-mono",
+   "bytes": 223728,
+   "sha256": "135123e6c92c82c68e89a16243fba86474e5f2403ed7e9950d63c612c2150113",
+   "faces": [
+    {
+     "family": "Nickel Mono",
+     "style": "Black Italic",
+     "gdi_family": "Nickel Mono Black",
+     "full_name": "Nickel Mono Black Italic",
+     "postscript_name": "NickelMono-BlackItalic",
+     "weight": 900,
+     "width": 6,
+     "italic": true,
+     "characters": 1295,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "NickelMono-Bold.ttf",
+   "slug": "nickel-mono",
+   "bytes": 211804,
+   "sha256": "b64c8465e300906d417d1d9653e7bcf9be33cd07808dd5c9ed70c07a9ebcf02f",
+   "faces": [
+    {
+     "family": "Nickel Mono",
+     "style": "Bold",
+     "gdi_family": "Nickel Mono",
+     "full_name": "Nickel Mono Bold",
+     "postscript_name": "NickelMono-Bold",
+     "weight": 700,
+     "width": 6,
+     "italic": false,
+     "characters": 1295,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "NickelMono-BoldItalic.ttf",
+   "slug": "nickel-mono",
+   "bytes": 215948,
+   "sha256": "b1f024dc4510c9c8a1143bb14cfb0f7d255f608dbd14af28bfec048ff82181ec",
+   "faces": [
+    {
+     "family": "Nickel Mono",
+     "style": "Bold Italic",
+     "gdi_family": "Nickel Mono",
+     "full_name": "Nickel Mono Bold Italic",
+     "postscript_name": "NickelMono-BoldItalic",
+     "weight": 700,
+     "width": 6,
+     "italic": true,
+     "characters": 1295,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "NickelMono-ExtraBold.ttf",
+   "slug": "nickel-mono",
+   "bytes": 213356,
+   "sha256": "65772b198064f09e70ed288633931c4cd0a6209b4a05f7bd82b09334158875cf",
+   "faces": [
+    {
+     "family": "Nickel Mono",
+     "style": "ExtraBold",
+     "gdi_family": "Nickel Mono ExtraBold",
+     "full_name": "Nickel Mono ExtraBold",
+     "postscript_name": "NickelMono-ExtraBold",
+     "weight": 800,
+     "width": 6,
+     "italic": false,
+     "characters": 1295,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "NickelMono-ExtraBoldItalic.ttf",
+   "slug": "nickel-mono",
+   "bytes": 216732,
+   "sha256": "f4bea14a7c1a174274f6404ced2bacdad3bfd9947068405128a54461ea2d0a17",
+   "faces": [
+    {
+     "family": "Nickel Mono",
+     "style": "ExtraBold Italic",
+     "gdi_family": "Nickel Mono ExtraBold",
+     "full_name": "Nickel Mono ExtraBold Italic",
+     "postscript_name": "NickelMono-ExtraBoldItalic",
+     "weight": 800,
+     "width": 6,
+     "italic": true,
+     "characters": 1295,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "NickelMono-ExtraLight.ttf",
+   "slug": "nickel-mono",
+   "bytes": 207936,
+   "sha256": "207e490922212121fac1c52ae4611918dd2ba176209dd596e713a3c02bf67b1b",
+   "faces": [
+    {
+     "family": "Nickel Mono",
+     "style": "ExtraLight",
+     "gdi_family": "Nickel Mono ExtraLight",
+     "full_name": "Nickel Mono ExtraLight",
+     "postscript_name": "NickelMono-ExtraLight",
+     "weight": 200,
+     "width": 6,
+     "italic": false,
+     "characters": 1295,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "NickelMono-ExtraLightItalic.ttf",
+   "slug": "nickel-mono",
+   "bytes": 209968,
+   "sha256": "a09e631b2a33a3ba3064fdd838fb140f67aa4494c68006474c33945b12693df4",
+   "faces": [
+    {
+     "family": "Nickel Mono",
+     "style": "ExtraLight Italic",
+     "gdi_family": "Nickel Mono ExtraLight",
+     "full_name": "Nickel Mono ExtraLight Italic",
+     "postscript_name": "NickelMono-ExtraLightItalic",
+     "weight": 200,
+     "width": 6,
+     "italic": true,
+     "characters": 1295,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "NickelMono-Italic.ttf",
+   "slug": "nickel-mono",
+   "bytes": 226316,
+   "sha256": "060e35ebca0b7782bf2dc186665cc9e238250da4ea96bbf70ed1b945acbf0e61",
+   "faces": [
+    {
+     "family": "Nickel Mono",
+     "style": "Italic",
+     "gdi_family": "Nickel Mono",
+     "full_name": "Nickel Mono Italic",
+     "postscript_name": "NickelMono-Italic",
+     "weight": 400,
+     "width": 6,
+     "italic": true,
+     "characters": 1295,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "NickelMono-Light.ttf",
+   "slug": "nickel-mono",
+   "bytes": 206804,
+   "sha256": "5f49dafbf09c333bb7a42d3857fa86fe569aa3a8176ac77db2e13c6199323fc0",
+   "faces": [
+    {
+     "family": "Nickel Mono",
+     "style": "Light",
+     "gdi_family": "Nickel Mono Light",
+     "full_name": "Nickel Mono Light",
+     "postscript_name": "NickelMono-Light",
+     "weight": 300,
+     "width": 6,
+     "italic": false,
+     "characters": 1295,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "NickelMono-LightItalic.ttf",
+   "slug": "nickel-mono",
+   "bytes": 208836,
+   "sha256": "1fcf88f11130e7d00833520cc473d1f36eaa9d999dc0278b0b7954f6814e4ad6",
+   "faces": [
+    {
+     "family": "Nickel Mono",
+     "style": "Light Italic",
+     "gdi_family": "Nickel Mono Light",
+     "full_name": "Nickel Mono Light Italic",
+     "postscript_name": "NickelMono-LightItalic",
+     "weight": 300,
+     "width": 6,
+     "italic": true,
+     "characters": 1295,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "NickelMono-Medium.ttf",
+   "slug": "nickel-mono",
+   "bytes": 212760,
+   "sha256": "ca327c1d715366fe3c6b3f054bb4cf594628da9ffab167c6cf3f52bd0ab6e7c6",
+   "faces": [
+    {
+     "family": "Nickel Mono",
+     "style": "Medium",
+     "gdi_family": "Nickel Mono Medium",
+     "full_name": "Nickel Mono Medium",
+     "postscript_name": "NickelMono-Medium",
+     "weight": 500,
+     "width": 6,
+     "italic": false,
+     "characters": 1295,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "NickelMono-MediumItalic.ttf",
+   "slug": "nickel-mono",
+   "bytes": 213772,
+   "sha256": "835a425062f0c347020d581c58f63955d3aa23e20d8b2567211f5f0ea35d74f0",
+   "faces": [
+    {
+     "family": "Nickel Mono",
+     "style": "Medium Italic",
+     "gdi_family": "Nickel Mono Medium",
+     "full_name": "Nickel Mono Medium Italic",
+     "postscript_name": "NickelMono-MediumItalic",
+     "weight": 500,
+     "width": 6,
+     "italic": true,
+     "characters": 1295,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "NickelMono-Regular.ttf",
+   "slug": "nickel-mono",
+   "bytes": 225060,
+   "sha256": "fb65e73f0288c6180dff2a92cfeb2e079035e6094598e534fc255ce4e781b89a",
+   "faces": [
+    {
+     "family": "Nickel Mono",
+     "style": "Regular",
+     "gdi_family": "Nickel Mono",
+     "full_name": "Nickel Mono",
+     "postscript_name": "NickelMono-Regular",
+     "weight": 400,
+     "width": 6,
+     "italic": false,
+     "characters": 1295,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "NickelMono-SemiBold.ttf",
+   "slug": "nickel-mono",
+   "bytes": 212472,
+   "sha256": "461703bc76e1dae1a19ef14b5329411342bb373dc4ceea9801ad88aea0d22d85",
+   "faces": [
+    {
+     "family": "Nickel Mono",
+     "style": "SemiBold",
+     "gdi_family": "Nickel Mono SemiBold",
+     "full_name": "Nickel Mono SemiBold",
+     "postscript_name": "NickelMono-SemiBold",
+     "weight": 600,
+     "width": 6,
+     "italic": false,
+     "characters": 1295,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "NickelMono-SemiBoldItalic.ttf",
+   "slug": "nickel-mono",
+   "bytes": 213760,
+   "sha256": "edf430d2b6d763b6726f8bf816d80d70c5a634efd194e16250cb523b5574b13b",
+   "faces": [
+    {
+     "family": "Nickel Mono",
+     "style": "SemiBold Italic",
+     "gdi_family": "Nickel Mono SemiBold",
+     "full_name": "Nickel Mono SemiBold Italic",
+     "postscript_name": "NickelMono-SemiBoldItalic",
+     "weight": 600,
+     "width": 6,
+     "italic": true,
+     "characters": 1295,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Platinum-Bold.ttf",
+   "slug": "platinum",
+   "bytes": 490908,
+   "sha256": "57ca71c142d16ce7ce4947f58fe1268ec25bb1804ffa8c3c8a76ce348b7dde94",
+   "faces": [
+    {
+     "family": "Platinum",
+     "style": "Bold",
+     "gdi_family": "Platinum",
+     "full_name": "Platinum Bold",
+     "postscript_name": "Platinum-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 1291,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Platinum-BoldItalic.ttf",
+   "slug": "platinum",
+   "bytes": 525064,
+   "sha256": "eefe8f5e03ce56c79664e7e668ba9a3fb572036203fc32f647f8b6038b3d678c",
+   "faces": [
+    {
+     "family": "Platinum",
+     "style": "Bold Italic",
+     "gdi_family": "Platinum",
+     "full_name": "Platinum Bold Italic",
+     "postscript_name": "Platinum-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 1291,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Platinum-Italic.ttf",
+   "slug": "platinum",
+   "bytes": 495624,
+   "sha256": "1afd84c72c04a3409a3ad24db449ab1fd2877ba1538cf12297b4e1e0f53222a3",
+   "faces": [
+    {
+     "family": "Platinum",
+     "style": "Italic",
+     "gdi_family": "Platinum",
+     "full_name": "Platinum Italic",
+     "postscript_name": "Platinum-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 1291,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Platinum-Regular.ttf",
+   "slug": "platinum",
+   "bytes": 540884,
+   "sha256": "8cd82fdcd707e8192f97c1016fa1e48bd1ed594816c1fb22a14c28545c33b1e5",
+   "faces": [
+    {
+     "family": "Platinum",
+     "style": "Regular",
+     "gdi_family": "Platinum",
+     "full_name": "Platinum Regular",
+     "postscript_name": "Platinum-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1291,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "RhodiumWeb-Regular.ttf",
+   "slug": "rhodium-web",
+   "bytes": 100864,
+   "sha256": "432a3d6e52df926d4122c354e0167b43df3fddbc943dbf35e0df07ad0fa61dea",
+   "faces": [
+    {
+     "family": "Rhodium Web",
+     "style": "Regular",
+     "gdi_family": "Rhodium Web",
+     "full_name": "Rhodium Web",
+     "postscript_name": "RhodiumWeb-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 0,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SeleniumUI-Bold.ttf",
+   "slug": "selenium-ui",
+   "bytes": 79028,
+   "sha256": "f536bc46e688201f1047cfe96ad758e6e817de21beebc13e85a90ac82b833b2c",
+   "faces": [
+    {
+     "family": "Selenium UI",
+     "style": "Bold",
+     "gdi_family": "Selenium UI",
+     "full_name": "Selenium UI Bold",
+     "postscript_name": "SeleniumUI-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 408,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SeleniumUI-BoldItalic.ttf",
+   "slug": "selenium-ui",
+   "bytes": 91256,
+   "sha256": "3b66fa622d2a193fa4236a38f81ab8976c6e82a9f8805e78a8be174e6ffff4cd",
+   "faces": [
+    {
+     "family": "Selenium UI",
+     "style": "Bold Italic",
+     "gdi_family": "Selenium UI",
+     "full_name": "Selenium UI Bold Italic",
+     "postscript_name": "SeleniumUI-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 408,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SeleniumUI-Italic.ttf",
+   "slug": "selenium-ui",
+   "bytes": 87832,
+   "sha256": "979455b588d490ba8bc975c64310a32f32478fd12a7216d3ff228acd37878fed",
+   "faces": [
+    {
+     "family": "Selenium UI",
+     "style": "Italic",
+     "gdi_family": "Selenium UI",
+     "full_name": "Selenium UI Italic",
+     "postscript_name": "SeleniumUI-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 408,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SeleniumUI-Light.ttf",
+   "slug": "selenium-ui",
+   "bytes": 76676,
+   "sha256": "4db2514107973a55d84a00d6e87a248ad99557fbc49f0307829e12cd43d623c9",
+   "faces": [
+    {
+     "family": "Selenium UI",
+     "style": "Light",
+     "gdi_family": "Selenium UI Light",
+     "full_name": "Selenium UI Light",
+     "postscript_name": "SeleniumUI-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 408,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SeleniumUI-LightItalic.ttf",
+   "slug": "selenium-ui",
+   "bytes": 87036,
+   "sha256": "f1e99622b2bcf9c4d260af728145caeb50ce4a2b58353dbb6f53810876026558",
+   "faces": [
+    {
+     "family": "Selenium UI",
+     "style": "Light Italic",
+     "gdi_family": "Selenium UI Light",
+     "full_name": "Selenium UI Light Italic",
+     "postscript_name": "SeleniumUI-LightItalic",
+     "weight": 300,
+     "width": 5,
+     "italic": true,
+     "characters": 408,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SeleniumUI-Regular.ttf",
+   "slug": "selenium-ui",
+   "bytes": 77776,
+   "sha256": "4bcd254af8282af23412c0e3d88dfb76fd0240489a1df5718321ce3296ec6477",
+   "faces": [
+    {
+     "family": "Selenium UI",
+     "style": "Regular",
+     "gdi_family": "Selenium UI",
+     "full_name": "Selenium UI Regular",
+     "postscript_name": "SeleniumUI-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 408,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SeleniumUI-Semibold.ttf",
+   "slug": "selenium-ui",
+   "bytes": 77212,
+   "sha256": "7b7f285acbaf2890b1087125dfe5d62cf137a75f364e08fcfd42839a6100a655",
+   "faces": [
+    {
+     "family": "Selenium UI",
+     "style": "Semibold",
+     "gdi_family": "Selenium UI Semibold",
+     "full_name": "Selenium UI Semibold",
+     "postscript_name": "SeleniumUI-Semibold",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 408,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SeleniumUI-SemiboldItalic.ttf",
+   "slug": "selenium-ui",
+   "bytes": 86776,
+   "sha256": "a6fa19cefc09ce1522d7228b6fe3df67564d80b54940c4f9a59ddf70da11b8f9",
+   "faces": [
+    {
+     "family": "Selenium UI",
+     "style": "Semibold Italic",
+     "gdi_family": "Selenium UI Semibold",
+     "full_name": "Selenium UI Semibold Italic",
+     "postscript_name": "SeleniumUI-SemiboldItalic",
+     "weight": 600,
+     "width": 5,
+     "italic": true,
+     "characters": 408,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SeleniumUI-Semilight.ttf",
+   "slug": "selenium-ui",
+   "bytes": 77692,
+   "sha256": "574ffc3f14f1751c49ca5f189cd0cf7b900eaab786357a3125cd82efef8b7dcd",
+   "faces": [
+    {
+     "family": "Selenium UI",
+     "style": "Semilight",
+     "gdi_family": "Selenium UI Semilight",
+     "full_name": "Selenium UI Semilight",
+     "postscript_name": "SeleniumUI-Semilight",
+     "weight": 350,
+     "width": 5,
+     "italic": false,
+     "characters": 408,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SeleniumUI-SemilightItalic.ttf",
+   "slug": "selenium-ui",
+   "bytes": 87684,
+   "sha256": "4ba047c53dc6ec2a2066d393da2406ef31032d6da1d4bf28a6e0e46e25ed29fb",
+   "faces": [
+    {
+     "family": "Selenium UI",
+     "style": "Semilight Italic",
+     "gdi_family": "Selenium UI Semilight",
+     "full_name": "Selenium UI Semilight Italic",
+     "postscript_name": "SeleniumUI-SemilightItalic",
+     "weight": 350,
+     "width": 5,
+     "italic": true,
+     "characters": 408,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconBanner-Bold.ttf",
+   "slug": "silicon",
+   "bytes": 444420,
+   "sha256": "4ea001b146b2b1a913127b226d8ccbb6895f4dc496c35ea2d7055411ead920ed",
+   "faces": [
+    {
+     "family": "Silicon Banner",
+     "style": "Bold",
+     "gdi_family": "Silicon Banner",
+     "full_name": "Silicon Banner Bold",
+     "postscript_name": "SiliconBanner-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconBanner-BoldItalic.ttf",
+   "slug": "silicon",
+   "bytes": 277604,
+   "sha256": "9f7426ee85979221b3ab6486ca6a5991fe473ebb4e3f5274bcf743f89a4aa6d6",
+   "faces": [
+    {
+     "family": "Silicon Banner",
+     "style": "Bold Italic",
+     "gdi_family": "Silicon Banner",
+     "full_name": "Silicon Banner Bold Italic",
+     "postscript_name": "SiliconBanner-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconBanner-Italic.ttf",
+   "slug": "silicon",
+   "bytes": 269048,
+   "sha256": "fa65ec223b4e1ef04c56895e5ead62c66f5a81429b8991521dc2608ddfe13c34",
+   "faces": [
+    {
+     "family": "Silicon Banner",
+     "style": "Italic",
+     "gdi_family": "Silicon Banner",
+     "full_name": "Silicon Banner Italic",
+     "postscript_name": "SiliconBanner-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconBanner-Regular.ttf",
+   "slug": "silicon",
+   "bytes": 418284,
+   "sha256": "86e89ecda7c0ffad2d35ae8b83ad6bf6730bc96edffa8d392150521c319b864f",
+   "faces": [
+    {
+     "family": "Silicon Banner",
+     "style": "Regular",
+     "gdi_family": "Silicon Banner",
+     "full_name": "Silicon Banner",
+     "postscript_name": "SiliconBanner-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconBanner-Semibold.ttf",
+   "slug": "silicon",
+   "bytes": 430320,
+   "sha256": "d2069e260d21b7821be105ccdb7cc872778b94f2c88e6b04c51aa34941ac44b9",
+   "faces": [
+    {
+     "family": "Silicon Banner",
+     "style": "Semibold",
+     "gdi_family": "Silicon Banner Semibold",
+     "full_name": "Silicon Banner Semibold",
+     "postscript_name": "SiliconBanner-Semibold",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconBanner-SemiboldItalic.ttf",
+   "slug": "silicon",
+   "bytes": 274564,
+   "sha256": "8d7324e77006c502f6b644e81d3958e9735dc63dab7fbab8d8e1b82d771e7281",
+   "faces": [
+    {
+     "family": "Silicon Banner",
+     "style": "Semibold Italic",
+     "gdi_family": "Silicon Banner Semibold",
+     "full_name": "Silicon Banner Semibold Italic",
+     "postscript_name": "SiliconBanner-SemiboldItalic",
+     "weight": 600,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconDisplay-Bold.ttf",
+   "slug": "silicon",
+   "bytes": 434120,
+   "sha256": "50eaa6df6095bbb989f5473b1f2ca4e8b52b647fff45e0d99d42efd40d562811",
+   "faces": [
+    {
+     "family": "Silicon Display",
+     "style": "Bold",
+     "gdi_family": "Silicon Display",
+     "full_name": "Silicon Display Bold",
+     "postscript_name": "SiliconDisplay-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconDisplay-BoldItalic.ttf",
+   "slug": "silicon",
+   "bytes": 277112,
+   "sha256": "88ea1fdfb81d0e940cefcd1658ece90a3cf4b66e944a42f319d52342523293b9",
+   "faces": [
+    {
+     "family": "Silicon Display",
+     "style": "Bold Italic",
+     "gdi_family": "Silicon Display",
+     "full_name": "Silicon Display Bold Italic",
+     "postscript_name": "SiliconDisplay-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconDisplay-Italic.ttf",
+   "slug": "silicon",
+   "bytes": 267776,
+   "sha256": "b0939c70257f5a968ce4c76048abdaea293e8dc67239ef677e8b4a2dd63ec8d7",
+   "faces": [
+    {
+     "family": "Silicon Display",
+     "style": "Italic",
+     "gdi_family": "Silicon Display",
+     "full_name": "Silicon Display Italic",
+     "postscript_name": "SiliconDisplay-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconDisplay-Regular.ttf",
+   "slug": "silicon",
+   "bytes": 419776,
+   "sha256": "6b45aeb318507f68c753f648cfdad6dc629024bae9b455b837c6d0ea771defec",
+   "faces": [
+    {
+     "family": "Silicon Display",
+     "style": "Regular",
+     "gdi_family": "Silicon Display",
+     "full_name": "Silicon Display",
+     "postscript_name": "SiliconDisplay-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconDisplay-Semibold.ttf",
+   "slug": "silicon",
+   "bytes": 433424,
+   "sha256": "5f835c49d4ac4e4648642e891d827f96d499bb9551f9160129d8019cb14f6e03",
+   "faces": [
+    {
+     "family": "Silicon Display",
+     "style": "Semibold",
+     "gdi_family": "Silicon Display Semibold",
+     "full_name": "Silicon Display Semibold",
+     "postscript_name": "SiliconDisplay-Semibold",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconDisplay-SemiboldItalic.ttf",
+   "slug": "silicon",
+   "bytes": 274024,
+   "sha256": "b576df6ddf2417adf0544151f01e485d5aec93b4998674467e47863f3bbbe7a9",
+   "faces": [
+    {
+     "family": "Silicon Display",
+     "style": "Semibold Italic",
+     "gdi_family": "Silicon Display Semibold",
+     "full_name": "Silicon Display Semibold Italic",
+     "postscript_name": "SiliconDisplay-SemiboldItalic",
+     "weight": 600,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconHeading-Bold.ttf",
+   "slug": "silicon",
+   "bytes": 445736,
+   "sha256": "07b79262671e2e9823f120958909bb13ca253d0301f2500852348409eb58adcc",
+   "faces": [
+    {
+     "family": "Silicon Heading",
+     "style": "Bold",
+     "gdi_family": "Silicon Heading",
+     "full_name": "Silicon Heading Bold",
+     "postscript_name": "SiliconHeading-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconHeading-BoldItalic.ttf",
+   "slug": "silicon",
+   "bytes": 278836,
+   "sha256": "8331ec76615de112380271441f2557944c70b9bd899ae8a470a9ea40a8214dc6",
+   "faces": [
+    {
+     "family": "Silicon Heading",
+     "style": "Bold Italic",
+     "gdi_family": "Silicon Heading",
+     "full_name": "Silicon Heading Bold Italic",
+     "postscript_name": "SiliconHeading-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconHeading-Italic.ttf",
+   "slug": "silicon",
+   "bytes": 268716,
+   "sha256": "edf38311a3d619d5b2ab999cf5eae4a2638f17bd6e2a19c98759b04ae6f8fbc0",
+   "faces": [
+    {
+     "family": "Silicon Heading",
+     "style": "Italic",
+     "gdi_family": "Silicon Heading",
+     "full_name": "Silicon Heading Italic",
+     "postscript_name": "SiliconHeading-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconHeading-Regular.ttf",
+   "slug": "silicon",
+   "bytes": 418828,
+   "sha256": "be008d5f99728c37147581c1251df0d9241a15c81992ed23a36b00268a0525da",
+   "faces": [
+    {
+     "family": "Silicon Heading",
+     "style": "Regular",
+     "gdi_family": "Silicon Heading",
+     "full_name": "Silicon Heading",
+     "postscript_name": "SiliconHeading-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconHeading-Semibold.ttf",
+   "slug": "silicon",
+   "bytes": 432764,
+   "sha256": "f704cbb09fc341d491428a09ae7a0130517612829c84381e8119470acdff8756",
+   "faces": [
+    {
+     "family": "Silicon Heading",
+     "style": "Semibold",
+     "gdi_family": "Silicon Heading Semibold",
+     "full_name": "Silicon Heading Semibold",
+     "postscript_name": "SiliconHeading-Semibold",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconHeading-SemiboldItalic.ttf",
+   "slug": "silicon",
+   "bytes": 277404,
+   "sha256": "1dfbf08bcba095aec22372c756647f94f4cc49051c81f3e6873dcf1bd64d5c36",
+   "faces": [
+    {
+     "family": "Silicon Heading",
+     "style": "Semibold Italic",
+     "gdi_family": "Silicon Heading Semibold",
+     "full_name": "Silicon Heading Semibold Italic",
+     "postscript_name": "SiliconHeading-SemiboldItalic",
+     "weight": 600,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconSmall-Bold.ttf",
+   "slug": "silicon",
+   "bytes": 452968,
+   "sha256": "c9236af243a176ad8dbf14e7e30327132df377ac951a1c8f96e3eb63a83cb078",
+   "faces": [
+    {
+     "family": "Silicon Small",
+     "style": "Bold",
+     "gdi_family": "Silicon Small",
+     "full_name": "Silicon Small Bold",
+     "postscript_name": "SiliconSmall-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconSmall-BoldItalic.ttf",
+   "slug": "silicon",
+   "bytes": 287604,
+   "sha256": "31980d6f6e2f549ba5d2f61c7aae768d2078dd114a38f4a1ed81970b5605d58d",
+   "faces": [
+    {
+     "family": "Silicon Small",
+     "style": "Bold Italic",
+     "gdi_family": "Silicon Small",
+     "full_name": "Silicon Small Bold Italic",
+     "postscript_name": "SiliconSmall-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconSmall-Italic.ttf",
+   "slug": "silicon",
+   "bytes": 280688,
+   "sha256": "2761bc9b768fcc3d9530facfa10b39972f59037f7ceed4734a20b83577884e44",
+   "faces": [
+    {
+     "family": "Silicon Small",
+     "style": "Italic",
+     "gdi_family": "Silicon Small",
+     "full_name": "Silicon Small Italic",
+     "postscript_name": "SiliconSmall-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconSmall-Regular.ttf",
+   "slug": "silicon",
+   "bytes": 429948,
+   "sha256": "6cbfc3c9172cc26fd0c2f47faa51d1999a3e4b4b7c43e9465e91961ef6d4f128",
+   "faces": [
+    {
+     "family": "Silicon Small",
+     "style": "Regular",
+     "gdi_family": "Silicon Small",
+     "full_name": "Silicon Small",
+     "postscript_name": "SiliconSmall-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconSmall-Semibold.ttf",
+   "slug": "silicon",
+   "bytes": 437372,
+   "sha256": "885a5069eba9b89f1a7b618e54ef810493694893f91a975d8ec915a6b376d11b",
+   "faces": [
+    {
+     "family": "Silicon Small",
+     "style": "Semibold",
+     "gdi_family": "Silicon Small Semibold",
+     "full_name": "Silicon Small Semibold",
+     "postscript_name": "SiliconSmall-Semibold",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconSmall-SemiboldItalic.ttf",
+   "slug": "silicon",
+   "bytes": 284740,
+   "sha256": "7f95db1c9eca34c16159874d1314967d5f84ba3462a19294c9e9ee498981dee1",
+   "faces": [
+    {
+     "family": "Silicon Small",
+     "style": "Semibold Italic",
+     "gdi_family": "Silicon Small Semibold",
+     "full_name": "Silicon Small Semibold Italic",
+     "postscript_name": "SiliconSmall-SemiboldItalic",
+     "weight": 600,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconSubheading-Bold.ttf",
+   "slug": "silicon",
+   "bytes": 436820,
+   "sha256": "8b70597dcb0bbd3d2e06c865b0dedc66ebf5114415b6d66760949a20d3eb60b6",
+   "faces": [
+    {
+     "family": "Silicon Subheading",
+     "style": "Bold",
+     "gdi_family": "Silicon Subheading",
+     "full_name": "Silicon Subheading Bold",
+     "postscript_name": "SiliconSubheading-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconSubheading-BoldItalic.ttf",
+   "slug": "silicon",
+   "bytes": 283732,
+   "sha256": "857bbf859006689aa2ff09832bbc45a5345e29bc3ab77e072ec460410a302e9c",
+   "faces": [
+    {
+     "family": "Silicon Subheading",
+     "style": "Bold Italic",
+     "gdi_family": "Silicon Subheading",
+     "full_name": "Silicon Subheading Bold Italic",
+     "postscript_name": "SiliconSubheading-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconSubheading-Italic.ttf",
+   "slug": "silicon",
+   "bytes": 268988,
+   "sha256": "7df955ae4562b80159bbbd63fa8a63b057311fd244c57b1cd8ad7421d0fcecc4",
+   "faces": [
+    {
+     "family": "Silicon Subheading",
+     "style": "Italic",
+     "gdi_family": "Silicon Subheading",
+     "full_name": "Silicon Subheading Italic",
+     "postscript_name": "SiliconSubheading-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconSubheading-Regular.ttf",
+   "slug": "silicon",
+   "bytes": 422980,
+   "sha256": "1c017d574ea767a3d85c456ba8fcc6cd030452aa50bf60076b7ffc2f36e12da5",
+   "faces": [
+    {
+     "family": "Silicon Subheading",
+     "style": "Regular",
+     "gdi_family": "Silicon Subheading",
+     "full_name": "Silicon Subheading",
+     "postscript_name": "SiliconSubheading-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconSubheading-Semibold.ttf",
+   "slug": "silicon",
+   "bytes": 446216,
+   "sha256": "c7156e31f9410346dcf9b167ae44cfc6f4d44e3c51705f496d8c9304d92ed411",
+   "faces": [
+    {
+     "family": "Silicon Subheading",
+     "style": "Semibold",
+     "gdi_family": "Silicon Subheading Semibold",
+     "full_name": "Silicon Subheading Semibold",
+     "postscript_name": "SiliconSubheading-Semibold",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconSubheading-SemiboldItalic.ttf",
+   "slug": "silicon",
+   "bytes": 282788,
+   "sha256": "1a8055d8fcdb7bf52cb70252b031600196afe9da21a8e3db056bc5f0e57da47d",
+   "faces": [
+    {
+     "family": "Silicon Subheading",
+     "style": "Semibold Italic",
+     "gdi_family": "Silicon Subheading Semibold",
+     "full_name": "Silicon Subheading Semibold Italic",
+     "postscript_name": "SiliconSubheading-SemiboldItalic",
+     "weight": 600,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconText-Bold.ttf",
+   "slug": "silicon",
+   "bytes": 440984,
+   "sha256": "45a729870bc74af62739f68858ba622c15b9cde96d02076f8fb3dc619a0e94d6",
+   "faces": [
+    {
+     "family": "Silicon Text",
+     "style": "Bold",
+     "gdi_family": "Silicon Text",
+     "full_name": "Silicon Text Bold",
+     "postscript_name": "SiliconText-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconText-BoldItalic.ttf",
+   "slug": "silicon",
+   "bytes": 284340,
+   "sha256": "017125570a73b8fe653b85fa26d3c41a9abff810293740a61a3f3f208c936243",
+   "faces": [
+    {
+     "family": "Silicon Text",
+     "style": "Bold Italic",
+     "gdi_family": "Silicon Text",
+     "full_name": "Silicon Text Bold Italic",
+     "postscript_name": "SiliconText-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconText-Italic.ttf",
+   "slug": "silicon",
+   "bytes": 277676,
+   "sha256": "60fc8db0ede39e4cd6af624ff4748e1ae88950ddd08ad41fc25df4d2295eef10",
+   "faces": [
+    {
+     "family": "Silicon Text",
+     "style": "Italic",
+     "gdi_family": "Silicon Text",
+     "full_name": "Silicon Text Italic",
+     "postscript_name": "SiliconText-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconText-Regular.ttf",
+   "slug": "silicon",
+   "bytes": 427540,
+   "sha256": "7da918c0cc94791f7b786fe5baf2ad231d8dfb2382ae8ece7ba94366bf396268",
+   "faces": [
+    {
+     "family": "Silicon Text",
+     "style": "Regular",
+     "gdi_family": "Silicon Text",
+     "full_name": "Silicon Text",
+     "postscript_name": "SiliconText-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconText-Semibold.ttf",
+   "slug": "silicon",
+   "bytes": 435088,
+   "sha256": "bdf5122e61fa6b8690244a637f8d5a3f364bbeecceef8e1cc6d89d438c34118c",
+   "faces": [
+    {
+     "family": "Silicon Text",
+     "style": "Semibold",
+     "gdi_family": "Silicon Text Semibold",
+     "full_name": "Silicon Text Semibold",
+     "postscript_name": "SiliconText-Semibold",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SiliconText-SemiboldItalic.ttf",
+   "slug": "silicon",
+   "bytes": 287060,
+   "sha256": "1cab274ae04989209671b120e4194399f9d910bb819b1b3fcc42b7804eaf37e7",
+   "faces": [
+    {
+     "family": "Silicon Text",
+     "style": "Semibold Italic",
+     "gdi_family": "Silicon Text Semibold",
+     "full_name": "Silicon Text Semibold Italic",
+     "postscript_name": "SiliconText-SemiboldItalic",
+     "weight": 600,
+     "width": 5,
+     "italic": true,
+     "characters": 937,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "SulfurSymbol-Regular.ttf",
+   "slug": "sulfur-symbol",
+   "bytes": 40180,
+   "sha256": "6698b89ec6b810b107114a13d8d67631b370d4b8d7f65ab6865d2c14b245122e",
+   "faces": [
+    {
+     "family": "Sulfur Symbol",
+     "style": "Regular",
+     "gdi_family": "Sulfur Symbol",
+     "full_name": "Sulfur Symbol Regular",
+     "postscript_name": "SulfurSymbol-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 0,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "TelluriumMono-Bold.ttf",
+   "slug": "tellurium-mono",
+   "bytes": 486624,
+   "sha256": "e6ba81ec0b74a1dc2d2bd80a569ed1ece3e1a04cda62944b82aac9819bd6f20f",
+   "faces": [
+    {
+     "family": "Tellurium Mono",
+     "style": "Bold",
+     "gdi_family": "Tellurium Mono",
+     "full_name": "Tellurium Mono Bold",
+     "postscript_name": "TelluriumMono-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 2493,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "TelluriumMono-BoldItalic.ttf",
+   "slug": "tellurium-mono",
+   "bytes": 357336,
+   "sha256": "0596f9046cd4288d7fa74b4742ed1e541faa0d036c02b93b1bf7c64c274b6062",
+   "faces": [
+    {
+     "family": "Tellurium Mono",
+     "style": "Bold Italic",
+     "gdi_family": "Tellurium Mono",
+     "full_name": "Tellurium Mono Bold Italic",
+     "postscript_name": "TelluriumMono-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 2122,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "TelluriumMono-ExtraLight.ttf",
+   "slug": "tellurium-mono",
+   "bytes": 485224,
+   "sha256": "768bfec67789a150c6018b9865672273a3bac52f23e135f959bed7cad8b2821b",
+   "faces": [
+    {
+     "family": "Tellurium Mono",
+     "style": "ExtraLight",
+     "gdi_family": "Tellurium Mono ExtraLight",
+     "full_name": "Tellurium Mono ExtraLight",
+     "postscript_name": "TelluriumMono-ExtraLight",
+     "weight": 200,
+     "width": 5,
+     "italic": false,
+     "characters": 2493,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "TelluriumMono-ExtraLightItalic.ttf",
+   "slug": "tellurium-mono",
+   "bytes": 356344,
+   "sha256": "b3115b49afdf2c9d8bcb4fbe7f04d7f2d56dd596ee4d67b22e921d70d0474d92",
+   "faces": [
+    {
+     "family": "Tellurium Mono",
+     "style": "ExtraLight Italic",
+     "gdi_family": "Tellurium Mono ExtraLight",
+     "full_name": "Tellurium Mono ExtraLight Italic",
+     "postscript_name": "TelluriumMono-ExtraLightItalic",
+     "weight": 200,
+     "width": 5,
+     "italic": true,
+     "characters": 2122,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "TelluriumMono-Italic.ttf",
+   "slug": "tellurium-mono",
+   "bytes": 356116,
+   "sha256": "34702463270c4a409343aa8846a16929e69e96088cf2f6d346a12734bc6fb833",
+   "faces": [
+    {
+     "family": "Tellurium Mono",
+     "style": "Italic",
+     "gdi_family": "Tellurium Mono",
+     "full_name": "Tellurium Mono Italic",
+     "postscript_name": "TelluriumMono-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 2122,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "TelluriumMono-Light.ttf",
+   "slug": "tellurium-mono",
+   "bytes": 485708,
+   "sha256": "b0f1423547b523eadc9fd790e86e61d198bd5eca04e1a56dc1369463770f6e64",
+   "faces": [
+    {
+     "family": "Tellurium Mono",
+     "style": "Light",
+     "gdi_family": "Tellurium Mono Light",
+     "full_name": "Tellurium Mono Light",
+     "postscript_name": "TelluriumMono-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 2493,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "TelluriumMono-LightItalic.ttf",
+   "slug": "tellurium-mono",
+   "bytes": 356592,
+   "sha256": "a6dd44f01c6e7d06e227843852087f02b9a25dfc03d6f6abcd0885846ed71734",
+   "faces": [
+    {
+     "family": "Tellurium Mono",
+     "style": "Light Italic",
+     "gdi_family": "Tellurium Mono Light",
+     "full_name": "Tellurium Mono Light Italic",
+     "postscript_name": "TelluriumMono-LightItalic",
+     "weight": 300,
+     "width": 5,
+     "italic": true,
+     "characters": 2122,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "TelluriumMono-Regular.ttf",
+   "slug": "tellurium-mono",
+   "bytes": 485072,
+   "sha256": "87288432f2bf114d44d8d3902a23fe14062e4b73b44ce724648d71a55e1bf0a0",
+   "faces": [
+    {
+     "family": "Tellurium Mono",
+     "style": "Regular",
+     "gdi_family": "Tellurium Mono",
+     "full_name": "Tellurium Mono Regular",
+     "postscript_name": "TelluriumMono-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 2493,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "TelluriumMono-SemiBold.ttf",
+   "slug": "tellurium-mono",
+   "bytes": 485588,
+   "sha256": "947ddc3d01fcda583653966590a51d770584a0efe026afcc783c2ce86e1b7024",
+   "faces": [
+    {
+     "family": "Tellurium Mono",
+     "style": "SemiBold",
+     "gdi_family": "Tellurium Mono SemiBold",
+     "full_name": "Tellurium Mono SemiBold",
+     "postscript_name": "TelluriumMono-SemiBold",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 2493,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "TelluriumMono-SemiBoldItalic.ttf",
+   "slug": "tellurium-mono",
+   "bytes": 356596,
+   "sha256": "c6a712c004a9c93d9db5bdd75c955f424d35f6729b4627ba61e34082c5604573",
+   "faces": [
+    {
+     "family": "Tellurium Mono",
+     "style": "SemiBold Italic",
+     "gdi_family": "Tellurium Mono SemiBold",
+     "full_name": "Tellurium Mono SemiBold Italic",
+     "postscript_name": "TelluriumMono-SemiBoldItalic",
+     "weight": 600,
+     "width": 5,
+     "italic": true,
+     "characters": 2122,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-Black.ttf",
+   "slug": "terbium",
+   "bytes": 940368,
+   "sha256": "e3b5e115beb9329225e511144fdfa8284132323b485c7a31a7529f1c09c7cbdb",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "Black",
+     "gdi_family": "Terbium Black",
+     "full_name": "Terbium Black",
+     "postscript_name": "Terbium-Black",
+     "weight": 900,
+     "width": 5,
+     "italic": false,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-BlackItalic.ttf",
+   "slug": "terbium",
+   "bytes": 990556,
+   "sha256": "d8da628f4648345866c6c7c8b129492fbd63733cf63b4d0a35ebd67bd90dc6dc",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "Black Italic",
+     "gdi_family": "Terbium Black",
+     "full_name": "Terbium Black Italic",
+     "postscript_name": "Terbium-BlackItalic",
+     "weight": 900,
+     "width": 5,
+     "italic": true,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-Bold.ttf",
+   "slug": "terbium",
+   "bytes": 891844,
+   "sha256": "3cda61030f5280bce7186459c58b80818101dac4dce4413bbb49ba0b48f95756",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "Bold",
+     "gdi_family": "Terbium",
+     "full_name": "Terbium Bold",
+     "postscript_name": "Terbium-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-BoldItalic.ttf",
+   "slug": "terbium",
+   "bytes": 943236,
+   "sha256": "f36b8011c7306fd9930608ff10b7afff6e553bc791b3e114a4381d35208d7ab6",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "Bold Italic",
+     "gdi_family": "Terbium",
+     "full_name": "Terbium Bold Italic",
+     "postscript_name": "Terbium-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-ExtraBold.ttf",
+   "slug": "terbium",
+   "bytes": 912456,
+   "sha256": "f58adfdd4b4da21dc975ede95a0d7b8962259438fe86e1a643481631ba982e6a",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "ExtraBold",
+     "gdi_family": "Terbium ExtraBold",
+     "full_name": "Terbium ExtraBold",
+     "postscript_name": "Terbium-ExtraBold",
+     "weight": 800,
+     "width": 5,
+     "italic": false,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-ExtraBoldItalic.ttf",
+   "slug": "terbium",
+   "bytes": 998448,
+   "sha256": "f8a79d9d3e0dcc355c88ed7a9a3b5637d8dab8b1e2a29bc3978755c8febe0443",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "ExtraBold Italic",
+     "gdi_family": "Terbium ExtraBold",
+     "full_name": "Terbium ExtraBold Italic",
+     "postscript_name": "Terbium-ExtraBoldItalic",
+     "weight": 800,
+     "width": 5,
+     "italic": true,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-ExtraLight.ttf",
+   "slug": "terbium",
+   "bytes": 791964,
+   "sha256": "46c6502de163cad945b79a73e3c191089ab8f6774d5e88fe9a80df68588c72b8",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "ExtraLight",
+     "gdi_family": "Terbium ExtraLight",
+     "full_name": "Terbium ExtraLight",
+     "postscript_name": "Terbium-ExtraLight",
+     "weight": 200,
+     "width": 5,
+     "italic": false,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-ExtraLightItalic.ttf",
+   "slug": "terbium",
+   "bytes": 835068,
+   "sha256": "781b9aabda38af76cce8594cbeb336b907112f7bc50b7c52c38b9b47ffb07c91",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "ExtraLight Italic",
+     "gdi_family": "Terbium ExtraLight",
+     "full_name": "Terbium ExtraLight Italic",
+     "postscript_name": "Terbium-ExtraLightItalic",
+     "weight": 200,
+     "width": 5,
+     "italic": true,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-Italic.ttf",
+   "slug": "terbium",
+   "bytes": 857760,
+   "sha256": "9e939e652c1760ea93290f9cf8a0b220b299270167142cbbe549bdd0a0372f93",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "Italic",
+     "gdi_family": "Terbium",
+     "full_name": "Terbium Italic",
+     "postscript_name": "Terbium-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-Light.ttf",
+   "slug": "terbium",
+   "bytes": 807212,
+   "sha256": "ec7af8a65616915f966c4d443bcfa5910982e257c8ec55cfb1e5509ce32c48b3",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "Light",
+     "gdi_family": "Terbium Light",
+     "full_name": "Terbium Light",
+     "postscript_name": "Terbium-Light",
+     "weight": 300,
+     "width": 5,
+     "italic": false,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-LightItalic.ttf",
+   "slug": "terbium",
+   "bytes": 848144,
+   "sha256": "f082e6c69051cc0bc4b8186ad9afb28eada4bf58a44290175aada32fd4ad6445",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "Light Italic",
+     "gdi_family": "Terbium Light",
+     "full_name": "Terbium Light Italic",
+     "postscript_name": "Terbium-LightItalic",
+     "weight": 300,
+     "width": 5,
+     "italic": true,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-Medium.ttf",
+   "slug": "terbium",
+   "bytes": 829864,
+   "sha256": "75ec13276d0ec57cecb08bc949967c209c8ccf9f0cc53512c2770a546345da2b",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "Medium",
+     "gdi_family": "Terbium Medium",
+     "full_name": "Terbium Medium",
+     "postscript_name": "Terbium-Medium",
+     "weight": 500,
+     "width": 5,
+     "italic": false,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-MediumItalic.ttf",
+   "slug": "terbium",
+   "bytes": 872704,
+   "sha256": "02be5b48956345d5f3391302f5aac747c859a6580656a8774786bcf2e9bc5af7",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "Medium Italic",
+     "gdi_family": "Terbium Medium",
+     "full_name": "Terbium Medium Italic",
+     "postscript_name": "Terbium-MediumItalic",
+     "weight": 500,
+     "width": 5,
+     "italic": true,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-Regular.ttf",
+   "slug": "terbium",
+   "bytes": 823280,
+   "sha256": "76c8c2ccb5cd405eb1e296295e69c3bdb6a62a8d98ab48089c2e578915c50bb1",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "Regular",
+     "gdi_family": "Terbium",
+     "full_name": "Terbium",
+     "postscript_name": "Terbium-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-SemiBold.ttf",
+   "slug": "terbium",
+   "bytes": 892452,
+   "sha256": "90951a5e8baefd6db3f8ca48ca106052457eb9633a4eeb73b5ca26d9411d03e7",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "SemiBold",
+     "gdi_family": "Terbium SemiBold",
+     "full_name": "Terbium SemiBold",
+     "postscript_name": "Terbium-SemiBold",
+     "weight": 600,
+     "width": 5,
+     "italic": false,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-SemiBoldItalic.ttf",
+   "slug": "terbium",
+   "bytes": 929484,
+   "sha256": "09ca165e43c6053ace399f7a1a848651bf29e6a104190aca665c50cc8fbba862",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "SemiBold Italic",
+     "gdi_family": "Terbium SemiBold",
+     "full_name": "Terbium SemiBold Italic",
+     "postscript_name": "Terbium-SemiBoldItalic",
+     "weight": 600,
+     "width": 5,
+     "italic": true,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-Thin.ttf",
+   "slug": "terbium",
+   "bytes": 775968,
+   "sha256": "c42bee9f0f0d5b2061719bc0b5f530ee6dd1bf180247b625de630a730ac46d23",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "Thin",
+     "gdi_family": "Terbium Thin",
+     "full_name": "Terbium Thin",
+     "postscript_name": "Terbium-Thin",
+     "weight": 100,
+     "width": 5,
+     "italic": false,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Terbium-ThinItalic.ttf",
+   "slug": "terbium",
+   "bytes": 811140,
+   "sha256": "ec431dc57202a1f5647646e1f8849c8411adae9056717a9638f740e04aa9595f",
+   "faces": [
+    {
+     "family": "Terbium",
+     "style": "Thin Italic",
+     "gdi_family": "Terbium Thin",
+     "full_name": "Terbium Thin Italic",
+     "postscript_name": "Terbium-ThinItalic",
+     "weight": 100,
+     "width": 5,
+     "italic": true,
+     "characters": 1718,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Thallium-Bold.ttf",
+   "slug": "thallium",
+   "bytes": 646456,
+   "sha256": "f1b539edc16af42335d863c10e64205e91ec4b17304007bac925e4f17de27c66",
+   "faces": [
+    {
+     "family": "Thallium",
+     "style": "Bold",
+     "gdi_family": "Thallium",
+     "full_name": "Thallium Bold",
+     "postscript_name": "Thallium-Bold",
+     "weight": 700,
+     "width": 4,
+     "italic": false,
+     "characters": 5901,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Thallium-BoldOblique.ttf",
+   "slug": "thallium",
+   "bytes": 622268,
+   "sha256": "166531e120aa0f1412e166ed8625f02d2c12ddae31569d0e5f5648ad7679beaf",
+   "faces": [
+    {
+     "family": "Thallium",
+     "style": "Bold Oblique",
+     "gdi_family": "Thallium",
+     "full_name": "Thallium Bold Oblique",
+     "postscript_name": "Thallium-BoldOblique",
+     "weight": 700,
+     "width": 4,
+     "italic": true,
+     "characters": 5548,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Thallium-Oblique.ttf",
+   "slug": "thallium",
+   "bytes": 601996,
+   "sha256": "71ce96a1fd09a09856181ca78e43410dbd2d2407bdd57acd1e166389b397dfd4",
+   "faces": [
+    {
+     "family": "Thallium",
+     "style": "Oblique",
+     "gdi_family": "Thallium",
+     "full_name": "Thallium Oblique",
+     "postscript_name": "Thallium-Oblique",
+     "weight": 400,
+     "width": 4,
+     "italic": true,
+     "characters": 5432,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Thallium-Regular.ttf",
+   "slug": "thallium",
+   "bytes": 662056,
+   "sha256": "f04b21e1997546b0068e4388301b6290bc20fe511c083eac19eb2df5912fdb12",
+   "faces": [
+    {
+     "family": "Thallium",
+     "style": "Regular",
+     "gdi_family": "Thallium",
+     "full_name": "Thallium",
+     "postscript_name": "Thallium-Regular",
+     "weight": 400,
+     "width": 4,
+     "italic": false,
+     "characters": 5921,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Titanium-Bold.ttf",
+   "slug": "titanium",
+   "bytes": 850616,
+   "sha256": "9a0ce31f8b2b3e8f708ec0bc1d0f3f8dc6bf1a2b9bdb2c2ea51242c9b4b01ab8",
+   "faces": [
+    {
+     "family": "Titanium",
+     "style": "Bold",
+     "gdi_family": "Titanium",
+     "full_name": "Titanium Bold",
+     "postscript_name": "Titanium-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 3011,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Titanium-BoldItalic.ttf",
+   "slug": "titanium",
+   "bytes": 849524,
+   "sha256": "aed5dc12ff2a13c74b1fff09814821731879d7aab17a781f022c83f0280a8de5",
+   "faces": [
+    {
+     "family": "Titanium",
+     "style": "Bold Italic",
+     "gdi_family": "Titanium",
+     "full_name": "Titanium Bold Italic",
+     "postscript_name": "Titanium-BoldItalic",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 3011,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Titanium-Italic.ttf",
+   "slug": "titanium",
+   "bytes": 845584,
+   "sha256": "b99073e0d2931f1caf7fb3eef21f455d98f704a85fddbab4e63d099151e742f4",
+   "faces": [
+    {
+     "family": "Titanium",
+     "style": "Italic",
+     "gdi_family": "Titanium",
+     "full_name": "Titanium Italic",
+     "postscript_name": "Titanium-Italic",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 3011,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Titanium-Regular.ttf",
+   "slug": "titanium",
+   "bytes": 787460,
+   "sha256": "f343565f6ac64902b090c6e24e358ebd577347a8ddee104e881239322dd92054",
+   "faces": [
+    {
+     "family": "Titanium",
+     "style": "Regular",
+     "gdi_family": "Titanium",
+     "full_name": "Titanium Regular",
+     "postscript_name": "Titanium-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 3011,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "TungstenDings-Regular.ttf",
+   "slug": "tungsten-dings",
+   "bytes": 62092,
+   "sha256": "9fa0ccd2d85c0b0f43a6bc585bcd92fb12090b6c6e2cc7d9d7a1ea35b08c9814",
+   "faces": [
+    {
+     "family": "Tungsten Dings",
+     "style": "Regular",
+     "gdi_family": "Tungsten Dings",
+     "full_name": "Tungsten Dings",
+     "postscript_name": "TungstenDings-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 0,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "TungstenDings2-Regular.ttf",
+   "slug": "tungsten-dings",
+   "bytes": 46896,
+   "sha256": "96b43dc4d4bd02e9246cd514f2fb5a585e5372566ca4c213a04a4c0499250db8",
+   "faces": [
+    {
+     "family": "Tungsten Dings 2",
+     "style": "Regular",
+     "gdi_family": "Tungsten Dings 2",
+     "full_name": "Tungsten Dings 2",
+     "postscript_name": "TungstenDings2-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 0,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "TungstenDings3-Regular.ttf",
+   "slug": "tungsten-dings",
+   "bytes": 15680,
+   "sha256": "a9ad578569c8d78a988e702d717e128cc79046f36824d580105335367a806757",
+   "faces": [
+    {
+     "family": "Tungsten Dings 3",
+     "style": "Regular",
+     "gdi_family": "Tungsten Dings 3",
+     "full_name": "Tungsten Dings 3",
+     "postscript_name": "TungstenDings3-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 0,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Vanadium-Bold.ttf",
+   "slug": "vanadium",
+   "bytes": 685264,
+   "sha256": "5fa33da1e87d5e8c48f0c54c8c8f7b60229d311cb95e00c0e368213423b2a173",
+   "faces": [
+    {
+     "family": "Vanadium",
+     "style": "Bold",
+     "gdi_family": "Vanadium",
+     "full_name": "Vanadium Bold",
+     "postscript_name": "Vanadium-Bold",
+     "weight": 700,
+     "width": 5,
+     "italic": false,
+     "characters": 5901,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Vanadium-BoldOblique.ttf",
+   "slug": "vanadium",
+   "bytes": 653952,
+   "sha256": "665f62a62a961a257a1b5d926e7d91a9a45099f9f5b32648fe940249497aad99",
+   "faces": [
+    {
+     "family": "Vanadium",
+     "style": "Bold Oblique",
+     "gdi_family": "Vanadium",
+     "full_name": "Vanadium Bold Oblique",
+     "postscript_name": "Vanadium-BoldOblique",
+     "weight": 700,
+     "width": 5,
+     "italic": true,
+     "characters": 5548,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Vanadium-ExtraLight.ttf",
+   "slug": "vanadium",
+   "bytes": 510624,
+   "sha256": "6057f278f3d302631e89be2ebf9318eafa2d161098dbbd53370e855fdc779e00",
+   "faces": [
+    {
+     "family": "Vanadium",
+     "style": "ExtraLight",
+     "gdi_family": "Vanadium ExtraLight",
+     "full_name": "Vanadium ExtraLight",
+     "postscript_name": "Vanadium-ExtraLight",
+     "weight": 200,
+     "width": 5,
+     "italic": false,
+     "characters": 2539,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Vanadium-Oblique.ttf",
+   "slug": "vanadium",
+   "bytes": 638196,
+   "sha256": "9b2af4b676d99799300078b6e9fb4e1c2d317058bd9c64aef4d9e80d5c0f640a",
+   "faces": [
+    {
+     "family": "Vanadium",
+     "style": "Oblique",
+     "gdi_family": "Vanadium",
+     "full_name": "Vanadium Oblique",
+     "postscript_name": "Vanadium-Oblique",
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "characters": 5432,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "Vanadium-Regular.ttf",
+   "slug": "vanadium",
+   "bytes": 736780,
+   "sha256": "bfd951bde324b0b6361a3d75197287b6a6acb4de70db902f35dda53fee8101b8",
+   "faces": [
+    {
+     "family": "Vanadium",
+     "style": "Regular",
+     "gdi_family": "Vanadium",
+     "full_name": "Vanadium",
+     "postscript_name": "Vanadium-Regular",
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "characters": 5921,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "VanadiumCondensed-Bold.ttf",
+   "slug": "vanadium",
+   "bytes": 642424,
+   "sha256": "f6ca7e857e712a69ec66c22e666d1e889f46a9d82e3d4754f03b03ceb3720dd6",
+   "faces": [
+    {
+     "family": "Vanadium",
+     "style": "Condensed Bold",
+     "gdi_family": "Vanadium Condensed",
+     "full_name": "Vanadium Condensed Bold",
+     "postscript_name": "VanadiumCondensed-Bold",
+     "weight": 700,
+     "width": 4,
+     "italic": false,
+     "characters": 5901,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "VanadiumCondensed-BoldOblique.ttf",
+   "slug": "vanadium",
+   "bytes": 619536,
+   "sha256": "2cf7125f6cc0cb458c217de72b0340a351b9c2c866fefd8c6cddaae5f102a6b5",
+   "faces": [
+    {
+     "family": "Vanadium",
+     "style": "Condensed Bold Oblique",
+     "gdi_family": "Vanadium Condensed",
+     "full_name": "Vanadium Condensed Bold Oblique",
+     "postscript_name": "VanadiumCondensed-BoldOblique",
+     "weight": 700,
+     "width": 4,
+     "italic": true,
+     "characters": 5548,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "VanadiumCondensed-Oblique.ttf",
+   "slug": "vanadium",
+   "bytes": 599628,
+   "sha256": "1072c923fd1ec207b865d242ff96f64bd87b31e91e3ee40b18c2594b8370a112",
+   "faces": [
+    {
+     "family": "Vanadium",
+     "style": "Condensed Oblique",
+     "gdi_family": "Vanadium Condensed",
+     "full_name": "Vanadium Condensed Oblique",
+     "postscript_name": "VanadiumCondensed-Oblique",
+     "weight": 400,
+     "width": 4,
+     "italic": true,
+     "characters": 5432,
+     "embedding": 0
+    }
+   ]
+  },
+  {
+   "file": "VanadiumCondensed-Regular.ttf",
+   "slug": "vanadium",
+   "bytes": 656592,
+   "sha256": "4f606e0e415c4abb6a91fd2e0259dff74c50dc0b4a8f2331c964e26e8f246526",
+   "faces": [
+    {
+     "family": "Vanadium",
+     "style": "Condensed",
+     "gdi_family": "Vanadium Condensed",
+     "full_name": "Vanadium Condensed",
+     "postscript_name": "VanadiumCondensed-Regular",
+     "weight": 400,
+     "width": 4,
+     "italic": false,
+     "characters": 5921,
+     "embedding": 0
+    }
+   ]
+  }
+ ],
+ "substitutes": {
+  "Arial": "Argon",
+  "Arial Narrow": "Argon Narrow",
+  "Arial Rounded MT Bold": "Argon Rounded Bold",
+  "Bahnschrift": "Barium",
+  "Bahnschrift Condensed": "Barium Condensed",
+  "Bahnschrift Light": "Barium Light",
+  "Bahnschrift Light Condensed": "Barium Light Condensed",
+  "Bahnschrift Light SemiCondensed": "Barium Light SemiCondensed",
+  "Bahnschrift SemiBold": "Barium SemiBold",
+  "Bahnschrift SemiBold Condensed": "Barium SemiBold Condensed",
+  "Bahnschrift SemiBold SemiCondensed": "Barium SemiBold SemiCondensed",
+  "Bahnschrift SemiCondensed": "Barium SemiCondensed",
+  "Bahnschrift SemiLight": "Barium SemiLight",
+  "Bahnschrift SemiLight Condensed": "Barium SemiLight Condensed",
+  "Bahnschrift SemiLight SemiCondensed": "Barium SemiLight SemiCondensed",
+  "Book Antiqua": "Platinum",
+  "Bookman Old Style": "Boron",
+  "Calibri": "Carbon",
+  "Cambria": "Calcium",
+  "Cambria Math": "Manganese Math",
+  "Century Gothic": "Cesium",
+  "Century Schoolbook": "Cerium",
+  "Comic Sans": "Copper",
+  "Comic Sans MS": "Copper",
+  "Consolas": "Nickel Mono",
+  "Courier New": "Cobalt Mono",
+  "DengXian": "Neodymium SC",
+  "Franklin Gothic Demi": "Francium Demi",
+  "Franklin Gothic Demi Cond": "Francium Demi Cond",
+  "Franklin Gothic Heavy": "Francium Heavy",
+  "Franklin Gothic Medium": "Francium Medium",
+  "Franklin Gothic Medium Cond": "Francium Medium Cond",
+  "Garamond": "Gold",
+  "Georgia": "Germanium",
+  "GulimChe": "Neodymium Mono KR",
+  "Impact": "Iridium",
+  "Inter": "Indium",
+  "Lucida Console": "Lutetium Mono",
+  "MS Gothic": "Neodymium Mono JP",
+  "Malgun Gothic": "Neodymium KR",
+  "Meiryo": "Neodymium JP",
+  "Meiryo UI": "Neodymium UI JP",
+  "Microsoft JhengHei": "Neodymium TC",
+  "Microsoft JhengHei UI": "Neodymium UI TC",
+  "Microsoft YaHei": "Neodymium SC",
+  "Microsoft YaHei UI": "Neodymium UI SC",
+  "MingLiU": "Neodymium Mono TC",
+  "MingLiU_HKSCS": "Neodymium Mono HK",
+  "NSimSun": "Neodymium Mono SC",
+  "Palatino": "Platinum",
+  "Palatino Linotype": "Platinum",
+  "Segoe Fluent Icons": "Iodine",
+  "Segoe MDL2 Assets": "Iodine",
+  "Segoe UI": "Selenium UI",
+  "Segoe UI Emoji": "Neon",
+  "Sitka Banner": "Silicon Banner",
+  "Sitka Banner Semibold": "Silicon Banner Semibold",
+  "Sitka Display": "Silicon Display",
+  "Sitka Display Semibold": "Silicon Display Semibold",
+  "Sitka Heading": "Silicon Heading",
+  "Sitka Heading Semibold": "Silicon Heading Semibold",
+  "Sitka Small": "Silicon Small",
+  "Sitka Small Semibold": "Silicon Small Semibold",
+  "Sitka Subheading": "Silicon Subheading",
+  "Sitka Subheading Semibold": "Silicon Subheading Semibold",
+  "Sitka Text": "Silicon Text",
+  "Sitka Text Semibold": "Silicon Text Semibold",
+  "Symbol": "Sulfur Symbol",
+  "Tahoma": "Thallium",
+  "Terminal": "Tellurium Mono",
+  "Times New Roman": "Titanium",
+  "Trebuchet MS": "Terbium",
+  "Verdana": "Vanadium",
+  "Webdings": "Rhodium Web",
+  "Wingdings": "Tungsten Dings",
+  "Wingdings 2": "Tungsten Dings 2",
+  "Wingdings 3": "Tungsten Dings 3",
+  "Yu Gothic": "Neodymium JP",
+  "Yu Gothic UI": "Neodymium UI JP"
+ }
+}

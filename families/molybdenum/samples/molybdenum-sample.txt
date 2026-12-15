@@ -1,0 +1,5 @@
+Type these keys with Molybdenum selected to see every symbol:
+
+0123456789
+W
+abcdefghijklmnopqrstuvwxy

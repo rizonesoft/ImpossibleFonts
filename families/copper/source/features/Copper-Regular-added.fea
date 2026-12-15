@@ -1,0 +1,25 @@
+languagesystem DFLT dflt;
+@dig = [zero one two three four five six seven eight nine];
+@sups = [uni2070 uni00B9 uni00B2 uni00B3 uni2074 uni2075 uni2076 uni2077 uni2078 uni2079];
+@numr = [zero.numr one.numr two.numr three.numr four.numr five.numr six.numr seven.numr eight.numr nine.numr];
+@dnom = [zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom];
+@subs = [uni2080 uni2081 uni2082 uni2083 uni2084 uni2085 uni2086 uni2087 uni2088 uni2089];
+@tf = [zero.tf one.tf two.tf three.tf four.tf five.tf six.tf seven.tf eight.tf nine.tf];
+feature tnum { sub @dig by @tf; } tnum;
+
+feature sups { sub @dig by @sups; } sups;
+feature subs { sub @dig by @subs; } subs;
+feature sinf { sub @dig by @subs; } sinf;
+feature numr { sub @dig by @numr; } numr;
+feature dnom { sub @dig by @dnom; } dnom;
+feature frac {
+  lookup FRAC_NUMR { rsub @dig' [slash fraction @numr] by @numr; } FRAC_NUMR;
+  lookup FRAC_SLASH { sub @numr [slash fraction]' by fraction.frac; } FRAC_SLASH;
+  lookup FRAC_DNOM { sub [fraction.frac @dnom] @dig' by @dnom; } FRAC_DNOM;
+} frac;
+
+# GPOS
+languagesystem DFLT dflt;
+@numr = [zero.numr one.numr two.numr three.numr four.numr five.numr six.numr seven.numr eight.numr nine.numr];
+@dnom = [zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom];
+feature kern { lookup FRAC_KERN { pos @numr fraction.frac -271; pos fraction.frac @dnom -383; } FRAC_KERN; } kern;

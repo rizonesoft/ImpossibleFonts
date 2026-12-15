@@ -1,0 +1,10 @@
+OTS (OpenType Sanitizer, the check browsers run) on every file
+
+LutetiumMono-Regular.ttf: pass
+LutetiumMono-Regular.woff2: pass
+LutetiumMono-Bold.ttf: pass
+LutetiumMono-Bold.woff2: pass
+LutetiumMono-Oblique.ttf: pass
+LutetiumMono-Oblique.woff2: pass
+LutetiumMono-BoldOblique.ttf: pass
+LutetiumMono-BoldOblique.woff2: pass

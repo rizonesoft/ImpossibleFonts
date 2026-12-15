@@ -1,0 +1,27 @@
+Germanium 1.100 build, 2026-12-15
+Germanium[wght].ttf
+  wght 400 vs GEORGIA: 452 characters targeted, 14 widths changed, scaled: uni2105, decomposed: none
+    changed: Eng 1511->1571 IJ 1858->1818 Ldot 1362->1236 Sigma 1421->1236 cedilla 503->1024 ij 1198->1172 lcaron 733->771 napostrophe 1654->1320 ogonek 550->1024 uni00B5 1186->1160 uni01A9.localGAD 1421->1236 uni2105 2141->1674 uni2206 1353->1369 uni2215 960->166
+    combining marks kept zero width: gravecomb acutecomb uni0302 uni0306 uni0308 uni030B uni030C uni0326
+  wght 700 vs GEORGIAB: 452 characters targeted, 18 widths changed, scaled: uni2105, decomposed: none
+    changed: Eng 1714->1719 IJ 2132->2040 Ldot 1511->1404 Sigma 1500->1392 cedilla 561->1024 dcaron 1461->1691 exclamdbl 1362->1361 ij 1433->1386 lcaron 808->1039 napostrophe 1943->1694 ogonek 570->1024 uni00B5 1372->1368 uni01A9.localGAD 1500->1392 uni20B8 1401->1300 uni2105 2450->1801 uni2126 1791->1797 uni2206 1514->1523 uni2215 967->194
+    combining marks kept zero width: gravecomb acutecomb uni0302 uni0306 uni0308 uni030B uni030C uni0326
+  outlines: USE_MY_METRICS cleared: 2, anchors moved: 19, carets moved: 1, component offsets moved: 17, gvar glyphs corrected: 18, hmtx changed: 14, outlines moved: 3, variable anchors corrected: 22
+  kerning: class values adjusted: 66
+  static Germanium-Regular: hinted
+  static Germanium-Medium: hinted
+  static Germanium-SemiBold: hinted
+  static Germanium-Bold: hinted
+Germanium-Italic[wght].ttf
+  wght 400 vs GEORGIAI: 452 characters targeted, 23 widths changed, scaled: uni2105, decomposed: none
+    changed: IJ 1858->1798 Oacute 1496->1524 Odieresis 1496->1524 Oslash 1496->1524 Oslashacute 1496->1524 Sigma 1326->1236 cedilla 502->1024 dcaron 1178->1406 exclamdbl 1178->1179 fiveeighths 2342->2150 napostrophe 1588->1288 oneeighth 2342->2150 onehalf 2342->2150 onequarter 2342->2150 peseta 2698->2467 seveneighths 2342->2150 threeeighths 2342->2150 threequarters 2342->2150 uni00B5 1179->1161 uni01A9.localGAD 1326->1236 uni203E 1317->1221 uni2105 2131->1674 uni2215 960->294
+    combining marks kept zero width: gravecomb acutecomb uni0302 uni0306 uni0308 uni030B uni030C uni0326
+  wght 700 vs GEORGIAZ: 452 characters targeted, 27 widths changed, scaled: uni2105, decomposed: none
+    changed: IJ 2142->2040 Iacute 923->913 Icircumflex 923->913 Igrave 923->913 Sigma 1419->1392 cedilla 562->1024 cent 1420->1240 dcaron 1357->1691 exclamdbl 1362->1361 fiveeighths 2454->2194 ij 1497->1397 j 748->747 jcircumflex 748->747 napostrophe 1943->1704 oneeighth 2454->2194 onehalf 2454->2194 onequarter 2454->2194 peseta 3018->2777 seveneighths 2454->2194 threeeighths 2454->2194 threequarters 2454->2194 uni006A0301 748->747 uni00B5 1372->1386 uni01A9.localGAD 1419->1392 uni01F0 748->747 uni2105 2454->1801 uni2215 967->194
+    combining marks kept zero width: gravecomb acutecomb uni0302 uni0306 uni0308 uni030B uni030C uni0326
+  outlines: USE_MY_METRICS cleared: 6, anchors moved: 22, component offsets moved: 41, gvar glyphs corrected: 32, hmtx changed: 23, outlines moved: 4, variable anchors corrected: 34
+  kerning: no kerned glyph changed
+  static Germanium-Italic: hinted
+  static Germanium-MediumItalic: hinted
+  static Germanium-SemiBoldItalic: hinted
+  static Germanium-BoldItalic: hinted

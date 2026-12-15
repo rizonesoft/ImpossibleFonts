@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "name": "fonts",
+  "name": "impossible-fonts",
   "agent": "claude",
   "model": "opus",
   "effort": "medium",
@@ -10,7 +10,8 @@
   "tools": [
     "git",
     "python3",
-    "tmux"
+    "tmux",
+    "uv"
   ],
   "min_disk_gb": 20,
   "min_ram_gb": 2,
@@ -48,13 +49,35 @@
       "timeout_seconds": 60
     },
     {
-      "name": "build",
+      "name": "pack",
       "command": [
-        "python3",
-        "../SDK/tools/app_build.py",
-        "."
+        "uv",
+        "run",
+        "--no-project",
+        "--with-requirements",
+        "tools/requirements.txt",
+        "python",
+        "tools/pack.py",
+        "check"
       ],
-      "timeout_seconds": 900
+      "timeout_seconds": 300
+    },
+    {
+      "name": "tests",
+      "command": [
+        "uv",
+        "run",
+        "--no-project",
+        "--with-requirements",
+        "tools/requirements.txt",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "timeout_seconds": 300
     }
   ],
   "runners": {

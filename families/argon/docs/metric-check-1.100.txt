@@ -1,0 +1,86 @@
+== Argon[wght] at wght 400 against Arial (ARIAL widths) ==
+new-Argon[wght]-400.ttf
+  width matches reference: 2571
+  reference characters not in font: 937
+  outline identical: 3208
+  outline moved sideways only: 264
+  outline exceptions: 0
+  unattached marks (no anchor; sit at the end of the advance): 12375
+    of which moved with the right side bearing: 2420
+  mark placements checked: 7098
+  MARK PLACEMENT DIFFERS: 10
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 95
+    kerned pairs exact: 95
+   ('mark', 'אּ̀', 582, 487)
+   ('mark', 'אּ́', 429, 334)
+   ('mark', 'אּ̂', 397, 302)
+   ('mark', 'אּ̃', 89, -6)
+   ('mark', 'אּ̈', 345, 250)
+   ('mark', 'אּ̊', 266, 171)
+   ('mark', 'אּ̌', 397, 302)
+   ('mark', 'אּ̣', 835, 740)
+   ('mark', 'אּ̧', 248, 153)
+   ('mark', 'אּ̨', 246, 151)
+
+== Argon[wght] at wght 700 against Arial (ARIALBD widths) ==
+new-Argon[wght]-700.ttf
+  width matches reference: 2571
+  reference characters not in font: 937
+  outline identical: 3179
+  outline moved sideways only: 293
+  outline exceptions: 0
+  unattached marks (no anchor; sit at the end of the advance): 12375
+    of which moved with the right side bearing: 2550
+  mark placements checked: 7098
+  MARK PLACEMENT DIFFERS: 10
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 94
+    kerned pairs exact: 94
+   ('mark', 'אּ̀', 621, 490)
+   ('mark', 'אּ́', 481, 350)
+   ('mark', 'אּ̂', 433, 302)
+   ('mark', 'אּ̃', 996, 865)
+   ('mark', 'אּ̈', 391, 260)
+   ('mark', 'אּ̊', 258, 127)
+   ('mark', 'אּ̌', 433, 302)
+   ('mark', 'אּ̣', 207, 76)
+   ('mark', 'אּ̧', 260, 129)
+   ('mark', 'אּ̨', 250, 119)
+
+== Argon-Italic[wght] at wght 400 against Arial (ARIALI widths) ==
+new-Argon-Italic[wght]-400.ttf
+  width matches reference: 2571
+  reference characters not in font: 242
+  outline identical: 3205
+  outline moved sideways only: 272
+  outline exceptions: 0
+  unattached marks (no anchor; sit at the end of the advance): 12375
+    of which moved with the right side bearing: 2460
+  mark placements checked: 7098
+  MARK PLACEMENT DIFFERS: 10
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 90
+    kerned pairs exact: 90
+   ('mark', 'אּ̀', 483, 417)
+   ('mark', 'אּ́', 353, 287)
+   ('mark', 'אּ̂', 294, 228)
+   ('mark', 'אּ̃', 943, 877)
+   ('mark', 'אּ̈', 259, 193)
+   ('mark', 'אּ̊', 163, 97)
+   ('mark', 'אּ̌', 295, 229)
+   ('mark', 'אּ̣', 969, 903)
+   ('mark', 'אּ̧', 231, 165)
+   ('mark', 'אּ̨', 189, 123)
+
+== Argon-Italic[wght] at wght 700 against Arial (ARIALBI widths) ==
+new-Argon-Italic[wght]-700.ttf
+  width matches reference: 2571
+  reference characters not in font: 242
+  outline identical: 3199
+  outline moved sideways only: 278
+  outline exceptions: 0
+  unattached marks (no anchor; sit at the end of the advance): 12375
+    of which moved with the right side bearing: 2530
+  mark placements checked: 7098
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 92
+    kerned pairs exact: 92
+

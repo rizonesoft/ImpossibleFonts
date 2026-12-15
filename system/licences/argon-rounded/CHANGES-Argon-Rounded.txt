@@ -1,0 +1,18 @@
+Argon Rounded 1.000 (15 December 2026): changes from the base font.
+
+Argon Rounded is a MODIFIED VERSION of Argon 1.100 (Impossible OS), which is itself a modified version of
+Arimo by Steve Matteson and the Arimo Project Authors (https://github.com/googlefonts/arimo), licensed under
+the SIL Open Font License 1.1. It is not the original Arimo, and its authors do not support or endorse it.
+The Argon files used are included in source/argon/.
+
+Changes made by Rizonetech / Impossible OS:
+- Every corner of the outlines rounded: outer corners with a radius of up to half the stem, inner corners
+  with a small radius (about 23,800 corners in about 2,245 glyphs per weight).
+- Argon Rounded Bold: advance widths of 240 of the 241 characters it shares with Arial Rounded MT Bold set to
+  that font's widths, by moving side bearings (π keeps Argon's width); kerning adjusted so kerned pairs keep
+  their spacing. Regular, Medium and SemiBold keep Argon's widths.
+- Line spacing (hhea, OS/2 typo and win values) of all four weights set to Arial Rounded MT Bold's.
+- Re-hinted with ttfautohint.
+- New names (Argon Rounded; the Bold named as its own family "Argon Rounded Bold", like Arial Rounded MT
+  Bold), vendor RZNT, version 1.000, embedding permission set to installable; STAT table added.
+The build scripts in source/ make every change above from the Argon files; see source/build_argon_rounded.py.

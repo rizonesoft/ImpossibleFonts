@@ -1,10 +1,30 @@
 {
-  "title": "Fonts implementation plan",
-  "acceptance": "See what fonts look like, compare them, and know what they cover and allow.",
+  "title": "Impossible Fonts implementation plan",
+  "acceptance": "Impossible OS draws and manages every one of its 35 font families as well as Windows does, from one pinned pack.",
   "phases": {
     "0": "Repository and tooling",
-    "1": "Engine",
-    "2": "Window",
+    "1": "Pack and sync",
+    "2": "Font quality",
     "99": "Manual, operator only"
+  },
+  "needs": [
+    "windows-host",
+    "arm64-host",
+    "display-session",
+    "office",
+    "libreoffice",
+    "store-account",
+    "attended",
+    "owner-decision",
+    "third-party",
+    "operator",
+    "impossible-os-import"
+  ],
+  "probes": {
+    "impossible-os-import": [
+      "python3",
+      "tools/os_sync.py",
+      "imported"
+    ]
   }
 }

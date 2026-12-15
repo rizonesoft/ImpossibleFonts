@@ -1,0 +1,22 @@
+Barium 1.000 (15 December 2026): changes from the base font.
+
+Barium is a MODIFIED VERSION of Barlow 1.408 by Jeremy Tribby (https://github.com/jpt/barlow): Barlow,
+Barlow Semi Condensed and Barlow Condensed, licensed under the SIL Open Font License 1.1.
+It is not the original Barlow, and its author does not support or endorse it.
+The unmodified original files used are included in source/barlow/, source/barlowsemicondensed/ and
+source/barlowcondensed/.
+
+Changes made by Rizonetech / Impossible OS:
+- Fifteen styles (Light, SemiLight, Regular, SemiBold and Bold, each in normal, SemiCondensed and Condensed
+  width), each made from the nearest Barlow weight and width, with its strokes made slightly thinner or
+  thicker so its weight matches the Bahnschrift style of the same name.
+- Advance widths of the 482 characters that Bahnschrift and Barium share set to the matching Bahnschrift
+  style's widths, by moving side bearings; letters narrowed with their stems kept at weight where needed.
+  Kerning adjusted so kerned pairs keep their spacing.
+- Line spacing (hhea, OS/2 typo and win values) set to Bahnschrift's.
+- 38 characters added in every style: 28 currency signs taken from Argon 1.100 (a modified Arimo, OFL) and
+  scaled to weight; Ɔ ɔ Ǝ ǝ ⁰ № ― ∶ Ṣ ṣ built from Barlow's own parts.
+- Scaled to 2048 units per em; Barlow's hinting removed and the fonts re-hinted with ttfautohint.
+- New names (Barium, grouped like Bahnschrift's families), vendor RZNT, version 1.000, embedding permission
+  set to installable; STAT table with weight and width axes added.
+The build scripts in source/ make every change above from the unmodified originals; see source/build_barium.py.

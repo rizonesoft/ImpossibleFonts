@@ -1,0 +1,33 @@
+Lutetium Mono 1.000 build, 2026-12-15
+
+LutetiumMono-Regular
+  stage 1 added: Microsoft-font coverage 3; currency 2; features 10
+  cell width: Lucida Console's, 3313 glyphs widened; every glyph now one width apart from 1 empty zero-width glyph(s): True
+  USE_MY_METRICS cleared: 1, anchors moved: 473, component offsets moved: 405, hmtx changed: 3326, outlines moved: 345
+  combining marks given the same cell (outlines and anchors unmoved): 78
+  line metrics: hhea and typo Lucida Console's values; win values with the same total, moved down so descenders are not clipped, USE_TYPO_METRICS off
+  underscore raised to sit inside the Windows descent
+
+LutetiumMono-Bold
+  stage 1 added: Microsoft-font coverage 3; currency 2; features 10
+  cell width: Lucida Console's, 3282 glyphs widened; every glyph now one width apart from 1 empty zero-width glyph(s): True
+  anchors moved: 136, component offsets moved: 403, hmtx changed: 3298, outlines moved: 335
+  combining marks given the same cell (outlines and anchors unmoved): 48
+  line metrics: hhea and typo Lucida Console's values; win values with the same total, moved down so descenders are not clipped, USE_TYPO_METRICS off
+  underscore raised to sit inside the Windows descent
+
+LutetiumMono-Oblique
+  stage 1 added: oblique: Latin letters slanted from the upright 3; oblique: symbols and dingbats, upright as in DejaVu's own obliques 263; oblique: math letters and digits (style fixed by Unicode) 62; Microsoft-font coverage 3; currency 2; features 10
+  cell width: Lucida Console's, 3037 glyphs widened; every glyph now one width apart from 1 empty zero-width glyph(s): True
+  USE_MY_METRICS cleared: 1, anchors moved: 6, component offsets moved: 496, hmtx changed: 3049, outlines moved: 400
+  combining marks given the same cell (outlines and anchors unmoved): 15
+  line metrics: hhea and typo Lucida Console's values; win values with the same total, moved down so descenders are not clipped, USE_TYPO_METRICS off
+  underscore raised to sit inside the Windows descent
+
+LutetiumMono-BoldOblique
+  stage 1 added: oblique: Latin letters slanted from the upright 2; oblique: symbols and dingbats, upright as in DejaVu's own obliques 264; Microsoft-font coverage 3; currency 2; features 10
+  cell width: Lucida Console's, 2976 glyphs widened; every glyph now one width apart from 1 empty zero-width glyph(s): True
+  USE_MY_METRICS cleared: 1, anchors moved: 4, component offsets moved: 521, hmtx changed: 2988, outlines moved: 330
+  combining marks given the same cell (outlines and anchors unmoved): 15
+  line metrics: hhea and typo Lucida Console's values; win values with the same total, moved down so descenders are not clipped, USE_TYPO_METRICS off
+  underscore raised to sit inside the Windows descent

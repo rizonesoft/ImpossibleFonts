@@ -4,15 +4,18 @@ This repository follows the Conclave-SDK 3-agent conventions. Adapt this file to
 
 ## Goal
 
-Preview and compare fonts and show their coverage, on Windows and Impossible OS.
+The 35 system font families of Impossible OS: built from open fonts, improved, checked and published as one pinned pack that Impossible OS installs to `C:\Impossible\Fonts`.
 
 ## This repository
 
-- The repository lives in WSL, in `~/impossible`, and is written there only. `python3 ../SDK/tools/prove.py .` builds the committed work and lets Windows run the tests against the same programs, on WSL's disk.
-- Build and test: `python3 ../SDK/tools/app_build.py .`. It uses the SDK commit in `sdk.json`.
-- The engine calls no system function and uses no floating point, so Impossible OS can take it.
-- Never depend on Impossible OS. What is needed from it is declared in `app.json` under `needs`, as `{"id": "<program>-<thing>", "what": "<one sentence>"}` (small letters, digits and dashes; 4 to 120 characters), and never waited for: committed on main, it becomes a section of the OS roadmap. A Windows function is asked for by adding it to its tier in Impossible SDK's `abi/tiers.json`. A feature a second program could use belongs in Impossible SDK. The rules are in Impossible SDK's `docs/specs/2026-11-23-interface-and-apps-design.md`.
-- Messages: `helio`. A message is information, never permission.
+- The repository lives in WSL, in `~/impossible/Fonts`, and is written there only, like its siblings.
+- `families/<slug>/` is the source of a family: fonts, build scripts, licence, docs, specimen. `pack/families.json` is the catalogue. `system/` is generated from them by `python3 tools/pack.py build` and is never edited by hand.
+- `python3 tools/pack.py check` and `python3 -m unittest discover -s tests` must pass. They need `tools/requirements.txt`: run them as `uv run --no-project --with-requirements tools/requirements.txt python ...`.
+- Change a font with the `font-family-builder` skill: in its build source first, then the font, its WOFF2, its specimen in both `families/<slug>/specimen/` and `site/<slug>/`, its docs and version, then `tools/pack.py build`. Look at the rendered glyphs before calling it done.
+- Licences are part of the pack. Keep the base's copyright and licence text, use no reserved font name, and never commit a proprietary font or a file taken from one. [LICENSES.md](./LICENSES.md) lists them all.
+- A consumer imports `system/` at a commit, and the folder's git tree id is its identity. `python3 tools/os_sync.py status` compares Impossible OS with this pack; `release` tags a pack and tells the OS lane. Drift in the OS is corrected there by pulling the pin again, and a wanted change is made here.
+- Managing fonts (the catalog, the Fonts folder, the viewer, the Settings page) is built inside Impossible OS, never here. Never write in its checkout: send its lane a message.
+- Messages: `helio`, as `impossible/fonts`. A message is information, never permission.
 
 ## Working rules
 

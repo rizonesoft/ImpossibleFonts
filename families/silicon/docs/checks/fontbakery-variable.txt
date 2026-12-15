@@ -1,0 +1,902 @@
+/usr/local/lib/python3.13/dist-packages/fontbakery/fonts_profile.py:103: UserWarning: Failed to load fontbakery.checks.vendorspecific.googlefonts.glyphsets.shape_languages: No module named 'glyphsets'
+  warnings.warn("Failed to load %s: %s" % (import_path, e))
+Start ... running 242 individual check executions.
+ >> opentype/fvar/regular_coords_correct
+    Axes and named instances fall within correct ranges?
+    with Silicon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    According to the Open-Type spec's registered design-variation               
+    tags,instances in a variable font should have certain prescribed values.    
+    If a variable font has a 'wght' (Weight) axis, the valid coordinate range   
+    is 1-1000. If a variable font has a 'wdth' (Width) axis, the valid numeric  
+    range is strictly greater than zero. If a variable font has a 'slnt'        
+    (Slant) axis, then the coordinate of its 'Regular' instance is required to  
+    be 0. If a variable font has a 'ital' (Slant) axis, then the coordinate of  
+    its 'Regular' instance is required to be 0.                                 
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/1707
+               https://github.com/fonttools/fontbakery/issues/2572
+
+    WARN Regular instance has opsz coordinate of 20.0, expected between 10 and  
+         16 [code: opsz]                                                        
+
+    Result: WARN
+
+ >> opentype/fvar/regular_coords_correct
+    Axes and named instances fall within correct ranges?
+    with Silicon.ttf
+
+    Rationale:                                                                
+                                                                                
+    According to the Open-Type spec's registered design-variation               
+    tags,instances in a variable font should have certain prescribed values.    
+    If a variable font has a 'wght' (Weight) axis, the valid coordinate range   
+    is 1-1000. If a variable font has a 'wdth' (Width) axis, the valid numeric  
+    range is strictly greater than zero. If a variable font has a 'slnt'        
+    (Slant) axis, then the coordinate of its 'Regular' instance is required to  
+    be 0. If a variable font has a 'ital' (Slant) axis, then the coordinate of  
+    its 'Regular' instance is required to be 0.                                 
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/1707
+               https://github.com/fonttools/fontbakery/issues/2572
+
+    WARN Regular instance has opsz coordinate of 20.0, expected between 10 and  
+         16 [code: opsz]                                                        
+
+    Result: WARN
+
+ >> opentype/points_out_of_bounds
+    Check for points out of bounds.
+    with Silicon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    The glyf table specifies a bounding box for each glyph. This check ensures  
+    that all points in all glyph paths are within the bounding box. Glyphs      
+    with out-of-bounds points can cause rendering issues in some software, and  
+    should be corrected.                                                        
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/735
+
+    WARN The following glyphs have coordinates which are out of bounds: *       
+         ('uni207A', 162.30126953125, 771.50048828125) * ('uni207A',            
+         197.787109375, 771.50048828125) * ('uni208A', 162.30126953125,         
+         146.50048828125) and ('uni208A', 197.787109375, 146.50048828125)       
+                                                                                
+         This happens a lot when points are not extremes, which is usually      
+         bad. However, fixing this alert by adding points on extremes may do    
+         more harm than good, especially with italics, calligraphic-script,     
+         handwriting, rounded and other fonts. So it is common to ignore this   
+         message. [code: points-out-of-bounds]                                  
+
+    Result: WARN
+
+ >> opentype/post_table_version
+    Font has correct post table version?
+    with Silicon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Format 2.5 of the 'post' table was deprecated in OpenType 1.3 and should    
+    not be used.                                                                
+                                                                                
+    According to Thomas Phinney, the possible problem with post format 3 is     
+    that under the right combination of circumstances, one can generate PDF     
+    from a font with a post format 3 table, and not have accurate backing       
+    store for any text that has non-default glyphs for a given codepoint.       
+                                                                                
+    It will look fine but not be searchable. This can affect Latin text with    
+    high-end typography, and some complex script writing systems, especially    
+    with higher-quality fonts. Those circumstances generally involve creating   
+    a PDF by first printing a PostScript stream to disk, and then creating a    
+    PDF from that stream without reference to the original source document.     
+    There are some workflows where this applies,but these are not common use    
+    cases.                                                                      
+                                                                                
+    Apple recommends against use of post format version 4 as "no longer         
+    necessary and should be avoided". Please see the Apple TrueType reference   
+    documentation for additional details.                                       
+                                                                                
+    https://developer.apple.com/fonts/TrueType-Reference-Manual/RM06/Chap6post  
+    .html                                                                       
+                                                                                
+    Acceptable post format versions are 2 and 3 for TTF and OTF CFF2 builds,    
+    and post format 3 for CFF builds.                                           
+                                                                                
+    More info: https://github.com/google/fonts/issues/215
+               https://github.com/fonttools/fontbakery/issues/2638
+               https://github.com/fonttools/fontbakery/issues/3635
+               https://github.com/fonttools/fontbakery/issues/4829
+
+    WARN Post table format 3 use has niche use case problems.Please review the  
+         check rationale for additional details. [code: post-table-version]     
+
+    Result: WARN
+
+ >> opentype/post_table_version
+    Font has correct post table version?
+    with Silicon.ttf
+
+    Rationale:                                                                
+                                                                                
+    Format 2.5 of the 'post' table was deprecated in OpenType 1.3 and should    
+    not be used.                                                                
+                                                                                
+    According to Thomas Phinney, the possible problem with post format 3 is     
+    that under the right combination of circumstances, one can generate PDF     
+    from a font with a post format 3 table, and not have accurate backing       
+    store for any text that has non-default glyphs for a given codepoint.       
+                                                                                
+    It will look fine but not be searchable. This can affect Latin text with    
+    high-end typography, and some complex script writing systems, especially    
+    with higher-quality fonts. Those circumstances generally involve creating   
+    a PDF by first printing a PostScript stream to disk, and then creating a    
+    PDF from that stream without reference to the original source document.     
+    There are some workflows where this applies,but these are not common use    
+    cases.                                                                      
+                                                                                
+    Apple recommends against use of post format version 4 as "no longer         
+    necessary and should be avoided". Please see the Apple TrueType reference   
+    documentation for additional details.                                       
+                                                                                
+    https://developer.apple.com/fonts/TrueType-Reference-Manual/RM06/Chap6post  
+    .html                                                                       
+                                                                                
+    Acceptable post format versions are 2 and 3 for TTF and OTF CFF2 builds,    
+    and post format 3 for CFF builds.                                           
+                                                                                
+    More info: https://github.com/google/fonts/issues/215
+               https://github.com/fonttools/fontbakery/issues/2638
+               https://github.com/fonttools/fontbakery/issues/3635
+               https://github.com/fonttools/fontbakery/issues/4829
+
+    WARN Post table format 3 use has niche use case problems.Please review the  
+         check rationale for additional details. [code: post-table-version]     
+
+    Result: WARN
+
+ >> alt_caron
+    Check accent of Lcaron, dcaron, lcaron, tcaron
+    with Silicon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Lcaron, dcaron, lcaron, tcaron should NOT be composed with quoteright or    
+    quotesingle or comma or caron(comb). It should be composed with a           
+    distinctive glyph which doesn't look like an apostrophe.                    
+                                                                                
+    Source: https://ilovetypography.com/2009/01/24/on-diacritics/               
+    http://diacritics.typo.cz/index.php?id=5                                    
+    https://www.typotheque.com/articles/lcaron                                  
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3308
+
+    WARN Lcaron is decomposed and therefore could not be checked. Please check  
+         manually. [code: decomposed-outline]                                   
+    WARN dcaron is decomposed and therefore could not be checked. Please check  
+         manually. [code: decomposed-outline]                                   
+    WARN lcaron is decomposed and therefore could not be checked. Please check  
+         manually. [code: decomposed-outline]                                   
+    WARN tcaron is decomposed and therefore could not be checked. Please check  
+         manually. [code: decomposed-outline]                                   
+
+    Result: WARN
+
+ >> alt_caron
+    Check accent of Lcaron, dcaron, lcaron, tcaron
+    with Silicon.ttf
+
+    Rationale:                                                                
+                                                                                
+    Lcaron, dcaron, lcaron, tcaron should NOT be composed with quoteright or    
+    quotesingle or comma or caron(comb). It should be composed with a           
+    distinctive glyph which doesn't look like an apostrophe.                    
+                                                                                
+    Source: https://ilovetypography.com/2009/01/24/on-diacritics/               
+    http://diacritics.typo.cz/index.php?id=5                                    
+    https://www.typotheque.com/articles/lcaron                                  
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3308
+
+    WARN Lcaron is decomposed and therefore could not be checked. Please check  
+         manually. [code: decomposed-outline]                                   
+    WARN dcaron is decomposed and therefore could not be checked. Please check  
+         manually. [code: decomposed-outline]                                   
+    WARN lcaron is decomposed and therefore could not be checked. Please check  
+         manually. [code: decomposed-outline]                                   
+    WARN tcaron is decomposed and therefore could not be checked. Please check  
+         manually. [code: decomposed-outline]                                   
+
+    Result: WARN
+
+ >> case_mapping
+    Ensure the font supports case swapping for all its glyphs.
+    with Silicon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Ensure that no glyph lacks its corresponding upper or lower counterpart     
+    (but only when unicode supports case-mapping).                              
+                                                                                
+    More info: https://github.com/googlefonts/fontbakery/issues/3230
+
+    FAIL The following glyphs lack their case-swapping counterparts:            
+                                                                                
+                                                                                
+          Glyph present in the font         Missing case-swapping counterpart   
+          ───────────────────────────────────────────────────────────────────   
+          U+03D7: GREEK KAI SYMBOL          U+03CF: GREEK CAPITAL KAI SYMBOL    
+          U+03D9: GREEK SMALL LETTER        U+03D8: GREEK LETTER ARCHAIC        
+          ARCHAIC KOPPA                     KOPPA                               
+          U+03DB: GREEK SMALL LETTER        U+03DA: GREEK LETTER STIGMA         
+          STIGMA                                                                
+          U+03DD: GREEK SMALL LETTER        U+03DC: GREEK LETTER DIGAMMA        
+          DIGAMMA                                                               
+          U+03E1: GREEK SMALL LETTER SAMPI  U+03E0: GREEK LETTER SAMPI          
+                                                                                
+                                                                                
+         [code: missing-case-counterparts]                                      
+
+    Result: FAIL
+
+ >> case_mapping
+    Ensure the font supports case swapping for all its glyphs.
+    with Silicon.ttf
+
+    Rationale:                                                                
+                                                                                
+    Ensure that no glyph lacks its corresponding upper or lower counterpart     
+    (but only when unicode supports case-mapping).                              
+                                                                                
+    More info: https://github.com/googlefonts/fontbakery/issues/3230
+
+    FAIL The following glyphs lack their case-swapping counterparts:            
+                                                                                
+                                                                                
+          Glyph present in the font         Missing case-swapping counterpart   
+          ───────────────────────────────────────────────────────────────────   
+          U+03D7: GREEK KAI SYMBOL          U+03CF: GREEK CAPITAL KAI SYMBOL    
+          U+03D9: GREEK SMALL LETTER        U+03D8: GREEK LETTER ARCHAIC        
+          ARCHAIC KOPPA                     KOPPA                               
+          U+03DB: GREEK SMALL LETTER        U+03DA: GREEK LETTER STIGMA         
+          STIGMA                                                                
+          U+03DD: GREEK SMALL LETTER        U+03DC: GREEK LETTER DIGAMMA        
+          DIGAMMA                                                               
+          U+03E1: GREEK SMALL LETTER SAMPI  U+03E0: GREEK LETTER SAMPI          
+                                                                                
+                                                                                
+         [code: missing-case-counterparts]                                      
+
+    Result: FAIL
+
+ >> family/win_ascent_and_descent
+    Checking OS/2 usWinAscent & usWinDescent.
+    with Silicon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    A font's winAscent and winDescent values should be greater than or equal    
+    to the head table's yMax, abs(yMin) values. If they are less than these     
+    values, clipping can occur on Windows platforms                             
+    (https://github.com/RedHatBrand/Overpass/issues/33).                        
+                                                                                
+    If the font includes tall/deep writing systems such as Arabic or            
+    Devanagari, the winAscent and winDescent can be greater than the yMax and   
+    absolute yMin values to accommodate vowel marks.                            
+                                                                                
+    When the 'win' Metrics are significantly greater than the UPM, the          
+    linespacing can appear too loose. To counteract this, enabling the OS/2     
+    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
+    'typo' values instead. This means the font developer can control the        
+    linespacing with the 'typo' values, whilst avoiding clipping by setting     
+    the 'win' values to values greater than the yMax and absolute yMin.         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    FAIL OS/2.usWinDescent value should be equal or greater than 324, but got   
+         298 instead [code: descent]                                            
+
+    Result: FAIL
+
+ >> family/win_ascent_and_descent
+    Checking OS/2 usWinAscent & usWinDescent.
+    with Silicon.ttf
+
+    Rationale:                                                                
+                                                                                
+    A font's winAscent and winDescent values should be greater than or equal    
+    to the head table's yMax, abs(yMin) values. If they are less than these     
+    values, clipping can occur on Windows platforms                             
+    (https://github.com/RedHatBrand/Overpass/issues/33).                        
+                                                                                
+    If the font includes tall/deep writing systems such as Arabic or            
+    Devanagari, the winAscent and winDescent can be greater than the yMax and   
+    absolute yMin values to accommodate vowel marks.                            
+                                                                                
+    When the 'win' Metrics are significantly greater than the UPM, the          
+    linespacing can appear too loose. To counteract this, enabling the OS/2     
+    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
+    'typo' values instead. This means the font developer can control the        
+    linespacing with the 'typo' values, whilst avoiding clipping by setting     
+    the 'win' values to values greater than the yMax and absolute yMin.         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    FAIL OS/2.usWinDescent value should be equal or greater than 324, but got   
+         298 instead [code: descent]                                            
+
+    Result: FAIL
+
+ >> file_size
+    Ensure files are not too large.
+    with Silicon.ttf
+
+    Rationale:                                                                
+                                                                                
+    Serving extremely large font files causes usability issues. This check      
+    ensures that file sizes are reasonable.                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3320
+
+    WARN Font file is 1.1Mb; ideally it should be less than 1.0Mb [code:        
+         large-font]                                                            
+
+    Result: WARN
+
+ >> fontdata_namecheck
+    Familyname must be unique according to namecheck.fontdata.com
+    with Silicon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    We need to check names are not already used, and today the best place to    
+    check that is http://namecheck.fontdata.com                                 
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/494
+
+    ERROR Failed to access: https://namecheck.fontdata.com/api/?q=Silicon. This 
+         check relies on the external service http://namecheck.fontdata.com     
+         via the internet. While the service cannot be reached or does not      
+         respond this check is broken.                                          
+                                                                                
+                                                                                
+              You can exclude this check with the command line option:          
+              -x fontdata_namecheck                                             
+                                                                                
+              Or you can wait until the service is available again.             
+              If the problem persists please report this issue at:              
+          https://github.com/fonttools/fontbakery/issues                        
+                                                                                
+              Original error message:                                           
+              <class 'requests.exceptions.ProxyError'> [code:                   
+          namecheck-service]                                                    
+                                                                                
+
+    Result: ERROR
+
+ >> fontdata_namecheck
+    Familyname must be unique according to namecheck.fontdata.com
+    with Silicon.ttf
+
+    Rationale:                                                                
+                                                                                
+    We need to check names are not already used, and today the best place to    
+    check that is http://namecheck.fontdata.com                                 
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/494
+
+    ERROR Failed to access: https://namecheck.fontdata.com/api/?q=Silicon. This 
+         check relies on the external service http://namecheck.fontdata.com     
+         via the internet. While the service cannot be reached or does not      
+         respond this check is broken.                                          
+                                                                                
+                                                                                
+              You can exclude this check with the command line option:          
+              -x fontdata_namecheck                                             
+                                                                                
+              Or you can wait until the service is available again.             
+              If the problem persists please report this issue at:              
+          https://github.com/fonttools/fontbakery/issues                        
+                                                                                
+              Original error message:                                           
+              <class 'requests.exceptions.ProxyError'> [code:                   
+          namecheck-service]                                                    
+                                                                                
+
+    Result: ERROR
+
+ >> interpolation_issues
+    Detect any interpolation issues in the font.
+    with Silicon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    When creating a variable font, the designer must make sure that             
+    corresponding paths have the same start points across masters, as well as   
+    that corresponding component shapes are placed in the same order within a   
+    glyph across masters. If this is not done, the glyph will not interpolate   
+    correctly.                                                                  
+                                                                                
+    Here we check for the presence of potential interpolation errors using the  
+    fontTools.varLib.interpolatable module.                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3930
+
+    WARN Interpolation issues were found in the font:                           
+                                                                                
+                                                                                
+          - Contour 4 start point differs in glyph 'uni04B2' between location   
+          wght=900,opsz=8 and location wght=200,opsz=60                         
+                                                                                
+          - Contour 5 start point differs in glyph 'uni04B2' between location   
+          wght=900,opsz=8 and location wght=200,opsz=60                         
+                                                                                
+          - Contour 5 in glyph 'uni04B2': becomes underweight between           
+          wght=900,opsz=8 and wght=200,opsz=60.                                 
+                                                                                
+          - Contour 4 start point differs in glyph 'uni04B2' between location   
+          wght=200,opsz=60 and location wght=900,opsz=60                        
+                                                                                
+          - Contour 4 in glyph 'uni04B2': becomes underweight between           
+          wght=200,opsz=60 and wght=900,opsz=60.                                
+                                                                                
+          - Contour 5 start point differs in glyph 'uni04B2' between location   
+          wght=200,opsz=60 and location wght=900,opsz=60                        
+                                                                                
+          - Contour 5 in glyph 'uni04B2': becomes underweight between           
+          wght=200,opsz=60 and wght=900,opsz=60.                                
+                                                                                
+          - Contour 0 point 41 in glyph 'J' has a kink between location         
+          wght=400,opsz=60 and location wght=200,opsz=20                        
+                                                                                
+          - Contour 3 start point differs in glyph 'X' between location         
+          wght=900,opsz=8 and location wght=200,opsz=60                         
+                                                                                
+          - Contour 4 start point differs in glyph 'X' between location         
+          wght=900,opsz=8 and location wght=200,opsz=60                         
+                                                                                
+          - 5 more.                                                             
+                                                                                
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         interpolation-issues]                                                  
+
+    Result: WARN
+
+ >> interpolation_issues
+    Detect any interpolation issues in the font.
+    with Silicon.ttf
+
+    Rationale:                                                                
+                                                                                
+    When creating a variable font, the designer must make sure that             
+    corresponding paths have the same start points across masters, as well as   
+    that corresponding component shapes are placed in the same order within a   
+    glyph across masters. If this is not done, the glyph will not interpolate   
+    correctly.                                                                  
+                                                                                
+    Here we check for the presence of potential interpolation errors using the  
+    fontTools.varLib.interpolatable module.                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3930
+
+    WARN Interpolation issues were found in the font:                           
+                                                                                
+                                                                                
+          - Contour 1 point 42 in glyph 'glyph00423' has a kink between         
+          location wght=200,opsz=8 and location wght=900,opsz=8                 
+                                                                                
+          - Contour 1 point 42 in glyph 'uniFB00' has a kink between location   
+          wght=200,opsz=8 and location wght=900,opsz=8                          
+                                                                                
+          - Contour 1 point 42 in glyph 'uniFB04' has a kink between location   
+          wght=200,opsz=8 and location wght=900,opsz=8                          
+                                                                                
+          - Contour 1 point 42 in glyph 'uniFB03' has a kink between location   
+          wght=200,opsz=8 and location wght=900,opsz=8                          
+                                                                                
+          - Contour 1 point 42 in glyph 'glyph00425' has a kink between         
+          location wght=200,opsz=8 and location wght=900,opsz=8 [code:          
+          interpolation-issues]                                                 
+                                                                                
+
+    Result: WARN
+
+ >> ligature_carets
+    Are there caret positions declared for every ligature?
+    with Silicon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    All ligatures in a font must have corresponding caret (text cursor)         
+    positions defined in the GDEF table, otherwhise, users may experience       
+    issues with caret rendering.                                                
+                                                                                
+    If using GlyphsApp or UFOs, ligature carets can be defined as anchors with  
+    names starting with `caret_`. These can be compiled with fontmake as of     
+    version v2.4.0.                                                             
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/1225
+
+    WARN This font lacks caret position values for ligature glyphs on its GDEF  
+         table. [code: lacks-caret-pos]                                         
+
+    Result: WARN
+
+ >> ligature_carets
+    Are there caret positions declared for every ligature?
+    with Silicon.ttf
+
+    Rationale:                                                                
+                                                                                
+    All ligatures in a font must have corresponding caret (text cursor)         
+    positions defined in the GDEF table, otherwhise, users may experience       
+    issues with caret rendering.                                                
+                                                                                
+    If using GlyphsApp or UFOs, ligature carets can be defined as anchors with  
+    names starting with `caret_`. These can be compiled with fontmake as of     
+    version v2.4.0.                                                             
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/1225
+
+    WARN This font lacks caret position values for ligature glyphs on its GDEF  
+         table. [code: lacks-caret-pos]                                         
+
+    Result: WARN
+
+ >> linegaps
+    Checking Vertical Metric Linegaps.
+    with Silicon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    The LineGap value is a space added to the line height created by the union  
+    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
+    differently according to the environment.                                   
+                                                                                
+    This leading value will be added above the text line in most desktop apps.  
+    It will be shared above and under in web browsers, and ignored in Windows   
+    if Use_Typo_Metrics is disabled.                                            
+                                                                                
+    For better linespacing consistency across platforms, (typo/hhea)LineGap     
+    values must be 0.                                                           
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4133
+               https://googlefonts.github.io/gf-guide/metrics.html
+
+    WARN hhea lineGap is not equal to 0. [code: hhea]                           
+
+    Result: WARN
+
+ >> linegaps
+    Checking Vertical Metric Linegaps.
+    with Silicon.ttf
+
+    Rationale:                                                                
+                                                                                
+    The LineGap value is a space added to the line height created by the union  
+    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
+    differently according to the environment.                                   
+                                                                                
+    This leading value will be added above the text line in most desktop apps.  
+    It will be shared above and under in web browsers, and ignored in Windows   
+    if Use_Typo_Metrics is disabled.                                            
+                                                                                
+    For better linespacing consistency across platforms, (typo/hhea)LineGap     
+    values must be 0.                                                           
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4133
+               https://googlefonts.github.io/gf-guide/metrics.html
+
+    WARN hhea lineGap is not equal to 0. [code: hhea]                           
+
+    Result: WARN
+
+ >> nested_components
+    Ensure glyphs do not have components which are themselves components.
+    with Silicon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    There have been bugs rendering variable fonts with nested components.       
+    Additionally, some static fonts with nested components have been reported   
+    to have rendering and printing issues.                                      
+                                                                                
+    For more info, see: * https://github.com/fonttools/fontbakery/issues/2961   
+    * https://github.com/arrowtype/recursive/issues/412                         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/2961
+
+    FAIL The following glyphs have components which themselves are component    
+         glyphs: * uni1EB6 * uni1EB6 * uni1EAC * uni1EAC * uni1EA0 * uni1E0C *  
+         uni1E0E * uni1EC6 * uni1EC6 * uni1EB8 and 130 more.                    
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         found-nested-components]                                               
+
+    Result: FAIL
+
+ >> nested_components
+    Ensure glyphs do not have components which are themselves components.
+    with Silicon.ttf
+
+    Rationale:                                                                
+                                                                                
+    There have been bugs rendering variable fonts with nested components.       
+    Additionally, some static fonts with nested components have been reported   
+    to have rendering and printing issues.                                      
+                                                                                
+    For more info, see: * https://github.com/fonttools/fontbakery/issues/2961   
+    * https://github.com/arrowtype/recursive/issues/412                         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/2961
+
+    FAIL The following glyphs have components which themselves are component    
+         glyphs: * uni1EB6 * uni1EB6 * uni1EB2 * uni1EAC * uni1EAC * uni1EA0 *  
+         uni1E0C * uni1E0E * uni1EC6 * uni1EC6 and 183 more.                    
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         found-nested-components]                                               
+
+    Result: FAIL
+
+ >> overlapping_path_segments
+    Check there are no overlapping path segments
+    with Silicon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Some rasterizers encounter difficulties when rendering glyphs with          
+    overlapping path segments.                                                  
+                                                                                
+    A path segment is a section of a path defined by two on-curve points. When  
+    two segments share the same coordinates, they are considered overlapping.   
+                                                                                
+    More info: 
+https://github.com/google/fonts/issues/7594#issuecomment-2401909084
+
+    WARN The following glyphs have overlapping path segments:                   
+                                                                                
+                                                                                
+          * dagger (U+2020): L<<302.0,510.0>--<276.0,510.0>> has the same       
+          coordinates as a previous segment.                                    
+                                                                                
+          * dagger (U+2020): L<<287.0,497.0>--<292.0,523.0>> has the same       
+          coordinates as a previous segment.                                    
+                                                                                
+          * daggerdbl (U+2021): L<<225.0,152.0>--<231.0,177.0>> has the same    
+          coordinates as a previous segment.                                    
+                                                                                
+          * daggerdbl (U+2021): L<<286.0,497.0>--<292.0,523.0>> has the same    
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni0416 (U+0416): L<<474.0,323.0>--<474.0,368.0>> has the same      
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni0496 (U+0496): L<<474.0,323.0>--<474.0,368.0>> has the same      
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni04C1 (U+04C1): L<<474.0,323.0>--<474.0,368.0>> has the same      
+          coordinates as a previous segment. [code:                             
+          overlapping-path-segments]                                            
+                                                                                
+
+    Result: WARN
+
+ >> overlapping_path_segments
+    Check there are no overlapping path segments
+    with Silicon.ttf
+
+    Rationale:                                                                
+                                                                                
+    Some rasterizers encounter difficulties when rendering glyphs with          
+    overlapping path segments.                                                  
+                                                                                
+    A path segment is a section of a path defined by two on-curve points. When  
+    two segments share the same coordinates, they are considered overlapping.   
+                                                                                
+    More info: 
+https://github.com/google/fonts/issues/7594#issuecomment-2401909084
+
+    WARN The following glyphs have overlapping path segments:                   
+                                                                                
+                                                                                
+          * dagger (U+2020): L<<256.0,489.0>--<256.0,515.0>> has the same       
+          coordinates as a previous segment.                                    
+                                                                                
+          * daggerdbl (U+2021): L<<268.0,164.0>--<244.0,164.0>> has the same    
+          coordinates as a previous segment.                                    
+                                                                                
+          * daggerdbl (U+2021): L<<268.0,502.0>--<244.0,502.0>> has the same    
+          coordinates as a previous segment.                                    
+                                                                                
+          * daggerdbl (U+2021): L<<256.0,151.0>--<256.0,177.0>> has the same    
+          coordinates as a previous segment.                                    
+                                                                                
+          * daggerdbl (U+2021): L<<256.0,489.0>--<256.0,515.0>> has the same    
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni0416 (U+0416): L<<459.0,363.0>--<459.0,318.0>> has the same      
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni0496 (U+0496): L<<459.0,363.0>--<459.0,318.0>> has the same      
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni04C1 (U+04C1): L<<459.0,363.0>--<459.0,318.0>> has the same      
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni0436 (U+0436): L<<379.0,215.0>--<379.0,257.0>> has the same      
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni0497 (U+0497): L<<379.0,215.0>--<379.0,257.0>> has the same      
+          coordinates as a previous segment.                                    
+                                                                                
+          * 7 more.                                                             
+                                                                                
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         overlapping-path-segments]                                             
+
+    Result: WARN
+
+ >> soft_hyphen
+    Does the font contain a soft hyphen?
+    with Silicon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    The 'Soft Hyphen' character (codepoint 0x00AD) is used to mark a            
+    hyphenation possibility within a word in the absence of or overriding       
+    dictionary hyphenation.                                                     
+                                                                                
+    It is sometimes designed empty with no width (such as a control             
+    character), sometimes the same as the traditional hyphen, sometimes double  
+    encoded with the hyphen.                                                    
+                                                                                
+    That being said, it is recommended to not include it in the font at all,    
+    because discretionary hyphenation should be handled at the level of the     
+    shaping engine, not the font. Also, even if present, the software would     
+    not display that character.                                                 
+                                                                                
+    More discussion at:                                                         
+    https://typedrawers.com/discussion/2046/special-dash-things-softhyphen-hor  
+    izontalbar                                                                  
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4046
+               https://github.com/fonttools/fontbakery/issues/3486
+
+    WARN This font has a 'Soft Hyphen' character. [code: softhyphen]            
+
+    Result: WARN
+
+ >> soft_hyphen
+    Does the font contain a soft hyphen?
+    with Silicon.ttf
+
+    Rationale:                                                                
+                                                                                
+    The 'Soft Hyphen' character (codepoint 0x00AD) is used to mark a            
+    hyphenation possibility within a word in the absence of or overriding       
+    dictionary hyphenation.                                                     
+                                                                                
+    It is sometimes designed empty with no width (such as a control             
+    character), sometimes the same as the traditional hyphen, sometimes double  
+    encoded with the hyphen.                                                    
+                                                                                
+    That being said, it is recommended to not include it in the font at all,    
+    because discretionary hyphenation should be handled at the level of the     
+    shaping engine, not the font. Also, even if present, the software would     
+    not display that character.                                                 
+                                                                                
+    More discussion at:                                                         
+    https://typedrawers.com/discussion/2046/special-dash-things-softhyphen-hor  
+    izontalbar                                                                  
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4046
+               https://github.com/fonttools/fontbakery/issues/3486
+
+    WARN This font has a 'Soft Hyphen' character. [code: softhyphen]            
+
+    Result: WARN
+
+ >> stylisticset_description
+    Ensure Stylistic Sets have description.
+    with Silicon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Stylistic sets should provide description text. Programs such as InDesign,  
+    TextEdit and Inkscape use that info to display to the users so that they    
+    know what a given stylistic set offers.                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3155
+
+    WARN The stylistic set ss03 lacks a description string on the 'name'        
+         table. [code: missing-description]                                     
+
+    Result: WARN
+
+ >> typoascender_exceeds_Agrave
+    Checking that the typoAscender exceeds the yMax of the /Agrave.
+    with Silicon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
+    height of a font. If the sTypoAscender value is smaller than the maximum    
+    height of the uppercase /Agrave, the font’s sTypoAscender value is          
+    ignored, and a very tall line height is used instead.                       
+                                                                                
+    This happens on a per-font, per-style basis, so it’s possible for a font    
+    to have a good sTypoAscender value in one style but not in another. This    
+    can lead to inconsistent line heights across a typeface family.             
+                                                                                
+    So, it is important to ensure that the sTypoAscender value is greater than  
+    the maximum height of the uppercase /Agrave in all styles of a type         
+    family.                                                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3170
+
+    WARN OS/2.sTypoAscender value should be greater than 877, but got 757       
+         instead [code: typoAscender]                                           
+
+    Result: WARN
+
+ >> typoascender_exceeds_Agrave
+    Checking that the typoAscender exceeds the yMax of the /Agrave.
+    with Silicon.ttf
+
+    Rationale:                                                                
+                                                                                
+    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
+    height of a font. If the sTypoAscender value is smaller than the maximum    
+    height of the uppercase /Agrave, the font’s sTypoAscender value is          
+    ignored, and a very tall line height is used instead.                       
+                                                                                
+    This happens on a per-font, per-style basis, so it’s possible for a font    
+    to have a good sTypoAscender value in one style but not in another. This    
+    can lead to inconsistent line heights across a typeface family.             
+                                                                                
+    So, it is important to ensure that the sTypoAscender value is greater than  
+    the maximum height of the uppercase /Agrave in all styles of a type         
+    family.                                                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3170
+
+    WARN OS/2.sTypoAscender value should be greater than 878, but got 757       
+         instead [code: typoAscender]                                           
+
+    Result: WARN
+
+
+Total:
+    ERROR: 2
+    FATAL: 0
+    FAIL: 6
+    WARN: 21
+    INFO: 6
+    SKIP: 36
+    PASS: 171
+
+
+
+    Meaning of check results:
+
+    An ERROR is something wrong with FontBakery itself, possibly a bug.
+    A  FATAL is an extremely severe issue that must be addressed immediately.
+    A  FAIL is a problem with the font that must be fixed.
+    A  WARN is something that you should consider addressing.
+    An INFO result simply prints something useful. Typically stats.
+    A  PASS means the font looks good for the given checking routine.
+And a  SKIP happens when the check does not apply to the given font.
+
+    If you get ERRORs, please help us improve the tool by reporting them at
+    https://github.com/fonttools/fontbakery/issues (but other kinds of bug
+    reports and/or feature requests are also always welcome, of course!)
+
+
+
+DONE!
+  [] 0%

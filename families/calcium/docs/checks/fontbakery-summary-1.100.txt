@@ -1,0 +1,57 @@
+fontbakery check-universal, Calcium 1.100 compared with Calcium 1.000, each style run on its own.
+Run on 2026-12-15, after all four styles were matched to Cambria. The online name check (fontdata_namecheck) was left out, because this computer can't reach that service.
+
+== Regular
+new totals  {'FAIL': 2, 'INFO': 3, 'PASS': 79, 'SKIP': 36, 'WARN': 6}
+base totals {'ERROR': 1, 'FAIL': 1, 'INFO': 4, 'PASS': 81, 'SKIP': 36, 'WARN': 4}
+WARN  (base WARN ) same as base contour_count  This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of co
+-     (base ERROR) FIXED        fontdata_namecheck  
+WARN  (base PASS ) NEW          linegaps  OS/2 sTypoLineGap is not equal to 0.
+WARN  (base WARN ) same as base math_signs_width  The most common width is 1134 among a set of 13 math glyphs. The following math glyphs have a different width, though:  Width = 1415: orthogonal  Width = 1530: 
+FAIL  (base FAIL ) same as base nested_components  The following glyphs have components which themselves are component glyphs: 	* Aacute 	* AEacute 	* Cacute 	* Eacute 	* uni0122 	* Iacute 	* uni0136 	* Lacute 	
+FAIL  (base PASS ) NEW          os2_metrics_match_hhea  OS/2 sTypoAscender (1593) and hhea ascent (1946) must be equal.
+WARN  (base WARN ) same as base soft_hyphen  This font has a 'Soft Hyphen' character.
+WARN  (base PASS ) NEW          typoascender_exceeds_Agrave  OS/2.sTypoAscender value should be greater than 1747, but got 1593 instead
+WARN  (base WARN ) same as base unreachable_glyphs  The following glyphs could not be reached by codepoint or substitution rules:  	- .ttfautohint  	- Gcommaccent  	- NULL  	- horncomb.case 
+
+== Bold
+new totals  {'FAIL': 2, 'INFO': 3, 'PASS': 79, 'SKIP': 36, 'WARN': 6}
+base totals {'ERROR': 1, 'FAIL': 1, 'INFO': 4, 'PASS': 81, 'SKIP': 36, 'WARN': 4}
+WARN  (base WARN ) same as base contour_count  This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of co
+-     (base ERROR) FIXED        fontdata_namecheck  
+WARN  (base PASS ) NEW          linegaps  OS/2 sTypoLineGap is not equal to 0.
+WARN  (base WARN ) same as base math_signs_width  The most common width is 1213 among a set of 13 math glyphs. The following math glyphs have a different width, though:  Width = 1415: orthogonal  Width = 1530: 
+FAIL  (base FAIL ) same as base nested_components  The following glyphs have components which themselves are component glyphs: 	* Aacute 	* AEacute 	* Cacute 	* Eacute 	* uni0122 	* Iacute 	* uni0136 	* Lacute 	
+FAIL  (base PASS ) NEW          os2_metrics_match_hhea  OS/2 sTypoAscender (1593) and hhea ascent (1946) must be equal.
+WARN  (base WARN ) same as base soft_hyphen  This font has a 'Soft Hyphen' character.
+WARN  (base PASS ) NEW          typoascender_exceeds_Agrave  OS/2.sTypoAscender value should be greater than 1843, but got 1593 instead
+WARN  (base WARN ) same as base unreachable_glyphs  The following glyphs could not be reached by codepoint or substitution rules:  	- .ttfautohint  	- Gcommaccent  	- NULL  	- horncomb.case 
+
+== Italic
+new totals  {'FAIL': 3, 'INFO': 3, 'PASS': 80, 'SKIP': 34, 'WARN': 6}
+base totals {'ERROR': 1, 'FAIL': 2, 'INFO': 4, 'PASS': 82, 'SKIP': 34, 'WARN': 4}
+WARN  (base WARN ) same as base contour_count  This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of co
+-     (base ERROR) FIXED        fontdata_namecheck  
+WARN  (base PASS ) NEW          linegaps  OS/2 sTypoLineGap is not equal to 0.
+WARN  (base WARN ) same as base math_signs_width  The most common width is 1082 among a set of 13 math glyphs. The following math glyphs have a different width, though:  Width = 1415: orthogonal  Width = 1530: 
+FAIL  (base FAIL ) same as base nested_components  The following glyphs have components which themselves are component glyphs: 	* i 	* j 	* Aacute 	* Abreve 	* Acircumflex 	* Adieresis 	* Agrave 	* Amacron 	* Ar
+FAIL  (base FAIL ) same as base opentype/STAT/ital_axis  Italic font out3/ttf/Calcium-Italic.ttf has no matching Roman font.
+FAIL  (base PASS ) NEW          os2_metrics_match_hhea  OS/2 sTypoAscender (1593) and hhea ascent (1946) must be equal.
+WARN  (base WARN ) same as base soft_hyphen  This font has a 'Soft Hyphen' character.
+WARN  (base PASS ) NEW          typoascender_exceeds_Agrave  OS/2.sTypoAscender value should be greater than 1766, but got 1593 instead
+WARN  (base WARN ) same as base unreachable_glyphs  The following glyphs could not be reached by codepoint or substitution rules:  	- .ttfautohint  	- NULL  	- horncomb.case  	- lcommaacent  	- tcommaccent 
+
+== BoldItalic
+new totals  {'FAIL': 3, 'INFO': 3, 'PASS': 80, 'SKIP': 34, 'WARN': 6}
+base totals {'ERROR': 1, 'FAIL': 2, 'INFO': 4, 'PASS': 82, 'SKIP': 34, 'WARN': 4}
+WARN  (base WARN ) same as base contour_count  This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of co
+-     (base ERROR) FIXED        fontdata_namecheck  
+WARN  (base PASS ) NEW          linegaps  OS/2 sTypoLineGap is not equal to 0.
+WARN  (base WARN ) same as base math_signs_width  The most common width is 1173 among a set of 13 math glyphs. The following math glyphs have a different width, though:  Width = 1415: orthogonal  Width = 1530: 
+FAIL  (base FAIL ) same as base nested_components  The following glyphs have components which themselves are component glyphs: 	* i 	* j 	* Aacute 	* Abreve 	* Acircumflex 	* Adieresis 	* Agrave 	* Amacron 	* Ar
+FAIL  (base FAIL ) same as base opentype/STAT/ital_axis  Italic font out3/ttf/Calcium-BoldItalic.ttf has no matching Roman font.
+FAIL  (base PASS ) NEW          os2_metrics_match_hhea  OS/2 sTypoAscender (1593) and hhea ascent (1946) must be equal.
+WARN  (base WARN ) same as base soft_hyphen  This font has a 'Soft Hyphen' character.
+WARN  (base PASS ) NEW          typoascender_exceeds_Agrave  OS/2.sTypoAscender value should be greater than 1835, but got 1593 instead
+WARN  (base WARN ) same as base unreachable_glyphs  The following glyphs could not be reached by codepoint or substitution rules:  	- .ttfautohint  	- NULL  	- horncomb.case  	- lcommaacent  	- tcommaccent 
+

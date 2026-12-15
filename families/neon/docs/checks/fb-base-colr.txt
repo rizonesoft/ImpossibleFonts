@@ -1,0 +1,17 @@
+/usr/local/lib/python3.13/dist-packages/fontbakery/fonts_profile.py:103: UserWarning: Failed to load fontbakery.checks.vendorspecific.googlefonts.glyphsets.shape_languages: No module named 'glyphsets'
+  warnings.warn("Failed to load %s: %s" % (import_path, e))
+Start ... running 127 individual check executions.
+Noto-COLRv1.ttf: opentype/monospace: FAIL [mono-bad-post-isFixedPitch, mono-bad-panose, bad-numberOfHMetrics]
+Noto-COLRv1.ttf: opentype/post_table_version: WARN [post-table-version]
+Noto-COLRv1.ttf: cjk_not_enough_glyphs: WARN [cjk-not-enough-glyphs]
+Noto-COLRv1.ttf: contour_count: FAIL [no-contour]
+Noto-COLRv1.ttf: empty_letters: FAIL [empty-letter]
+Noto-COLRv1.ttf: family/win_ascent_and_descent: FAIL [ascent]
+Noto-COLRv1.ttf: file_size: WARN [large-font]
+Noto-COLRv1.ttf: fontdata_namecheck: ERROR [namecheck-service]
+Noto-COLRv1.ttf: gpos_kerning_info: WARN [lacks-kern-info]
+Noto-COLRv1.ttf: overlapping_path_segments: WARN [overlapping-path-segments]
+Noto-COLRv1.ttf: smart_dropout: FAIL [lacks-smart-dropout]
+Noto-COLRv1.ttf: whitespace_glyphs: FAIL [missing-whitespace-glyph-0x00A0]
+
+ ERROR: 1 FATAL: 0 FAIL: 6 WARN: 5 INFO: 3 SKIP: 49 PASS: 63

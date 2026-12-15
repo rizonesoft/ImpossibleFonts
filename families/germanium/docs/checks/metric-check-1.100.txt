@@ -1,0 +1,69 @@
+== Germanium[wght] at wght 400 against Georgia (GEORGIA widths) ==
+new-Germanium[wght]-400.ttf
+  width matches reference: 445
+  combining mark kept zero width: 8
+  reference characters not in font: 166
+  outline identical: 1353
+  outline moved sideways only: 13
+  outline exceptions: 1
+  unattached marks (no anchor; sit at the end of the advance): 367
+    of which moved with the right side bearing: 39
+  mark placements checked: 2241
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 0
+  outline exceptions: uni2105
+
+== Germanium[wght] at wght 700 against Georgia (GEORGIAB widths) ==
+new-Germanium[wght]-700.ttf
+  width matches reference: 445
+  reference characters not in font: 167
+  combining mark kept zero width: 8
+  outline identical: 1350
+  outline moved sideways only: 16
+  outline exceptions: 1
+  unattached marks (no anchor; sit at the end of the advance): 367
+    of which moved with the right side bearing: 40
+  mark placements checked: 2241
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 0
+  outline exceptions: uni2105
+
+== Germanium-Italic[wght] at wght 400 against Georgia (GEORGIAI widths) ==
+new-Germanium-Italic[wght]-400.ttf
+  width matches reference: 445
+  combining mark kept zero width: 8
+  reference characters not in font: 166
+  outline identical: 1344
+  outline moved sideways only: 22
+  outline exceptions: 1
+  unattached marks (no anchor; sit at the end of the advance): 354
+    of which moved with the right side bearing: 31
+  mark placements checked: 2254
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 0
+  outline exceptions: uni2105
+
+== Germanium-Italic[wght] at wght 700 against Georgia (GEORGIAZ widths) ==
+new-Germanium-Italic[wght]-700.ttf
+  width matches reference: 445
+  reference characters not in font: 167
+  combining mark kept zero width: 8
+  outline identical: 1344
+  outline moved sideways only: 22
+  outline exceptions: 1
+  unattached marks (no anchor; sit at the end of the advance): 354
+    of which moved with the right side bearing: 42
+  mark placements checked: 2254
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 0
+  outline exceptions: uni2105
+
+== Variable fonts at wght 400, 500, 600, 700: outlines and kerned pairs against 1.000 ==
+Germanium[wght] 400 outline not a pure sideways shift: [('uni2105', [-452, -429, -428], [-161, -155, -150, -141, -136, -135, -134, -126, -112, -107, -101, -100, -97, -92, -90, -87, -59, -53, -51, -38, -29, -18, -1, 4, 6, 8, 9, 10, 11, 13, 14, 16, 21, 22, 35, 37, 51, 59, 82, 94, 131, 141, 155, 161])] | kerned pairs with a changed glyph: 8 gap differs >1: 0
+Germanium[wght] 500 outline not a pure sideways shift: [('uni2105', [-485, -460, -459], [-167, -161, -154, -147, -142, -140, -136, -128, -116, -111, -105, -104, -99, -94, -92, -90, -87, -61, -55, -53, -39, -31, -20, -2, 5, 6, 8, 9, 10, 11, 12, 14, 15, 17, 20, 23, 36, 53, 61, 86, 97, 138, 146, 161, 167])] | kerned pairs with a changed glyph: 8 gap differs >1: 0
+Germanium[wght] 600 outline not a pure sideways shift: [('uni2105', [-577, -546, -502], [-185, -178, -164, -163, -161, -159, -154, -143, -136, -127, -122, -116, -111, -104, -98, -97, -90, -67, -59, -44, -38, -25, -2, 6, 9, 10, 11, 13, 15, 16, 17, 18, 19, 23, 36, 40, 58, 66, 99, 108, 155, 162, 178, 185])] | kerned pairs with a changed glyph: 8 gap differs >1: 0
+Germanium[wght] 700 outline not a pure sideways shift: [('uni2105', [-633, -597, -544], [-195, -188, -173, -171, -169, -163, -146, -140, -133, -129, -122, -115, -107, -103, -102, -99, -91, -70, -62, -46, -41, -28, -2, 6, 9, 10, 11, 12, 13, 15, 16, 18, 19, 23, 36, 42, 62, 70, 106, 113, 165, 171, 188, 195])] | kerned pairs with a changed glyph: 8 gap differs >1: 0
+Germanium-Italic[wght] 400 outline not a pure sideways shift: [('uni2105', [-436, -419, -410], [-162, -148, -145, -143, -142, -141, -140, -117, -115, -107, -103, -99, -92, -90, -65, -60, -52, -34, -32, -31, -28, -14, -7, -1, 0, 1, 2, 4, 6, 7, 8, 10, 11, 12, 14, 16, 19, 29, 30, 31, 40, 47, 50, 52, 59, 69, 73, 79, 91, 96, 108, 124, 128, 138, 144, 156, 162])] | kerned pairs with a changed glyph: 0 gap differs >1: 0
+Germanium-Italic[wght] 500 outline not a pure sideways shift: [('uni2105', [-472, -453, -444], [-169, -155, -152, -149, -148, -145, -123, -120, -112, -107, -103, -96, -93, -69, -64, -54, -36, -34, -33, -30, -29, -15, -9, -2, -1, 0, 1, 4, 6, 8, 10, 11, 12, 15, 18, 20, 30, 43, 49, 52, 54, 62, 73, 77, 83, 95, 101, 113, 129, 134, 144, 151, 163, 169])] | kerned pairs with a changed glyph: 0 gap differs >1: 0
+Germanium-Italic[wght] 600 outline not a pure sideways shift: [('uni2105', [-571, -547, -538], [-189, -173, -169, -168, -167, -165, -161, -139, -134, -127, -118, -114, -105, -102, -80, -74, -60, -42, -40, -38, -36, -32, -16, -14, -6, -4, -3, -2, 2, 4, 5, 7, 9, 10, 11, 14, 18, 23, 27, 32, 35, 51, 55, 59, 60, 70, 81, 88, 95, 107, 114, 127, 145, 150, 161, 168, 182, 189])] | kerned pairs with a changed glyph: 0 gap differs >1: 0
+Germanium-Italic[wght] 700 outline not a pure sideways shift: [('uni2105', [-630, -603, -593], [-201, -184, -180, -178, -176, -171, -148, -142, -136, -125, -120, -111, -108, -86, -80, -64, -47, -42, -38, -34, -17, -8, -6, -5, -4, 2, 3, 4, 6, 8, 9, 12, 19, 25, 33, 37, 55, 59, 63, 64, 75, 87, 94, 101, 113, 121, 135, 154, 160, 172, 179, 194, 201])] | kerned pairs with a changed glyph: 0 gap differs >1: 0

@@ -1,0 +1,188 @@
+Barium 1.000 build, 2026-12-15
+
+Barium Light (from Barlow-Regular, for Bahnschrift Light)
+  strokes thinned by 3 units (x0.98)
+  made from the font's own glyphs: 10 ƆɔƎǝ⁰№―∶Ṣṣ
+  symbols taken from Argon 1.100 (Regular) (scaled x1.016): 28 ₠₡₢₤₥₦₧₨₩₪₫₭₮₯₰₱₲₳₴₵₶₷₸₹₻₼₾₿
+  condensed to fit narrower reference widths (strokes kept at weight): 34 glyphs: percent less greater J T W Y underscore yen copyright questiondown lslash florin uni0292 dagger daggerdbl uni20A1 uni20A2 uni20A7 uni20A9 uni20AA uni20AE uni20B1 uni20B2 uni20B5 uni20B7 uni20B8 uni20BB uni20BC onequarter onehalf threequarters ellipsis perthousand
+  of these, partly scaled down evenly so counters stay open: yen copyright uni20A7 uni20AE uni20B2 uni20B8 ellipsis perthousand
+  widths: 481 glyphs carry the reference characters, 432 advance widths changed
+  side bearings now tighter than before by more than 30 units: none
+  kerning: class kerning values adjusted: 3618, kerning classes after split: 394, pairs adjusted: 445
+  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Barium SemiLight (from Barlow-Regular, for Bahnschrift SemiLight)
+  strokes thickened by 20 units (x1.14)
+  made from the font's own glyphs: 10 ƆɔƎǝ⁰№―∶Ṣṣ
+  symbols taken from Argon 1.100 (Medium) (scaled x1.028): 28 ₠₡₢₤₥₦₧₨₩₪₫₭₮₯₰₱₲₳₴₵₶₷₸₹₻₼₾₿
+  condensed to fit narrower reference widths (strokes kept at weight): 39 glyphs: percent less greater J T W Y underscore f yen copyright questiondown lslash florin uni0292 dagger daggerdbl uni20A1 uni20A2 franc uni20A7 uni20A9 uni20AA uni20AD uni20AE uni20B1 uni20B2 uni20B5 uni20B7 uni20B8 uni20BB uni20BC uni2116 equal onequarter onehalf threequarters ellipsis perthousand
+  of these, partly scaled down evenly so counters stay open: yen copyright uni20A1 uni20A2 uni20A7 uni20A9 uni20AE uni20B2 uni20B5 uni20B8 ellipsis perthousand
+  widths: 481 glyphs carry the reference characters, 426 advance widths changed
+  side bearings now tighter than before by more than 30 units: none
+  kerning: class kerning values adjusted: 4126, kerning classes after split: 416, pairs adjusted: 443
+  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Barium Regular (from Barlow-Medium, for Bahnschrift Regular)
+  strokes thinned by 4 units (x0.98)
+  made from the font's own glyphs: 10 ƆɔƎǝ⁰№―∶Ṣṣ
+  symbols taken from Argon 1.100 (Medium) (scaled x1.016): 28 ₠₡₢₤₥₦₧₨₩₪₫₭₮₯₰₱₲₳₴₵₶₷₸₹₻₼₾₿
+  condensed to fit narrower reference widths (strokes kept at weight): 39 glyphs: percent less greater question J T W Y underscore f yen copyright questiondown Lslash lslash florin uni0292 dagger daggerdbl uni20A1 uni20A2 franc uni20A7 uni20A9 uni20AA uni20AD uni20AE uni20B1 uni20B2 uni20B5 uni20B7 uni20B8 uni20BC uni2116 onequarter onehalf threequarters ellipsis perthousand
+  of these, partly scaled down evenly so counters stay open: yen copyright uni20A1 uni20A2 uni20A7 uni20AE uni20B2 uni20B5 uni20B8 ellipsis perthousand
+  widths: 481 glyphs carry the reference characters, 432 advance widths changed
+  side bearings now tighter than before by more than 30 units: none
+  kerning: class kerning values adjusted: 4124, kerning classes after split: 414, pairs adjusted: 449
+  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Barium SemiBold (from Barlow-SemiBold, for Bahnschrift SemiBold)
+  strokes thinned by 7 units (x0.97)
+  made from the font's own glyphs: 10 ƆɔƎǝ⁰№―∶Ṣṣ
+  symbols taken from Argon 1.100 (SemiBold) (scaled x1.014): 28 ₠₡₢₤₥₦₧₨₩₪₫₭₮₯₰₱₲₳₴₵₶₷₸₹₻₼₾₿
+  condensed to fit narrower reference widths (strokes kept at weight): 55 glyphs: percent slash less greater question J T W X Y bracketleft backslash bracketright underscore f j t cent yen copyright questiondown Lslash lslash uni0163 florin uni0292 quotedblleft quotedblright dagger daggerdbl uni20A1 uni20A2 uni20A7 uni20A8 uni20A9 uni20AA uni20AD uni20AE uni20B1 uni20B2 uni20B4 uni20B5 uni20B7 uni20B8 uni20BC uni20BE uni20BF uni2116 onequarter onehalf threequarters quotedblbase ellipsis perthousand uni2074
+  of these, partly scaled down evenly so counters stay open: yen questiondown uni20A1 uni20A2 uni20A7 uni20AE uni20B2 uni20B5 uni20B8 ellipsis perthousand
+  widths: 481 glyphs carry the reference characters, 392 advance widths changed
+  side bearings now tighter than before by more than 30 units: none
+  kerning: class kerning values adjusted: 3881, kerning classes after split: 408, pairs adjusted: 407
+  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Barium Bold (from Barlow-Bold, for Bahnschrift Bold)
+  strokes thinned by 23 units (x0.92)
+  made from the font's own glyphs: 10 ƆɔƎǝ⁰№―∶Ṣṣ
+  symbols taken from Argon 1.100 (Bold) (scaled x1.006): 28 ₠₡₢₤₥₦₧₨₩₪₫₭₮₯₰₱₲₳₴₵₶₷₸₹₻₼₾₿
+  condensed to fit narrower reference widths (strokes kept at weight): 59 glyphs: numbersign percent slash less greater question J T X Y bracketleft backslash bracketright underscore f j t cent yen copyright questiondown Lslash lslash uni0163 florin uni02BB quoteleft quoteright quotedblleft quotedblright dagger daggerdbl uni20A1 uni20A2 uni20A7 uni20A8 uni20A9 uni20AA uni20AD uni20AE uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B8 uni20BC uni20BE uni20BF uni2116 onequarter onehalf threequarters uni02BC quotesinglbase quotedblbase ellipsis perthousand uni2074
+  of these, partly scaled down evenly so counters stay open: slash question backslash underscore yen questiondown uni20A1 uni20A2 uni20A7 uni20AE uni20B2 uni20B5 uni20B8 ellipsis perthousand
+  widths: 481 glyphs carry the reference characters, 399 advance widths changed
+  side bearings now tighter than before by more than 30 units: none
+  kerning: class kerning values adjusted: 4532, kerning classes after split: 428, pairs adjusted: 436
+  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Barium Light SemiCondensed (from BarlowSemiCondensed-Regular, for Bahnschrift Light SemiCondensed)
+  strokes thinned by 4 units (x0.97)
+  made from the font's own glyphs: 10 ƆɔƎǝ⁰№―∶Ṣṣ
+  symbols taken from Argon 1.100 (Regular) (scaled x1.016): 28 ₠₡₢₤₥₦₧₨₩₪₫₭₮₯₰₱₲₳₴₵₶₷₸₹₻₼₾₿
+  condensed to fit narrower reference widths (strokes kept at weight): 56 glyphs: numbersign percent plus less greater J T W Y underscore asciitilde yen copyright degree divide Lslash lslash florin uni0292 dagger daggerdbl bullet uni20A1 uni20A2 franc uni20A4 uni20A5 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AD uni20AE uni20AF uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B6 uni20B7 uni20B8 uni20BA uni20BB uni20BC uni20BE uni20BF uni2116 equal plusminus onequarter onehalf threequarters ellipsis perthousand
+  of these, partly scaled down evenly so counters stay open: percent less greater yen copyright dagger daggerdbl uni20A1 uni20A2 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AD uni20AE uni20B1 uni20B2 uni20B5 uni20B7 uni20B8 uni20BB uni20BC uni20BE uni20BF equal ellipsis perthousand
+  widths: 481 glyphs carry the reference characters, 410 advance widths changed
+  side bearings now tighter than before by more than 30 units: none
+  kerning: class kerning values adjusted: 5177, kerning classes after split: 452, pairs adjusted: 532
+  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Barium SemiLight SemiCondensed (from BarlowSemiCondensed-Regular, for Bahnschrift SemiLight SemiCondensed)
+  strokes thickened by 18 units (x1.12)
+  narrowed to 0.972 (median letter width ratio 0.972), vertical strokes thickened by 5 units to keep their weight
+  made from the font's own glyphs: 10 ƆɔƎǝ⁰№―∶Ṣṣ
+  symbols taken from Argon 1.100 (Medium) (scaled x1.027): 28 ₠₡₢₤₥₦₧₨₩₪₫₭₮₯₰₱₲₳₴₵₶₷₸₹₻₼₾₿
+  condensed to fit narrower reference widths (strokes kept at weight): 58 glyphs: numbersign percent plus less greater J T W Y bracketleft bracketright underscore asciitilde yen copyright degree divide Lslash lslash florin uni0292 dagger daggerdbl bullet uni20A1 uni20A2 franc uni20A4 uni20A5 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AD uni20AE uni20AF uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B6 uni20B7 uni20B8 uni20BA uni20BB uni20BC uni20BE uni20BF uni2116 equal plusminus onequarter onehalf threequarters ellipsis perthousand
+  of these, partly scaled down evenly so counters stay open: percent less greater yen copyright dagger daggerdbl uni20A1 uni20A2 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AD uni20AE uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B7 uni20B8 uni20BB uni20BC uni20BE uni20BF equal ellipsis perthousand
+  widths: 481 glyphs carry the reference characters, 408 advance widths changed
+  side bearings now tighter than before by more than 30 units: none
+  kerning: class kerning values adjusted: 5184, kerning classes after split: 452, pairs adjusted: 532
+  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Barium SemiCondensed (from BarlowSemiCondensed-Medium, for Bahnschrift Regular SemiCondensed)
+  strokes thinned by 6 units (x0.97)
+  made from the font's own glyphs: 10 ƆɔƎǝ⁰№―∶Ṣṣ
+  symbols taken from Argon 1.100 (Medium) (scaled x1.015): 28 ₠₡₢₤₥₦₧₨₩₪₫₭₮₯₰₱₲₳₴₵₶₷₸₹₻₼₾₿
+  condensed to fit narrower reference widths (strokes kept at weight): 70 glyphs: numbersign percent plus slash less greater question J T V W X Y bracketleft backslash bracketright underscore f j asciitilde yen copyright degree questiondown AE divide Lslash lslash oe florin uni0292 uni0394 dagger daggerdbl bullet uni20A1 uni20A2 franc uni20A4 uni20A5 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AD uni20AE uni20AF uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B6 uni20B7 uni20B8 uni20BA uni20BB uni20BC uni20BE uni20BF uni2116 equal plusminus onequarter onehalf threequarters quotesinglbase ellipsis perthousand
+  of these, partly scaled down evenly so counters stay open: percent less greater yen copyright dagger daggerdbl uni20A1 uni20A2 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AD uni20AE uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B7 uni20B8 uni20BB uni20BC uni20BE uni20BF equal ellipsis perthousand
+  widths: 481 glyphs carry the reference characters, 373 advance widths changed
+  side bearings now tighter than before by more than 30 units: none
+  kerning: class kerning values adjusted: 4436, kerning classes after split: 427, pairs adjusted: 462
+  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Barium SemiBold SemiCondensed (from BarlowSemiCondensed-SemiBold, for Bahnschrift SemiBold SemiCondensed)
+  strokes thinned by 19 units (x0.92)
+  made from the font's own glyphs: 10 ƆɔƎǝ⁰№―∶Ṣṣ
+  symbols taken from Argon 1.100 (SemiBold) (scaled x1.008): 28 ₠₡₢₤₥₦₧₨₩₪₫₭₮₯₰₱₲₳₴₵₶₷₸₹₻₼₾₿
+  condensed to fit narrower reference widths (strokes kept at weight): 77 glyphs: numbersign percent ampersand slash less greater question J T V W X Y bracketleft backslash bracketright underscore f j asciitilde yen copyright degree questiondown AE divide Lslash lslash oe florin uni0292 uni02BB uni0394 quoteleft quoteright quotedblleft quotedblright dagger daggerdbl bullet uni20A1 uni20A2 franc uni20A4 uni20A5 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AD uni20AE uni20AF uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B6 uni20B7 uni20B8 uni20BA uni20BB uni20BC uni20BE uni20BF uni2116 equal dieresis onequarter onehalf threequarters uni02BC quotesinglbase quotedblbase ellipsis perthousand
+  of these, partly scaled down evenly so counters stay open: percent slash less greater backslash underscore yen copyright dagger daggerdbl uni20A1 uni20A2 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AD uni20AE uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B7 uni20B8 uni20BC uni20BE uni20BF equal ellipsis perthousand
+  widths: 481 glyphs carry the reference characters, 385 advance widths changed
+  side bearings now tighter than before by more than 30 units: none
+  kerning: class kerning values adjusted: 4914, kerning classes after split: 447, pairs adjusted: 479
+  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Barium Bold SemiCondensed (from BarlowSemiCondensed-SemiBold, for Bahnschrift Bold SemiCondensed)
+  strokes thickened by 5 units (x1.02)
+  narrowed to 0.964 (median letter width ratio 0.964), vertical strokes thickened by 9 units to keep their weight
+  made from the font's own glyphs: 10 ƆɔƎǝ⁰№―∶Ṣṣ
+  symbols taken from Argon 1.100 (SemiBold) (scaled x1.021): 28 ₠₡₢₤₥₦₧₨₩₪₫₭₮₯₰₱₲₳₴₵₶₷₸₹₻₼₾₿
+  condensed to fit narrower reference widths (strokes kept at weight): 74 glyphs: numbersign percent slash less greater question J T V W X Y bracketleft backslash bracketright underscore f j asciitilde yen copyright degree questiondown AE divide Lslash lslash florin uni0292 uni02BB uni0394 quoteleft quoteright quotedblleft quotedblright dagger daggerdbl bullet uni20A1 uni20A2 franc uni20A4 uni20A5 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AD uni20AE uni20AF uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B6 uni20B7 uni20B8 uni20BA uni20BB uni20BC uni20BE uni20BF uni2116 equal dieresis onequarter onehalf threequarters quotesinglbase quotedblbase ellipsis perthousand
+  of these, partly scaled down evenly so counters stay open: percent slash less greater backslash underscore yen copyright dagger daggerdbl bullet uni20A1 uni20A2 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AD uni20AE uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B7 uni20B8 uni20BC uni20BE uni20BF equal quotesinglbase ellipsis perthousand
+  widths: 481 glyphs carry the reference characters, 389 advance widths changed
+  side bearings now tighter than before by more than 30 units: none
+  kerning: class kerning values adjusted: 5121, kerning classes after split: 452, pairs adjusted: 479
+  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Barium Light Condensed (from BarlowCondensed-Regular, for Bahnschrift Light Condensed)
+  strokes thinned by 6 units (x0.96)
+  narrowed to 0.967 (median letter width ratio 0.967), vertical strokes thickened by 5 units to keep their weight
+  made from the font's own glyphs: 10 ƆɔƎǝ⁰№―∶Ṣṣ
+  symbols taken from Argon 1.100 (Regular) (scaled x1.015): 28 ₠₡₢₤₥₦₧₨₩₪₫₭₮₯₰₱₲₳₴₵₶₷₸₹₻₼₾₿
+  condensed to fit narrower reference widths (strokes kept at weight): 74 glyphs: numbersign percent asterisk plus slash less greater J T W Y bracketleft backslash bracketright underscore asciitilde sterling yen copyright logicalnot macron degree AE divide Lslash lslash OE oe florin uni0292 uni0394 dagger daggerdbl bullet uni20A0 uni20A1 uni20A2 franc uni20A4 uni20A5 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AB uni20AD uni20AE uni20AF uni20B0 uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B6 uni20B7 uni20B8 uni20B9 uni20BA uni20BB uni20BC uni20BE uni20BF uni2116 equal dieresis plusminus onequarter onehalf threequarters tilde ellipsis perthousand
+  of these, partly scaled down evenly so counters stay open: percent asterisk plus less greater asciitilde yen copyright logicalnot degree divide dagger daggerdbl bullet uni20A1 uni20A2 franc uni20A4 uni20A5 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AD uni20AE uni20AF uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B6 uni20B7 uni20B8 uni20B9 uni20BA uni20BB uni20BC uni20BE uni20BF equal plusminus ellipsis perthousand
+  widths: 481 glyphs carry the reference characters, 393 advance widths changed
+  side bearings now tighter than before by more than 30 units: uni1EBE 850->774, uni1EC2 850->774
+  kerning: class kerning values adjusted: 2607, kerning classes after split: 340, pairs adjusted: 411
+  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Barium SemiLight Condensed (from BarlowCondensed-Regular, for Bahnschrift SemiLight Condensed)
+  strokes thickened by 13 units (x1.09)
+  narrowed to 0.942 (median letter width ratio 0.942), vertical strokes thickened by 9 units to keep their weight
+  made from the font's own glyphs: 10 ƆɔƎǝ⁰№―∶Ṣṣ
+  symbols taken from Argon 1.100 (Medium) (scaled x1.025): 28 ₠₡₢₤₥₦₧₨₩₪₫₭₮₯₰₱₲₳₴₵₶₷₸₹₻₼₾₿
+  condensed to fit narrower reference widths (strokes kept at weight): 75 glyphs: numbersign percent asterisk plus slash less greater J T W Y bracketleft backslash bracketright underscore asciitilde sterling yen copyright logicalnot macron degree AE divide Lslash lslash OE oe florin uni0292 uni0394 dagger daggerdbl bullet uni20A0 uni20A1 uni20A2 franc uni20A4 uni20A5 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AB uni20AD uni20AE uni20AF uni20B0 uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B6 uni20B7 uni20B8 uni20B9 uni20BA uni20BB uni20BC uni20BE uni20BF uni2116 equal dieresis plusminus onequarter onehalf threequarters tilde quotesinglbase ellipsis perthousand
+  of these, partly scaled down evenly so counters stay open: percent asterisk plus less greater asciitilde yen copyright logicalnot degree divide dagger daggerdbl bullet uni20A1 uni20A2 franc uni20A4 uni20A5 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AD uni20AE uni20AF uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B6 uni20B7 uni20B8 uni20B9 uni20BA uni20BB uni20BC uni20BE uni20BF equal plusminus ellipsis
+  widths: 481 glyphs carry the reference characters, 388 advance widths changed
+  side bearings now tighter than before by more than 30 units: none
+  kerning: class kerning values adjusted: 3775, kerning classes after split: 407, pairs adjusted: 406
+  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Barium Condensed (from BarlowCondensed-Medium, for Bahnschrift Regular Condensed)
+  strokes thinned by 12 units (x0.94)
+  narrowed to 0.949 (median letter width ratio 0.949), vertical strokes thickened by 9 units to keep their weight
+  made from the font's own glyphs: 10 ƆɔƎǝ⁰№―∶Ṣṣ
+  symbols taken from Argon 1.100 (Medium) (scaled x1.011): 28 ₠₡₢₤₥₦₧₨₩₪₫₭₮₯₰₱₲₳₴₵₶₷₸₹₻₼₾₿
+  condensed to fit narrower reference widths (strokes kept at weight): 80 glyphs: numbersign percent asterisk plus slash less greater J T V W Y bracketleft backslash bracketright underscore j braceleft braceright asciitilde sterling currency yen copyright logicalnot macron degree AE divide Lslash lslash OE oe florin uni0292 uni0394 dagger daggerdbl bullet uni20A0 uni20A1 uni20A2 franc uni20A4 uni20A5 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AB uni20AD uni20AE uni20AF uni20B0 uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B6 uni20B7 uni20B8 uni20B9 uni20BA uni20BB uni20BC uni20BE uni20BF uni2116 equal dieresis plusminus onequarter onehalf threequarters tilde quotesinglbase ellipsis perthousand
+  of these, partly scaled down evenly so counters stay open: percent asterisk plus slash less greater backslash asciitilde yen copyright degree divide dagger daggerdbl bullet uni20A1 uni20A2 franc uni20A4 uni20A5 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AD uni20AE uni20AF uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B6 uni20B7 uni20B8 uni20B9 uni20BA uni20BB uni20BC uni20BE uni20BF equal dieresis plusminus ellipsis perthousand
+  widths: 481 glyphs carry the reference characters, 384 advance widths changed
+  side bearings now tighter than before by more than 30 units: uni1EBE 840->774, uni1EC2 840->774
+  kerning: class kerning values adjusted: 3567, kerning classes after split: 400, pairs adjusted: 408
+  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Barium SemiBold Condensed (from BarlowCondensed-Medium, for Bahnschrift SemiBold Condensed)
+  strokes thickened by 10 units (x1.05)
+  narrowed to 0.923 (median letter width ratio 0.923), vertical strokes thickened by 16 units to keep their weight
+  made from the font's own glyphs: 10 ƆɔƎǝ⁰№―∶Ṣṣ
+  symbols taken from Argon 1.100 (SemiBold) (scaled x1.023): 28 ₠₡₢₤₥₦₧₨₩₪₫₭₮₯₰₱₲₳₴₵₶₷₸₹₻₼₾₿
+  condensed to fit narrower reference widths (strokes kept at weight): 86 glyphs: numbersign percent asterisk plus slash less greater J T V W X Y bracketleft backslash bracketright underscore j braceleft braceright asciitilde sterling currency yen copyright logicalnot macron degree AE divide Lslash lslash OE oe florin uni0292 uni02BB caron uni0394 quoteleft quoteright dagger daggerdbl bullet uni20A0 uni20A1 uni20A2 franc uni20A4 uni20A5 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AB uni20AD uni20AE uni20AF uni20B0 uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B6 uni20B7 uni20B8 uni20B9 uni20BA uni20BB uni20BC uni20BE uni20BF uni2116 equal dieresis plusminus onequarter onehalf threequarters tilde quotesinglbase ellipsis perthousand uni2236
+  of these, partly scaled down evenly so counters stay open: percent asterisk plus slash less greater bracketleft backslash bracketright asciitilde yen copyright degree divide dagger daggerdbl bullet uni20A1 uni20A2 franc uni20A4 uni20A5 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AB uni20AD uni20AE uni20AF uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B6 uni20B7 uni20B8 uni20B9 uni20BA uni20BB uni20BC uni20BE uni20BF equal plusminus quotesinglbase ellipsis
+  widths: 481 glyphs carry the reference characters, 376 advance widths changed
+  side bearings now tighter than before by more than 30 units: none
+  kerning: class kerning values adjusted: 3492, kerning classes after split: 401, pairs adjusted: 356
+  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Barium Bold Condensed (from BarlowCondensed-SemiBold, for Bahnschrift Bold Condensed)
+  strokes thinned by 7 units (x0.97)
+  narrowed to 0.928 (median letter width ratio 0.928), vertical strokes thickened by 17 units to keep their weight
+  made from the font's own glyphs: 10 ƆɔƎǝ⁰№―∶Ṣṣ
+  symbols taken from Argon 1.100 (SemiBold) (scaled x1.014): 28 ₠₡₢₤₥₦₧₨₩₪₫₭₮₯₰₱₲₳₴₵₶₷₸₹₻₼₾₿
+  condensed to fit narrower reference widths (strokes kept at weight): 100 glyphs: numbersign percent ampersand parenleft parenright asterisk plus slash less greater question J T V W X Y bracketleft backslash bracketright underscore j braceleft braceright asciitilde sterling currency yen copyright logicalnot macron degree questiondown AE Oslash eth divide oslash Lslash lslash OE oe uni018F florin uni0292 uni02BB caron uni0394 quoteleft quoteright quotedblleft quotedblright dagger daggerdbl bullet uni20A0 uni20A1 uni20A2 franc uni20A4 uni20A5 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AB uni20AD uni20AE uni20AF uni20B0 uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B6 uni20B7 uni20B8 uni20B9 uni20BA uni20BB uni20BC uni20BE uni20BF uni2116 colon equal dieresis plusminus onequarter onehalf threequarters uni02BC circumflex tilde quotesinglbase ellipsis perthousand uni2236
+  of these, partly scaled down evenly so counters stay open: numbersign percent asterisk plus slash less greater bracketleft backslash bracketright underscore asciitilde yen copyright degree divide quoteleft quoteright dagger daggerdbl bullet uni20A1 uni20A2 franc uni20A4 uni20A5 uni20A6 uni20A7 uni20A8 uni20A9 uni20AA uni20AB uni20AD uni20AE uni20AF uni20B1 uni20B2 uni20B3 uni20B4 uni20B5 uni20B6 uni20B7 uni20B8 uni20B9 uni20BA uni20BB uni20BC uni20BE uni20BF equal dieresis plusminus quotesinglbase ellipsis
+  widths: 481 glyphs carry the reference characters, 351 advance widths changed
+  side bearings now tighter than before by more than 30 units: none
+  kerning: class kerning values adjusted: 3261, kerning classes after split: 373, pairs adjusted: 364
+  line metrics: hhea [1626, -422, 410], typo [1626, -422, 410], win [2036, 422], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)

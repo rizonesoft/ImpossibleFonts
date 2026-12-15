@@ -1,0 +1,38 @@
+== Regular: cap 667 x-height 467 slant -0.000
+accented letters added: 106
+tnum fixed: all ten figures now switch to 554 units
+superiors: scale 0.607, raised 405, thickened 11.6 (designed ¹ stem 65, scaled 1 stem 53)
+figures: superiors, inferiors, numerators, denominators, full frac feature
+currency signs: uni20BD uni20B1 uni20A6 uni20A9 uni20B8 uni20BF uni20BA uni20AB
+symbols: box 494 disc 484 ring 55 axis 258.0
+case alternates: 19
+Regular added glyphs: 232
+== Italic: cap 667 x-height 467 slant 0.158
+U+0326 combining comma below mapped to the italic's own comma-below mark
+accented letters added: 110
+tnum fixed: all ten figures now switch to 528 units
+superiors: scale 0.607, raised 405, thickened 11.6 (designed ¹ stem 65, scaled 1 stem 53)
+figures: superiors, inferiors, numerators, denominators, full frac feature
+currency signs: uni20BD uni20B1 uni20A6 uni20A9 uni20B8 uni20BF uni20BA uni20AB
+symbols: box 494 disc 484 ring 55 axis 258.0
+case alternates: 19
+Italic added glyphs: 234
+== Bold: cap 667 x-height 484 slant -0.000
+accented letters added: 106
+tnum fixed: all ten figures now switch to 592 units
+superiors: scale 0.614, raised 405, thickened 14.1 (designed ¹ stem 105, scaled 1 stem 91)
+figures: superiors, inferiors, numerators, denominators, full frac feature
+currency signs: uni20BD uni20B1 uni20A6 uni20A9 uni20B8 uni20BF uni20BA uni20AB
+symbols: box 494 disc 484 ring 91 axis 266.5
+case alternates: 19
+Bold added glyphs: 231
+== BoldItalic: cap 667 x-height 484 slant 0.158
+U+0326 combining comma below mapped to the italic's own comma-below mark
+accented letters added: 110
+tnum fixed: all ten figures now switch to 573 units
+superiors: scale 0.614, raised 405, thickened 14.2 (designed ¹ stem 105, scaled 1 stem 91)
+figures: superiors, inferiors, numerators, denominators, full frac feature
+currency signs: uni20BD uni20B1 uni20A6 uni20A9 uni20B8 uni20BF uni20BA uni20AB
+symbols: box 494 disc 484 ring 91 axis 266.5
+case alternates: 19
+BoldItalic added glyphs: 234

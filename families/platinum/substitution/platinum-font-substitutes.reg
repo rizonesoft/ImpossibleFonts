@@ -1,0 +1,10 @@
+Windows Registry Editor Version 5.00
+
+; Platinum 1.000: FontSubstitutes entries (15 December 2026).
+; Windows applies a substitute even when the original is installed, so import this only
+; where Palatino Linotype and Book Antiqua are NOT installed (such as Impossible OS). Install Platinum first.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Palatino Linotype"="Platinum"
+"Palatino"="Platinum"
+"Book Antiqua"="Platinum"

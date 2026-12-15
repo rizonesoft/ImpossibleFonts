@@ -1,0 +1,20 @@
+OpenType Sanitizer (python -m ots), 15 December 2026, on the final files.
+
+== Neodymium-Bold.ttc
+File sanitized successfully!
+== Neodymium-Light.ttc
+File sanitized successfully!
+== Neodymium-Regular.ttc
+File sanitized successfully!
+== Neodymium-VF.ttc
+File sanitized successfully!
+== NeodymiumHK-VF.woff2
+File sanitized successfully!
+== NeodymiumJP-VF.woff2
+File sanitized successfully!
+== NeodymiumKR-VF.woff2
+File sanitized successfully!
+== NeodymiumSC-VF.woff2
+File sanitized successfully!
+== NeodymiumTC-VF.woff2
+File sanitized successfully!

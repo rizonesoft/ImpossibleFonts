@@ -1,0 +1,20 @@
+Iridium 1.000 (15 December 2026): changes from the base font.
+
+Iridium is a MODIFIED VERSION of Anton 2.116 by Vernon Adams and the Anton Project Authors
+(https://github.com/googlefonts/AntonFont), licensed under the SIL Open Font License 1.1.
+It is not the original Anton, and the Anton authors do not support or endorse it.
+The unmodified original is included in source/anton/.
+
+Changes made by Rizonetech / Impossible OS:
+- Outlines made shorter so the capitals stand as tall as Impact's, with horizontal strokes thickened to keep
+  the weight.
+- Advance widths of the 513 characters that Impact and Iridium share set to Impact's widths, by moving side
+  bearings; 73 glyphs narrowed with their stems kept at weight, and some small marks scaled down evenly,
+  where Impact's width was too narrow. Kerning adjusted so kerned pairs keep their spacing.
+- Line spacing (hhea, OS/2 typo and win values) set to Impact's.
+- 88 characters added: 48 box drawing and block elements drawn to the cell; 31 WGL4 symbols (arrows, suits,
+  smileys and others) taken from Argon Bold 1.100 (a modified Arimo, OFL) and scaled to weight;
+  ‼ ‛ ‗ ‾ ⁿ ℅ ﬀ ﬃ ﬄ built from Anton's own parts.
+- Scaled to 2048 units per em; Anton's hinting removed and the font re-hinted with ttfautohint.
+- New names (Iridium), vendor RZNT, version 1.000, embedding permission set to installable; STAT table added.
+The build scripts in source/ make every change above from the unmodified original; see source/build_iridium.py.

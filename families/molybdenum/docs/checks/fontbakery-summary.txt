@@ -1,0 +1,16 @@
+fontbakery check-universal --skip-network (fontbakery 1.1.0), 2026-12-15, Molybdenum-Regular.ttf.
+
+Run on the released font as it is: ERROR 18, FAIL 2. Every error is fontbakery failing to read a font whose only
+character maps are the symbol ones (it looks for a Unicode map and gets none). The two FAILs were "freetype crash"
+(same cause) and "integer ppem if hinted", which was then fixed.
+
+Run again on a check-only copy with a Unicode map added (same glyphs and tables otherwise):
+  ERROR: 0 FATAL: 0 FAIL: 1 WARN: 1 INFO: 3 SKIP: 51 PASS: 71
+
+  opentype/monospace: WARN [bad-numberOfHMetrics]
+  whitespace_glyphs: FAIL [missing-whitespace-glyph-0x0020, missing-whitespace-glyph-0x00A0]
+
+Left as they are, with reasons:
+- whitespace_glyphs: a symbol font has its space at U+F020, not U+0020. Expected.
+- opentype/monospace (warning only): every glyph is one em wide, as in Marlett. The OpenType spec suggests
+  numberOfHMetrics 3 for such fonts; 1 is valid and smaller.

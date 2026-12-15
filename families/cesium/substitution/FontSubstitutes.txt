@@ -1,0 +1,5 @@
+Windows-style FontSubstitutes entry for Cesium.
+Apply it only on systems where Century Gothic is NOT installed: Windows applies a substitute even when the original font is present.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Century Gothic"="Cesium"

@@ -1,0 +1,17 @@
+Gold 1.000 build, 2026-12-15
+EBGaramond[wght].ttf: glyphs added: underscoredbl, quotereversed
+  saved Gold[wght].ttf
+  static Gold-Regular: instanced at wght 400, hinted
+  static Gold-Medium: instanced at wght 500, hinted
+  static Gold-SemiBold: instanced at wght 600, hinted
+  static Gold-Bold: instanced at wght 700, hinted
+  static Gold-ExtraBold: instanced at wght 800, hinted
+EBGaramond-Italic[wght].ttf: 33 characters mapped to the italic's own glyphs: U+00B2->two.sups U+00B3->three.sups U+00B9->one.sups U+0262->uni0262 U+026A->uni026A U+0274->uni0274 U+0280->uni0280 U+028F->uni028F U+0299->b.sc U+029C->h.sc U+029F->uni029F U+1D00->a.sc U+1D04->c.sc U+1D05->d.sc U+1D07->uni1D07 U+1D0A->j.sc U+1D0B->k.sc U+1D0D->uni1D0D U+1D0F->o.sc U+1D18->p.sc U+1D1B->uni1D1B U+1D1C->u.sc U+1D20->v.sc U+1D21->w.sc U+1D22->z.sc U+2027->periodcentered U+2070->zero.sups U+2074->four.sups U+2075->five.sups U+2076->six.sups U+2077->seven.sups U+2078->eight.sups U+2079->nine.sups
+EBGaramond-Italic[wght].ttf: glyphs added: quotereversed
+  saved Gold-Italic[wght].ttf
+  static Gold-Italic: instanced at wght 400, hinted
+  static Gold-MediumItalic: instanced at wght 500, hinted
+  static Gold-SemiBoldItalic: instanced at wght 600, hinted
+  static Gold-BoldItalic: instanced at wght 700, hinted
+  static Gold-ExtraBoldItalic: instanced at wght 800, hinted
+line metrics: hhea and typo 862/-263/0 (Garamond's 1.125 em line), win 890/320, USE_TYPO_METRICS on

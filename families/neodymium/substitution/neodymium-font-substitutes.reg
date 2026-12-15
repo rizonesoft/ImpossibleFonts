@@ -1,0 +1,24 @@
+Windows Registry Editor Version 5.00
+
+; Neodymium 1.000: FontSubstitutes entries (15 December 2026).
+; Windows applies a substitute even when the original is installed. Import this only where
+; these fonts are NOT installed (such as Impossible OS), or delete the lines for fonts you have.
+; Neodymium does not share the originals' Latin widths or line spacing, so documents may reflow.
+; Install the three static collections (Light, Regular, Bold) first, then sign out and back in.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Microsoft YaHei"="Neodymium SC"
+"Microsoft YaHei UI"="Neodymium UI SC"
+"DengXian"="Neodymium SC"
+"Microsoft JhengHei"="Neodymium TC"
+"Microsoft JhengHei UI"="Neodymium UI TC"
+"Meiryo"="Neodymium JP"
+"Meiryo UI"="Neodymium UI JP"
+"Yu Gothic"="Neodymium JP"
+"Yu Gothic UI"="Neodymium UI JP"
+"Malgun Gothic"="Neodymium KR"
+"MS Gothic"="Neodymium Mono JP"
+"NSimSun"="Neodymium Mono SC"
+"MingLiU"="Neodymium Mono TC"
+"MingLiU_HKSCS"="Neodymium Mono HK"
+"GulimChe"="Neodymium Mono KR"

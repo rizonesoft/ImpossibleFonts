@@ -1,0 +1,7 @@
+OTS sanitiser (opentype-sanitizer, python -m ots), 2026-12-15
+TungstenDings-Regular.ttf: File sanitized successfully!
+TungstenDings2-Regular.ttf: File sanitized successfully!
+TungstenDings3-Regular.ttf: File sanitized successfully!
+TungstenDings-Regular.woff2: File sanitized successfully!
+TungstenDings2-Regular.woff2: File sanitized successfully!
+TungstenDings3-Regular.woff2: File sanitized successfully!

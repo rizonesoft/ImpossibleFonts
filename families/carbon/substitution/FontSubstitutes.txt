@@ -1,0 +1,5 @@
+Windows-style FontSubstitutes entry for Carbon.
+Apply it only on systems where Calibri is NOT installed: Windows applies a substitute even when the original font is present.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Calibri"="Carbon"

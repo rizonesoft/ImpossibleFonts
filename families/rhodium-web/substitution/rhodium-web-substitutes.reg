@@ -1,0 +1,6 @@
+Windows Registry Editor Version 5.00
+
+; Impossible OS: Rhodium Web answers for Webdings.
+; Windows applies a substitute even when the original is installed, so use this only where Webdings is not.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Webdings"="Rhodium Web"

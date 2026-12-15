@@ -1,0 +1,9 @@
+Vanadium-Regular: keys 1; currency 2; features 13
+Vanadium-Bold: keys 1; currency 2; features 13
+Vanadium-Oblique: oblique: slanted from upright 84; oblique: math letters and digits (style fixed by Unicode) 62; keys 1; currency 2; features 13
+Vanadium-BoldOblique: oblique: slanted from upright 84; oblique: math letters and digits (style fixed by Unicode) 120; keys 1; currency 2; features 13
+Vanadium-ExtraLight: extralight: weight-independent symbols from Book 778; keys 9; currency 2; features 3
+VanadiumCondensed-Regular: keys 1; currency 2; features 13
+VanadiumCondensed-Bold: keys 1; currency 2; features 13
+VanadiumCondensed-Oblique: oblique: slanted from upright 84; oblique: math letters and digits (style fixed by Unicode) 62; keys 1; currency 2; features 13
+VanadiumCondensed-BoldOblique: oblique: slanted from upright 84; oblique: math letters and digits (style fixed by Unicode) 120; keys 1; currency 2; features 13

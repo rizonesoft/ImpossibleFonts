@@ -1,0 +1,56 @@
+Platinum-Regular.ttf
+  width matches reference: 663
+  reference characters not in font: 400
+  hinting program changed: 1573
+  outline identical: 1352
+  outline moved sideways only: 231
+  outline exceptions: 37
+  unattached marks (no anchor; sit at the end of the advance): 1241
+    of which moved with the right side bearing: 966
+  mark placements checked: 684
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1141
+    kerned pairs exact: 1141
+  outline exceptions: plus less equal greater minus plusminus infinity product summation divide bulletoperator openbullet logicalnot revlogicalnot intersection union logicaland logicalor notequal equivalence lessequal greaterequal uni2245 approxequal uni0388 uni0389 uni038A uni038C uni038E uni038F
+Platinum-Italic.ttf
+  width matches reference: 663
+  reference characters not in font: 400
+  hinting program changed: 1570
+  outline identical: 1369
+  outline moved sideways only: 213
+  outline exceptions: 38
+  unattached marks (no anchor; sit at the end of the advance): 1241
+    of which moved with the right side bearing: 999
+  mark placements checked: 684
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1093
+    kerned pairs exact: 1093
+  outline exceptions: plus less equal greater minus plusminus numero infinity product summation divide bulletoperator openbullet logicalnot revlogicalnot intersection union logicaland logicalor notequal equivalence lessequal greaterequal uni2245 approxequal uni0388 uni0389 uni038A uni038C uni038E
+Platinum-Bold.ttf
+  width matches reference: 663
+  reference characters not in font: 400
+  hinting program changed: 1571
+  outline identical: 1324
+  outline moved sideways only: 259
+  outline exceptions: 37
+  unattached marks (no anchor; sit at the end of the advance): 1241
+    of which moved with the right side bearing: 993
+  mark placements checked: 684
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1081
+    kerned pairs exact: 1081
+  outline exceptions: plus less equal greater minus plusminus infinity product summation divide bulletoperator openbullet logicalnot revlogicalnot intersection union logicaland logicalor notequal equivalence lessequal greaterequal uni2245 approxequal uni0388 uni0389 uni038A uni038C uni038E uni038F
+Platinum-BoldItalic.ttf
+  width matches reference: 663
+  reference characters not in font: 400
+  hinting program changed: 1573
+  outline identical: 1377
+  outline moved sideways only: 207
+  outline exceptions: 36
+  unattached marks (no anchor; sit at the end of the advance): 1241
+    of which moved with the right side bearing: 1009
+  mark placements checked: 684
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 850
+    kerned pairs exact: 850
+  outline exceptions: plus less equal greater minus plusminus infinity product summation divide bulletoperator openbullet logicalnot revlogicalnot intersection union logicaland logicalor notequal equivalence lessequal greaterequal uni2245 approxequal uni0389 uni038A uni038C uni038E uni038F napostrophe

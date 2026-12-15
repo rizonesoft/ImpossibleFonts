@@ -1,0 +1,9 @@
+Windows Registry Editor Version 5.00
+
+; Terbium 1.000: FontSubstitutes entry.
+; Windows applies a substitute even when the original font is installed, so import this only on a
+; system (such as Impossible OS) where Trebuchet MS is NOT installed. Install the fonts first, then sign
+; out and back in.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Trebuchet MS"="Terbium"

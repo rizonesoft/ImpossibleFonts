@@ -1,0 +1,10 @@
+OTS (OpenType Sanitizer, the check browsers run) on every file
+
+Thallium-Regular.ttf: pass
+Thallium-Regular.woff2: pass
+Thallium-Bold.ttf: pass
+Thallium-Bold.woff2: pass
+Thallium-Oblique.ttf: pass
+Thallium-Oblique.woff2: pass
+Thallium-BoldOblique.ttf: pass
+Thallium-BoldOblique.woff2: pass

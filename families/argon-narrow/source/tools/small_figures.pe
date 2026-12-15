@@ -1,0 +1,30 @@
+# small_figures.pe SFD OUT.ttf SCALE_PCT WEIGHT_DELTA SUP_BOTTOM
+# Liberation Sans Narrow has superior 1 2 3 4 5 7 8 (the last four unencoded, used by its fractions)
+# but no superior 0, 6 or 9 and no superior signs. This draws them from the full-size glyphs:
+# scaled to the height of the existing superiors, then thickened back to their stem weight
+# (FontForge ChangeWeight) and set on the superior baseline, centred in the 559-unit figure width.
+Open($1)
+s = Strtod($3) / 100.0
+names = ["zero", "six", "nine", "plus", "minus", "equal", "parenleft", "parenright"]
+codes = [0u2070, 0u2076, 0u2079, 0u207A, 0u207B, 0u207C, 0u207D, 0u207E]
+i = 0
+while (i < SizeOf(names))
+  Select(names[i]); Copy()
+  Select(codes[i]); Paste()
+  Scale(Strtod($3), Strtod($3), 0, 0)
+  ChangeWeight(Strtod($4))
+  b = GlyphInfo("BBox")
+  if (i < 3)
+    Move(0, Strtol($5) - b[1])
+  else
+    Move(0, Strtol($5) + 10)
+  endif
+  SetWidth(559)
+  CenterInWidth()
+  RoundToInt()
+  AutoHint()
+  AutoInstr()
+  i++
+endloop
+Generate($2, "", 0x800)
+Close()

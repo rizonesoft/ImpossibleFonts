@@ -1,0 +1,75 @@
+Boron 1.000 build, 2026-12-15, from TeX Gyre Bonum 2.004
+
+Boron Regular
+  new GDEF table: 21 combining marks filed as marks, 19 ligatures as ligatures
+  added 108 glyphs from the font's own parts: minute second tonos uni03AC uni03AD uni03AE uni03AF uni03CC uni03CD uni03CE uni03CA uni03CB uni03AA uni03AB dieresistonos uni0390 uni03B0 uni0386 uni0388 uni0389 uni038A uni038C uni038E uni038F uni037E uni0387 uni0374 kgreenlandic napostrophe Tbar tbar uni02B9 uni02BA uni02C9 zero.superior four.superior five.superior six.superior seven.superior eight.superior nine.superior zero.inferior one.inferior two.inferior three.inferior four.inferior five.inferior six.inferior seven.inferior eight.inferior nine.inferior plus.superior plus.inferior minus.superior minus.inferior equal.superior equal.inferior parenleft.superior parenleft.inferior parenright.superior parenright.inferior n.mod a.mod b.mod d.mod e.mod g.mod k.mod m.mod o.mod p.mod t.mod u.mod v.mod uni2153 uni2154 uni2155 uni2156 uni2157 uni2158 uni2159 uni215A uni215B uni215C uni215D uni215E uni215F c.superior o.lowered careof exclamdbl twodotenleader overline quotereversed rupee franc uni2015 underscoredbl peseta uni2206 uni220F uni2215 uni2219 equivalence revlogicalnot arrowboth arrowupdn arrowupdnbse
+  widths from BOOKOS: 481 glyphs for Bookman Old Style's characters, 478 targeted, 4 follow their base or source glyph, 78 widths changed
+  77 WGL4 shapes drawn new at Bookman Old Style's widths: orthogonal intersection integral house integraltp integralbt uni2500 uni2502 uni250C uni2510 uni2514 uni2518 uni251C uni2524 uni252C uni2534 uni253C uni2550 uni2551 uni2552 uni2553 uni2554 uni2555 uni2556 uni2557 uni2558 uni2559 uni255A uni255B uni255C uni255D uni255E uni255F uni2560 uni2561 uni2562 uni2563 uni2564 uni2565 uni2566 uni2567 uni2568 uni2569 uni256A uni256B uni256C upblock dnblock block lfblock rtblock ltshade shade dkshade filledbox H22073 H18543 H18551 filledrect triagup triagrt triagdn triaglf circle H18533 invbullet invcircle smileface invsmileface sun female male spade club heart diamond musicalnotedbl
+  glyphs left at their own width (zero-width marks and the letters below): uni00B5, Gamma, gamma
+  zero-width combining marks now filed as marks in GDEF: none
+  nested components flattened: uni0390, uni03B0
+  keep their own width (the reference width would make them run into their neighbours): Gamma, gamma, uni00B5
+  dashes shortened to fit: uni2015
+  scaled symbols: careof, estimated, peseta
+  side bearings now tighter than before by more than 30 units (2048 upm): napostrophe 1761->1537, uni0388 1860->1585, uni0389 2023->1749, uni038A 1081->823, uni038C 1882->1638, uni038E 1769->1520, uni038F 1849->1616, uni2015 2048->1536, peseta 3062->2796, careof 1905->1764, numero 2310->2171, estimated 1559->1229, infinity 1663->1460
+  component offsets moved: 32, hmtx changed: 79, outlines moved: 58
+  kerning: pairs adjusted: 431
+  line metrics: hhea [1929, -475, 0], typo [1467, -461, 263], win [1810, 494], USE_TYPO_METRICS off
+  win limits moved down from [1831, 473] to [1810, 494] (same total, so the same line spacing), so the basic descenders (gjpqy(),;[]{}|) are not cut off in older Windows apps
+  .notdef drawn as an empty box (TeX Gyre's is blank)
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Boron Italic
+  new GDEF table: 21 combining marks filed as marks, 19 ligatures as ligatures
+  added 108 glyphs from the font's own parts: minute second tonos uni03AC uni03AD uni03AE uni03AF uni03CC uni03CD uni03CE uni03CA uni03CB uni03AA uni03AB dieresistonos uni0390 uni03B0 uni0386 uni0388 uni0389 uni038A uni038C uni038E uni038F uni037E uni0387 uni0374 kgreenlandic napostrophe Tbar tbar uni02B9 uni02BA uni02C9 zero.superior four.superior five.superior six.superior seven.superior eight.superior nine.superior zero.inferior one.inferior two.inferior three.inferior four.inferior five.inferior six.inferior seven.inferior eight.inferior nine.inferior plus.superior plus.inferior minus.superior minus.inferior equal.superior equal.inferior parenleft.superior parenleft.inferior parenright.superior parenright.inferior n.mod a.mod b.mod d.mod e.mod g.mod k.mod m.mod o.mod p.mod t.mod u.mod v.mod uni2153 uni2154 uni2155 uni2156 uni2157 uni2158 uni2159 uni215A uni215B uni215C uni215D uni215E uni215F c.superior o.lowered careof exclamdbl twodotenleader overline quotereversed rupee franc uni2015 underscoredbl peseta uni2206 uni220F uni2215 uni2219 equivalence revlogicalnot arrowboth arrowupdn arrowupdnbse
+  widths from BOOKOSI: 481 glyphs for Bookman Old Style's characters, 476 targeted, 5 follow their base or source glyph, 86 widths changed
+  77 WGL4 shapes drawn new at Bookman Old Style's widths: orthogonal intersection integral house integraltp integralbt uni2500 uni2502 uni250C uni2510 uni2514 uni2518 uni251C uni2524 uni252C uni2534 uni253C uni2550 uni2551 uni2552 uni2553 uni2554 uni2555 uni2556 uni2557 uni2558 uni2559 uni255A uni255B uni255C uni255D uni255E uni255F uni2560 uni2561 uni2562 uni2563 uni2564 uni2565 uni2566 uni2567 uni2568 uni2569 uni256A uni256B uni256C upblock dnblock block lfblock rtblock ltshade shade dkshade filledbox H22073 H18543 H18551 filledrect triagup triagrt triagdn triaglf circle H18533 invbullet invcircle smileface invsmileface sun female male spade club heart diamond musicalnotedbl
+  glyphs left at their own width (zero-width marks and the letters below): uni00B5, I_J, Pi, lambda, chi
+  zero-width combining marks now filed as marks in GDEF: none
+  nested components flattened: uni0390, uni03B0
+  keep their own width (the reference width would make them run into their neighbours): I_J, Pi, chi, lambda, uni00B5
+  dashes shortened to fit: uni2015
+  scaled symbols: careof, estimated, infinity, peseta, second, uni02BA
+  side bearings now tighter than before by more than 30 units (2048 upm): plusminus 1229->1124, divide 1229->1124, napostrophe 1802->1554, longs 696->624, mu.greek 1401->1270, rho 1186->1106, uni2015 2048->1536, second 1047->737, peseta 2980->2856, careof 1905->1775, estimated 1559->1229, uni220F 1761->1685, infinity 1696->1460, notequal 1229->1124, uni03F1 1186->1106, uni02BA 1047->737
+  component offsets moved: 32, hmtx changed: 89, outlines moved: 53
+  kerning: pairs adjusted: 532
+  line metrics: hhea [1929, -475, 0], typo [1467, -472, 252], win [1791, 475], USE_TYPO_METRICS off
+  .notdef drawn as an empty box (TeX Gyre's is blank)
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Boron Bold
+  new GDEF table: 21 combining marks filed as marks, 19 ligatures as ligatures
+  added 108 glyphs from the font's own parts: minute second tonos uni03AC uni03AD uni03AE uni03AF uni03CC uni03CD uni03CE uni03CA uni03CB uni03AA uni03AB dieresistonos uni0390 uni03B0 uni0386 uni0388 uni0389 uni038A uni038C uni038E uni038F uni037E uni0387 uni0374 kgreenlandic napostrophe Tbar tbar uni02B9 uni02BA uni02C9 zero.superior four.superior five.superior six.superior seven.superior eight.superior nine.superior zero.inferior one.inferior two.inferior three.inferior four.inferior five.inferior six.inferior seven.inferior eight.inferior nine.inferior plus.superior plus.inferior minus.superior minus.inferior equal.superior equal.inferior parenleft.superior parenleft.inferior parenright.superior parenright.inferior n.mod a.mod b.mod d.mod e.mod g.mod k.mod m.mod o.mod p.mod t.mod u.mod v.mod uni2153 uni2154 uni2155 uni2156 uni2157 uni2158 uni2159 uni215A uni215B uni215C uni215D uni215E uni215F c.superior o.lowered careof exclamdbl twodotenleader overline quotereversed rupee franc uni2015 underscoredbl peseta uni2206 uni220F uni2215 uni2219 equivalence revlogicalnot arrowboth arrowupdn arrowupdnbse
+  widths from BOOKOSB: 481 glyphs for Bookman Old Style's characters, 476 targeted, 13 follow their base or source glyph, 108 widths changed
+  77 WGL4 shapes drawn new at Bookman Old Style's widths: orthogonal intersection integral house integraltp integralbt uni2500 uni2502 uni250C uni2510 uni2514 uni2518 uni251C uni2524 uni252C uni2534 uni253C uni2550 uni2551 uni2552 uni2553 uni2554 uni2555 uni2556 uni2557 uni2558 uni2559 uni255A uni255B uni255C uni255D uni255E uni255F uni2560 uni2561 uni2562 uni2563 uni2564 uni2565 uni2566 uni2567 uni2568 uni2569 uni256A uni256B uni256C upblock dnblock block lfblock rtblock ltshade shade dkshade filledbox H22073 H18543 H18551 filledrect triagup triagrt triagdn triaglf circle H18533 invbullet invcircle smileface invsmileface sun female male spade club heart diamond musicalnotedbl
+  glyphs left at their own width (zero-width marks and the letters below): uni00B5, ldot, longs, Delta, Sigma
+  zero-width combining marks now filed as marks in GDEF: none
+  nested components flattened: uni0390, uni03B0
+  keep their own width (the reference width would make them run into their neighbours): Delta, Sigma, ldot, longs, uni00B5
+  dashes shortened to fit: uni2015
+  scaled symbols: careof, estimated, infinity, numero, peseta, uni2206
+  side bearings now tighter than before by more than 30 units (2048 upm): uni0388 1989->1733, uni0389 2193->1941, uni038A 1333->1085, uni038C 2075->1806, uni038E 1931->1767, uni038F 2015->1774, mu.greek 1591->1352, uni2015 2048->1536, second 1010->860, peseta 3308->3041, careof 2028->1858, l.script 1057->848, numero 2632->2269, estimated 1559->1229, uni2191 1378->1024, uni2193 1378->1024, arrowupdn 1378->1024, arrowupdnbse 1378->1024, uni2206 1745->1253, infinity 1761->1460, uni02BA 1010->860
+  component offsets moved: 32, hmtx changed: 109, outlines moved: 65
+  kerning: pairs adjusted: 700
+  line metrics: hhea [1929, -475, 0], typo [1468, -457, 266], win [1892, 508], USE_TYPO_METRICS off
+  win limits moved down from [1927, 473] to [1892, 508] (same total, so the same line spacing), so the basic descenders (gjpqy(),;[]{}|) are not cut off in older Windows apps
+  .notdef drawn as an empty box (TeX Gyre's is blank)
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Boron Bold Italic
+  new GDEF table: 21 combining marks filed as marks, 19 ligatures as ligatures
+  added 108 glyphs from the font's own parts: minute second tonos uni03AC uni03AD uni03AE uni03AF uni03CC uni03CD uni03CE uni03CA uni03CB uni03AA uni03AB dieresistonos uni0390 uni03B0 uni0386 uni0388 uni0389 uni038A uni038C uni038E uni038F uni037E uni0387 uni0374 kgreenlandic napostrophe Tbar tbar uni02B9 uni02BA uni02C9 zero.superior four.superior five.superior six.superior seven.superior eight.superior nine.superior zero.inferior one.inferior two.inferior three.inferior four.inferior five.inferior six.inferior seven.inferior eight.inferior nine.inferior plus.superior plus.inferior minus.superior minus.inferior equal.superior equal.inferior parenleft.superior parenleft.inferior parenright.superior parenright.inferior n.mod a.mod b.mod d.mod e.mod g.mod k.mod m.mod o.mod p.mod t.mod u.mod v.mod uni2153 uni2154 uni2155 uni2156 uni2157 uni2158 uni2159 uni215A uni215B uni215C uni215D uni215E uni215F c.superior o.lowered careof exclamdbl twodotenleader overline quotereversed rupee franc uni2015 underscoredbl peseta uni2206 uni220F uni2215 uni2219 equivalence revlogicalnot arrowboth arrowupdn arrowupdnbse
+  widths from BOOKOSBI: 481 glyphs for Bookman Old Style's characters, 475 targeted, 15 follow their base or source glyph, 145 widths changed
+  77 WGL4 shapes drawn new at Bookman Old Style's widths: orthogonal intersection integral house integraltp integralbt uni2500 uni2502 uni250C uni2510 uni2514 uni2518 uni251C uni2524 uni252C uni2534 uni253C uni2550 uni2551 uni2552 uni2553 uni2554 uni2555 uni2556 uni2557 uni2558 uni2559 uni255A uni255B uni255C uni255D uni255E uni255F uni2560 uni2561 uni2562 uni2563 uni2564 uni2565 uni2566 uni2567 uni2568 uni2569 uni256A uni256B uni256C upblock dnblock block lfblock rtblock ltshade shade dkshade filledbox H22073 H18543 H18551 filledrect triagup triagrt triagdn triaglf circle H18533 invbullet invcircle smileface invsmileface sun female male spade club heart diamond musicalnotedbl
+  glyphs left at their own width (zero-width marks and the letters below): uni00B5, I_J, Pi, lambda, mu.greek, l.script
+  zero-width combining marks now filed as marks in GDEF: none
+  nested components flattened: uni0390, uni03B0
+  keep their own width (the reference width would make them run into their neighbours): I_J, Pi, l.script, lambda, mu.greek, uni00B5
+  dashes shortened to fit: uni2015
+  scaled symbols: careof, estimated, infinity, numero, peseta, second, uni02BA, uni2206
+  side bearings now tighter than before by more than 30 units (2048 upm): registered 1597->1515, plusminus 1229->1124, divide 1229->1124, ldot 1049->900, napostrophe 2007->1843, longs 860->778, Theta 1638->1557, rho 1303->1229, uni2015 2048->1536, second 1116->778, peseta 3267->3149, careof 2089->1932, numero 2554->2357, estimated 1559->1229, uni2191 1378->1024, uni2193 1378->1024, arrowupdn 1378->1024, arrowupdnbse 1378->1024, uni2206 1475->1253, uni220F 1761->1685, infinity 1696->1460, notequal 1229->1124, uni02BA 1116->778
+  component offsets moved: 36, hmtx changed: 148, outlines moved: 74
+  kerning: pairs adjusted: 2190
+  line metrics: hhea [1929, -475, 0], typo [1467, -457, 267], win [1929, 473], USE_TYPO_METRICS off
+  .notdef drawn as an empty box (TeX Gyre's is blank)
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)

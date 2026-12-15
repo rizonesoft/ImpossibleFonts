@@ -1,0 +1,83 @@
+Boron-Regular.ttf
+  width matches reference: 555
+  kept at their own width (listed below): 3
+  reference characters not in font: 113
+  glyphs drawn after respacing (not compared): 77
+  hinting program changed: 1139
+  outline identical: 1120
+  outline moved sideways only: 61
+  outline exceptions: 12
+  unattached marks (no anchor; sit at the end of the advance): 2467
+    of which moved with the right side bearing: 213
+  mark placements checked: 0
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1234
+    kerned pairs exact: 1234
+  outline exceptions: .notdef estimated uni0388 uni0389 uni038A uni038C uni038E uni038F napostrophe careof uni2015 peseta
+   U+00B5 uni00B5: keeps its own width, 1393 units (the reference width would make it run into its neighbours)
+   U+0393 Gamma: keeps its own width, 1311 units (the reference width would make it run into its neighbours)
+   U+03B3 gamma: keeps its own width, 1135 units (the reference width would make it run into its neighbours)
+Boron-Italic.ttf
+  width matches reference: 553
+  kept at their own width (listed below): 5
+  reference characters not in font: 113
+  glyphs drawn after respacing (not compared): 77
+  hinting program changed: 1139
+  outline identical: 1125
+  outline moved sideways only: 53
+  outline exceptions: 15
+  unattached marks (no anchor; sit at the end of the advance): 2467
+    of which moved with the right side bearing: 365
+  mark placements checked: 0
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1262
+    kerned pairs exact: 1262
+  outline exceptions: .notdef estimated infinity second uni0388 uni0389 uni038A uni038C uni038E uni038F napostrophe uni02BA careof uni2015 peseta
+   U+00B5 uni00B5: keeps its own width, 1270 units (the reference width would make it run into its neighbours)
+   U+0132 I_J: keeps its own width, 1907 units (the reference width would make it run into its neighbours)
+   U+03A0 Pi: keeps its own width, 1761 units (the reference width would make it run into its neighbours)
+   U+03BB lambda: keeps its own width, 1348 units (the reference width would make it run into its neighbours)
+   U+03C7 chi: keeps its own width, 1253 units (the reference width would make it run into its neighbours)
+Boron-Bold.ttf
+  width matches reference: 553
+  kept at their own width (listed below): 5
+  reference characters not in font: 114
+  glyphs drawn after respacing (not compared): 77
+  hinting program changed: 1139
+  outline identical: 1111
+  outline moved sideways only: 66
+  outline exceptions: 16
+  unattached marks (no anchor; sit at the end of the advance): 2467
+    of which moved with the right side bearing: 347
+  mark placements checked: 0
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1187
+    kerned pairs exact: 1187
+  outline exceptions: .notdef estimated infinity numero uni0386 uni0388 uni0389 uni038A uni038C uni038E uni038F napostrophe careof uni2015 peseta uni2206
+   U+00B5 uni00B5: keeps its own width, 1352 units (the reference width would make it run into its neighbours)
+   U+0140 ldot: keeps its own width, 1116 units (the reference width would make it run into its neighbours)
+   U+017F longs: keeps its own width, 778 units (the reference width would make it run into its neighbours)
+   U+0394 Delta: keeps its own width, 1745 units (the reference width would make it run into its neighbours)
+   U+03A3 Sigma: keeps its own width, 1475 units (the reference width would make it run into its neighbours)
+Boron-BoldItalic.ttf
+  width matches reference: 552
+  kept at their own width (listed below): 6
+  reference characters not in font: 113
+  glyphs drawn after respacing (not compared): 77
+  hinting program changed: 1139
+  outline identical: 1095
+  outline moved sideways only: 81
+  outline exceptions: 17
+  unattached marks (no anchor; sit at the end of the advance): 2467
+    of which moved with the right side bearing: 715
+  mark placements checked: 0
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1213
+    kerned pairs exact: 1213
+  outline exceptions: .notdef estimated infinity numero second uni0388 uni0389 uni038A uni038C uni038E uni038F napostrophe uni02BA careof uni2015 peseta uni2206
+   U+00B5 uni00B5: keeps its own width, 1393 units (the reference width would make it run into its neighbours)
+   U+0132 I_J: keeps its own width, 2181 units (the reference width would make it run into its neighbours)
+   U+03A0 Pi: keeps its own width, 1761 units (the reference width would make it run into its neighbours)
+   U+03BB lambda: keeps its own width, 1376 units (the reference width would make it run into its neighbours)
+   U+03BC mu.greek: keeps its own width, 1628 units (the reference width would make it run into its neighbours)
+   U+2113 l.script: keeps its own width, 1051 units (the reference width would make it run into its neighbours)

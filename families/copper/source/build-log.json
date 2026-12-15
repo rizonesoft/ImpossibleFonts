@@ -1,0 +1,209 @@
+{
+ "Light": {
+  "stroke": 99,
+  "accented letters added": "ĀĊċĒēĔĕĖėĞğĠġĢģĨĩĪīĬĭĮįİĶķĻļŅņŌōŎŏŖŗŢŨũŪūŲųŴŵŶŷǺǻǼǽǾǿȘșẀẁẂẃẄẅỲỳḒḓḼḽṊṋṰṱṄṅ",
+  "accented letters skipped": "",
+  "long s: crossbar rows removed": [
+   1037.8,
+   1209.4
+  ],
+  "superior scale, emboldening": [
+   0.558,
+   10.4
+  ],
+  "letters drawn": "uni0138 uni0126 uni0127 uni0166 uni0167 uni014B uni014A uni017F florin uni2070 uni2075 uni2076 uni2077 uni2078 uni2079 uni207F c.sups o.sups",
+  "dashes lengthened or shortened": "-_–—",
+  "respaced glyphs": 393,
+  "symbols scaled to fit": [
+   ">",
+   "<"
+  ],
+  "kept at Comic Neue width": "Ģ Ĝ G Ġ Ğ ţ ĥ ų ½ ÿ F ł ą",
+  "kerning": {
+   "pairs adjusted": 617,
+   "class kerning values adjusted": 630,
+   "kerning classes after split": 133
+  },
+  "numerator/denominator side bearing": 55,
+  "tabular figure width": 1250,
+  "symbols drawn or composed": "uni02C9 uni037E uni0387 uni2010 uni2024 uni2219 uni2015 uni2017 uni203E uni203C uni2248 uni2116 fraction.frac uni215B uni215C uni215D uni215E uni2105 fi fl uni0132 uni0133 uni0149 uni013F uni0140 uni201B dagger daggerdbl uni2032 uni2033 perthousand uni20A3 uni20BD uni20B8 uni2120 uni2206 product summation radical infinity integral notequal lessequal greaterequal uni25A1 uni25AA uni25AB uni25CF uni25E6 lozenge musicalnote uni2500 uni2502 uni250C uni2510 uni2514 uni2518",
+  "kerning entries copied to new glyphs": 407,
+  "frac kerning": [
+   -249,
+   -359
+  ],
+  "nested composites flattened": 135
+ },
+ "Light Italic": {
+  "fixed": "3/4 used a superior one in place of a superior three",
+  "stroke": 88,
+  "accented letters added": "ĊċĒēĔĕĖėĞğĠġĢģĨĩĪīĬĭĮįİĶķĻļŅņŌōŎŏŖŗŨũŪūŲųǺǻǼǽǾǿȘșḒḓḼḽṊṋṰṱṄṅ",
+  "accented letters skipped": "",
+  "long s: crossbar rows removed": [
+   1048.2,
+   1172.6
+  ],
+  "superior scale, emboldening": [
+   0.553,
+   10.3
+  ],
+  "letters drawn": "uni0138 uni0126 uni0127 uni0166 uni0167 uni014B uni014A uni017F florin uni2070 uni2075 uni2076 uni2077 uni2078 uni2079 uni207F c.sups o.sups",
+  "dashes lengthened or shortened": "-_–—",
+  "respaced glyphs": 380,
+  "symbols scaled to fit": [
+   ">",
+   "<"
+  ],
+  "kept at Comic Neue width": "Ĉ C Æ Ĝ ¾ Ğ ÿ Ċ Ģ ß Ġ ĥ ų Č F ą Ǽ G Ç Ć ł œ",
+  "kerning": {
+   "pairs adjusted": 237,
+   "class kerning values adjusted": 508,
+   "kerning classes after split": 140
+  },
+  "numerator/denominator side bearing": 51,
+  "tabular figure width": 1250,
+  "symbols drawn or composed": "uni02C9 uni037E uni0387 uni2010 uni2024 uni2219 uni2015 uni2017 uni203E uni203C uni2248 uni2116 fraction.frac uni215B uni215C uni215D uni215E uni2105 fi fl uni0132 uni0133 uni0149 uni013F uni0140 uni201B dagger daggerdbl uni2032 uni2033 perthousand uni20A3 uni20BD uni20B8 uni2120 uni2206 product summation radical infinity integral notequal lessequal greaterequal uni25A1 uni25AA uni25AB uni25CF uni25E6 lozenge musicalnote uni2500 uni2502 uni250C uni2510 uni2514 uni2518",
+  "kerning entries copied to new glyphs": 135,
+  "frac kerning": [
+   -243,
+   -354
+  ],
+  "nested composites flattened": 144
+ },
+ "Regular": {
+  "stroke": 144,
+  "accented letters added": "ĀĊċĒēĔĕĖėĞğĠġĢģĨĩĪīĬĭĮįİĶķĻļŅņŌōŎŏŖŗŢŨũŪūŲųŴŵŶŷǺǻǼǽǾǿȘșẀẁẂẃẄẅỲỳḒḓḼḽṊṋṰṱṄṅ",
+  "accented letters skipped": "",
+  "long s: crossbar rows removed": [
+   943.0,
+   1183.0
+  ],
+  "superior scale, emboldening": [
+   0.571,
+   19.5
+  ],
+  "letters drawn": "uni0138 uni0126 uni0127 uni0166 uni0167 uni014B uni014A uni017F florin uni2070 uni2075 uni2076 uni2077 uni2078 uni2079 uni207F c.sups o.sups",
+  "dashes lengthened or shortened": "-_–—",
+  "respaced glyphs": 392,
+  "symbols scaled to fit": [
+   ">",
+   "<"
+  ],
+  "kept at Comic Neue width": "Ģ ß Ĝ G ¾ Ġ Ğ ţ ĥ ų ½ ÿ ł ą",
+  "kerning": {
+   "pairs adjusted": 606,
+   "class kerning values adjusted": 593,
+   "kerning classes after split": 131
+  },
+  "numerator/denominator side bearing": 70,
+  "tabular figure width": 1250,
+  "symbols drawn or composed": "uni02C9 uni037E uni0387 uni2010 uni2024 uni2219 uni2015 uni2017 uni203E uni203C uni2248 uni2116 fraction.frac uni215B uni215C uni215D uni215E uni2105 fi fl uni0132 uni0133 uni0149 uni013F uni0140 uni201B dagger daggerdbl uni2032 uni2033 perthousand uni20A3 uni20BD uni20B8 uni2120 uni2206 product summation radical infinity integral notequal lessequal greaterequal uni25A1 uni25AA uni25AB uni25CF uni25E6 lozenge musicalnote uni2500 uni2502 uni250C uni2510 uni2514 uni2518",
+  "kerning entries copied to new glyphs": 417,
+  "frac kerning": [
+   -271,
+   -383
+  ],
+  "nested composites flattened": 135
+ },
+ "Italic": {
+  "fixed": "3/4 used a superior one in place of a superior three",
+  "stroke": 137,
+  "accented letters added": "ĊċĒēĔĕĖėĞğĠġĢģĨĩĪīĬĭĮįİĶķĻļŅņŌōŎŏŖŗŨũŪūŲųǺǻǼǽǾǿȘșḒḓḼḽṊṋṰṱṄṅ",
+  "accented letters skipped": "",
+  "long s: crossbar rows removed": [
+   954.2,
+   1194.6
+  ],
+  "superior scale, emboldening": [
+   0.571,
+   19.2
+  ],
+  "letters drawn": "uni0138 uni0126 uni0127 uni0166 uni0167 uni014B uni014A uni017F florin uni2070 uni2075 uni2076 uni2077 uni2078 uni2079 uni207F c.sups o.sups",
+  "dashes lengthened or shortened": "-_–—",
+  "respaced glyphs": 394,
+  "symbols scaled to fit": [
+   ">",
+   "<"
+  ],
+  "kept at Comic Neue width": "Ģ ß Ę Ĝ Ġ ĥ ų ő ą G ¾ Ğ ½ ÿ ł",
+  "kerning": {
+   "pairs adjusted": 235,
+   "class kerning values adjusted": 447,
+   "kerning classes after split": 146
+  },
+  "numerator/denominator side bearing": 68,
+  "tabular figure width": 1250,
+  "symbols drawn or composed": "uni02C9 uni037E uni0387 uni2010 uni2024 uni2219 uni2015 uni2017 uni203E uni203C uni2248 uni2116 fraction.frac uni215B uni215C uni215D uni215E uni2105 fi fl uni0132 uni0133 uni0149 uni013F uni0140 uni201B dagger daggerdbl uni2032 uni2033 perthousand uni20A3 uni20BD uni20B8 uni2120 uni2206 product summation radical infinity integral notequal lessequal greaterequal uni25A1 uni25AA uni25AB uni25CF uni25E6 lozenge musicalnote uni2500 uni2502 uni250C uni2510 uni2514 uni2518",
+  "kerning entries copied to new glyphs": 136,
+  "frac kerning": [
+   -268,
+   -379
+  ],
+  "nested composites flattened": 144
+ },
+ "Bold": {
+  "stroke": 220,
+  "accented letters added": "ĀĊċĒēĔĕĖėĞğĠġĢģĨĩĪīĬĭĮįİĶķĻļŅņŌōŎŏŖŗŢŨũŪūŲųŴŵŶŷǺǻǼǽǾǿȘșẀẁẂẃẄẅỲỳḒḓḼḽṊṋṰṱṄṅ",
+  "accented letters skipped": "",
+  "long s: crossbar rows removed": [
+   835.0,
+   1275.0
+  ],
+  "superior scale, emboldening": [
+   0.6,
+   33.8
+  ],
+  "letters drawn": "uni0138 uni0126 uni0127 uni0166 uni0167 uni014B uni014A uni017F florin uni2070 uni2075 uni2076 uni2077 uni2078 uni2079 uni207F c.sups o.sups",
+  "dashes lengthened or shortened": "-_–—",
+  "respaced glyphs": 394,
+  "symbols scaled to fit": [],
+  "kept at Comic Neue width": "Ģ Ĝ ¼ G ¾ Ğ Ġ ţ ų ½ ő",
+  "kerning": {
+   "pairs adjusted": 611,
+   "class kerning values adjusted": 384,
+   "kerning classes after split": 98
+  },
+  "numerator/denominator side bearing": 97,
+  "tabular figure width": 1250,
+  "symbols drawn or composed": "uni02C9 uni037E uni0387 uni2010 uni2024 uni2219 uni2015 uni2017 uni203E uni203C uni2248 uni2116 fraction.frac uni215B uni215C uni215D uni215E uni2105 fi fl uni0132 uni0133 uni0149 uni013F uni0140 uni201B dagger daggerdbl uni2032 uni2033 perthousand uni20A3 uni20BD uni20B8 uni2120 uni2206 product summation radical infinity integral notequal lessequal greaterequal uni25A1 uni25AA uni25AB uni25CF uni25E6 lozenge musicalnote uni2500 uni2502 uni250C uni2510 uni2514 uni2518",
+  "kerning entries copied to new glyphs": 351,
+  "frac kerning": [
+   -312,
+   -428
+  ],
+  "nested composites flattened": 135
+ },
+ "Bold Italic": {
+  "fixed": "3/4 used a superior one in place of a superior three",
+  "stroke": 217,
+  "accented letters added": "ĊċĒēĔĕĖėĞğĠġĢģĨĩĪīĬĭĮįİĶķĻļŅņŌōŎŏŖŗŨũŪūŲųǺǻǼǽǾǿȘșḒḓḼḽṊṋṰṱṄṅ",
+  "accented letters skipped": "",
+  "long s: crossbar rows removed": [
+   923.0,
+   1303.0
+  ],
+  "superior scale, emboldening": [
+   0.603,
+   33.8
+  ],
+  "letters drawn": "uni0138 uni0126 uni0127 uni0166 uni0167 uni014B uni014A uni017F florin uni2070 uni2075 uni2076 uni2077 uni2078 uni2079 uni207F c.sups o.sups",
+  "dashes lengthened or shortened": "-_–—",
+  "respaced glyphs": 388,
+  "symbols scaled to fit": [],
+  "kept at Comic Neue width": "Ģ Ĉ C P ¼ Ĝ Ġ ű ő Č G ¾ Ğ Ç ½ Ć Ċ",
+  "kerning": {
+   "pairs adjusted": 235,
+   "class kerning values adjusted": 404,
+   "kerning classes after split": 142
+  },
+  "numerator/denominator side bearing": 96,
+  "tabular figure width": 1250,
+  "symbols drawn or composed": "uni02C9 uni037E uni0387 uni2010 uni2024 uni2219 uni2015 uni2017 uni203E uni203C uni2248 uni2116 fraction.frac uni215B uni215C uni215D uni215E uni2105 fi fl uni0132 uni0133 uni0149 uni013F uni0140 uni201B dagger daggerdbl uni2032 uni2033 perthousand uni20A3 uni20BD uni20B8 uni2120 uni2206 product summation radical infinity integral notequal lessequal greaterequal uni25A1 uni25AA uni25AB uni25CF uni25E6 lozenge musicalnote uni2500 uni2502 uni250C uni2510 uni2514 uni2518",
+  "kerning entries copied to new glyphs": 133,
+  "frac kerning": [
+   -311,
+   -427
+  ],
+  "nested composites flattened": 144
+ }
+}

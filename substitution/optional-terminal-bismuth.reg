@@ -1,0 +1,11 @@
+Windows Registry Editor Version 5.00
+
+; Impossible OS fonts 2.000, optional: the Bismuth bitmap font answers for Terminal.
+; impossible-os-font-substitutes.reg maps "Terminal" to Tellurium Mono (an outline font, any size).
+; Windows keeps one value per name, so importing this file replaces that line with the bitmap Bismuth.
+; Use it only where the Terminal raster font is not installed. Install bismuth\fonts\fon\Bismuth.fon first.
+; The console (conhost) picks raster fonts by size, not through FontSubstitutes, so pick Bismuth in the
+; console's Properties > Font list as well. Bismuth's .fon has not yet been tested on a Windows PC.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Terminal"="Bismuth"

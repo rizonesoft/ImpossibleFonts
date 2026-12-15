@@ -1,2 +1,6 @@
 build/
 __pycache__/
+# The delivered archives: their content is in families/, site/ and the skill.
+sources/
+
+.private/

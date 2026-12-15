@@ -1,0 +1,8 @@
+fontbakery check-universal --skip-network (fontbakery in a local venv), Iodine vs FluentSystemIcons-Regular (@fluentui/react-icons 2.0.348)
+
+new totals {'INFO': 3, 'PASS': 74, 'SKIP': 47, 'WARN': 3}
+base totals {'FAIL': 6, 'INFO': 3, 'PASS': 63, 'SKIP': 47, 'WARN': 8}
+
+WARN opentype/monospace (base: FAIL): Font is monospaced but 1 glyphs (0.16%) have a different width. You should check the widths of: ['space']
+WARN overlapping_path_segments (base: WARN): The following glyphs have overlapping path segments: * Dismiss.regular (U+F78A): L<<10.0,1766.0>--<20.0,1772.0>> has the same coordinates as a previous segment. * Dismiss.regular (U+F78A): L<<20.0,1772.0>--<10.0,1766.0>>
+WARN valid_glyphnames (base: WARN): The following glyph names may be too long for some legacy systems which may expect a maximum 31-characters length limit: ArrowRotateCounterclockwise.regular, KeyboardLayoutOneHandedLeft.regular, KeyboardLayoutOneHandedLe

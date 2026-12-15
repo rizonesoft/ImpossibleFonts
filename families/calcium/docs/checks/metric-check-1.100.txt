@@ -1,0 +1,20 @@
+Calcium-Regular Version 1.100: 707 glyphs, 624 characters, 2048 units per em
+  line spacing: hhea 1946/-455/0, typo 1593/-455/353, win 1946/455, USE_TYPO_METRICS off
+  tallest outline 1946, deepest -455; outlines outside the Windows line box: none
+  against Cambria Version 6.99: line spacing identical; 611 shared characters, 611 same width, 0 combining marks kept at zero width, 0 different
+  figures: default widths [1134] (tabular: True); with tnum [1134]; with pnum [1059, 741, 967, 944, 1008, 973, 963, 963, 993, 979] (zero.pnum...)
+Calcium-Bold Version 1.100: 706 glyphs, 624 characters, 2048 units per em
+  line spacing: hhea 1946/-455/0, typo 1593/-455/353, win 1946/455, USE_TYPO_METRICS off
+  tallest outline 1946, deepest -451; outlines outside the Windows line box: none
+  against Cambria Bold Version 6.98: line spacing identical; 601 shared characters, 601 same width, 0 combining marks kept at zero width, 0 different
+  figures: default widths [1213] (tabular: True); with tnum [1213]; with pnum [1092, 938, 1038, 1040, 1133, 1065, 1102, 1012, 1139, 1094] (zero.pnum...)
+Calcium-Italic Version 1.100: 704 glyphs, 624 characters, 2048 units per em
+  line spacing: hhea 1946/-455/0, typo 1593/-455/353, win 1946/455, USE_TYPO_METRICS off
+  tallest outline 1946, deepest -455; outlines outside the Windows line box: none
+  against Cambria Italic Version 6.98: line spacing identical; 601 shared characters, 601 same width, 0 combining marks kept at zero width, 0 different
+  figures: default widths [1082] (tabular: True); with tnum [1082]; with pnum [999, 807, 940, 899, 1004, 932, 940, 905, 981, 952] (zero.pnum...)
+Calcium-BoldItalic Version 1.100: 704 glyphs, 624 characters, 2048 units per em
+  line spacing: hhea 1946/-455/0, typo 1593/-455/353, win 1946/455, USE_TYPO_METRICS off
+  tallest outline 1946, deepest -451; outlines outside the Windows line box: none
+  against Cambria Bold Italic Version 6.98: line spacing identical; 601 shared characters, 601 same width, 0 combining marks kept at zero width, 0 different
+  figures: default widths [1173] (tabular: True); with tnum [1173]; with pnum [1108, 897, 1036, 1044, 1143, 1069, 1083, 1026, 1126, 1083] (zero.pnum...)

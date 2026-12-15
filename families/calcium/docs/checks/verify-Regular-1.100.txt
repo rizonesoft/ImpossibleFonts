@@ -1,0 +1,34 @@
+Calcium-Regular.ttf
+  reference characters not in font: 4038
+  width matches reference: 611
+  outline identical: 208
+  outline moved sideways only: 445
+  outline exceptions: 29
+  unattached marks (no anchor; sit at the end of the advance): 1965
+    of which moved with the right side bearing: 1812
+  mark placements checked: 1581
+  MARK PLACEMENT DIFFERS: 80
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 2762
+    kerned pairs exact: 2662
+    kerned pairs more than 30: 100
+  outline exceptions: M U Uacute Ubreve Ucircumflex Udieresis Ugrave Uhungarumlaut Umacron Uogonek Uring Utilde florin uni2015 uni1EAA uni1EAE uni1EB0 uni1EB2 uni1EB4 uni1EC4 uni1ED6 uni1EE4 uni1EE6 uni01D3 uni01D5 uni01D7 uni01D9 uni01DB uni20A6
+   ('mark', 'Ṃ', 739, 710)
+   ('mark', 'Ù̀', 477, 456)
+   ('mark', 'Ù́', 580, 559)
+   ('mark', 'Ù̂', 430, 409)
+   ('mark', 'Ù̃', 363, 342)
+   ('mark', 'Ù̈', 415, 394)
+   ('mark', 'Ù̊', 508, 487)
+   ('mark', 'Ù̌', 430, 409)
+   ('mark', 'Ų̀', 477, 456)
+   ('mark', 'Ú̀', 477, 456)
+   ('mark', 'Ú́', 580, 559)
+   ('mark', 'Ú̂', 430, 409)
+   ('mark', 'Ú̃', 363, 342)
+   ('mark', 'Ú̈', 415, 394)
+   ('mark', 'Ú̊', 508, 487)
+   ('mark', 'Ú̌', 430, 409)
+   ('mark', 'Ų́', 580, 559)
+   ('mark', 'Û̀', 477, 456)
+   ('mark', 'Û́', 580, 559)
+   ('mark', 'Û̂', 430, 409)

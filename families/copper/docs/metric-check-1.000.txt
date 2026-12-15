@@ -1,0 +1,42 @@
+## Copper Regular
+- Comic Sans MS characters that Copper also has: 433
+- same advance width: 423 (97.7 %)
+- line spacing (hhea, typo, win, USE_TYPO_METRICS): identical
+- different width: 10
+  G U+0047 (-15 %) ß U+00DF (-25 %) ÿ U+00FF (-17 %) ą U+0105 (-10 %) Ĝ U+011C (-15 %) Ğ U+011E (-15 %) Ġ U+0120 (-15 %) Ģ U+0122 (-15 %) ł U+0142 (-25 %) ţ U+0163 (-31 %)
+
+## Copper Italic
+- Comic Sans MS characters that Copper also has: 433
+- same advance width: 425 (98.2 %)
+- line spacing (hhea, typo, win, USE_TYPO_METRICS): identical
+- different width: 8
+  G U+0047 (-15 %) ß U+00DF (-25 %) ÿ U+00FF (-17 %) Ĝ U+011C (-15 %) Ğ U+011E (-15 %) Ġ U+0120 (-15 %) Ģ U+0122 (-15 %) ł U+0142 (-30 %)
+
+## Copper Bold
+- Comic Sans MS characters that Copper also has: 433
+- same advance width: 427 (98.6 %)
+- line spacing (hhea, typo, win, USE_TYPO_METRICS): identical
+- different width: 6
+  G U+0047 (-14 %) Ĝ U+011C (-14 %) Ğ U+011E (-14 %) Ġ U+0120 (-14 %) Ģ U+0122 (-14 %) ţ U+0163 (-32 %)
+
+## Copper BoldItalic
+- Comic Sans MS characters that Copper also has: 433
+- same advance width: 421 (97.2 %)
+- line spacing (hhea, typo, win, USE_TYPO_METRICS): identical
+- different width: 12
+  C U+0043 (-5 %) G U+0047 (-14 %) P U+0050 (-14 %) Ç U+00C7 (-5 %) Ć U+0106 (-5 %) Ĉ U+0108 (-5 %) Ċ U+010A (-5 %) Č U+010C (-5 %) Ĝ U+011C (-14 %) Ğ U+011E (-14 %) Ġ U+0120 (-14 %) Ģ U+0122 (-14 %)
+
+## Copper Light
+- Comic Sans MS characters that Copper also has: 433
+- same advance width: 423 (97.7 %)
+- line spacing (hhea, typo, win, USE_TYPO_METRICS): identical
+- different width: 10
+  F U+0046 (-7 %) G U+0047 (-16 %) ÿ U+00FF (-17 %) ą U+0105 (-8 %) Ĝ U+011C (-16 %) Ğ U+011E (-16 %) Ġ U+0120 (-16 %) Ģ U+0122 (-16 %) ł U+0142 (-20 %) ţ U+0163 (-31 %)
+
+## Copper LightItalic
+- Comic Sans MS characters that Copper also has: 433
+- same advance width: 415 (95.8 %)
+- line spacing (hhea, typo, win, USE_TYPO_METRICS): identical
+- different width: 18
+  C U+0043 (-11 %) F U+0046 (-7 %) G U+0047 (-16 %) Æ U+00C6 (-9 %) Ç U+00C7 (-11 %) ß U+00DF (-23 %) ÿ U+00FF (-17 %) Ć U+0106 (-11 %) Ĉ U+0108 (-11 %) Ċ U+010A (-11 %) Č U+010C (-11 %) Ĝ U+011C (-16 %) Ğ U+011E (-16 %) Ġ U+0120 (-16 %) Ģ U+0122 (-16 %) ł U+0142 (-32 %) œ U+0153 (-12 %) Ǽ U+01FC (-9 %)
+

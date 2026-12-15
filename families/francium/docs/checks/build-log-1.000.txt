@@ -1,0 +1,125 @@
+Francium 1.000 build, 2026-12-15
+
+Francium Medium (upright Libre Franklin, for FRAMD)
+  outlines: Libre Franklin wght 560 heights, x from wght 592.2 narrowed to 0.94, all scaled to 0.9434
+  made from the font's own glyphs: 9 ‗‾‛‼ⁿ℅ﬃﬄﬀ
+  ſ made from the font's own f with the crossbar cut away
+  soft hyphen mapped to the hyphen
+  symbols taken from Argon SemiBold 1.100 (scaled x1.018): 39 ←↑→↓↔↕↨∟∩≡⌂⌐⌠⌡■□▪▫▬▲►▼◄○●◘◙◦☺☻☼♀♂♠♣♥♦♪♫
+  box drawing and block elements drawn to the cell: 48 ─│┌┐└┘├┤┬┴┼═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬▀▄█▌▐░▒▓
+  condensed to fit narrower reference widths (strokes kept at weight): 75 glyphs: percent hyphen A C T V W X Y Z f g t v x y z braceleft braceright guillemotleft periodcentered guillemotright AE Oslash uni0123 Hbar Lslash lslash OE Tbar tbar pi uni0402 uni0409 uni040B uni0413 uni0414 uni0416 uni041B uni0422 uni0423 uni0424 uni042A uni0434 uni0436 uni043B uni0442 uni0444 uni044A uni0459 uni0490 emdash perthousand guilsinglleft guilsinglright fraction franc trademark estimated radical integral uni25A1 uni25AC uni0410 uni0421 uni0425 uni0443 uni0445 uni2015 threeeighths fiveeighths uni2215 uni2219 fi fl
+  of these, partly scaled down evenly so counters stay open: hyphen guillemotleft periodcentered guillemotright emdash fraction estimated integral uni2215 uni2219
+  widths: 587 glyphs carry the reference characters, 661 advance widths changed
+  side bearings now tighter than before by more than 30 units: Aogonek 1371->1235, uni040E 1179->1051, Uhorn 1300->1218, uni1EE8 1300->1218, uni1EF0 1300->1218, uni1EEA 1300->1218, uni1EEC 1300->1218, uni1EEE 1300->1218, uni0211 745->679, uni1E5F 745->679
+  kerning: class kerning values adjusted: 1889, kerning classes after split: 174, pairs adjusted: 35
+  line metrics: hhea [1877, -445, 0], typo [1434, -389, 368], win [1877, 445], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Francium Medium Italic (italic Libre Franklin, for FRAMDIT)
+  outlines: Libre Franklin wght 560 heights, x from wght 599.0 narrowed to 0.93, all scaled to 0.9434
+  made from the font's own glyphs: 9 ‗‾‛‼ⁿ℅ﬃﬄﬀ
+  ſ made from the font's own f with the crossbar cut away
+  soft hyphen mapped to the hyphen
+  symbols taken from Argon SemiBold 1.100 (scaled x1.018): 39 ←↑→↓↔↕↨∟∩≡⌂⌐⌠⌡■□▪▫▬▲►▼◄○●◘◙◦☺☻☼♀♂♠♣♥♦♪♫
+  box drawing and block elements drawn to the cell: 48 ─│┌┐└┘├┤┬┴┼═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬▀▄█▌▐░▒▓
+  condensed to fit narrower reference widths (strokes kept at weight): 110 glyphs: percent parenleft hyphen A C E F J K L P S T V W X Y Z bracketleft bracketright f g j r t v x y z braceleft braceright yen guillemotleft periodcentered guillemotright AE Oslash oslash dcroat uni0123 Hbar lslash OE oe Tbar tbar pi uni0401 uni0402 uni0409 uni040B uni0413 uni0414 uni0416 uni0418 uni041B uni041F uni0423 uni0424 uni042A uni042D uni0433 uni0434 uni0436 uni0437 uni043A uni043B uni0442 uni0444 uni044A uni0459 uni0490 uni0491 emdash quotedblleft quotedblright perthousand minute guilsinglleft guilsinglright fraction franc Euro trademark estimated partialdiff radical integral uni25A1 uni25AC IJ Ldot uni0405 uni0408 uni0410 uni0415 uni0420 uni0421 uni0422 uni0425 uni0443 uni0445 uni0458 quotedblbase second uni203C uni2215 uni2219 fi fl
+  of these, partly scaled down evenly so counters stay open: hyphen braceleft braceright guillemotleft periodcentered guillemotright emdash fraction franc estimated radical integral uni2215 uni2219
+  widths: 583 glyphs carry the reference characters, 593 advance widths changed
+  side bearings now tighter than before by more than 30 units: gcircumflex 1118->1039, gbreve 1118->1039, gdotaccent 1118->1039, Lcaron 1111->1000, Tcaron 1200->945, Zacute 1193->1077, Zdotaccent 1193->1077, Zcaron 1193->1077, AEacute 1893->1717, uni0403 1063->893, uni040E 1154->1056
+  kerning: class kerning values adjusted: 2206, kerning classes after split: 190, pairs adjusted: 29
+  line metrics: hhea [1877, -445, 0], typo [1434, -389, 368], win [1877, 445], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Francium Demi (upright Libre Franklin, for FRADM)
+  outlines: Libre Franklin wght 690 heights, x from wght 730.0 narrowed to 0.94, all scaled to 0.9434
+  made from the font's own glyphs: 9 ‗‾‛‼ⁿ℅ﬃﬄﬀ
+  ſ made from the font's own f with the crossbar cut away
+  soft hyphen mapped to the hyphen
+  symbols taken from Argon Bold 1.100 (scaled x1.018, emboldened 6): 39 ←↑→↓↔↕↨∟∩≡⌂⌐⌠⌡■□▪▫▬▲►▼◄○●◘◙◦☺☻☼♀♂♠♣♥♦♪♫
+  box drawing and block elements drawn to the cell: 48 ─│┌┐└┘├┤┬┴┼═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬▀▄█▌▐░▒▓
+  condensed to fit narrower reference widths (strokes kept at weight): 83 glyphs: percent hyphen zero A L O Q T V W X Y f t v x y z braceleft braceright yen guillemotleft periodcentered guillemotright AE Eth Oslash Hbar Lslash lslash OE Tbar tbar Aringacute uni0402 uni0409 uni040B uni0413 uni0414 uni0416 uni041B uni0422 uni0423 uni0424 uni042A uni0434 uni0436 uni043B uni0442 uni0444 uni044A uni0459 uni0490 emdash perthousand minute guilsinglleft guilsinglright fraction franc trademark estimated partialdiff radical integral uni25A1 uni25AC quotedbl Dcroat Ldot uni0410 uni041E uni0425 uni0443 uni0445 uni2015 second threeeighths fiveeighths uni2215 uni2219 fi fl
+  of these, partly scaled down evenly so counters stay open: percent hyphen guillemotleft periodcentered guillemotright emdash perthousand minute fraction estimated radical integral uni2215 uni2219
+  widths: 582 glyphs carry the reference characters, 635 advance widths changed
+  side bearings now tighter than before by more than 30 units: Aogonek 1407->1245, Oslashacute 1393->1309, uni040E 1229->1105, uni0211 781->711, uni1E5F 781->711
+  kerning: class kerning values adjusted: 1835, kerning classes after split: 171, pairs adjusted: 35
+  line metrics: hhea [1877, -445, 0], typo [1434, -389, 368], win [1877, 445], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Francium Demi Italic (italic Libre Franklin, for FRADMIT)
+  outlines: Libre Franklin wght 690 heights, x from wght 731.3 narrowed to 0.94, all scaled to 0.9434
+  made from the font's own glyphs: 9 ‗‾‛‼ⁿ℅ﬃﬄﬀ
+  ſ made from the font's own f with the crossbar cut away
+  soft hyphen mapped to the hyphen
+  symbols taken from Argon Bold 1.100 (scaled x1.018, emboldened 6): 39 ←↑→↓↔↕↨∟∩≡⌂⌐⌠⌡■□▪▫▬▲►▼◄○●◘◙◦☺☻☼♀♂♠♣♥♦♪♫
+  box drawing and block elements drawn to the cell: 48 ─│┌┐└┘├┤┬┴┼═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬▀▄█▌▐░▒▓
+  condensed to fit narrower reference widths (strokes kept at weight): 136 glyphs: ampersand parenleft parenright hyphen zero four five A E F H J K L N O P Q S T V W X Y Z bracketleft bracketright d f g j r s t v w x y z braceleft braceright yen guillemotleft periodcentered guillemotright AE Oslash Thorn oslash dcroat uni0123 Hbar Lslash lslash Eng OE oe Tbar tbar florin Aringacute uni0394 uni03A9 pi uni0401 uni0402 uni0404 uni0409 uni040B uni0411 uni0413 uni0414 uni0416 uni0417 uni0418 uni041A uni041B uni041D uni041F uni0423 uni0424 uni0426 uni0427 uni042A uni042D uni042E uni042F uni0433 uni0434 uni0436 uni0437 uni043A uni043B uni0442 uni0444 uni044A uni0459 uni0490 uni0491 emdash minute guilsinglleft guilsinglright fraction franc Euro trademark estimated partialdiff radical integral uni25A1 uni25AC quotedbl Ldot uni0405 uni0408 uni0410 uni0415 uni041E uni0420 uni0422 uni0425 uni0443 uni0445 uni0455 uni0458 second uni203C uni2116 threeeighths fiveeighths uni2215 uni2219 fi fl
+  of these, partly scaled down evenly so counters stay open: hyphen bracketleft bracketright braceleft braceright guillemotleft guillemotright emdash minute fraction franc estimated radical integral second uni203C uni2215 uni2219
+  widths: 582 glyphs carry the reference characters, 527 advance widths changed
+  side bearings now tighter than before by more than 30 units: quotesingle 452->390, yacute 1035->921, ydieresis 1035->921, Aogonek 1407->1260, gcircumflex 1156->1051, gbreve 1156->1051, gdotaccent 1156->1051, Lcaron 1144->1001, racute 781->720, rcaron 781->720, Tcaron 1244->1002, ycircumflex 1035->921, Zacute 1248->1173, zacute 950->885, Zdotaccent 1248->1173, zdotaccent 950->885, Zcaron 1248->1173, zcaron 950->885, AEacute 1971->1724, Oslashacute 1393->1318, uni0403 1104->943, uni040E 1210->1067, uni045E 1035->935, ygrave 1035->921
+  kerning: class kerning values adjusted: 2045, kerning classes after split: 179, pairs adjusted: 29
+  line metrics: hhea [1877, -445, 0], typo [1434, -389, 368], win [1877, 445], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Francium Heavy (upright Libre Franklin, for FRAHV)
+  outlines: Libre Franklin wght 840 heights, x from wght 893.2 narrowed to 0.94, all scaled to 0.9434
+  made from the font's own glyphs: 9 ‗‾‛‼ⁿ℅ﬃﬄﬀ
+  ſ made from the font's own f with the crossbar cut away
+  soft hyphen mapped to the hyphen
+  symbols taken from Argon Bold 1.100 (scaled x1.018, emboldened 73): 39 ←↑→↓↔↕↨∟∩≡⌂⌐⌠⌡■□▪▫▬▲►▼◄○●◘◙◦☺☻☼♀♂♠♣♥♦♪♫
+  box drawing and block elements drawn to the cell: 48 ─│┌┐└┘├┤┬┴┼═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬▀▄█▌▐░▒▓
+  condensed to fit narrower reference widths (strokes kept at weight): 80 glyphs: dollar percent ampersand hyphen zero four five six eight nine A T V W X Y Z g t v braceleft braceright yen guillemotleft periodcentered guillemotright AE Oslash uni0123 Hbar Lslash OE Tbar tbar Aringacute uni0402 uni0409 uni040B uni0413 uni0414 uni041B uni0422 uni0423 uni0424 uni0426 uni042A uni0434 uni043B uni0442 uni0444 uni0459 uni0490 emdash perthousand minute guilsinglleft guilsinglright fraction franc Euro trademark estimated partialdiff radical integral uni25A1 uni25AC uni25D8 uni25D9 uni2663 quotedbl threequarters uni0410 uni0425 uni2015 second threeeighths fiveeighths uni2215 uni2219
+  of these, partly scaled down evenly so counters stay open: percent braceleft braceright emdash perthousand fraction trademark estimated radical integral uni2215 uni2219
+  widths: 582 glyphs carry the reference characters, 674 advance widths changed
+  side bearings now tighter than before by more than 30 units: Aogonek 1449->1306, Lacute 1166->1103, Tcaron 1277->963, uni0403 1139->974, uni040E 1286->1163
+  kerning: class kerning values adjusted: 1644, kerning classes after split: 165, pairs adjusted: 34
+  line metrics: hhea [1877, -445, 0], typo [1434, -389, 368], win [1877, 445], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Francium Heavy Italic (italic Libre Franklin, for FRAHVIT)
+  outlines: Libre Franklin wght 840 heights, x from wght 895.3 narrowed to 0.94, all scaled to 0.9434
+  made from the font's own glyphs: 9 ‗‾‛‼ⁿ℅ﬃﬄﬀ
+  ſ made from the font's own f with the crossbar cut away
+  soft hyphen mapped to the hyphen
+  symbols taken from Argon Bold 1.100 (scaled x1.018, emboldened 74): 39 ←↑→↓↔↕↨∟∩≡⌂⌐⌠⌡■□▪▫▬▲►▼◄○●◘◙◦☺☻☼♀♂♠♣♥♦♪♫
+  box drawing and block elements drawn to the cell: 48 ─│┌┐└┘├┤┬┴┼═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬▀▄█▌▐░▒▓
+  condensed to fit narrower reference widths (strokes kept at weight): 145 glyphs: dollar percent ampersand parenleft parenright hyphen slash zero two three four five six eight nine A B C E F H J K L M N P T U V W X Y Z bracketleft bracketright f g j r t v w x y z braceleft braceright sterling yen guillemotleft guillemotright AE Oslash Thorn ae dcroat uni0123 Hbar Lslash lslash Eng OE Tbar tbar florin Aringacute uni0394 uni0401 uni0402 uni0409 uni040B uni0413 uni0414 uni0416 uni0418 uni041A uni041B uni041D uni041F uni0423 uni0424 uni0426 uni042A uni042D uni042F uni0433 uni0434 uni0436 uni0437 uni043A uni043B uni0442 uni0444 uni0459 uni0490 uni0491 emdash perthousand minute guilsinglleft guilsinglright fraction franc lira peseta Euro trademark estimated partialdiff uni2206 radical infinity integral uni25A1 uni25AC uni25D8 uni25D9 uni2663 quotedbl uni00B2 uni00B3 threequarters Ldot uni0405 uni0408 uni0410 uni0412 uni0415 uni041C uni0420 uni0422 uni0425 uni0443 uni0445 uni0458 ellipsis second uni203C threeeighths fiveeighths uni2215 uni2219 fi fl
+  of these, partly scaled down evenly so counters stay open: parenleft parenright bracketleft bracketright braceleft braceright yen guillemotleft guillemotright emdash minute fraction franc trademark estimated radical integral second uni203C uni2215 uni2219
+  widths: 582 glyphs carry the reference characters, 548 advance widths changed
+  side bearings now tighter than before by more than 30 units: yacute 1068->993, ydieresis 1068->993, Aogonek 1449->1290, uni0136 1400->1312, Lcaron 1168->1079, Tcaron 1277->1027, ycircumflex 1068->993, Zacute 1295->1184, Zdotaccent 1295->1184, Zcaron 1295->1184, AEacute 2038->1826, uni0403 1139->979, uni040E 1262->1121, ygrave 1068->993
+  kerning: class kerning values adjusted: 1927, kerning classes after split: 176, pairs adjusted: 28
+  line metrics: hhea [1877, -445, 0], typo [1434, -389, 368], win [1877, 445], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Francium Medium Condensed (upright Libre Franklin, for FRAMDCN)
+  outlines: Libre Franklin wght 450 heights, x from wght 542.4 narrowed to 0.82, all scaled to 0.9434
+  made from the font's own glyphs: 9 ‗‾‛‼ⁿ℅ﬃﬄﬀ
+  ſ made from the font's own f with the crossbar cut away
+  soft hyphen mapped to the hyphen
+  symbols taken from Argon SemiBold 1.100 (scaled x1.018): 39 ←↑→↓↔↕↨∟∩≡⌂⌐⌠⌡■□▪▫▬▲►▼◄○●◘◙◦☺☻☼♀♂♠♣♥♦♪♫
+  box drawing and block elements drawn to the cell: 48 ─│┌┐└┘├┤┬┴┼═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬▀▄█▌▐░▒▓
+  condensed to fit narrower reference widths (strokes kept at weight): 67 glyphs: at A L T V W X Y Z f g t v w x y z AE Oslash uni0123 Hbar Lslash OE oe Tbar tbar Aringacute uni0394 pi uni0402 uni0409 uni040B uni0413 uni0414 uni0416 uni041B uni0422 uni0423 uni0424 uni042A uni042D uni0436 uni043B uni0442 uni0444 uni044A uni0459 uni0490 emdash perthousand fraction franc trademark estimated integral uni2261 uni2310 uni25A1 uni25AC Ldot uni0410 uni0425 uni0443 uni0445 uni2015 fiveeighths uni2215
+  of these, partly scaled down evenly so counters stay open: fraction franc integral uni2215
+  widths: 582 glyphs carry the reference characters, 672 advance widths changed
+  side bearings now tighter than before by more than 30 units: Aogonek 1184->1012, Jcircumflex 683->628, Tcaron 1049->767, uni040E 1013->873, uni0211 638->558, uni1E5F 638->558
+  kerning: class kerning values adjusted: 2083, kerning classes after split: 183, pairs adjusted: 35
+  line metrics: hhea [1877, -445, 0], typo [1434, -389, 368], win [1877, 445], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+Francium Demi Condensed (upright Libre Franklin, for FRADMCN)
+  outlines: Libre Franklin wght 640 heights, x from wght 759.4 narrowed to 0.83, all scaled to 0.9434
+  made from the font's own glyphs: 9 ‗‾‛‼ⁿ℅ﬃﬄﬀ
+  ſ made from the font's own f with the crossbar cut away
+  soft hyphen mapped to the hyphen
+  symbols taken from Argon SemiBold 1.100 (scaled x1.018, emboldened 17): 39 ←↑→↓↔↕↨∟∩≡⌂⌐⌠⌡■□▪▫▬▲►▼◄○●◘◙◦☺☻☼♀♂♠♣♥♦♪♫
+  box drawing and block elements drawn to the cell: 48 ─│┌┐└┘├┤┬┴┼═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬▀▄█▌▐░▒▓
+  condensed to fit narrower reference widths (strokes kept at weight): 86 glyphs: percent zero four A F K L O P Q T V W X Y Z f g r t v w x y z yen AE Eth Oslash Thorn uni0123 Hbar Lslash OE oe Tbar tbar longs Aringacute uni0394 uni0402 uni0409 uni040A uni040B uni0414 uni0416 uni0417 uni041B uni0422 uni0423 uni0424 uni042A uni042E uni0434 uni0436 uni043B uni0442 uni0444 uni044A uni0452 uni0459 emdash perthousand minute fraction franc trademark estimated radical integral uni2261 uni2310 uni25A1 uni25AC Dcroat Ldot uni0410 uni041E uni0420 uni0425 uni0443 uni0445 uni2015 threeeighths fiveeighths uni2215
+  of these, partly scaled down evenly so counters stay open: fraction franc integral uni2215
+  widths: 582 glyphs carry the reference characters, 621 advance widths changed
+  side bearings now tighter than before by more than 30 units: yacute 919->733, ydieresis 919->733, Aogonek 1249->1047, Jcircumflex 728->663, rcaron 698->628, Tcaron 1103->802, Ycircumflex 1198->907, ycircumflex 919->733, Oslashacute 1236->1151, uni040E 1095->934, uni045E 919->733, ygrave 919->733
+  kerning: class kerning values adjusted: 2281, kerning classes after split: 186, pairs adjusted: 35
+  line metrics: hhea [1877, -445, 0], typo [1434, -389, 368], win [1877, 445], USE_TYPO_METRICS off
+  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
+
+FranciumVariable[wght].ttf: Libre Franklin's design space (wght 100-900) and widths, scaled to 0.9434, renamed, Franklin Gothic's line spacing, soft hyphen and ff/ffi/ffl ligature code points mapped; unhinted
+
+FranciumVariable-Italic[wght].ttf: Libre Franklin's design space (wght 100-900) and widths, scaled to 0.9434, renamed, Franklin Gothic's line spacing, soft hyphen and ff/ffi/ffl ligature code points mapped; unhinted

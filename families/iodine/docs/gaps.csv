@@ -1,0 +1,562 @@
+codepoint,segoe_fluent_name,mdl2_name,group
+E70C,RememberedDevice,RememberedDevice,Devices and hardware
+E730,ReportHacked,ReportHacked,Other Windows-specific
+E731,EMI,EMI,Other Windows-specific
+E741,ResizeTouchLarger,ResizeTouchLarger,Devices and hardware
+E742,ResizeTouchSmaller,ResizeTouchSmaller,Devices and hardware
+E743,ResizeMouseSmall,ResizeMouseSmall,Devices and hardware
+E744,ResizeMouseMedium,ResizeMouseMedium,Devices and hardware
+E745,ResizeMouseWide,ResizeMouseWide,Devices and hardware
+E746,ResizeMouseTall,ResizeMouseTall,Devices and hardware
+E747,ResizeMouseLarge,ResizeMouseLarge,Devices and hardware
+E74C,OEM,OEM,Other Windows-specific
+E755,RotationLock,RotationLock,Other Windows-specific
+E759,SIPMove,SIPMove,Handwriting and text editing panel
+E75A,SIPUndock,SIPUndock,Handwriting and text editing panel
+E75B,SIPRedock,SIPRedock,Handwriting and text editing panel
+E75D,UnderscoreSpace,UnderscoreSpace,Other Windows-specific
+E75E,GripperTool,GripperTool,Other Windows-specific
+E773,SearchAndApps,SearchAndApps,Other Windows-specific
+E7A5,DataSenseBar,DataSenseBar,"Signal, network and SIM"
+E7B5,SetlockScreen,SetlockScreen,Other Windows-specific
+E7DE,LangJPN,LangJPN,Other Windows-specific
+E7EA,ResizeTouchNarrower,ResizeTouchNarrower,Devices and hardware
+E7EB,ResizeTouchShorter,ResizeTouchShorter,Devices and hardware
+E7F3,SettingsDisplaySound,SettingsDisplaySound,Devices and hardware
+E802,StreetsideSplitMinimize,StreetsideSplitMinimize,Other Windows-specific
+E803,StreetsideSplitExpand,StreetsideSplitExpand,Other Windows-specific
+E809,TiltUp,TiltUp,Other Windows-specific
+E80A,TiltDown,TiltDown,Other Windows-specific
+E80B,CallControl,CallControl,Phone and dialer
+E812,MapCompassTop,MapCompassTop,Other Windows-specific
+E813,MapCompassBottom,MapCompassBottom,Other Windows-specific
+E829,InkingToolFill2,InkingToolFill2,Handwriting and text editing panel
+E82A,HighlightFill2,HighlightFill2,Other Windows-specific
+E82C,EraseToolFill2,EraseToolFill2,Other Windows-specific
+E835,ProvisioningPackage,ProvisioningPackage,Other Windows-specific
+E836,AddRemoteDevice,AddRemoteDevice,Devices and hardware
+E83A,ShareBroadband,ShareBroadband,Other Windows-specific
+E83B,DirectAccess,DirectAccess,Other Windows-specific
+E83C,DialUp,DialUp,Phone and dialer
+E843,PeriodKey,PeriodKey,IME and keyboard keys
+E844,PuncKey,PuncKey,IME and keyboard keys
+E845,RevToggleKey,RevToggleKey,IME and keyboard keys
+E846,RightArrowKeyTime1,RightArrowKeyTime1,IME and keyboard keys
+E847,RightArrowKeyTime2,RightArrowKeyTime2,IME and keyboard keys
+E84C,PuncKey0,PuncKey0,IME and keyboard keys
+E84D,PuncKeyLeftBottom,PuncKeyLeftBottom,IME and keyboard keys
+E84E,RightArrowKeyTime3,RightArrowKeyTime3,IME and keyboard keys
+E84F,RightArrowKeyTime4,RightArrowKeyTime4,IME and keyboard keys
+E875,MobSIMLock,MobSIMLock,"Signal, network and SIM"
+E876,MobSIMMissing,MobSIMMissing,"Signal, network and SIM"
+E878,RoamingInternational,RoamingInternational,"Signal, network and SIM"
+E879,RoamingDomestic,RoamingDomestic,"Signal, network and SIM"
+E87A,CallForwardInternational,CallForwardInternational,Phone and dialer
+E87B,CallForwardRoaming,CallForwardRoaming,"Signal, network and SIM"
+E87C,JpnRomanji,JpnRomanji,Handwriting and text editing panel
+E87D,JpnRomanjiLock,JpnRomanjiLock,Handwriting and text editing panel
+E87E,JpnRomanjiShift,JpnRomanjiShift,Handwriting and text editing panel
+E87F,JpnRomanjiShiftLock,JpnRomanjiShiftLock,Handwriting and text editing panel
+E880,StatusDataTransfer,StatusDataTransfer,"Signal, network and SIM"
+E881,StatusDataTransferVPN,StatusDataTransferVPN,"Signal, network and SIM"
+E882,StatusDualSIM2,StatusDualSIM2,"Signal, network and SIM"
+E883,StatusDualSIM2VPN,StatusDualSIM2VPN,"Signal, network and SIM"
+E884,StatusDualSIM1,StatusDualSIM1,"Signal, network and SIM"
+E885,StatusDualSIM1VPN,StatusDualSIM1VPN,"Signal, network and SIM"
+E886,StatusSGLTE,StatusSGLTE,Status overlays and badges
+E887,StatusSGLTECell,StatusSGLTECell,Status overlays and badges
+E888,StatusSGLTEDataVPN,StatusSGLTEDataVPN,"Signal, network and SIM"
+E88B,LanguageKor,LanguageKor,IME and keyboard keys
+E88C,LanguageCht,LanguageCht,IME and keyboard keys
+E88D,LanguageChs,LanguageChs,IME and keyboard keys
+E8BC,ShowResults,ShowResults,Other Windows-specific
+E911,DullSound,DullSound,Other Windows-specific
+E931,ChromeAnnotate,ChromeAnnotate,Other Windows-specific
+E933,IBeam,IBeam,Handwriting and text editing panel
+E934,IBeamOutline,IBeamOutline,Handwriting and text editing panel
+E935,FlickDown,FlickDown,Handwriting and text editing panel
+E936,FlickUp,FlickUp,Handwriting and text editing panel
+E937,FlickLeft,FlickLeft,Handwriting and text editing panel
+E938,FlickRight,FlickRight,Handwriting and text editing panel
+E94A,CalculatorDivide,CalculatorDivide,Calculator
+E94D,CalculatorNegate,CalculatorNegate,Calculator
+E94E,CalculatorEqualTo,CalculatorEqualTo,Calculator
+E951,DMC,DMC,Other Windows-specific
+E953,MultimediaDMS,MultimediaDMS,Other Windows-specific
+E954,MultimediaDVR,MultimediaDVR,Other Windows-specific
+E955,MultimediaPMP,MultimediaPMP,Other Windows-specific
+E95A,Communications,Communications,Other Windows-specific
+E96A,StorageTape,StorageTape,Other Windows-specific
+E978,PresenceChicklet,PresenceChicklet,Other Windows-specific
+E979,PresenceChickletVideo,PresenceChickletVideo,Media and playback
+E97B,SetTile,SetTile,Other Windows-specific
+E97C,Type,Type,Other Windows-specific
+E97D,Korean,Korean,IME and keyboard keys
+E97E,HalfAlpha,HalfAlpha,Handwriting and text editing panel
+E97F,FullAlpha,FullAlpha,Handwriting and text editing panel
+E980,Key12On,Key12On,IME and keyboard keys
+E981,ChineseChangjie,ChineseChangjie,IME and keyboard keys
+E982,QWERTYOn,QWERTYOn,Handwriting and text editing panel
+E983,QWERTYOff,QWERTYOff,Handwriting and text editing panel
+E984,ChineseQuick,ChineseQuick,IME and keyboard keys
+E985,Japanese,Japanese,IME and keyboard keys
+E986,FullHiragana,FullHiragana,IME and keyboard keys
+E987,FullKatakana,FullKatakana,IME and keyboard keys
+E988,HalfKatakana,HalfKatakana,IME and keyboard keys
+E989,ChineseBoPoMoFo,ChineseBoPoMoFo,IME and keyboard keys
+E98A,ChinesePinyin,ChinesePinyin,IME and keyboard keys
+E98F,ConstructionCone,ConstructionCone,Other Windows-specific
+E998,WifiAttentionOverlay,WifiAttentionOverlay,"Signal, network and SIM"
+E9A1,TapAndSend,TapAndSend,Other Windows-specific
+E9AD,CommaKey,CommaKey,IME and keyboard keys
+E9AE,DashKey,DashKey,IME and keyboard keys
+E9AF,DullSoundKey,DullSoundKey,IME and keyboard keys
+E9B0,HalfDullSound,HalfDullSound,Other Windows-specific
+E9B3,PuncKeyRightBottom,PuncKeyRightBottom,IME and keyboard keys
+E9B4,PuncKey1,PuncKey1,IME and keyboard keys
+E9B5,PuncKey2,PuncKey2,IME and keyboard keys
+E9B6,PuncKey3,PuncKey3,IME and keyboard keys
+E9B7,PuncKey4,PuncKey4,IME and keyboard keys
+E9B8,PuncKey5,PuncKey5,IME and keyboard keys
+E9B9,PuncKey6,PuncKey6,IME and keyboard keys
+E9BA,PuncKey9,PuncKey9,IME and keyboard keys
+E9BB,PuncKey7,PuncKey7,IME and keyboard keys
+E9BC,PuncKey8,PuncKey8,IME and keyboard keys
+EA0D,MixedMediaBadge,MixedMediaBadge,Status overlays and badges
+EA21,ActionCenterAsterisk,ActionCenterAsterisk,Window snapping and task view
+EA43,CallForwardInternationalMirrored,CallForwardInternationalMirrored,Phone and dialer
+EA44,CallForwardRoamingMirrored,CallForwardRoamingMirrored,"Signal, network and SIM"
+EA5F,ResizeMouseMediumMirrored,ResizeMouseMediumMirrored,Devices and hardware
+EA60,ResizeMouseSmallMirrored,ResizeMouseSmallMirrored,Devices and hardware
+EA61,ResizeMouseTallMirrored,ResizeMouseTallMirrored,Devices and hardware
+EA62,ResizeTouchNarrowerMirrored,ResizeTouchNarrowerMirrored,Devices and hardware
+EA65,ShowResultsMirrored,ShowResultsMirrored,Other Windows-specific
+EA79,SlowMotionOn,SlowMotionOn,Other Windows-specific
+EAA1,SignalBarsAni1,,"Signal, network and SIM"
+EAA2,SignalBarsAni2,,"Signal, network and SIM"
+EAA3,SignalBarsAni3,,"Signal, network and SIM"
+EAA4,EthernetAni1,,"Signal, network and SIM"
+EAA5,WifiAni1,,"Signal, network and SIM"
+EAA8,WifiAni2,,"Signal, network and SIM"
+EAAE,SurfaceTypecover,,Devices and hardware
+EABB,CellFlowVertical,,Other Windows-specific
+EAC7,DesktopLeafTwo,,Other Windows-specific
+EAD4,Emojiplay,,Other Windows-specific
+EAD5,EmojiBrush,,Other Windows-specific
+EAD7,EyeTrackingText,,Other Windows-specific
+EAD8,LiveCaptionsSparkle,,Sparkle and AI features
+EB17,MobBatteryUnknownCharging,,IME and keyboard keys
+EB19,ClicktoDoOff,,Sparkle and AI features
+EB1A,BatteryUnknownCharging,,IME and keyboard keys
+EB33,StatusSquareOuter,,Status overlays and badges
+EB34,StatusSquarePause,,Status overlays and badges
+EB57,StatusConnecting1,StatusConnecting1,Status overlays and badges
+EB58,StatusConnecting2,StatusConnecting2,Status overlays and badges
+EB67,NUIIris,NUIIris,Devices and hardware
+EB78,SummarizeSparkle,,Sparkle and AI features
+EB82,NUIFPStartSlideHand,NUIFPStartSlideHand,Devices and hardware
+EB83,NUIFPStartSlideAction,NUIFPStartSlideAction,Devices and hardware
+EB84,NUIFPContinueSlideHand,NUIFPContinueSlideHand,Devices and hardware
+EB85,NUIFPContinueSlideAction,NUIFPContinueSlideAction,Devices and hardware
+EB86,NUIFPRollRightHand,NUIFPRollRightHand,Devices and hardware
+EB87,NUIFPRollRightHandAction,NUIFPRollRightHandAction,Devices and hardware
+EB88,NUIFPRollLeftHand,NUIFPRollLeftHand,Devices and hardware
+EB89,NUIFPRollLeftAction,NUIFPRollLeftAction,Devices and hardware
+EB8A,NUIFPPressHand,NUIFPPressHand,Devices and hardware
+EB8B,NUIFPPressAction,NUIFPPressAction,Devices and hardware
+EB8C,NUIFPPressRepeatHand,NUIFPPressRepeatHand,Devices and hardware
+EB8D,NUIFPPressRepeatAction,NUIFPPressRepeatAction,Devices and hardware
+EB91,TaskViewExpanded,TaskViewExpanded,Window snapping and task view
+EBC3,DictionaryCloud,DictionaryCloud,Other Windows-specific
+EBC4,ResetDrive,ResetDrive,Other Windows-specific
+EBC5,VolumeBars,VolumeBars,"Signal, network and SIM"
+EBC8,SystemInPrivate,,Other Windows-specific
+EBC9,SystemInPrivateFilled,,Other Windows-specific
+EBD2,AdjustHologram,AdjustHologram,Other Windows-specific
+EBD4,MobWifiCallBars,WifiCallBars,"Signal, network and SIM"
+EBD5,MobWifiCall0,WifiCall0,"Signal, network and SIM"
+EBD6,MobWifiCall1,WifiCall1,"Signal, network and SIM"
+EBD7,MobWifiCall2,WifiCall2,"Signal, network and SIM"
+EBD8,MobWifiCall3,WifiCall3,"Signal, network and SIM"
+EBD9,MobWifiCall4,WifiCall4,"Signal, network and SIM"
+EBDB,LockFeedback,LockFeedback,Other Windows-specific
+EBDE,DeviceDiscovery,DeviceDiscovery,Devices and hardware
+EBE7,RightArrowKeyTime0,RightArrowKeyTime0,IME and keyboard keys
+EBFD,StatusCircleLeft,StatusCircleLeft,Status overlays and badges
+EBFE,StatusTriangleLeft,StatusTriangleLeft,Status overlays and badges
+EBFF,StatusErrorLeft,StatusErrorLeft,Status overlays and badges
+EC00,StatusWarningLeft,StatusWarningLeft,Status overlays and badges
+EC11,ToggleFilled,ToggleFilled,Other Windows-specific
+EC12,ToggleBorder,ToggleBorder,Other Windows-specific
+EC13,SliderThumb,SliderThumb,Other Windows-specific
+EC14,ToggleThumb,ToggleThumb,Other Windows-specific
+EC19,PLAP,PLAP,Other Windows-specific
+EC1E,SignalRoaming,SignalRoaming,"Signal, network and SIM"
+EC24,InsiderHubApp,InsiderHubApp,Other Windows-specific
+EC45,LanguageJpn,LanguageJpn,IME and keyboard keys
+EC48,SpeedOff,SpeedOff,Other Windows-specific
+EC52,LeftArrowKeyTime0,LeftArrowKeyTime0,IME and keyboard keys
+EC57,PlaybackRate1x,PlaybackRate1x,Media and playback
+EC58,PlaybackRateOther,PlaybackRateOther,Media and playback
+EC59,CashDrawer,CashDrawer,Other Windows-specific
+EC5C,MagStripeReader,MagStripeReader,Other Windows-specific
+EC64,CompanionApp,CompanionApp,Other Windows-specific
+EC6C,Favicon2,Favicon2,Other Windows-specific
+EC6D,SwipeRevealArt,SwipeRevealArt,Other Windows-specific
+EC72,MicClipping,MicClipping,Other Windows-specific
+EC74,TabletSelected,TabletSelected,Other Windows-specific
+EC75,MobileSelected,MobileSelected,Other Windows-specific
+EC76,LaptopSelected,LaptopSelected,Other Windows-specific
+EC77,TVMonitorSelected,TVMonitorSelected,Devices and hardware
+EC80,BodyCam,BodyCam,Other Windows-specific
+EC83,UpdateStatusDot2,,Status overlays and badges
+ECA7,PartyLeader,PartyLeader,Other Windows-specific
+ECB9,BandBattery0,BandBattery0,Battery and charging
+ECBA,BandBattery1,BandBattery1,Battery and charging
+ECBB,BandBattery2,BandBattery2,Battery and charging
+ECBC,BandBattery3,BandBattery3,Battery and charging
+ECBD,BandBattery4,BandBattery4,Battery and charging
+ECBE,BandBattery5,BandBattery5,Battery and charging
+ECBF,BandBattery6,BandBattery6,Battery and charging
+ECC4,AddSurfaceHub,AddSurfaceHub,Devices and hardware
+ECC5,DevUpdate,DevUpdate,Other Windows-specific
+ECCC,RadioBullet2,RadioBullet2,Other Windows-specific
+ECCD,ExploreContent,ExploreContent,Other Windows-specific
+ECE7,ScrollMode,ScrollMode,Other Windows-specific
+ECE8,ZoomMode,ZoomMode,Other Windows-specific
+ECE9,PanMode,PanMode,Other Windows-specific
+ECF6,ClearClipboard,,Other Windows-specific
+ED1F,SubtitlesAudio,SubtitlesAudio,Media and playback
+ED2A,MobeSIM,MobeSIM,"Signal, network and SIM"
+ED2B,MobeSIMNoProfile,MobeSIMNoProfile,"Signal, network and SIM"
+ED2C,MobeSIMLocked,MobeSIMLocked,"Signal, network and SIM"
+ED2D,MobeSIMBusy,MobeSIMBusy,"Signal, network and SIM"
+ED2E,SignalError,SignalError,"Signal, network and SIM"
+ED2F,StreamingEnterprise,StreamingEnterprise,Other Windows-specific
+ED47,MultimediaDMP,MultimediaDMP,Other Windows-specific
+ED59,EmojiTabTextSmiles,EmojiTabTextSmiles,Other Windows-specific
+ED5B,EmojiSwatch,EmojiSwatch,Other Windows-specific
+ED5C,ConnectApp,ConnectApp,Other Windows-specific
+ED5D,CompanionDeviceFramework,CompanionDeviceFramework,Devices and hardware
+ED65,InkingCaret,InkingCaret,Handwriting and text editing panel
+ED66,InkingColorOutline,InkingColorOutline,Handwriting and text editing panel
+ED67,InkingColorFill,InkingColorFill,Handwriting and text editing panel
+ED6D,Snapbottom,,Window snapping and task view
+ED6E,Snaptop,,Window snapping and task view
+ED6F,Snaptopright,,Window snapping and task view
+ED70,Snaptopleft,,Window snapping and task view
+ED71,Snapleft,,Window snapping and task view
+ED72,Snapright,,Window snapping and task view
+ED73,Snapbottomright,,Window snapping and task view
+ED74,Snapbottomleft,,Window snapping and task view
+EDA8,BrushSize,BrushSize,Other Windows-specific
+EDA9,NarratorForward,NarratorForward,Media and playback
+EDAA,NarratorForwardMirrored,NarratorForwardMirrored,Media and playback
+EDC6,PenWorkspace,PenWorkspace,Devices and hardware
+EDE3,ButtonMenu,ButtonMenu,Other Windows-specific
+EDE5,PinyinIMELogo,PinyinIMELogo,IME and keyboard keys
+EE3F,LockscreenDesktop,LockscreenDesktop,Window snapping and task view
+EE40,TaskViewSettings,TaskViewSettings,Window snapping and task view
+EE41,FullHiraganaPrivateMode,,IME and keyboard keys
+EE42,FullKatakanaPrivateMode,,IME and keyboard keys
+EE43,HalfAlphaPrivateMode,,Handwriting and text editing panel
+EE44,HalfKatakanaPrivateMode,,IME and keyboard keys
+EE45,FullAlphaPrivateMode,,Handwriting and text editing panel
+EE4E,Snap3Left,,Window snapping and task view
+EE4F,Snap4,,Window snapping and task view
+EE50,Taskview2,,Window snapping and task view
+EE56,PenPalette,PenPalette,Devices and hardware
+EE64,TaskbarPhone,TaskbarPhone,Phone and dialer
+EE65,LockScreenGlance,LockScreenGlance,Window snapping and task view
+EE77,WifiEthernet,WifiEthernet,"Signal, network and SIM"
+EE79,ActionCenterQuiet,ActionCenterQuiet,Window snapping and task view
+EE7A,ActionCenterQuietNotification,ActionCenterQuietNotification,Window snapping and task view
+EE94,Wheel,Wheel,Other Windows-specific
+EEA3,VirtualMachineGroup,VirtualMachineGroup,Other Windows-specific
+EECA,ButtonView2,ButtonView2,Other Windows-specific
+EF15,PenWorkspaceMirrored,PenWorkspaceMirrored,Devices and hardware
+EF16,PenPaletteMirrored,PenPaletteMirrored,Devices and hardware
+EF1F,BackgroundToggle,BackgroundToggle,Other Windows-specific
+EF31,TrafficLight,TrafficLight,Other Windows-specific
+EF3D,LineDisplay,LineDisplay,Devices and hardware
+EF40,ChipCardCreditCardReader,ChipCardCreditCardReader,Other Windows-specific
+EF58,PlayerSettings,PlayerSettings,Media and playback
+EF91,PauseDurationVoice,,Media and playback
+EFFF,CRMScheduleReports,,Other Windows-specific
+F035,WidgetGear,,Other Windows-specific
+F06C,PortraitLight,,Other Windows-specific
+F080,DefaultAPN,DefaultAPN,Other Windows-specific
+F081,UserAPN,UserAPN,Other Windows-specific
+F085,DoublePinyin,DoublePinyin,IME and keyboard keys
+F093,ButtonA,ButtonA,Controller buttons
+F094,ButtonB,ButtonB,Controller buttons
+F095,ButtonY,ButtonY,Controller buttons
+F096,ButtonX,ButtonX,Controller buttons
+F0B2,QuarentinedItems,QuarentinedItems,Other Windows-specific
+F0B3,QuarentinedItemsMirrored,QuarentinedItemsMirrored,Other Windows-specific
+F0B6,StatusCircle7,StatusCircle7,Status overlays and badges
+F0B7,StatusCheckmark7,StatusCheckmark7,Status overlays and badges
+F0B8,StatusErrorCircle7,StatusErrorCircle7,Status overlays and badges
+F0CA,QuarterStarLeft,QuarterStarLeft,Partial stars and rating
+F0CB,QuarterStarRight,QuarterStarRight,Partial stars and rating
+F0CC,ThreeQuarterStarLeft,ThreeQuarterStarLeft,Partial stars and rating
+F0CD,ThreeQuarterStarRight,ThreeQuarterStarRight,Partial stars and rating
+F0CE,QuietHoursBadge12,QuietHoursBadge12,Status overlays and badges
+F0E5,OutlineQuarterStarLeft,OutlineQuarterStarLeft,Partial stars and rating
+F0E6,OutlineQuarterStarRight,OutlineQuarterStarRight,Partial stars and rating
+F0E9,OutlineThreeQuarterStarLeft,OutlineThreeQuarterStarLeft,Partial stars and rating
+F0EA,OutlineThreeQuarterStarRight,OutlineThreeQuarterStarRight,Partial stars and rating
+F0EB,SpatialVolume0,SpatialVolume0,Media and playback
+F0EC,SpatialVolume1,SpatialVolume1,Media and playback
+F0ED,SpatialVolume2,SpatialVolume2,Media and playback
+F0EE,SpatialVolume3,SpatialVolume3,Media and playback
+F0EF,ApplicationGuard,ApplicationGuard,Other Windows-specific
+F0F6,ProjectToDeviceSettings,,Devices and hardware
+F0F9,ChromeAnnotateContrast,ChromeAnnotateContrast,Other Windows-specific
+F0FB,DefenderBadge12,DefenderBadge12,Status overlays and badges
+F103,DetachablePC,DetachablePC,Other Windows-specific
+F108,LeftStick,LeftStick,Controller buttons
+F109,RightStick,RightStick,Controller buttons
+F10A,TriggerLeft,TriggerLeft,Controller buttons
+F10B,TriggerRight,TriggerRight,Controller buttons
+F10C,BumperLeft,BumperLeft,Controller buttons
+F10D,BumperRight,BumperRight,Controller buttons
+F10E,Dpad,Dpad,Controller buttons
+F111,ChinesePunctuation,ChinesePunctuation,IME and keyboard keys
+F11B,CtrlSpatialRight,CtrlSpatialRight,Other Windows-specific
+F126,PaginationDotOutline10,PaginationDotOutline10,Other Windows-specific
+F127,PaginationDotSolid10,PaginationDotSolid10,Other Windows-specific
+F12F,StatusExclamationCircle7,StatusExclamationCircle7,Status overlays and badges
+F136,StatusCircleOuter,StatusCircleOuter,Status overlays and badges
+F137,StatusCircleInner,StatusCircleInner,Status overlays and badges
+F138,StatusCircleRing,StatusCircleRing,Status overlays and badges
+F139,StatusTriangleOuter,StatusTriangleOuter,Status overlays and badges
+F13A,StatusTriangleInner,StatusTriangleInner,Status overlays and badges
+F146,Dial1,Dial1,Phone and dialer
+F147,Dial2,Dial2,Phone and dialer
+F148,Dial3,Dial3,Phone and dialer
+F149,Dial4,Dial4,Phone and dialer
+F14A,Dial5,Dial5,Phone and dialer
+F14B,Dial6,Dial6,Phone and dialer
+F14C,Dial7,Dial7,Phone and dialer
+F14D,Dial8,Dial8,Phone and dialer
+F14E,Dial9,Dial9,Phone and dialer
+F14F,Dial10,Dial10,Phone and dialer
+F150,Dial11,Dial11,Phone and dialer
+F151,Dial12,Dial12,Phone and dialer
+F152,Dial13,Dial13,Phone and dialer
+F153,Dial14,Dial14,Phone and dialer
+F154,Dial15,Dial15,Phone and dialer
+F155,Dial16,Dial16,Phone and dialer
+F156,DialShape1,DialShape1,Phone and dialer
+F157,DialShape2,DialShape2,Phone and dialer
+F158,DialShape3,DialShape3,Phone and dialer
+F159,DialShape4,DialShape4,Phone and dialer
+F15F,ClosedCaptionsInternational,,Other Windows-specific
+F161,TollSolid,TollSolid,Other Windows-specific
+F163,TrafficCongestionSolid,TrafficCongestionSolid,Other Windows-specific
+F164,ExploreContentSingle,ExploreContentSingle,Other Windows-specific
+F165,CollapseContent,CollapseContent,Other Windows-specific
+F166,CollapseContentSingle,CollapseContentSingle,Other Windows-specific
+F169,CaretBottomRightSolidCenter8,CaretBottomRightSolidCenter8,Other Windows-specific
+F16A,ProgressRingDots,ProgressRingDots,Status overlays and badges
+F175,StatusPause7,StatusPause7,Status overlays and badges
+F178,StatusDiamondOuter,,Status overlays and badges
+F179,StatusDiamondInner,,Status overlays and badges
+F17F,CharacterAppearance,CharacterAppearance,IME and keyboard keys
+F180,Lexicon,Lexicon,Other Windows-specific
+F191,HeadlessDevice,HeadlessDevice,Devices and hardware
+F193,NetworkSharing,NetworkSharing,"Signal, network and SIM"
+F1B1,PowerButtonUpdate2,,Battery and charging
+F1BA,SquareSparkle,,Sparkle and AI features
+F1BB,TextCursor2,,Handwriting and text editing panel
+F1CB,ChromeSwitch,ChromeSwitch,Other Windows-specific
+F1CC,ChromeSwitchContast,ChromeSwitchContast,Other Windows-specific
+F1D5,RefineSparkle,,Sparkle and AI features
+F1D6,ReformatSparkle,,Sparkle and AI features
+F1D9,StatusCheckmarkLeft,StatusCheckmarkLeft,Status overlays and badges
+F20C,KeyboardLeftAligned,KeyboardLeftAligned,IME and keyboard keys
+F20D,KeyboardRightAligned,KeyboardRightAligned,IME and keyboard keys
+F211,NetworkPhysical,NetworkPhysical,"Signal, network and SIM"
+F240,PhoneSoundOff,,Phone and dialer
+F259,ExploitProtectionSettings,ExploitProtectionSettings,Other Windows-specific
+F260,KeyboardNarrow,KeyboardNarrow,IME and keyboard keys
+F26C,KeyboardUndock,KeyboardUndock,IME and keyboard keys
+F26D,KeyboardLeftDock,KeyboardLeftDock,IME and keyboard keys
+F26E,KeyboardRightDock,KeyboardRightDock,IME and keyboard keys
+F270,Ear,Ear,Other Windows-specific
+F277,ActionFramework,,Other Windows-specific
+F27F,HearingAid,,Other Windows-specific
+F2AE,CubeWithDashedOutline,,Other Windows-specific
+F32A,PassiveAuthentication,PassiveAuthentication,Other Windows-specific
+F386,NetworkConnectedCheckmark,NetworkConnectedCheckmark,"Signal, network and SIM"
+F39B,NFCBadge,,"Signal, network and SIM"
+F3CD,StatusInfoLeft,StatusInfoLeft,Status overlays and badges
+F3E2,NearbySharing,NearbySharing,Other Windows-specific
+F3E7,CtrlSpatialLeft,CtrlSpatialLeft,Other Windows-specific
+F404,InteractiveDashboard,InteractiveDashboard,Other Windows-specific
+F408,FreeFormClipping,FreeFormClipping,Other Windows-specific
+F45E,PenTips,PenTips,Devices and hardware
+F45F,PenTipsMirrored,PenTipsMirrored,Devices and hardware
+F460,HWPJoin,HWPJoin,Handwriting and text editing panel
+F461,HWPInsert,HWPInsert,Handwriting and text editing panel
+F462,HWPStrikeThrough,HWPStrikeThrough,Handwriting and text editing panel
+F463,HWPScratchOut,HWPScratchOut,Handwriting and text editing panel
+F464,HWPSplit,HWPSplit,Handwriting and text editing panel
+F465,HWPNewLine,HWPNewLine,Handwriting and text editing panel
+F466,HWPOverwrite,HWPOverwrite,Handwriting and text editing panel
+F470,PhoneResumeAlert,,Phone and dialer
+F47F,MicLocationCombo,,Other Windows-specific
+F4A5,SpecialEffectSize,SpecialEffectSize,Other Windows-specific
+F4BE,SurfaceHubSelected,SurfaceHubSelected,Devices and hardware
+F4BF,HoloLensSelected,HoloLensSelected,Other Windows-specific
+F539,SpeakerShare,,Devices and hardware
+F572,PrintCustomRange,PrintCustomRange,Printing
+F573,PageMarginPortraitNarrow,PageMarginPortraitNarrow,Printing
+F574,PageMarginPortraitNormal,PageMarginPortraitNormal,Printing
+F575,PageMarginPortraitModerate,PageMarginPortraitModerate,Printing
+F576,PageMarginPortraitWide,PageMarginPortraitWide,Printing
+F577,PageMarginLandscapeNarrow,PageMarginLandscapeNarrow,Printing
+F578,PageMarginLandscapeNormal,PageMarginLandscapeNormal,Printing
+F579,PageMarginLandscapeModerate,PageMarginLandscapeModerate,Printing
+F57A,PageMarginLandscapeWide,PageMarginLandscapeWide,Printing
+F57B,CollateLandscape,CollateLandscape,Printing
+F57C,CollatePortrait,CollatePortrait,Printing
+F57D,CollatePortraitSeparated,CollatePortraitSeparated,Printing
+F57E,DuplexLandscapeOneSided,DuplexLandscapeOneSided,Printing
+F57F,DuplexLandscapeOneSidedMirrored,DuplexLandscapeOneSidedMirrored,Printing
+F580,DuplexLandscapeTwoSidedLongEdge,DuplexLandscapeTwoSidedLongEdge,Printing
+F581,DuplexLandscapeTwoSidedLongEdgeMirrored,DuplexLandscapeTwoSidedLongEdgeMirrored,Printing
+F582,DuplexLandscapeTwoSidedShortEdge,DuplexLandscapeTwoSidedShortEdge,Printing
+F583,DuplexLandscapeTwoSidedShortEdgeMirrored,DuplexLandscapeTwoSidedShortEdgeMirrored,Printing
+F584,DuplexPortraitOneSided,DuplexPortraitOneSided,Printing
+F585,DuplexPortraitOneSidedMirrored,DuplexPortraitOneSidedMirrored,Printing
+F586,DuplexPortraitTwoSidedLongEdge,DuplexPortraitTwoSidedLongEdge,Printing
+F587,DuplexPortraitTwoSidedLongEdgeMirrored,DuplexPortraitTwoSidedLongEdgeMirrored,Printing
+F588,DuplexPortraitTwoSidedShortEdge,DuplexPortraitTwoSidedShortEdge,Printing
+F589,DuplexPortraitTwoSidedShortEdgeMirrored,DuplexPortraitTwoSidedShortEdgeMirrored,Printing
+F58A,PPSOneLandscape,PPSOneLandscape,Printing
+F58B,PPSTwoLandscape,PPSTwoLandscape,Printing
+F58C,PPSTwoPortrait,PPSTwoPortrait,Printing
+F58D,PPSFourLandscape,PPSFourLandscape,Printing
+F58E,PPSFourPortrait,PPSFourPortrait,Printing
+F58F,HolePunchOff,HolePunchOff,Printing
+F590,HolePunchPortraitLeft,HolePunchPortraitLeft,Printing
+F591,HolePunchPortraitRight,HolePunchPortraitRight,Printing
+F592,HolePunchPortraitTop,HolePunchPortraitTop,Printing
+F593,HolePunchPortraitBottom,HolePunchPortraitBottom,Printing
+F594,HolePunchLandscapeLeft,HolePunchLandscapeLeft,Printing
+F595,HolePunchLandscapeRight,HolePunchLandscapeRight,Printing
+F596,HolePunchLandscapeTop,HolePunchLandscapeTop,Printing
+F597,HolePunchLandscapeBottom,HolePunchLandscapeBottom,Printing
+F598,StaplingOff,StaplingOff,Printing
+F599,StaplingPortraitTopLeft,StaplingPortraitTopLeft,Printing
+F59A,StaplingPortraitTopRight,StaplingPortraitTopRight,Printing
+F59B,StaplingPortraitBottomRight,StaplingPortraitBottomRight,Printing
+F59C,StaplingPortraitTwoLeft,StaplingPortraitTwoLeft,Printing
+F59D,StaplingPortraitTwoRight,StaplingPortraitTwoRight,Printing
+F59E,StaplingPortraitTwoTop,StaplingPortraitTwoTop,Printing
+F59F,StaplingPortraitTwoBottom,StaplingPortraitTwoBottom,Printing
+F5A0,StaplingPortraitBookBinding,StaplingPortraitBookBinding,Printing
+F5A1,StaplingLandscapeTopLeft,StaplingLandscapeTopLeft,Printing
+F5A2,StaplingLandscapeTopRight,StaplingLandscapeTopRight,Printing
+F5A3,StaplingLandscapeBottomLeft,StaplingLandscapeBottomLeft,Printing
+F5A4,StaplingLandscapeBottomRight,StaplingLandscapeBottomRight,Printing
+F5A5,StaplingLandscapeTwoLeft,StaplingLandscapeTwoLeft,Printing
+F5A6,StaplingLandscapeTwoRight,StaplingLandscapeTwoRight,Printing
+F5A7,StaplingLandscapeTwoTop,StaplingLandscapeTwoTop,Printing
+F5A8,StaplingLandscapeTwoBottom,StaplingLandscapeTwoBottom,Printing
+F5A9,StaplingLandscapeBookBinding,StaplingLandscapeBookBinding,Printing
+F5AA,StatusDataTransferRoaming,StatusDataTransferRoaming,"Signal, network and SIM"
+F5AB,MobSIMError,MobSIMError,IME and keyboard keys
+F5AC,CollateLandscapeSeparated,CollateLandscapeSeparated,Printing
+F5AD,PPSOnePortrait,PPSOnePortrait,Printing
+F5AE,StaplingPortraitBottomLeft,StaplingPortraitBottomLeft,Printing
+F5CA,POILocationFound,,Other Windows-specific
+F5ED,Set,Set,Other Windows-specific
+F5EE,SetSolid,SetSolid,Other Windows-specific
+F5EF,FuzzyReading,FuzzyReading,Other Windows-specific
+F5FD,VerticalBatteryCharging0,VerticalBatteryCharging0,IME and keyboard keys
+F5FE,VerticalBatteryCharging1,VerticalBatteryCharging1,IME and keyboard keys
+F5FF,VerticalBatteryCharging2,VerticalBatteryCharging2,IME and keyboard keys
+F600,VerticalBatteryCharging3,VerticalBatteryCharging3,IME and keyboard keys
+F601,VerticalBatteryCharging4,VerticalBatteryCharging4,IME and keyboard keys
+F602,VerticalBatteryCharging5,VerticalBatteryCharging5,IME and keyboard keys
+F603,VerticalBatteryCharging6,VerticalBatteryCharging6,IME and keyboard keys
+F604,VerticalBatteryCharging7,VerticalBatteryCharging7,IME and keyboard keys
+F605,VerticalBatteryCharging8,VerticalBatteryCharging8,IME and keyboard keys
+F606,VerticalBatteryCharging9,VerticalBatteryCharging9,IME and keyboard keys
+F607,VerticalBatteryCharging10,VerticalBatteryCharging10,IME and keyboard keys
+F608,VerticalBatteryUnknown,VerticalBatteryUnknown,Battery and charging
+F614,,DoublePortrait,Other Windows-specific
+F615,,DoubleLandscape,Other Windows-specific
+F616,,SinglePortrait,Other Windows-specific
+F617,,SingleLandscape,Other Windows-specific
+F618,SIMError,SIMError,IME and keyboard keys
+F619,SIMMissing,SIMMissing,"Signal, network and SIM"
+F61A,SIMLock,SIMLock,"Signal, network and SIM"
+F61C,eSIMNoProfile,eSIMNoProfile,"Signal, network and SIM"
+F61D,eSIMLocked,eSIMLocked,"Signal, network and SIM"
+F61E,eSIMBusy,eSIMBusy,"Signal, network and SIM"
+F61F,NoiseCancelation,NoiseCancelation,Other Windows-specific
+F620,NoiseCancelationOff,NoiseCancelationOff,Other Windows-specific
+F623,MusicSharing,MusicSharing,Media and playback
+F624,MusicSharingOff,MusicSharingOff,Media and playback
+F657,WifiCallBars,WifiCallBars,"Signal, network and SIM"
+F658,WifiCall0,WifiCall0,"Signal, network and SIM"
+F659,WifiCall1,WifiCall1,"Signal, network and SIM"
+F65A,WifiCall2,WifiCall2,"Signal, network and SIM"
+F65B,WifiCall3,WifiCall3,"Signal, network and SIM"
+F65C,WifiCall4,WifiCall4,"Signal, network and SIM"
+F683,TextSelect,,Other Windows-specific
+F684,TextNavigate,,Other Windows-specific
+F698,PinyinIMELogo2,,IME and keyboard keys
+F69E,CHTLanguageBar,CHTLanguageBar,IME and keyboard keys
+F6A9,ComposeMode,ComposeMode,Other Windows-specific
+F6B8,ExpressiveInputEntry,ExpressiveInputEntry,IME and keyboard keys
+F6BA,EmojiTabMoreSymbols,EmojiTabMoreSymbols,Other Windows-specific
+F714,RTTLogo,RTTLogo,Other Windows-specific
+F716,GoToMessage,GoToMessage,Other Windows-specific
+F71A,ReturnToCall,ReturnToCall,Phone and dialer
+F71E,ProductivityMode,ProductivityMode,Other Windows-specific
+F738,SetHistoryStatus,SetHistoryStatus,Status overlays and badges
+F739,SetHistoryStatus2,SetHistoryStatus2,Status overlays and badges
+F73D,Keyboardsettings20,Keyboardsettings20,IME and keyboard keys
+F785,DeliveryOptimization,DeliveryOptimization,Other Windows-specific
+F7AD,DeleteWord,DeleteWord,Handwriting and text editing panel
+F7AE,DeleteWordFill,DeleteWordFill,Handwriting and text editing panel
+F7B1,InstertWords,InstertWords,Handwriting and text editing panel
+F7B2,InstertWordsFill,InstertWordsFill,Handwriting and text editing panel
+F7B3,JoinWords,JoinWords,Handwriting and text editing panel
+F7B4,JoinWordsFill,JoinWordsFill,Handwriting and text editing panel
+F7B5,OverwriteWords,OverwriteWords,Handwriting and text editing panel
+F7B6,OverwriteWordsFill,OverwriteWordsFill,Handwriting and text editing panel
+F7B7,AddNewLine,AddNewLine,Handwriting and text editing panel
+F7B8,AddNewLineFill,AddNewLineFill,Handwriting and text editing panel
+F7B9,OverwriteWordsKorean,OverwriteWordsKorean,IME and keyboard keys
+F7BA,OverwriteWordsFillKorean,OverwriteWordsFillKorean,IME and keyboard keys
+F7DB,LearningTools,,Other Windows-specific
+F809,StatusSecured,StatusSecured,Status overlays and badges
+F83D,PowerButtonUpdate,PowerButtonUpdate,Battery and charging
+F83F,UpdateStatusDot,UpdateStatusDot,Status overlays and badges
+F87C,SpellingKorean,SpellingKorean,IME and keyboard keys
+F87D,SpellingSerbian,SpellingSerbian,Other Windows-specific
+F87E,SpellingChinese,SpellingChinese,IME and keyboard keys
+F89A,FolderSelect,FolderSelect,Printing
+F8A5,SmartScreen,SmartScreen,Other Windows-specific
+F8A6,ExploitProtection,ExploitProtection,Other Windows-specific
+F8B3,ClickedOutLoudSolidBold,ClickedOutLoudSolidBold,Other Windows-specific
+F8B4,CopilotVoice,,Sparkle and AI features
+F8C0,VPNOverlay,,"Signal, network and SIM"
+F8C1,VPNRoamingOverly,,"Signal, network and SIM"
+F8C2,WifiVPN3,,"Signal, network and SIM"
+F8C3,WifiVPN4,,"Signal, network and SIM"
+F8C4,WifiVPN5,,"Signal, network and SIM"
+F8C5,SignalBarsVPN2,,"Signal, network and SIM"
+F8C6,SignalBarsVPN3,,"Signal, network and SIM"
+F8C7,SignalBarsVPN4,,"Signal, network and SIM"
+F8C8,SignalBarsVPN5,,"Signal, network and SIM"
+F8C9,SignalBarsVPNRoaming3,,"Signal, network and SIM"
+F8CA,SignalBarsVPNRoaming4,,"Signal, network and SIM"
+F8CB,SignalBarsVPNRoaming5,,"Signal, network and SIM"
+F8CC,EthernetVPN,,"Signal, network and SIM"

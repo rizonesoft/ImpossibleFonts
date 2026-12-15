@@ -1,0 +1,64 @@
+Metric check against Lucida Console (advance widths and line spacing only)
+
+Made with source/tools/verify_respace.py STAGE1.ttf FINAL.ttf REF.json, where REF.json is read from your own licensed
+copy of Lucida Console by source/tools/msmetrics.py. The reference numbers themselves are not included.
+
+== Regular ==
+LutetiumMono-Regular.ttf
+  width matches reference: 643
+  WIDTH MISMATCH: 1
+  outline identical: 2553
+  outline moved sideways only: 810
+  outline exceptions: 7
+  unattached marks (no anchor; sit at the end of the advance): 2963
+    of which moved with the right side bearing: 1689
+  mark placements checked: 1051
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs the unspaced build): 0
+  outline exceptions: underscore uni0305 uni0332 uni0333 uni033F underscoredbl uni203E
+   width differs on purpose: U+20AC Euro
+
+== Bold ==
+LutetiumMono-Bold.ttf
+  width matches reference: 643
+  WIDTH MISMATCH: 1
+  outline identical: 2584
+  outline moved sideways only: 717
+  outline exceptions: 8
+  unattached marks (no anchor; sit at the end of the advance): 3530
+    of which moved with the right side bearing: 2314
+  mark placements checked: 484
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs the unspaced build): 0
+  outline exceptions: underscore dcaron uni0305 uni0332 uni0333 uni033F underscoredbl uni203E
+   width differs on purpose: U+20AC Euro
+
+== Oblique ==
+LutetiumMono-Oblique.ttf
+  width matches reference: 643
+  WIDTH MISMATCH: 1
+  outline identical: 2309
+  outline moved sideways only: 714
+  outline exceptions: 8
+  unattached marks (no anchor; sit at the end of the advance): 4014
+    of which moved with the right side bearing: 3745
+  mark placements checked: 0
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs the unspaced build): 0
+  outline exceptions: underscore dcaron uni0305 uni0332 uni0333 uni033F underscoredbl uni203E
+   width differs on purpose: U+20AC Euro
+
+== BoldOblique ==
+LutetiumMono-BoldOblique.ttf
+  width matches reference: 643
+  WIDTH MISMATCH: 1
+  outline identical: 2402
+  outline moved sideways only: 562
+  outline exceptions: 7
+  unattached marks (no anchor; sit at the end of the advance): 4014
+    of which moved with the right side bearing: 3812
+  mark placements checked: 0
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs the unspaced build): 0
+  outline exceptions: underscore uni0305 uni0332 uni0333 uni033F underscoredbl uni203E
+   width differs on purpose: U+20AC Euro

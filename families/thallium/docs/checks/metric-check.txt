@@ -1,0 +1,102 @@
+Metric check against Tahoma (advance widths and line spacing only)
+
+Made with source/tools/verify_respace.py STAGE1.ttf FINAL.ttf REF.json, where REF.json is read from your own licensed
+copy of Tahoma by source/tools/msmetrics.py. The reference numbers themselves are not included.
+
+== Regular ==
+Thallium-Regular.ttf
+  width matches reference: 2978
+  reference characters not in font: 783
+  combining mark kept zero width: 3
+  WIDTH MISMATCH: 8
+  outline identical: 3188
+  outline moved sideways only: 3008
+  outline exceptions: 10
+  unattached marks (no anchor; sit at the end of the advance): 18283
+    of which moved with the right side bearing: 17673
+  mark placements checked: 3895
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs the unspaced build): 1217
+    kerned pairs exact: 1217
+  outline exceptions: uni21C5 filledbox H22073 H18543 H18551 circle uni25CC H18533 invcircle heart
+   width differs on purpose: U+065A uni065A
+   width differs on purpose: U+2028 uni2028
+   width differs on purpose: U+2029 uni2029
+   width differs on purpose: U+2061 uni2061
+   width differs on purpose: U+2062 uni2062
+   width differs on purpose: U+2063 uni2063
+   width differs on purpose: U+2064 uni2064
+   width differs on purpose: U+FFFC uniFFFC
+
+== Bold ==
+Thallium-Bold.ttf
+  width matches reference: 2980
+  reference characters not in font: 783
+  combining mark kept zero width: 1
+  WIDTH MISMATCH: 8
+  outline identical: 3136
+  outline moved sideways only: 3001
+  outline exceptions: 12
+  unattached marks (no anchor; sit at the end of the advance): 18459
+    of which moved with the right side bearing: 17746
+  mark placements checked: 3719
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs the unspaced build): 721
+    kerned pairs exact: 721
+  outline exceptions: uni213B uni21C5 filledbox H22073 uni25A3 H18543 H18551 circle uni25CC H18533 invcircle heart
+   width differs on purpose: U+065A uni065A
+   width differs on purpose: U+2028 uni2028
+   width differs on purpose: U+2029 uni2029
+   width differs on purpose: U+2061 uni2061
+   width differs on purpose: U+2062 uni2062
+   width differs on purpose: U+2063 uni2063
+   width differs on purpose: U+2064 uni2064
+   width differs on purpose: U+FFFC uniFFFC
+
+== Oblique ==
+Thallium-Oblique.ttf
+  width matches reference: 2567
+  reference characters not in font: 1197
+  combining mark kept zero width: 1
+  WIDTH MISMATCH: 7
+  outline identical: 2944
+  outline moved sideways only: 2493
+  outline exceptions: 13
+  unattached marks (no anchor; sit at the end of the advance): 14795
+    of which moved with the right side bearing: 14379
+  mark placements checked: 3713
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs the unspaced build): 473
+    kerned pairs exact: 473
+  outline exceptions: uni2125 uni213B uni21C5 filledbox H22073 uni25A3 H18543 H18551 circle uni25CC H18533 invcircle heart
+   width differs on purpose: U+2028 uni2028
+   width differs on purpose: U+2029 uni2029
+   width differs on purpose: U+2061 uni2061
+   width differs on purpose: U+2062 uni2062
+   width differs on purpose: U+2063 uni2063
+   width differs on purpose: U+2064 uni2064
+   width differs on purpose: U+FFFC uniFFFC
+
+== BoldOblique ==
+Thallium-BoldOblique.ttf
+  width matches reference: 2567
+  reference characters not in font: 1197
+  combining mark kept zero width: 1
+  WIDTH MISMATCH: 7
+  outline identical: 3062
+  outline moved sideways only: 2490
+  outline exceptions: 14
+  unattached marks (no anchor; sit at the end of the advance): 14877
+    of which moved with the right side bearing: 14290
+  mark placements checked: 3631
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs the unspaced build): 788
+    kerned pairs exact: 788
+  outline exceptions: uni2121 uni2125 uni213B uni21C5 filledbox H22073 uni25A3 H18543 H18551 circle uni25CC H18533 invcircle heart
+   width differs on purpose: U+2028 uni2028
+   width differs on purpose: U+2029 uni2029
+   width differs on purpose: U+2061 uni2061
+   width differs on purpose: U+2062 uni2062
+   width differs on purpose: U+2063 uni2063
+   width differs on purpose: U+2064 uni2064
+   width differs on purpose: U+FFFC uniFFFC

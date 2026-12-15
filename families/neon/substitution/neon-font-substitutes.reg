@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+; Neon 1.000: FontSubstitutes entry (15 December 2026).
+; Windows applies a substitute even when the original is installed, so import this only
+; where Segoe UI Emoji is NOT installed (such as Impossible OS). Install Neon first.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Segoe UI Emoji"="Neon"

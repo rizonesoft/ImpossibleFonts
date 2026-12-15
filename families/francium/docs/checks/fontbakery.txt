@@ -1,0 +1,103 @@
+/usr/local/lib/python3.13/dist-packages/fontbakery/fonts_profile.py:103: UserWarning: Failed to load fontbakery.checks.vendorspecific.googlefonts.glyphsets.shape_languages: No module named 'glyphsets'
+  warnings.warn("Failed to load %s: %s" % (import_path, e))
+Start ... running 368 individual check executions.
+ >> opentype/STAT/ital_axis
+    Ensure VFs have 'ital' STAT axis.
+    
+
+    Rationale:                                                                
+                                                                                
+    Check that related Upright and Italic VFs have an 'ital' axis in the STAT   
+    table.                                                                      
+                                                                                
+    Since the STAT table can be used to create new instances, it is important   
+    to ensure that such an 'ital' axis be the last one declared in the STAT     
+    table so that the eventual naming of new instances follows the subfamily    
+    traditional scheme (RIBBI / WWS) where "Italic" is always last.             
+                                                                                
+    The 'ital' axis should also be strictly boolean, only accepting values of   
+    0 (for Uprights) or 1 (for Italics). This usually works as a mechanism for  
+    selecting between two linked variable font files.                           
+                                                                                
+    Also, the axis value name for uprights must be set as elidable.             
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/2934
+               https://github.com/fonttools/fontbakery/issues/3668
+               https://github.com/fonttools/fontbakery/issues/3669
+
+    WARN francium/ttf/Francium-Demi.ttf has STAT table 'ital' axis with   
+         wrong linked value. Expected: 1.0, got 'None' [code:                   
+         wrong-ital-axis-linkedvalue]                                           
+    WARN francium/ttf/Francium-DemiCond.ttf has STAT table 'ital' axis    
+         with wrong linked value. Expected: 1.0, got 'None' [code:              
+         wrong-ital-axis-linkedvalue]                                           
+    WARN francium/ttf/Francium-Heavy.ttf has STAT table 'ital' axis with  
+         wrong linked value. Expected: 1.0, got 'None' [code:                   
+         wrong-ital-axis-linkedvalue]                                           
+    WARN francium/ttf/Francium-Medium.ttf has STAT table 'ital' axis      
+         with wrong linked value. Expected: 1.0, got 'None' [code:              
+         wrong-ital-axis-linkedvalue]                                           
+    WARN francium/ttf/Francium-MediumCond.ttf has STAT table 'ital' axis  
+         with wrong linked value. Expected: 1.0, got 'None' [code:              
+         wrong-ital-axis-linkedvalue]                                           
+
+    Result: WARN
+
+
+Total:
+    ERROR: 0
+    FATAL: 0
+    FAIL: 0
+    WARN: 1
+    INFO: 0
+    SKIP: 148
+    PASS: 219
+
+
+
+    Meaning of check results:
+
+    An ERROR is something wrong with FontBakery itself, possibly a bug.
+    A  FATAL is an extremely severe issue that must be addressed immediately.
+    A  FAIL is a problem with the font that must be fixed.
+    A  WARN is something that you should consider addressing.
+    An INFO result simply prints something useful. Typically stats.
+    A  PASS means the font looks good for the given checking routine.
+And a  SKIP happens when the check does not apply to the given font.
+
+    If you get ERRORs, please help us improve the tool by reporting them at
+    https://github.com/fonttools/fontbakery/issues (but other kinds of bug
+    reports and/or feature requests are also always welcome, of course!)
+
+
+
+
+                           ,@.
+                         ,@.@@,.
+                   ,@@,.@@@.  @.@@@,.
+                 ,@@. @@@.     @@. @@,.
+         ,@@@.@,.@.              @.  @@@@,.@.@@,.
+    ,@@.@.     @@.@@.            @,.    .@’ @’  @@,
+  ,@@. @.          .@@.@@@.  @@’                  @,
+ ,@.  @@.                                          @,
+ @.     @,@@,.     ,                             .@@,
+ @,.       .@,@@,.         .@@,.  ,       .@@,  @, @,
+ @.                             .@. @ @@,.    ,      @
+  @,.@@.     @,.      @@,.      @.           @,.    @’
+   @@||@,.  @’@,.       @@,.  @@ @,.        @’@@,  @’
+      \\@@@@’  @,.      @’@@@@’   @@,.   @@@’ //@@@’
+       |||||||| @@,.  @@’ |||||||  |@@@|@||  ||
+        \\\\\\\  ||@@@||  |||||||  |||||||  //
+         |||||||  ||||||  ||||||   ||||||  ||
+          \\\\\\  ||||||  ||||||  ||||||  //
+           ||||||  |||||  |||||   |||||  ||
+            \\\\\  |||||  |||||  |||||  //
+             |||||  ||||  |||||  ||||  ||
+              \\\\  ||||  ||||  ||||  //
+               ||||||||||||||||||||||||
+
+         No check is failing. Get a cupcake!
+       <<Art by Tony de Marco, July 26, 2018>>
+
+DONE!
+  [] 0%

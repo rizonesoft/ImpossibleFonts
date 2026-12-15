@@ -1,0 +1,12 @@
+Windows Registry Editor Version 5.00
+
+; Francium 1.000: FontSubstitutes entries (15 December 2026).
+; Windows applies a substitute even when the original is installed, so import this only
+; where Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond and Franklin Gothic Demi Cond are NOT installed (such as Impossible OS). Install Francium first.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Franklin Gothic Medium"="Francium Medium"
+"Franklin Gothic Demi"="Francium Demi"
+"Franklin Gothic Heavy"="Francium Heavy"
+"Franklin Gothic Medium Cond"="Francium Medium Cond"
+"Franklin Gothic Demi Cond"="Francium Demi Cond"

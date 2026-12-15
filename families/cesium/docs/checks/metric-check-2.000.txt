@@ -1,0 +1,87 @@
+Cesium-Regular.ttf
+Cesium-Regular.ttf
+  width matches reference: 650
+  kept at their own width (listed below): 2
+  reference characters not in font: 16
+  glyphs drawn after respacing (not compared): 62
+  hinting program changed: 1632
+  outline identical: 1506
+  outline moved sideways only: 183
+  outline exceptions: 27
+  unattached marks (no anchor; sit at the end of the advance): 1942
+    of which moved with the right side bearing: 1105
+  mark placements checked: 635
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1043
+    kerned pairs exact: 1043
+  outline exceptions: .notdef estimated bulletoperator lozenge uni2015 uni2215 approxequal infinity shade ltshade dkshade block spade club integral uni0388 uni0389 uni038A uni038C uni038E uni038F napostrophe careof peseta uni0402 uni0431 uni0452
+   U+017F longs: keeps its own width, 643 units (the reference width would make it run into its neighbours)
+   U+039E Xi: keeps its own width, 1399 units (the reference width would make it run into its neighbours)
+Cesium-Italic.ttf
+Cesium-Italic.ttf
+  width matches reference: 646
+  kept at their own width (listed below): 6
+  reference characters not in font: 16
+  glyphs drawn after respacing (not compared): 62
+  hinting program changed: 1626
+  outline identical: 1508
+  outline moved sideways only: 176
+  outline exceptions: 32
+  unattached marks (no anchor; sit at the end of the advance): 1942
+    of which moved with the right side bearing: 1065
+  mark placements checked: 635
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1037
+    kerned pairs exact: 1037
+  outline exceptions: .notdef estimated bulletoperator lozenge uni2015 uni2215 approxequal infinity shade ltshade dkshade block spade club integral uni0388 uni0389 uni038A uni038C uni038E uni038F napostrophe peseta uni0490 uni0411 uni0402 uni0491 uni0437 uni044A uni0431
+   U+017F longs: keeps its own width, 643 units (the reference width would make it run into its neighbours)
+   U+0390 uni0390: keeps its own width, 680 units (the reference width would make it run into its neighbours)
+   U+039E Xi: keeps its own width, 1399 units (the reference width would make it run into its neighbours)
+   U+03C7 chi: keeps its own width, 1163 units (the reference width would make it run into its neighbours)
+   U+03CA uni03CA: keeps its own width, 680 units (the reference width would make it run into its neighbours)
+   U+2113 litre: keeps its own width, 963 units (the reference width would make it run into its neighbours)
+Cesium-Bold.ttf
+Cesium-Bold.ttf
+  width matches reference: 649
+  kept at their own width (listed below): 3
+  reference characters not in font: 16
+  glyphs drawn after respacing (not compared): 62
+  hinting program changed: 1634
+  outline identical: 1484
+  outline moved sideways only: 202
+  outline exceptions: 30
+  unattached marks (no anchor; sit at the end of the advance): 1957
+    of which moved with the right side bearing: 1096
+  mark placements checked: 620
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1020
+    kerned pairs exact: 1020
+  outline exceptions: .notdef estimated uni2206 bulletoperator openbullet lozenge uni2015 uni2215 approxequal infinity shade ltshade dkshade block H18551 H18543 spade heart club integral uni0386 uni0388 uni0389 uni038A uni038C uni038E uni038F napostrophe careof uni0452
+   U+0390 uni0390: keeps its own width, 850 units (the reference width would make it run into its neighbours)
+   U+03AF uni03AF: keeps its own width, 850 units (the reference width would make it run into its neighbours)
+   U+03CA uni03CA: keeps its own width, 850 units (the reference width would make it run into its neighbours)
+Cesium-BoldItalic.ttf
+Cesium-BoldItalic.ttf
+  width matches reference: 644
+  kept at their own width (listed below): 8
+  reference characters not in font: 16
+  glyphs drawn after respacing (not compared): 62
+  hinting program changed: 1626
+  outline identical: 1509
+  outline moved sideways only: 170
+  outline exceptions: 37
+  unattached marks (no anchor; sit at the end of the advance): 1942
+    of which moved with the right side bearing: 1078
+  mark placements checked: 635
+  MARK PLACEMENT DIFFERS: 0
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 1042
+    kerned pairs exact: 1042
+  outline exceptions: .notdef estimated bulletoperator openbullet lozenge uni2015 uni2215 approxequal infinity shade ltshade dkshade block H18551 H18543 spade heart club integral uni0386 uni0388 uni0389 uni038A uni038C uni038E uni038F napostrophe peseta uni0490 uni0411
+   U+0390 uni0390: keeps its own width, 879 units (the reference width would make it run into its neighbours)
+   U+039E Xi: keeps its own width, 1393 units (the reference width would make it run into its neighbours)
+   U+03A3 Sigma: keeps its own width, 1188 units (the reference width would make it run into its neighbours)
+   U+03AC uni03AC: keeps its own width, 1577 units (the reference width would make it run into its neighbours)
+   U+03AF uni03AF: keeps its own width, 879 units (the reference width would make it run into its neighbours)
+   U+03B1 alpha: keeps its own width, 1577 units (the reference width would make it run into its neighbours)
+   U+03C7 chi: keeps its own width, 1561 units (the reference width would make it run into its neighbours)
+   U+03CA uni03CA: keeps its own width, 879 units (the reference width would make it run into its neighbours)

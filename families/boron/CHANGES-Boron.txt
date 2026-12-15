@@ -1,0 +1,32 @@
+Boron 1.000 (15 December 2026): notice of changes, as the LaTeX Project Public License 1.3c
+(clause 6) asks of a modified version of the Work.
+
+Boron is a MODIFIED VERSION of TeX Gyre Bonum 2.004 by the GUST e-foundry
+(B. Jackowski, J.M. Nowacki and others), which is based on URW Bookman (URW Bookman L). It is not the original
+TeX Gyre Bonum, and the GUST e-foundry does not support or endorse it. As the GUST Font License
+requests, the font names and file names have been changed: none of the names listed in
+MANIFEST-TeX-Gyre-Bonum.txt is used by Boron's fonts.
+
+The unmodified original is included in source/base/ (texgyrebonum-*.otf, with its README,
+MANIFEST and history files) and can also be obtained from the GUST e-foundry
+(https://www.gust.org.pl/projects/e-foundry/tex-gyre) and from CTAN (https://ctan.org/pkg/tex-gyre).
+
+Changes made by Rizonetech / Impossible OS:
+- Converted from CFF (OpenType .otf) to TrueType outlines (.ttf) and scaled from 1000 to 2048 units per em.
+- Advance widths of the characters that Bookman Old Style 2.35 and TeX Gyre Bonum share set to Bookman Old Style's
+  widths, by moving side bearings (outlines unchanged), except a few letters listed in docs/README.md that keep
+  their own width. Kerning re-done so every kerned pair keeps its original ink-to-ink spacing. A few wide
+  symbols (care of, estimated, peseta, numero, infinity and others listed in the build log) were scaled down
+  to fit, and the horizontal bar was shortened.
+- Line spacing (hhea, OS/2 typo and win values) set to Bookman Old Style's.
+- Win ascent and descent in Regular and Bold moved down (same total) so g, j, p, q and y are not cut off in older Windows apps.
+- 108 glyphs added from the font's own parts: Greek letters with tonos and dialytika, kgreenlandic,
+  n-apostrophe, T-bar, superscript and subscript figures and signs, modifier letters, vulgar fractions,
+  care of, double exclamation, two-dot leader, overline, reversed quote, rupee, franc, peseta, horizontal bar,
+  double low line and a few math signs; some code points given their own copy of an existing glyph.
+- 77 glyphs drawn new: the Windows WGL4 box drawing, block, shade, geometric and DOS-era symbol characters.
+- A GDEF table added, filing combining marks as marks and ligatures as ligatures; nested components flattened.
+- .notdef drawn as an empty box.
+- New names (Boron), vendor RZNT, version 1.000, embedding permission set to installable; STAT table added.
+- Hinted with ttfautohint.
+The build scripts in source/ make every change above from the unmodified original; see source/build_tg.py.

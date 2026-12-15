@@ -1,0 +1,5 @@
+Rhodium Web 1.000 against Webdings
+Slots that hold a glyph in Webdings: 223 (including the space)
+Filled in Rhodium Web: 223 (including the space)
+Gaps: 0
+Drawn from: Noto Sans Symbols 2 216, Noto Sans Symbols 3, Noto Emoji 2, Noto Sans Math 1

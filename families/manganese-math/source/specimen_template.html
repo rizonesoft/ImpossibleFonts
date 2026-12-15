@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manganese Math type specimen</title>
+<meta name="claude:search" content="A type specimen for Manganese Math, the Impossible OS math font that stands in for Cambria Math, built on STIX Two Math. Compare STIX Two Math and Manganese Math on real equations, see what changed, which Cambria Math spacing values it now matches, and the math character set with new characters marked.">
+<link rel="stylesheet" href="f/ui-fonts.css">
+<style>
+@font-face{font-family:"Manganese Math";src:url(f/ManganeseMath-Regular.woff2) format("woff2")}
+@font-face{font-family:"STIX Two Math";src:url(f/STIXTwoMath-Regular.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--sky:light-dark(#4fb3e8,#16466b);--on:light-dark(#10223a,#ffffff);--acc:#ff7a1a;--soft:light-dark(#eef5fb,#13243a);--line:light-dark(#d5e3ef,#24384f);--mute:color-mix(in srgb,var(--ink) 65%,var(--bg))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.n,.n math{font-family:"Manganese Math",serif}.b,.b math{font-family:"STIX Two Math",serif}.mf{font-family:"Manganese Math",serif}
+h1,h2{font-family:"Manganese Math",sans-serif;font-weight:700;line-height:1.05;margin:0 0 .35em}
+h1{font-size:clamp(44px,7vw,52px)}h2{font-size:clamp(30px,4vw,40px)}
+h3{font:600 19px/1.3 Outfit,Inter,sans-serif;margin:0 0 .3em}
+.hero{background:var(--sky);color:var(--on)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.tag{font:600 15px Outfit,Inter,sans-serif;margin:0 0 10px}
+.lede{font-size:17px;max-width:60ch;margin:0 0 22px}
+.big{font-family:"Manganese Math",sans-serif;font-size:clamp(60px,10vw,130px);line-height:1;text-align:center;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.facts b{display:block;font:600 26px/1.1 Outfit,Inter,sans-serif}.facts span{font-size:14px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:20px;max-width:1240px;margin:0 auto;padding:12px max(4vw,16px)}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--acc)}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static}}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px}
+.ctl label{display:flex;flex-direction:column;font-size:14px;gap:4px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{width:100%;resize:vertical}
+input[type=range]{padding:0;accent-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline}
+.row small,.ba small{color:var(--mute);font-size:13px}
+.out{overflow-wrap:anywhere;line-height:1.3}
+.imps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+article{background:var(--soft);border-radius:12px;padding:20px}
+article p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.ba>div{padding:8px 0;border-top:1px solid var(--line)}
+.ba .s{font-size:28px;line-height:1.3;overflow-wrap:anywhere}
+.ba .n{color:var(--ink)}.ba .b{color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+.over{position:relative;font-size:clamp(20px,2.6vw,28px);line-height:1.4;max-width:30em}
+.over p{margin:0}.over .b{color:var(--acc)}.over .n{position:absolute;inset:0;color:var(--ink);mix-blend-mode:multiply}
+:root[data-theme=dark] .over .n{mix-blend-mode:screen}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .over .n{mix-blend-mode:screen}}
+.styles .row .out{font-size:clamp(22px,3vw,32px)}
+.sizes .out{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px;margin:10px 0 26px}
+.grid span{font-family:"Manganese Math",sans-serif;font-size:26px;text-align:center;padding:8px 0;border-radius:6px;background:var(--soft);line-height:1.2}
+.grid span.new{background:var(--acc);color:#10223a}
+.key{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--acc);vertical-align:-2px;margin-right:6px}
+footer{background:var(--sky);color:var(--on)}
+footer p{max-width:70ch;margin:0 0 10px}
+math{font-size:1.15em}
+.ba .s{font-size:26px}.ba .s math[display=block]{margin:.2em 0}
+.out math[display=block]{margin:.3em 0;text-align:left}
+table.c{border-collapse:collapse;width:100%;font-size:15px}table.c th,table.c td{border-top:1px solid var(--line);padding:6px 8px;text-align:left}table.c td.y{color:var(--acc);font-weight:600}
+.big math{font-size:.75em}
+#formulas .out{font-size:28px}#formulas .out math[display=block]{text-align:left}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+</style></head><body>
+<header class="band hero"><div class="wrap">
+<div><p class="tag">Impossible OS math font · stands in for Cambria Math</p>
+<h1>Manganese Math</h1><p class="lede">Manganese Math sets equations in Impossible OS. It stands in for Cambria Math, the font Word, PowerPoint and OneNote use for equations. It is STIX Two Math with Cambria Math's script sizes and spacing, reaction arrows that stretch, and the subscript letters STIX left out.</p>
+<div class="facts"><div><b>40 of 56</b><span>MATH spacing values match Cambria Math</span></div><div><b>16</b><span>new characters</span></div><div><b>6</b><span>arrows that now stretch</span></div><div><b>OFL 1.1</b><span>free to use and embed</span></div></div></div>
+<div class="big" aria-hidden="true"><math><msup><mi>e</mi><mrow><mi>i</mi><mi>&#x3C0;</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math></div>
+</div></header>
+<nav><div class="scroll"><a href="#try">Try it</a><a href="#better">What's better</a><a href="#cambria">Cambria Math</a><a href="#formulas">Formulas</a><a href="#chars">Characters</a></div></nav>
+
+<section class="band" id="try"><div class="wrap">
+<h2>STIX Two Math and Manganese Math, side by side</h2>
+<div class="ctl">
+<label>Equation<select id="frm">{{FORMOPTS}}</select></label>
+<label style="flex:1 1 280px">Or type symbols<input id="txt" value="∀ε&gt;0 ∃δ: |x−a|&lt;δ ⇒ |f(x)−f(a)|&lt;ε · H₂O · Xₐ"></label>
+<label>Size <span id="szv">28 px</span><input id="sz" type="range" min="14" max="72" value="28"></label>
+</div>
+<div class="row"><small>STIX Two Math</small><div class="out b" id="ob"></div></div>
+<div class="row"><small>Manganese Math</small><div class="out n" id="on"></div></div>
+<div class="row"><small>STIX Two Math</small><div class="out b" id="tb"></div></div>
+<div class="row"><small>Manganese Math</small><div class="out n" id="tn"></div></div>
+<p class="note">Equations are MathML, drawn by your browser with each font's own math table. Characters a font lacks show in your browser's fallback font.</p>
+</div></section>
+
+<section class="band" id="better" style="background:var(--soft)"><div class="wrap">
+<h2>What's better than STIX Two Math</h2>
+<div class="imps">{{BETTER}}</div>
+</div></section>
+
+<section class="band" id="cambria"><div class="wrap">
+<h2>Spaced like Cambria Math</h2>
+<div class="cols"><div>
+<p>Math layout depends on about 56 spacing values in the font's MATH table: how far a superscript rises, how much room a fraction bar gets, where limits sit. Manganese Math now uses Cambria Math's values for 40 of them, read from the font's published metrics only. Its letters and symbols are still STIX Two Math's own drawings.</p>
+<p>Line spacing also matches Cambria Math (ascent 0.779 em, descent 0.222 em, gap 0.172 em), so a line holding an equation is as tall as it is in Word.</p>
+<p>The 16 values left as they are belong to STIX's drawings: its rule thickness (0.068 em, Cambria uses 0.065) has to match its own minus sign and root bar, and its math axis (0.258 em) is the middle of its own plus and minus. Changing those without redrawing would make fraction bars and minus signs disagree.</p>
+</div><div>
+<table class="c"><thead><tr><th>Value</th><th>STIX</th><th>Manganese</th><th>Cambria</th></tr></thead><tbody>
+<tr><td>Script size</td><td>70%</td><td class="y">73%</td><td>73%</td></tr>
+<tr><td>Script-script size</td><td>55%</td><td class="y">60%</td><td>60%</td></tr>
+<tr><td>Superscript rise</td><td>0.360</td><td class="y">0.366</td><td>0.366</td></tr>
+<tr><td>Display numerator rise</td><td>0.640</td><td class="y">0.757</td><td>0.757</td></tr>
+<tr><td>Denominator drop</td><td>0.585</td><td class="y">0.503</td><td>0.503</td></tr>
+<tr><td>Limit gap</td><td>0.135</td><td class="y">0.065</td><td>0.065</td></tr>
+<tr><td>Root degree height</td><td>55%</td><td class="y">65%</td><td>65%</td></tr>
+<tr><td>Rule thickness</td><td>0.068</td><td>0.068</td><td>0.065</td></tr>
+<tr><td>Math axis</td><td>0.258</td><td>0.258</td><td>0.286</td></tr>
+</tbody></table>
+<p class="note">Values in em. The full list of 56 is in docs/checks/cambria-math-match.txt.</p>
+</div></div>
+</div></section>
+
+<section class="band" id="formulas" style="background:var(--soft)"><div class="wrap">
+<h2>Formulas</h2>
+{{GALLERY}}
+</div></section>
+
+<section class="band" id="chars"><div class="wrap">
+<h2>Math characters</h2>
+<p><span class="key"></span>New in Manganese Math. The rest come from STIX Two Math. Shown are the main math blocks; the font also has full Latin, Greek, Cyrillic and the 1,000 styled math letters (bold, script, fraktur, double-struck).</p>
+<div id="cs"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<h3>Licence and files</h3>
+<p>Manganese Math is a Modified Version of STIX Two Math under the SIL Open Font License 1.1: free to use, embed, share and change. The STIX copyright is kept in the font and in OFL.txt. "STIX" and the reserved name "TM Math" are not used in its names.</p>
+<p>The font (TrueType and WOFF2), docs, build scripts and the substitution rule are in the Impossible OS font folder under Manganese Math, with everything bundled in ManganeseMath-1.000.zip.</p>
+</div></footer>
+
+<script>
+{
+const F={{FORMULAS}};
+const D={{DATA}};
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const frm=document.getElementById('frm'),txt=document.getElementById('txt'),sz=document.getElementById('sz'),szv=document.getElementById('szv');
+const ob=document.getElementById('ob'),on=document.getElementById('on'),tb=document.getElementById('tb'),tn=document.getElementById('tn');
+function show(){for(const o of [ob,on]){o.innerHTML=F[+frm.value];o.style.fontSize=sz.value+'px'}for(const o of [tb,tn]){o.textContent=txt.value;o.style.fontSize=sz.value+'px'}szv.textContent=sz.value+' px'}
+for(const x of [frm,txt,sz])x.addEventListener('input',show);
+show();
+const hex=c=>'U+'+c.toString(16).toUpperCase().padStart(4,'0');
+document.getElementById('cs').innerHTML=D.groups.map(([t,cs])=>{const n=cs.filter(x=>x[1]).length;return `<h3>${esc(t)} <small style="font-weight:400">${cs.length} characters${n?', '+n+' new':''}</small></h3><div class="grid">${cs.map(([c,isnew])=>`<span class="${isnew?'new':''}" title="${hex(c)}">${esc(String.fromCodePoint(c))}</span>`).join('')}</div>`}).join('');
+}
+</script>
+</body></html>

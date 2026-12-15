@@ -1,0 +1,37 @@
+code,character,symbol_pua,glyph_name,what_it_is,unicode_look_alike
+0x30,0,U+F030,minimize,Minimize button,U+1F5D5
+0x31,1,U+F031,maximize,Maximize button,U+1F5D6
+0x32,2,U+F032,restore,Restore button,U+1F5D7
+0x33,3,U+F033,arrowleft,Scroll arrow left,U+23F4
+0x34,4,U+F034,arrowright,Scroll arrow right,U+23F5
+0x35,5,U+F035,arrowup,Scroll arrow up,U+23F6
+0x36,6,U+F036,arrowdown,Scroll arrow down / drop-down,U+23F7
+0x37,7,U+F037,arrowdownbar,Down arrow to bar,U+2B73
+0x38,8,U+F038,submenuright,Small right arrow (submenu),U+1F782
+0x39,9,U+F039,smalldown,Small down arrow,U+1F783
+0x57,W,U+F057,window,Window picture,U+1FA9F
+0x61,a,U+F061,checkheavy,Menu check mark,U+2714
+0x62,b,U+F062,check,Check box check mark,U+2713
+0x63,c,U+F063,boxinnertl,"Check box inner frame, top and left",U+1FB7D
+0x64,d,U+F064,boxinnerbr,"Check box inner frame, bottom and right",U+1FB7F
+0x65,e,U+F065,boxoutertl,"Check box outer frame, top and left",U+23BE
+0x66,f,U+F066,boxouterbr,"Check box outer frame, bottom and right",U+23CC
+0x67,g,U+F067,boxface,Check box face,U+2B1B
+0x68,h,U+F068,menubullet,Menu radio bullet,U+2022
+0x69,i,U+F069,radiodot,Radio button dot (selected),U+25CF
+0x6A,j,U+F06A,radioouterTL,"Radio button outer ring, top-left half",U+25DC
+0x6B,k,U+F06B,radioouterBR,"Radio button outer ring, bottom-right half",U+25DE
+0x6C,l,U+F06C,radioinnerTL,"Radio button inner ring, top-left half",U+25DC
+0x6D,m,U+F06D,radioinnerBR,"Radio button inner ring, bottom-right half",U+25DE
+0x6E,n,U+F06E,radioface,Radio button face,U+2B24
+0x6F,o,U+F06F,griplight,"Size grip, light lines",U+1FB9E
+0x70,p,U+F070,gripshadow,"Size grip, shadow lines",U+1FB9E
+0x71,q,U+F071,line,Horizontal line,U+2500
+0x72,r,U+F072,close,Close button,U+1F5D9
+0x73,s,U+F073,help,Help (?) button,U+2753
+0x74,t,U+F074,spinup,Spin button up,U+2BC5
+0x75,u,U+F075,spindown,Spin button down,U+2BC6
+0x76,v,U+F076,arrowupdown,Up-down arrow,U+2B0D
+0x77,w,U+F077,submenuleft,"Small left arrow (submenu, right-to-left)",U+1F780
+0x78,x,U+F078,griplightrtl,"Size grip for right-to-left windows, light lines",U+1FB9F
+0x79,y,U+F079,gripshadowrtl,"Size grip for right-to-left windows, shadow lines",U+1FB9F

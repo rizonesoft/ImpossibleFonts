@@ -1,0 +1,123 @@
+{
+ "4x6": {
+  "ascent": 5,
+  "cp437_glyphs": 256,
+  "all_glyphs": 833,
+  "source": "4x6",
+  "how": "",
+  "transform": null,
+  "hand_drawn": [
+   "U+263A",
+   "U+263B",
+   "U+25D8",
+   "U+25CB",
+   "U+25D9",
+   "U+2642",
+   "U+2640",
+   "U+263C",
+   "U+25BA",
+   "U+25C4",
+   "U+203C",
+   "U+25AC",
+   "U+21A8",
+   "U+25B2",
+   "U+25BC",
+   "U+2302"
+  ],
+  "clipped_from_base": {}
+ },
+ "6x8": {
+  "ascent": 7,
+  "cp437_glyphs": 256,
+  "all_glyphs": 1314,
+  "source": "5x8",
+  "how": "",
+  "transform": "bold",
+  "hand_drawn": [],
+  "clipped_from_base": {}
+ },
+ "8x8": {
+  "ascent": 7,
+  "cp437_glyphs": 256,
+  "all_glyphs": 1314,
+  "source": "5x8",
+  "how": "",
+  "transform": "bold",
+  "hand_drawn": [],
+  "clipped_from_base": {}
+ },
+ "16x8": {
+  "ascent": 7,
+  "cp437_glyphs": 256,
+  "all_glyphs": 1314,
+  "source": "5x8",
+  "how": "each pixel of 8x8 doubled across",
+  "transform": "bold",
+  "hand_drawn": [],
+  "clipped_from_base": {}
+ },
+ "5x12": {
+  "ascent": 10,
+  "cp437_glyphs": 256,
+  "all_glyphs": 1254,
+  "source": "ter-u12n",
+  "how": "",
+  "transform": null,
+  "hand_drawn": [
+   "U+263A",
+   "U+263B",
+   "U+0025"
+  ],
+  "clipped_from_base": {}
+ },
+ "7x12": {
+  "ascent": 10,
+  "cp437_glyphs": 256,
+  "all_glyphs": 1254,
+  "source": "ter-u12n",
+  "how": "",
+  "transform": null,
+  "hand_drawn": [],
+  "clipped_from_base": {}
+ },
+ "8x12": {
+  "ascent": 10,
+  "cp437_glyphs": 256,
+  "all_glyphs": 1254,
+  "source": "ter-u12n",
+  "how": "",
+  "transform": "bold",
+  "hand_drawn": [],
+  "clipped_from_base": {}
+ },
+ "16x12": {
+  "ascent": 10,
+  "cp437_glyphs": 256,
+  "all_glyphs": 1254,
+  "source": "ter-u12n",
+  "how": "each pixel of 8x12 doubled across",
+  "transform": "bold",
+  "hand_drawn": [],
+  "clipped_from_base": {}
+ },
+ "12x16": {
+  "ascent": 12,
+  "cp437_glyphs": 256,
+  "all_glyphs": 1254,
+  "source": "ter-u16n",
+  "how": "",
+  "transform": null,
+  "hand_drawn": [],
+  "clipped_from_base": {}
+ },
+ "10x18": {
+  "ascent": 15,
+  "cp437_glyphs": 256,
+  "all_glyphs": 1254,
+  "source": "ter-u18n",
+  "how": "",
+  "transform": null,
+  "hand_drawn": [],
+  "clipped_from_base": {}
+ }
+}

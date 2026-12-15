@@ -1,0 +1,9 @@
+Argon-Regular: adv diffs 0 [], cmap changed 0, new cps 160, max outline shift 0.00 units, glyphs 3494
+Argon-Medium: adv diffs 0 [], cmap changed 0, new cps 160, max outline shift 0.50 units, glyphs 3494
+Argon-SemiBold: adv diffs 0 [], cmap changed 0, new cps 160, max outline shift 0.50 units, glyphs 3494
+Argon-Bold: adv diffs 0 [], cmap changed 0, new cps 160, max outline shift 0.50 units, glyphs 3494
+Argon-Italic: adv diffs 0 [], cmap changed 0, new cps 160, max outline shift 0.00 units, glyphs 3499
+Argon-MediumItalic: adv diffs 0 [], cmap changed 0, new cps 160, max outline shift 0.50 units, glyphs 3499
+Argon-SemiBoldItalic: adv diffs 0 [], cmap changed 0, new cps 160, max outline shift 0.50 units, glyphs 3499
+Argon-BoldItalic: adv diffs 0 [], cmap changed 0, new cps 160, max outline shift 0.50 units, glyphs 3499
+TOTAL PROBLEMS 0

@@ -1,0 +1,8 @@
+Type these keys with Rhodium Web selected to see every symbol (lines 4 to 6 are the Alt+0161 to Alt+0255 keys):
+
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+abcdefghijklmnopqrstuvwxyz
+0123456789 !"#$%&'()*+,-./:;<=>?@[\]^_`{|}~
+¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿
+ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞß
+àáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ

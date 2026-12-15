@@ -1,0 +1,177 @@
+{
+ "family": "Argon Narrow",
+ "version": "1.000",
+ "styles": {
+  "Regular": {
+   "glyphs": 720,
+   "characters": 695,
+   "gsub_features": [
+    "dnom",
+    "frac",
+    "locl",
+    "numr",
+    "ordn",
+    "sinf",
+    "ss01",
+    "subs",
+    "sups",
+    "zero"
+   ],
+   "hhea": [
+    1916,
+    -434,
+    0
+   ],
+   "typo": [
+    1491,
+    -431,
+    269
+   ],
+   "win": [
+    1888,
+    431
+   ],
+   "use_typo_metrics": false,
+   "italic_angle": 0.0,
+   "arial_narrow_check": {
+    "shared_characters": 656,
+    "width_differences": 0,
+    "arial_narrow_characters_missing": 0,
+    "vertical_metrics": "same",
+    "italic_angle": "same"
+   },
+   "ots_ttf": true,
+   "ots_woff2": true
+  },
+  "Bold": {
+   "glyphs": 720,
+   "characters": 695,
+   "gsub_features": [
+    "dnom",
+    "frac",
+    "locl",
+    "numr",
+    "ordn",
+    "sinf",
+    "ss01",
+    "subs",
+    "sups",
+    "zero"
+   ],
+   "hhea": [
+    1916,
+    -434,
+    0
+   ],
+   "typo": [
+    1491,
+    -431,
+    269
+   ],
+   "win": [
+    1910,
+    431
+   ],
+   "use_typo_metrics": false,
+   "italic_angle": 0.0,
+   "arial_narrow_check": {
+    "shared_characters": 656,
+    "width_differences": 0,
+    "arial_narrow_characters_missing": 0,
+    "vertical_metrics": "same",
+    "italic_angle": "same"
+   },
+   "ots_ttf": true,
+   "ots_woff2": true
+  },
+  "Italic": {
+   "glyphs": 720,
+   "characters": 695,
+   "gsub_features": [
+    "dnom",
+    "frac",
+    "locl",
+    "numr",
+    "ordn",
+    "sinf",
+    "ss01",
+    "subs",
+    "sups",
+    "zero"
+   ],
+   "hhea": [
+    1916,
+    -434,
+    0
+   ],
+   "typo": [
+    1491,
+    -425,
+    275
+   ],
+   "win": [
+    1873,
+    431
+   ],
+   "use_typo_metrics": false,
+   "italic_angle": -12.0,
+   "arial_narrow_check": {
+    "shared_characters": 656,
+    "width_differences": 0,
+    "arial_narrow_characters_missing": 0,
+    "vertical_metrics": "same",
+    "italic_angle": "differs on purpose (-12 vs -9.7)"
+   },
+   "ots_ttf": true,
+   "ots_woff2": true
+  },
+  "BoldItalic": {
+   "glyphs": 720,
+   "characters": 695,
+   "gsub_features": [
+    "dnom",
+    "frac",
+    "locl",
+    "numr",
+    "ordn",
+    "sinf",
+    "ss01",
+    "subs",
+    "sups",
+    "zero"
+   ],
+   "hhea": [
+    1916,
+    -434,
+    0
+   ],
+   "typo": [
+    1491,
+    -431,
+    269
+   ],
+   "win": [
+    1916,
+    434
+   ],
+   "use_typo_metrics": false,
+   "italic_angle": -12.0,
+   "arial_narrow_check": {
+    "shared_characters": 656,
+    "width_differences": 0,
+    "arial_narrow_characters_missing": 0,
+    "vertical_metrics": "same",
+    "italic_angle": "differs on purpose (-12 vs -9.7)"
+   },
+   "ots_ttf": true,
+   "ots_woff2": true
+  }
+ },
+ "fontbakery_remaining_fails": [
+  "vertical_metrics / win_ascent_and_descent / os2_metrics_match_hhea: Arial Narrow's own values, kept for compatibility",
+  "underline_thickness: differs between styles exactly as Arial Narrow does",
+  "tabular_kerning: kerning pairs on figures, inherited from the base",
+  "whitespace_widths (Bold): no-break space 934 vs space 467, Arial Narrow Bold's own widths"
+ ],
+ "notes": "Width and metric checks compared numbers only; no Arial Narrow outlines were read or copied."
+}

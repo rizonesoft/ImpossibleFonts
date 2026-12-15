@@ -1,17 +1,110 @@
-# Fonts
+# Impossible Fonts
 
-A program for Windows and, later, Impossible OS, built on Impossible SDK. Status: started, no release yet.
+The 35 system font families of [Impossible OS](https://github.com/rizonesoft/impossible-os). Each one is built from an open font, improved, and named after a chemical element. Each stands in for a font that Windows programs and documents ask for, so a page keeps its look without a single proprietary file.
 
-## Build
+[See every family live](https://rizonesoft.github.io/ImpossibleFonts/) · [Impossible OS](https://impossibleos.co/) · [Impossible SDK](https://sdk.impossibleos.co/) · [Impossible Brand](https://rizonesoft.github.io/ImpossibleBrand/) · [Roadmap](todo/implementation-plan.md)
 
-Clone Impossible SDK beside this folder at the commit in `sdk.json`, then run this in Windows or WSL:
+> [!NOTE]
+> **Status:** the fonts are ready to use today. Impossible OS does not install them yet: it still ships Selawik and Cascadia Code.
 
+## Why another font collection?
+
+- **Documents keep their line breaks.** 20 families have the advance widths of the font they replace, measured and checked.
+- **One complete set.** Interface, documents, code, maths, symbols, icons, emoji, Chinese, Japanese and Korean.
+- **Open all the way down.** Every family carries its licence and its build scripts.
+- **One pack, one identity.** Impossible OS pins one folder by commit, so a changed byte is noticed.
+
+## Which families are there?
+
+### Interface and system
+
+| Family | Stands in for | Built from | Licence |
+| --- | --- | --- | --- |
+| [Selenium UI](families/selenium-ui/docs/README.md) | Segoe UI | Selawik | OFL-1.1 |
+| [Iodine](families/iodine/docs/README.md) | Segoe Fluent Icons, Segoe MDL2 Assets | Fluent UI System Icons | MIT |
+| [Neon](families/neon/docs/README.md) | Segoe UI Emoji | Noto Color Emoji | OFL-1.1 |
+| [Neodymium](families/neodymium/docs/README.md) | Microsoft YaHei, DengXian, JhengHei, Meiryo and more | Noto Sans CJK | OFL-1.1 |
+| [Molybdenum](families/molybdenum/docs/README.md) | Marlett | None (all new drawings) | OFL-1.1 |
+| [Bismuth](families/bismuth/docs/README.md) | Terminal (bitmap) | Terminus and X11 misc-fixed | OFL-1.1 |
+
+### Text and documents
+
+| Family | Stands in for | Built from | Licence |
+| --- | --- | --- | --- |
+| [Argon](families/argon/docs/README.md) | Arial, Helvetica | Arimo | OFL-1.1 |
+| [Titanium](families/titanium/docs/README.md) | Times New Roman, Times | Tinos | OFL-1.1 |
+| [Cobalt Mono](families/cobalt-mono/docs/README.md) | Courier New, Courier | Cousine | OFL-1.1 |
+| [Tellurium Mono](families/tellurium-mono/docs/README.md) | Terminal fallback, console, default monospace | Cascadia Code | OFL-1.1 |
+| [Carbon](families/carbon/docs/README.md) | Calibri | Carlito | OFL-1.1 |
+| [Calcium](families/calcium/docs/README.md) | Cambria | Caladea | OFL-1.1 |
+| [Germanium](families/germanium/docs/README.md) | Georgia | Gelasio | OFL-1.1 |
+| [Vanadium](families/vanadium/docs/README.md) | Verdana | DejaVu Sans | Bitstream-Vera |
+| [Indium](families/indium/docs/README.md) | Inter (and the default sans-serif) | Inter | OFL-1.1 |
+| [Nickel Mono](families/nickel-mono/docs/README.md) | Consolas | Inconsolata | OFL-1.1 |
+| [Argon Narrow](families/argon-narrow/docs/README.md) | Arial Narrow | Liberation Sans Narrow | GPL-2.0-with-font-exception |
+| [Platinum](families/platinum/docs/README.md) | Palatino Linotype, Palatino, Book Antiqua | TeX Gyre Pagella | LPPL-1.3c |
+| [Gold](families/gold/docs/README.md) | Garamond | EB Garamond | OFL-1.1 |
+| [Cesium](families/cesium/docs/README.md) | Century Gothic | TeX Gyre Adventor | LPPL-1.3c |
+| [Copper](families/copper/docs/README.md) | Comic Sans MS, Comic Sans | Comic Neue | OFL-1.1 |
+| [Thallium](families/thallium/docs/README.md) | Tahoma | DejaVu Sans Condensed | Bitstream-Vera |
+| [Terbium](families/terbium/docs/README.md) | Trebuchet MS | Fira Sans | OFL-1.1 |
+| [Lutetium Mono](families/lutetium-mono/docs/README.md) | Lucida Console | DejaVu Sans Mono | Bitstream-Vera |
+| [Iridium](families/iridium/docs/README.md) | Impact | Anton | OFL-1.1 |
+| [Francium](families/francium/docs/README.md) | Franklin Gothic Medium and more | Libre Franklin | OFL-1.1 |
+| [Barium](families/barium/docs/README.md) | Bahnschrift | Barlow | OFL-1.1 |
+| [Argon Rounded](families/argon-rounded/docs/README.md) | Arial Rounded MT Bold | Argon 1.100 | OFL-1.1 |
+| [Boron](families/boron/docs/README.md) | Bookman Old Style | TeX Gyre Bonum | LPPL-1.3c |
+| [Cerium](families/cerium/docs/README.md) | Century Schoolbook | TeX Gyre Schola | LPPL-1.3c |
+| [Silicon](families/silicon/docs/README.md) | Sitka (Small, Text, Subheading, Heading and more | Source Serif 4 | OFL-1.1 |
+
+### Maths and symbols
+
+| Family | Stands in for | Built from | Licence |
+| --- | --- | --- | --- |
+| [Manganese Math](families/manganese-math/docs/README.md) | Cambria Math | STIX Two Math | OFL-1.1 |
+| [Tungsten Dings](families/tungsten-dings/docs/README.md) | Wingdings, Wingdings 2, Wingdings 3 | Noto Sans Symbols 2 | OFL-1.1 |
+| [Rhodium Web](families/rhodium-web/docs/README.md) | Webdings | Noto Sans Symbols 2 | OFL-1.1 |
+| [Sulfur Symbol](families/sulfur-symbol/docs/README.md) | Symbol | STIX Two Math | OFL-1.1 |
+
+## How do I install them?
+
+| System | What to do |
+| --- | --- |
+| Windows | Select the fonts in `system/`, right-click and choose Install |
+| Linux | Copy them to `~/.local/share/fonts/` and run `fc-cache -f` |
+| Web | Use the WOFF2 files in `families/<family>/fonts/woff2/` |
+
+On Windows a substitution applies even where the original font is installed, so import `substitution/impossible-os-font-substitutes.reg` only on a system without the originals. On Linux, copy `substitution/45-impossible-os-fonts.conf` to `/etc/fonts/conf.d/`.
+
+## How does Impossible OS use this repository?
+
+`system/` holds exactly what belongs in `C:\Impossible\Fonts`: 262 font files (166 MB), their licences, the substitution list and `manifest.json`, which names every face, its hash and the default for each job. Impossible OS imports that folder at a pinned commit. `python3 tools/os_sync.py status` compares the two repositories, and a daily check turns red when the copy in the OS is not what its pin says.
+
+Managing fonts (the catalog, the Fonts folder, the viewer and the Settings page) is part of Impossible OS itself, as it is in Windows.
+
+## What is here?
+
+| Path | Holds |
+| --- | --- |
+| [`families/`](families/) | One folder per family: fonts, build scripts, docs, specimen and licence |
+| [`system/`](system/) | The generated pack that Impossible OS installs; never edited by hand |
+| [`pack/families.json`](pack/families.json) | The catalogue the pack is built from |
+| [`substitution/`](substitution/) | Which family stands in for which font, for Windows and for Linux |
+| [`site/`](site/) | The specimen website |
+| [`docs/`](docs/) | Working rules, and [the collection's own notes](docs/collection/README.md) |
+| [`tools/`](tools/) | `pack.py` builds and checks the pack; `os_sync.py` compares it with the OS |
+
+## How do I change a font?
+
+Change the family's build source, rebuild the font, then rebuild the pack. The checks need Python 3.12 or newer and [uv](https://docs.astral.sh/uv/):
+
+```sh
+uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py build
+uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests
 ```
-python ../SDK/tools/app_build.py .
-```
 
-`engine/` has no window and calls no Windows function. `src/` is the program around it.
+In Claude Code, Codex or Antigravity the `font-family-builder` skill carries the whole method: licences, metrics, names, specimens and checks.
 
-## License
+## Licence
 
-GPL-3.0-only. See [LICENSE](LICENSE).
+Each family keeps its own open licence, listed in [LICENSES.md](LICENSES.md). The tools, documentation and website are GPL-3.0-only, see [LICENSE](LICENSE). Arial, Segoe UI and the other replaced names belong to their owners and are used only to say what each family stands in for.

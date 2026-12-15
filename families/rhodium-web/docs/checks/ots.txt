@@ -1,0 +1,3 @@
+OTS sanitiser (opentype-sanitizer, python -m ots), 2026-12-15
+RhodiumWeb-Regular.ttf: File sanitized successfully!
+RhodiumWeb-Regular.woff2: File sanitized successfully!

@@ -2,4 +2,21 @@
 *.png binary
 *.ico binary
 *.ttf binary
-*.z binary
+*.ttc binary
+*.fon binary
+*.woff2 binary
+
+# Byte for byte as released: a changed line ending would change the pack's identity.
+families/** -text
+site/** -text
+substitution/** -text
+system/** -text
+
+# The agent kits, the generated pack and the specimens are not this project's code.
+scripts/** linguist-vendored
+.agents/** linguist-vendored
+.claude/** linguist-vendored
+.codex/** linguist-vendored
+system/** linguist-generated
+site/** linguist-documentation
+families/** linguist-documentation

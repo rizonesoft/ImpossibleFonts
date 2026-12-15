@@ -1,0 +1,8138 @@
+{
+ "E700": {
+  "segoe": "GlobalNavButton",
+  "mdl2": "GlobalNavigationButton",
+  "glyph": "Navigation.regular",
+  "source": "Navigation20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E701": {
+  "segoe": "Wifi",
+  "mdl2": "Wifi",
+  "glyph": "Wifi1.regular",
+  "source": "Wifi120Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E702": {
+  "segoe": "Bluetooth",
+  "mdl2": "Bluetooth",
+  "glyph": "Bluetooth.regular",
+  "source": "Bluetooth20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E703": {
+  "segoe": "Connect",
+  "mdl2": "Connect",
+  "glyph": "PlugConnected.regular",
+  "source": "PlugConnected20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E704": {
+  "segoe": "InternetSharing",
+  "mdl2": "InternetSharing",
+  "glyph": "Wifi1.regular",
+  "source": "Wifi120Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E705": {
+  "segoe": "VPN",
+  "mdl2": "VPN",
+  "glyph": "ShieldLock.regular",
+  "source": "ShieldLock20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E706": {
+  "segoe": "Brightness",
+  "mdl2": "Brightness",
+  "glyph": "BrightnessHigh.regular",
+  "source": "BrightnessHigh20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E707": {
+  "segoe": "MapPin",
+  "mdl2": "MapPin",
+  "glyph": "Location.regular",
+  "source": "Location20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E708": {
+  "segoe": "QuietHours",
+  "mdl2": "QuietHours",
+  "glyph": "WeatherMoon.regular",
+  "source": "WeatherMoon20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E709": {
+  "segoe": "Airplane",
+  "mdl2": "Airplane",
+  "glyph": "Airplane.regular",
+  "source": "Airplane20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E70A": {
+  "segoe": "Tablet",
+  "mdl2": "Tablet",
+  "glyph": "Tablet.regular",
+  "source": "Tablet20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E70B": {
+  "segoe": "QuickNote",
+  "mdl2": "QuickNote",
+  "glyph": "NoteEdit.regular",
+  "source": "NoteEdit20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E70D": {
+  "segoe": "ChevronDown",
+  "mdl2": "ChevronDown",
+  "glyph": "ChevronDown.regular",
+  "source": "ChevronDown20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E70E": {
+  "segoe": "ChevronUp",
+  "mdl2": "ChevronUp",
+  "glyph": "ChevronUp.regular",
+  "source": "ChevronUp20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E70F": {
+  "segoe": "Edit",
+  "mdl2": "Edit",
+  "glyph": "Edit.regular",
+  "source": "Edit20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E710": {
+  "segoe": "Add",
+  "mdl2": "Add",
+  "glyph": "Add.regular",
+  "source": "Add20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E711": {
+  "segoe": "Cancel",
+  "mdl2": "Cancel",
+  "glyph": "Dismiss.regular",
+  "source": "Dismiss20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E712": {
+  "segoe": "More",
+  "mdl2": "More",
+  "glyph": "MoreHorizontal.regular",
+  "source": "MoreHorizontal20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E713": {
+  "segoe": "Settings",
+  "mdl2": "Setting",
+  "glyph": "Settings.regular",
+  "source": "Settings20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E714": {
+  "segoe": "Video",
+  "mdl2": "Video",
+  "glyph": "Video.regular",
+  "source": "Video20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E715": {
+  "segoe": "Mail",
+  "mdl2": "Mail",
+  "glyph": "Mail.regular",
+  "source": "Mail20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E716": {
+  "segoe": "People",
+  "mdl2": "People",
+  "glyph": "People.regular",
+  "source": "People20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E717": {
+  "segoe": "Phone",
+  "mdl2": "Phone",
+  "glyph": "Call.regular",
+  "source": "Call20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E718": {
+  "segoe": "Pin",
+  "mdl2": "Pin",
+  "glyph": "Pin.regular",
+  "source": "Pin20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E719": {
+  "segoe": "Shop",
+  "mdl2": "Shop",
+  "glyph": "ShoppingBag.regular",
+  "source": "ShoppingBag20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E71A": {
+  "segoe": "Stop",
+  "mdl2": "Stop",
+  "glyph": "Stop.regular",
+  "source": "Stop20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E71B": {
+  "segoe": "Link",
+  "mdl2": "Link",
+  "glyph": "Link.regular",
+  "source": "Link20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E71C": {
+  "segoe": "Filter",
+  "mdl2": "Filter",
+  "glyph": "Filter.regular",
+  "source": "Filter20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E71D": {
+  "segoe": "AllApps",
+  "mdl2": "AllApps",
+  "glyph": "Apps.regular",
+  "source": "Apps20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E71E": {
+  "segoe": "Zoom",
+  "mdl2": "Zoom",
+  "glyph": "ZoomIn.regular",
+  "source": "ZoomIn20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E71F": {
+  "segoe": "ZoomOut",
+  "mdl2": "ZoomOut",
+  "glyph": "ZoomOut.regular",
+  "source": "ZoomOut20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E720": {
+  "segoe": "Microphone",
+  "mdl2": "Microphone",
+  "glyph": "Mic.regular",
+  "source": "Mic20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E721": {
+  "segoe": "Search",
+  "mdl2": "Search",
+  "glyph": "Search.regular",
+  "source": "Search20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E722": {
+  "segoe": "Camera",
+  "mdl2": "Camera",
+  "glyph": "Camera.regular",
+  "source": "Camera20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E723": {
+  "segoe": "Attach",
+  "mdl2": "Attach",
+  "glyph": "Attach.regular",
+  "source": "Attach20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E724": {
+  "segoe": "Send",
+  "mdl2": "Send",
+  "glyph": "Send.regular",
+  "source": "Send20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E725": {
+  "segoe": "SendFill",
+  "mdl2": "SendFill",
+  "glyph": "Send.filled",
+  "source": "Send20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "E726": {
+  "segoe": "WalkSolid",
+  "mdl2": "WalkSolid",
+  "glyph": "PersonWalking.filled",
+  "source": "PersonWalking20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "E727": {
+  "segoe": "InPrivate",
+  "mdl2": "InPrivate",
+  "glyph": "EyeOff.regular",
+  "source": "EyeOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E728": {
+  "segoe": "FavoriteList",
+  "mdl2": "FavoriteList",
+  "glyph": "StarLineHorizontal3.regular",
+  "source": "StarLineHorizontal320Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E729": {
+  "segoe": "PageSolid",
+  "mdl2": "PageSolid",
+  "glyph": "Document.filled",
+  "source": "Document20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "E72A": {
+  "segoe": "Forward",
+  "mdl2": "Forward",
+  "glyph": "ArrowRight.regular",
+  "source": "ArrowRight20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E72B": {
+  "segoe": "Back",
+  "mdl2": "Back",
+  "glyph": "ArrowLeft.regular",
+  "source": "ArrowLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E72C": {
+  "segoe": "Refresh",
+  "mdl2": "Refresh",
+  "glyph": "ArrowClockwise.regular",
+  "source": "ArrowClockwise20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E72D": {
+  "segoe": "Share",
+  "mdl2": "Share",
+  "glyph": "Share.regular",
+  "source": "Share20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E72E": {
+  "segoe": "Lock",
+  "mdl2": "Lock",
+  "glyph": "LockClosed.regular",
+  "source": "LockClosed20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E733": {
+  "segoe": "Blocked",
+  "mdl2": null,
+  "glyph": "Prohibited.regular",
+  "source": "Prohibited20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E734": {
+  "segoe": "FavoriteStar",
+  "mdl2": "FavoriteStar",
+  "glyph": "Star.regular",
+  "source": "Star20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E735": {
+  "segoe": "FavoriteStarFill",
+  "mdl2": "FavoriteStarFill",
+  "glyph": "Star.filled",
+  "source": "Star20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "E736": {
+  "segoe": "ReadingMode",
+  "mdl2": "ReadingMode",
+  "glyph": "ReadingModeMobile.regular",
+  "source": "ReadingModeMobile20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E737": {
+  "segoe": "Favicon",
+  "mdl2": "Favicon",
+  "glyph": "Globe.regular",
+  "source": "Globe20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E738": {
+  "segoe": "Remove",
+  "mdl2": "Remove",
+  "glyph": "Subtract.regular",
+  "source": "Subtract20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E739": {
+  "segoe": "Checkbox",
+  "mdl2": "Checkbox",
+  "glyph": "CheckboxUnchecked.regular",
+  "source": "CheckboxUnchecked20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E73A": {
+  "segoe": "CheckboxComposite",
+  "mdl2": "CheckboxComposite",
+  "glyph": "CheckboxChecked.regular",
+  "source": "CheckboxChecked20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E73B": {
+  "segoe": "CheckboxFill",
+  "mdl2": "CheckboxFill",
+  "glyph": "Square.filled",
+  "source": "Square20Filled",
+  "transform": "",
+  "how": "hand"
+ },
+ "E73C": {
+  "segoe": "CheckboxIndeterminate",
+  "mdl2": "CheckboxIndeterminate",
+  "glyph": "CheckboxIndeterminate.regular",
+  "source": "CheckboxIndeterminate20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E73D": {
+  "segoe": "CheckboxCompositeReversed",
+  "mdl2": "CheckboxCompositeReversed",
+  "glyph": "CheckboxChecked.regular",
+  "source": "CheckboxChecked20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E73E": {
+  "segoe": "CheckMark",
+  "mdl2": "CheckMark",
+  "glyph": "Checkmark.regular",
+  "source": "Checkmark20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E73F": {
+  "segoe": "BackToWindow",
+  "mdl2": "BackToWindow",
+  "glyph": "FullScreenMinimize.regular",
+  "source": "FullScreenMinimize20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E740": {
+  "segoe": "FullScreen",
+  "mdl2": "FullScreen",
+  "glyph": "FullScreenMaximize.regular",
+  "source": "FullScreenMaximize20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E748": {
+  "segoe": "SwitchUser",
+  "mdl2": "SwitchUser",
+  "glyph": "PersonSwap.regular",
+  "source": "PersonSwap20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E749": {
+  "segoe": "Print",
+  "mdl2": "Print",
+  "glyph": "Print.regular",
+  "source": "Print20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E74A": {
+  "segoe": "Up",
+  "mdl2": "Up",
+  "glyph": "ArrowUp.regular",
+  "source": "ArrowUp20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E74B": {
+  "segoe": "Down",
+  "mdl2": "Down",
+  "glyph": "ArrowDown.regular",
+  "source": "ArrowDown20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E74D": {
+  "segoe": "Delete",
+  "mdl2": "Delete",
+  "glyph": "Delete.regular",
+  "source": "Delete20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E74E": {
+  "segoe": "Save",
+  "mdl2": "Save",
+  "glyph": "Save.regular",
+  "source": "Save20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E74F": {
+  "segoe": "Mute",
+  "mdl2": "Mute",
+  "glyph": "SpeakerMute.regular",
+  "source": "SpeakerMute20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E750": {
+  "segoe": "BackSpaceQWERTY",
+  "mdl2": "BackSpaceQWERTY",
+  "glyph": "Backspace.regular",
+  "source": "Backspace20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E751": {
+  "segoe": "ReturnKey",
+  "mdl2": "ReturnKey",
+  "glyph": "ArrowEnterLeft.regular",
+  "source": "ArrowEnterLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E752": {
+  "segoe": "UpArrowShiftKey",
+  "mdl2": "UpArrowShiftKey",
+  "glyph": "KeyboardShift.regular",
+  "source": "KeyboardShift20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E753": {
+  "segoe": "Cloud",
+  "mdl2": "Cloud",
+  "glyph": "Cloud.regular",
+  "source": "Cloud20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E754": {
+  "segoe": "Flashlight",
+  "mdl2": "Flashlight",
+  "glyph": "Flashlight.regular",
+  "source": "Flashlight20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E756": {
+  "segoe": "CommandPrompt",
+  "mdl2": "CommandPrompt",
+  "glyph": "WindowConsole.regular",
+  "source": "WindowConsole20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E75C": {
+  "segoe": "EraseTool",
+  "mdl2": "EraseTool",
+  "glyph": "Eraser.regular",
+  "source": "Eraser20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E75F": {
+  "segoe": "Dialpad",
+  "mdl2": "Dialpad",
+  "glyph": "Dialpad.regular",
+  "source": "Dialpad20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E760": {
+  "segoe": "PageLeft",
+  "mdl2": "PageLeft",
+  "glyph": "ChevronDoubleLeft.regular",
+  "source": "ChevronDoubleLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E761": {
+  "segoe": "PageRight",
+  "mdl2": "PageRight",
+  "glyph": "ChevronDoubleRight.regular",
+  "source": "ChevronDoubleRight20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E762": {
+  "segoe": "MultiSelect",
+  "mdl2": "MultiSelect",
+  "glyph": "MultiselectLtr.regular",
+  "source": "MultiselectLtr20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E763": {
+  "segoe": "KeyboardLeftHanded",
+  "mdl2": "KeyboardLeftHanded",
+  "glyph": "KeyboardLayoutOneHandedLeft.regular",
+  "source": "KeyboardLayoutOneHandedLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E764": {
+  "segoe": "KeyboardRightHanded",
+  "mdl2": "KeyboardRightHanded",
+  "glyph": "KeyboardLayoutOneHandedLeft.regular.rtl",
+  "source": "KeyboardLayoutOneHandedLeft20Regular",
+  "transform": "mirror",
+  "how": "hand"
+ },
+ "E765": {
+  "segoe": "KeyboardClassic",
+  "mdl2": "KeyboardClassic",
+  "glyph": "Keyboard.regular",
+  "source": "Keyboard20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E766": {
+  "segoe": "KeyboardSplit",
+  "mdl2": "KeyboardSplit",
+  "glyph": "KeyboardLayoutSplit.regular",
+  "source": "KeyboardLayoutSplit20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E767": {
+  "segoe": "Volume",
+  "mdl2": "Volume",
+  "glyph": "Speaker2.regular",
+  "source": "Speaker220Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E768": {
+  "segoe": "Play",
+  "mdl2": "Play",
+  "glyph": "Play.regular",
+  "source": "Play20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E769": {
+  "segoe": "Pause",
+  "mdl2": "Pause",
+  "glyph": "Pause.regular",
+  "source": "Pause20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E76B": {
+  "segoe": "ChevronLeft",
+  "mdl2": "ChevronLeft",
+  "glyph": "ChevronLeft.regular",
+  "source": "ChevronLeft20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E76C": {
+  "segoe": "ChevronRight",
+  "mdl2": "ChevronRight",
+  "glyph": "ChevronRight.regular",
+  "source": "ChevronRight20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E76D": {
+  "segoe": "InkingTool",
+  "mdl2": "InkingTool",
+  "glyph": "InkingTool.regular",
+  "source": "InkingTool20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E76E": {
+  "segoe": "Emoji2",
+  "mdl2": "Emoji2",
+  "glyph": "Emoji.regular",
+  "source": "Emoji20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E76F": {
+  "segoe": "GripperBarHorizontal",
+  "mdl2": "GripperBarHorizontal",
+  "glyph": "ReOrderDotsHorizontal.regular",
+  "source": "ReOrderDotsHorizontal20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E770": {
+  "segoe": "System",
+  "mdl2": "System",
+  "glyph": "System.regular",
+  "source": "System20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E771": {
+  "segoe": "Personalize",
+  "mdl2": "Personalize",
+  "glyph": "PaintBrush.regular",
+  "source": "PaintBrush20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E772": {
+  "segoe": "Devices",
+  "mdl2": "Devices",
+  "glyph": "Phone.regular",
+  "source": "Phone20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E774": {
+  "segoe": "Globe",
+  "mdl2": "Globe",
+  "glyph": "Globe.regular",
+  "source": "Globe20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E775": {
+  "segoe": "TimeLanguage",
+  "mdl2": "TimeLanguage",
+  "glyph": "LocalLanguage.regular",
+  "source": "LocalLanguage20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E776": {
+  "segoe": "EaseOfAccess",
+  "mdl2": "EaseOfAccess",
+  "glyph": "Accessibility.regular",
+  "source": "Accessibility20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E777": {
+  "segoe": "UpdateRestore",
+  "mdl2": "UpdateRestore",
+  "glyph": "ArrowRepeatAll.regular",
+  "source": "ArrowRepeatAll20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E778": {
+  "segoe": "HangUp",
+  "mdl2": "HangUp",
+  "glyph": "CallEnd.regular",
+  "source": "CallEnd20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E779": {
+  "segoe": "ContactInfo",
+  "mdl2": "ContactInfo",
+  "glyph": "ContactCard.regular",
+  "source": "ContactCard20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E77A": {
+  "segoe": "Unpin",
+  "mdl2": "Unpin",
+  "glyph": "PinOff.regular",
+  "source": "PinOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E77B": {
+  "segoe": "Contact",
+  "mdl2": "Contact",
+  "glyph": "Person.regular",
+  "source": "Person20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E77C": {
+  "segoe": "Memo",
+  "mdl2": "Memo",
+  "glyph": "Note.regular",
+  "source": "Note20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E77E": {
+  "segoe": "IncomingCall",
+  "mdl2": "IncomingCall",
+  "glyph": "CallInbound.regular",
+  "source": "CallInbound20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E77F": {
+  "segoe": "Paste",
+  "mdl2": "Paste",
+  "glyph": "ClipboardPaste.regular",
+  "source": "ClipboardPaste20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E780": {
+  "segoe": "PhoneBook",
+  "mdl2": "PhoneBook",
+  "glyph": "BookContacts.regular",
+  "source": "BookContacts20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E781": {
+  "segoe": "LEDLight",
+  "mdl2": "LEDLight",
+  "glyph": "Lightbulb.regular",
+  "source": "Lightbulb20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E783": {
+  "segoe": "Error",
+  "mdl2": "Error",
+  "glyph": "ErrorCircle.regular",
+  "source": "ErrorCircle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E784": {
+  "segoe": "GripperBarVertical",
+  "mdl2": "GripperBarVertical",
+  "glyph": "ReOrderDotsVertical.regular",
+  "source": "ReOrderDotsVertical20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E785": {
+  "segoe": "Unlock",
+  "mdl2": "Unlock",
+  "glyph": "LockOpen.regular",
+  "source": "LockOpen20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E786": {
+  "segoe": "Slideshow",
+  "mdl2": "Slideshow",
+  "glyph": "SlideMultiple.regular",
+  "source": "SlideMultiple20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E787": {
+  "segoe": "Calendar",
+  "mdl2": "Calendar",
+  "glyph": "Calendar.regular",
+  "source": "Calendar20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E788": {
+  "segoe": "GripperResize",
+  "mdl2": "GripperResize",
+  "glyph": "ResizeLarge.regular",
+  "source": "ResizeLarge20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E789": {
+  "segoe": "Megaphone",
+  "mdl2": "Megaphone",
+  "glyph": "Megaphone.regular",
+  "source": "Megaphone20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E78A": {
+  "segoe": "Trim",
+  "mdl2": "Trim",
+  "glyph": "Cut.regular",
+  "source": "Cut20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E78B": {
+  "segoe": "NewWindow",
+  "mdl2": "NewWindow",
+  "glyph": "WindowNew.regular",
+  "source": "WindowNew20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E78C": {
+  "segoe": "SaveLocal",
+  "mdl2": "SaveLocal",
+  "glyph": "Save.regular",
+  "source": "Save20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E790": {
+  "segoe": "Color",
+  "mdl2": "Color",
+  "glyph": "Color.regular",
+  "source": "Color20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E791": {
+  "segoe": "DataSense",
+  "mdl2": "DataSense",
+  "glyph": "DataUsage.regular",
+  "source": "DataUsage20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E792": {
+  "segoe": "SaveAs",
+  "mdl2": "SaveAs",
+  "glyph": "SaveEdit.regular",
+  "source": "SaveEdit20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E793": {
+  "segoe": "Light",
+  "mdl2": "Light",
+  "glyph": "Lightbulb.regular",
+  "source": "Lightbulb20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E794": {
+  "segoe": "Effects",
+  "mdl2": null,
+  "glyph": "Sparkle.regular",
+  "source": "Sparkle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E799": {
+  "segoe": "AspectRatio",
+  "mdl2": "AspectRatio",
+  "glyph": "RatioOneToOne.regular",
+  "source": "RatioOneToOne20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7A1": {
+  "segoe": "Contrast",
+  "mdl2": null,
+  "glyph": "DarkTheme.regular",
+  "source": "DarkTheme20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7A6": {
+  "segoe": "Redo",
+  "mdl2": "Redo",
+  "glyph": "ArrowRedo.regular",
+  "source": "ArrowRedo20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7A7": {
+  "segoe": "Undo",
+  "mdl2": "Undo",
+  "glyph": "ArrowUndo.regular",
+  "source": "ArrowUndo20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7A8": {
+  "segoe": "Crop",
+  "mdl2": "Crop",
+  "glyph": "Crop.regular",
+  "source": "Crop20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7AA": {
+  "segoe": "PhotoCollection",
+  "mdl2": null,
+  "glyph": "ImageMultiple.regular",
+  "source": "ImageMultiple20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7AC": {
+  "segoe": "OpenWith",
+  "mdl2": "OpenWith",
+  "glyph": "Open.regular",
+  "source": "Open20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7AD": {
+  "segoe": "Rotate",
+  "mdl2": "Rotate",
+  "glyph": "ArrowRotateClockwise.regular",
+  "source": "ArrowRotateClockwise20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7B3": {
+  "segoe": "RedEye",
+  "mdl2": "RedEye",
+  "glyph": "Eye.regular",
+  "source": "Eye20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7B7": {
+  "segoe": "MapPin2",
+  "mdl2": "MapPin2",
+  "glyph": "Location.regular",
+  "source": "Location20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7B8": {
+  "segoe": "Package",
+  "mdl2": "Package",
+  "glyph": "Box.regular",
+  "source": "Box20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7BA": {
+  "segoe": "Warning",
+  "mdl2": "Warning",
+  "glyph": "Warning.regular",
+  "source": "Warning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7BC": {
+  "segoe": "ReadingList",
+  "mdl2": "ReadingList",
+  "glyph": "ReadingList.regular",
+  "source": "ReadingList20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E7BE": {
+  "segoe": "Education",
+  "mdl2": "Education",
+  "glyph": "HatGraduation.regular",
+  "source": "HatGraduation20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7BF": {
+  "segoe": "ShoppingCart",
+  "mdl2": "ShoppingCart",
+  "glyph": "Cart.regular",
+  "source": "Cart20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7C0": {
+  "segoe": "Train",
+  "mdl2": "Train",
+  "glyph": "VehicleSubway.regular",
+  "source": "VehicleSubway20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7C1": {
+  "segoe": "Flag",
+  "mdl2": "Flag",
+  "glyph": "Flag.regular",
+  "source": "Flag20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7C2": {
+  "segoe": "Move",
+  "mdl2": null,
+  "glyph": "ArrowMove.regular",
+  "source": "ArrowMove20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7C3": {
+  "segoe": "Page",
+  "mdl2": "Page",
+  "glyph": "Document.regular",
+  "source": "Document20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7C4": {
+  "segoe": "TaskView",
+  "mdl2": "TaskView",
+  "glyph": "TaskListSquareLtr.regular",
+  "source": "TaskListSquareLtr20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7C5": {
+  "segoe": "BrowsePhotos",
+  "mdl2": "BrowsePhotos",
+  "glyph": "ImageMultiple.regular",
+  "source": "ImageMultiple20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7C6": {
+  "segoe": "HalfStarLeft",
+  "mdl2": "HalfStarLeft",
+  "glyph": "StarHalf.regular",
+  "source": "StarHalf20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7C7": {
+  "segoe": "HalfStarRight",
+  "mdl2": "HalfStarRight",
+  "glyph": "StarHalf.regular.rtl",
+  "source": "StarHalf20Regular",
+  "transform": "mirror",
+  "how": "hand"
+ },
+ "E7C8": {
+  "segoe": "Record",
+  "mdl2": "Record",
+  "glyph": "Record.regular",
+  "source": "Record20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7C9": {
+  "segoe": "TouchPointer",
+  "mdl2": "TouchPointer",
+  "glyph": "HandLeft.regular",
+  "source": "HandLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7E3": {
+  "segoe": "Ferry",
+  "mdl2": "Ferry",
+  "glyph": "VehicleShip.regular",
+  "source": "VehicleShip20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7E6": {
+  "segoe": "Highlight",
+  "mdl2": "Highlight",
+  "glyph": "Highlight.regular",
+  "source": "Highlight20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7E7": {
+  "segoe": "ActionCenterNotification",
+  "mdl2": "ActionCenterNotification",
+  "glyph": "AlertBadge.regular",
+  "source": "AlertBadge20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7E8": {
+  "segoe": "PowerButton",
+  "mdl2": "PowerButton",
+  "glyph": "Power.regular",
+  "source": "Power20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7EC": {
+  "segoe": "DrivingMode",
+  "mdl2": "DrivingMode",
+  "glyph": "VehicleCar.regular",
+  "source": "VehicleCar20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7ED": {
+  "segoe": "RingerSilent",
+  "mdl2": "RingerSilent",
+  "glyph": "AlertOff.regular",
+  "source": "AlertOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7EE": {
+  "segoe": "OtherUser",
+  "mdl2": "OtherUser",
+  "glyph": "Person.regular",
+  "source": "Person20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7EF": {
+  "segoe": "Admin",
+  "mdl2": "Admin",
+  "glyph": "PersonKey.regular",
+  "source": "PersonKey20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7F0": {
+  "segoe": "CC",
+  "mdl2": "CC",
+  "glyph": "ClosedCaption.regular",
+  "source": "ClosedCaption20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7F1": {
+  "segoe": "SDCard",
+  "mdl2": "SDCard",
+  "glyph": "Storage.regular",
+  "source": "Storage20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7F2": {
+  "segoe": "CallForwarding",
+  "mdl2": "CallForwarding",
+  "glyph": "CallForward.regular",
+  "source": "CallForward20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7F4": {
+  "segoe": "TVMonitor",
+  "mdl2": "TVMonitor",
+  "glyph": "Tv.regular",
+  "source": "Tv20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7F5": {
+  "segoe": "Speakers",
+  "mdl2": "Speakers",
+  "glyph": "Speaker2.regular",
+  "source": "Speaker220Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7F6": {
+  "segoe": "Headphone",
+  "mdl2": "Headphone",
+  "glyph": "Headphones.regular",
+  "source": "Headphones20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7F7": {
+  "segoe": "DeviceLaptopPic",
+  "mdl2": "DeviceLaptopPic",
+  "glyph": "Laptop.regular",
+  "source": "Laptop20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7F8": {
+  "segoe": "DeviceLaptopNoPic",
+  "mdl2": "DeviceLaptopNoPic",
+  "glyph": "Laptop.regular",
+  "source": "Laptop20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7F9": {
+  "segoe": "DeviceMonitorRightPic",
+  "mdl2": "DeviceMonitorRightPic",
+  "glyph": "Desktop.regular",
+  "source": "Desktop20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7FA": {
+  "segoe": "DeviceMonitorLeftPic",
+  "mdl2": "DeviceMonitorLeftPic",
+  "glyph": "Desktop.regular",
+  "source": "Desktop20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7FB": {
+  "segoe": "DeviceMonitorNoPic",
+  "mdl2": "DeviceMonitorNoPic",
+  "glyph": "Desktop.regular",
+  "source": "Desktop20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7FC": {
+  "segoe": "Game",
+  "mdl2": "Game",
+  "glyph": "Games.regular",
+  "source": "Games20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E7FD": {
+  "segoe": "HorizontalTabKey",
+  "mdl2": "HorizontalTabKey",
+  "glyph": "KeyboardTab.regular",
+  "source": "KeyboardTab20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E800": {
+  "segoe": "Nav2DMapView",
+  "mdl2": null,
+  "glyph": "Map.regular",
+  "source": "Map20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E804": {
+  "segoe": "Car",
+  "mdl2": "Car",
+  "glyph": "VehicleCar.regular",
+  "source": "VehicleCar20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E805": {
+  "segoe": "Walk",
+  "mdl2": "Walk",
+  "glyph": "PersonWalking.regular",
+  "source": "PersonWalking20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E806": {
+  "segoe": "Bus",
+  "mdl2": "Bus",
+  "glyph": "VehicleBus.regular",
+  "source": "VehicleBus20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E80C": {
+  "segoe": "RotateMapRight",
+  "mdl2": "RotateMapRight",
+  "glyph": "ArrowRotateClockwise.regular",
+  "source": "ArrowRotateClockwise20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E80D": {
+  "segoe": "RotateMapLeft",
+  "mdl2": "RotateMapLeft",
+  "glyph": "ArrowRotateCounterclockwise.regular",
+  "source": "ArrowRotateCounterclockwise20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E80F": {
+  "segoe": "Home",
+  "mdl2": "Home",
+  "glyph": "Home.regular",
+  "source": "Home20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E811": {
+  "segoe": "ParkingLocation",
+  "mdl2": "ParkingLocation",
+  "glyph": "VehicleCar.regular",
+  "source": "VehicleCar20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E814": {
+  "segoe": "IncidentTriangle",
+  "mdl2": "IncidentTriangle",
+  "glyph": "Warning.regular",
+  "source": "Warning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E815": {
+  "segoe": "Touch",
+  "mdl2": "Touch",
+  "glyph": "HandLeft.regular",
+  "source": "HandLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E816": {
+  "segoe": "MapDirections",
+  "mdl2": "MapDirections",
+  "glyph": "Directions.regular",
+  "source": "Directions20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E819": {
+  "segoe": "StartPoint",
+  "mdl2": "StartPoint",
+  "glyph": "Location.regular",
+  "source": "Location20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E81A": {
+  "segoe": "StopPoint",
+  "mdl2": "StopPoint",
+  "glyph": "Location.regular",
+  "source": "Location20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E81B": {
+  "segoe": "EndPoint",
+  "mdl2": "EndPoint",
+  "glyph": "Location.regular",
+  "source": "Location20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E81C": {
+  "segoe": "History",
+  "mdl2": "History",
+  "glyph": "History.regular",
+  "source": "History20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E81D": {
+  "segoe": "Location",
+  "mdl2": "Location",
+  "glyph": "Location.regular",
+  "source": "Location20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E81E": {
+  "segoe": "MapLayers",
+  "mdl2": "MapLayers",
+  "glyph": "Layer.regular",
+  "source": "Layer20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E81F": {
+  "segoe": "Accident",
+  "mdl2": "Accident",
+  "glyph": "Warning.regular",
+  "source": "Warning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E821": {
+  "segoe": "Work",
+  "mdl2": "Work",
+  "glyph": "Briefcase.regular",
+  "source": "Briefcase20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E822": {
+  "segoe": "Construction",
+  "mdl2": "Construction",
+  "glyph": "WrenchScrewdriver.regular",
+  "source": "WrenchScrewdriver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E823": {
+  "segoe": "Recent",
+  "mdl2": "Recent",
+  "glyph": "History.regular",
+  "source": "History20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E825": {
+  "segoe": "Bank",
+  "mdl2": "Bank",
+  "glyph": "BuildingBank.regular",
+  "source": "BuildingBank20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E826": {
+  "segoe": "DownloadMap",
+  "mdl2": "DownloadMap",
+  "glyph": "ArrowDownload.regular",
+  "source": "ArrowDownload20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E82B": {
+  "segoe": "EraseToolFill",
+  "mdl2": "EraseToolFill",
+  "glyph": "Eraser.filled",
+  "source": "Eraser20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "E82D": {
+  "segoe": "Dictionary",
+  "mdl2": "Dictionary",
+  "glyph": "BookLetter.regular",
+  "source": "BookLetter20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E82E": {
+  "segoe": "DictionaryAdd",
+  "mdl2": "DictionaryAdd",
+  "glyph": "BookAdd.regular",
+  "source": "BookAdd20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E82F": {
+  "segoe": "ToolTip",
+  "mdl2": "ToolTip",
+  "glyph": "TooltipQuote.regular",
+  "source": "TooltipQuote20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E830": {
+  "segoe": "ChromeBack",
+  "mdl2": "ChromeBack",
+  "glyph": "ArrowLeft.regular",
+  "source": "ArrowLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E833": {
+  "segoe": "SemanticZoom",
+  "mdl2": null,
+  "glyph": "ZoomFit.regular",
+  "source": "ZoomFit20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E838": {
+  "segoe": "FolderOpen",
+  "mdl2": "FolderOpen",
+  "glyph": "FolderOpen.regular",
+  "source": "FolderOpen20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E839": {
+  "segoe": "Ethernet",
+  "mdl2": "Ethernet",
+  "glyph": "PlugConnected.regular",
+  "source": "PlugConnected20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E83D": {
+  "segoe": "DefenderApp",
+  "mdl2": "DefenderApp",
+  "glyph": "Shield.regular",
+  "source": "Shield20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E83E": {
+  "segoe": "BatteryCharging9",
+  "mdl2": "BatteryCharging9",
+  "glyph": "BatteryCharge9.regular",
+  "source": "BatteryCharge920Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E83F": {
+  "segoe": "Battery10",
+  "mdl2": "Battery10",
+  "glyph": "Battery10.regular",
+  "source": "Battery1020Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E840": {
+  "segoe": "Pinned",
+  "mdl2": "Pinned",
+  "glyph": "Pin.regular",
+  "source": "Pin20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E841": {
+  "segoe": "PinFill",
+  "mdl2": "PinFill",
+  "glyph": "Pin.filled",
+  "source": "Pin20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "E842": {
+  "segoe": "PinnedFill",
+  "mdl2": "PinnedFill",
+  "glyph": "Pin.filled",
+  "source": "Pin20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "E848": {
+  "segoe": "LeftQuote",
+  "mdl2": "LeftQuote",
+  "glyph": "TextQuote.regular.rot180",
+  "source": "TextQuote20Regular",
+  "transform": "rot180",
+  "how": "hand"
+ },
+ "E849": {
+  "segoe": "RightQuote",
+  "mdl2": "RightQuote",
+  "glyph": "TextQuote.regular",
+  "source": "TextQuote20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E84A": {
+  "segoe": "DownShiftKey",
+  "mdl2": "DownShiftKey",
+  "glyph": "KeyboardShift.regular.flipv",
+  "source": "KeyboardShift20Regular",
+  "transform": "flipv",
+  "how": "hand"
+ },
+ "E84B": {
+  "segoe": "UpShiftKey",
+  "mdl2": "UpShiftKey",
+  "glyph": "KeyboardShift.regular",
+  "source": "KeyboardShift20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E850": {
+  "segoe": "Battery0",
+  "mdl2": "Battery0",
+  "glyph": "Battery0.regular",
+  "source": "Battery020Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E851": {
+  "segoe": "Battery1",
+  "mdl2": "Battery1",
+  "glyph": "Battery1.regular",
+  "source": "Battery120Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E852": {
+  "segoe": "Battery2",
+  "mdl2": "Battery2",
+  "glyph": "Battery2.regular",
+  "source": "Battery220Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E853": {
+  "segoe": "Battery3",
+  "mdl2": "Battery3",
+  "glyph": "Battery3.regular",
+  "source": "Battery320Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E854": {
+  "segoe": "Battery4",
+  "mdl2": "Battery4",
+  "glyph": "Battery4.regular",
+  "source": "Battery420Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E855": {
+  "segoe": "Battery5",
+  "mdl2": "Battery5",
+  "glyph": "Battery5.regular",
+  "source": "Battery520Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E856": {
+  "segoe": "Battery6",
+  "mdl2": "Battery6",
+  "glyph": "Battery6.regular",
+  "source": "Battery620Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E857": {
+  "segoe": "Battery7",
+  "mdl2": "Battery7",
+  "glyph": "Battery7.regular",
+  "source": "Battery720Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E858": {
+  "segoe": "Battery8",
+  "mdl2": "Battery8",
+  "glyph": "Battery8.regular",
+  "source": "Battery820Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E859": {
+  "segoe": "Battery9",
+  "mdl2": "Battery9",
+  "glyph": "Battery9.regular",
+  "source": "Battery920Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E85A": {
+  "segoe": "BatteryCharging0",
+  "mdl2": "BatteryCharging0",
+  "glyph": "BatteryCharge0.regular",
+  "source": "BatteryCharge020Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E85B": {
+  "segoe": "BatteryCharging1",
+  "mdl2": "BatteryCharging1",
+  "glyph": "BatteryCharge1.regular",
+  "source": "BatteryCharge120Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E85C": {
+  "segoe": "BatteryCharging2",
+  "mdl2": "BatteryCharging2",
+  "glyph": "BatteryCharge2.regular",
+  "source": "BatteryCharge220Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E85D": {
+  "segoe": "BatteryCharging3",
+  "mdl2": "BatteryCharging3",
+  "glyph": "BatteryCharge3.regular",
+  "source": "BatteryCharge320Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E85E": {
+  "segoe": "BatteryCharging4",
+  "mdl2": "BatteryCharging4",
+  "glyph": "BatteryCharge4.regular",
+  "source": "BatteryCharge420Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E85F": {
+  "segoe": "BatteryCharging5",
+  "mdl2": "BatteryCharging5",
+  "glyph": "BatteryCharge5.regular",
+  "source": "BatteryCharge520Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E860": {
+  "segoe": "BatteryCharging6",
+  "mdl2": "BatteryCharging6",
+  "glyph": "BatteryCharge6.regular",
+  "source": "BatteryCharge620Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E861": {
+  "segoe": "BatteryCharging7",
+  "mdl2": "BatteryCharging7",
+  "glyph": "BatteryCharge7.regular",
+  "source": "BatteryCharge720Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E862": {
+  "segoe": "BatteryCharging8",
+  "mdl2": "BatteryCharging8",
+  "glyph": "BatteryCharge8.regular",
+  "source": "BatteryCharge820Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E863": {
+  "segoe": "BatterySaver0",
+  "mdl2": "BatterySaver0",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E864": {
+  "segoe": "BatterySaver1",
+  "mdl2": "BatterySaver1",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E865": {
+  "segoe": "BatterySaver2",
+  "mdl2": "BatterySaver2",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E866": {
+  "segoe": "BatterySaver3",
+  "mdl2": "BatterySaver3",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E867": {
+  "segoe": "BatterySaver4",
+  "mdl2": "BatterySaver4",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E868": {
+  "segoe": "BatterySaver5",
+  "mdl2": "BatterySaver5",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E869": {
+  "segoe": "BatterySaver6",
+  "mdl2": "BatterySaver6",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E86A": {
+  "segoe": "BatterySaver7",
+  "mdl2": "BatterySaver7",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E86B": {
+  "segoe": "BatterySaver8",
+  "mdl2": "BatterySaver8",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E86C": {
+  "segoe": "SignalBars1",
+  "mdl2": "SignalBars1",
+  "glyph": "CellularData5.regular",
+  "source": "CellularData520Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E86D": {
+  "segoe": "SignalBars2",
+  "mdl2": "SignalBars2",
+  "glyph": "CellularData4.regular",
+  "source": "CellularData420Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E86E": {
+  "segoe": "SignalBars3",
+  "mdl2": "SignalBars3",
+  "glyph": "CellularData3.regular",
+  "source": "CellularData320Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E86F": {
+  "segoe": "SignalBars4",
+  "mdl2": "SignalBars4",
+  "glyph": "CellularData2.regular",
+  "source": "CellularData220Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E870": {
+  "segoe": "SignalBars5",
+  "mdl2": "SignalBars5",
+  "glyph": "CellularData1.regular",
+  "source": "CellularData120Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E871": {
+  "segoe": "SignalNotConnected",
+  "mdl2": "SignalNotConnected",
+  "glyph": "CellularOff.regular",
+  "source": "CellularOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E872": {
+  "segoe": "Wifi1",
+  "mdl2": "Wifi1",
+  "glyph": "Wifi4.regular",
+  "source": "Wifi420Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E873": {
+  "segoe": "Wifi2",
+  "mdl2": "Wifi2",
+  "glyph": "Wifi3.regular",
+  "source": "Wifi320Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E874": {
+  "segoe": "Wifi3",
+  "mdl2": "Wifi3",
+  "glyph": "Wifi2.regular",
+  "source": "Wifi220Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E877": {
+  "segoe": "Vibrate",
+  "mdl2": "Vibrate",
+  "glyph": "PhoneVibrate.regular",
+  "source": "PhoneVibrate20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E889": {
+  "segoe": "StatusVPN",
+  "mdl2": "StatusVPN",
+  "glyph": "ShieldLock.regular",
+  "source": "ShieldLock20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E88A": {
+  "segoe": "WifiHotspot",
+  "mdl2": "WifiHotspot",
+  "glyph": "WifiSettings.regular",
+  "source": "WifiSettings20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E88E": {
+  "segoe": "USB",
+  "mdl2": "USB",
+  "glyph": "Usb.regular",
+  "source": "Usb20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E88F": {
+  "segoe": "InkingToolFill",
+  "mdl2": "InkingToolFill",
+  "glyph": "InkingTool.filled",
+  "source": "InkingTool20Filled",
+  "transform": "",
+  "how": "exact"
+ },
+ "E890": {
+  "segoe": "View",
+  "mdl2": "View",
+  "glyph": "Eye.regular",
+  "source": "Eye20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E891": {
+  "segoe": "HighlightFill",
+  "mdl2": "HighlightFill",
+  "glyph": "Highlight.filled",
+  "source": "Highlight20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "E892": {
+  "segoe": "Previous",
+  "mdl2": "Previous",
+  "glyph": "Previous.regular",
+  "source": "Previous20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E893": {
+  "segoe": "Next",
+  "mdl2": "Next",
+  "glyph": "Next.regular",
+  "source": "Next20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E894": {
+  "segoe": "Clear",
+  "mdl2": "Clear",
+  "glyph": "Dismiss.regular",
+  "source": "Dismiss20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E895": {
+  "segoe": "Sync",
+  "mdl2": "Sync",
+  "glyph": "ArrowSync.regular",
+  "source": "ArrowSync20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E896": {
+  "segoe": "Download",
+  "mdl2": "Download",
+  "glyph": "ArrowDownload.regular",
+  "source": "ArrowDownload20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E897": {
+  "segoe": "Help",
+  "mdl2": "Help",
+  "glyph": "QuestionCircle.regular",
+  "source": "QuestionCircle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E898": {
+  "segoe": "Upload",
+  "mdl2": "Upload",
+  "glyph": "ArrowUpload.regular",
+  "source": "ArrowUpload20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E899": {
+  "segoe": "Emoji",
+  "mdl2": "Emoji",
+  "glyph": "Emoji.regular",
+  "source": "Emoji20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E89A": {
+  "segoe": "TwoPage",
+  "mdl2": "TwoPage",
+  "glyph": "BookOpen.regular",
+  "source": "BookOpen20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E89B": {
+  "segoe": "LeaveChat",
+  "mdl2": "LeaveChat",
+  "glyph": "ArrowExit.regular",
+  "source": "ArrowExit20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E89C": {
+  "segoe": "MailForward",
+  "mdl2": "MailForward",
+  "glyph": "ArrowForward.regular",
+  "source": "ArrowForward20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E89E": {
+  "segoe": "RotateCamera",
+  "mdl2": "RotateCamera",
+  "glyph": "CameraSwitch.regular",
+  "source": "CameraSwitch20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E89F": {
+  "segoe": "ClosePane",
+  "mdl2": "ClosePane",
+  "glyph": "PanelLeftContract.regular",
+  "source": "PanelLeftContract20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8A0": {
+  "segoe": "OpenPane",
+  "mdl2": "OpenPane",
+  "glyph": "PanelLeftExpand.regular",
+  "source": "PanelLeftExpand20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8A1": {
+  "segoe": "PreviewLink",
+  "mdl2": "PreviewLink",
+  "glyph": "PreviewLink.regular",
+  "source": "PreviewLink20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E8A2": {
+  "segoe": "AttachCamera",
+  "mdl2": "AttachCamera",
+  "glyph": "CameraAdd.regular",
+  "source": "CameraAdd20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8A3": {
+  "segoe": "ZoomIn",
+  "mdl2": "ZoomIn",
+  "glyph": "ZoomIn.regular",
+  "source": "ZoomIn20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8A4": {
+  "segoe": "Bookmarks",
+  "mdl2": "Bookmarks",
+  "glyph": "BookmarkMultiple.regular",
+  "source": "BookmarkMultiple20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8A5": {
+  "segoe": "Document",
+  "mdl2": "Document",
+  "glyph": "Document.regular",
+  "source": "Document20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8A6": {
+  "segoe": "ProtectedDocument",
+  "mdl2": "ProtectedDocument",
+  "glyph": "DocumentLock.regular",
+  "source": "DocumentLock20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8A7": {
+  "segoe": "OpenInNewWindow",
+  "mdl2": "OpenInNewWindow",
+  "glyph": "Open.regular",
+  "source": "Open20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8A8": {
+  "segoe": "MailFill",
+  "mdl2": "MailFill",
+  "glyph": "Mail.filled",
+  "source": "Mail20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8A9": {
+  "segoe": "ViewAll",
+  "mdl2": "ViewAll",
+  "glyph": "Grid.regular",
+  "source": "Grid20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8AA": {
+  "segoe": "VideoChat",
+  "mdl2": "VideoChat",
+  "glyph": "VideoChat.regular",
+  "source": "VideoChat20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E8AB": {
+  "segoe": "Switch",
+  "mdl2": "Switch",
+  "glyph": "ArrowSwap.regular",
+  "source": "ArrowSwap20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8AC": {
+  "segoe": "Rename",
+  "mdl2": "Rename",
+  "glyph": "Rename.regular",
+  "source": "Rename20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E8AD": {
+  "segoe": "Go",
+  "mdl2": "Go",
+  "glyph": "ArrowRight.regular",
+  "source": "ArrowRight20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8AE": {
+  "segoe": "SurfaceHub",
+  "mdl2": "SurfaceHub",
+  "glyph": "SurfaceHub.regular",
+  "source": "SurfaceHub20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E8AF": {
+  "segoe": "Remote",
+  "mdl2": "Remote",
+  "glyph": "Remote.regular",
+  "source": "Remote20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E8B0": {
+  "segoe": "Click",
+  "mdl2": "Click",
+  "glyph": "CursorClick.regular",
+  "source": "CursorClick20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8B1": {
+  "segoe": "Shuffle",
+  "mdl2": "Shuffle",
+  "glyph": "ArrowShuffle.regular",
+  "source": "ArrowShuffle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8B2": {
+  "segoe": "Movies",
+  "mdl2": "Movies",
+  "glyph": "MoviesAndTv.regular",
+  "source": "MoviesAndTv20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8B3": {
+  "segoe": "SelectAll",
+  "mdl2": "SelectAll",
+  "glyph": "SelectAllOn.regular",
+  "source": "SelectAllOn20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8B4": {
+  "segoe": "Orientation",
+  "mdl2": "Orientation",
+  "glyph": "Orientation.regular",
+  "source": "Orientation20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E8B5": {
+  "segoe": "Import",
+  "mdl2": "Import",
+  "glyph": "ArrowImport.regular",
+  "source": "ArrowImport20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8B6": {
+  "segoe": "ImportAll",
+  "mdl2": "ImportAll",
+  "glyph": "ArrowImport.regular",
+  "source": "ArrowImport20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8B7": {
+  "segoe": "Folder",
+  "mdl2": "Folder",
+  "glyph": "Folder.regular",
+  "source": "Folder20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8B8": {
+  "segoe": "Webcam",
+  "mdl2": "Webcam",
+  "glyph": "Camera.regular",
+  "source": "Camera20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8B9": {
+  "segoe": "Picture",
+  "mdl2": "Picture",
+  "glyph": "Image.regular",
+  "source": "Image20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8BA": {
+  "segoe": "Caption",
+  "mdl2": "Caption",
+  "glyph": "ClosedCaption.regular",
+  "source": "ClosedCaption20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8BB": {
+  "segoe": "ChromeClose",
+  "mdl2": "ChromeClose",
+  "glyph": "Dismiss.regular",
+  "source": "Dismiss20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8BD": {
+  "segoe": "Message",
+  "mdl2": "Message",
+  "glyph": "Chat.regular",
+  "source": "Chat20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8BE": {
+  "segoe": "Leaf",
+  "mdl2": "Leaf",
+  "glyph": "LeafOne.regular",
+  "source": "LeafOne20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8BF": {
+  "segoe": "CalendarDay",
+  "mdl2": "CalendarDay",
+  "glyph": "CalendarDay.regular",
+  "source": "CalendarDay20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8C0": {
+  "segoe": "CalendarWeek",
+  "mdl2": "CalendarWeek",
+  "glyph": "CalendarWeekNumbers.regular",
+  "source": "CalendarWeekNumbers20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8C1": {
+  "segoe": "Characters",
+  "mdl2": "Characters",
+  "glyph": "TextT.regular",
+  "source": "TextT20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8C2": {
+  "segoe": "MailReplyAll",
+  "mdl2": "MailReplyAll",
+  "glyph": "ArrowReplyAll.regular",
+  "source": "ArrowReplyAll20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8C3": {
+  "segoe": "Read",
+  "mdl2": "Read",
+  "glyph": "MailRead.regular",
+  "source": "MailRead20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8C4": {
+  "segoe": "ShowBcc",
+  "mdl2": "ShowBcc",
+  "glyph": "Eye.regular",
+  "source": "Eye20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8C5": {
+  "segoe": "HideBcc",
+  "mdl2": "HideBcc",
+  "glyph": "EyeOff.regular",
+  "source": "EyeOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8C6": {
+  "segoe": "Cut",
+  "mdl2": "Cut",
+  "glyph": "Cut.regular",
+  "source": "Cut20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8C7": {
+  "segoe": "PaymentCard",
+  "mdl2": "PaymentCard",
+  "glyph": "Payment.regular",
+  "source": "Payment20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8C8": {
+  "segoe": "Copy",
+  "mdl2": "Copy",
+  "glyph": "Copy.regular",
+  "source": "Copy20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8C9": {
+  "segoe": "Important",
+  "mdl2": "Important",
+  "glyph": "Important.regular",
+  "source": "Important20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8CA": {
+  "segoe": "MailReply",
+  "mdl2": "MailReply",
+  "glyph": "ArrowReply.regular",
+  "source": "ArrowReply20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8CB": {
+  "segoe": "Sort",
+  "mdl2": "Sort",
+  "glyph": "ArrowSort.regular",
+  "source": "ArrowSort20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8CC": {
+  "segoe": "MobileTablet",
+  "mdl2": "MobileTablet",
+  "glyph": "Tablet.regular",
+  "source": "Tablet20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8CD": {
+  "segoe": "DisconnectDrive",
+  "mdl2": "DisconnectDrive",
+  "glyph": "PlugDisconnected.regular",
+  "source": "PlugDisconnected20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8CE": {
+  "segoe": "MapDrive",
+  "mdl2": "MapDrive",
+  "glyph": "MapDrive.regular",
+  "source": "MapDrive20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E8CF": {
+  "segoe": "ContactPresence",
+  "mdl2": "ContactPresence",
+  "glyph": "PersonAvailable.regular",
+  "source": "PersonAvailable20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8D0": {
+  "segoe": "Priority",
+  "mdl2": "Priority",
+  "glyph": "Important.regular",
+  "source": "Important20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8D1": {
+  "segoe": "GotoToday",
+  "mdl2": "GotoToday",
+  "glyph": "CalendarToday.regular",
+  "source": "CalendarToday20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8D2": {
+  "segoe": "Font",
+  "mdl2": "Font",
+  "glyph": "TextFont.regular",
+  "source": "TextFont20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8D3": {
+  "segoe": "FontColor",
+  "mdl2": "FontColor",
+  "glyph": "TextColor.regular",
+  "source": "TextColor20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8D4": {
+  "segoe": "Contact2",
+  "mdl2": "Contact2",
+  "glyph": "Person.regular",
+  "source": "Person20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8D5": {
+  "segoe": "FolderFill",
+  "mdl2": "FolderFill",
+  "glyph": "Folder.filled",
+  "source": "Folder20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8D6": {
+  "segoe": "Audio",
+  "mdl2": "Audio",
+  "glyph": "MusicNote2.regular",
+  "source": "MusicNote220Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8D7": {
+  "segoe": "Permissions",
+  "mdl2": "Permissions",
+  "glyph": "ShieldKeyhole.regular",
+  "source": "ShieldKeyhole20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8D8": {
+  "segoe": "DisableUpdates",
+  "mdl2": "DisableUpdates",
+  "glyph": "ArrowSyncOff.regular",
+  "source": "ArrowSyncOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8D9": {
+  "segoe": "UnfavoriteStarSolid",
+  "mdl2": "Unfavorite",
+  "glyph": "StarOff.filled",
+  "source": "StarOff20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8DA": {
+  "segoe": "OpenLocal",
+  "mdl2": "OpenLocal",
+  "glyph": "FolderOpen.regular",
+  "source": "FolderOpen20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8DB": {
+  "segoe": "Italic",
+  "mdl2": "Italic",
+  "glyph": "TextItalic.regular",
+  "source": "TextItalic20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8DC": {
+  "segoe": "Underline",
+  "mdl2": "Underline",
+  "glyph": "TextUnderline.regular",
+  "source": "TextUnderline20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8DD": {
+  "segoe": "Bold",
+  "mdl2": "Bold",
+  "glyph": "TextBold.regular",
+  "source": "TextBold20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8DE": {
+  "segoe": "MoveToFolder",
+  "mdl2": "MoveToFolder",
+  "glyph": "FolderArrowRight.regular",
+  "source": "FolderArrowRight20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8DF": {
+  "segoe": "LikeDislike",
+  "mdl2": "LikeDislike",
+  "glyph": "ThumbLike.regular",
+  "source": "ThumbLike20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8E0": {
+  "segoe": "Dislike",
+  "mdl2": "Dislike",
+  "glyph": "ThumbDislike.regular",
+  "source": "ThumbDislike20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8E1": {
+  "segoe": "Like",
+  "mdl2": "Like",
+  "glyph": "ThumbLike.regular",
+  "source": "ThumbLike20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8E2": {
+  "segoe": "AlignRight",
+  "mdl2": "AlignRight",
+  "glyph": "TextAlignRight.regular",
+  "source": "TextAlignRight20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8E3": {
+  "segoe": "AlignCenter",
+  "mdl2": "AlignCenter",
+  "glyph": "TextAlignCenter.regular",
+  "source": "TextAlignCenter20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8E4": {
+  "segoe": "AlignLeft",
+  "mdl2": "AlignLeft",
+  "glyph": "TextAlignLeft.regular",
+  "source": "TextAlignLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8E5": {
+  "segoe": "OpenFile",
+  "mdl2": "OpenFile",
+  "glyph": "FolderOpen.regular",
+  "source": "FolderOpen20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8E6": {
+  "segoe": "ClearSelection",
+  "mdl2": "ClearSelection",
+  "glyph": "SelectAllOff.regular",
+  "source": "SelectAllOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8E7": {
+  "segoe": "FontDecrease",
+  "mdl2": "FontDecrease",
+  "glyph": "FontDecrease.regular",
+  "source": "FontDecrease20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E8E8": {
+  "segoe": "FontIncrease",
+  "mdl2": "FontIncrease",
+  "glyph": "FontIncrease.regular",
+  "source": "FontIncrease20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E8E9": {
+  "segoe": "FontSize",
+  "mdl2": "FontSize",
+  "glyph": "TextFontSize.regular",
+  "source": "TextFontSize20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8EA": {
+  "segoe": "CellPhone",
+  "mdl2": "CellPhone",
+  "glyph": "Phone.regular",
+  "source": "Phone20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8EB": {
+  "segoe": "Reshare",
+  "mdl2": "Reshare",
+  "glyph": "ShareMultiple.regular",
+  "source": "ShareMultiple20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8EC": {
+  "segoe": "Tag",
+  "mdl2": "Tag",
+  "glyph": "Tag.regular",
+  "source": "Tag20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8ED": {
+  "segoe": "RepeatOne",
+  "mdl2": "RepeatOne",
+  "glyph": "ArrowRepeat1.regular",
+  "source": "ArrowRepeat120Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8EE": {
+  "segoe": "RepeatAll",
+  "mdl2": "RepeatAll",
+  "glyph": "ArrowRepeatAll.regular",
+  "source": "ArrowRepeatAll20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8EF": {
+  "segoe": "Calculator",
+  "mdl2": "Calculator",
+  "glyph": "Calculator.regular",
+  "source": "Calculator20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8F0": {
+  "segoe": "Directions",
+  "mdl2": "Directions",
+  "glyph": "Directions.regular",
+  "source": "Directions20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8F1": {
+  "segoe": "Library",
+  "mdl2": "Library",
+  "glyph": "Library.regular",
+  "source": "Library20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8F2": {
+  "segoe": "ChatBubbles",
+  "mdl2": "ChatBubbles",
+  "glyph": "ChatMultiple.regular",
+  "source": "ChatMultiple20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8F3": {
+  "segoe": "PostUpdate",
+  "mdl2": "PostUpdate",
+  "glyph": "Send.regular",
+  "source": "Send20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8F4": {
+  "segoe": "NewFolder",
+  "mdl2": "NewFolder",
+  "glyph": "FolderAdd.regular",
+  "source": "FolderAdd20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8F5": {
+  "segoe": "CalendarReply",
+  "mdl2": "CalendarReply",
+  "glyph": "CalendarReply.regular",
+  "source": "CalendarReply20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E8F6": {
+  "segoe": "UnsyncFolder",
+  "mdl2": "UnsyncFolder",
+  "glyph": "FolderProhibited.regular",
+  "source": "FolderProhibited20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8F7": {
+  "segoe": "SyncFolder",
+  "mdl2": "SyncFolder",
+  "glyph": "FolderSync.regular",
+  "source": "FolderSync20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8F8": {
+  "segoe": "BlockContact",
+  "mdl2": "BlockContact",
+  "glyph": "PersonProhibited.regular",
+  "source": "PersonProhibited20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8F9": {
+  "segoe": "SwitchApps",
+  "mdl2": "SwitchApps",
+  "glyph": "WindowMultipleSwap.regular",
+  "source": "WindowMultipleSwap20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8FA": {
+  "segoe": "AddFriend",
+  "mdl2": "AddFriend",
+  "glyph": "PersonAdd.regular",
+  "source": "PersonAdd20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8FB": {
+  "segoe": "Accept",
+  "mdl2": "Accept",
+  "glyph": "Checkmark.regular",
+  "source": "Checkmark20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8FC": {
+  "segoe": "GoToStart",
+  "mdl2": "GoToStart",
+  "glyph": "Home.regular",
+  "source": "Home20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8FD": {
+  "segoe": "BulletedList",
+  "mdl2": "BulletedList",
+  "glyph": "TextBulletList.regular",
+  "source": "TextBulletList20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8FE": {
+  "segoe": "Scan",
+  "mdl2": "Scan",
+  "glyph": "Scan.regular",
+  "source": "Scan20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E8FF": {
+  "segoe": "Preview",
+  "mdl2": "Preview",
+  "glyph": "Eye.regular",
+  "source": "Eye20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E902": {
+  "segoe": "Group",
+  "mdl2": "Group",
+  "glyph": "People.regular",
+  "source": "People20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E904": {
+  "segoe": "ZeroBars",
+  "mdl2": "ZeroBars",
+  "glyph": "CellularOff.regular",
+  "source": "CellularOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E905": {
+  "segoe": "OneBar",
+  "mdl2": "OneBar",
+  "glyph": "CellularData5.regular",
+  "source": "CellularData520Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E906": {
+  "segoe": "TwoBars",
+  "mdl2": "TwoBars",
+  "glyph": "CellularData4.regular",
+  "source": "CellularData420Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E907": {
+  "segoe": "ThreeBars",
+  "mdl2": "ThreeBars",
+  "glyph": "CellularData2.regular",
+  "source": "CellularData220Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E908": {
+  "segoe": "FourBars",
+  "mdl2": "FourBars",
+  "glyph": "CellularData1.regular",
+  "source": "CellularData120Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E909": {
+  "segoe": "World",
+  "mdl2": "World",
+  "glyph": "Globe.regular",
+  "source": "Globe20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E90A": {
+  "segoe": "Comment",
+  "mdl2": "Comment",
+  "glyph": "Comment.regular",
+  "source": "Comment20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E90B": {
+  "segoe": "MusicInfo",
+  "mdl2": "MusicInfo",
+  "glyph": "MusicNote1.regular",
+  "source": "MusicNote120Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E90C": {
+  "segoe": "DockLeft",
+  "mdl2": "DockLeft",
+  "glyph": "PanelLeft.regular",
+  "source": "PanelLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E90D": {
+  "segoe": "DockRight",
+  "mdl2": "DockRight",
+  "glyph": "PanelRight.regular",
+  "source": "PanelRight20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E90E": {
+  "segoe": "DockBottom",
+  "mdl2": "DockBottom",
+  "glyph": "PanelBottom.regular",
+  "source": "PanelBottom20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E90F": {
+  "segoe": "Repair",
+  "mdl2": "Repair",
+  "glyph": "Wrench.regular",
+  "source": "Wrench20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E910": {
+  "segoe": "Accounts",
+  "mdl2": "Accounts",
+  "glyph": "PersonAccounts.regular",
+  "source": "PersonAccounts20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E912": {
+  "segoe": "Manage",
+  "mdl2": "Manage",
+  "glyph": "Wrench.regular",
+  "source": "Wrench20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E913": {
+  "segoe": "Street",
+  "mdl2": "Street",
+  "glyph": "Road.regular",
+  "source": "Road20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E914": {
+  "segoe": "Printer3D",
+  "mdl2": "Printer3D",
+  "glyph": "Print.regular",
+  "source": "Print20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E915": {
+  "segoe": "RadioBullet",
+  "mdl2": "RadioBullet",
+  "glyph": "Circle.regular",
+  "source": "Circle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E916": {
+  "segoe": "Stopwatch",
+  "mdl2": "Stopwatch",
+  "glyph": "Timer.regular",
+  "source": "Timer20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E917": {
+  "segoe": "Clock",
+  "mdl2": null,
+  "glyph": "Clock.regular",
+  "source": "Clock20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E91B": {
+  "segoe": "Photo",
+  "mdl2": "Photo",
+  "glyph": "Image.regular",
+  "source": "Image20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E91C": {
+  "segoe": "ActionCenter",
+  "mdl2": "ActionCenter",
+  "glyph": "Alert.regular",
+  "source": "Alert20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E91F": {
+  "segoe": "FullCircleMask",
+  "mdl2": "FullCircleMask",
+  "glyph": "Circle.filled",
+  "source": "Circle20Filled",
+  "transform": "",
+  "how": "hand"
+ },
+ "E921": {
+  "segoe": "ChromeMinimize",
+  "mdl2": "ChromeMinimize",
+  "glyph": "Subtract.regular",
+  "source": "Subtract20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E922": {
+  "segoe": "ChromeMaximize",
+  "mdl2": "ChromeMaximize",
+  "glyph": "Maximize.regular",
+  "source": "Maximize20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E923": {
+  "segoe": "ChromeRestore",
+  "mdl2": "ChromeRestore",
+  "glyph": "SquareMultiple.regular",
+  "source": "SquareMultiple20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E924": {
+  "segoe": "Annotation",
+  "mdl2": "Annotation",
+  "glyph": "Comment.regular",
+  "source": "Comment20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E925": {
+  "segoe": "BackSpaceQWERTYSm",
+  "mdl2": "BackSpaceQWERTYSm",
+  "glyph": "Backspace.regular",
+  "source": "Backspace20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E926": {
+  "segoe": "BackSpaceQWERTYMd",
+  "mdl2": "BackSpaceQWERTYMd",
+  "glyph": "Backspace.regular",
+  "source": "Backspace20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E927": {
+  "segoe": "Swipe",
+  "mdl2": "Swipe",
+  "glyph": "HandRight.regular",
+  "source": "HandRight20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E928": {
+  "segoe": "Fingerprint",
+  "mdl2": "Fingerprint",
+  "glyph": "Fingerprint.regular",
+  "source": "Fingerprint20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E929": {
+  "segoe": "Handwriting",
+  "mdl2": "Handwriting",
+  "glyph": "Pen.regular",
+  "source": "Pen20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E92C": {
+  "segoe": "ChromeBackToWindow",
+  "mdl2": "ChromeBackToWindow",
+  "glyph": "FullScreenMinimize.regular",
+  "source": "FullScreenMinimize20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E92D": {
+  "segoe": "ChromeFullScreen",
+  "mdl2": "ChromeFullScreen",
+  "glyph": "FullScreenMaximize.regular",
+  "source": "FullScreenMaximize20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E92E": {
+  "segoe": "KeyboardStandard",
+  "mdl2": "KeyboardStandard",
+  "glyph": "Keyboard.regular",
+  "source": "Keyboard20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E92F": {
+  "segoe": "KeyboardDismiss",
+  "mdl2": "KeyboardDismiss",
+  "glyph": "KeyboardDock.regular",
+  "source": "KeyboardDock20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E930": {
+  "segoe": "Completed",
+  "mdl2": "Completed",
+  "glyph": "CheckmarkCircle.regular",
+  "source": "CheckmarkCircle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E932": {
+  "segoe": "Label",
+  "mdl2": "Label",
+  "glyph": "Tag.regular",
+  "source": "Tag20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E939": {
+  "segoe": "FeedbackApp",
+  "mdl2": "FeedbackApp",
+  "glyph": "PersonFeedback.regular",
+  "source": "PersonFeedback20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E93A": {
+  "segoe": "MiniExpand",
+  "mdl2": null,
+  "glyph": "ArrowMaximize.regular",
+  "source": "ArrowMaximize20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E93C": {
+  "segoe": "MusicAlbum",
+  "mdl2": "MusicAlbum",
+  "glyph": "MusicNote2.regular",
+  "source": "MusicNote220Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E93E": {
+  "segoe": "Streaming",
+  "mdl2": "Streaming",
+  "glyph": "Live.regular",
+  "source": "Live20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E943": {
+  "segoe": "Code",
+  "mdl2": "Code",
+  "glyph": "Code.regular",
+  "source": "Code20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E944": {
+  "segoe": "ReturnToWindow",
+  "mdl2": "ReturnToWindow",
+  "glyph": "ArrowMinimize.regular",
+  "source": "ArrowMinimize20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E945": {
+  "segoe": "LightningBolt",
+  "mdl2": "LightningBolt",
+  "glyph": "Flash.regular",
+  "source": "Flash20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E946": {
+  "segoe": "Info",
+  "mdl2": "Info",
+  "glyph": "Info.regular",
+  "source": "Info20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E947": {
+  "segoe": "CalculatorMultiply",
+  "mdl2": "CalculatorMultiply",
+  "glyph": "Dismiss.regular",
+  "source": "Dismiss20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E948": {
+  "segoe": "CalculatorAddition",
+  "mdl2": "CalculatorAddition",
+  "glyph": "Add.regular",
+  "source": "Add20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E949": {
+  "segoe": "CalculatorSubtract",
+  "mdl2": "CalculatorSubtract",
+  "glyph": "Subtract.regular",
+  "source": "Subtract20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E94B": {
+  "segoe": "CalculatorSquareroot",
+  "mdl2": "CalculatorSquareroot",
+  "glyph": "MathFormula.regular",
+  "source": "MathFormula20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E94C": {
+  "segoe": "CalculatorPercentage",
+  "mdl2": "CalculatorPercentage",
+  "glyph": "TextPercent.regular",
+  "source": "TextPercent20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E94F": {
+  "segoe": "CalculatorBackspace",
+  "mdl2": "CalculatorBackspace",
+  "glyph": "Backspace.regular",
+  "source": "Backspace20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E950": {
+  "segoe": "Component",
+  "mdl2": "Component",
+  "glyph": "PuzzlePiece.regular",
+  "source": "PuzzlePiece20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E952": {
+  "segoe": "Dock",
+  "mdl2": "Dock",
+  "glyph": "Dock.regular",
+  "source": "Dock20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E956": {
+  "segoe": "PrintfaxPrinterFile",
+  "mdl2": "PrintfaxPrinterFile",
+  "glyph": "Print.regular",
+  "source": "Print20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E957": {
+  "segoe": "Sensor",
+  "mdl2": "Sensor",
+  "glyph": "Radar.regular",
+  "source": "Radar20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E958": {
+  "segoe": "StorageOptical",
+  "mdl2": "StorageOptical",
+  "glyph": "Cd.regular",
+  "source": "Cd16Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E95B": {
+  "segoe": "Headset",
+  "mdl2": "Headset",
+  "glyph": "HeadsetVr.regular",
+  "source": "HeadsetVr20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E95D": {
+  "segoe": "Projector",
+  "mdl2": "Projector",
+  "glyph": "ProjectionScreen.regular",
+  "source": "ProjectionScreen20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E95E": {
+  "segoe": "Health",
+  "mdl2": "Health",
+  "glyph": "Heart.regular",
+  "source": "Heart20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E95F": {
+  "segoe": "Wire",
+  "mdl2": "Wire",
+  "glyph": "PlugDisconnected.regular",
+  "source": "PlugDisconnected20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E960": {
+  "segoe": "Webcam2",
+  "mdl2": "Webcam2",
+  "glyph": "Camera.regular",
+  "source": "Camera20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E961": {
+  "segoe": "Input",
+  "mdl2": "Input",
+  "glyph": "Keyboard.regular",
+  "source": "Keyboard20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E962": {
+  "segoe": "Mouse",
+  "mdl2": "Mouse",
+  "glyph": "Cursor.regular",
+  "source": "Cursor20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E963": {
+  "segoe": "Smartcard",
+  "mdl2": "Smartcard",
+  "glyph": "Payment.regular",
+  "source": "Payment20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E964": {
+  "segoe": "SmartcardVirtual",
+  "mdl2": "SmartcardVirtual",
+  "glyph": "Payment.regular",
+  "source": "Payment20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E965": {
+  "segoe": "MediaStorageTower",
+  "mdl2": "MediaStorageTower",
+  "glyph": "Server.regular",
+  "source": "Server20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E966": {
+  "segoe": "ReturnKeySm",
+  "mdl2": "ReturnKeySm",
+  "glyph": "ArrowEnterLeft.regular",
+  "source": "ArrowEnterLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E967": {
+  "segoe": "GameConsole",
+  "mdl2": "GameConsole",
+  "glyph": "Games.regular",
+  "source": "Games20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E968": {
+  "segoe": "Network",
+  "mdl2": "Network",
+  "glyph": "Globe.regular",
+  "source": "Globe20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E969": {
+  "segoe": "StorageNetworkWireless",
+  "mdl2": "StorageNetworkWireless",
+  "glyph": "Storage.regular",
+  "source": "Storage20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E96D": {
+  "segoe": "ChevronUpSmall",
+  "mdl2": "ChevronUpSmall",
+  "glyph": "ChevronUp.regular",
+  "source": "ChevronUp20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E96E": {
+  "segoe": "ChevronDownSmall",
+  "mdl2": "ChevronDownSmall",
+  "glyph": "ChevronDown.regular",
+  "source": "ChevronDown20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E96F": {
+  "segoe": "ChevronLeftSmall",
+  "mdl2": "ChevronLeftSmall",
+  "glyph": "ChevronLeft.regular",
+  "source": "ChevronLeft20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E970": {
+  "segoe": "ChevronRightSmall",
+  "mdl2": "ChevronRightSmall",
+  "glyph": "ChevronRight.regular",
+  "source": "ChevronRight20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E971": {
+  "segoe": "ChevronUpMed",
+  "mdl2": "ChevronUpMed",
+  "glyph": "ChevronUp.regular",
+  "source": "ChevronUp20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E972": {
+  "segoe": "ChevronDownMed",
+  "mdl2": "ChevronDownMed",
+  "glyph": "ChevronDown.regular",
+  "source": "ChevronDown20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E973": {
+  "segoe": "ChevronLeftMed",
+  "mdl2": "ChevronLeftMed",
+  "glyph": "ChevronLeft.regular",
+  "source": "ChevronLeft20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E974": {
+  "segoe": "ChevronRightMed",
+  "mdl2": "ChevronRightMed",
+  "glyph": "ChevronRight.regular",
+  "source": "ChevronRight20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E975": {
+  "segoe": "Devices2",
+  "mdl2": "Devices2",
+  "glyph": "DeviceMeetingRoom.regular",
+  "source": "DeviceMeetingRoom20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E976": {
+  "segoe": "ExpandTile",
+  "mdl2": "ExpandTile",
+  "glyph": "ArrowExpand.regular",
+  "source": "ArrowExpand20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E977": {
+  "segoe": "PC1",
+  "mdl2": "PC1",
+  "glyph": "Desktop.regular",
+  "source": "Desktop20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E97A": {
+  "segoe": "Reply",
+  "mdl2": "Reply",
+  "glyph": "ArrowReply.regular",
+  "source": "ArrowReply20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E990": {
+  "segoe": "XboxOneConsole",
+  "mdl2": "XboxOneConsole",
+  "glyph": "XboxOneConsole.regular",
+  "source": "XboxOneConsole20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E992": {
+  "segoe": "Volume0",
+  "mdl2": "Volume0",
+  "glyph": "Speaker0.regular",
+  "source": "Speaker020Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E993": {
+  "segoe": "Volume1",
+  "mdl2": "Volume1",
+  "glyph": "Speaker1.regular",
+  "source": "Speaker120Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E994": {
+  "segoe": "Volume2",
+  "mdl2": "Volume2",
+  "glyph": "Speaker2.regular",
+  "source": "Speaker220Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E995": {
+  "segoe": "Volume3",
+  "mdl2": "Volume3",
+  "glyph": "Speaker2.regular",
+  "source": "Speaker220Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E996": {
+  "segoe": "BatteryUnknown",
+  "mdl2": "BatteryUnknown",
+  "glyph": "BatteryWarning.regular",
+  "source": "BatteryWarning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E99A": {
+  "segoe": "Robot",
+  "mdl2": "Robot",
+  "glyph": "Bot.regular",
+  "source": "Bot20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E99C": {
+  "segoe": "SidePanelOpen",
+  "mdl2": null,
+  "glyph": "PanelRightExpand.regular",
+  "source": "PanelRightExpand20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E9A3": {
+  "segoe": "TextBulletListSquareSparkle",
+  "mdl2": null,
+  "glyph": "TextBulletListSquareSparkle.regular",
+  "source": "TextBulletListSquareSparkle20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E9A4": {
+  "segoe": "TextBulletListSquare",
+  "mdl2": null,
+  "glyph": "TextBulletListSquare.regular",
+  "source": "TextBulletListSquare20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E9A6": {
+  "segoe": "FitPage",
+  "mdl2": "FitPage",
+  "glyph": "PageFit.regular",
+  "source": "PageFit20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E9A8": {
+  "segoe": "PasswordKeyShow",
+  "mdl2": "PasswordKeyShow",
+  "glyph": "Eye.regular",
+  "source": "Eye20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E9A9": {
+  "segoe": "PasswordKeyHide",
+  "mdl2": "PasswordKeyHide",
+  "glyph": "EyeOff.regular",
+  "source": "EyeOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E9AA": {
+  "segoe": "BidiLtr",
+  "mdl2": "BidiLtr",
+  "glyph": "TextDirectionHorizontalLtr.regular",
+  "source": "TextDirectionHorizontalLtr20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E9AB": {
+  "segoe": "BidiRtl",
+  "mdl2": "BidiRtl",
+  "glyph": "TextDirectionHorizontalRtl.regular",
+  "source": "TextDirectionHorizontalRtl20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E9AC": {
+  "segoe": "ForwardSm",
+  "mdl2": "ForwardSm",
+  "glyph": "ArrowRight.regular",
+  "source": "ArrowRight20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E9B1": {
+  "segoe": "RightDoubleQuote",
+  "mdl2": "RightDoubleQuote",
+  "glyph": "TextQuote.regular",
+  "source": "TextQuote20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E9B2": {
+  "segoe": "LeftDoubleQuote",
+  "mdl2": "LeftDoubleQuote",
+  "glyph": "TextQuote.regular.rot180",
+  "source": "TextQuote20Regular",
+  "transform": "rot180",
+  "how": "hand"
+ },
+ "E9CA": {
+  "segoe": "Frigid",
+  "mdl2": "Frigid",
+  "glyph": "WeatherSnowflake.regular",
+  "source": "WeatherSnowflake20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E9CE": {
+  "segoe": "Unknown",
+  "mdl2": "Unknown",
+  "glyph": "Question.regular",
+  "source": "Question20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E9D2": {
+  "segoe": "AreaChart",
+  "mdl2": "AreaChart",
+  "glyph": "DataArea.regular",
+  "source": "DataArea20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E9D5": {
+  "segoe": "CheckList",
+  "mdl2": "CheckList",
+  "glyph": "TaskListLtr.regular",
+  "source": "TaskListLtr20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E9D9": {
+  "segoe": "Diagnostic",
+  "mdl2": "Diagnostic",
+  "glyph": "Stethoscope.regular",
+  "source": "Stethoscope20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E9E3": {
+  "segoe": "ArrowExpand",
+  "mdl2": null,
+  "glyph": "ArrowExpand.regular",
+  "source": "ArrowExpand20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "E9E9": {
+  "segoe": "Equalizer",
+  "mdl2": "Equalizer",
+  "glyph": "Options.regular",
+  "source": "Options20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E9F3": {
+  "segoe": "Process",
+  "mdl2": "Process",
+  "glyph": "Settings.regular",
+  "source": "Settings20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E9F5": {
+  "segoe": "Processing",
+  "mdl2": "Processing",
+  "glyph": "ArrowSync.regular",
+  "source": "ArrowSync20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "E9F9": {
+  "segoe": "ReportDocument",
+  "mdl2": "ReportDocument",
+  "glyph": "DocumentData.regular",
+  "source": "DocumentData20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA07": {
+  "segoe": "CinematicFraming",
+  "mdl2": null,
+  "glyph": "VideoPerson.regular",
+  "source": "VideoPerson20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA0C": {
+  "segoe": "VideoSolid",
+  "mdl2": "VideoSolid",
+  "glyph": "Video.filled",
+  "source": "Video20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA14": {
+  "segoe": "DisconnectDisplay",
+  "mdl2": "DisconnectDisplay",
+  "glyph": "DesktopOff.regular",
+  "source": "DesktopOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA18": {
+  "segoe": "Shield",
+  "mdl2": "Shield",
+  "glyph": "Shield.regular",
+  "source": "Shield20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA1A": {
+  "segoe": "PageAdd",
+  "mdl2": null,
+  "glyph": "DocumentAdd.regular",
+  "source": "DocumentAdd20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA1F": {
+  "segoe": "Info2",
+  "mdl2": "Info2",
+  "glyph": "Info.regular",
+  "source": "Info20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA24": {
+  "segoe": "Beta",
+  "mdl2": "Beta",
+  "glyph": "Beaker.regular",
+  "source": "Beaker20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA35": {
+  "segoe": "SaveCopy",
+  "mdl2": "SaveCopy",
+  "glyph": "SaveCopy.regular",
+  "source": "SaveCopy20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EA37": {
+  "segoe": "List",
+  "mdl2": "List",
+  "glyph": "List.regular",
+  "source": "List20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EA38": {
+  "segoe": "Asterisk",
+  "mdl2": "Asterisk",
+  "glyph": "TextAsterisk.regular",
+  "source": "TextAsterisk20Regular",
+  "transform": "",
+  "how": "prefix"
+ },
+ "EA39": {
+  "segoe": "ErrorBadge",
+  "mdl2": "ErrorBadge",
+  "glyph": "ErrorCircle.regular",
+  "source": "ErrorCircle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA3A": {
+  "segoe": "CircleRing",
+  "mdl2": "CircleRing",
+  "glyph": "Circle.regular",
+  "source": "Circle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA3B": {
+  "segoe": "CircleFill",
+  "mdl2": "CircleFill",
+  "glyph": "Circle.filled",
+  "source": "Circle20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA3C": {
+  "segoe": "MergeCall",
+  "mdl2": "MergeCall",
+  "glyph": "CallAdd.regular",
+  "source": "CallAdd20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA3D": {
+  "segoe": "PrivateCall",
+  "mdl2": "PrivateCall",
+  "glyph": "CallProhibited.regular",
+  "source": "CallProhibited20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA3F": {
+  "segoe": "Record2",
+  "mdl2": "Record2",
+  "glyph": "Record.regular",
+  "source": "Record20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA40": {
+  "segoe": "AllAppsMirrored",
+  "mdl2": "AllAppsMirrored",
+  "glyph": "Apps.regular.rtl",
+  "source": "Apps20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA41": {
+  "segoe": "BookmarksMirrored",
+  "mdl2": "BookmarksMirrored",
+  "glyph": "BookmarkMultiple.regular.rtl",
+  "source": "BookmarkMultiple20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA42": {
+  "segoe": "BulletedListMirrored",
+  "mdl2": "BulletedListMirrored",
+  "glyph": "TextBulletList.regular.rtl",
+  "source": "TextBulletList20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA47": {
+  "segoe": "ChromeBackMirrored",
+  "mdl2": "ChromeBackMirrored",
+  "glyph": "ArrowLeft.regular.rtl",
+  "source": "ArrowLeft20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA48": {
+  "segoe": "ClearSelectionMirrored",
+  "mdl2": "ClearSelectionMirrored",
+  "glyph": "SelectAllOff.regular.rtl",
+  "source": "SelectAllOff20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA49": {
+  "segoe": "ClosePaneMirrored",
+  "mdl2": "ClosePaneMirrored",
+  "glyph": "PanelLeftContract.regular.rtl",
+  "source": "PanelLeftContract20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA4A": {
+  "segoe": "ContactInfoMirrored",
+  "mdl2": "ContactInfoMirrored",
+  "glyph": "ContactCard.regular.rtl",
+  "source": "ContactCard20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA4B": {
+  "segoe": "DockRightMirrored",
+  "mdl2": "DockRightMirrored",
+  "glyph": "PanelRight.regular.rtl",
+  "source": "PanelRight20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA4C": {
+  "segoe": "DockLeftMirrored",
+  "mdl2": "DockLeftMirrored",
+  "glyph": "PanelLeft.regular.rtl",
+  "source": "PanelLeft20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA4E": {
+  "segoe": "ExpandTileMirrored",
+  "mdl2": "ExpandTileMirrored",
+  "glyph": "ArrowExpand.regular.rtl",
+  "source": "ArrowExpand20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA4F": {
+  "segoe": "GoMirrored",
+  "mdl2": "GoMirrored",
+  "glyph": "ArrowRight.regular.rtl",
+  "source": "ArrowRight20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA50": {
+  "segoe": "GripperResizeMirrored",
+  "mdl2": "GripperResizeMirrored",
+  "glyph": "ResizeLarge.regular.rtl",
+  "source": "ResizeLarge20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA51": {
+  "segoe": "HelpMirrored",
+  "mdl2": "HelpMirrored",
+  "glyph": "QuestionCircle.regular.rtl",
+  "source": "QuestionCircle20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA52": {
+  "segoe": "ImportMirrored",
+  "mdl2": "ImportMirrored",
+  "glyph": "ArrowImport.regular.rtl",
+  "source": "ArrowImport20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA53": {
+  "segoe": "ImportAllMirrored",
+  "mdl2": "ImportAllMirrored",
+  "glyph": "ArrowImport.regular.rtl",
+  "source": "ArrowImport20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA54": {
+  "segoe": "LeaveChatMirrored",
+  "mdl2": "LeaveChatMirrored",
+  "glyph": "ArrowExit.regular.rtl",
+  "source": "ArrowExit20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA55": {
+  "segoe": "ListMirrored",
+  "mdl2": "ListMirrored",
+  "glyph": "List.regular.rtl",
+  "source": "List20Regular",
+  "transform": "mirror",
+  "how": "exact"
+ },
+ "EA56": {
+  "segoe": "MailForwardMirrored",
+  "mdl2": "MailForwardMirrored",
+  "glyph": "ArrowForward.regular.rtl",
+  "source": "ArrowForward20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA57": {
+  "segoe": "MailReplyMirrored",
+  "mdl2": "MailReplyMirrored",
+  "glyph": "ArrowReply.regular.rtl",
+  "source": "ArrowReply20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA58": {
+  "segoe": "MailReplyAllMirrored",
+  "mdl2": "MailReplyAllMirrored",
+  "glyph": "ArrowReplyAll.regular.rtl",
+  "source": "ArrowReplyAll20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA5B": {
+  "segoe": "OpenPaneMirrored",
+  "mdl2": "OpenPaneMirrored",
+  "glyph": "PanelLeftExpand.regular.rtl",
+  "source": "PanelLeftExpand20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA5C": {
+  "segoe": "OpenWithMirrored",
+  "mdl2": "OpenWithMirrored",
+  "glyph": "Open.regular.rtl",
+  "source": "Open20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA5E": {
+  "segoe": "ParkingLocationMirrored",
+  "mdl2": "ParkingLocationMirrored",
+  "glyph": "VehicleCar.regular.rtl",
+  "source": "VehicleCar20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA63": {
+  "segoe": "SendMirrored",
+  "mdl2": "SendMirrored",
+  "glyph": "Send.regular.rtl",
+  "source": "Send20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA64": {
+  "segoe": "SendFillMirrored",
+  "mdl2": "SendFillMirrored",
+  "glyph": "Send.filled.rtl",
+  "source": "Send20Filled",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA69": {
+  "segoe": "Media",
+  "mdl2": "Media",
+  "glyph": "MusicNote2.regular",
+  "source": "MusicNote220Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA6A": {
+  "segoe": "SyncError",
+  "mdl2": "SyncError",
+  "glyph": "ArrowSyncDismiss.regular",
+  "source": "ArrowSyncDismiss20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA6B": {
+  "segoe": "GetHelpApp",
+  "mdl2": null,
+  "glyph": "ChatBubblesQuestion.regular",
+  "source": "ChatBubblesQuestion20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA6C": {
+  "segoe": "Devices3",
+  "mdl2": "Devices3",
+  "glyph": "PhoneLaptop.regular",
+  "source": "PhoneLaptop20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA80": {
+  "segoe": "Lightbulb",
+  "mdl2": "Lightbulb",
+  "glyph": "Lightbulb.regular",
+  "source": "Lightbulb20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA81": {
+  "segoe": "StatusCircle",
+  "mdl2": "StatusCircle",
+  "glyph": "Circle.regular",
+  "source": "Circle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA82": {
+  "segoe": "StatusTriangle",
+  "mdl2": "StatusTriangle",
+  "glyph": "Warning.regular",
+  "source": "Warning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA83": {
+  "segoe": "StatusError",
+  "mdl2": "StatusError",
+  "glyph": "ErrorCircle.regular",
+  "source": "ErrorCircle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA84": {
+  "segoe": "StatusWarning",
+  "mdl2": "StatusWarning",
+  "glyph": "Warning.regular",
+  "source": "Warning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA85": {
+  "segoe": "VolumeDisabled",
+  "mdl2": null,
+  "glyph": "SpeakerOff.regular",
+  "source": "SpeakerOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA86": {
+  "segoe": "Puzzle",
+  "mdl2": "Puzzle",
+  "glyph": "PuzzlePiece.regular",
+  "source": "PuzzlePiece20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA89": {
+  "segoe": "CalendarSolid",
+  "mdl2": "CalendarSolid",
+  "glyph": "Calendar.filled",
+  "source": "Calendar20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA8A": {
+  "segoe": "HomeSolid",
+  "mdl2": "HomeSolid",
+  "glyph": "Home.filled",
+  "source": "Home20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA8B": {
+  "segoe": "ParkingLocationSolid",
+  "mdl2": "ParkingLocationSolid",
+  "glyph": "VehicleCar.filled",
+  "source": "VehicleCar20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA8C": {
+  "segoe": "ContactSolid",
+  "mdl2": "ContactSolid",
+  "glyph": "Person.filled",
+  "source": "Person20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA8D": {
+  "segoe": "ConstructionSolid",
+  "mdl2": "ConstructionSolid",
+  "glyph": "WrenchScrewdriver.filled",
+  "source": "WrenchScrewdriver20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA8E": {
+  "segoe": "AccidentSolid",
+  "mdl2": "AccidentSolid",
+  "glyph": "Warning.filled",
+  "source": "Warning20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA8F": {
+  "segoe": "Ringer",
+  "mdl2": "Ringer",
+  "glyph": "Alert.regular",
+  "source": "Alert20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA90": {
+  "segoe": "PDF",
+  "mdl2": "PDF",
+  "glyph": "DocumentPdf.regular",
+  "source": "DocumentPdf20Regular",
+  "transform": "",
+  "how": "prefix"
+ },
+ "EA91": {
+  "segoe": "ThoughtBubble",
+  "mdl2": "ThoughtBubble",
+  "glyph": "ChatBubblesQuestion.regular",
+  "source": "ChatBubblesQuestion20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA92": {
+  "segoe": "HeartBroken",
+  "mdl2": "HeartBroken",
+  "glyph": "HeartBroken.regular",
+  "source": "HeartBroken20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EA93": {
+  "segoe": "BatteryCharging10",
+  "mdl2": "BatteryCharging10",
+  "glyph": "BatteryCharge10.regular",
+  "source": "BatteryCharge1020Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA94": {
+  "segoe": "BatterySaver9",
+  "mdl2": "BatterySaver9",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA95": {
+  "segoe": "BatterySaver10",
+  "mdl2": "BatterySaver10",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EA97": {
+  "segoe": "CallForwardingMirrored",
+  "mdl2": "CallForwardingMirrored",
+  "glyph": "CallForward.regular.rtl",
+  "source": "CallForward20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA98": {
+  "segoe": "MultiSelectMirrored",
+  "mdl2": "MultiSelectMirrored",
+  "glyph": "MultiselectRtl.regular.rtl",
+  "source": "MultiselectRtl20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EA99": {
+  "segoe": "Broom",
+  "mdl2": "Broom",
+  "glyph": "Broom.regular",
+  "source": "Broom20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EAAA": {
+  "segoe": "EmojiEdit",
+  "mdl2": null,
+  "glyph": "EmojiEdit.regular",
+  "source": "EmojiEdit20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EAB7": {
+  "segoe": "ChatSparkle",
+  "mdl2": null,
+  "glyph": "ChatSparkle.regular",
+  "source": "ChatSparkle20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EABC": {
+  "segoe": "WindowsStudioEffects",
+  "mdl2": null,
+  "glyph": "VideoPersonSparkle.regular",
+  "source": "VideoPersonSparkle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EABE": {
+  "segoe": "PortraitBlur",
+  "mdl2": null,
+  "glyph": "VideoBackgroundEffect.regular",
+  "source": "VideoBackgroundEffect20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EAC2": {
+  "segoe": "ForwardCall",
+  "mdl2": "ForwardCall",
+  "glyph": "CallForward.regular",
+  "source": "CallForward20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EAD6": {
+  "segoe": "EyeTracking",
+  "mdl2": null,
+  "glyph": "EyeTracking.regular",
+  "source": "EyeTracking20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EADF": {
+  "segoe": "Trackers",
+  "mdl2": "Trackers",
+  "glyph": "EyeTracking.regular",
+  "source": "EyeTracking20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EAFC": {
+  "segoe": "Market",
+  "mdl2": "Market",
+  "glyph": "ArrowTrending.regular",
+  "source": "ArrowTrending20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB05": {
+  "segoe": "PieSingle",
+  "mdl2": "PieSingle",
+  "glyph": "DataPie.regular",
+  "source": "DataPie20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB0F": {
+  "segoe": "StockDown",
+  "mdl2": "StockDown",
+  "glyph": "ArrowTrendingDown.regular",
+  "source": "ArrowTrendingDown20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB11": {
+  "segoe": "StockUp",
+  "mdl2": "StockUp",
+  "glyph": "ArrowTrending.regular",
+  "source": "ArrowTrending20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB1D": {
+  "segoe": "ClicktoDo",
+  "mdl2": null,
+  "glyph": "CursorClick.regular",
+  "source": "CursorClick20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB25": {
+  "segoe": "Glasses2",
+  "mdl2": null,
+  "glyph": "Glasses.regular",
+  "source": "Glasses20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB3B": {
+  "segoe": "GenericApp",
+  "mdl2": null,
+  "glyph": "Apps.regular",
+  "source": "Apps20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB3C": {
+  "segoe": "Design",
+  "mdl2": "Design",
+  "glyph": "DesignIdeas.regular",
+  "source": "DesignIdeas20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB41": {
+  "segoe": "Website",
+  "mdl2": "Website",
+  "glyph": "Globe.regular",
+  "source": "Globe20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB42": {
+  "segoe": "Drop",
+  "mdl2": "Drop",
+  "glyph": "Drop.regular",
+  "source": "Drop20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EB44": {
+  "segoe": "Radar",
+  "mdl2": "Radar",
+  "glyph": "Radar.regular",
+  "source": "Radar20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EB47": {
+  "segoe": "BusSolid",
+  "mdl2": "BusSolid",
+  "glyph": "VehicleBus.filled",
+  "source": "VehicleBus20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB48": {
+  "segoe": "FerrySolid",
+  "mdl2": "FerrySolid",
+  "glyph": "VehicleShip.filled",
+  "source": "VehicleShip20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB49": {
+  "segoe": "StartPointSolid",
+  "mdl2": "StartPointSolid",
+  "glyph": "Location.filled",
+  "source": "Location20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB4A": {
+  "segoe": "StopPointSolid",
+  "mdl2": "StopPointSolid",
+  "glyph": "Location.filled",
+  "source": "Location20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB4B": {
+  "segoe": "EndPointSolid",
+  "mdl2": "EndPointSolid",
+  "glyph": "Location.filled",
+  "source": "Location20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB4C": {
+  "segoe": "AirplaneSolid",
+  "mdl2": "AirplaneSolid",
+  "glyph": "Airplane.filled",
+  "source": "Airplane20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB4D": {
+  "segoe": "TrainSolid",
+  "mdl2": "TrainSolid",
+  "glyph": "VehicleSubway.filled",
+  "source": "VehicleSubway20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB4E": {
+  "segoe": "WorkSolid",
+  "mdl2": "WorkSolid",
+  "glyph": "Briefcase.filled",
+  "source": "Briefcase20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB4F": {
+  "segoe": "ReminderFill",
+  "mdl2": "ReminderFill",
+  "glyph": "Alert.filled",
+  "source": "Alert20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB50": {
+  "segoe": "Reminder",
+  "mdl2": "Reminder",
+  "glyph": "Alert.regular",
+  "source": "Alert20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB51": {
+  "segoe": "Heart",
+  "mdl2": "Heart",
+  "glyph": "Heart.regular",
+  "source": "Heart20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EB52": {
+  "segoe": "HeartFill",
+  "mdl2": "HeartFill",
+  "glyph": "Heart.filled",
+  "source": "Heart20Filled",
+  "transform": "",
+  "how": "exact"
+ },
+ "EB55": {
+  "segoe": "EthernetError",
+  "mdl2": "EthernetError",
+  "glyph": "PlugDisconnected.regular",
+  "source": "PlugDisconnected20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB56": {
+  "segoe": "EthernetWarning",
+  "mdl2": "EthernetWarning",
+  "glyph": "PlugDisconnected.regular",
+  "source": "PlugDisconnected20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB59": {
+  "segoe": "StatusUnsecure",
+  "mdl2": "StatusUnsecure",
+  "glyph": "LockOpen.regular",
+  "source": "LockOpen20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB5A": {
+  "segoe": "WifiError0",
+  "mdl2": "WifiError0",
+  "glyph": "WifiWarning.regular",
+  "source": "WifiWarning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB5B": {
+  "segoe": "WifiError1",
+  "mdl2": "WifiError1",
+  "glyph": "WifiWarning.regular",
+  "source": "WifiWarning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB5C": {
+  "segoe": "WifiError2",
+  "mdl2": "WifiError2",
+  "glyph": "WifiWarning.regular",
+  "source": "WifiWarning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB5D": {
+  "segoe": "WifiError3",
+  "mdl2": "WifiError3",
+  "glyph": "WifiWarning.regular",
+  "source": "WifiWarning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB5E": {
+  "segoe": "WifiError4",
+  "mdl2": "WifiError4",
+  "glyph": "WifiWarning.regular",
+  "source": "WifiWarning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB5F": {
+  "segoe": "WifiWarning0",
+  "mdl2": "WifiWarning0",
+  "glyph": "WifiWarning.regular",
+  "source": "WifiWarning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB60": {
+  "segoe": "WifiWarning1",
+  "mdl2": "WifiWarning1",
+  "glyph": "WifiWarning.regular",
+  "source": "WifiWarning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB61": {
+  "segoe": "WifiWarning2",
+  "mdl2": "WifiWarning2",
+  "glyph": "WifiWarning.regular",
+  "source": "WifiWarning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB62": {
+  "segoe": "WifiWarning3",
+  "mdl2": "WifiWarning3",
+  "glyph": "WifiWarning.regular",
+  "source": "WifiWarning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB63": {
+  "segoe": "WifiWarning4",
+  "mdl2": "WifiWarning4",
+  "glyph": "WifiWarning.regular",
+  "source": "WifiWarning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB66": {
+  "segoe": "Devices4",
+  "mdl2": "Devices4",
+  "glyph": "PhoneDesktop.regular",
+  "source": "PhoneDesktop20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB68": {
+  "segoe": "NUIFace",
+  "mdl2": "NUIFace",
+  "glyph": "PersonCircle.regular",
+  "source": "PersonCircle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB77": {
+  "segoe": "GatewayRouter",
+  "mdl2": null,
+  "glyph": "Router.regular",
+  "source": "Router20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB7E": {
+  "segoe": "EditMirrored",
+  "mdl2": "EditMirrored",
+  "glyph": "Edit.regular.rtl",
+  "source": "Edit20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EB90": {
+  "segoe": "StatusErrorFull",
+  "mdl2": "StatusErrorFull",
+  "glyph": "ErrorCircle.regular",
+  "source": "ErrorCircle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB95": {
+  "segoe": "Certificate",
+  "mdl2": "Certificate",
+  "glyph": "Certificate.regular",
+  "source": "Certificate20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EB96": {
+  "segoe": "BackSpaceQWERTYLg",
+  "mdl2": "BackSpaceQWERTYLg",
+  "glyph": "Backspace.regular",
+  "source": "Backspace20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB97": {
+  "segoe": "ReturnKeyLg",
+  "mdl2": "ReturnKeyLg",
+  "glyph": "ArrowEnterLeft.regular",
+  "source": "ArrowEnterLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB9D": {
+  "segoe": "FastForward",
+  "mdl2": "FastForward",
+  "glyph": "FastForward.regular",
+  "source": "FastForward20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB9E": {
+  "segoe": "Rewind",
+  "mdl2": "Rewind",
+  "glyph": "Rewind.regular",
+  "source": "Rewind20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EB9F": {
+  "segoe": "Photo2",
+  "mdl2": "Photo2",
+  "glyph": "Image.regular",
+  "source": "Image20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBA0": {
+  "segoe": "MobBattery0",
+  "mdl2": "MobBattery0",
+  "glyph": "Battery0.regular",
+  "source": "Battery020Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBA1": {
+  "segoe": "MobBattery1",
+  "mdl2": "MobBattery1",
+  "glyph": "Battery1.regular",
+  "source": "Battery120Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBA2": {
+  "segoe": "MobBattery2",
+  "mdl2": "MobBattery2",
+  "glyph": "Battery2.regular",
+  "source": "Battery220Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBA3": {
+  "segoe": "MobBattery3",
+  "mdl2": "MobBattery3",
+  "glyph": "Battery3.regular",
+  "source": "Battery320Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBA4": {
+  "segoe": "MobBattery4",
+  "mdl2": "MobBattery4",
+  "glyph": "Battery4.regular",
+  "source": "Battery420Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBA5": {
+  "segoe": "MobBattery5",
+  "mdl2": "MobBattery5",
+  "glyph": "Battery5.regular",
+  "source": "Battery520Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBA6": {
+  "segoe": "MobBattery6",
+  "mdl2": "MobBattery6",
+  "glyph": "Battery6.regular",
+  "source": "Battery620Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBA7": {
+  "segoe": "MobBattery7",
+  "mdl2": "MobBattery7",
+  "glyph": "Battery7.regular",
+  "source": "Battery720Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBA8": {
+  "segoe": "MobBattery8",
+  "mdl2": "MobBattery8",
+  "glyph": "Battery8.regular",
+  "source": "Battery820Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBA9": {
+  "segoe": "MobBattery9",
+  "mdl2": "MobBattery9",
+  "glyph": "Battery9.regular",
+  "source": "Battery920Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBAA": {
+  "segoe": "MobBattery10",
+  "mdl2": "MobBattery10",
+  "glyph": "Battery10.regular",
+  "source": "Battery1020Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBAB": {
+  "segoe": "MobBatteryCharging0",
+  "mdl2": "MobBatteryCharging0",
+  "glyph": "BatteryCharge0.regular",
+  "source": "BatteryCharge020Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBAC": {
+  "segoe": "MobBatteryCharging1",
+  "mdl2": "MobBatteryCharging1",
+  "glyph": "BatteryCharge1.regular",
+  "source": "BatteryCharge120Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBAD": {
+  "segoe": "MobBatteryCharging2",
+  "mdl2": "MobBatteryCharging2",
+  "glyph": "BatteryCharge2.regular",
+  "source": "BatteryCharge220Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBAE": {
+  "segoe": "MobBatteryCharging3",
+  "mdl2": "MobBatteryCharging3",
+  "glyph": "BatteryCharge3.regular",
+  "source": "BatteryCharge320Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBAF": {
+  "segoe": "MobBatteryCharging4",
+  "mdl2": "MobBatteryCharging4",
+  "glyph": "BatteryCharge4.regular",
+  "source": "BatteryCharge420Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBB0": {
+  "segoe": "MobBatteryCharging5",
+  "mdl2": "MobBatteryCharging5",
+  "glyph": "BatteryCharge5.regular",
+  "source": "BatteryCharge520Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBB1": {
+  "segoe": "MobBatteryCharging6",
+  "mdl2": "MobBatteryCharging6",
+  "glyph": "BatteryCharge6.regular",
+  "source": "BatteryCharge620Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBB2": {
+  "segoe": "MobBatteryCharging7",
+  "mdl2": "MobBatteryCharging7",
+  "glyph": "BatteryCharge7.regular",
+  "source": "BatteryCharge720Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBB3": {
+  "segoe": "MobBatteryCharging8",
+  "mdl2": "MobBatteryCharging8",
+  "glyph": "BatteryCharge8.regular",
+  "source": "BatteryCharge820Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBB4": {
+  "segoe": "MobBatteryCharging9",
+  "mdl2": "MobBatteryCharging9",
+  "glyph": "BatteryCharge9.regular",
+  "source": "BatteryCharge920Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBB5": {
+  "segoe": "MobBatteryCharging10",
+  "mdl2": "MobBatteryCharging10",
+  "glyph": "BatteryCharge10.regular",
+  "source": "BatteryCharge1020Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBB6": {
+  "segoe": "MobBatterySaver0",
+  "mdl2": "MobBatterySaver0",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBB7": {
+  "segoe": "MobBatterySaver1",
+  "mdl2": "MobBatterySaver1",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBB8": {
+  "segoe": "MobBatterySaver2",
+  "mdl2": "MobBatterySaver2",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBB9": {
+  "segoe": "MobBatterySaver3",
+  "mdl2": "MobBatterySaver3",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBBA": {
+  "segoe": "MobBatterySaver4",
+  "mdl2": "MobBatterySaver4",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBBB": {
+  "segoe": "MobBatterySaver5",
+  "mdl2": "MobBatterySaver5",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBBC": {
+  "segoe": "MobBatterySaver6",
+  "mdl2": "MobBatterySaver6",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBBD": {
+  "segoe": "MobBatterySaver7",
+  "mdl2": "MobBatterySaver7",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBBE": {
+  "segoe": "MobBatterySaver8",
+  "mdl2": "MobBatterySaver8",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBBF": {
+  "segoe": "MobBatterySaver9",
+  "mdl2": "MobBatterySaver9",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBC0": {
+  "segoe": "MobBatterySaver10",
+  "mdl2": "MobBatterySaver10",
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBC6": {
+  "segoe": "Project",
+  "mdl2": "Project",
+  "glyph": "Cast.regular",
+  "source": "Cast20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBD3": {
+  "segoe": "CloudDownload",
+  "mdl2": null,
+  "glyph": "CloudArrowDown.regular",
+  "source": "CloudArrowDown20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBDA": {
+  "segoe": "Family",
+  "mdl2": "Family",
+  "glyph": "People.regular",
+  "source": "People20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBE6": {
+  "segoe": "WindDirection",
+  "mdl2": "WindDirection",
+  "glyph": "WeatherSqualls.regular",
+  "source": "WeatherSqualls20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBE8": {
+  "segoe": "Bug",
+  "mdl2": "Bug",
+  "glyph": "Bug.regular",
+  "source": "Bug20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EBFC": {
+  "segoe": "TabletMode",
+  "mdl2": "TabletMode",
+  "glyph": "Tablet.regular",
+  "source": "Tablet20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC02": {
+  "segoe": "MobBatteryUnknown",
+  "mdl2": "MobBatteryUnknown",
+  "glyph": "BatteryWarning.regular",
+  "source": "BatteryWarning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC05": {
+  "segoe": "NetworkTower",
+  "mdl2": "NetworkTower",
+  "glyph": "Router.regular",
+  "source": "Router20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC06": {
+  "segoe": "CityNext",
+  "mdl2": "CityNext",
+  "glyph": "City.regular",
+  "source": "City20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC07": {
+  "segoe": "CityNext2",
+  "mdl2": "CityNext2",
+  "glyph": "City.regular",
+  "source": "City20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC08": {
+  "segoe": "Courthouse",
+  "mdl2": "Courthouse",
+  "glyph": "BuildingGovernment.regular",
+  "source": "BuildingGovernment20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC09": {
+  "segoe": "Groceries",
+  "mdl2": "Groceries",
+  "glyph": "Cart.regular",
+  "source": "Cart20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC0A": {
+  "segoe": "Sustainable",
+  "mdl2": "Sustainable",
+  "glyph": "LeafOne.regular",
+  "source": "LeafOne20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC0B": {
+  "segoe": "BuildingEnergy",
+  "mdl2": "BuildingEnergy",
+  "glyph": "BuildingFactory.regular",
+  "source": "BuildingFactory20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC15": {
+  "segoe": "MiracastLogoSmall",
+  "mdl2": "MiracastLogoSmall",
+  "glyph": "Cast.regular",
+  "source": "Cast20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC16": {
+  "segoe": "MiracastLogoLarge",
+  "mdl2": "MiracastLogoLarge",
+  "glyph": "Cast.regular",
+  "source": "Cast20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC1B": {
+  "segoe": "Badge",
+  "mdl2": "Badge",
+  "glyph": "Badge.regular",
+  "source": "Badge20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EC20": {
+  "segoe": "MobileLocked",
+  "mdl2": "MobileLocked",
+  "glyph": "PhoneLock.regular",
+  "source": "PhoneLock20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC25": {
+  "segoe": "PersonalFolder",
+  "mdl2": "PersonalFolder",
+  "glyph": "FolderPerson.regular",
+  "source": "FolderPerson20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC26": {
+  "segoe": "HomeGroup",
+  "mdl2": "HomeGroup",
+  "glyph": "HomePerson.regular",
+  "source": "HomePerson20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC27": {
+  "segoe": "MyNetwork",
+  "mdl2": "MyNetwork",
+  "glyph": "People.regular",
+  "source": "People20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC31": {
+  "segoe": "KeyboardFull",
+  "mdl2": "KeyboardFull",
+  "glyph": "Keyboard.regular",
+  "source": "Keyboard20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC32": {
+  "segoe": "Cafe",
+  "mdl2": "Cafe",
+  "glyph": "DrinkCoffee.regular",
+  "source": "DrinkCoffee20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC34": {
+  "segoe": "FormatText",
+  "mdl2": null,
+  "glyph": "TextFont.regular",
+  "source": "TextFont20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC37": {
+  "segoe": "MobSignal1",
+  "mdl2": "MobSignal1",
+  "glyph": "CellularData5.regular",
+  "source": "CellularData520Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC38": {
+  "segoe": "MobSignal2",
+  "mdl2": "MobSignal2",
+  "glyph": "CellularData4.regular",
+  "source": "CellularData420Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC39": {
+  "segoe": "MobSignal3",
+  "mdl2": "MobSignal3",
+  "glyph": "CellularData3.regular",
+  "source": "CellularData320Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC3A": {
+  "segoe": "MobSignal4",
+  "mdl2": "MobSignal4",
+  "glyph": "CellularData2.regular",
+  "source": "CellularData220Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC3B": {
+  "segoe": "MobSignal5",
+  "mdl2": "MobSignal5",
+  "glyph": "CellularData1.regular",
+  "source": "CellularData120Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC3C": {
+  "segoe": "MobWifi1",
+  "mdl2": "MobWifi1",
+  "glyph": "Wifi4.regular",
+  "source": "Wifi420Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC3D": {
+  "segoe": "MobWifi2",
+  "mdl2": "MobWifi2",
+  "glyph": "Wifi3.regular",
+  "source": "Wifi320Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC3E": {
+  "segoe": "MobWifi3",
+  "mdl2": "MobWifi3",
+  "glyph": "Wifi2.regular",
+  "source": "Wifi220Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC3F": {
+  "segoe": "MobWifi4",
+  "mdl2": "MobWifi4",
+  "glyph": "Wifi1.regular",
+  "source": "Wifi120Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC40": {
+  "segoe": "MobAirplane",
+  "mdl2": "MobAirplane",
+  "glyph": "Airplane.regular",
+  "source": "Airplane20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC41": {
+  "segoe": "MobBluetooth",
+  "mdl2": "MobBluetooth",
+  "glyph": "Bluetooth.regular",
+  "source": "Bluetooth20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC42": {
+  "segoe": "MobActionCenter",
+  "mdl2": "MobActionCenter",
+  "glyph": "Alert.regular",
+  "source": "Alert20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC43": {
+  "segoe": "MobLocation",
+  "mdl2": "MobLocation",
+  "glyph": "Location.regular",
+  "source": "Location20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC44": {
+  "segoe": "MobWifiHotspot",
+  "mdl2": "MobWifiHotspot",
+  "glyph": "WifiSettings.regular",
+  "source": "WifiSettings20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC46": {
+  "segoe": "MobQuietHours",
+  "mdl2": "MobQuietHours",
+  "glyph": "WeatherMoon.regular",
+  "source": "WeatherMoon20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC47": {
+  "segoe": "MobDrivingMode",
+  "mdl2": "MobDrivingMode",
+  "glyph": "VehicleCar.regular",
+  "source": "VehicleCar20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC49": {
+  "segoe": "SpeedMedium",
+  "mdl2": "SpeedMedium",
+  "glyph": "TopSpeed.regular",
+  "source": "TopSpeed20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC4A": {
+  "segoe": "SpeedHigh",
+  "mdl2": "SpeedHigh",
+  "glyph": "TopSpeed.regular",
+  "source": "TopSpeed20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC4E": {
+  "segoe": "ThisPC",
+  "mdl2": "ThisPC",
+  "glyph": "Desktop.regular",
+  "source": "Desktop20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC4F": {
+  "segoe": "MusicNote",
+  "mdl2": "MusicNote",
+  "glyph": "MusicNote1.regular",
+  "source": "MusicNote120Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC50": {
+  "segoe": "FileExplorer",
+  "mdl2": "FileExplorer",
+  "glyph": "Folder.regular",
+  "source": "Folder20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC51": {
+  "segoe": "FileExplorerApp",
+  "mdl2": "FileExplorerApp",
+  "glyph": "Folder.regular",
+  "source": "Folder20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC54": {
+  "segoe": "MicOff",
+  "mdl2": "MicOff",
+  "glyph": "MicOff.regular",
+  "source": "MicOff20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EC55": {
+  "segoe": "MicSleep",
+  "mdl2": "MicSleep",
+  "glyph": "MicOff.regular",
+  "source": "MicOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC56": {
+  "segoe": "MicError",
+  "mdl2": "MicError",
+  "glyph": "MicProhibited.regular",
+  "source": "MicProhibited20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC5A": {
+  "segoe": "BarcodeScanner",
+  "mdl2": "BarcodeScanner",
+  "glyph": "BarcodeScanner.regular",
+  "source": "BarcodeScanner20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EC5B": {
+  "segoe": "ReceiptPrinter",
+  "mdl2": "ReceiptPrinter",
+  "glyph": "Receipt.regular",
+  "source": "Receipt20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC61": {
+  "segoe": "CompletedSolid",
+  "mdl2": "CompletedSolid",
+  "glyph": "CheckmarkCircle.filled",
+  "source": "CheckmarkCircle20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC71": {
+  "segoe": "MicOn",
+  "mdl2": "MicOn",
+  "glyph": "Mic.regular",
+  "source": "Mic20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC7A": {
+  "segoe": "DeveloperTools",
+  "mdl2": "DeveloperTools",
+  "glyph": "WindowDevTools.regular",
+  "source": "WindowDevTools20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC7E": {
+  "segoe": "MobCallForwarding",
+  "mdl2": "MobCallForwarding",
+  "glyph": "CallForward.regular",
+  "source": "CallForward20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC7F": {
+  "segoe": "MobCallForwardingMirrored",
+  "mdl2": "MobCallForwardingMirrored",
+  "glyph": "CallForward.regular.rtl",
+  "source": "CallForward20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EC81": {
+  "segoe": "PoliceCar",
+  "mdl2": "PoliceCar",
+  "glyph": "VehicleCar.regular",
+  "source": "VehicleCar20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC87": {
+  "segoe": "Draw",
+  "mdl2": "Draw",
+  "glyph": "Pen.regular",
+  "source": "Pen20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC88": {
+  "segoe": "DrawSolid",
+  "mdl2": "DrawSolid",
+  "glyph": "Pen.filled",
+  "source": "Pen20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC8A": {
+  "segoe": "LowerBrightness",
+  "mdl2": "LowerBrightness",
+  "glyph": "BrightnessLow.regular",
+  "source": "BrightnessLow20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC8F": {
+  "segoe": "ScrollUpDown",
+  "mdl2": "ScrollUpDown",
+  "glyph": "ArrowSort.regular",
+  "source": "ArrowSort20Regular",
+  "transform": "",
+  "how": "hand"
+ },
+ "EC91": {
+  "segoe": "Uninstall",
+  "mdl2": null,
+  "glyph": "Delete.regular",
+  "source": "Delete20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC92": {
+  "segoe": "DateTime",
+  "mdl2": "DateTime",
+  "glyph": "CalendarClock.regular",
+  "source": "CalendarClock20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC94": {
+  "segoe": "HoloLens",
+  "mdl2": null,
+  "glyph": "HeadsetVr.regular",
+  "source": "HeadsetVr20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EC9C": {
+  "segoe": "CloudNotSynced",
+  "mdl2": null,
+  "glyph": "CloudOff.regular",
+  "source": "CloudOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ECA5": {
+  "segoe": "Tiles",
+  "mdl2": "Tiles",
+  "glyph": "Grid.regular",
+  "source": "Grid20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ECAA": {
+  "segoe": "AppIconDefault",
+  "mdl2": "AppIconDefault",
+  "glyph": "Apps.regular",
+  "source": "Apps20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ECAD": {
+  "segoe": "Calories",
+  "mdl2": "Calories",
+  "glyph": "Food.regular",
+  "source": "Food20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ECAF": {
+  "segoe": "POI",
+  "mdl2": null,
+  "glyph": "Location.regular",
+  "source": "Location20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ECC6": {
+  "segoe": "Unit",
+  "mdl2": "Unit",
+  "glyph": "Ruler.regular",
+  "source": "Ruler20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ECC8": {
+  "segoe": "AddTo",
+  "mdl2": "AddTo",
+  "glyph": "AddCircle.regular",
+  "source": "AddCircle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ECC9": {
+  "segoe": "RemoveFrom",
+  "mdl2": "RemoveFrom",
+  "glyph": "SubtractCircle.regular",
+  "source": "SubtractCircle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ECCA": {
+  "segoe": "RadioBtnOff",
+  "mdl2": "RadioBtnOff",
+  "glyph": "RadioButton.regular",
+  "source": "RadioButton20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ECCB": {
+  "segoe": "RadioBtnOn",
+  "mdl2": "RadioBtnOn",
+  "glyph": "RadioButton.filled",
+  "source": "RadioButton20Filled",
+  "transform": "",
+  "how": "hand"
+ },
+ "ECE4": {
+  "segoe": "Blocked2",
+  "mdl2": "Blocked2",
+  "glyph": "Prohibited.regular",
+  "source": "Prohibited20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ECF0": {
+  "segoe": "WiredUSB",
+  "mdl2": "WiredUSB",
+  "glyph": "UsbPlug.regular",
+  "source": "UsbPlug20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ECF1": {
+  "segoe": "WirelessUSB",
+  "mdl2": "WirelessUSB",
+  "glyph": "UsbPlug.regular",
+  "source": "UsbPlug20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ECF3": {
+  "segoe": "USBSafeConnect",
+  "mdl2": "USBSafeConnect",
+  "glyph": "UsbPlug.regular",
+  "source": "UsbPlug20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED0C": {
+  "segoe": "ActionCenterNotificationMirrored",
+  "mdl2": "ActionCenterNotificationMirrored",
+  "glyph": "AlertBadge.regular.rtl",
+  "source": "AlertBadge20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "ED0D": {
+  "segoe": "ActionCenterMirrored",
+  "mdl2": "ActionCenterMirrored",
+  "glyph": "Alert.regular.rtl",
+  "source": "Alert20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "ED0E": {
+  "segoe": "SubscriptionAdd",
+  "mdl2": "SubscriptionAdd",
+  "glyph": "Add.regular",
+  "source": "Add20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED10": {
+  "segoe": "ResetDevice",
+  "mdl2": "ResetDevice",
+  "glyph": "ArrowReset.regular",
+  "source": "ArrowReset20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED11": {
+  "segoe": "SubscriptionAddMirrored",
+  "mdl2": "SubscriptionAddMirrored",
+  "glyph": "Add.regular.rtl",
+  "source": "Add20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "ED14": {
+  "segoe": "QRCode",
+  "mdl2": "QRCode",
+  "glyph": "QrCode.regular",
+  "source": "QrCode20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED15": {
+  "segoe": "Feedback",
+  "mdl2": "Feedback",
+  "glyph": "PersonFeedback.regular",
+  "source": "PersonFeedback20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED1A": {
+  "segoe": "Hide",
+  "mdl2": null,
+  "glyph": "EyeOff.regular",
+  "source": "EyeOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED1E": {
+  "segoe": "Subtitles",
+  "mdl2": "Subtitles",
+  "glyph": "Subtitles.regular",
+  "source": "Subtitles20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "ED21": {
+  "segoe": "RestartUpdate2",
+  "mdl2": null,
+  "glyph": "ArrowRepeatAll.regular",
+  "source": "ArrowRepeatAll20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED25": {
+  "segoe": "OpenFolderHorizontal",
+  "mdl2": "OpenFolderHorizontal",
+  "glyph": "FolderOpen.regular",
+  "source": "FolderOpen20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED28": {
+  "segoe": "CalendarMirrored",
+  "mdl2": "CalendarMirrored",
+  "glyph": "Calendar.regular.rtl",
+  "source": "Calendar20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "ED30": {
+  "segoe": "Headphone0",
+  "mdl2": "Headphone0",
+  "glyph": "Headphones.regular",
+  "source": "Headphones20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED31": {
+  "segoe": "Headphone1",
+  "mdl2": "Headphone1",
+  "glyph": "Headphones.regular",
+  "source": "Headphones20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED32": {
+  "segoe": "Headphone2",
+  "mdl2": "Headphone2",
+  "glyph": "Headphones.regular",
+  "source": "Headphones20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED33": {
+  "segoe": "Headphone3",
+  "mdl2": "Headphone3",
+  "glyph": "Headphones.regular",
+  "source": "Headphones20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED35": {
+  "segoe": "Apps",
+  "mdl2": "Apps",
+  "glyph": "Apps.regular",
+  "source": "Apps20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "ED37": {
+  "segoe": "SearchSparkle",
+  "mdl2": null,
+  "glyph": "SearchSparkle.regular",
+  "source": "SearchSparkle20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "ED39": {
+  "segoe": "KeyboardBrightnessHigh",
+  "mdl2": "KeyboardBrightness",
+  "glyph": "BrightnessHigh.regular",
+  "source": "BrightnessHigh20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED3A": {
+  "segoe": "KeyboardBrightnessLow",
+  "mdl2": "KeyboardLowerBrightness",
+  "glyph": "BrightnessLow.regular",
+  "source": "BrightnessLow20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED3C": {
+  "segoe": "SkipBack10",
+  "mdl2": "SkipBack10",
+  "glyph": "SkipBack10.regular",
+  "source": "SkipBack1020Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "ED3D": {
+  "segoe": "SkipForward30",
+  "mdl2": "SkipForward30",
+  "glyph": "SkipForward30.regular",
+  "source": "SkipForward3020Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "ED41": {
+  "segoe": "TreeFolderFolder",
+  "mdl2": "TreeFolderFolder",
+  "glyph": "Folder.regular",
+  "source": "Folder20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED42": {
+  "segoe": "TreeFolderFolderFill",
+  "mdl2": "TreeFolderFolderFill",
+  "glyph": "Folder.filled",
+  "source": "Folder20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED43": {
+  "segoe": "TreeFolderFolderOpen",
+  "mdl2": "TreeFolderFolderOpen",
+  "glyph": "FolderOpen.regular",
+  "source": "FolderOpen20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED44": {
+  "segoe": "TreeFolderFolderOpenFill",
+  "mdl2": "TreeFolderFolderOpenFill",
+  "glyph": "FolderOpen.filled",
+  "source": "FolderOpen20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED4C": {
+  "segoe": "KeyboardOneHanded",
+  "mdl2": "KeyboardOneHanded",
+  "glyph": "KeyboardLayoutOneHandedLeft.regular",
+  "source": "KeyboardLayoutOneHandedLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED4D": {
+  "segoe": "Narrator",
+  "mdl2": "Narrator",
+  "glyph": "ReadAloud.regular",
+  "source": "ReadAloud20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED53": {
+  "segoe": "EmojiTabPeople",
+  "mdl2": "EmojiTabPeople",
+  "glyph": "Person.regular",
+  "source": "Person20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED54": {
+  "segoe": "EmojiTabSmilesAnimals",
+  "mdl2": "EmojiTabSmilesAnimals",
+  "glyph": "AnimalDog.regular",
+  "source": "AnimalDog20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED55": {
+  "segoe": "EmojiTabCelebrationObjects",
+  "mdl2": "EmojiTabCelebrationObjects",
+  "glyph": "Gift.regular",
+  "source": "Gift20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED56": {
+  "segoe": "EmojiTabFoodPlants",
+  "mdl2": "EmojiTabFoodPlants",
+  "glyph": "Food.regular",
+  "source": "Food20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED57": {
+  "segoe": "EmojiTabTransitPlaces",
+  "mdl2": "EmojiTabTransitPlaces",
+  "glyph": "VehicleCar.regular",
+  "source": "VehicleCar20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED58": {
+  "segoe": "EmojiTabSymbols",
+  "mdl2": "EmojiTabSymbols",
+  "glyph": "Heart.regular",
+  "source": "Heart20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED5A": {
+  "segoe": "EmojiTabFavorites",
+  "mdl2": "EmojiTabFavorites",
+  "glyph": "Star.regular",
+  "source": "Star20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED5E": {
+  "segoe": "Ruler",
+  "mdl2": "Ruler",
+  "glyph": "Ruler.regular",
+  "source": "Ruler20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED5F": {
+  "segoe": "FingerInking",
+  "mdl2": "FingerInking",
+  "glyph": "HandDraw.regular",
+  "source": "HandDraw20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED60": {
+  "segoe": "StrokeErase",
+  "mdl2": "StrokeErase",
+  "glyph": "Eraser.regular",
+  "source": "Eraser20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED61": {
+  "segoe": "PointErase",
+  "mdl2": "PointErase",
+  "glyph": "EraserSmall.regular",
+  "source": "EraserSmall20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED62": {
+  "segoe": "ClearAllInk",
+  "mdl2": "ClearAllInk",
+  "glyph": "EraserTool.regular",
+  "source": "EraserTool20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED63": {
+  "segoe": "Pencil",
+  "mdl2": "Pencil",
+  "glyph": "Pen.regular",
+  "source": "Pen20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED64": {
+  "segoe": "Marker",
+  "mdl2": "Marker",
+  "glyph": "Highlight.regular",
+  "source": "Highlight20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED6A": {
+  "segoe": "CloseForeground",
+  "mdl2": null,
+  "glyph": "Dismiss.regular",
+  "source": "Dismiss20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED6B": {
+  "segoe": "MaximizeForeground",
+  "mdl2": null,
+  "glyph": "Maximize.regular",
+  "source": "Maximize20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "ED6C": {
+  "segoe": "MinimizeForeground",
+  "mdl2": null,
+  "glyph": "Subtract.regular",
+  "source": "Subtract20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDA2": {
+  "segoe": "HardDrive",
+  "mdl2": "HardDrive",
+  "glyph": "HardDrive.regular",
+  "source": "HardDrive20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EDA3": {
+  "segoe": "NetworkAdapter",
+  "mdl2": "NetworkAdapter",
+  "glyph": "NetworkAdapter.regular",
+  "source": "NetworkAdapter16Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EDA4": {
+  "segoe": "Touchscreen",
+  "mdl2": "Touchscreen",
+  "glyph": "HandLeft.regular",
+  "source": "HandLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDA5": {
+  "segoe": "NetworkPrinter",
+  "mdl2": "NetworkPrinter",
+  "glyph": "Print.regular",
+  "source": "Print20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDA6": {
+  "segoe": "CloudPrinter",
+  "mdl2": "CloudPrinter",
+  "glyph": "Print.regular",
+  "source": "Print20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDA7": {
+  "segoe": "KeyboardShortcut",
+  "mdl2": "KeyboardShortcut",
+  "glyph": "Keyboard.regular",
+  "source": "Keyboard20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDAB": {
+  "segoe": "SyncBadge12",
+  "mdl2": "SyncBadge12",
+  "glyph": "ArrowSync.regular",
+  "source": "ArrowSync20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDAC": {
+  "segoe": "RingerBadge12",
+  "mdl2": "RingerBadge12",
+  "glyph": "Alert.regular",
+  "source": "Alert20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDAD": {
+  "segoe": "AsteriskBadge12",
+  "mdl2": "AsteriskBadge12",
+  "glyph": "TextAsterisk.regular",
+  "source": "TextAsterisk20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDAE": {
+  "segoe": "ErrorBadge12",
+  "mdl2": "ErrorBadge12",
+  "glyph": "ErrorCircle.regular",
+  "source": "ErrorCircle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDAF": {
+  "segoe": "CircleRingBadge12",
+  "mdl2": "CircleRingBadge12",
+  "glyph": "Circle.regular",
+  "source": "Circle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDB0": {
+  "segoe": "CircleFillBadge12",
+  "mdl2": "CircleFillBadge12",
+  "glyph": "Circle.filled",
+  "source": "Circle20Filled",
+  "transform": "",
+  "how": "hand"
+ },
+ "EDB1": {
+  "segoe": "ImportantBadge12",
+  "mdl2": "ImportantBadge12",
+  "glyph": "Important.regular",
+  "source": "Important20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDB3": {
+  "segoe": "MailBadge12",
+  "mdl2": "MailBadge12",
+  "glyph": "Mail.regular",
+  "source": "Mail20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDB4": {
+  "segoe": "PauseBadge12",
+  "mdl2": "PauseBadge12",
+  "glyph": "Pause.regular",
+  "source": "Pause20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDB5": {
+  "segoe": "PlayBadge12",
+  "mdl2": "PlayBadge12",
+  "glyph": "Play.regular",
+  "source": "Play20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDD5": {
+  "segoe": "CaretLeft8",
+  "mdl2": null,
+  "glyph": "CaretLeft.regular",
+  "source": "CaretLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDD6": {
+  "segoe": "CaretRight8",
+  "mdl2": "CaretRight8",
+  "glyph": "CaretRight.regular",
+  "source": "CaretRight20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDD7": {
+  "segoe": "CaretUp8",
+  "mdl2": null,
+  "glyph": "CaretUp.regular",
+  "source": "CaretUp20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDD8": {
+  "segoe": "CaretDown8",
+  "mdl2": null,
+  "glyph": "CaretDown.regular",
+  "source": "CaretDown20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDD9": {
+  "segoe": "CaretLeftSolid8",
+  "mdl2": "CaretLeftSolid8",
+  "glyph": "CaretLeft.filled",
+  "source": "CaretLeft20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDDA": {
+  "segoe": "CaretRightSolid8",
+  "mdl2": "CaretRightSolid8",
+  "glyph": "CaretRight.filled",
+  "source": "CaretRight20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDDB": {
+  "segoe": "CaretUpSolid8",
+  "mdl2": "CaretUpSolid8",
+  "glyph": "CaretUp.filled",
+  "source": "CaretUp20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDDC": {
+  "segoe": "CaretDownSolid8",
+  "mdl2": "CaretDownSolid8",
+  "glyph": "CaretDown.filled",
+  "source": "CaretDown20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDE0": {
+  "segoe": "Strikethrough",
+  "mdl2": "Strikethrough",
+  "glyph": "TextStrikethrough.regular",
+  "source": "TextStrikethrough20Regular",
+  "transform": "",
+  "how": "prefix"
+ },
+ "EDE1": {
+  "segoe": "Export",
+  "mdl2": "Export",
+  "glyph": "ArrowExport.regular",
+  "source": "ArrowExport20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDE2": {
+  "segoe": "ExportMirrored",
+  "mdl2": "ExportMirrored",
+  "glyph": "ArrowExport.regular.rtl",
+  "source": "ArrowExport20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EDE4": {
+  "segoe": "CloudSearch",
+  "mdl2": "CloudSearch",
+  "glyph": "Cloud.regular",
+  "source": "Cloud20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EDFB": {
+  "segoe": "CalligraphyPen",
+  "mdl2": "CalligraphyPen",
+  "glyph": "CalligraphyPen.regular",
+  "source": "CalligraphyPen20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EE1A": {
+  "segoe": "FolderSearch",
+  "mdl2": null,
+  "glyph": "FolderSearch.regular",
+  "source": "FolderSearch20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EE1B": {
+  "segoe": "RecordStop",
+  "mdl2": null,
+  "glyph": "RecordStop.regular",
+  "source": "RecordStop20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EE35": {
+  "segoe": "ReplyMirrored",
+  "mdl2": "ReplyMirrored",
+  "glyph": "ArrowReply.regular.rtl",
+  "source": "ArrowReply20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EE47": {
+  "segoe": "MiniExpand2Mirrored",
+  "mdl2": "MiniExpand2Mirrored",
+  "glyph": "ArrowMaximize.regular.rtl",
+  "source": "ArrowMaximize20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EE49": {
+  "segoe": "MiniContract2Mirrored",
+  "mdl2": "MiniContract2Mirrored",
+  "glyph": "ArrowMinimize.regular.rtl",
+  "source": "ArrowMinimize20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EE4A": {
+  "segoe": "Play36",
+  "mdl2": "Play36",
+  "glyph": "Play.regular",
+  "source": "Play20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EE4D": {
+  "segoe": "DualScreen2",
+  "mdl2": null,
+  "glyph": "DualScreen.regular",
+  "source": "DualScreen20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EE51": {
+  "segoe": "CaptureRecord",
+  "mdl2": null,
+  "glyph": "Record.regular",
+  "source": "Record20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EE57": {
+  "segoe": "GuestUser",
+  "mdl2": "GuestUser",
+  "glyph": "PersonQuestionMark.regular",
+  "source": "PersonQuestionMark20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EE63": {
+  "segoe": "SettingsBattery",
+  "mdl2": "SettingsBattery",
+  "glyph": "Battery10.regular",
+  "source": "Battery1020Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EE6F": {
+  "segoe": "GenericScan",
+  "mdl2": "GenericScan",
+  "glyph": "Scan.regular",
+  "source": "Scan20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EE71": {
+  "segoe": "ImageExport",
+  "mdl2": "ImageExport",
+  "glyph": "ImageArrowForward.regular",
+  "source": "ImageArrowForward20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EE7E": {
+  "segoe": "FIDOPasskey",
+  "mdl2": null,
+  "glyph": "PersonPasskey.regular",
+  "source": "PersonPasskey20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EE92": {
+  "segoe": "TrackersMirrored",
+  "mdl2": "TrackersMirrored",
+  "glyph": "EyeTracking.regular.rtl",
+  "source": "EyeTracking20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EE93": {
+  "segoe": "DateTimeMirrored",
+  "mdl2": "DateTimeMirrored",
+  "glyph": "CalendarClock.regular.rtl",
+  "source": "CalendarClock20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EE95": {
+  "segoe": "StopSolid",
+  "mdl2": null,
+  "glyph": "Stop.filled",
+  "source": "Stop20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "EEA0": {
+  "segoe": "RAM",
+  "mdl2": null,
+  "glyph": "Ram.regular",
+  "source": "Ram20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EEA1": {
+  "segoe": "CPU",
+  "mdl2": null,
+  "glyph": "Server.regular",
+  "source": "Server20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EF17": {
+  "segoe": "StrokeEraseMirrored",
+  "mdl2": "StrokeEraseMirrored",
+  "glyph": "Eraser.regular.rtl",
+  "source": "Eraser20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EF18": {
+  "segoe": "PointEraseMirrored",
+  "mdl2": "PointEraseMirrored",
+  "glyph": "EraserSmall.regular.rtl",
+  "source": "EraserSmall20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EF19": {
+  "segoe": "ClearAllInkMirrored",
+  "mdl2": "ClearAllInkMirrored",
+  "glyph": "EraserTool.regular.rtl",
+  "source": "EraserTool20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "EF20": {
+  "segoe": "Marquee",
+  "mdl2": "Marquee",
+  "glyph": "SelectObject.regular",
+  "source": "SelectObject20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EF2C": {
+  "segoe": "ChromeCloseContrast",
+  "mdl2": "ChromeCloseContrast",
+  "glyph": "Dismiss.regular",
+  "source": "Dismiss20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EF2D": {
+  "segoe": "ChromeMinimizeContrast",
+  "mdl2": "ChromeMinimizeContrast",
+  "glyph": "Subtract.regular",
+  "source": "Subtract20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EF2E": {
+  "segoe": "ChromeMaximizeContrast",
+  "mdl2": "ChromeMaximizeContrast",
+  "glyph": "Maximize.regular",
+  "source": "Maximize20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EF2F": {
+  "segoe": "ChromeRestoreContrast",
+  "mdl2": "ChromeRestoreContrast",
+  "glyph": "SquareMultiple.regular",
+  "source": "SquareMultiple20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EF3B": {
+  "segoe": "Replay",
+  "mdl2": "Replay",
+  "glyph": "Replay.regular",
+  "source": "Replay20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EF3C": {
+  "segoe": "Eyedropper",
+  "mdl2": "Eyedropper",
+  "glyph": "Eyedropper.regular",
+  "source": "Eyedropper20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EF3E": {
+  "segoe": "PINPad",
+  "mdl2": "PINPad",
+  "glyph": "Dialpad.regular",
+  "source": "Dialpad20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EF3F": {
+  "segoe": "SignatureCapture",
+  "mdl2": "SignatureCapture",
+  "glyph": "Signature.regular",
+  "source": "Signature20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EF42": {
+  "segoe": "MarketDown",
+  "mdl2": null,
+  "glyph": "ArrowTrendingDown.regular",
+  "source": "ArrowTrendingDown20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EF60": {
+  "segoe": "TextEdit",
+  "mdl2": null,
+  "glyph": "TextEditStyle.regular",
+  "source": "TextEditStyle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EF6B": {
+  "segoe": "LandscapeOrientation",
+  "mdl2": "LandscapeOrientation",
+  "glyph": "DocumentLandscape.regular",
+  "source": "DocumentLandscape20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EF90": {
+  "segoe": "Flow",
+  "mdl2": "Flow",
+  "glyph": "Flow.regular",
+  "source": "Flow20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "EFA5": {
+  "segoe": "Touchpad",
+  "mdl2": "Touchpad",
+  "glyph": "Cursor.regular",
+  "source": "Cursor20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EFA9": {
+  "segoe": "Speech",
+  "mdl2": "Speech",
+  "glyph": "Mic.regular",
+  "source": "Mic20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "EFDA": {
+  "segoe": "DocumentManagement",
+  "mdl2": null,
+  "glyph": "DocumentFolder.regular",
+  "source": "DocumentFolder20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F000": {
+  "segoe": "KnowledgeArticle",
+  "mdl2": "KnowledgeArticle",
+  "glyph": "BookOpen.regular",
+  "source": "BookOpen20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F003": {
+  "segoe": "Relationship",
+  "mdl2": "Relationship",
+  "glyph": "Link.regular",
+  "source": "Link20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F012": {
+  "segoe": "ZipFolder",
+  "mdl2": null,
+  "glyph": "FolderZip.regular",
+  "source": "FolderZip20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F034": {
+  "segoe": "Widget",
+  "mdl2": null,
+  "glyph": "Apps.regular",
+  "source": "Apps20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F036": {
+  "segoe": "WidgetAdd",
+  "mdl2": null,
+  "glyph": "AppsAddIn.regular",
+  "source": "AppsAddIn20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F03D": {
+  "segoe": "PasteSparkle",
+  "mdl2": null,
+  "glyph": "ClipboardPaste.regular",
+  "source": "ClipboardPaste20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F03E": {
+  "segoe": "AdvancedPaste",
+  "mdl2": null,
+  "glyph": "ClipboardPaste.regular",
+  "source": "ClipboardPaste20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F08A": {
+  "segoe": "DefenderApp",
+  "mdl2": null,
+  "glyph": "Shield.regular",
+  "source": "Shield20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F08C": {
+  "segoe": "BlueLight",
+  "mdl2": "BlueLight",
+  "glyph": "WeatherMoon.regular",
+  "source": "WeatherMoon20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F08D": {
+  "segoe": "CaretSolidLeft",
+  "mdl2": null,
+  "glyph": "CaretLeft.filled",
+  "source": "CaretLeft20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F08E": {
+  "segoe": "CaretSolidDown",
+  "mdl2": null,
+  "glyph": "CaretDown.filled",
+  "source": "CaretDown20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F08F": {
+  "segoe": "CaretSolidRight",
+  "mdl2": null,
+  "glyph": "CaretRight.filled",
+  "source": "CaretRight20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F090": {
+  "segoe": "CaretSolidUp",
+  "mdl2": null,
+  "glyph": "CaretUp.filled",
+  "source": "CaretUp20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F0AD": {
+  "segoe": "ArrowUp8",
+  "mdl2": "ArrowUp8",
+  "glyph": "ArrowUp.regular",
+  "source": "ArrowUp20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F0AE": {
+  "segoe": "ArrowDown8",
+  "mdl2": "ArrowDown8",
+  "glyph": "ArrowDown.regular",
+  "source": "ArrowDown20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F0AF": {
+  "segoe": "ArrowRight8",
+  "mdl2": "ArrowRight8",
+  "glyph": "ArrowRight.regular",
+  "source": "ArrowRight20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F0B0": {
+  "segoe": "ArrowLeft8",
+  "mdl2": "ArrowLeft8",
+  "glyph": "ArrowLeft.regular",
+  "source": "ArrowLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F0B4": {
+  "segoe": "Protractor",
+  "mdl2": "Protractor",
+  "glyph": "Ruler.regular",
+  "source": "Ruler20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F0B5": {
+  "segoe": "ChecklistMirrored",
+  "mdl2": "ChecklistMirrored",
+  "glyph": "TaskListRtl.regular.rtl",
+  "source": "TaskListRtl20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "F0B9": {
+  "segoe": "Connected",
+  "mdl2": "Connected",
+  "glyph": "Connected.regular",
+  "source": "Connected20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F0C5": {
+  "segoe": "WindowsUpdate",
+  "mdl2": null,
+  "glyph": "ArrowSync.regular",
+  "source": "ArrowSync20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F0C6": {
+  "segoe": "PencilFill",
+  "mdl2": "PencilFill",
+  "glyph": "Pen.filled",
+  "source": "Pen20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F0C7": {
+  "segoe": "CalligraphyFill",
+  "mdl2": "CalligraphyFill",
+  "glyph": "CalligraphyPen.filled",
+  "source": "CalligraphyPen20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F0D2": {
+  "segoe": "BackMirrored",
+  "mdl2": "BackMirrored",
+  "glyph": "ArrowLeft.regular.rtl",
+  "source": "ArrowLeft20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "F0D3": {
+  "segoe": "ForwardMirrored",
+  "mdl2": "ForwardMirrored",
+  "glyph": "ArrowRight.regular.rtl",
+  "source": "ArrowRight20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "F0D5": {
+  "segoe": "ChromeBackContrast",
+  "mdl2": "ChromeBackContrast",
+  "glyph": "ArrowLeft.regular",
+  "source": "ArrowLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F0D6": {
+  "segoe": "ChromeBackContrastMirrored",
+  "mdl2": "ChromeBackContrastMirrored",
+  "glyph": "ArrowLeft.regular.rtl",
+  "source": "ArrowLeft20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "F0D7": {
+  "segoe": "ChromeBackToWindowContrast",
+  "mdl2": "ChromeBackToWindowContrast",
+  "glyph": "FullScreenMinimize.regular",
+  "source": "FullScreenMinimize20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F0D8": {
+  "segoe": "ChromeFullScreenContrast",
+  "mdl2": "ChromeFullScreenContrast",
+  "glyph": "FullScreenMaximize.regular",
+  "source": "FullScreenMaximize20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F0E2": {
+  "segoe": "GridView",
+  "mdl2": "GridView",
+  "glyph": "Grid.regular",
+  "source": "Grid20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F0E3": {
+  "segoe": "ClipboardList",
+  "mdl2": "ClipboardList",
+  "glyph": "ClipboardTextLtr.regular",
+  "source": "ClipboardTextLtr20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F0E4": {
+  "segoe": "ClipboardListMirrored",
+  "mdl2": "ClipboardListMirrored",
+  "glyph": "ClipboardTextRtl.regular.rtl",
+  "source": "ClipboardTextRtl20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "F0E7": {
+  "segoe": "OutlineHalfStarLeft",
+  "mdl2": "OutlineHalfStarLeft",
+  "glyph": "StarHalf.regular",
+  "source": "StarHalf20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F0E8": {
+  "segoe": "OutlineHalfStarRight",
+  "mdl2": "OutlineHalfStarRight",
+  "glyph": "StarHalf.regular.rtl",
+  "source": "StarHalf20Regular",
+  "transform": "mirror",
+  "how": "hand"
+ },
+ "F0F7": {
+  "segoe": "OutlineStarLeftHalf",
+  "mdl2": "OutlineStarLeftHalf",
+  "glyph": "StarHalf.regular",
+  "source": "StarHalf20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F0F8": {
+  "segoe": "OutlineStarRightHalf",
+  "mdl2": "OutlineStarRightHalf",
+  "glyph": "StarHalf.regular.rtl",
+  "source": "StarHalf20Regular",
+  "transform": "mirror",
+  "how": "hand"
+ },
+ "F106": {
+  "segoe": "PageList",
+  "mdl2": null,
+  "glyph": "DocumentBulletList.regular",
+  "source": "DocumentBulletList20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F110": {
+  "segoe": "EnglishPunctuation",
+  "mdl2": "EnglishPunctuation",
+  "glyph": "Keyboard.regular",
+  "source": "Keyboard20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F112": {
+  "segoe": "ReadOutLoud",
+  "mdl2": null,
+  "glyph": "ReadAloud.regular",
+  "source": "ReadAloud20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F117": {
+  "segoe": "ProjectToDevice",
+  "mdl2": null,
+  "glyph": "Cast.regular",
+  "source": "Cast20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F119": {
+  "segoe": "HMD",
+  "mdl2": "HMD",
+  "glyph": "HeadsetVr.regular",
+  "source": "HeadsetVr20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F120": {
+  "segoe": "TaskManagerApp",
+  "mdl2": null,
+  "glyph": "DataUsage.regular",
+  "source": "DataUsage20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F128": {
+  "segoe": "StrokeErase2",
+  "mdl2": "StrokeErase2",
+  "glyph": "Eraser.regular",
+  "source": "Eraser20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F129": {
+  "segoe": "SmallErase",
+  "mdl2": "SmallErase",
+  "glyph": "EraserSmall.regular",
+  "source": "EraserSmall20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F12A": {
+  "segoe": "LargeErase",
+  "mdl2": "LargeErase",
+  "glyph": "EraserMedium.regular",
+  "source": "EraserMedium20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F12B": {
+  "segoe": "FolderHorizontal",
+  "mdl2": "FolderHorizontal",
+  "glyph": "Folder.regular",
+  "source": "Folder20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F12E": {
+  "segoe": "MicrophoneListening",
+  "mdl2": "MicrophoneListening",
+  "glyph": "MicPulse.regular",
+  "source": "MicPulse20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F131": {
+  "segoe": "Video360",
+  "mdl2": "Video360",
+  "glyph": "Video360.regular",
+  "source": "Video36020Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F133": {
+  "segoe": "GiftboxOpen",
+  "mdl2": "GiftboxOpen",
+  "glyph": "Gift.regular",
+  "source": "Gift20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F13B": {
+  "segoe": "StatusTriangleExclamation",
+  "mdl2": "StatusTriangleExclamation",
+  "glyph": "Warning.regular",
+  "source": "Warning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F13C": {
+  "segoe": "StatusCircleExclamation",
+  "mdl2": "StatusCircleExclamation",
+  "glyph": "ErrorCircle.regular",
+  "source": "ErrorCircle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F13D": {
+  "segoe": "StatusCircleErrorX",
+  "mdl2": "StatusCircleErrorX",
+  "glyph": "DismissCircle.regular",
+  "source": "DismissCircle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F13E": {
+  "segoe": "StatusCircleCheckmark",
+  "mdl2": "StatusCircleCheckmark",
+  "glyph": "CheckmarkCircle.regular",
+  "source": "CheckmarkCircle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F13F": {
+  "segoe": "StatusCircleInfo",
+  "mdl2": "StatusCircleInfo",
+  "glyph": "Info.regular",
+  "source": "Info20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F140": {
+  "segoe": "StatusCircleBlock",
+  "mdl2": "StatusCircleBlock",
+  "glyph": "Prohibited.regular",
+  "source": "Prohibited20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F141": {
+  "segoe": "StatusCircleBlock2",
+  "mdl2": "StatusCircleBlock2",
+  "glyph": "Prohibited.regular",
+  "source": "Prohibited20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F142": {
+  "segoe": "StatusCircleQuestionMark",
+  "mdl2": "StatusCircleQuestionMark",
+  "glyph": "QuestionCircle.regular",
+  "source": "QuestionCircle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F143": {
+  "segoe": "StatusCircleSync",
+  "mdl2": "StatusCircleSync",
+  "glyph": "ArrowSyncCircle.regular",
+  "source": "ArrowSyncCircle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F160": {
+  "segoe": "Emoji3",
+  "mdl2": null,
+  "glyph": "EmojiLaugh.regular",
+  "source": "EmojiLaugh20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F167": {
+  "segoe": "InfoSolid",
+  "mdl2": "InfoSolid",
+  "glyph": "Info.filled",
+  "source": "Info20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F168": {
+  "segoe": "GroupList",
+  "mdl2": "GroupList",
+  "glyph": "GroupList.regular",
+  "source": "GroupList20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F16B": {
+  "segoe": "Checkbox14",
+  "mdl2": "Checkbox14",
+  "glyph": "CheckboxUnchecked.regular",
+  "source": "CheckboxUnchecked20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F16C": {
+  "segoe": "CheckboxComposite14",
+  "mdl2": "CheckboxComposite14",
+  "glyph": "CheckboxChecked.regular",
+  "source": "CheckboxChecked20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F16D": {
+  "segoe": "CheckboxIndeterminateCombo14",
+  "mdl2": "CheckboxIndeterminateCombo14",
+  "glyph": "CheckboxIndeterminate.regular",
+  "source": "CheckboxIndeterminate20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F16E": {
+  "segoe": "CheckboxIndeterminateCombo",
+  "mdl2": "CheckboxIndeterminateCombo",
+  "glyph": "CheckboxIndeterminate.regular",
+  "source": "CheckboxIndeterminate20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F182": {
+  "segoe": "ScreenTime",
+  "mdl2": "ScreenTime",
+  "glyph": "PhoneScreenTime.regular",
+  "source": "PhoneScreenTime20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F196": {
+  "segoe": "Beaker",
+  "mdl2": null,
+  "glyph": "Beaker.regular",
+  "source": "Beaker20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F19D": {
+  "segoe": "EyeGaze",
+  "mdl2": "EyeGaze",
+  "glyph": "EyeTracking.regular",
+  "source": "EyeTracking20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F19E": {
+  "segoe": "ToggleLeft",
+  "mdl2": "ToggleLeft",
+  "glyph": "ToggleLeft.regular",
+  "source": "ToggleLeft20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F19F": {
+  "segoe": "ToggleRight",
+  "mdl2": "ToggleRight",
+  "glyph": "ToggleRight.regular",
+  "source": "ToggleRight20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F1A2": {
+  "segoe": "FullView",
+  "mdl2": null,
+  "glyph": "FullScreenMaximize.regular",
+  "source": "FullScreenMaximize20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F1AD": {
+  "segoe": "WindowsInsider",
+  "mdl2": "WindowsInsider",
+  "glyph": "PersonStar.regular",
+  "source": "PersonStar20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F1B9": {
+  "segoe": "LassoSparkle",
+  "mdl2": null,
+  "glyph": "Lasso.regular",
+  "source": "Lasso20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F1BE": {
+  "segoe": "Lasso",
+  "mdl2": null,
+  "glyph": "Lasso.regular",
+  "source": "Lasso20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F1D4": {
+  "segoe": "TranslateSparkle",
+  "mdl2": null,
+  "glyph": "Translate.regular",
+  "source": "Translate20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F1D8": {
+  "segoe": "StatusCheckmark",
+  "mdl2": "StatusCheckmark",
+  "glyph": "Checkmark.regular",
+  "source": "Checkmark20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F1DB": {
+  "segoe": "MobQuietHoursSolid",
+  "mdl2": null,
+  "glyph": "WeatherMoon.filled",
+  "source": "WeatherMoon20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F1E8": {
+  "segoe": "LeafTwo",
+  "mdl2": null,
+  "glyph": "LeafTwo.regular",
+  "source": "LeafTwo20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F207": {
+  "segoe": "GridviewGroup",
+  "mdl2": null,
+  "glyph": "GridDots.regular",
+  "source": "GridDots20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F210": {
+  "segoe": "KeyboardSettings",
+  "mdl2": "KeyboardSettings",
+  "glyph": "KeyboardShift.regular",
+  "source": "KeyboardShift20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F22C": {
+  "segoe": "IOT",
+  "mdl2": "IOT",
+  "glyph": "Iot.regular",
+  "source": "Iot20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F22E": {
+  "segoe": "UnknownMirrored",
+  "mdl2": "UnknownMirrored",
+  "glyph": "Question.regular.rtl",
+  "source": "Question20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "F232": {
+  "segoe": "GridViewSmall",
+  "mdl2": null,
+  "glyph": "Grid.regular",
+  "source": "Grid20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F246": {
+  "segoe": "ViewDashboard",
+  "mdl2": "ViewDashboard",
+  "glyph": "Board.regular",
+  "source": "Board20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F261": {
+  "segoe": "Keyboard12Key",
+  "mdl2": "Keyboard12Key",
+  "glyph": "Keyboard123.regular",
+  "source": "Keyboard12320Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F26B": {
+  "segoe": "KeyboardDock",
+  "mdl2": "KeyboardDock",
+  "glyph": "KeyboardDock.regular",
+  "source": "KeyboardDock20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F271": {
+  "segoe": "PointerHand",
+  "mdl2": "PointerHand",
+  "glyph": "HandPoint.regular",
+  "source": "HandPoint20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F272": {
+  "segoe": "Bullseye",
+  "mdl2": "Bullseye",
+  "glyph": "Target.regular",
+  "source": "Target20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F27C": {
+  "segoe": "Earbudsingle",
+  "mdl2": null,
+  "glyph": "Headphones.regular",
+  "source": "Headphones20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F285": {
+  "segoe": "MobSnooze",
+  "mdl2": null,
+  "glyph": "AlertSnooze.regular",
+  "source": "AlertSnooze20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F28B": {
+  "segoe": "DocumentApproval",
+  "mdl2": null,
+  "glyph": "DocumentCheckmark.regular",
+  "source": "DocumentCheckmark20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F2A3": {
+  "segoe": "MobNotificationBell",
+  "mdl2": null,
+  "glyph": "Alert.regular",
+  "source": "Alert20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F2A5": {
+  "segoe": "MobNotificationBellFilled",
+  "mdl2": null,
+  "glyph": "Alert.filled",
+  "source": "Alert20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F2A8": {
+  "segoe": "MobSnoozeFilled",
+  "mdl2": null,
+  "glyph": "AlertSnooze.filled",
+  "source": "AlertSnooze20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F2B7": {
+  "segoe": "LocaleLanguage",
+  "mdl2": "LocaleLanguage",
+  "glyph": "LocalLanguage.regular",
+  "source": "LocalLanguage20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F2C1": {
+  "segoe": "CameraArrowUp",
+  "mdl2": null,
+  "glyph": "CameraArrowUp.regular",
+  "source": "CameraArrowUp20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F2C7": {
+  "segoe": "BulletedList2",
+  "mdl2": null,
+  "glyph": "TextBulletListLtr.regular",
+  "source": "TextBulletListLtr20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F2C8": {
+  "segoe": "BulletedList2Mirrored",
+  "mdl2": null,
+  "glyph": "TextBulletListRtl.regular.rtl",
+  "source": "TextBulletListRtl20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "F2CE": {
+  "segoe": "FolderList",
+  "mdl2": null,
+  "glyph": "FolderList.regular",
+  "source": "FolderList20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F2D9": {
+  "segoe": "CirclePause",
+  "mdl2": null,
+  "glyph": "PauseCircle.regular",
+  "source": "PauseCircle20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F305": {
+  "segoe": "Restart3",
+  "mdl2": null,
+  "glyph": "ArrowClockwise.regular",
+  "source": "ArrowClockwise20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F353": {
+  "segoe": "Emoji4",
+  "mdl2": null,
+  "glyph": "EmojiSmileSlight.regular",
+  "source": "EmojiSmileSlight20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F354": {
+  "segoe": "ColorSolid",
+  "mdl2": "ColorSolid",
+  "glyph": "Color.filled",
+  "source": "Color20Filled",
+  "transform": "",
+  "how": "exact"
+ },
+ "F384": {
+  "segoe": "NetworkOffline",
+  "mdl2": "NetworkOffline",
+  "glyph": "GlobeOff.regular",
+  "source": "GlobeOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F385": {
+  "segoe": "NetworkConnected",
+  "mdl2": "NetworkConnected",
+  "glyph": "Globe.regular",
+  "source": "Globe20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F3B1": {
+  "segoe": "SignOut",
+  "mdl2": "SignOut",
+  "glyph": "SignOut.regular",
+  "source": "SignOut20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F3BF": {
+  "segoe": "LikeSolid",
+  "mdl2": null,
+  "glyph": "ThumbLike.filled",
+  "source": "ThumbLike20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F3C0": {
+  "segoe": "DislikeSolid",
+  "mdl2": null,
+  "glyph": "ThumbDislike.filled",
+  "source": "ThumbDislike20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F3CC": {
+  "segoe": "StatusInfo",
+  "mdl2": "StatusInfo",
+  "glyph": "Info.regular",
+  "source": "Info20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F405": {
+  "segoe": "DeclineCall",
+  "mdl2": null,
+  "glyph": "CallEnd.regular",
+  "source": "CallEnd20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F406": {
+  "segoe": "ClippingTool",
+  "mdl2": "ClippingTool",
+  "glyph": "Cut.regular",
+  "source": "Cut20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F407": {
+  "segoe": "RectangularClipping",
+  "mdl2": "RectangularClipping",
+  "glyph": "ScreenCut.regular",
+  "source": "ScreenCut20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F40B": {
+  "segoe": "FindMyPhone",
+  "mdl2": null,
+  "glyph": "PhoneKey.regular",
+  "source": "PhoneKey20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F413": {
+  "segoe": "CopyTo",
+  "mdl2": "CopyTo",
+  "glyph": "Copy.regular",
+  "source": "Copy20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F427": {
+  "segoe": "IDBadge",
+  "mdl2": null,
+  "glyph": "ContactCard.regular",
+  "source": "ContactCard20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F429": {
+  "segoe": "ChatAdd",
+  "mdl2": null,
+  "glyph": "ChatAdd.regular",
+  "source": "ChatAdd20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F42F": {
+  "segoe": "SpeedHigh2",
+  "mdl2": null,
+  "glyph": "TopSpeed.regular",
+  "source": "TopSpeed20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F432": {
+  "segoe": "BatterySaver",
+  "mdl2": null,
+  "glyph": "BatterySaver.regular",
+  "source": "BatterySaver20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F439": {
+  "segoe": "DynamicLock",
+  "mdl2": "DynamicLock",
+  "glyph": "LockClosed.regular",
+  "source": "LockClosed20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F473": {
+  "segoe": "MobWifiWarning1",
+  "mdl2": "MobWifiWarning1",
+  "glyph": "WifiWarning.regular",
+  "source": "WifiWarning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F474": {
+  "segoe": "MobWifiWarning2",
+  "mdl2": "MobWifiWarning2",
+  "glyph": "WifiWarning.regular",
+  "source": "WifiWarning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F475": {
+  "segoe": "MobWifiWarning3",
+  "mdl2": "MobWifiWarning3",
+  "glyph": "WifiWarning.regular",
+  "source": "WifiWarning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F476": {
+  "segoe": "MobWifiWarning4",
+  "mdl2": "MobWifiWarning4",
+  "glyph": "WifiWarning.regular",
+  "source": "WifiWarning20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F49A": {
+  "segoe": "Globe2",
+  "mdl2": "Globe2",
+  "glyph": "Globe.regular",
+  "source": "Globe20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F4A9": {
+  "segoe": "GIF",
+  "mdl2": "GIF",
+  "glyph": "Gif.regular",
+  "source": "Gif20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F4AA": {
+  "segoe": "Sticker2",
+  "mdl2": "Sticker2",
+  "glyph": "Sticker.regular",
+  "source": "Sticker20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F4BD": {
+  "segoe": "Snooze",
+  "mdl2": null,
+  "glyph": "Snooze.regular",
+  "source": "Snooze20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F4C0": {
+  "segoe": "Earbud",
+  "mdl2": "Earbud",
+  "glyph": "Headphones.regular",
+  "source": "Headphones20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F4C3": {
+  "segoe": "MixVolumes",
+  "mdl2": "MixVolumes",
+  "glyph": "Options.regular",
+  "source": "Options20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F53F": {
+  "segoe": "GrammarOptions",
+  "mdl2": null,
+  "glyph": "TextGrammarSettings.regular",
+  "source": "TextGrammarSettings20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F540": {
+  "segoe": "Safe",
+  "mdl2": "Safe",
+  "glyph": "Vault.regular",
+  "source": "Vault20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F54C": {
+  "segoe": "Agents",
+  "mdl2": null,
+  "glyph": "Agents.regular",
+  "source": "Agents20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F552": {
+  "segoe": "LaptopSecure",
+  "mdl2": "LaptopSecure",
+  "glyph": "LaptopShield.regular",
+  "source": "LaptopShield20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F56D": {
+  "segoe": "PrintDefault",
+  "mdl2": "PrintDefault",
+  "glyph": "Print.regular",
+  "source": "Print20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F56E": {
+  "segoe": "PageMirrored",
+  "mdl2": "PageMirrored",
+  "glyph": "Document.regular.rtl",
+  "source": "Document20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "F56F": {
+  "segoe": "LandscapeOrientationMirrored",
+  "mdl2": "LandscapeOrientationMirrored",
+  "glyph": "DocumentLandscape.regular.rtl",
+  "source": "DocumentLandscape20Regular",
+  "transform": "mirror",
+  "how": "whole"
+ },
+ "F570": {
+  "segoe": "ColorOff",
+  "mdl2": "ColorOff",
+  "glyph": "ColorOff.regular",
+  "source": "ColorOff20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F571": {
+  "segoe": "PrintAllPages",
+  "mdl2": "PrintAllPages",
+  "glyph": "Print.regular",
+  "source": "Print20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F5B0": {
+  "segoe": "PlaySolid",
+  "mdl2": "PlaySolid",
+  "glyph": "Play.filled",
+  "source": "Play20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F5B4": {
+  "segoe": "ShieldLock",
+  "mdl2": null,
+  "glyph": "ShieldLock.regular",
+  "source": "ShieldLock20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F5B5": {
+  "segoe": "Chess",
+  "mdl2": null,
+  "glyph": "Chess.regular",
+  "source": "Chess20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F5E7": {
+  "segoe": "RepeatOff",
+  "mdl2": "RepeatOff",
+  "glyph": "ArrowRepeatAllOff.regular",
+  "source": "ArrowRepeatAllOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F5F2": {
+  "segoe": "VerticalBattery0",
+  "mdl2": "VerticalBattery0",
+  "glyph": "Battery0.regular.rot90",
+  "source": "Battery020Regular",
+  "transform": "rot90",
+  "how": "hand"
+ },
+ "F5F3": {
+  "segoe": "VerticalBattery1",
+  "mdl2": "VerticalBattery1",
+  "glyph": "Battery1.regular.rot90",
+  "source": "Battery120Regular",
+  "transform": "rot90",
+  "how": "hand"
+ },
+ "F5F4": {
+  "segoe": "VerticalBattery2",
+  "mdl2": "VerticalBattery2",
+  "glyph": "Battery2.regular.rot90",
+  "source": "Battery220Regular",
+  "transform": "rot90",
+  "how": "hand"
+ },
+ "F5F5": {
+  "segoe": "VerticalBattery3",
+  "mdl2": "VerticalBattery3",
+  "glyph": "Battery3.regular.rot90",
+  "source": "Battery320Regular",
+  "transform": "rot90",
+  "how": "hand"
+ },
+ "F5F6": {
+  "segoe": "VerticalBattery4",
+  "mdl2": "VerticalBattery4",
+  "glyph": "Battery4.regular.rot90",
+  "source": "Battery420Regular",
+  "transform": "rot90",
+  "how": "hand"
+ },
+ "F5F7": {
+  "segoe": "VerticalBattery5",
+  "mdl2": "VerticalBattery5",
+  "glyph": "Battery5.regular.rot90",
+  "source": "Battery520Regular",
+  "transform": "rot90",
+  "how": "hand"
+ },
+ "F5F8": {
+  "segoe": "VerticalBattery6",
+  "mdl2": "VerticalBattery6",
+  "glyph": "Battery6.regular.rot90",
+  "source": "Battery620Regular",
+  "transform": "rot90",
+  "how": "hand"
+ },
+ "F5F9": {
+  "segoe": "VerticalBattery7",
+  "mdl2": "VerticalBattery7",
+  "glyph": "Battery7.regular.rot90",
+  "source": "Battery720Regular",
+  "transform": "rot90",
+  "how": "hand"
+ },
+ "F5FA": {
+  "segoe": "VerticalBattery8",
+  "mdl2": "VerticalBattery8",
+  "glyph": "Battery8.regular.rot90",
+  "source": "Battery820Regular",
+  "transform": "rot90",
+  "how": "hand"
+ },
+ "F5FB": {
+  "segoe": "VerticalBattery9",
+  "mdl2": "VerticalBattery9",
+  "glyph": "Battery9.regular.rot90",
+  "source": "Battery920Regular",
+  "transform": "rot90",
+  "how": "hand"
+ },
+ "F5FC": {
+  "segoe": "VerticalBattery10",
+  "mdl2": "VerticalBattery10",
+  "glyph": "Battery10.regular.rot90",
+  "source": "Battery1020Regular",
+  "transform": "rot90",
+  "how": "hand"
+ },
+ "F61B": {
+  "segoe": "eSIM",
+  "mdl2": "eSIM",
+  "glyph": "Sim.regular",
+  "source": "Sim20Regular",
+  "transform": "",
+  "how": "token"
+ },
+ "F63C": {
+  "segoe": "CircleShapeSolid",
+  "mdl2": "CircleShapeSolid",
+  "glyph": "Circle.filled",
+  "source": "Circle20Filled",
+  "transform": "",
+  "how": "hand"
+ },
+ "F67B": {
+  "segoe": "Pen",
+  "mdl2": null,
+  "glyph": "Pen.regular",
+  "source": "Pen20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F69B": {
+  "segoe": "UserRemove",
+  "mdl2": null,
+  "glyph": "PersonSubtract.regular",
+  "source": "PersonSubtract20Regular",
+  "transform": "",
+  "how": "token"
+ },
+ "F6C4": {
+  "segoe": "PhoneScreen",
+  "mdl2": null,
+  "glyph": "Phone.regular",
+  "source": "Phone20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F6C5": {
+  "segoe": "AlertUrgent",
+  "mdl2": null,
+  "glyph": "AlertUrgent.regular",
+  "source": "AlertUrgent20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F6C6": {
+  "segoe": "PhoneDesktop",
+  "mdl2": null,
+  "glyph": "PhoneDesktop.regular",
+  "source": "PhoneDesktop20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F6C7": {
+  "segoe": "PenSparkle",
+  "mdl2": null,
+  "glyph": "PenSparkle.regular",
+  "source": "PenSparkle20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F6FA": {
+  "segoe": "WebSearch",
+  "mdl2": "WebSearch",
+  "glyph": "GlobeSearch.regular",
+  "source": "GlobeSearch20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F712": {
+  "segoe": "Kiosk",
+  "mdl2": "Kiosk",
+  "glyph": "Kiosk.regular",
+  "source": "Kiosk24Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F715": {
+  "segoe": "VoiceCall",
+  "mdl2": "VoiceCall",
+  "glyph": "Call.regular",
+  "source": "Call20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F71C": {
+  "segoe": "StartPresenting",
+  "mdl2": "StartPresenting",
+  "glyph": "ShareScreenStart.regular",
+  "source": "ShareScreenStart20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F71D": {
+  "segoe": "StopPresenting",
+  "mdl2": "StopPresenting",
+  "glyph": "ShareScreenStop.regular",
+  "source": "ShareScreenStop20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F736": {
+  "segoe": "WarningSolid",
+  "mdl2": null,
+  "glyph": "Warning.filled",
+  "source": "Warning20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F73E": {
+  "segoe": "OneHandedRight20",
+  "mdl2": "OneHandedRight20",
+  "glyph": "KeyboardLayoutOneHandedLeft.regular.rtl",
+  "source": "KeyboardLayoutOneHandedLeft20Regular",
+  "transform": "mirror",
+  "how": "hand"
+ },
+ "F73F": {
+  "segoe": "OneHandedLeft20",
+  "mdl2": "OneHandedLeft20",
+  "glyph": "KeyboardLayoutOneHandedLeft.regular",
+  "source": "KeyboardLayoutOneHandedLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F740": {
+  "segoe": "Split20",
+  "mdl2": "Split20",
+  "glyph": "KeyboardLayoutSplit.regular",
+  "source": "KeyboardLayoutSplit20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F741": {
+  "segoe": "Full20",
+  "mdl2": "Full20",
+  "glyph": "Keyboard.regular",
+  "source": "Keyboard20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F742": {
+  "segoe": "Handwriting20",
+  "mdl2": "Handwriting20",
+  "glyph": "Pen.regular",
+  "source": "Pen20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F743": {
+  "segoe": "ChevronLeft20",
+  "mdl2": "CheveronLeft20",
+  "glyph": "ChevronLeft.regular",
+  "source": "ChevronLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F744": {
+  "segoe": "ChevronLeft32",
+  "mdl2": "CheveronLeft32",
+  "glyph": "ChevronLeft.regular",
+  "source": "ChevronLeft20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F745": {
+  "segoe": "ChevronRight20",
+  "mdl2": "CheveronRight20",
+  "glyph": "ChevronRight.regular",
+  "source": "ChevronRight20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F746": {
+  "segoe": "ChevronRight32",
+  "mdl2": "CheveronRight32",
+  "glyph": "ChevronRight.regular",
+  "source": "ChevronRight20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F760": {
+  "segoe": "ShieldTask",
+  "mdl2": null,
+  "glyph": "ShieldTask.regular",
+  "source": "ShieldTask20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F763": {
+  "segoe": "Event12",
+  "mdl2": null,
+  "glyph": "Calendar.regular",
+  "source": "Calendar20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F781": {
+  "segoe": "MicOff2",
+  "mdl2": "MicOff2",
+  "glyph": "MicOff.regular",
+  "source": "MicOff20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F78A": {
+  "segoe": "CancelMedium",
+  "mdl2": "CancelMedium",
+  "glyph": "Dismiss.regular",
+  "source": "Dismiss20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F78B": {
+  "segoe": "SearchMedium",
+  "mdl2": "SearchMedium",
+  "glyph": "Search.regular",
+  "source": "Search20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F78C": {
+  "segoe": "AcceptMedium",
+  "mdl2": "AcceptMedium",
+  "glyph": "Checkmark.regular",
+  "source": "Checkmark20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F78D": {
+  "segoe": "RevealPasswordMedium",
+  "mdl2": "RevealPasswordMedium",
+  "glyph": "Eye.regular",
+  "source": "Eye20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F7AF": {
+  "segoe": "DeleteLines",
+  "mdl2": "DeleteLines",
+  "glyph": "DeleteLines.regular",
+  "source": "DeleteLines20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F7B0": {
+  "segoe": "DeleteLinesFill",
+  "mdl2": "DeleteLinesFill",
+  "glyph": "DeleteLines.filled",
+  "source": "DeleteLines20Filled",
+  "transform": "",
+  "how": "exact"
+ },
+ "F7BB": {
+  "segoe": "EducationIcon",
+  "mdl2": "EducationIcon",
+  "glyph": "HatGraduation.regular",
+  "source": "HatGraduation20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F7EC": {
+  "segoe": "Task",
+  "mdl2": null,
+  "glyph": "TaskListLtr.regular",
+  "source": "TaskListLtr20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F7ED": {
+  "segoe": "WindowSnipping",
+  "mdl2": "WindowSnipping",
+  "glyph": "ScreenCut.regular",
+  "source": "ScreenCut20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F7EE": {
+  "segoe": "VideoCapture",
+  "mdl2": "VideoCapture",
+  "glyph": "VideoClip.regular",
+  "source": "VideoClip20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F83B": {
+  "segoe": "NarratorApp",
+  "mdl2": "NarratorApp",
+  "glyph": "ReadAloud.regular",
+  "source": "ReadAloud20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F83E": {
+  "segoe": "RestartUpdate",
+  "mdl2": "RestartUpdate",
+  "glyph": "ArrowRepeatAll.regular",
+  "source": "ArrowRepeatAll20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F847": {
+  "segoe": "Eject",
+  "mdl2": "Eject",
+  "glyph": "ArrowEject.regular",
+  "source": "ArrowEject20Regular",
+  "transform": "",
+  "how": "prefix"
+ },
+ "F87B": {
+  "segoe": "Spelling",
+  "mdl2": "Spelling",
+  "glyph": "TextProofingTools.regular",
+  "source": "TextProofingTools20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F8AA": {
+  "segoe": "AddBold",
+  "mdl2": "AddBold",
+  "glyph": "Add.regular",
+  "source": "Add20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F8AB": {
+  "segoe": "SubtractBold",
+  "mdl2": "SubtractBold",
+  "glyph": "Subtract.regular",
+  "source": "Subtract20Regular",
+  "transform": "",
+  "how": "exact"
+ },
+ "F8AC": {
+  "segoe": "BackSolidBold",
+  "mdl2": "BackSolidBold",
+  "glyph": "ArrowLeft.filled",
+  "source": "ArrowLeft20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F8AD": {
+  "segoe": "ForwardSolidBold",
+  "mdl2": "ForwardSolidBold",
+  "glyph": "ArrowRight.filled",
+  "source": "ArrowRight20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F8AE": {
+  "segoe": "PauseBold",
+  "mdl2": "PauseBold",
+  "glyph": "Pause.regular",
+  "source": "Pause20Regular",
+  "transform": "",
+  "how": "whole"
+ },
+ "F8AF": {
+  "segoe": "ClickSolid",
+  "mdl2": "ClickSolid",
+  "glyph": "CursorClick.filled",
+  "source": "CursorClick20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F8B0": {
+  "segoe": "SettingsSolid",
+  "mdl2": "SettingsSolid",
+  "glyph": "Settings.filled",
+  "source": "Settings20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F8B1": {
+  "segoe": "MicrophoneSolidBold",
+  "mdl2": "MicrophoneSolidBold",
+  "glyph": "Mic.filled",
+  "source": "Mic20Filled",
+  "transform": "",
+  "how": "whole"
+ },
+ "F8B2": {
+  "segoe": "SpeechSolidBold",
+  "mdl2": "SpeechSolidBold",
+  "glyph": "Mic.filled",
+  "source": "Mic20Filled",
+  "transform": "",
+  "how": "whole"
+ }
+}

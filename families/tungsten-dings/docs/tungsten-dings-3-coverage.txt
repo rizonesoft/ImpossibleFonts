@@ -1,0 +1,5 @@
+Tungsten Dings 3 1.000 against Wingdings 3
+Slots that hold a glyph in Wingdings 3: 208 (including the space)
+Filled in Tungsten Dings 3: 208 (including the space)
+Gaps: 0
+Drawn from: Noto Sans Symbols 2 196, Noto Sans Symbols 10, Noto Sans Math 1

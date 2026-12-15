@@ -1,0 +1,91 @@
+{
+ "family": "Nickel Mono",
+ "version": "1.000",
+ "base": "Inconsolata 3.001 (variable, wdth+wght), SIL OFL 1.1, no Reserved Font Name",
+ "replaces": "Consolas",
+ "metric_check": {
+  "compared_with": "Consolas 7.01 (Derick's own copy, read for numbers only, not shipped)",
+  "styles": {
+   "Regular": {
+    "characters": 1295,
+    "advance_widths_outside_combining_marks": [
+     0,
+     1126
+    ],
+    "shared_with_consolas": 822,
+    "width_differences": "25 combining marks (U+0300 to U+0338): zero-width in Nickel Mono, 1126 in Consolas",
+    "hhea": "same",
+    "typo": "same",
+    "win": "same",
+    "USE_TYPO_METRICS": "same (off)",
+    "xAvgCharWidth": "same (1126)",
+    "underline": "same",
+    "strikeout": "same",
+    "italicAngle": "same"
+   },
+   "Bold": {
+    "characters": 1295,
+    "advance_widths_outside_combining_marks": [
+     0,
+     1126
+    ],
+    "shared_with_consolas": 734,
+    "width_differences": "25 combining marks (U+0300 to U+0338): zero-width in Nickel Mono, 1126 in Consolas",
+    "hhea": "same",
+    "typo": "same",
+    "win": "same",
+    "USE_TYPO_METRICS": "same (off)",
+    "xAvgCharWidth": "same (1126)",
+    "underline": "same",
+    "strikeout": "same",
+    "italicAngle": "same"
+   },
+   "Italic": {
+    "characters": 1295,
+    "advance_widths_outside_combining_marks": [
+     0,
+     1126
+    ],
+    "shared_with_consolas": 822,
+    "width_differences": "25 combining marks (U+0300 to U+0338): zero-width in Nickel Mono, 1126 in Consolas",
+    "hhea": "same",
+    "typo": "same",
+    "win": "same",
+    "USE_TYPO_METRICS": "same (off)",
+    "xAvgCharWidth": "same (1126)",
+    "underline": "same",
+    "strikeout": "same",
+    "italicAngle": "same"
+   },
+   "BoldItalic": {
+    "characters": 1295,
+    "advance_widths_outside_combining_marks": [
+     0,
+     1126
+    ],
+    "shared_with_consolas": 734,
+    "width_differences": "25 combining marks (U+0300 to U+0338): zero-width in Nickel Mono, 1126 in Consolas",
+    "hhea": "same",
+    "typo": "same",
+    "win": "same",
+    "USE_TYPO_METRICS": "same (off)",
+    "xAvgCharWidth": "same (1126)",
+    "underline": "same",
+    "strikeout": "same",
+    "italicAngle": "same"
+   }
+  }
+ },
+ "validators": {
+  "ots": "all 16 static TTF, 2 variable TTF and 18 WOFF2 pass",
+  "fontbakery_universal_remaining": [
+   "win ascent/descent below the tallest glyphs: deliberate, these are Consolas's own values (1884/514)",
+   "lineGap 350 (non-zero): Consolas's own value",
+   "underline thickness differs between Regular and Bold: Consolas does the same",
+   "case mapping: U+0199 and U+024C have no case partner in the font (as in Inconsolata)",
+   "7 dlig ligature glyphs are not 1126 wide (ligatures are off unless dlig is switched on)",
+   "variable fonts: nested components and overlapping contours kept from Inconsolata (statics are flattened)",
+   "namecheck: the checker's web service could not be reached from the build machine"
+  ]
+ }
+}

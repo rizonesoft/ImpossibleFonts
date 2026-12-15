@@ -1,0 +1,978 @@
+/usr/local/lib/python3.13/dist-packages/fontbakery/fonts_profile.py:103: UserWarning: Failed to load fontbakery.checks.vendorspecific.googlefonts.glyphsets.shape_languages: No module named 'glyphsets'
+  warnings.warn("Failed to load %s: %s" % (import_path, e))
+Start ... running 242 individual check executions.
+ >> opentype/xavgcharwidth
+    Check if OS/2 xAvgCharWidth is correct.
+    with Argon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    The OS/2.xAvgCharWidth field is used to calculate the width of a string of  
+    characters. It is the average width of all non-zero width glyphs in the     
+    font.                                                                       
+                                                                                
+    This check ensures that the value is correct. A failure here may indicate   
+    a bug in the font compiler, rather than something that the designer can do  
+    anything about.                                                             
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    WARN OS/2 xAvgCharWidth is 1186 but it should be 1199 which corresponds to  
+         the average of the widths of all glyphs in the font. [code:            
+         xAvgCharWidth-wrong]                                                   
+
+    Result: WARN
+
+ >> opentype/xavgcharwidth
+    Check if OS/2 xAvgCharWidth is correct.
+    with Argon.ttf
+
+    Rationale:                                                                
+                                                                                
+    The OS/2.xAvgCharWidth field is used to calculate the width of a string of  
+    characters. It is the average width of all non-zero width glyphs in the     
+    font.                                                                       
+                                                                                
+    This check ensures that the value is correct. A failure here may indicate   
+    a bug in the font compiler, rather than something that the designer can do  
+    anything about.                                                             
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    WARN OS/2 xAvgCharWidth is 1189 but it should be 1201 which corresponds to  
+         the average of the widths of all glyphs in the font. [code:            
+         xAvgCharWidth-wrong]                                                   
+
+    Result: WARN
+
+ >> base_has_width
+    Check base characters have non-zero advance width.
+    with Argon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Base characters should have non-zero advance width.                         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4906
+
+    FAIL The following glyphs had zero advance width: - uniA717 (U+A717)        
+                                                                                
+                                                                                
+          - uniA718 (U+A718)                                                    
+                                                                                
+          - uniA719 (U+A719)                                                    
+                                                                                
+          - uniA71A (U+A71A)                                                    
+                                                                                
+          - uniA720 (U+A720)                                                    
+                                                                                
+          - uniA721 (U+A721) [code: zero-width-bases]                           
+                                                                                
+
+    Result: FAIL
+
+ >> base_has_width
+    Check base characters have non-zero advance width.
+    with Argon.ttf
+
+    Rationale:                                                                
+                                                                                
+    Base characters should have non-zero advance width.                         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4906
+
+    FAIL The following glyphs had zero advance width: - uniA717 (U+A717)        
+                                                                                
+                                                                                
+          - uniA718 (U+A718)                                                    
+                                                                                
+          - uniA719 (U+A719)                                                    
+                                                                                
+          - uniA71A (U+A71A)                                                    
+                                                                                
+          - uniA720 (U+A720)                                                    
+                                                                                
+          - uniA721 (U+A721) [code: zero-width-bases]                           
+                                                                                
+
+    Result: FAIL
+
+ >> family/vertical_metrics
+    Each font in a family must have the same set of vertical metrics values.
+    
+
+    Rationale:                                                                
+                                                                                
+    We want all fonts within a family to have the same vertical metrics so      
+    their line spacing is consistent across the family.                         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/1487
+
+    FAIL sTypoDescender is not the same across the family: Argon Italic: -425   
+         Argon: -431 [code: sTypoDescender-mismatch]                            
+
+    Result: FAIL
+
+ >> family/win_ascent_and_descent
+    Checking OS/2 usWinAscent & usWinDescent.
+    with Argon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    A font's winAscent and winDescent values should be greater than or equal    
+    to the head table's yMax, abs(yMin) values. If they are less than these     
+    values, clipping can occur on Windows platforms                             
+    (https://github.com/RedHatBrand/Overpass/issues/33).                        
+                                                                                
+    If the font includes tall/deep writing systems such as Arabic or            
+    Devanagari, the winAscent and winDescent can be greater than the yMax and   
+    absolute yMin values to accommodate vowel marks.                            
+                                                                                
+    When the 'win' Metrics are significantly greater than the UPM, the          
+    linespacing can appear too loose. To counteract this, enabling the OS/2     
+    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
+    'typo' values instead. This means the font developer can control the        
+    linespacing with the 'typo' values, whilst avoiding clipping by setting     
+    the 'win' values to values greater than the yMax and absolute yMin.         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    FAIL OS/2.usWinAscent value should be equal or greater than 2136, but got   
+         1854 instead [code: ascent]                                            
+    FAIL OS/2.usWinDescent value should be equal or greater than 797, but got   
+         434 instead [code: descent]                                            
+
+    Result: FAIL
+
+ >> family/win_ascent_and_descent
+    Checking OS/2 usWinAscent & usWinDescent.
+    with Argon.ttf
+
+    Rationale:                                                                
+                                                                                
+    A font's winAscent and winDescent values should be greater than or equal    
+    to the head table's yMax, abs(yMin) values. If they are less than these     
+    values, clipping can occur on Windows platforms                             
+    (https://github.com/RedHatBrand/Overpass/issues/33).                        
+                                                                                
+    If the font includes tall/deep writing systems such as Arabic or            
+    Devanagari, the winAscent and winDescent can be greater than the yMax and   
+    absolute yMin values to accommodate vowel marks.                            
+                                                                                
+    When the 'win' Metrics are significantly greater than the UPM, the          
+    linespacing can appear too loose. To counteract this, enabling the OS/2     
+    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
+    'typo' values instead. This means the font developer can control the        
+    linespacing with the 'typo' values, whilst avoiding clipping by setting     
+    the 'win' values to values greater than the yMax and absolute yMin.         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    FAIL OS/2.usWinAscent value should be equal or greater than 2136, but got   
+         1854 instead [code: ascent]                                            
+    FAIL OS/2.usWinDescent value should be equal or greater than 797, but got   
+         434 instead [code: descent]                                            
+
+    Result: FAIL
+
+ >> fontdata_namecheck
+    Familyname must be unique according to namecheck.fontdata.com
+    with Argon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    We need to check names are not already used, and today the best place to    
+    check that is http://namecheck.fontdata.com                                 
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/494
+
+    ERROR Failed to access: https://namecheck.fontdata.com/api/?q=Argon. This   
+         check relies on the external service http://namecheck.fontdata.com     
+         via the internet. While the service cannot be reached or does not      
+         respond this check is broken.                                          
+                                                                                
+                                                                                
+              You can exclude this check with the command line option:          
+              -x fontdata_namecheck                                             
+                                                                                
+              Or you can wait until the service is available again.             
+              If the problem persists please report this issue at:              
+          https://github.com/fonttools/fontbakery/issues                        
+                                                                                
+              Original error message:                                           
+              <class 'requests.exceptions.ProxyError'> [code:                   
+          namecheck-service]                                                    
+                                                                                
+
+    Result: ERROR
+
+ >> fontdata_namecheck
+    Familyname must be unique according to namecheck.fontdata.com
+    with Argon.ttf
+
+    Rationale:                                                                
+                                                                                
+    We need to check names are not already used, and today the best place to    
+    check that is http://namecheck.fontdata.com                                 
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/494
+
+    ERROR Failed to access: https://namecheck.fontdata.com/api/?q=Argon. This   
+         check relies on the external service http://namecheck.fontdata.com     
+         via the internet. While the service cannot be reached or does not      
+         respond this check is broken.                                          
+                                                                                
+                                                                                
+              You can exclude this check with the command line option:          
+              -x fontdata_namecheck                                             
+                                                                                
+              Or you can wait until the service is available again.             
+              If the problem persists please report this issue at:              
+          https://github.com/fonttools/fontbakery/issues                        
+                                                                                
+              Original error message:                                           
+              <class 'requests.exceptions.ProxyError'> [code:                   
+          namecheck-service]                                                    
+                                                                                
+
+    Result: ERROR
+
+ >> interpolation_issues
+    Detect any interpolation issues in the font.
+    with Argon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    When creating a variable font, the designer must make sure that             
+    corresponding paths have the same start points across masters, as well as   
+    that corresponding component shapes are placed in the same order within a   
+    glyph across masters. If this is not done, the glyph will not interpolate   
+    correctly.                                                                  
+                                                                                
+    Here we check for the presence of potential interpolation errors using the  
+    fontTools.varLib.interpolatable module.                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3930
+
+    WARN Interpolation issues were found in the font:                           
+                                                                                
+                                                                                
+          - Contour 0 point 61 in glyph 'uni2E3E' has a kink between location   
+          wght=400 and location wght=700                                        
+                                                                                
+          - Contour 0 point 25 in glyph 'uni1D68' has a kink between location   
+          wght=400 and location wght=700                                        
+                                                                                
+          - Contour 0 start point differs in glyph 'uni0358' between location   
+          wght=400 and location wght=700                                        
+                                                                                
+          - Contour 0 in glyph 'uni0358': becomes underweight between           
+          wght=400 and wght=700.                                                
+                                                                                
+          - Contour 3 start point differs in glyph 'uni20B7' between location   
+          wght=400 and location wght=700                                        
+                                                                                
+          - Contour 3 in glyph 'uni20B7': becomes underweight between           
+          wght=400 and wght=700.                                                
+                                                                                
+          - Contour 0 start point differs in glyph 'uniA7F8' between location   
+          wght=400 and location wght=700                                        
+                                                                                
+          - Contour 1 start point differs in glyph 'uniA7F8' between location   
+          wght=400 and location wght=700                                        
+                                                                                
+          - Contour 1 in glyph 'uniA7F8': becomes underweight between           
+          wght=400 and wght=700.                                                
+                                                                                
+          - Contour 0 start point differs in glyph 'uni1DA6' between location   
+          wght=400 and location wght=700 [code: interpolation-issues]           
+                                                                                
+
+    Result: WARN
+
+ >> interpolation_issues
+    Detect any interpolation issues in the font.
+    with Argon.ttf
+
+    Rationale:                                                                
+                                                                                
+    When creating a variable font, the designer must make sure that             
+    corresponding paths have the same start points across masters, as well as   
+    that corresponding component shapes are placed in the same order within a   
+    glyph across masters. If this is not done, the glyph will not interpolate   
+    correctly.                                                                  
+                                                                                
+    Here we check for the presence of potential interpolation errors using the  
+    fontTools.varLib.interpolatable module.                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3930
+
+    WARN Interpolation issues were found in the font:                           
+                                                                                
+                                                                                
+          - Contour order differs in glyph 'uniA718': [0, 1] in wght=400, [1,   
+          0] in wght=700.                                                       
+                                                                                
+          - Contour 1 point 13 in glyph 'sheqel' has a kink between location    
+          wght=400 and location wght=700                                        
+                                                                                
+          - Contour 0 point 12 in glyph 'uni01BE' has a kink between location   
+          wght=400 and location wght=700 [code: interpolation-issues]           
+                                                                                
+
+    Result: WARN
+
+ >> linegaps
+    Checking Vertical Metric Linegaps.
+    with Argon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    The LineGap value is a space added to the line height created by the union  
+    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
+    differently according to the environment.                                   
+                                                                                
+    This leading value will be added above the text line in most desktop apps.  
+    It will be shared above and under in web browsers, and ignored in Windows   
+    if Use_Typo_Metrics is disabled.                                            
+                                                                                
+    For better linespacing consistency across platforms, (typo/hhea)LineGap     
+    values must be 0.                                                           
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4133
+               https://googlefonts.github.io/gf-guide/metrics.html
+
+    WARN hhea lineGap is not equal to 0. [code: hhea]                           
+
+    Result: WARN
+
+ >> linegaps
+    Checking Vertical Metric Linegaps.
+    with Argon.ttf
+
+    Rationale:                                                                
+                                                                                
+    The LineGap value is a space added to the line height created by the union  
+    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
+    differently according to the environment.                                   
+                                                                                
+    This leading value will be added above the text line in most desktop apps.  
+    It will be shared above and under in web browsers, and ignored in Windows   
+    if Use_Typo_Metrics is disabled.                                            
+                                                                                
+    For better linespacing consistency across platforms, (typo/hhea)LineGap     
+    values must be 0.                                                           
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4133
+               https://googlefonts.github.io/gf-guide/metrics.html
+
+    WARN hhea lineGap is not equal to 0. [code: hhea]                           
+
+    Result: WARN
+
+ >> mandatory_avar_table
+    Ensure variable fonts include an avar table.
+    with Argon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Most variable fonts should include an avar table to correctly define axes   
+    progression rates.                                                          
+                                                                                
+    For example, a weight axis from 0% to 100% doesn't map directly to 100 to   
+    1000, because a 10% progression from 0% may be too much to define the 200,  
+    while 90% may be too little to define the 900.                              
+                                                                                
+    If the progression rates of axes is linear, this check can be ignored.      
+    Fontmake will also skip adding an avar table if the progression rates are   
+    linear. However, it is still recommended that designers visually proof      
+    each instance is at the expected weight, width etc.                         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3100
+
+    WARN This variable font does not have an avar table. Most variable fonts    
+         should include an avar table to correctly define axes progression      
+         rates. [code: missing-avar]                                            
+
+    Result: WARN
+
+ >> mandatory_avar_table
+    Ensure variable fonts include an avar table.
+    with Argon.ttf
+
+    Rationale:                                                                
+                                                                                
+    Most variable fonts should include an avar table to correctly define axes   
+    progression rates.                                                          
+                                                                                
+    For example, a weight axis from 0% to 100% doesn't map directly to 100 to   
+    1000, because a 10% progression from 0% may be too much to define the 200,  
+    while 90% may be too little to define the 900.                              
+                                                                                
+    If the progression rates of axes is linear, this check can be ignored.      
+    Fontmake will also skip adding an avar table if the progression rates are   
+    linear. However, it is still recommended that designers visually proof      
+    each instance is at the expected weight, width etc.                         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3100
+
+    WARN This variable font does not have an avar table. Most variable fonts    
+         should include an avar table to correctly define axes progression      
+         rates. [code: missing-avar]                                            
+
+    Result: WARN
+
+ >> math_signs_width
+    Check math signs have the same width.
+    with Argon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    It is a common practice to have math signs sharing the same width           
+    (preferably the same width as tabular figures accross the entire font       
+    family).                                                                    
+                                                                                
+    This probably comes from the will to avoid additional tabular math signs    
+    knowing that their design can easily share the same width.                  
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3832
+
+    WARN The most common width is 1196 among a set of 8 math glyphs. The        
+         following math glyphs have a different width, though:                  
+                                                                                
+         Width = 1124: greaterequal, plusminus, approxequal, divide, notequal,  
+         lessequal                                                              
+                                                                                
+         Width = 2005: orthogonal [code: width-outliers]                        
+
+    Result: WARN
+
+ >> math_signs_width
+    Check math signs have the same width.
+    with Argon.ttf
+
+    Rationale:                                                                
+                                                                                
+    It is a common practice to have math signs sharing the same width           
+    (preferably the same width as tabular figures accross the entire font       
+    family).                                                                    
+                                                                                
+    This probably comes from the will to avoid additional tabular math signs    
+    knowing that their design can easily share the same width.                  
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3832
+
+    WARN The most common width is 1196 among a set of 7 math glyphs. The        
+         following math glyphs have a different width, though:                  
+                                                                                
+         Width = 1124: greaterequal, plusminus, approxequal, divide, notequal,  
+         lessequal                                                              
+                                                                                
+         Width = 2005: orthogonal                                               
+                                                                                
+         Width = 1195: equivalence [code: width-outliers]                       
+
+    Result: WARN
+
+ >> os2_metrics_match_hhea
+    Checking OS/2 Metrics match hhea Metrics.
+    with Argon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    OS/2 and hhea vertical metric values should match. This will produce the    
+    same linespacing on Mac, GNU+Linux and Windows.                             
+                                                                                
+    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
+    the OS or fsSelection bit value.                                            
+                                                                                
+    When OS/2 and hhea vertical metrics match, the same linespacing results on  
+    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
+    released font may cause reflow in user documents and unhappy users.         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    FAIL OS/2 sTypoAscender (1491) and hhea ascent (1854) must be equal.        
+         [code: ascender]                                                       
+
+    Result: FAIL
+
+ >> os2_metrics_match_hhea
+    Checking OS/2 Metrics match hhea Metrics.
+    with Argon.ttf
+
+    Rationale:                                                                
+                                                                                
+    OS/2 and hhea vertical metric values should match. This will produce the    
+    same linespacing on Mac, GNU+Linux and Windows.                             
+                                                                                
+    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
+    the OS or fsSelection bit value.                                            
+                                                                                
+    When OS/2 and hhea vertical metrics match, the same linespacing results on  
+    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
+    released font may cause reflow in user documents and unhappy users.         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    FAIL OS/2 sTypoAscender (1491) and hhea ascent (1854) must be equal.        
+         [code: ascender]                                                       
+
+    Result: FAIL
+
+ >> overlapping_path_segments
+    Check there are no overlapping path segments
+    with Argon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Some rasterizers encounter difficulties when rendering glyphs with          
+    overlapping path segments.                                                  
+                                                                                
+    A path segment is a section of a path defined by two on-curve points. When  
+    two segments share the same coordinates, they are considered overlapping.   
+                                                                                
+    More info: 
+https://github.com/google/fonts/issues/7594#issuecomment-2401909084
+
+    WARN The following glyphs have overlapping path segments:                   
+                                                                                
+                                                                                
+          * uni1D7A (U+1D7A): L<<1088.0,1092.0>--<1088.0,1092.0>> has the       
+          same coordinates as a previous segment.                               
+                                                                                
+          * uni2501 (U+2501): L<<726.0,476.0>--<726.0,766.0>> has the same      
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni2503 (U+2503): L<<580.0,622.0>--<870.0,622.0>> has the same      
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni2599 (U+2599): L<<0.0,622.0>--<726.0,622.0>> has the same        
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni2599 (U+2599): L<<726.0,-621.0>--<726.0,622.0>> has the same     
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni259B (U+259B): L<<726.0,622.0>--<726.0,1864.0>> has the same     
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni259B (U+259B): L<<0.0,622.0>--<726.0,622.0>> has the same        
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni259C (U+259C): L<<726.0,622.0>--<726.0,1864.0>> has the same     
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni259C (U+259C): L<<726.0,622.0>--<1451.0,622.0>> has the same     
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni259F (U+259F): L<<726.0,622.0>--<1451.0,622.0>> has the same     
+          coordinates as a previous segment.                                    
+                                                                                
+          * 3 more.                                                             
+                                                                                
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         overlapping-path-segments]                                             
+
+    Result: WARN
+
+ >> overlapping_path_segments
+    Check there are no overlapping path segments
+    with Argon.ttf
+
+    Rationale:                                                                
+                                                                                
+    Some rasterizers encounter difficulties when rendering glyphs with          
+    overlapping path segments.                                                  
+                                                                                
+    A path segment is a section of a path defined by two on-curve points. When  
+    two segments share the same coordinates, they are considered overlapping.   
+                                                                                
+    More info: 
+https://github.com/google/fonts/issues/7594#issuecomment-2401909084
+
+    WARN The following glyphs have overlapping path segments:                   
+                                                                                
+                                                                                
+          * uni1AB0 (U+1AB0): L<<1.0,1201.0>--<1.0,1221.0>> has the same        
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni2501 (U+2501): L<<726.0,476.0>--<726.0,766.0>> has the same      
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni2503 (U+2503): L<<580.0,622.0>--<870.0,622.0>> has the same      
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni2599 (U+2599): L<<0.0,622.0>--<726.0,622.0>> has the same        
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni2599 (U+2599): L<<726.0,-621.0>--<726.0,622.0>> has the same     
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni259B (U+259B): L<<726.0,622.0>--<726.0,1864.0>> has the same     
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni259B (U+259B): L<<0.0,622.0>--<726.0,622.0>> has the same        
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni259C (U+259C): L<<726.0,622.0>--<726.0,1864.0>> has the same     
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni259C (U+259C): L<<726.0,622.0>--<1451.0,622.0>> has the same     
+          coordinates as a previous segment.                                    
+                                                                                
+          * uni259F (U+259F): L<<726.0,622.0>--<1451.0,622.0>> has the same     
+          coordinates as a previous segment.                                    
+                                                                                
+          * 3 more.                                                             
+                                                                                
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         overlapping-path-segments]                                             
+
+    Result: WARN
+
+ >> soft_hyphen
+    Does the font contain a soft hyphen?
+    with Argon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    The 'Soft Hyphen' character (codepoint 0x00AD) is used to mark a            
+    hyphenation possibility within a word in the absence of or overriding       
+    dictionary hyphenation.                                                     
+                                                                                
+    It is sometimes designed empty with no width (such as a control             
+    character), sometimes the same as the traditional hyphen, sometimes double  
+    encoded with the hyphen.                                                    
+                                                                                
+    That being said, it is recommended to not include it in the font at all,    
+    because discretionary hyphenation should be handled at the level of the     
+    shaping engine, not the font. Also, even if present, the software would     
+    not display that character.                                                 
+                                                                                
+    More discussion at:                                                         
+    https://typedrawers.com/discussion/2046/special-dash-things-softhyphen-hor  
+    izontalbar                                                                  
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4046
+               https://github.com/fonttools/fontbakery/issues/3486
+
+    WARN This font has a 'Soft Hyphen' character. [code: softhyphen]            
+
+    Result: WARN
+
+ >> soft_hyphen
+    Does the font contain a soft hyphen?
+    with Argon.ttf
+
+    Rationale:                                                                
+                                                                                
+    The 'Soft Hyphen' character (codepoint 0x00AD) is used to mark a            
+    hyphenation possibility within a word in the absence of or overriding       
+    dictionary hyphenation.                                                     
+                                                                                
+    It is sometimes designed empty with no width (such as a control             
+    character), sometimes the same as the traditional hyphen, sometimes double  
+    encoded with the hyphen.                                                    
+                                                                                
+    That being said, it is recommended to not include it in the font at all,    
+    because discretionary hyphenation should be handled at the level of the     
+    shaping engine, not the font. Also, even if present, the software would     
+    not display that character.                                                 
+                                                                                
+    More discussion at:                                                         
+    https://typedrawers.com/discussion/2046/special-dash-things-softhyphen-hor  
+    izontalbar                                                                  
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4046
+               https://github.com/fonttools/fontbakery/issues/3486
+
+    WARN This font has a 'Soft Hyphen' character. [code: softhyphen]            
+
+    Result: WARN
+
+ >> stylisticset_description
+    Ensure Stylistic Sets have description.
+    with Argon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Stylistic sets should provide description text. Programs such as InDesign,  
+    TextEdit and Inkscape use that info to display to the users so that they    
+    know what a given stylistic set offers.                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3155
+
+    WARN The stylistic set ss01 lacks a description string on the 'name'        
+         table. [code: missing-description]                                     
+
+    Result: WARN
+
+ >> stylisticset_description
+    Ensure Stylistic Sets have description.
+    with Argon.ttf
+
+    Rationale:                                                                
+                                                                                
+    Stylistic sets should provide description text. Programs such as InDesign,  
+    TextEdit and Inkscape use that info to display to the users so that they    
+    know what a given stylistic set offers.                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3155
+
+    WARN The stylistic set ss01 lacks a description string on the 'name'        
+         table. [code: missing-description]                                     
+
+    Result: WARN
+
+ >> tabular_kerning
+    Check tabular widths don't have kerning.
+    with Argon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Tabular glyphs should not have kerning, as they are meant to be used in     
+    tables.                                                                     
+                                                                                
+    This check looks for kerning in: - all glyphs in a font in combination      
+    with tabular numerals; - tabular symbols in combination with tabular        
+    numerals.                                                                   
+                                                                                
+    "Tabular symbols" is defined as: - for fonts with a "tnum" feature, all     
+    "tnum" substitution target glyphs; - for fonts without a "tnum" feature,    
+    all glyphs that have the same width as the tabular numerals, but limited    
+    to numbers, math and currency symbols.                                      
+                                                                                
+    This check may produce false positives for fonts with no "tnum" feature     
+    and with equal-width numerals (and other same-width symbols) that are not   
+    intended to be used as tabular numerals.                                    
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4440
+
+    FAIL Kerning between one and one is -152, should be 0 [code:                
+         has-tabular-kerning]                                                   
+    FAIL Kerning between one and one is -152, should be 0 [code:                
+         has-tabular-kerning]                                                   
+    FAIL Kerning between one and one is -152, should be 0 [code:                
+         has-tabular-kerning]                                                   
+    FAIL Kerning between one and one is -152, should be 0 [code:                
+         has-tabular-kerning]                                                   
+
+    Result: FAIL
+
+ >> tabular_kerning
+    Check tabular widths don't have kerning.
+    with Argon.ttf
+
+    Rationale:                                                                
+                                                                                
+    Tabular glyphs should not have kerning, as they are meant to be used in     
+    tables.                                                                     
+                                                                                
+    This check looks for kerning in: - all glyphs in a font in combination      
+    with tabular numerals; - tabular symbols in combination with tabular        
+    numerals.                                                                   
+                                                                                
+    "Tabular symbols" is defined as: - for fonts with a "tnum" feature, all     
+    "tnum" substitution target glyphs; - for fonts without a "tnum" feature,    
+    all glyphs that have the same width as the tabular numerals, but limited    
+    to numbers, math and currency symbols.                                      
+                                                                                
+    This check may produce false positives for fonts with no "tnum" feature     
+    and with equal-width numerals (and other same-width symbols) that are not   
+    intended to be used as tabular numerals.                                    
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4440
+
+    FAIL Kerning between one and one is -152, should be 0 [code:                
+         has-tabular-kerning]                                                   
+    FAIL Kerning between one and one is -152, should be 0 [code:                
+         has-tabular-kerning]                                                   
+    FAIL Kerning between one and one is -152, should be 0 [code:                
+         has-tabular-kerning]                                                   
+    FAIL Kerning between one and one is -152, should be 0 [code:                
+         has-tabular-kerning]                                                   
+
+    Result: FAIL
+
+ >> typoascender_exceeds_Agrave
+    Checking that the typoAscender exceeds the yMax of the /Agrave.
+    with Argon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
+    height of a font. If the sTypoAscender value is smaller than the maximum    
+    height of the uppercase /Agrave, the font’s sTypoAscender value is          
+    ignored, and a very tall line height is used instead.                       
+                                                                                
+    This happens on a per-font, per-style basis, so it’s possible for a font    
+    to have a good sTypoAscender value in one style but not in another. This    
+    can lead to inconsistent line heights across a typeface family.             
+                                                                                
+    So, it is important to ensure that the sTypoAscender value is greater than  
+    the maximum height of the uppercase /Agrave in all styles of a type         
+    family.                                                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3170
+
+    WARN OS/2.sTypoAscender value should be greater than 1776, but got 1491     
+         instead [code: typoAscender]                                           
+
+    Result: WARN
+
+ >> typoascender_exceeds_Agrave
+    Checking that the typoAscender exceeds the yMax of the /Agrave.
+    with Argon.ttf
+
+    Rationale:                                                                
+                                                                                
+    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
+    height of a font. If the sTypoAscender value is smaller than the maximum    
+    height of the uppercase /Agrave, the font’s sTypoAscender value is          
+    ignored, and a very tall line height is used instead.                       
+                                                                                
+    This happens on a per-font, per-style basis, so it’s possible for a font    
+    to have a good sTypoAscender value in one style but not in another. This    
+    can lead to inconsistent line heights across a typeface family.             
+                                                                                
+    So, it is important to ensure that the sTypoAscender value is greater than  
+    the maximum height of the uppercase /Agrave in all styles of a type         
+    family.                                                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3170
+
+    WARN OS/2.sTypoAscender value should be greater than 1776, but got 1491     
+         instead [code: typoAscender]                                           
+
+    Result: WARN
+
+ >> unreachable_glyphs
+    Check font contains no unreachable glyphs
+    with Argon-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Glyphs are either accessible directly through Unicode codepoints or         
+    through substitution rules.                                                 
+                                                                                
+    In Color Fonts, glyphs are also referenced by the COLR table. And           
+    mathematical fonts also reference glyphs via the MATH table.                
+                                                                                
+    Any glyphs not accessible by these means are redundant and serve only to    
+    increase the font's file size.                                              
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3160
+
+    WARN The following glyphs could not be reached by codepoint or              
+         substitution rules:                                                    
+                                                                                
+                                                                                
+          - acute.alt1                                                          
+                                                                                
+          - acute.alt2                                                          
+                                                                                
+          - acute.alt3                                                          
+                                                                                
+          - acute.alt4                                                          
+                                                                                
+          - acute.alt5                                                          
+                                                                                
+          - aleflamedhatafsegol                                                 
+                                                                                
+          - aleflamedsegol                                                      
+                                                                                
+          - aleflamedtsere                                                      
+                                                                                
+          - alternativelamed                                                    
+                                                                                
+          - anoteleia.case                                                      
+                                                                                
+          - 52 more.                                                            
+                                                                                
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         unreachable-glyphs]                                                    
+
+    Result: WARN
+
+ >> unreachable_glyphs
+    Check font contains no unreachable glyphs
+    with Argon.ttf
+
+    Rationale:                                                                
+                                                                                
+    Glyphs are either accessible directly through Unicode codepoints or         
+    through substitution rules.                                                 
+                                                                                
+    In Color Fonts, glyphs are also referenced by the COLR table. And           
+    mathematical fonts also reference glyphs via the MATH table.                
+                                                                                
+    Any glyphs not accessible by these means are redundant and serve only to    
+    increase the font's file size.                                              
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3160
+
+    WARN The following glyphs could not be reached by codepoint or              
+         substitution rules:                                                    
+                                                                                
+                                                                                
+          - acute.alt1                                                          
+                                                                                
+          - acute.alt2                                                          
+                                                                                
+          - acute.alt3                                                          
+                                                                                
+          - acute.alt4                                                          
+                                                                                
+          - acute.alt5                                                          
+                                                                                
+          - aleflamedhatafsegol                                                 
+                                                                                
+          - aleflamedsegol                                                      
+                                                                                
+          - aleflamedtsere                                                      
+                                                                                
+          - alternativelamed                                                    
+                                                                                
+          - anoteleia.case                                                      
+                                                                                
+          - 50 more.                                                            
+                                                                                
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         unreachable-glyphs]                                                    
+
+    Result: WARN
+
+
+Total:
+    ERROR: 2
+    FATAL: 0
+    FAIL: 9
+    WARN: 20
+    INFO: 6
+    SKIP: 37
+    PASS: 168
+
+
+
+    Meaning of check results:
+
+    An ERROR is something wrong with FontBakery itself, possibly a bug.
+    A  FATAL is an extremely severe issue that must be addressed immediately.
+    A  FAIL is a problem with the font that must be fixed.
+    A  WARN is something that you should consider addressing.
+    An INFO result simply prints something useful. Typically stats.
+    A  PASS means the font looks good for the given checking routine.
+And a  SKIP happens when the check does not apply to the given font.
+
+    If you get ERRORs, please help us improve the tool by reporting them at
+    https://github.com/fonttools/fontbakery/issues (but other kinds of bug
+    reports and/or feature requests are also always welcome, of course!)
+
+
+
+DONE!
+  [] 0%

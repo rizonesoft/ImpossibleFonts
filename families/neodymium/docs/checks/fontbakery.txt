@@ -1,0 +1,38 @@
+fontbakery 1.1.0 check-universal, 15 December 2026. FAIL and ERROR lines only.
+The ERROR in every run is the online name check (fontdata_namecheck), which couldn't reach its server.
+
+### NeodymiumUISC-Regular.otf
+NeodymiumUISC-Regular.otf: opentype/name/postscript_vs_cff: FAIL [ps-cff-name-mismatch]
+NeodymiumUISC-Regular.otf: base_has_width: FAIL [zero-width-bases]
+NeodymiumUISC-Regular.otf: file_size: FAIL [massive-font]
+NeodymiumUISC-Regular.otf: fontdata_namecheck: ERROR [namecheck-service]
+ ERROR: 1 FATAL: 0 FAIL: 3 WARN: 6 INFO: 3 SKIP: 47 PASS: 67
+### base-SC-Regular.otf
+base-SC-Regular.otf: opentype/name/postscript_vs_cff: FAIL [ps-cff-name-mismatch]
+base-SC-Regular.otf: base_has_width: FAIL [zero-width-bases]
+base-SC-Regular.otf: file_size: FAIL [massive-font]
+base-SC-Regular.otf: fontdata_namecheck: ERROR [namecheck-service]
+ ERROR: 1 FATAL: 0 FAIL: 3 WARN: 6 INFO: 3 SKIP: 51 PASS: 63
+
+### NeodymiumSC-VF.otf (final, after the Mac-name and Regular-bit fix)
+FAIL The following glyphs had zero advance width: - uni20DD (U+20DD)        
+FAIL Font file is 14.4Mb, larger than limit 9.0Mb [code: massive-font]      
+ERROR Failed to access: https://namecheck.fontdata.com/api/?q=NeodymiumSC.  
+ERROR: 1
+FAIL: 2
+
+### NeodymiumSC-VF.otf (before that fix)
+NeodymiumSC-VF.otf: opentype/fsselection: FAIL [bad-REGULAR]
+NeodymiumSC-VF.otf: base_has_width: FAIL [zero-width-bases]
+NeodymiumSC-VF.otf: file_size: FAIL [massive-font]
+NeodymiumSC-VF.otf: fontdata_namecheck: ERROR [namecheck-service]
+NeodymiumSC-VF.otf: no_mac_entries: FAIL [mac-names]
+ ERROR: 1 FATAL: 0 FAIL: 4 WARN: 9 INFO: 3 SKIP: 30 PASS: 80
+
+### Base: Noto Sans SC variable
+Sans_Variable_OTF_Subset_NotoSansSC-VF.otf: opentype/fsselection: FAIL [bad-REGULAR]
+Sans_Variable_OTF_Subset_NotoSansSC-VF.otf: base_has_width: FAIL [zero-width-bases]
+Sans_Variable_OTF_Subset_NotoSansSC-VF.otf: file_size: FAIL [massive-font]
+Sans_Variable_OTF_Subset_NotoSansSC-VF.otf: fontdata_namecheck: ERROR [namecheck-service]
+Sans_Variable_OTF_Subset_NotoSansSC-VF.otf: no_mac_entries: FAIL [mac-names]
+ ERROR: 1 FATAL: 0 FAIL: 4 WARN: 9 INFO: 3 SKIP: 30 PASS: 80

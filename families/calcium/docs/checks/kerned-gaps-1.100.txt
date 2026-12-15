@@ -1,0 +1,12 @@
+== Calcium-Regular: kerned-pair ink gaps, 1.000 after scaling to 2048 units and the figure change, vs 1.100
+{'checked': 9272, 'exact': 9272}
+[]
+== Calcium-Bold: kerned-pair ink gaps, 1.000 after scaling to 2048 units and the figure change, vs 1.100
+{'checked': 11460, 'exact': 11460}
+[]
+== Calcium-Italic: kerned-pair ink gaps, 1.000 after scaling to 2048 units and the figure change, vs 1.100
+{'checked': 12738, 'exact': 12738}
+[]
+== Calcium-BoldItalic: kerned-pair ink gaps, 1.000 after scaling to 2048 units and the figure change, vs 1.100
+{'checked': 13599, 'exact': 13599}
+[]

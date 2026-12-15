@@ -1,0 +1,219 @@
+# Selenium UI 1.100
+
+Selenium UI is the Impossible OS system interface font: menus, title bars, buttons, dialogs,
+tabs, status bars and settings labels. It stands in for **Segoe UI** on systems where Segoe UI
+is not installed.
+
+- Version: 1.100 (15 December 2026): advance widths matched to Segoe UI in all ten styles.
+  Previous builds: 1.000 (same day), 0.100.
+- Base: **Selawik** by Microsoft (Aaron Bell), from the official repository
+  github.com/microsoft/Selawik (Glyphs source, converted to UFO).
+- Licence: SIL Open Font License 1.1 (see `OFL.txt`). Selawik is a Reserved Font Name, so the name
+  "Selawik" appears nowhere in this family's names or file names. Copyright line kept, with
+  "Modifications (c) 2026 Rizonetech / Impossible OS" added.
+
+## Role in the Impossible OS collection
+
+| Font        | Use it for |
+|-------------|------------|
+| Selenium UI | The system's own chrome: menus, title bars, buttons, dialogs, tabs, tooltips, notifications. Segoe UI stand-in. Latin only. |
+| Indium      | Content inside apps: forms, tables, data, settings values, file names, code-free text where I, l and 1 must not be confused, and anything in Greek, Cyrillic or Vietnamese. Also large headings. |
+
+Rule of thumb: if the system draws it, use Selenium UI; if the user wrote or reads it as content, use Indium.
+
+## Styles
+
+Ten static fonts and two variable fonts (weight axis 300 to 700):
+
+| Weight | Upright | Italic |
+|--------|---------|--------|
+| 300 Light | SeleniumUI-Light | SeleniumUI-LightItalic |
+| 350 Semilight | SeleniumUI-Semilight | SeleniumUI-SemilightItalic |
+| 400 Regular | SeleniumUI-Regular | SeleniumUI-Italic |
+| 600 Semibold | SeleniumUI-Semibold | SeleniumUI-SemiboldItalic |
+| 700 Bold | SeleniumUI-Bold | SeleniumUI-BoldItalic |
+
+Style linking: Regular, Italic, Bold and Bold Italic form the four-style family "Selenium UI", so the
+B and I buttons in apps work. Light, Semilight and Semibold appear as their own families in older
+Windows apps (with typographic family names for newer ones), as Segoe UI does.
+
+Files: `fonts/ttf` (hinted with ttfautohint for Windows), `fonts/variable` (unhinted, smart dropout on),
+`fonts/woff2` (web).
+
+## What changed in 1.100
+
+1. **Widths match Segoe UI.** Every character that Segoe UI also has (381 to 383 per style) now has exactly
+   Segoe UI's advance width, in all ten styles and in the variable fonts at their named weights, so a
+   layout made for Segoe UI keeps its widths. Selawik's Light, Regular and Bold already matched for the
+   core Latin letters; the in-between weights (Semilight, Semibold), the italics and the characters added
+   in 0.100 and 1.000 did not. Only Segoe UI's widths were measured, from the user's own copies; no
+   outline, kerning or any other data came from Segoe UI. ![](images/6-widths.png)
+   (Semibold and Semibold Italic, 1.000 above, 1.100 below.)
+2. **How the spacing changed.** Where a width grows or shrinks, the sidebearings take it first. Where
+   they had too little room, the letter is narrowed a touch (mostly in the italics, mostly under 5%;
+   most at ł in Light Italic and Semilight Italic, & and 1 in Semibold and Semibold Italic, and ↑ ↓). Vertical stems keep their width, so
+   narrowed letters keep their weight; outlines are otherwise unchanged. ľ Ľ ď ť move their apostrophe
+   closer to the stem where Segoe UI is narrower. Kerning was regenerated on the new spacing, with the
+   same collision guard.
+3. **Semilight and Semibold are masters of their own**, made from the drawn weights, so their widths can
+   be set exactly. Their shapes are what they were in 1.000.
+4. **Line spacing is Segoe UI's.** Ascent 2210, descent 514 (hhea and Windows), typo ascender 1491,
+   descender −431, line gap 269, as in Segoe UI, so lines sit where Segoe UI's would (1.33 em; 1.000 had
+   1.32 em). To fit the new descent, the comma below (Ș Ț Ģ Ķ Ļ Ņ Ŗ and their small letters) is a little
+   shorter, drawn from a slightly heavier comma so its stroke keeps the weight of the text.
+5. **∕ (division slash)** now uses the fraction slash's shape, to fit Segoe UI's narrow width for it.
+
+Not matched, on purpose: combining accents keep zero width (Segoe UI's static fonts give U+0300, U+0301
+and, in the italics, U+0327 and U+0328 a width, which would push accented text apart), and the few
+characters Segoe UI lacks (↕ ▶ ◀ ✓ ✔ ✗ ✘, word joiner, and some zero-width characters) keep their own
+widths. Kerning is Selenium UI's own, so kerned text can still differ from Segoe UI by a few units per pair.
+
+## What changed from 0.100 (and from Selawik)
+
+Selawik itself ships Light, Semilight, Regular, Semibold and Bold upright only. 0.100 added obliques,
+a variable font, figures and UI symbols. 1.000 is a review of 0.100 with every glyph and style looked at,
+and these fixes:
+
+1. **Ą ą Ų ų no longer break text.** Selawik's sources give Aogonek and uogonek a stray mark anchor, so
+   the font compiler classed them as combining marks. They got zero width and the next letter printed on
+   top of them. Fixed in every style. ![](images/1-ogonek.png)
+2. **Semilight and the variable font no longer merge “ and ”.** Selawik Light draws the two marks of “ and ”
+   in the opposite order to Regular and Bold, so every in-between weight slid them onto each other.
+   Contours are now matched across masters (checked with fontTools interpolatable and fontbakery).
+   ![](images/4-semilight.png)
+3. **Kerning has a collision guard.** Kerning is still generated from the outlines, but no pair may now
+   bring two glyphs closer than 64 units (110 next to quotes), measured in 2-D on every master, and the
+   same value is used for all weights so interpolated weights can't collide. Accented letters are
+   checked one by one. 0.100 had Qj, [j, {j touching, f\ overlapping and TT pushed apart by a positive
+   value; all fixed. Positive kerning now only comes from the guard. ![](images/2-kern.png)
+4. **Italics have a cursive a.** The obliques now use a single-storey a (and á à â ä ã å ā ă ą, ª), and a
+   rebuilt æ to match. Arrows, check marks, triangles and circles stay upright in the italics, as icons
+   should. ![](images/3-italic.png)
+5. **12 more characters**: non-breaking hyphen (U+2011, used in "Wi‑Fi"), hyphen U+2010, figure dash,
+   horizontal bar, numero sign №, division slash, bullet operator, white bullet ◦, heavy check ✔ and
+   heavy ballot ✘, and the zero-width joiners. In 0.100, "Wi‑Fi" showed an empty box. ![](images/5-ordinals.png)
+6. **ª and º** keep a clear gap above their underline in every weight (in 0.100 Bold they touched).
+7. **The missing-glyph box is drawn** (it was empty, so missing characters were invisible).
+8. **No clipping on Windows.** Selawik's Windows descent (431) cut off the bottom of Ģ Ķ Ļ Ņ Ŗ Ș Ț, J and Ŋ.
+   1.000 used one set of vertical metrics for all platforms: ascent 2026, descent 674 (line height 1.32 em;
+   Selawik's was 1.20). 1.100 replaces these with Segoe UI's own values (see above).
+9. **Font tables cleaned up**: STAT tables (weight and italic) so apps group the family, italic bits and
+   PostScript names correct in the variable fonts, overlay marks U+0335/U+0336 classed as marks, nested and
+   scaled components flattened, zero-length segments removed, old Mac name records dropped.
+
+## Coverage
+
+408 characters, 476 glyphs per upright style and 477 per italic. Western, Central and Eastern European Latin (Polish, Czech, Slovak,
+Hungarian, Romanian with comma below, Baltic, Turkish, Croatian, Slovenian, Icelandic, Welsh and others).
+No Greek, Cyrillic or Vietnamese, and no capital ẞ; use Indium for those.
+
+## OpenType features
+
+`kern`, `mark`, `mkmk` (positioning); `ccmp`, `locl`, `case` (punctuation and marks for capitals),
+`tnum` (default: tabular figures, as in Segoe UI) and `pnum` (proportional), `sups`, `subs`/`sinf`,
+`numr`, `dnom`, `frac`, `ordn`, `zero` (slashed zero).
+
+## Metric compatibility
+
+Width-compatible with Segoe UI from 1.100. In every style, each character that both fonts have has the
+same advance width as in Segoe UI (checked by script against the Segoe UI static fonts: 0 differences in
+the ten static fonts, and 0 in the variable fonts at 300, 350, 400, 600 and 700, shaped with HarfBuzz so
+the heavy $ ¢ ø of 600 and up are included). The line metrics are Segoe UI's too. The exceptions are
+listed under "What changed in 1.100": combining accents, characters Segoe UI lacks, and kerning.
+The shapes are Selawik's, not Segoe UI's, so text looks a little different but takes the same room.
+
+## What was checked for 1.100 (15 December 2026)
+
+- Widths, by script, as above (static fonts read directly, variable fonts shaped at each named weight).
+- Each narrowed letter in Semibold Italic (the style with most changes) on a glyph sheet; all ten styles
+  side by side with 1.000 at 64 to 72 px; sample UI text at 9, 11, 12, 14 and 16 px with hinting in Regular,
+  Semibold, Italic and Semibold Italic.
+- 2-D collision scan of every kerned pair: none under 30 units in Regular, Semibold, Light Italic and
+  Semibold Italic; no letter or punctuation pair closer than 20 units in Semibold and Semibold Italic.
+- Every encoded character shaped alone with HarfBuzz: no zero-width letters. (The carriage return
+  U+000D has zero width in Light, Semilight and their italics, as in Segoe UI.)
+- fontbakery (universal profile): new compared with 1.000 are one FAIL, "OS/2 typo metrics should match
+  hhea", plus warnings for the line gap, typo ascender and maths sign widths. All four come from using
+  Segoe UI's own line metrics and widths, so they stay. OTS: all 12 fonts and the 12 web fonts pass.
+  fontTools interpolatable on both master sets: no problems.
+- No glyph reaches past the ascent (2210) or descent (514).
+
+## What was checked for 1.000 (15 December 2026)
+
+- Every glyph of the Regular, Italic, Light, Bold and Bold Italic statics rendered to sheets and looked at
+  (0.100 first, then 1.000 after each change); figures, punctuation, marks and symbols checked at both weight
+  extremes.
+- Sample UI text at 9, 11, 12, 13 and 16 px with hinting, in Regular, Italic, Semibold, Bold and Light.
+- All ten styles side by side at 44 px with quotes, ligature-prone pairs, accented capitals, ½, symbols.
+- Kerning proofs at 40 and 80 px, plus a 2-D collision scan of every kerned pair in every style
+  (no pair under 30 units except designer-spaced, unkerned pairs such as íT in Light).
+- Every encoded character shaped alone with HarfBuzz in all 12 fonts: no zero-width letters.
+- fontbakery (universal profile): no FAIL in the statics or the variable fonts. Remaining warnings: soft
+  hyphen present, unused alternate glyphs, contour counts differing from Google's expectations,
+  no `avar` table. OTS (the browser font sanitiser): all 12 fonts pass.
+- fontTools interpolatable on both master sets: no problems.
+
+## Known rough edges
+
+- The italics are obliques (slanted uprights, 10°) apart from the a family and æ. A true italic f, e, and
+  so on would need drawing by hand.
+- Kerning is generated and collision-checked, and spot-checked in proofs, but it was not tuned pair by pair.
+- In Light Italic, æ is built from the cursive a and e, and the join shows slightly at large sizes.
+- The underline of ª and º sits a little left of the letter in the italics (an effect of slanting).
+- Symbols (arrows, check marks, triangles, circles) are geometric constructions, not drawn shapes.
+- The variable fonts have no hinting; on Windows at small sizes the hinted statics look sharper.
+- Latin only.
+
+## Specimen
+
+Private specimen page: https://claude.ai/artifact/6AqXEe683fUnBnPsTnu1Am
+
+`specimen/index.html` shows the family in a browser: a sample settings window, a type tester, each 1.100 change next to 1.000, weights, sizes, features and every character. Open it from the unzipped folder.
+
+## Install
+
+- **Windows**: select the files in `fonts/ttf`, right-click, choose "Install for all users".
+- **macOS**: open the files in `fonts/ttf` and click Install in Font Book.
+- **Linux**: copy `fonts/ttf/*.ttf` to `~/.local/share/fonts/` (or `/usr/local/share/fonts/`), then run `fc-cache -f`.
+- **Web**: use `fonts/woff2` with `@font-face` (one rule per weight and style, or the two variable files with
+  `font-weight: 300 700`).
+
+## Substitution rule (Segoe UI → Selenium UI)
+
+fontconfig (`/etc/fonts/conf.d/45-impossible-os-selenium-ui.conf`). Segoe UI is still used where installed,
+because `accept` adds Selenium UI after it:
+
+```xml
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+<fontconfig>
+  <alias binding="same">
+    <family>Segoe UI</family>
+    <accept><family>Selenium UI</family></accept>
+  </alias>
+</fontconfig>
+```
+
+Windows-style FontSubstitutes entry (apply only on systems without Segoe UI, since Windows applies it
+even when the original is present):
+
+```
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Segoe UI"="Selenium UI"
+```
+
+## Rebuilding
+
+See `source/README.md`.
+
+## Collection review (15 December 2026)
+
+Changed when the ten families were checked against each other:
+
+- The OS/2 vendor ID changed from `NONE` to `RZNT` (and the unique font ID string with it), so all ten Impossible OS families share one vendor ID.
+- The specimen section now links the private specimen page.
+- The zip was rebuilt with one top folder, as for every family in the collection.
+- Checked by script afterwards: every other font table is byte for byte the same, and no outline or advance width changed.
+- (These were in 1.000. 1.100 keeps the vendor ID and the one-folder zip.)
+
+The collection index is `README.md` in the parent `impossible-fonts` folder.

@@ -1,0 +1,21 @@
+Calcium-Italic.ttf
+  reference characters not in font: 1720
+  width matches reference: 601
+  outline identical: 149
+  outline moved sideways only: 510
+  outline exceptions: 20
+  unattached marks (no anchor; sit at the end of the advance): 1919
+    of which moved with the right side bearing: 1801
+  mark placements checked: 1617
+  MARK PLACEMENT DIFFERS: 8
+  kerned pairs checked (ink-to-ink spacing vs 1.000): 3382
+    kerned pairs exact: 3382
+  outline exceptions: M trademark underscore florin lira uni203E underscoredbl uni1EAA uni1EAE uni1EB0 uni1EB2 uni1EB4 uni1EC4 uni1ED6 uni01D7 uni01D9 uni01DB uni20BD uni20B1 uni20A6
+   ('mark', 'M̀', 791, 713)
+   ('mark', 'Ḿ', 911, 833)
+   ('mark', 'M̂', 758, 680)
+   ('mark', 'M̃', 707, 629)
+   ('mark', 'M̈', 760, 682)
+   ('mark', 'M̊', 850, 772)
+   ('mark', 'M̌', 789, 711)
+   ('mark', 'Ṃ', 633, 572)

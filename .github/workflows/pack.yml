@@ -1,0 +1,31 @@
+name: Pack
+
+# system/ is exactly what its sources build, every font keeps the pack's rules, and once a day the copy inside
+# Impossible OS is compared with its pin: drift there turns this run red.
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # the OS may pin any earlier commit
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python3 -m pip install --quiet -r tools/requirements.txt
+      - run: python3 tools/pack.py check
+      - run: python3 -m unittest discover -s tests
+      - run: python3 .claude/skills/font-family-builder/scripts/check_site.py site
+      - if: github.event_name != 'pull_request'
+        run: python3 tools/os_sync.py status

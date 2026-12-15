@@ -1,0 +1,474 @@
+{
+  "schema": 1,
+  "families": [
+    {
+      "slug": "argon",
+      "name": "Argon",
+      "role": "document",
+      "replaces": "Arial, Helvetica",
+      "base": "Arimo",
+      "widths": "Width match",
+      "version": "1.100",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "titanium",
+      "name": "Titanium",
+      "role": "document",
+      "replaces": "Times New Roman, Times",
+      "base": "Tinos",
+      "widths": "Width match",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "cobalt-mono",
+      "name": "Cobalt Mono",
+      "role": "document",
+      "replaces": "Courier New, Courier",
+      "base": "Cousine",
+      "widths": "Width match",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "tellurium-mono",
+      "name": "Tellurium Mono",
+      "role": "mono",
+      "replaces": "Terminal fallback, console, default monospace",
+      "base": "Cascadia Code",
+      "widths": "No match possible (Terminal is a bitmap font); Cascadia Code widths",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "carbon",
+      "name": "Carbon",
+      "role": "document",
+      "replaces": "Calibri",
+      "base": "Carlito",
+      "widths": "Width match",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "calcium",
+      "name": "Calcium",
+      "role": "document",
+      "replaces": "Cambria",
+      "base": "Caladea",
+      "widths": "Width match",
+      "version": "1.100",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "germanium",
+      "name": "Germanium",
+      "role": "document",
+      "replaces": "Georgia",
+      "base": "Gelasio",
+      "widths": "Width match",
+      "version": "1.100",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "vanadium",
+      "name": "Vanadium",
+      "role": "document",
+      "replaces": "Verdana",
+      "base": "DejaVu Sans",
+      "widths": "Verdana: width and line-spacing match (4 styles). Tahoma now goes to Thallium",
+      "version": "1.100",
+      "licence": "Bitstream-Vera",
+      "licence_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "slug": "selenium-ui",
+      "name": "Selenium UI",
+      "role": "ui",
+      "replaces": "Segoe UI",
+      "base": "Selawik",
+      "widths": "Width match",
+      "version": "1.100",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "indium",
+      "name": "Indium",
+      "role": "document",
+      "replaces": "Inter (and the default sans-serif)",
+      "base": "Inter",
+      "widths": "Stands in for no Microsoft font; keeps Inter widths except I, l and some digits",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "nickel-mono",
+      "name": "Nickel Mono",
+      "role": "document",
+      "replaces": "Consolas",
+      "base": "Inconsolata",
+      "widths": "Width match",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "argon-narrow",
+      "name": "Argon Narrow",
+      "role": "document",
+      "replaces": "Arial Narrow",
+      "base": "Liberation Sans Narrow",
+      "widths": "Width match",
+      "version": "1.000",
+      "licence": "GPL-2.0-with-font-exception",
+      "licence_files": [
+        "AUTHORS",
+        "COPYING",
+        "License.txt"
+      ]
+    },
+    {
+      "slug": "platinum",
+      "name": "Platinum",
+      "role": "document",
+      "replaces": "Palatino Linotype, Palatino, Book Antiqua",
+      "base": "TeX Gyre Pagella",
+      "widths": "Width match",
+      "version": "1.000",
+      "licence": "LPPL-1.3c",
+      "licence_files": [
+        "CHANGES-Platinum.txt",
+        "GUST-FONT-LICENSE.txt",
+        "lppl.txt"
+      ]
+    },
+    {
+      "slug": "gold",
+      "name": "Gold",
+      "role": "document",
+      "replaces": "Garamond",
+      "base": "EB Garamond",
+      "widths": "Line spacing only; EB Garamond widths (text set in Garamond rewraps)",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "cesium",
+      "name": "Cesium",
+      "role": "document",
+      "replaces": "Century Gothic",
+      "base": "TeX Gyre Adventor",
+      "widths": "Line spacing, and widths for 98.8 to 99.7% of shared characters, Cyrillic included",
+      "version": "2.000",
+      "licence": "LPPL-1.3c",
+      "licence_files": [
+        "CHANGES-Cesium.txt",
+        "GUST-FONT-LICENSE.txt",
+        "lppl.txt"
+      ]
+    },
+    {
+      "slug": "copper",
+      "name": "Copper",
+      "role": "document",
+      "replaces": "Comic Sans MS, Comic Sans",
+      "base": "Comic Neue",
+      "widths": "Line spacing, and widths for about 97 to 98% of shared characters",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "manganese-math",
+      "name": "Manganese Math",
+      "role": "math",
+      "replaces": "Cambria Math",
+      "base": "STIX Two Math",
+      "widths": "Line spacing and 40 of 56 math constants; STIX widths",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "iodine",
+      "name": "Iodine",
+      "role": "icons",
+      "replaces": "Segoe Fluent Icons, Segoe MDL2 Assets",
+      "base": "Fluent UI System Icons",
+      "widths": "Same 2048 unit icon box and line metrics",
+      "version": "1.000",
+      "licence": "MIT",
+      "licence_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "slug": "neon",
+      "name": "Neon",
+      "role": "emoji",
+      "replaces": "Segoe UI Emoji",
+      "base": "Noto Color Emoji",
+      "widths": "Not a width match (Noto emoji advances)",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "neodymium",
+      "name": "Neodymium",
+      "role": "cjk",
+      "replaces": "Microsoft YaHei, DengXian, JhengHei, Meiryo, Yu Gothic, Malgun Gothic, MS Gothic and 8 more CJK fonts",
+      "base": "Noto Sans CJK",
+      "widths": "Not a width match outside ideographs, kana and hangul",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "tungsten-dings",
+      "name": "Tungsten Dings",
+      "role": "symbols",
+      "replaces": "Wingdings, Wingdings 2, Wingdings 3",
+      "base": "Noto Sans Symbols 2 and other Noto fonts",
+      "widths": "Width match",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "rhodium-web",
+      "name": "Rhodium Web",
+      "role": "symbols",
+      "replaces": "Webdings",
+      "base": "Noto Sans Symbols 2 and other Noto fonts",
+      "widths": "Width match",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "sulfur-symbol",
+      "name": "Sulfur Symbol",
+      "role": "symbols",
+      "replaces": "Symbol",
+      "base": "STIX Two Math",
+      "widths": "Width match",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "molybdenum",
+      "name": "Molybdenum",
+      "role": "window-symbols",
+      "replaces": "Marlett",
+      "base": "None (all new drawings)",
+      "widths": "One em glyphs like Marlett; not measured against it",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "thallium",
+      "name": "Thallium",
+      "role": "document",
+      "replaces": "Tahoma",
+      "base": "DejaVu Sans Condensed",
+      "widths": "Width match",
+      "version": "1.000",
+      "licence": "Bitstream-Vera",
+      "licence_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "slug": "terbium",
+      "name": "Terbium",
+      "role": "document",
+      "replaces": "Trebuchet MS",
+      "base": "Fira Sans",
+      "widths": "Width match",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "lutetium-mono",
+      "name": "Lutetium Mono",
+      "role": "document",
+      "replaces": "Lucida Console",
+      "base": "DejaVu Sans Mono",
+      "widths": "Width match",
+      "version": "1.000",
+      "licence": "Bitstream-Vera",
+      "licence_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "slug": "iridium",
+      "name": "Iridium",
+      "role": "document",
+      "replaces": "Impact",
+      "base": "Anton",
+      "widths": "Width match",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "CHANGES-Iridium.txt",
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "francium",
+      "name": "Francium",
+      "role": "document",
+      "replaces": "Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond",
+      "base": "Libre Franklin",
+      "widths": "Width match per static style; variable keeps Libre Franklin widths",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "CHANGES-Francium.txt",
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "barium",
+      "name": "Barium",
+      "role": "document",
+      "replaces": "Bahnschrift",
+      "base": "Barlow",
+      "widths": "Width match",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "CHANGES-Barium.txt",
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "argon-rounded",
+      "name": "Argon Rounded",
+      "role": "document",
+      "replaces": "Arial Rounded MT Bold",
+      "base": "Argon 1.100",
+      "widths": "Bold: width match (240 of 241); other weights keep Argon widths",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "CHANGES-Argon-Rounded.txt",
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "boron",
+      "name": "Boron",
+      "role": "document",
+      "replaces": "Bookman Old Style",
+      "base": "TeX Gyre Bonum",
+      "widths": "Width match",
+      "version": "1.000",
+      "licence": "LPPL-1.3c",
+      "licence_files": [
+        "CHANGES-Boron.txt",
+        "GUST-FONT-LICENSE.txt",
+        "lppl.txt"
+      ]
+    },
+    {
+      "slug": "cerium",
+      "name": "Cerium",
+      "role": "document",
+      "replaces": "Century Schoolbook",
+      "base": "TeX Gyre Schola",
+      "widths": "Width match",
+      "version": "1.000",
+      "licence": "LPPL-1.3c",
+      "licence_files": [
+        "CHANGES-Cerium.txt",
+        "GUST-FONT-LICENSE.txt",
+        "lppl.txt"
+      ]
+    },
+    {
+      "slug": "silicon",
+      "name": "Silicon",
+      "role": "document",
+      "replaces": "Sitka (Small, Text, Subheading, Heading, Display, Banner)",
+      "base": "Source Serif 4",
+      "widths": "Line spacing only; Source Serif 4 widths (text rewraps 1 to 15%)",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    },
+    {
+      "slug": "bismuth",
+      "name": "Bismuth",
+      "role": "console",
+      "replaces": "Terminal (bitmap)",
+      "base": "Terminus and X11 misc-fixed",
+      "widths": "Bitmap in Terminal's ten pixel cells, all 256 code page 437 characters",
+      "version": "1.000",
+      "licence": "OFL-1.1",
+      "licence_files": [
+        "OFL.txt"
+      ]
+    }
+  ]
+}

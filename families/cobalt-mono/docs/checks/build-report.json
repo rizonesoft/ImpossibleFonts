@@ -1,0 +1,42 @@
+{
+ "Regular": {
+  "added": 537,
+  "replaced": 48,
+  "glyphs": 2935,
+  "cmap": 2819,
+  "new_widths": [
+   1229
+  ],
+  "stem": 166
+ },
+ "Italic": {
+  "added": 537,
+  "replaced": 48,
+  "glyphs": 2940,
+  "cmap": 2819,
+  "new_widths": [
+   1229
+  ],
+  "stem": 166
+ },
+ "Bold": {
+  "added": 537,
+  "replaced": 48,
+  "glyphs": 2935,
+  "cmap": 2819,
+  "new_widths": [
+   1229
+  ],
+  "stem": 262
+ },
+ "BoldItalic": {
+  "added": 537,
+  "replaced": 48,
+  "glyphs": 2940,
+  "cmap": 2819,
+  "new_widths": [
+   1229
+  ],
+  "stem": 262
+ }
+}

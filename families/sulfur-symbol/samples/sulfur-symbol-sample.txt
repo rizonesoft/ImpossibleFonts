@@ -1,0 +1,9 @@
+Type these keys with Sulfur Symbol selected to see every symbol (lines 5 to 7 are the Alt+0161 to Alt+0254 keys; line 5 starts after Alt+0160, which is the euro sign € in Sulfur Symbol; Alt+0240 is empty in Symbol and is left out):
+
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+abcdefghijklmnopqrstuvwxyz
+0123456789
+!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~
+¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿
+ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞß
+àáâãäåæçèéêëìíîïñòóôõö÷øùúûüýþ

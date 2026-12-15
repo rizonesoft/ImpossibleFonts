@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%NAME% type specimen</title>
+<meta name="claude:search" content="A type specimen for %NAME%, a %KIND% font that stands in for %REPL% with the same letter widths, built on %BASE%. Compare %BASE% and %NAME% side by side, type your own text, see the improvements, the four styles, a size waterfall and the full character set with new characters marked. Looks like a foundry specimen sheet.">
+<link rel="stylesheet" href="f/ui-fonts.css">
+<style>
+@font-face{font-family:"%NAME%";src:url(f/%NAME%-Regular.woff2) format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"%NAME%";src:url(f/%NAME%-Italic.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"%NAME%";src:url(f/%NAME%-Bold.woff2) format("woff2");font-weight:700;font-style:normal}
+@font-face{font-family:"%NAME%";src:url(f/%NAME%-BoldItalic.woff2) format("woff2");font-weight:700;font-style:italic}
+@font-face{font-family:"%BASE%";src:url(f/%BASE%-Regular.woff2) format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"%BASE%";src:url(f/%BASE%-Italic.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"%BASE%";src:url(f/%BASE%-Bold.woff2) format("woff2");font-weight:700;font-style:normal}
+@font-face{font-family:"%BASE%";src:url(f/%BASE%-BoldItalic.woff2) format("woff2");font-weight:700;font-style:italic}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--sky:light-dark(#4fb3e8,#16466b);--on:light-dark(#10223a,#ffffff);--acc:#ff7a1a;--soft:light-dark(#eef5fb,#13243a);--line:light-dark(#d5e3ef,#24384f);--mute:color-mix(in srgb,var(--ink) 65%,var(--bg))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.n{font-family:"%NAME%",serif}.b{font-family:"%BASE%",serif}
+h1,h2{font-family:"%NAME%",sans-serif;font-weight:700;line-height:1.05;margin:0 0 .35em}
+h1{font-size:clamp(44px,7vw,52px)}h2{font-size:clamp(30px,4vw,40px)}
+h3{font:600 19px/1.3 Outfit,Inter,sans-serif;margin:0 0 .3em}
+.hero{background:var(--sky);color:var(--on)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.tag{font:600 15px Outfit,Inter,sans-serif;margin:0 0 10px}
+.lede{font-size:17px;max-width:60ch;margin:0 0 22px}
+.big{font-family:"%NAME%",sans-serif;font-size:clamp(60px,10vw,130px);line-height:1;text-align:center;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.facts b{display:block;font:600 26px/1.1 Outfit,Inter,sans-serif}.facts span{font-size:14px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:20px;max-width:1240px;margin:0 auto;padding:12px max(4vw,16px)}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--acc)}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static}}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px}
+.ctl label{display:flex;flex-direction:column;font-size:14px;gap:4px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{width:100%;resize:vertical}
+input[type=range]{padding:0;accent-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline}
+.row small,.ba small{color:var(--mute);font-size:13px}
+.out{overflow-wrap:anywhere;line-height:1.3}
+.imps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+article{background:var(--soft);border-radius:12px;padding:20px}
+article p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.ba>div{padding:8px 0;border-top:1px solid var(--line)}
+.ba .s{font-size:28px;line-height:1.3;overflow-wrap:anywhere}
+.ba .n{color:var(--ink)}.ba .b{color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+.over{position:relative;font-size:clamp(20px,2.6vw,28px);line-height:1.4;max-width:30em}
+.over p{margin:0}.over .b{color:var(--acc)}.over .n{position:absolute;inset:0;color:var(--ink);mix-blend-mode:multiply}
+:root[data-theme=dark] .over .n{mix-blend-mode:screen}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .over .n{mix-blend-mode:screen}}
+.styles .row .out{font-size:clamp(22px,3vw,32px)}
+.sizes .out{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px;margin:10px 0 26px}
+.grid span{font-family:"%NAME%",sans-serif;font-size:26px;text-align:center;padding:8px 0;border-radius:6px;background:var(--soft);line-height:1.2}
+.grid span.new{background:var(--acc);color:#10223a}
+.key{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--acc);vertical-align:-2px;margin-right:6px}
+footer{background:var(--sky);color:var(--on)}
+footer p{max-width:70ch;margin:0 0 10px}
+</style></head><body>
+<header class="band hero"><div class="wrap">
+<div><p class="tag">Impossible OS document %KIND% · stands in for %REPL%</p>
+<h1>%NAME%</h1><p class="lede">%LEDE%</p><div class="facts">%FACTS%</div></div>
+<div class="big" aria-hidden="true">%HERO%</div>
+</div></header>
+<nav><div class="scroll"><a href="#try">Try it</a><a href="#better">What's better</a><a href="#widths">Same widths</a><a href="#styles">Styles</a><a href="#sizes">Sizes</a><a href="#chars">Characters</a></div></nav>
+
+<section class="band" id="try"><div class="wrap">
+<h2>%BASE% and %NAME%, side by side</h2>
+<div class="ctl">
+<label style="flex:1 1 320px">Your text<textarea id="txt" rows="2">%TRY%</textarea></label>
+<label>Style<select id="sty"><option value="400 normal">Regular</option><option value="400 italic">Italic</option><option value="700 normal">Bold</option><option value="700 italic">Bold Italic</option></select></label>
+<label>Size <span id="szv">36 px</span><input id="sz" type="range" min="12" max="96" value="36"></label>
+</div>
+<div class="row"><small>%BASE%</small><div class="out b" id="ob"></div></div>
+<div class="row"><small>%NAME%</small><div class="out n" id="on"></div></div>
+<p class="note">Characters %BASE% doesn't have show in your browser's fallback font, which is what happens in documents too.</p>
+</div></section>
+
+<section class="band" id="better" style="background:var(--soft)"><div class="wrap">
+<h2>What's better than %BASE%</h2>
+<div class="imps">%IMPS%</div>
+</div></section>
+
+<section class="band" id="widths"><div class="wrap">
+<h2>Same widths as %REPL%</h2>
+<p style="max-width:65ch">%BASE% in orange with %NAME% printed on top. You see a single line of text because every existing letter has the same width, outline and spacing, so documents break lines and pages exactly as before. A script checked all four styles: 0 width changes.</p>
+<div class="over"><p class="b">%METRIC%</p><p class="n" aria-hidden="true">%METRIC%</p></div>
+</div></section>
+
+<section class="band styles" id="styles" style="background:var(--soft)"><div class="wrap">
+<h2>Four styles</h2>
+<div class="row"><small>Regular</small><div class="out n">%PANGRAM%</div></div>
+<div class="row"><small>Italic</small><div class="out n" style="font-style:italic">%PANGRAM%</div></div>
+<div class="row"><small>Bold</small><div class="out n" style="font-weight:700">%PANGRAM%</div></div>
+<div class="row"><small>Bold Italic</small><div class="out n" style="font-weight:700;font-style:italic">%PANGRAM%</div></div>
+</div></section>
+
+<section class="band sizes" id="sizes"><div class="wrap">
+<h2>Sizes</h2>
+<div id="wf"></div>
+</div></section>
+
+<section class="band" id="chars" style="background:var(--soft)"><div class="wrap">
+<h2>Every character</h2>
+<p><span class="key"></span>New in %NAME%. The rest come from %BASE% unchanged. Shown in Regular.</p>
+<div id="cs"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<h3>Licence and files</h3>
+<p>%NAME% is a Modified Version of %BASE% under the SIL Open Font License 1.1: free to use, embed, share and change. %BASE%'s copyright is kept in the font and in OFL.txt.</p>
+<p>The fonts (TrueType and WOFF2), docs, build scripts and substitution rules are in the Impossible OS font folder under %NAME%, with everything bundled in %NAME%-1.000.zip.</p>
+</div></footer>
+
+<script>
+{
+const D=%DATA%;
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const txt=document.getElementById('txt'),sty=document.getElementById('sty'),sz=document.getElementById('sz'),szv=document.getElementById('szv');
+const ob=document.getElementById('ob'),on=document.getElementById('on');
+function show(){const [w,st]=sty.value.split(' ');for(const o of [ob,on]){o.textContent=txt.value;o.style.fontWeight=w;o.style.fontStyle=st;o.style.fontSize=sz.value+'px'}szv.textContent=sz.value+' px'}
+for(const e of [txt,sty,sz])e.addEventListener('input',show);
+show();
+const sizes=[12,14,16,20,28,40,64];
+document.getElementById('wf').innerHTML=sizes.map(s=>`<div class="row"><small>${s} px</small><div class="out n" style="font-size:${s}px">${esc(D.name)} sets reports, letters and spreadsheets: 1,234.50 · ${esc(D.name==='Carbon'?'Ελληνικά · Русский':'Tiếng Việt · Română')}</div></div>`).join('');
+const hex=c=>'U+'+c.toString(16).toUpperCase().padStart(4,'0');
+document.getElementById('cs').innerHTML=D.groups.map(([t,cs])=>{const n=cs.filter(x=>x[1]).length;return `<h3>${esc(t)} <small style="font-weight:400">${cs.length} characters${n?', '+n+' new':''}</small></h3><div class="grid">${cs.map(([c,isnew])=>`<span class="${isnew?'new':''}" title="${hex(c)}">${esc(String.fromCodePoint(c))}</span>`).join('')}</div>`}).join('');
+}
+</script>
+</body></html>

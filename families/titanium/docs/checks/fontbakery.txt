@@ -1,0 +1,1755 @@
+/usr/local/lib/python3.13/dist-packages/fontbakery/fonts_profile.py:103: UserWarning: Failed to load fontbakery.checks.vendorspecific.googlefonts.glyphsets.shape_languages: No module named 'glyphsets'
+  warnings.warn("Failed to load %s: %s" % (import_path, e))
+Start ... running 468 individual check executions.
+ >> opentype/family/panose_familytype
+    Fonts have consistent PANOSE family type?
+    
+
+    Rationale:                                                                
+                                                                                
+    The [PANOSE value](https://monotype.github.io/panose/) in the OS/2 table    
+    is a way of classifying a font based on its visual appearance and           
+    characteristics.                                                            
+                                                                                
+    The first field in the PANOSE classification is the family type: 2 means    
+    Latin Text, 3 means Latin Script, 4 means Latin Decorative, 5 means Latin   
+    Symbol. This check ensures that within a family, all fonts have the same    
+    family type.                                                                
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    WARN PANOSE family type is not the same across this family. In order to     
+         fix this, please make sure that the panose.bFamilyType value is the    
+         same in the OS/2 table of all of this family font files.               
+                                                                                
+         The following PANOSE family types were found:                          
+                                                                                
+                                                                                
+          - 2: Titanium-Bold.ttf, Titanium-BoldItalic.ttf and                   
+          Titanium-Italic.ttf                                                   
+                                                                                
+          - 0: Titanium-Regular.ttf [code: inconsistency]                       
+                                                                                
+
+    Result: WARN
+
+ >> opentype/family/underline_thickness
+    Fonts have consistent underline thickness?
+    
+
+    Rationale:                                                                
+                                                                                
+    Dave C Lemon (Adobe Type Team) recommends setting the underline thickness   
+    to be consistent across the family.                                         
+                                                                                
+    If thicknesses are not family consistent, words set on the same line which  
+    have different styles look strange.                                         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    FAIL Thickness of the underline is not the same across this family. In      
+         order to fix this, please make sure that the underlineThickness value  
+         is the same in the 'post' table of all of this family font files.      
+         Detected underlineThickness values are: ti/ttf/Titanium-Bold.ttf: 195  
+         ti/ttf/Titanium-BoldItalic.ttf: 195 ti/ttf/Titanium-Italic.ttf: 100    
+         ti/ttf/Titanium-Regular.ttf: 100 [code:                                
+         inconsistent-underline-thickness]                                      
+
+    Result: FAIL
+
+ >> opentype/gdef_mark_chars
+    Check mark characters are in GDEF mark glyph class.
+    with Titanium-Bold.ttf
+
+    Rationale:                                                                
+                                                                                
+    Mark characters should be in the GDEF mark glyph class.                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/2877
+
+    WARN The following mark characters could be in the GDEF mark glyph class:   
+         uni0488 (U+0488), uni0489 (U+0489), uni1ABE (U+1ABE), uniA670          
+         (U+A670), uniA671 (U+A671), uniA672 (U+A672), uniFE27 (U+FE27) and     
+         uniFE28 (U+FE28) [code: mark-chars]                                    
+
+    Result: WARN
+
+ >> opentype/gdef_mark_chars
+    Check mark characters are in GDEF mark glyph class.
+    with Titanium-BoldItalic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Mark characters should be in the GDEF mark glyph class.                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/2877
+
+    WARN The following mark characters could be in the GDEF mark glyph class:   
+         uni0488 (U+0488), uni0489 (U+0489), uni1ABE (U+1ABE), uniA670          
+         (U+A670), uniA671 (U+A671), uniA672 (U+A672), uniFE27 (U+FE27) and     
+         uniFE28 (U+FE28) [code: mark-chars]                                    
+
+    Result: WARN
+
+ >> opentype/gdef_mark_chars
+    Check mark characters are in GDEF mark glyph class.
+    with Titanium-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Mark characters should be in the GDEF mark glyph class.                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/2877
+
+    WARN The following mark characters could be in the GDEF mark glyph class:   
+         uni0488 (U+0488), uni0489 (U+0489), uni1ABE (U+1ABE), uniA670          
+         (U+A670), uniA671 (U+A671), uniA672 (U+A672), uniFE27 (U+FE27) and     
+         uniFE28 (U+FE28) [code: mark-chars]                                    
+
+    Result: WARN
+
+ >> opentype/gdef_mark_chars
+    Check mark characters are in GDEF mark glyph class.
+    with Titanium-Regular.ttf
+
+    Rationale:                                                                
+                                                                                
+    Mark characters should be in the GDEF mark glyph class.                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/2877
+
+    WARN The following mark characters could be in the GDEF mark glyph class:   
+         uni0488 (U+0488), uni0489 (U+0489), uni1ABE (U+1ABE), uniA670          
+         (U+A670), uniA671 (U+A671), uniA672 (U+A672), uniFE27 (U+FE27) and     
+         uniFE28 (U+FE28) [code: mark-chars]                                    
+
+    Result: WARN
+
+ >> opentype/gdef_non_mark_chars
+    Check GDEF mark glyph class doesn't have characters that are not marks.
+    with Titanium-Bold.ttf
+
+    Rationale:                                                                
+                                                                                
+    Glyphs in the GDEF mark glyph class become non-spacing and may be           
+    repositioned if they have mark anchors.                                     
+                                                                                
+    Only combining mark glyphs should be in that class. Any non-mark glyph      
+    must not be in that class, in particular spacing glyphs.                    
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/2877
+
+    WARN The following non-mark characters should not be in the GDEF mark       
+         glyph class: U+02DE and U+05C3 [code: non-mark-chars]                  
+
+    Result: WARN
+
+ >> opentype/gdef_non_mark_chars
+    Check GDEF mark glyph class doesn't have characters that are not marks.
+    with Titanium-BoldItalic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Glyphs in the GDEF mark glyph class become non-spacing and may be           
+    repositioned if they have mark anchors.                                     
+                                                                                
+    Only combining mark glyphs should be in that class. Any non-mark glyph      
+    must not be in that class, in particular spacing glyphs.                    
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/2877
+
+    WARN The following non-mark characters should not be in the GDEF mark       
+         glyph class: U+02DE and U+05C3 [code: non-mark-chars]                  
+
+    Result: WARN
+
+ >> opentype/gdef_non_mark_chars
+    Check GDEF mark glyph class doesn't have characters that are not marks.
+    with Titanium-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Glyphs in the GDEF mark glyph class become non-spacing and may be           
+    repositioned if they have mark anchors.                                     
+                                                                                
+    Only combining mark glyphs should be in that class. Any non-mark glyph      
+    must not be in that class, in particular spacing glyphs.                    
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/2877
+
+    WARN The following non-mark characters should not be in the GDEF mark       
+         glyph class: U+02DE and U+05C3 [code: non-mark-chars]                  
+
+    Result: WARN
+
+ >> opentype/gdef_non_mark_chars
+    Check GDEF mark glyph class doesn't have characters that are not marks.
+    with Titanium-Regular.ttf
+
+    Rationale:                                                                
+                                                                                
+    Glyphs in the GDEF mark glyph class become non-spacing and may be           
+    repositioned if they have mark anchors.                                     
+                                                                                
+    Only combining mark glyphs should be in that class. Any non-mark glyph      
+    must not be in that class, in particular spacing glyphs.                    
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/2877
+
+    WARN The following non-mark characters should not be in the GDEF mark       
+         glyph class: U+02DE and U+05C3 [code: non-mark-chars]                  
+
+    Result: WARN
+
+ >> opentype/gdef_spacing_marks
+    Check glyphs in mark glyph class are non-spacing.
+    with Titanium-Bold.ttf
+
+    Rationale:                                                                
+                                                                                
+    Glyphs in the GDEF mark glyph class should be non-spacing.                  
+                                                                                
+    Spacing glyphs in the GDEF mark glyph class may have incorrect anchor       
+    positioning that was only intended for building composite glyphs during     
+    design.                                                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/2877
+
+    WARN The following glyphs seem to be spacing (because they have width > 0   
+         on the hmtx table) so they may be in the GDEF mark glyph class by      
+         mistake, or they should have zero width instead: sofpasuq (U+05C3),    
+         uni02DE (U+02DE), uni0363 (U+0363), uni0364 (U+0364), uni0365          
+         (U+0365), uni0366 (U+0366), uni0367 (U+0367), uni0368 (U+0368),        
+         uni0369 (U+0369), uni036A (U+036A) and 5 more.                         
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         spacing-mark-glyphs]                                                   
+
+    Result: WARN
+
+ >> opentype/gdef_spacing_marks
+    Check glyphs in mark glyph class are non-spacing.
+    with Titanium-BoldItalic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Glyphs in the GDEF mark glyph class should be non-spacing.                  
+                                                                                
+    Spacing glyphs in the GDEF mark glyph class may have incorrect anchor       
+    positioning that was only intended for building composite glyphs during     
+    design.                                                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/2877
+
+    WARN The following glyphs seem to be spacing (because they have width > 0   
+         on the hmtx table) so they may be in the GDEF mark glyph class by      
+         mistake, or they should have zero width instead: sofpasuq (U+05C3)     
+         and uni02DE (U+02DE) [code: spacing-mark-glyphs]                       
+
+    Result: WARN
+
+ >> opentype/gdef_spacing_marks
+    Check glyphs in mark glyph class are non-spacing.
+    with Titanium-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Glyphs in the GDEF mark glyph class should be non-spacing.                  
+                                                                                
+    Spacing glyphs in the GDEF mark glyph class may have incorrect anchor       
+    positioning that was only intended for building composite glyphs during     
+    design.                                                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/2877
+
+    WARN The following glyphs seem to be spacing (because they have width > 0   
+         on the hmtx table) so they may be in the GDEF mark glyph class by      
+         mistake, or they should have zero width instead: sofpasuq (U+05C3)     
+         and uni02DE (U+02DE) [code: spacing-mark-glyphs]                       
+
+    Result: WARN
+
+ >> opentype/gdef_spacing_marks
+    Check glyphs in mark glyph class are non-spacing.
+    with Titanium-Regular.ttf
+
+    Rationale:                                                                
+                                                                                
+    Glyphs in the GDEF mark glyph class should be non-spacing.                  
+                                                                                
+    Spacing glyphs in the GDEF mark glyph class may have incorrect anchor       
+    positioning that was only intended for building composite glyphs during     
+    design.                                                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/2877
+
+    WARN The following glyphs seem to be spacing (because they have width > 0   
+         on the hmtx table) so they may be in the GDEF mark glyph class by      
+         mistake, or they should have zero width instead: sofpasuq (U+05C3)     
+         and uni02DE (U+02DE) [code: spacing-mark-glyphs]                       
+
+    Result: WARN
+
+ >> base_has_width
+    Check base characters have non-zero advance width.
+    with Titanium-Bold.ttf
+
+    Rationale:                                                                
+                                                                                
+    Base characters should have non-zero advance width.                         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4906
+
+    FAIL The following glyphs had zero advance width: - uni0488 (U+0488)        
+                                                                                
+                                                                                
+          - uni0489 (U+0489)                                                    
+                                                                                
+          - uniA717 (U+A717)                                                    
+                                                                                
+          - uniA718 (U+A718)                                                    
+                                                                                
+          - uniA719 (U+A719)                                                    
+                                                                                
+          - uniA71A (U+A71A)                                                    
+                                                                                
+          - uniA720 (U+A720)                                                    
+                                                                                
+          - uniA721 (U+A721)                                                    
+                                                                                
+          - uni1ABE (U+1ABE)                                                    
+                                                                                
+          - uniA670 (U+A670)                                                    
+                                                                                
+          - uniA671 (U+A671)                                                    
+                                                                                
+          - uniA672 (U+A672) [code: zero-width-bases]                           
+                                                                                
+
+    Result: FAIL
+
+ >> base_has_width
+    Check base characters have non-zero advance width.
+    with Titanium-BoldItalic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Base characters should have non-zero advance width.                         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4906
+
+    FAIL The following glyphs had zero advance width: - uni0488 (U+0488)        
+                                                                                
+                                                                                
+          - uni0489 (U+0489)                                                    
+                                                                                
+          - uniA717 (U+A717)                                                    
+                                                                                
+          - uniA718 (U+A718)                                                    
+                                                                                
+          - uniA719 (U+A719)                                                    
+                                                                                
+          - uniA71A (U+A71A)                                                    
+                                                                                
+          - uniA720 (U+A720)                                                    
+                                                                                
+          - uniA721 (U+A721)                                                    
+                                                                                
+          - uni1ABE (U+1ABE)                                                    
+                                                                                
+          - uniA670 (U+A670)                                                    
+                                                                                
+          - uniA671 (U+A671)                                                    
+                                                                                
+          - uniA672 (U+A672) [code: zero-width-bases]                           
+                                                                                
+
+    Result: FAIL
+
+ >> base_has_width
+    Check base characters have non-zero advance width.
+    with Titanium-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Base characters should have non-zero advance width.                         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4906
+
+    FAIL The following glyphs had zero advance width: - uni0488 (U+0488)        
+                                                                                
+                                                                                
+          - uni0489 (U+0489)                                                    
+                                                                                
+          - uniA717 (U+A717)                                                    
+                                                                                
+          - uniA718 (U+A718)                                                    
+                                                                                
+          - uniA719 (U+A719)                                                    
+                                                                                
+          - uniA71A (U+A71A)                                                    
+                                                                                
+          - uniA720 (U+A720)                                                    
+                                                                                
+          - uniA721 (U+A721)                                                    
+                                                                                
+          - uni1ABE (U+1ABE)                                                    
+                                                                                
+          - uniA670 (U+A670)                                                    
+                                                                                
+          - uniA671 (U+A671)                                                    
+                                                                                
+          - uniA672 (U+A672) [code: zero-width-bases]                           
+                                                                                
+
+    Result: FAIL
+
+ >> base_has_width
+    Check base characters have non-zero advance width.
+    with Titanium-Regular.ttf
+
+    Rationale:                                                                
+                                                                                
+    Base characters should have non-zero advance width.                         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4906
+
+    FAIL The following glyphs had zero advance width: - uni0488 (U+0488)        
+                                                                                
+                                                                                
+          - uni0489 (U+0489)                                                    
+                                                                                
+          - uniA717 (U+A717)                                                    
+                                                                                
+          - uniA718 (U+A718)                                                    
+                                                                                
+          - uniA719 (U+A719)                                                    
+                                                                                
+          - uniA71A (U+A71A)                                                    
+                                                                                
+          - uniA720 (U+A720)                                                    
+                                                                                
+          - uniA721 (U+A721)                                                    
+                                                                                
+          - uni1ABE (U+1ABE)                                                    
+                                                                                
+          - uniA670 (U+A670)                                                    
+                                                                                
+          - uniA671 (U+A671)                                                    
+                                                                                
+          - uniA672 (U+A672) [code: zero-width-bases]                           
+                                                                                
+
+    Result: FAIL
+
+ >> case_mapping
+    Ensure the font supports case swapping for all its glyphs.
+    with Titanium-Bold.ttf
+
+    Rationale:                                                                
+                                                                                
+    Ensure that no glyph lacks its corresponding upper or lower counterpart     
+    (but only when unicode supports case-mapping).                              
+                                                                                
+    More info: https://github.com/googlefonts/fontbakery/issues/3230
+
+    FAIL The following glyphs lack their case-swapping counterparts:            
+                                                                                
+                                                                                
+          Glyph present in the font         Missing case-swapping counterpart   
+          ───────────────────────────────────────────────────────────────────   
+          U+1D8E: LATIN SMALL LETTER Z      U+A7C6: LATIN CAPITAL LETTER Z      
+          WITH PALATAL HOOK                 WITH PALATAL HOOK                   
+          U+2184: LATIN SMALL LETTER        U+2183: ROMAN NUMERAL REVERSED      
+          REVERSED C                        ONE HUNDRED                         
+          U+A794: LATIN SMALL LETTER C      U+A7C4: LATIN CAPITAL LETTER C      
+          WITH PALATAL HOOK                 WITH PALATAL HOOK                   
+                                                                                
+                                                                                
+         [code: missing-case-counterparts]                                      
+
+    Result: FAIL
+
+ >> case_mapping
+    Ensure the font supports case swapping for all its glyphs.
+    with Titanium-BoldItalic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Ensure that no glyph lacks its corresponding upper or lower counterpart     
+    (but only when unicode supports case-mapping).                              
+                                                                                
+    More info: https://github.com/googlefonts/fontbakery/issues/3230
+
+    FAIL The following glyphs lack their case-swapping counterparts:            
+                                                                                
+                                                                                
+          Glyph present in the font         Missing case-swapping counterpart   
+          ───────────────────────────────────────────────────────────────────   
+          U+1D8E: LATIN SMALL LETTER Z      U+A7C6: LATIN CAPITAL LETTER Z      
+          WITH PALATAL HOOK                 WITH PALATAL HOOK                   
+          U+2184: LATIN SMALL LETTER        U+2183: ROMAN NUMERAL REVERSED      
+          REVERSED C                        ONE HUNDRED                         
+          U+A794: LATIN SMALL LETTER C      U+A7C4: LATIN CAPITAL LETTER C      
+          WITH PALATAL HOOK                 WITH PALATAL HOOK                   
+                                                                                
+                                                                                
+         [code: missing-case-counterparts]                                      
+
+    Result: FAIL
+
+ >> case_mapping
+    Ensure the font supports case swapping for all its glyphs.
+    with Titanium-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Ensure that no glyph lacks its corresponding upper or lower counterpart     
+    (but only when unicode supports case-mapping).                              
+                                                                                
+    More info: https://github.com/googlefonts/fontbakery/issues/3230
+
+    FAIL The following glyphs lack their case-swapping counterparts:            
+                                                                                
+                                                                                
+          Glyph present in the font         Missing case-swapping counterpart   
+          ───────────────────────────────────────────────────────────────────   
+          U+1D8E: LATIN SMALL LETTER Z      U+A7C6: LATIN CAPITAL LETTER Z      
+          WITH PALATAL HOOK                 WITH PALATAL HOOK                   
+          U+2184: LATIN SMALL LETTER        U+2183: ROMAN NUMERAL REVERSED      
+          REVERSED C                        ONE HUNDRED                         
+          U+A794: LATIN SMALL LETTER C      U+A7C4: LATIN CAPITAL LETTER C      
+          WITH PALATAL HOOK                 WITH PALATAL HOOK                   
+                                                                                
+                                                                                
+         [code: missing-case-counterparts]                                      
+
+    Result: FAIL
+
+ >> case_mapping
+    Ensure the font supports case swapping for all its glyphs.
+    with Titanium-Regular.ttf
+
+    Rationale:                                                                
+                                                                                
+    Ensure that no glyph lacks its corresponding upper or lower counterpart     
+    (but only when unicode supports case-mapping).                              
+                                                                                
+    More info: https://github.com/googlefonts/fontbakery/issues/3230
+
+    FAIL The following glyphs lack their case-swapping counterparts:            
+                                                                                
+                                                                                
+          Glyph present in the font         Missing case-swapping counterpart   
+          ───────────────────────────────────────────────────────────────────   
+          U+1D8E: LATIN SMALL LETTER Z      U+A7C6: LATIN CAPITAL LETTER Z      
+          WITH PALATAL HOOK                 WITH PALATAL HOOK                   
+          U+2184: LATIN SMALL LETTER        U+2183: ROMAN NUMERAL REVERSED      
+          REVERSED C                        ONE HUNDRED                         
+          U+A794: LATIN SMALL LETTER C      U+A7C4: LATIN CAPITAL LETTER C      
+          WITH PALATAL HOOK                 WITH PALATAL HOOK                   
+                                                                                
+                                                                                
+         [code: missing-case-counterparts]                                      
+
+    Result: FAIL
+
+ >> contour_count
+    Check if each glyph has the recommended amount of contours.
+    with Titanium-Bold.ttf
+
+    Rationale:                                                                
+                                                                                
+    Visually QAing thousands of glyphs by hand is tiring. Most glyphs can only  
+    be constructured in a handful of ways. This means a glyph's contour count   
+    will only differ slightly amongst different fonts, e.g a 'g' could either   
+    be 2 or 3 contours, depending on whether its double story or single story.  
+                                                                                
+    However, a quotedbl should have 2 contours, unless the font belongs to a    
+    display family.                                                             
+                                                                                
+    This check currently does not cover variable fonts because there's plenty   
+    of alternative ways of constructing glyphs with multiple outlines for each  
+    feature in a VarFont. The expected contour count data for this check is     
+    currently optimized for the typical construction of glyphs in static        
+    fonts.                                                                      
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    WARN This check inspects the glyph outlines and detects the total number    
+         of contours in each of them. The expected values are infered from the  
+         typical ammounts of contours observed in a large collection of         
+         reference font families. The divergences listed below may simply       
+         indicate a significantly different design on some of your glyphs. On   
+         the other hand, some of these may flag actual bugs in the font such    
+         as glyphs mapped to an incorrect codepoint. Please consider reviewing  
+         the design and codepoint assignment of these to make sure they are     
+         correct.                                                               
+                                                                                
+         The following glyphs do not have the recommended number of contours:   
+                                                                                
+                                                                                
+          - Glyph name: hyphen    Contours detected: 1    Expected: 0           
+                                                                                
+          - Glyph name: aogonek   Contours detected: 3    Expected: 2           
+                                                                                
+          - Glyph name: eogonek   Contours detected: 3    Expected: 2           
+                                                                                
+          - Glyph name: Uogonek   Contours detected: 2    Expected: 1           
+                                                                                
+          - Glyph name: uogonek   Contours detected: 2    Expected: 1           
+                                                                                
+          - Glyph name: uni01E5   Contours detected: 4    Expected: 2           
+                                                                                
+          - Glyph name: uni01F5   Contours detected: 4    Expected: 3           
+                                                                                
+          - Glyph name: uni023A   Contours detected: 4    Expected: 3           
+                                                                                
+          - Glyph name: uni023E   Contours detected: 3    Expected: 2           
+                                                                                
+          - Glyph name: uni1E08   Contours detected: 3    Expected: 2           
+                                                                                
+          - 32 more.                                                            
+                                                                                
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         contour-count]                                                         
+
+    Result: WARN
+
+ >> contour_count
+    Check if each glyph has the recommended amount of contours.
+    with Titanium-BoldItalic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Visually QAing thousands of glyphs by hand is tiring. Most glyphs can only  
+    be constructured in a handful of ways. This means a glyph's contour count   
+    will only differ slightly amongst different fonts, e.g a 'g' could either   
+    be 2 or 3 contours, depending on whether its double story or single story.  
+                                                                                
+    However, a quotedbl should have 2 contours, unless the font belongs to a    
+    display family.                                                             
+                                                                                
+    This check currently does not cover variable fonts because there's plenty   
+    of alternative ways of constructing glyphs with multiple outlines for each  
+    feature in a VarFont. The expected contour count data for this check is     
+    currently optimized for the typical construction of glyphs in static        
+    fonts.                                                                      
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    WARN This check inspects the glyph outlines and detects the total number    
+         of contours in each of them. The expected values are infered from the  
+         typical ammounts of contours observed in a large collection of         
+         reference font families. The divergences listed below may simply       
+         indicate a significantly different design on some of your glyphs. On   
+         the other hand, some of these may flag actual bugs in the font such    
+         as glyphs mapped to an incorrect codepoint. Please consider reviewing  
+         the design and codepoint assignment of these to make sure they are     
+         correct.                                                               
+                                                                                
+         The following glyphs do not have the recommended number of contours:   
+                                                                                
+                                                                                
+          - Glyph name: hyphen    Contours detected: 1    Expected: 0           
+                                                                                
+          - Glyph name: aogonek   Contours detected: 3    Expected: 2           
+                                                                                
+          - Glyph name: eogonek   Contours detected: 3    Expected: 2           
+                                                                                
+          - Glyph name: Uogonek   Contours detected: 2    Expected: 1           
+                                                                                
+          - Glyph name: uogonek   Contours detected: 2    Expected: 1           
+                                                                                
+          - Glyph name: uni01EA   Contours detected: 3    Expected: 2           
+                                                                                
+          - Glyph name: uni01EB   Contours detected: 3    Expected: 2           
+                                                                                
+          - Glyph name: uni01EC   Contours detected: 4    Expected: 3           
+                                                                                
+          - Glyph name: uni01ED   Contours detected: 4    Expected: 3           
+                                                                                
+          - Glyph name: uni0228   Contours detected: 2    Expected: 1           
+                                                                                
+          - 48 more.                                                            
+                                                                                
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         contour-count]                                                         
+
+    Result: WARN
+
+ >> contour_count
+    Check if each glyph has the recommended amount of contours.
+    with Titanium-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Visually QAing thousands of glyphs by hand is tiring. Most glyphs can only  
+    be constructured in a handful of ways. This means a glyph's contour count   
+    will only differ slightly amongst different fonts, e.g a 'g' could either   
+    be 2 or 3 contours, depending on whether its double story or single story.  
+                                                                                
+    However, a quotedbl should have 2 contours, unless the font belongs to a    
+    display family.                                                             
+                                                                                
+    This check currently does not cover variable fonts because there's plenty   
+    of alternative ways of constructing glyphs with multiple outlines for each  
+    feature in a VarFont. The expected contour count data for this check is     
+    currently optimized for the typical construction of glyphs in static        
+    fonts.                                                                      
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    WARN This check inspects the glyph outlines and detects the total number    
+         of contours in each of them. The expected values are infered from the  
+         typical ammounts of contours observed in a large collection of         
+         reference font families. The divergences listed below may simply       
+         indicate a significantly different design on some of your glyphs. On   
+         the other hand, some of these may flag actual bugs in the font such    
+         as glyphs mapped to an incorrect codepoint. Please consider reviewing  
+         the design and codepoint assignment of these to make sure they are     
+         correct.                                                               
+                                                                                
+         The following glyphs do not have the recommended number of contours:   
+                                                                                
+                                                                                
+          - Glyph name: hyphen    Contours detected: 1    Expected: 0           
+                                                                                
+          - Glyph name: aogonek   Contours detected: 3    Expected: 2           
+                                                                                
+          - Glyph name: eogonek   Contours detected: 3    Expected: 2           
+                                                                                
+          - Glyph name: Uogonek   Contours detected: 2    Expected: 1           
+                                                                                
+          - Glyph name: uogonek   Contours detected: 2    Expected: 1           
+                                                                                
+          - Glyph name: uni023A   Contours detected: 4    Expected: 3           
+                                                                                
+          - Glyph name: uni04B5   Contours detected: 2    Expected: 1           
+                                                                                
+          - Glyph name: uni1D4D   Contours detected: 2    Expected: 3           
+                                                                                
+          - Glyph name: uni1E08   Contours detected: 3    Expected: 2           
+                                                                                
+          - Glyph name: uni1E09   Contours detected: 3    Expected: 2           
+                                                                                
+          - 28 more.                                                            
+                                                                                
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         contour-count]                                                         
+
+    Result: WARN
+
+ >> contour_count
+    Check if each glyph has the recommended amount of contours.
+    with Titanium-Regular.ttf
+
+    Rationale:                                                                
+                                                                                
+    Visually QAing thousands of glyphs by hand is tiring. Most glyphs can only  
+    be constructured in a handful of ways. This means a glyph's contour count   
+    will only differ slightly amongst different fonts, e.g a 'g' could either   
+    be 2 or 3 contours, depending on whether its double story or single story.  
+                                                                                
+    However, a quotedbl should have 2 contours, unless the font belongs to a    
+    display family.                                                             
+                                                                                
+    This check currently does not cover variable fonts because there's plenty   
+    of alternative ways of constructing glyphs with multiple outlines for each  
+    feature in a VarFont. The expected contour count data for this check is     
+    currently optimized for the typical construction of glyphs in static        
+    fonts.                                                                      
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    WARN This check inspects the glyph outlines and detects the total number    
+         of contours in each of them. The expected values are infered from the  
+         typical ammounts of contours observed in a large collection of         
+         reference font families. The divergences listed below may simply       
+         indicate a significantly different design on some of your glyphs. On   
+         the other hand, some of these may flag actual bugs in the font such    
+         as glyphs mapped to an incorrect codepoint. Please consider reviewing  
+         the design and codepoint assignment of these to make sure they are     
+         correct.                                                               
+                                                                                
+         The following glyphs do not have the recommended number of contours:   
+                                                                                
+                                                                                
+          - Glyph name: hyphen    Contours detected: 1    Expected: 0           
+                                                                                
+          - Glyph name: aogonek   Contours detected: 3    Expected: 2           
+                                                                                
+          - Glyph name: eogonek   Contours detected: 3    Expected: 2           
+                                                                                
+          - Glyph name: Uogonek   Contours detected: 2    Expected: 1           
+                                                                                
+          - Glyph name: uogonek   Contours detected: 2    Expected: 1           
+                                                                                
+          - Glyph name: uni01E5   Contours detected: 4    Expected: 2           
+                                                                                
+          - Glyph name: uni01F5   Contours detected: 4    Expected: 3           
+                                                                                
+          - Glyph name: uni023A   Contours detected: 4    Expected: 3           
+                                                                                
+          - Glyph name: uni1E08   Contours detected: 3    Expected: 2           
+                                                                                
+          - Glyph name: uni1E09   Contours detected: 3    Expected: 2           
+                                                                                
+          - 26 more.                                                            
+                                                                                
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         contour-count]                                                         
+
+    Result: WARN
+
+ >> family/vertical_metrics
+    Each font in a family must have the same set of vertical metrics values.
+    
+
+    Rationale:                                                                
+                                                                                
+    We want all fonts within a family to have the same vertical metrics so      
+    their line spacing is consistent across the family.                         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/1487
+
+    FAIL sTypoAscender is not the same across the family: Titanium Bold: 1387   
+         Titanium Bold Italic: 1387 Titanium Italic: 1422 Titanium: 1420        
+         [code: sTypoAscender-mismatch]                                         
+
+    Result: FAIL
+
+ >> family/win_ascent_and_descent
+    Checking OS/2 usWinAscent & usWinDescent.
+    with Titanium-Bold.ttf
+
+    Rationale:                                                                
+                                                                                
+    A font's winAscent and winDescent values should be greater than or equal    
+    to the head table's yMax, abs(yMin) values. If they are less than these     
+    values, clipping can occur on Windows platforms                             
+    (https://github.com/RedHatBrand/Overpass/issues/33).                        
+                                                                                
+    If the font includes tall/deep writing systems such as Arabic or            
+    Devanagari, the winAscent and winDescent can be greater than the yMax and   
+    absolute yMin values to accommodate vowel marks.                            
+                                                                                
+    When the 'win' Metrics are significantly greater than the UPM, the          
+    linespacing can appear too loose. To counteract this, enabling the OS/2     
+    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
+    'typo' values instead. This means the font developer can control the        
+    linespacing with the 'typo' values, whilst avoiding clipping by setting     
+    the 'win' values to values greater than the yMax and absolute yMin.         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    FAIL OS/2.usWinAscent value should be equal or greater than 2068, but got   
+         1825 instead [code: ascent]                                            
+    FAIL OS/2.usWinDescent value should be equal or greater than 797, but got   
+         443 instead [code: descent]                                            
+
+    Result: FAIL
+
+ >> family/win_ascent_and_descent
+    Checking OS/2 usWinAscent & usWinDescent.
+    with Titanium-BoldItalic.ttf
+
+    Rationale:                                                                
+                                                                                
+    A font's winAscent and winDescent values should be greater than or equal    
+    to the head table's yMax, abs(yMin) values. If they are less than these     
+    values, clipping can occur on Windows platforms                             
+    (https://github.com/RedHatBrand/Overpass/issues/33).                        
+                                                                                
+    If the font includes tall/deep writing systems such as Arabic or            
+    Devanagari, the winAscent and winDescent can be greater than the yMax and   
+    absolute yMin values to accommodate vowel marks.                            
+                                                                                
+    When the 'win' Metrics are significantly greater than the UPM, the          
+    linespacing can appear too loose. To counteract this, enabling the OS/2     
+    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
+    'typo' values instead. This means the font developer can control the        
+    linespacing with the 'typo' values, whilst avoiding clipping by setting     
+    the 'win' values to values greater than the yMax and absolute yMin.         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    FAIL OS/2.usWinAscent value should be equal or greater than 2068, but got   
+         1825 instead [code: ascent]                                            
+    FAIL OS/2.usWinDescent value should be equal or greater than 797, but got   
+         443 instead [code: descent]                                            
+
+    Result: FAIL
+
+ >> family/win_ascent_and_descent
+    Checking OS/2 usWinAscent & usWinDescent.
+    with Titanium-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    A font's winAscent and winDescent values should be greater than or equal    
+    to the head table's yMax, abs(yMin) values. If they are less than these     
+    values, clipping can occur on Windows platforms                             
+    (https://github.com/RedHatBrand/Overpass/issues/33).                        
+                                                                                
+    If the font includes tall/deep writing systems such as Arabic or            
+    Devanagari, the winAscent and winDescent can be greater than the yMax and   
+    absolute yMin values to accommodate vowel marks.                            
+                                                                                
+    When the 'win' Metrics are significantly greater than the UPM, the          
+    linespacing can appear too loose. To counteract this, enabling the OS/2     
+    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
+    'typo' values instead. This means the font developer can control the        
+    linespacing with the 'typo' values, whilst avoiding clipping by setting     
+    the 'win' values to values greater than the yMax and absolute yMin.         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    FAIL OS/2.usWinAscent value should be equal or greater than 2068, but got   
+         1825 instead [code: ascent]                                            
+    FAIL OS/2.usWinDescent value should be equal or greater than 797, but got   
+         443 instead [code: descent]                                            
+
+    Result: FAIL
+
+ >> family/win_ascent_and_descent
+    Checking OS/2 usWinAscent & usWinDescent.
+    with Titanium-Regular.ttf
+
+    Rationale:                                                                
+                                                                                
+    A font's winAscent and winDescent values should be greater than or equal    
+    to the head table's yMax, abs(yMin) values. If they are less than these     
+    values, clipping can occur on Windows platforms                             
+    (https://github.com/RedHatBrand/Overpass/issues/33).                        
+                                                                                
+    If the font includes tall/deep writing systems such as Arabic or            
+    Devanagari, the winAscent and winDescent can be greater than the yMax and   
+    absolute yMin values to accommodate vowel marks.                            
+                                                                                
+    When the 'win' Metrics are significantly greater than the UPM, the          
+    linespacing can appear too loose. To counteract this, enabling the OS/2     
+    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
+    'typo' values instead. This means the font developer can control the        
+    linespacing with the 'typo' values, whilst avoiding clipping by setting     
+    the 'win' values to values greater than the yMax and absolute yMin.         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    FAIL OS/2.usWinAscent value should be equal or greater than 2068, but got   
+         1825 instead [code: ascent]                                            
+    FAIL OS/2.usWinDescent value should be equal or greater than 797, but got   
+         443 instead [code: descent]                                            
+
+    Result: FAIL
+
+ >> linegaps
+    Checking Vertical Metric Linegaps.
+    with Titanium-Bold.ttf
+
+    Rationale:                                                                
+                                                                                
+    The LineGap value is a space added to the line height created by the union  
+    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
+    differently according to the environment.                                   
+                                                                                
+    This leading value will be added above the text line in most desktop apps.  
+    It will be shared above and under in web browsers, and ignored in Windows   
+    if Use_Typo_Metrics is disabled.                                            
+                                                                                
+    For better linespacing consistency across platforms, (typo/hhea)LineGap     
+    values must be 0.                                                           
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4133
+               https://googlefonts.github.io/gf-guide/metrics.html
+
+    WARN hhea lineGap is not equal to 0. [code: hhea]                           
+
+    Result: WARN
+
+ >> linegaps
+    Checking Vertical Metric Linegaps.
+    with Titanium-BoldItalic.ttf
+
+    Rationale:                                                                
+                                                                                
+    The LineGap value is a space added to the line height created by the union  
+    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
+    differently according to the environment.                                   
+                                                                                
+    This leading value will be added above the text line in most desktop apps.  
+    It will be shared above and under in web browsers, and ignored in Windows   
+    if Use_Typo_Metrics is disabled.                                            
+                                                                                
+    For better linespacing consistency across platforms, (typo/hhea)LineGap     
+    values must be 0.                                                           
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4133
+               https://googlefonts.github.io/gf-guide/metrics.html
+
+    WARN hhea lineGap is not equal to 0. [code: hhea]                           
+
+    Result: WARN
+
+ >> linegaps
+    Checking Vertical Metric Linegaps.
+    with Titanium-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    The LineGap value is a space added to the line height created by the union  
+    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
+    differently according to the environment.                                   
+                                                                                
+    This leading value will be added above the text line in most desktop apps.  
+    It will be shared above and under in web browsers, and ignored in Windows   
+    if Use_Typo_Metrics is disabled.                                            
+                                                                                
+    For better linespacing consistency across platforms, (typo/hhea)LineGap     
+    values must be 0.                                                           
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4133
+               https://googlefonts.github.io/gf-guide/metrics.html
+
+    WARN hhea lineGap is not equal to 0. [code: hhea]                           
+
+    Result: WARN
+
+ >> linegaps
+    Checking Vertical Metric Linegaps.
+    with Titanium-Regular.ttf
+
+    Rationale:                                                                
+                                                                                
+    The LineGap value is a space added to the line height created by the union  
+    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
+    differently according to the environment.                                   
+                                                                                
+    This leading value will be added above the text line in most desktop apps.  
+    It will be shared above and under in web browsers, and ignored in Windows   
+    if Use_Typo_Metrics is disabled.                                            
+                                                                                
+    For better linespacing consistency across platforms, (typo/hhea)LineGap     
+    values must be 0.                                                           
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4133
+               https://googlefonts.github.io/gf-guide/metrics.html
+
+    WARN hhea lineGap is not equal to 0. [code: hhea]                           
+
+    Result: WARN
+
+ >> math_signs_width
+    Check math signs have the same width.
+    with Titanium-Bold.ttf
+
+    Rationale:                                                                
+                                                                                
+    It is a common practice to have math signs sharing the same width           
+    (preferably the same width as tabular figures accross the entire font       
+    family).                                                                    
+                                                                                
+    This probably comes from the will to avoid additional tabular math signs    
+    knowing that their design can easily share the same width.                  
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3832
+
+    WARN The most common width is 1167 among a set of 8 math glyphs. The        
+         following math glyphs have a different width, though:                  
+                                                                                
+         Width = 1124: greaterequal, plusminus, approxequal, divide,            
+         lessequal, notequal                                                    
+                                                                                
+         Width = 2005: orthogonal [code: width-outliers]                        
+
+    Result: WARN
+
+ >> math_signs_width
+    Check math signs have the same width.
+    with Titanium-BoldItalic.ttf
+
+    Rationale:                                                                
+                                                                                
+    It is a common practice to have math signs sharing the same width           
+    (preferably the same width as tabular figures accross the entire font       
+    family).                                                                    
+                                                                                
+    This probably comes from the will to avoid additional tabular math signs    
+    knowing that their design can easily share the same width.                  
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3832
+
+    WARN The most common width is 1167 among a set of 6 math glyphs. The        
+         following math glyphs have a different width, though:                  
+                                                                                
+         Width = 1241: logicalnot, minus                                        
+                                                                                
+         Width = 1124: greaterequal, plusminus, approxequal, divide,            
+         lessequal, notequal                                                    
+                                                                                
+         Width = 2005: orthogonal [code: width-outliers]                        
+
+    Result: WARN
+
+ >> math_signs_width
+    Check math signs have the same width.
+    with Titanium-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    It is a common practice to have math signs sharing the same width           
+    (preferably the same width as tabular figures accross the entire font       
+    family).                                                                    
+                                                                                
+    This probably comes from the will to avoid additional tabular math signs    
+    knowing that their design can easily share the same width.                  
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3832
+
+    WARN The most common width is 1382 among a set of 8 math glyphs. The        
+         following math glyphs have a different width, though:                  
+                                                                                
+         Width = 1124: greaterequal, plusminus, approxequal, divide,            
+         lessequal, notequal                                                    
+                                                                                
+         Width = 2005: orthogonal [code: width-outliers]                        
+
+    Result: WARN
+
+ >> math_signs_width
+    Check math signs have the same width.
+    with Titanium-Regular.ttf
+
+    Rationale:                                                                
+                                                                                
+    It is a common practice to have math signs sharing the same width           
+    (preferably the same width as tabular figures accross the entire font       
+    family).                                                                    
+                                                                                
+    This probably comes from the will to avoid additional tabular math signs    
+    knowing that their design can easily share the same width.                  
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3832
+
+    WARN The most common width is 1155 among a set of 8 math glyphs. The        
+         following math glyphs have a different width, though:                  
+                                                                                
+         Width = 1124: greaterequal, plusminus, approxequal, divide,            
+         lessequal, notequal                                                    
+                                                                                
+         Width = 2005: orthogonal [code: width-outliers]                        
+
+    Result: WARN
+
+ >> os2_metrics_match_hhea
+    Checking OS/2 Metrics match hhea Metrics.
+    with Titanium-Bold.ttf
+
+    Rationale:                                                                
+                                                                                
+    OS/2 and hhea vertical metric values should match. This will produce the    
+    same linespacing on Mac, GNU+Linux and Windows.                             
+                                                                                
+    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
+    the OS or fsSelection bit value.                                            
+                                                                                
+    When OS/2 and hhea vertical metrics match, the same linespacing results on  
+    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
+    released font may cause reflow in user documents and unhappy users.         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    FAIL OS/2 sTypoAscender (1387) and hhea ascent (1825) must be equal.        
+         [code: ascender]                                                       
+
+    Result: FAIL
+
+ >> os2_metrics_match_hhea
+    Checking OS/2 Metrics match hhea Metrics.
+    with Titanium-BoldItalic.ttf
+
+    Rationale:                                                                
+                                                                                
+    OS/2 and hhea vertical metric values should match. This will produce the    
+    same linespacing on Mac, GNU+Linux and Windows.                             
+                                                                                
+    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
+    the OS or fsSelection bit value.                                            
+                                                                                
+    When OS/2 and hhea vertical metrics match, the same linespacing results on  
+    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
+    released font may cause reflow in user documents and unhappy users.         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    FAIL OS/2 sTypoAscender (1387) and hhea ascent (1825) must be equal.        
+         [code: ascender]                                                       
+
+    Result: FAIL
+
+ >> os2_metrics_match_hhea
+    Checking OS/2 Metrics match hhea Metrics.
+    with Titanium-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    OS/2 and hhea vertical metric values should match. This will produce the    
+    same linespacing on Mac, GNU+Linux and Windows.                             
+                                                                                
+    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
+    the OS or fsSelection bit value.                                            
+                                                                                
+    When OS/2 and hhea vertical metrics match, the same linespacing results on  
+    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
+    released font may cause reflow in user documents and unhappy users.         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    FAIL OS/2 sTypoAscender (1422) and hhea ascent (1825) must be equal.        
+         [code: ascender]                                                       
+
+    Result: FAIL
+
+ >> os2_metrics_match_hhea
+    Checking OS/2 Metrics match hhea Metrics.
+    with Titanium-Regular.ttf
+
+    Rationale:                                                                
+                                                                                
+    OS/2 and hhea vertical metric values should match. This will produce the    
+    same linespacing on Mac, GNU+Linux and Windows.                             
+                                                                                
+    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
+    the OS or fsSelection bit value.                                            
+                                                                                
+    When OS/2 and hhea vertical metrics match, the same linespacing results on  
+    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
+    released font may cause reflow in user documents and unhappy users.         
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4829
+
+    FAIL OS/2 sTypoAscender (1420) and hhea ascent (1825) must be equal.        
+         [code: ascender]                                                       
+
+    Result: FAIL
+
+ >> overlapping_path_segments
+    Check there are no overlapping path segments
+    with Titanium-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Some rasterizers encounter difficulties when rendering glyphs with          
+    overlapping path segments.                                                  
+                                                                                
+    A path segment is a section of a path defined by two on-curve points. When  
+    two segments share the same coordinates, they are considered overlapping.   
+                                                                                
+    More info: 
+https://github.com/google/fonts/issues/7594#issuecomment-2401909084
+
+    WARN The following glyphs have overlapping path segments:                   
+                                                                                
+                                                                                
+          * uni1DD3 (U+1DD3): L<<137.0,1399.0>--<211.0,1399.0>> has the same    
+          coordinates as a previous segment. [code:                             
+          overlapping-path-segments]                                            
+                                                                                
+
+    Result: WARN
+
+ >> overlapping_path_segments
+    Check there are no overlapping path segments
+    with Titanium-Regular.ttf
+
+    Rationale:                                                                
+                                                                                
+    Some rasterizers encounter difficulties when rendering glyphs with          
+    overlapping path segments.                                                  
+                                                                                
+    A path segment is a section of a path defined by two on-curve points. When  
+    two segments share the same coordinates, they are considered overlapping.   
+                                                                                
+    More info: 
+https://github.com/google/fonts/issues/7594#issuecomment-2401909084
+
+    WARN The following glyphs have overlapping path segments:                   
+                                                                                
+                                                                                
+          * uni1DD3 (U+1DD3): L<<-37.0,1399.0>--<37.0,1399.0>> has the same     
+          coordinates as a previous segment. [code:                             
+          overlapping-path-segments]                                            
+                                                                                
+
+    Result: WARN
+
+ >> soft_hyphen
+    Does the font contain a soft hyphen?
+    with Titanium-Bold.ttf
+
+    Rationale:                                                                
+                                                                                
+    The 'Soft Hyphen' character (codepoint 0x00AD) is used to mark a            
+    hyphenation possibility within a word in the absence of or overriding       
+    dictionary hyphenation.                                                     
+                                                                                
+    It is sometimes designed empty with no width (such as a control             
+    character), sometimes the same as the traditional hyphen, sometimes double  
+    encoded with the hyphen.                                                    
+                                                                                
+    That being said, it is recommended to not include it in the font at all,    
+    because discretionary hyphenation should be handled at the level of the     
+    shaping engine, not the font. Also, even if present, the software would     
+    not display that character.                                                 
+                                                                                
+    More discussion at:                                                         
+    https://typedrawers.com/discussion/2046/special-dash-things-softhyphen-hor  
+    izontalbar                                                                  
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4046
+               https://github.com/fonttools/fontbakery/issues/3486
+
+    WARN This font has a 'Soft Hyphen' character. [code: softhyphen]            
+
+    Result: WARN
+
+ >> soft_hyphen
+    Does the font contain a soft hyphen?
+    with Titanium-BoldItalic.ttf
+
+    Rationale:                                                                
+                                                                                
+    The 'Soft Hyphen' character (codepoint 0x00AD) is used to mark a            
+    hyphenation possibility within a word in the absence of or overriding       
+    dictionary hyphenation.                                                     
+                                                                                
+    It is sometimes designed empty with no width (such as a control             
+    character), sometimes the same as the traditional hyphen, sometimes double  
+    encoded with the hyphen.                                                    
+                                                                                
+    That being said, it is recommended to not include it in the font at all,    
+    because discretionary hyphenation should be handled at the level of the     
+    shaping engine, not the font. Also, even if present, the software would     
+    not display that character.                                                 
+                                                                                
+    More discussion at:                                                         
+    https://typedrawers.com/discussion/2046/special-dash-things-softhyphen-hor  
+    izontalbar                                                                  
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4046
+               https://github.com/fonttools/fontbakery/issues/3486
+
+    WARN This font has a 'Soft Hyphen' character. [code: softhyphen]            
+
+    Result: WARN
+
+ >> soft_hyphen
+    Does the font contain a soft hyphen?
+    with Titanium-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    The 'Soft Hyphen' character (codepoint 0x00AD) is used to mark a            
+    hyphenation possibility within a word in the absence of or overriding       
+    dictionary hyphenation.                                                     
+                                                                                
+    It is sometimes designed empty with no width (such as a control             
+    character), sometimes the same as the traditional hyphen, sometimes double  
+    encoded with the hyphen.                                                    
+                                                                                
+    That being said, it is recommended to not include it in the font at all,    
+    because discretionary hyphenation should be handled at the level of the     
+    shaping engine, not the font. Also, even if present, the software would     
+    not display that character.                                                 
+                                                                                
+    More discussion at:                                                         
+    https://typedrawers.com/discussion/2046/special-dash-things-softhyphen-hor  
+    izontalbar                                                                  
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4046
+               https://github.com/fonttools/fontbakery/issues/3486
+
+    WARN This font has a 'Soft Hyphen' character. [code: softhyphen]            
+
+    Result: WARN
+
+ >> soft_hyphen
+    Does the font contain a soft hyphen?
+    with Titanium-Regular.ttf
+
+    Rationale:                                                                
+                                                                                
+    The 'Soft Hyphen' character (codepoint 0x00AD) is used to mark a            
+    hyphenation possibility within a word in the absence of or overriding       
+    dictionary hyphenation.                                                     
+                                                                                
+    It is sometimes designed empty with no width (such as a control             
+    character), sometimes the same as the traditional hyphen, sometimes double  
+    encoded with the hyphen.                                                    
+                                                                                
+    That being said, it is recommended to not include it in the font at all,    
+    because discretionary hyphenation should be handled at the level of the     
+    shaping engine, not the font. Also, even if present, the software would     
+    not display that character.                                                 
+                                                                                
+    More discussion at:                                                         
+    https://typedrawers.com/discussion/2046/special-dash-things-softhyphen-hor  
+    izontalbar                                                                  
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/4046
+               https://github.com/fonttools/fontbakery/issues/3486
+
+    WARN This font has a 'Soft Hyphen' character. [code: softhyphen]            
+
+    Result: WARN
+
+ >> typoascender_exceeds_Agrave
+    Checking that the typoAscender exceeds the yMax of the /Agrave.
+    with Titanium-Bold.ttf
+
+    Rationale:                                                                
+                                                                                
+    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
+    height of a font. If the sTypoAscender value is smaller than the maximum    
+    height of the uppercase /Agrave, the font’s sTypoAscender value is          
+    ignored, and a very tall line height is used instead.                       
+                                                                                
+    This happens on a per-font, per-style basis, so it’s possible for a font    
+    to have a good sTypoAscender value in one style but not in another. This    
+    can lead to inconsistent line heights across a typeface family.             
+                                                                                
+    So, it is important to ensure that the sTypoAscender value is greater than  
+    the maximum height of the uppercase /Agrave in all styles of a type         
+    family.                                                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3170
+
+    WARN OS/2.sTypoAscender value should be greater than 1757, but got 1387     
+         instead [code: typoAscender]                                           
+
+    Result: WARN
+
+ >> typoascender_exceeds_Agrave
+    Checking that the typoAscender exceeds the yMax of the /Agrave.
+    with Titanium-BoldItalic.ttf
+
+    Rationale:                                                                
+                                                                                
+    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
+    height of a font. If the sTypoAscender value is smaller than the maximum    
+    height of the uppercase /Agrave, the font’s sTypoAscender value is          
+    ignored, and a very tall line height is used instead.                       
+                                                                                
+    This happens on a per-font, per-style basis, so it’s possible for a font    
+    to have a good sTypoAscender value in one style but not in another. This    
+    can lead to inconsistent line heights across a typeface family.             
+                                                                                
+    So, it is important to ensure that the sTypoAscender value is greater than  
+    the maximum height of the uppercase /Agrave in all styles of a type         
+    family.                                                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3170
+
+    WARN OS/2.sTypoAscender value should be greater than 1757, but got 1387     
+         instead [code: typoAscender]                                           
+
+    Result: WARN
+
+ >> typoascender_exceeds_Agrave
+    Checking that the typoAscender exceeds the yMax of the /Agrave.
+    with Titanium-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
+    height of a font. If the sTypoAscender value is smaller than the maximum    
+    height of the uppercase /Agrave, the font’s sTypoAscender value is          
+    ignored, and a very tall line height is used instead.                       
+                                                                                
+    This happens on a per-font, per-style basis, so it’s possible for a font    
+    to have a good sTypoAscender value in one style but not in another. This    
+    can lead to inconsistent line heights across a typeface family.             
+                                                                                
+    So, it is important to ensure that the sTypoAscender value is greater than  
+    the maximum height of the uppercase /Agrave in all styles of a type         
+    family.                                                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3170
+
+    WARN OS/2.sTypoAscender value should be greater than 1757, but got 1422     
+         instead [code: typoAscender]                                           
+
+    Result: WARN
+
+ >> typoascender_exceeds_Agrave
+    Checking that the typoAscender exceeds the yMax of the /Agrave.
+    with Titanium-Regular.ttf
+
+    Rationale:                                                                
+                                                                                
+    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
+    height of a font. If the sTypoAscender value is smaller than the maximum    
+    height of the uppercase /Agrave, the font’s sTypoAscender value is          
+    ignored, and a very tall line height is used instead.                       
+                                                                                
+    This happens on a per-font, per-style basis, so it’s possible for a font    
+    to have a good sTypoAscender value in one style but not in another. This    
+    can lead to inconsistent line heights across a typeface family.             
+                                                                                
+    So, it is important to ensure that the sTypoAscender value is greater than  
+    the maximum height of the uppercase /Agrave in all styles of a type         
+    family.                                                                     
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3170
+
+    WARN OS/2.sTypoAscender value should be greater than 1758, but got 1420     
+         instead [code: typoAscender]                                           
+
+    Result: WARN
+
+ >> unreachable_glyphs
+    Check font contains no unreachable glyphs
+    with Titanium-Bold.ttf
+
+    Rationale:                                                                
+                                                                                
+    Glyphs are either accessible directly through Unicode codepoints or         
+    through substitution rules.                                                 
+                                                                                
+    In Color Fonts, glyphs are also referenced by the COLR table. And           
+    mathematical fonts also reference glyphs via the MATH table.                
+                                                                                
+    Any glyphs not accessible by these means are redundant and serve only to    
+    increase the font's file size.                                              
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3160
+
+    WARN The following glyphs could not be reached by codepoint or              
+         substitution rules:                                                    
+                                                                                
+                                                                                
+          - Eng.alt1                                                            
+                                                                                
+          - Eng.alt2                                                            
+                                                                                
+          - Eng.alt3                                                            
+                                                                                
+          - Lcommaaccent.loclMAH                                                
+                                                                                
+          - Ncommaaccent.loclMAH                                                
+                                                                                
+          - Ohm                                                                 
+                                                                                
+          - UNI2206                                                             
+                                                                                
+          - acute.alt1                                                          
+                                                                                
+          - acute.alt2                                                          
+                                                                                
+          - acute.alt3                                                          
+                                                                                
+          - 65 more.                                                            
+                                                                                
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         unreachable-glyphs]                                                    
+
+    Result: WARN
+
+ >> unreachable_glyphs
+    Check font contains no unreachable glyphs
+    with Titanium-BoldItalic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Glyphs are either accessible directly through Unicode codepoints or         
+    through substitution rules.                                                 
+                                                                                
+    In Color Fonts, glyphs are also referenced by the COLR table. And           
+    mathematical fonts also reference glyphs via the MATH table.                
+                                                                                
+    Any glyphs not accessible by these means are redundant and serve only to    
+    increase the font's file size.                                              
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3160
+
+    WARN The following glyphs could not be reached by codepoint or              
+         substitution rules:                                                    
+                                                                                
+                                                                                
+          - Eng.alt1                                                            
+                                                                                
+          - Eng.alt2                                                            
+                                                                                
+          - Eng.alt3                                                            
+                                                                                
+          - Lcommaaccent.loclMAH                                                
+                                                                                
+          - Ncommaaccent.loclMAH                                                
+                                                                                
+          - Ohm                                                                 
+                                                                                
+          - UNI2206                                                             
+                                                                                
+          - acute.alt1                                                          
+                                                                                
+          - acute.alt2                                                          
+                                                                                
+          - acute.alt3                                                          
+                                                                                
+          - 71 more.                                                            
+                                                                                
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         unreachable-glyphs]                                                    
+
+    Result: WARN
+
+ >> unreachable_glyphs
+    Check font contains no unreachable glyphs
+    with Titanium-Italic.ttf
+
+    Rationale:                                                                
+                                                                                
+    Glyphs are either accessible directly through Unicode codepoints or         
+    through substitution rules.                                                 
+                                                                                
+    In Color Fonts, glyphs are also referenced by the COLR table. And           
+    mathematical fonts also reference glyphs via the MATH table.                
+                                                                                
+    Any glyphs not accessible by these means are redundant and serve only to    
+    increase the font's file size.                                              
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3160
+
+    WARN The following glyphs could not be reached by codepoint or              
+         substitution rules:                                                    
+                                                                                
+                                                                                
+          - Eng.alt1                                                            
+                                                                                
+          - Eng.alt2                                                            
+                                                                                
+          - Eng.alt3                                                            
+                                                                                
+          - Lcommaaccent.loclMAH                                                
+                                                                                
+          - Ncommaaccent.loclMAH                                                
+                                                                                
+          - Ohm                                                                 
+                                                                                
+          - UNI2206                                                             
+                                                                                
+          - acute.alt1                                                          
+                                                                                
+          - acute.alt2                                                          
+                                                                                
+          - acute.alt3                                                          
+                                                                                
+          - 71 more.                                                            
+                                                                                
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         unreachable-glyphs]                                                    
+
+    Result: WARN
+
+ >> unreachable_glyphs
+    Check font contains no unreachable glyphs
+    with Titanium-Regular.ttf
+
+    Rationale:                                                                
+                                                                                
+    Glyphs are either accessible directly through Unicode codepoints or         
+    through substitution rules.                                                 
+                                                                                
+    In Color Fonts, glyphs are also referenced by the COLR table. And           
+    mathematical fonts also reference glyphs via the MATH table.                
+                                                                                
+    Any glyphs not accessible by these means are redundant and serve only to    
+    increase the font's file size.                                              
+                                                                                
+    More info: https://github.com/fonttools/fontbakery/issues/3160
+
+    WARN The following glyphs could not be reached by codepoint or              
+         substitution rules:                                                    
+                                                                                
+                                                                                
+          - Eng.alt1                                                            
+                                                                                
+          - Eng.alt2                                                            
+                                                                                
+          - Eng.alt3                                                            
+                                                                                
+          - Lcommaaccent.loclMAH                                                
+                                                                                
+          - Ncommaaccent.loclMAH                                                
+                                                                                
+          - Ohm                                                                 
+                                                                                
+          - UNI2206                                                             
+                                                                                
+          - acute.alt1                                                          
+                                                                                
+          - acute.alt2                                                          
+                                                                                
+          - acute.alt3                                                          
+                                                                                
+          - 66 more.                                                            
+                                                                                
+                                                                                
+         Use -F or --full-lists to disable shortening of long lists. [code:     
+         unreachable-glyphs]                                                    
+
+    Result: WARN
+
+
+Total:
+    ERROR: 0
+    FATAL: 0
+    FAIL: 18
+    WARN: 39
+    INFO: 15
+    SKIP: 136
+    PASS: 260
+
+
+
+    Meaning of check results:
+
+    An ERROR is something wrong with FontBakery itself, possibly a bug.
+    A  FATAL is an extremely severe issue that must be addressed immediately.
+    A  FAIL is a problem with the font that must be fixed.
+    A  WARN is something that you should consider addressing.
+    An INFO result simply prints something useful. Typically stats.
+    A  PASS means the font looks good for the given checking routine.
+And a  SKIP happens when the check does not apply to the given font.
+
+    If you get ERRORs, please help us improve the tool by reporting them at
+    https://github.com/fonttools/fontbakery/issues (but other kinds of bug
+    reports and/or feature requests are also always welcome, of course!)
+
+
+
+DEPRECATION WARNING:
+By late-December 2024, FontBakery version 0.13.0 introduced a new naming scheme 
+for the check-IDs.
+
+Fontbakery detected usage of old IDs and performed an automatic 
+backwards-compatibility translation for you.
+This automatic translation will be deprecated in the next major release.
+
+Please start using the new check-IDs as documented at
+https://github.com/fonttools/fontbakery/blob/31970cdc5807c3b75c2f9b6e223aca57ffd
+a535f/Lib/fontbakery/legacy_checkids.py
+
+The following legacy check-IDs were detected:
+ - com.google.fonts/check/fontdata_namecheck
+
+
+DONE!
+  [] 0%
