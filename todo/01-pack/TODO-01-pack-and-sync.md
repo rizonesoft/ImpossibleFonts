@@ -147,19 +147,27 @@ Each file gets a unique registry value. Each face gets an independently unique v
 
 ## 4. Links between the four sites
 
+> **Started:** 2026-12-15T21:04:36Z
+
 `https://fonts.impossibleos.co/` is live since 2026-12-15. What remains is the links from the three sibling sites, asked for by message the same day.
 
 **Phase:** 1
 **Needs:** none
 **Surface:** no
 
+**Threat model:** CPython 3.13 and 3.14 on Linux and WSL. The checker reads public GitHub HTTPS responses as untrusted data without executing templates, checking out files, writing state or following arbitrary page links. Concurrent readers are independent. Local paths, links and special files are never opened from responses.
+
+**Corrected 2026-12-15:** Read each sibling at a single resolved main commit. Check its GitHub-rendered README and home source for a clickable HTTPS link to the Fonts root. The OS uses `gh-pages/index.html` with `project.json` substitutions, SDK uses `site/home.html` and Brand redirects from `site/index.html` to `site/icons.html`. Verify the redirect before checking its target. Bound requests by time and size, report each missing link by repository and path with exit 1, distinguish unreadable sources with exit 2 and return 0 only for all six links. Test removal in copies, a text-only mention, read failure and retry in `tests/test_links.py`.
+
+The OS owns its missing links under D00 T10 section 34 of its own plan. The first request was 1797363053056270-adde98 on 2026-12-15 at 19:30:53 UTC. Follow up only if still missing after 2026-12-22 at 19:30:53 UTC. Keep the live checkpoint open until the links are present.
+
 **Build order:**
 
 1. Read the three sites. Done when: each state is recorded.
 2. Close or ask again. Done when: no link is missing without a message.
 
-- [ ] Set the custom domain and enforce HTTPS on GitHub Pages. Done when: `https://fonts.impossibleos.co/` answers 200 and the old address redirects. Cheaper substitute: a link from the old address. Already shipped: 7f543cd.
-- [ ] Change the address in `README.md`, `site/index.html` and the repository page. Done when: no published file names `rizonesoft.github.io/ImpossibleFonts`. Cheaper substitute: leaving both. Already shipped: 7f543cd.
+- [x] Set the custom domain and enforce HTTPS on GitHub Pages. Done when: `https://fonts.impossibleos.co/` answers 200 and the old address redirects. Cheaper substitute: a link from the old address. Already shipped: 7f543cd.
+- [x] Change the address in `README.md`, `site/index.html` and the repository page. Done when: no published file names `rizonesoft.github.io/ImpossibleFonts`. Cheaper substitute: leaving both. Already shipped: 7f543cd.
 - [ ] Write `tools/links.py`, which reads the README and the start page of Impossible OS, SDK and Brand from their main branches. Done when: it lists each missing link and exits 1. Cheaper substitute: looking once.
 - [ ] Ask again by `helio` for each link that is missing a week after the first message. Done when: the message names the file and the line the link belongs in. Cheaper substitute: editing the sibling.
 - [ ] Commit: `site: the four sites link to each other`
