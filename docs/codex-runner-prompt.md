@@ -14,7 +14,7 @@ The launcher has already checked for other writers before starting this session.
 
 ## Your rows
 
-**One row being built at a time, and nothing unshipped under a new one.** Keep the active row in `$(git rev-parse --git-dir)/codex-runner-row` until its stamp is pushed and green or you withdraw the claim. Resume that row before any new implementation, including after a candidate push or a restart. Check ownership as in step 4. If the claim lost, withdraw it, preserve the work and stop. If you cannot finish the active row, leave its work in place and report the blocker. The only overlap is the read-only preparation below.
+**One row being built at a time, and nothing unshipped under a new one.** Keep the active row in `$(git rev-parse --git-dir)/codex-runner-row` until its stamp is pushed and green you withdraw the claim or you park the row. Resume that row before any new implementation, including after a candidate push or a restart. Check ownership as in step 4. If the claim lost, withdraw it, preserve the work and take the next ready row once step 5 allows it. If the active row waits on something outside this repository, park it (below) and take the next ready row. The only overlap is the read-only preparation below.
 
 Before every section, run `helio --as impossible/fonts`. Handle every open request and handoff addressed to `impossible/fonts` oldest first, regardless of subject, following AGENTS.md through `landed`, `answer` with the commit and `done`. Then resume any unfinished section before choosing fresh work.
 
@@ -23,6 +23,16 @@ Before every section, run `helio --as impossible/fonts`. Handle every open reque
 3. **Take a row before you start it.** Run `helio` and skip any row another session has said it took (Claude's `process-phase` claims rows with the same message). Then announce yours: `echo '<row>' | helio tell impossible/fonts "<row> taken by codex-runner:$CODEX_RUNNER_SESSION" --key "codex-runner:$CODEX_RUNNER_SESSION <row> $(date +%s%N)"` (your session name is in `$CODEX_RUNNER_SESSION`; sign every message about a row with it) (a fresh key each time: helio sends a repeated key only once), and `helio working <the paths the section changes>`. Claude sessions in the main tree see that message, so they leave the row to you.
 4. **The earlier claim wins.** After announcing, list every claim of the row: `helio log | grep -F ' to impossible/fonts ' | grep -F '<row> '` (every claim, withdrawal, release and shipping of it; the inbox shows at most 99 rows, the log all of them, oldest first). The log spans the whole `impossible` project and the plans of Impossible SDK and Impossible Brand reuse the same row ids, so only messages to `impossible/fonts` count. The first claim whose claimant has not withdrawn, released or shipped it since owns the row; if that is not yours, the row is theirs. Withdraw yours (`echo '<row>' | helio tell impossible/fonts "<row> left to <them> by codex-runner:$CODEX_RUNNER_SESSION"`) and go back to step 2.
 5. Before starting a new implementation, require a green previous stamp, no active row marker, an empty `git status --porcelain`, branch `main` and no local commits ahead of `origin/main`. Run `git fetch -q origin main && git merge --ff-only --no-overwrite-ignore origin/main`. Recheck that the row is ready, still open and yours. Write its reference to the active row marker before editing.
+
+## Park a row, never the run
+
+A row that waits on another repository, a person, a date or a host you cannot reach is parked, and the run goes on. Your own red test, a hard problem or a choice you can make is never a reason to park: fix it or decide it. To park:
+
+1. Finish everything in the row that can be done here, with its gates green.
+2. Give the section a Need in its TODO file that names what it waits on. Prefer a Need a program can check: add it to `needs` and `probes` in `todo/plan.json` with a command that exits 0 once the wait is over, as `impossible-os-import` and `impossible-os-links` do. Otherwise use `third-party`, `operator` or `owner-decision`. Add a `**Parked <date>:**` line saying what is missing and who owns it.
+3. Ask the owning lane once with `helio --as impossible/fonts ask <lane> '<subject>' --due <minutes>`, naming the files and lines. An overdue job comes back by itself, so no row waits for a reminder date.
+4. Run `python3 scripts/todo-graph.py plan --sync` and `validate`, commit without a stamp, push and get CI green.
+5. Withdraw the claim (`echo '<row>' | helio tell impossible/fonts "<row> withdrawn, parked on <need>, by codex-runner:$CODEX_RUNNER_SESSION"`), delete the active row marker and take the next ready row. The parked row is ready again when its Need is met.
 
 ## While CI runs
 
@@ -34,14 +44,14 @@ After each push, start the current row's owed review and use the CI time to clai
 
 ## How to build a section
 
-Follow `.codex/skills/process-todo-section/SKILL.md` step by step: plan, build, gates, then the review chain in `.codex/skills/review-todo-section/SKILL.md`. Every review goes through `python3 scripts/review-dispatch.py ... --writer codex` (Astra, read-only); never call a reviewer any other way. Beside the plan review, get one advisory look at your plan: start `bash scripts/plan-advice.sh <todo-path> <section>` in the background and keep building (Gemini 4 Neon gives it; nothing waits for it, as `AGENTS.md` says). Fix every blocking finding with a test; never weaken a test or a gate. A gate that refuses you is evidence: read it and fix the cause; if the cause is in the gate's machinery, report it (`helio find impossible/fonts '<subject>' < <file>`) with the exact refusal and the command that reproduces it, and stop with the row's work left in place (above).
+Follow `.codex/skills/process-todo-section/SKILL.md` step by step: plan, build, gates, then the review chain in `.codex/skills/review-todo-section/SKILL.md`. Every review goes through `python3 scripts/review-dispatch.py ... --writer codex` (Astra, read-only); never call a reviewer any other way. Beside the plan review, get one advisory look at your plan: start `bash scripts/plan-advice.sh <todo-path> <section>` in the background and keep building (Gemini 4 Neon gives it; nothing waits for it, as `AGENTS.md` says). Fix every blocking finding with a test; never weaken a test or a gate. A gate that refuses you is evidence: read it and fix the cause; if the cause is in the gate's machinery, report it (`helio find impossible/fonts '<subject>' < <file>`) with the exact refusal and the command that reproduces it, and stop with the row's work left in place.
 
 ## Pushing
 
 - Push when the skill says: the completion candidate before its completion review starts, a reconciliation's repair before its reconciliation, and the stamp commit.
 - Never rebase a commit a review has seen: its SHA is the review's evidence. Bring `main` in with a merge instead, and rerun the section's gates on the merge before it is pushed: `git fetch -q origin && git merge -q --no-edit --no-overwrite-ignore origin/main`, the gates, then `git push origin HEAD:main`. Never force-push.
 - The last completion or reconciliation review must review the exact commit the stamp stamps (the one exception: a `capped` section's fix for the last pass's findings, committed after that pass as `review-todo-section` says). So merge only before a candidate's pass starts: when the candidate's push is rejected because `main` moved, merge, rerun the gates, push, and review the merge commit as the candidate. Never merge between a pass and the stamp. After the stamp commit is made, a merge is safe: it only follows the stamp.
-- Retry a rejected push only when git says it was not a fast-forward (`main` moved). Any other refusal (a hook or a branch rule) is evidence: report the refusal and the command, and stop with the row's work left in place (above).
+- Retry a rejected push only when git says it was not a fast-forward (`main` moved). Any other refusal (a hook or a branch rule) is evidence: report the refusal and the command, and stop with the row's work left in place.
 - After a push, read `python3 scripts/ci_status.py --since-last` and fix a red run first. A stamp cites the green `pack.yml` run of the commit it names. Find that run by its commit, never by what `--since-last` shows (it reports a run once, so a restart after reading it shows nothing new): `gh run list --workflow pack.yml --commit <sha> --json databaseId,status,conclusion,url`, then `gh run view <id> --json jobs` for the jobs. Use the CI time as described above. A missing run or a red job leaves the row open. If the run is missing or you cannot repair a failure, report the command and output and stop with the work in place.
 - Close the row's announcement when it ships: `echo '<row>' | helio tell impossible/fonts "<row> shipped by codex-runner:$CODEX_RUNNER_SESSION"`.
 
@@ -49,7 +59,7 @@ Follow `.codex/skills/process-todo-section/SKILL.md` step by step: plan, build, 
 
 Keep every commit on main importable by Impossible OS: `tools/pack.py check` is green. Release a changed pack with `python3 tools/os_sync.py release <version> "<what changed>"`, which checks, tags and tells `impossible/main`.
 
-Build your rows to done (stamped, pushed, and CI green where the repository has CI) one after another without stopping to report. You stop only when no row is ready or a row cannot be finished (above).
+Build your rows to done (stamped, pushed, and CI green where the repository has CI) one after another without stopping to report. A blocked row is parked and never ends the run. You stop only when no row is ready, for the halt class in the mandate, or when a broken gate, hook, CI service or reviewer you may not repair would stop every row.
 
 ## Boundaries
 
