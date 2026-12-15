@@ -63,6 +63,10 @@ Selenium UI is width matched to Segoe UI, which is the OS's own target in `08-gr
 
 Tellurium Mono replaces Cascadia Code, its own base. Iodine does not replace the Fluent icon fonts yet: it answers to Segoe Fluent Icons, by Segoe's code points, while the OS draws from Fluent System Icons, another Microsoft font with its own code points.
 
+## Who draws the icons?
+
+Impossible SDK draws every symbol (its Impossible Symbols, by the owner's decision of 2026-12-09), to the standard in Impossible Brand's `docs/icons.md`. Iodine is how those drawings reach a Windows program that asks for Segoe Fluent Icons or Segoe MDL2 Assets by code point (owner, 2026-12-15). Until the SDK's set is complete, Iodine fills the gaps with Fluent UI System Icons, and each release replaces the ones the SDK has drawn since. Programs built with the SDK and the OS shell use the SDK's drawings directly and never need the font.
+
 ## What is Bismuth for?
 
 Bismuth is the bitmap font: ten pixel cells and all 256 characters of code page 437. It gives the terminal a raster option, and its PSF files suit text drawn before the font system exists (boot menu, recovery, crash screen), where nothing may depend on a rasterizer. The name `Terminal` resolves to Tellurium Mono, as the pack says, until Bismuth is proved on a real Windows console (D02 T01 section 4); the pack then changes that one mapping and the OS follows with its next pin.

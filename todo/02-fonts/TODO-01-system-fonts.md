@@ -10,7 +10,7 @@ title: "TODO-01 -- System Fonts"
 
 > **Goal:** The fonts Impossible OS draws itself with look right at every size and speak every language the OS does.
 
-> **Current state:** Measured 2026-12-15. Selenium UI has 408 characters, Latin only. Iodine lacks 561 of the icons it stands in for. Bismuth has never been installed on Windows.
+> **Current state:** Measured 2026-12-15. Selenium UI has 408 characters, Latin only. Iodine has 1,017 of the icons it stands in for, all drawn by Fluent UI System Icons, while Impossible SDK has drawn 203 of its own. Bismuth has never been installed on Windows.
 
 ## Inputs
 
@@ -33,7 +33,7 @@ title: "TODO-01 -- System Fonts"
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Selenium UI at interface sizes | -- | [ ] |
 | 2 | §2 | Greek and Cyrillic in Selenium UI | §1 | [ ] |
-| 3 | §3 | Icons the OS asks for in Iodine | -- | [ ] |
+| 3 | §3 | Iodine built from the SDK's symbols | -- | [ ] |
 | 4 | §4 | Bismuth on a real Windows console | -- | [ ] |
 
 ## 1. Selenium UI at interface sizes
@@ -76,9 +76,9 @@ Segoe UI has both. Without them a Greek or Russian interface falls back to anoth
 
 **Test checkpoint:** The new check fails on the old font and passes on the new one; `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0.
 
-## 3. Icons the OS asks for in Iodine
+## 3. Iodine built from the SDK's symbols
 
-Iodine answers to Segoe Fluent Icons. Impossible SDK draws its own control symbols, so only what programs ask for by code point is missing here.
+Iodine and Impossible Symbols put different drawings on the same code points: 199 of the SDK's 203 on 2026-12-15. The owner decided that day that Impossible SDK draws every symbol and Iodine carries them to programs that ask for Segoe Fluent Icons. Fluent UI System Icons only fill what the SDK has not drawn yet. No icon is drawn in this repository.
 
 **Phase:** 2
 **Needs:** none
@@ -86,12 +86,14 @@ Iodine answers to Segoe Fluent Icons. Impossible SDK draws its own control symbo
 
 **Build order:**
 
-1. List the code points. Done when: `families/iodine/docs/missing.csv` has a use for each.
-2. Draw them in order of use. Done when: the used ones exist.
+1. Read the SDK's drawings at a pinned commit. Done when: the pin is in `families/iodine/source/symbols.json`.
+2. Build Iodine from them. Done when: every code point the SDK has shows the SDK's drawing.
 
-- [ ] List the missing code points and mark those that common Windows programs use, from public documentation. Done when: every row has a source. Cheaper substitute: guessing.
-- [ ] Draw the marked ones on the existing grid. Done when: each is rendered and looked at from 16 to 48 px. Cheaper substitute: an empty box.
-- [ ] Commit: `iodine: the icons programs ask for`
+- [ ] Pin `icons/manifest.json`, `icons/legacy-aliases.json` and `icons/regular/` of Impossible SDK by commit in `families/iodine/source/symbols.json`, read from its main and never from a working tree. Done when: a build without the checkout fetches the same bytes. Cheaper substitute: a copy without a source.
+- [ ] Convert the 20 px drawings to outlines on Iodine's grid in `families/iodine/source/`, keeping each advance width. Done when: all 203 symbols and 13 older aliases are in the font and each is looked at from 16 to 48 px. Cheaper substitute: the 16 px drawing scaled.
+- [ ] Write which source every code point has to `families/iodine/docs/sources.csv`. Done when: a test fails if a symbol the pinned SDK commit has still comes from Fluent. Cheaper substitute: a count.
+- [ ] Say in `families/iodine/docs/README.md` and `LICENSES.md` what comes from where. Done when: both MIT notices are there. Cheaper substitute: one notice.
+- [ ] Commit: `iodine: drawn by Impossible SDK`
 
 **Test checkpoint:** The new check fails on the old font and passes on the new one; `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0.
 
