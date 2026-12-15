@@ -8,6 +8,8 @@ import tempfile
 import time
 import unittest
 import zipfile
+from contextlib import redirect_stderr
+from functools import partial
 from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -233,9 +235,19 @@ class Rebuild(unittest.TestCase):
 p=subprocess.Popen([sys.executable,'-c','import time;time.sleep(8)'])
 open('ids','w').write(f'{os.getpid()} {p.pid}')
 time.sleep(8)"""
-        with self.assertRaisesRegex(ValueError, "timed out"):
-            rb.command([sys.executable, "-c", code], self.root, 1)
-        for pid in (self.root / "ids").read_text().split():
+        recipes = self.fixture()
+        work = self.root / "build/rebuild/molybdenum"
+        clean = recipes["molybdenum"]
+        recipes["molybdenum"] = [
+            ["python3", "-c", "open('fonts/partial','w').close()\n" + code]
+        ]
+        with (
+            patch.object(rb, "command", partial(rb.command, seconds=1)),
+            self.assertRaisesRegex(ValueError, "timed out"),
+        ):
+            rb.run(self.root, ["molybdenum"])
+        self.assertTrue((work / "fonts/partial").exists())
+        for pid in (work / "ids").read_text().split():
             stat = Path("/proc", pid, "stat")
             for _ in range(100):
                 try:
@@ -246,7 +258,10 @@ time.sleep(8)"""
                 time.sleep(0.01)
             else:
                 self.fail(f"process {pid} survived teardown")
-        rb.command([sys.executable, "-c", "pass"], self.root, 3)
+        recipes["molybdenum"] = clean
+        rb.run(self.root, ["molybdenum"])
+        self.assertFalse((work / "fonts/partial").exists())
+        self.assertEqual((work / "fonts/a.psf").read_bytes(), b"a")
 
     def fixture(self):
         script = [
@@ -407,3 +422,58 @@ time.sleep(8)"""
         child = int((self.root / "child").read_text())
         with self.assertRaises(ProcessLookupError):
             os.kill(child, 0)
+
+    def test_unsafe_leaves(self):
+        recipes = self.fixture()
+        outside = self.root / "outside"
+        outside.write_bytes(self.data)
+        cache = self.root / "build/bases" / self.item["sha256"]
+        work = self.root / "build/rebuild/second"
+
+        def refuse(name):
+            errors = io.StringIO()
+            with patch.object(rb, "ROOT", self.root), redirect_stderr(errors):
+                self.assertEqual(rb.main(["second"]), 1)
+            self.assertIn("unsafe entry", errors.getvalue())
+            self.assertIn(str(name), errors.getvalue())
+            self.assertEqual(outside.read_bytes(), self.data)
+
+        for path in (cache, work / "partial", self.root / "families/second/fonts/bad"):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            for make in (lambda p: p.symlink_to(outside), os.mkfifo):
+                make(path)
+                refuse(path)
+                path.unlink()
+        cache.write_bytes(self.data)
+        for create in (
+            "os.mkfifo('fonts/bad')",
+            f"os.symlink({str(outside)!r},'fonts/bad')",
+        ):
+            recipes["second"] = [["python3", "-c", "import os;" + create]]
+            refuse(work / "fonts/bad")
+            (work / "fonts/bad").unlink()
+
+    def test_interrupted_publication(self):
+        self.fixture()
+        cache = self.root / "build/bases"
+        cache.mkdir(parents=True)
+        valid = cache / hashlib.sha256(b"previous").hexdigest()
+        valid.write_bytes(b"previous")
+        pid = os.fork()
+        if pid == 0:
+            # Simulate losing power at the atomic rename, bypassing finally.
+            try:
+                with (
+                    patch.object(rb.os, "replace", side_effect=lambda *_: os._exit(23)),
+                    patch.object(rb, "urlopen", return_value=io.BytesIO(self.data)),
+                ):
+                    rb.run(self.root, ["second"])
+            finally:
+                os._exit(1)
+        self.assertEqual(os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]), 23)
+        self.assertEqual(len(list(cache.glob(".rebuild-*"))), 1)
+        with patch.object(rb, "urlopen", return_value=io.BytesIO(self.data)):
+            rb.run(self.root, ["second"])
+        self.assertEqual(list(cache.glob(".rebuild-*")), [])
+        self.assertEqual(valid.read_bytes(), b"previous")
+        self.assertEqual((cache / self.item["sha256"]).read_bytes(), self.data)
