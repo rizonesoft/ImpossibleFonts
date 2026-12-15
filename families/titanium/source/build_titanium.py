@@ -14,13 +14,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from serif_tools import *
 
 FAMILY, PS = "Titanium", "Titanium"
-VERSION = "1.000"
+VERSION = "1.001"
 BASE_COPYRIGHT_NOTE = "Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)"
 COPYRIGHT = BASE_COPYRIGHT_NOTE + ". Modifications (c) 2026 Rizonetech / Impossible OS."
 LICENSE = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
            "This license is available with a FAQ at: https://openfontlicense.org")
 DESCRIPTION = ("Titanium is a modified version of Tinos (SIL OFL 1.1) for Impossible OS. It keeps every "
-               "advance width of Tinos, so it stays metric-compatible with Times New Roman, and adds small "
+               "advance width of Tinos and adds small "
                "capitals (Latin, Greek, Cyrillic), old-style and proportional figures, fractions, superiors "
                "and inferiors, ordinals, case-sensitive punctuation and a slashed zero.")
 STYLES = {"Regular": (400, False), "Italic": (400, True), "Bold": (700, False), "BoldItalic": (700, True)}
@@ -404,7 +404,7 @@ feature zero {{ lookup ZERO; }} zero;
             set_name(f, nid, None)
     set_name(f, 0, COPYRIGHT)
     set_name(f, 1, fam); set_name(f, 2, sub)
-    set_name(f, 3, f"{VERSION};IMOS;{psn}")
+    set_name(f, 3, f"{VERSION};RZNT;{psn}")
     set_name(f, 4, f"{fam} {sub}" if sub != "Regular" else f"{fam} Regular")
     set_name(f, 5, f"Version {VERSION}")
     set_name(f, 6, psn)
@@ -424,7 +424,7 @@ feature zero {{ lookup ZERO; }} zero;
                    elidedFallbackName=2, macNames=False)
 
     f['head'].fontRevision = float(VERSION)
-    f['OS/2'].achVendID = 'IMOS'
+    f['OS/2'].achVendID = 'RZNT'
     if 'Debg' in f:
         del f['Debg']
     # keep the base's vertical metrics, widths, style bits untouched
@@ -438,7 +438,7 @@ feature zero {{ lookup ZERO; }} zero;
             if hasattr(g, 'program'):
                 from fontTools.ttLib.tables import ttProgram
                 g.program = ttProgram.Program(); g.program.fromBytecode(b'')
-    unh = os.path.join(out_dir, 'unhinted', psn + '.ttf')
+    unh = os.path.join(os.path.dirname(out_dir), 'build', 'unhinted', psn + '.ttf')
     os.makedirs(os.path.dirname(unh), exist_ok=True)
     f.save(unh)
     hinted = os.path.join(out_dir, 'ttf', psn + '.ttf')

@@ -1,6 +1,6 @@
 """Build Neon 1.000 (Impossible OS colour emoji) from Google's open-source emoji fonts.
 
-Usage: python3 -I build_neon.py <colrv1.ttf> <cbdt.ttf> <mono-variable.ttf> <outdir>
+Usage: python3 -I build_neon.py <colrv1.ttf> <cbdt.ttf> <mono-variable.ttf> <workdir> <fontsdir>
 
 Inputs (all SIL OFL 1.1, from github.com/googlefonts/noto-emoji 2D/fonts and google/fonts ofl/notoemoji):
   colrv1.ttf   the COLRv1 colour font (vector)
@@ -82,7 +82,7 @@ def finish(f, outlines=True):
     f['prep'] = prep
     gasp = newTable('gasp'); gasp.version = 1; gasp.gaspRange = {0xFFFF: 0x000F}; f['gasp'] = gasp
 
-def main(colr_p, cbdt_p, mono_p, out):
+def main(colr_p, cbdt_p, mono_p, out, fonts):
     # ---------- mono designs ----------
     mono = instantiateVariableFont(TTFont(mono_p), {'wght': 400})
     mono_path = out + '/_mono400.ttf'; mono.save(mono_path)
@@ -139,7 +139,7 @@ def main(colr_p, cbdt_p, mono_p, out):
         'variants). A modified version of Google\'s open-source colour emoji font, SIL OFL 1.1.',
         c['name'].getDebugName(0))
     finish(c)
-    c.save(out + '/Neon-Regular.ttf')
+    c.save(fonts + '/ttf/Neon-Regular.ttf')
     print(f'pairs {len(pairs)}, colour glyphs given monochrome outlines {filled} of {len(colr_bases)}, '
           f'text-style variants {len(text_maps)} of {len(emoji_vs)}')
 
@@ -150,8 +150,8 @@ def main(colr_p, cbdt_p, mono_p, out):
         'without COLRv1 support. Install it instead of Neon-Regular.ttf, not beside it. SIL OFL 1.1.',
         b['name'].getDebugName(0))
     finish(b, outlines=False)
-    b.save(out + '/Neon-Bitmap.ttf')
+    b.save(fonts + '/bitmap/Neon-Bitmap.ttf')
     import os; os.remove(mono_path)
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:])

@@ -1,18 +1,18 @@
-# Iodine 1.000
+# Iodine 1.001
 
 Iodine is the Impossible OS icon font. It stands in for **Segoe Fluent Icons** (Windows 11) and **Segoe MDL2
 Assets** (Windows 10). Apps written for Windows draw their toolbar, menu and title-bar icons by asking one of
 those fonts for a private-use code point, such as U+E713 for Settings or U+E8BB for Close. Iodine puts an
 icon at the same code points, so those apps show a matching picture instead of an empty box.
 
-- Version: 1.000 (15 December 2026).
+- Version: 1.001 (16 December 2026).
 - Base: **Fluent UI System Icons** by Microsoft, the open-source icon set, taken from the font files in the
   `@fluentui/react-icons` npm package 2.0.348 (`FluentSystemIcons-Regular.ttf` and `-Filled.ttf`).
 - Licence: MIT (see `../LICENSE.txt`). Fluent UI System Icons is Copyright (c) 2020 Microsoft Corporation
   under the MIT License; that notice is kept in the font's copyright field and in LICENSE.txt, with
   "Modifications (c) 2026 Rizonetech / Impossible OS" added. MIT has no reserved names.
 - Manufacturer Rizonetech / Impossible OS (rizonetech.com), vendor ID `RZNT`, embedding allowed (fsType 0),
-  font revision 1.000.
+  font revision 1.001.
 - **No outlines come from Segoe Fluent Icons or Segoe MDL2 Assets.** Every Iodine icon is a Fluent UI System
   Icons drawing, sometimes mirrored or turned. From Microsoft's Segoe fonts only the list of filled code
   points, their names and their advance widths and icon size were read, and those files are not part of
@@ -27,21 +27,11 @@ icon at the same code points, so those apps show a matching picture instead of a
 Icons come mostly from Fluent's 20-pixel Regular (outline) set; where Segoe's icon is solid (names ending
 in Solid or Fill, such as SendFill), the Filled set is used.
 
-## Metric compatibility: matches where it counts
+## Icon spacing
 
-Icon fonts are placed by code point, not by text width, so what matters is that each icon is the same box
-and sits in the same place.
+Every icon advances one em. The builder measures control bounds in the open Fluent drawings, relative to the center of each source em. It uses the median span to keep small symbols in proportion and reduces the scale for larger drawings. Each side has at least half a pixel of clearance at 16 px. The left bearing follows the transformed outline.
 
-- Units per em 2048, every icon 2048 units wide: the same as Segoe Fluent Icons and Segoe MDL2 Assets for all
-  but a handful of their icons (MDL2 has 34 wider icons at 3072 units, Segoe Fluent Icons 2 at 2560; Iodine
-  draws those at 2048).
-- Line metrics: ascent 2048, descent 0, line gap 0 (hhea and OS/2 typo), as in both Segoe fonts, so a
-  button's icon sits at the same height.
-- Icon size: Fluent icons are drawn on a 20-pixel grid with some padding, smaller than Segoe's. Iodine
-  scales every icon by 1.25, which brings the typical icon to the same size as Segoe's (measured as the
-  median ink size of Segoe's icons against Fluent's).
-- Windows clipping heights are 2304 and 256 (Segoe: 2048 and 0), so the few icons that reach slightly
-  past the em after scaling aren't cut off on Windows. Line spacing is unaffected.
+Version 1.001 keeps the existing 1,019 mappings, including two spaces. It fixes 298 horizontal overruns in version 1.000 and removes replacement names from the description. The icon map, advances, line spacing and substitution rules stay unchanged. The Windows clipping metrics now fit one em.
 
 ## Coverage
 
@@ -87,9 +77,6 @@ Most have no counterpart in Fluent UI System Icons, and drawing them new is a se
 left empty on purpose after review, because the closest Fluent icon would mislead: RotationLock (U+E755),
 Wheel (U+EE94), TrafficLight (U+EF31) and ConstructionCone (U+E98F).
 
-Segoe Fluent Icons 1.56 also fills 459 code points below U+E700 that Microsoft doesn't document;
-apps can't rely on them, so they aren't targeted.
-
 ## What Iodine adds over Fluent UI System Icons
 
 Fluent UI System Icons is a set of named icons, each at its own code point in Fluent's own scheme, so a
@@ -101,7 +88,7 @@ Windows app asking for U+E713 gets nothing from it. Iodine's work is the mapping
    page arrows, gripper bars, devices, signal bars (one bar in Segoe is the weakest signal, so it maps to
    Fluent's lowest bar icon), half stars that face the right way, checkboxes and radio buttons in their
    checked and filled forms, solid carets, and the vertical battery levels turned upright.
-3. **Segoe's size and placement** (see Metric compatibility).
+3. **Cell fit** using the open drawings (see Icon spacing).
 4. A **space** at U+0020 and U+00A0, as in the Segoe fonts.
 
 ## OpenType features
@@ -110,6 +97,8 @@ None. Icons are reached only by code point, as in Segoe Fluent Icons and Segoe M
 are Fluent's icon names (for example `Settings.regular`), so tools that show glyph names say what each is.
 
 ## How it was checked
+
+Version 1.001 passed OTS for both formats. FreeType placed all mapped icons inside their horizontal cells at 9 through 16 px and at 20, 24, 32 and 64 px. The following review history describes version 1.000.
 
 - Every filled code point drawn on review sheets with its Segoe name and looked at (`checks/review/`,
   `review-01` to `-08` for the whole map and `changed-01`, `-02` for the hand corrections).
@@ -134,7 +123,6 @@ font named **Safe Iodine**, which shares the word but not the name; it won't be 
   font's icon.
 - Fluent's style is a little rounder and lighter than Segoe MDL2's, so on Windows 10-style apps the icons
   look like Windows 11's.
-- Segoe's few wide icons (3072 and 2560 units) are drawn in a normal 2048 box.
 - Icons that show levels in steps (signal and Wi-Fi bars, battery) use Fluent's own steps, which are
   fewer than Segoe's in places, so neighbouring levels can share a picture.
 
@@ -166,11 +154,4 @@ them only where those fonts aren't.
 
 ## Rebuilding
 
-See `../source/README.md`. In short:
-
-```
-FLUENT_FONTS=path/to/fluent/fonts/ python3 -I source/build_iodine.py source/data/auto_map.json fonts/ttf/Iodine-Regular.ttf 1.25
-python3 -I source/make_woff2.py fonts/ttf/Iodine-Regular.ttf fonts/woff2/Iodine-Regular.woff2
-```
-
-Rebuilding from the shipped scripts gives the same cmap and outlines as the released font. Needs fontTools.
+From the repository root run `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py iodine`. See `../source/README.md` for inputs and timing.

@@ -25,7 +25,7 @@ if loc and 'fvar' in B and 'fvar' not in N:
     from fontTools.varLib import instancer
     B = instancer.instantiateVariableFont(B, {k: v for k, v in loc.items()})
     import io as _io; _b = _io.BytesIO(); B.save(_b); _b.seek(0); B = TTFont(_b)   # round like a saved instance
-    base_p = '/tmp/_verify_base_instance.ttf'; B.save(base_p); B = TTFont(base_p)
+    base_p = _b
     STATIC_FROM_VF = True
     bgs = B.getGlyphSet()
 
@@ -63,7 +63,7 @@ for t, attrs in (('hhea', ['ascent', 'descent', 'lineGap']),
             problems.append(f'{t}.{a}: {bv} -> {nv}')
 
 def shaper(p):
-    face = hb.Face(hb.Blob.from_file_path(p)); font = hb.Font(face)
+    face = hb.Face(p.getvalue() if hasattr(p, "getvalue") else hb.Blob.from_file_path(p)); font = hb.Font(face)
     if loc and 'fvar' in TTFont(p): font.set_variations(loc)
     return font
 hbB, hbN = shaper(base_p), shaper(new_p)

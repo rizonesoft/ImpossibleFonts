@@ -218,7 +218,7 @@ a{{color:var(--acc)}}
 <header><div class="wrap">
 <h1>{html.escape(F['name'])}</h1>
 <p>{html.escape(F['lede'])}</p>
-<p class="meta">Replaces {html.escape(F['replaces'])}. Built on {html.escape(F['built'])}. Version 1.000, SIL Open Font License 1.1.</p>
+<p class="meta">Replaces {html.escape(F['replaces'])}. Built on {html.escape(F['built'])}. Version {'1.001' if fam == 'cobalt' else '1.000'}, SIL Open Font License 1.1.</p>
 </div></header>
 <main>
 <section style="border-top:0;padding-top:22px"><div class="wrap">
@@ -235,7 +235,7 @@ a{{color:var(--acc)}}
 <textarea id="own" hidden spellcheck="false" aria-label="Your text"></textarea>
 <div class="panes" style="margin-top:12px">
 <div class="pane"><div class="bar"><b>{html.escape(F['base'])}</b><span>base, unmodified</span></div><div class="scr"><pre id="pb" style="font-family:'{F['base']} base',monospace"></pre></div></div>
-<div class="pane"><div class="bar"><b>{html.escape(F['name'])}</b><span>1.000</span></div><div class="scr"><pre id="pn" class="mono"></pre></div></div>
+<div class="pane"><div class="bar"><b>{html.escape(F['name'])}</b><span>{'1.001' if fam == 'cobalt' else '1.000'}</span></div><div class="scr"><pre id="pn" class="mono"></pre></div></div>
 </div>
 <p class="note">Both panes use the font's own line height, as a terminal does. Characters a font lacks show as a dashed box instead of falling back to another font. Feature switches apply to {html.escape(F['name'])} only.</p>
 </div></section>

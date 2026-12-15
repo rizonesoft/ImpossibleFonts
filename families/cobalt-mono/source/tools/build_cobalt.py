@@ -9,7 +9,7 @@ import gen, kit, common
 base, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
 STYLES = [("Regular", "Regular"), ("Italic", "Italic"), ("Bold", "Bold"), ("BoldItalic", "Bold Italic")]
-VERSION = "Version 1.000"
+VERSION = "Version 1.001"
 COPY = ("Copyright 2026 The Cousine Project Authors (https://github.com/googlefonts/cousine). "
         "Modifications (c) 2026 Rizonetech / Impossible OS.")
 report = {}
@@ -95,7 +95,7 @@ for fn, sub in STYLES:
         common.add_or_replace(f, nm, kit.glyph_from(kit.fix_orientation(c)), W)
         newnames.append(nm)
     common.add_single_subst_feature(f, "zero", {"zero": "zero.slash"})
-    common.add_single_subst_feature(f, "ss01", {"zero": "zero.plain"}, ui_name="Plain zero (Courier New look)")
+    common.add_single_subst_feature(f, "ss01", {"zero": "zero.plain"}, ui_name="Plain zero")
 
     removeOverlaps(f, newnames, removeHinting=True)
 
@@ -104,13 +104,13 @@ for fn, sub in STYLES:
     common.set_names(f, "Cobalt Mono", sub, ps, VERSION, COPY, extra={
         8: "Rizonetech / Impossible OS (based on Cousine by Monotype Imaging Inc.)",
         9: "Steve Matteson (Cousine); terminal glyphs and changes by Rizonetech / Impossible OS",
-        10: "Cobalt Mono is the Impossible OS monospaced font, metrically compatible with Courier New. "
+        10: "Cobalt Mono is the Impossible OS monospaced font with unchanged base advances. "
             "It is built on Cousine and adds complete box drawing, block elements, Braille, sextants, "
             "Powerline and shell prompt symbols.",
         11: "https://rizonetech.com",
         13: "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
         14: "https://openfontlicense.org"})
-    f["head"].fontRevision = 1.0
+    f["head"].fontRevision = float(VERSION.split()[1])
     f["OS/2"].achVendID = "RZNT"
     f["OS/2"].recalcUnicodeRanges(f)
     # ---- checks
@@ -123,4 +123,4 @@ for fn, sub in STYLES:
     report[fn] = dict(added=len(added), replaced=len(replaced), glyphs=len(f.getGlyphOrder()),
                       cmap=len(f.getBestCmap()), new_widths=sorted(neww), stem=stem)
     print(fn, report[fn])
-json.dump(report, open(f"{out}/build-report.json", "w"), indent=1)
+json.dump(report, open(sys.argv[3] if len(sys.argv) > 3 else f"{out}/build-report.json", "w"), indent=1)

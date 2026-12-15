@@ -119,9 +119,12 @@ def catalogue(root):
             or (not items) != (slug == "molybdenum")
         ):
             raise ValueError(f"{slug}: invalid base list")
-        for item in items:
-            validate(item)
-        unique((i["name"], i) for i in items)
+        try:
+            for item in items:
+                validate(item)
+            unique((i["name"], i) for i in items)
+        except ValueError as error:
+            raise ValueError(f"{slug}: {error}") from error
     return recipes, bases
 
 
@@ -372,6 +375,7 @@ def rebuild(root, slug, steps, items):
         ):
             raise ValueError("invalid command")
         command([sys.executable, *step[1:]] if step[0] == "python3" else step, work)
+    list(tree(work))
     errors = compare(home / "fonts", work / "fonts")
     if errors:
         raise ValueError("\n".join(errors))

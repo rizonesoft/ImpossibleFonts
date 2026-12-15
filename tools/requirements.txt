@@ -1,3 +1,5 @@
 fonttools==4.69.1
 unicodedata2==18.0.0
 uharfbuzz==0.57.0
+freetype-py==2.5.1
+brotli==1.2.1

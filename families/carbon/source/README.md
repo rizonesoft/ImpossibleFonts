@@ -1,24 +1,12 @@
-# Building Carbon and Calcium
+# Building Carbon
 
-Carbon (stands in for Calibri) and Calcium (stands in for Cambria) are built by the same set of scripts, so
-this folder is identical in both families.
+The base comes from the four Carlito 1.104 styles (OFL). The Carbon recipe runs independently. The older joint build.sh and Calcium utilities below are outside this recipe.
 
-## What you need
-
-- The official fonts this is built from, unchanged, from the Google Fonts repository:
-  - Carlito 1.104: `Carlito-Regular.ttf`, `-Italic`, `-Bold`, `-BoldItalic` from github.com/google/fonts, `ofl/carlito`
-  - Caladea 1.001: `Caladea-Regular.ttf`, `-Italic`, `-Bold`, `-BoldItalic` from github.com/google/fonts, `ofl/caladea`
-- Python 3.10 or later with `fontTools` (4.60 or later), `skia-pathops`, `freetype-py`, `uharfbuzz` and `brotli`.
-  `pillow` is only needed for the check images.
-
-## Build
+Run from the repository root. Allow about 13 seconds with cached inputs. The first run also downloads the bases pinned in `pack/bases.json`. The runner verifies their hashes, builds in scratch with the pinned Python environment and compares the results with the family fonts.
 
 ```sh
-sh build.sh /path/to/carlito /path/to/caladea /path/to/out
+uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py carbon
 ```
-
-This writes `out/carbon/fonts/{ttf,woff2}` and `out/calcium/fonts/{ttf,woff2}` and prints one `RESULT: PASS`
-line per font from the metric check. Running it twice gives identical fonts except for the build date in `head`.
 
 ## What each script does
 
@@ -35,7 +23,7 @@ line per font from the metric check. Running it twice gives identical fonts exce
 | `make_woff2.py` | Writes the web version of each finished TTF. |
 | `verify.py` | Metric check against the base font: glyph ids, widths, outlines, hinting, vertical metrics, cmap, and shaping of every character pair. Prints `RESULT: PASS` or `FAIL`. |
 | `render.py`, `beforeafter.py` | Glyph sheets and before/after images used in the docs. |
-| `gen.py`, `template.html` | The specimen page in `../specimen/` (edit the paths at the top of `gen.py` to your own copies). |
+| `gen.py`, `template.html` | The specimen page in `../specimen/` (pass FAMILY TTF BASE_TTF OUTPUT to `gen.py`). |
 | `fbsummary.py` | Compares a fontbakery JSON report for the new font with the base font's report. |
 
 ## Rules the build keeps

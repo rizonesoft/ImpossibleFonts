@@ -1,19 +1,12 @@
 # Building Tellurium Mono
 
-Requirements: Python 3.10 or newer, `fontTools` (4.60+) and `skia-pathops`. Pillow with raqm is
-only needed for the check pictures, `uharfbuzz` for shaping checks, and `ots` / `fontbakery` for
-validation.
+The base comes from Cascadia Code 2407.024 upright and italic variable fonts (OFL). This produces the two variable fonts and ten static instances. The intermediate report stays in build/.
 
-1. Get the base: `CascadiaCode[wght].ttf`, `CascadiaCode-Italic[wght].ttf` and `OFL.txt` from the
-   Google Fonts repository, folder `ofl/cascadiacode` (version 2407.024), into for example `base/cascadia/`.
-2. Build (about 15 seconds):
-   `python3 tools/build_tellurium.py base/cascadia build/`
-   This writes the two variable fonts, `static/` with the 10 static instances, and `build-report.json`.
-   The build stops with an error if "Cascadia" appears in any name other than the copyright and
-   credit fields (the licence's Reserved Font Name rule).
-3. Check widths against the base:
-   `python3 tools/verify_metrics.py "base/cascadia/CascadiaCode[wght].ttf" "build/TelluriumMono[wght].ttf"`
-4. Pictures: `tools/sheet.py FONT OUT SIZE COLS WEIGHT < codepoints.hex`, `tools/tile.py`, `tools/compare.py`.
+Run from the repository root. Allow about 34 seconds with cached inputs. The first run also downloads the bases pinned in `pack/bases.json`. The runner verifies their hashes, builds in scratch with the pinned Python environment and compares the results with the family fonts.
+
+```sh
+uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py tellurium-mono
+```
 
 ## What the build does
 

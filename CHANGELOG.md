@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.004 (16 December 2026)
+
+- Iodine 1.001 fits the open Fluent drawings to the icon cell. All 1,019 mappings keep their advances, including the two spaces. This corrects 298 horizontal overruns.
+- Iodine, Cobalt Mono and Titanium remove replacement font names from their name tables. Cobalt Mono and Titanium 1.001 retain their previous outlines and spacing.
+- The rebuild tool now builds these three families plus Carbon, Tellurium Mono, Neon and Neodymium from pinned open inputs.
+
 ## 2.001 (15 December 2026)
 
 - The collection moves into the Impossible Fonts repository: families in `families/`, the website in `site/`, and the installable pack in `system/`, built by `tools/pack.py`.

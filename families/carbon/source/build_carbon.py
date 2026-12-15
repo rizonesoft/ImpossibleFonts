@@ -188,7 +188,7 @@ for st in STYLES:
         "https://rizonetech.com",
         "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
         "https://openfontlicense.org")
-    os2.achVendID = "NONE"
+    os2.achVendID = "RZNT"
     f["head"].fontRevision = float(VERSION)
     os2.recalcUnicodeRanges(f)
     f["post"].formatType = 3.0

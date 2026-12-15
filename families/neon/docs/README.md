@@ -130,11 +130,7 @@ and a private preview page: https://claude.ai/artifact/5Rx2QiLY7qmy9vcekGqPUS
 
 ## Rebuilding
 
-```
-pip install fonttools uharfbuzz emoji skia-python brotli
-python3 source/build_neon.py Noto-COLRv1.ttf NotoColorEmoji.ttf NotoEmoji[wght].ttf out/
-python3 source/render_sheets.py out/Neon-Regular.ttf   # check sheets
-```
+Follow [the build instructions](../source/README.md) to rebuild the desktop, bitmap and web fonts from the three pinned Noto inputs.
 
 Name clash note: other fonts are called Neon (see the collection report): a commercial display
 typeface "Neon" by Superfried, GitHub's "Monaspace Neon" and Google's "Tilt Neon".

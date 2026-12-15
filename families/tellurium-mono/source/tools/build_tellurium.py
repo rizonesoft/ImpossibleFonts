@@ -1,5 +1,5 @@
 """Build Tellurium Mono (variable + statics) from Cascadia Code.
-usage: python3 build_tellurium.py BASE_DIR OUT_DIR
+usage: python3 build_tellurium.py BASE_DIR FONTS_DIR REPORT_JSON
 
 What it does, in order:
  1. ligatures become opt-in: every programming-ligature lookup moves from 'calt' to 'dlig'
@@ -24,7 +24,7 @@ from gen import diag_lines, fills
 from kit import rect, poly, stroke, union, op
 
 base, out = sys.argv[1], sys.argv[2]
-os.makedirs(out, exist_ok=True)
+os.makedirs(os.path.join(out, "variable"), exist_ok=True)
 VERSION = "Version 1.000"
 COPY = ("Copyright (c) 2019 - Present, Microsoft Corporation, with Reserved Font Name Cascadia Code. "
         "Modifications (c) 2026 Rizonetech / Impossible OS.")
@@ -269,7 +269,7 @@ for src, italic in ((f"{base}/CascadiaCode[wght].ttf", False), (f"{base}/Cascadi
     sub = "Italic" if italic else "Regular"
     fix_names(f, "Tellurium Mono", sub, f"Tellurium Mono {sub}", f"TelluriumMono-{sub}", var_prefix="TelluriumMono" + ("Italic" if italic else "Roman"))
     f["OS/2"].recalcUnicodeRanges(f)
-    vp = f"{out}/TelluriumMono{'-Italic' if italic else ''}[wght].ttf"
+    vp = f"{out}/variable/TelluriumMono{'-Italic' if italic else ''}[wght].ttf"
     f.save(vp); variable_files.append(vp)
     all_logs[sub] = log
     print(sub, json.dumps(log)[:900])
@@ -293,9 +293,10 @@ for src, italic in ((f"{base}/CascadiaCode[wght].ttf", False), (f"{base}/Cascadi
         mac = 0
         if italic: fs |= 1; mac |= 2
         if wn == "Bold": fs |= 0x20; mac |= 1
-        if not italic and wn != "Bold": fs |= 0x40 if wn == "Regular" else 0
+        # Each non-RIBBI weight is the regular face of its own legacy family.
+        if not italic and wn != "Bold": fs |= 0x40
         os2.fsSelection = fs; s["head"].macStyle = mac
-        sp = f"{out}/static/{psn}.ttf"; os.makedirs(f"{out}/static", exist_ok=True)
+        sp = f"{out}/ttf/{psn}.ttf"; os.makedirs(f"{out}/static", exist_ok=True)
         s.save(sp); statics.append(sp)
-json.dump(all_logs, open(f"{out}/build-report.json", "w"), indent=1, default=str)
+json.dump(all_logs, open(sys.argv[3], "w"), indent=1, default=str)
 print("\n".join(variable_files + statics))

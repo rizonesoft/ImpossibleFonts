@@ -1019,7 +1019,7 @@
    "name": "Cobalt Mono",
    "role": "document",
    "replaces": "Courier New, Courier",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1073,7 +1073,7 @@
    "name": "Iodine",
    "role": "icons",
    "replaces": "Segoe Fluent Icons, Segoe MDL2 Assets",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "MIT",
    "protected": true
   },
@@ -1217,7 +1217,7 @@
    "name": "Titanium",
    "role": "document",
    "replaces": "Times New Roman, Times",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -7257,8 +7257,8 @@
   {
    "file": "CobaltMono-Bold.ttf",
    "slug": "cobalt-mono",
-   "bytes": 355508,
-   "sha256": "b66ffbb9794d7f1722beaeae9edfd390b78f1d9419dc317306a3e51c0e4d7598",
+   "bytes": 355448,
+   "sha256": "8d8b27158e51878dc94404942308ddbe9616da872a730bc467045d7950a66477",
    "faces": [
     {
      "family": "Cobalt Mono",
@@ -7410,8 +7410,8 @@
   {
    "file": "CobaltMono-BoldItalic.ttf",
    "slug": "cobalt-mono",
-   "bytes": 365760,
-   "sha256": "3b7dfa717ce2fb631618fb5550ec22df3d417907973b1d0d6e9758f02fa6bdf2",
+   "bytes": 365700,
+   "sha256": "583c637b6804916e222490d92a28a3eff7abd4def2e3c60f949d79f210b0d650",
    "faces": [
     {
      "family": "Cobalt Mono",
@@ -7563,8 +7563,8 @@
   {
    "file": "CobaltMono-Italic.ttf",
    "slug": "cobalt-mono",
-   "bytes": 364304,
-   "sha256": "30e16e31ee149be3a886c776544627b89ed00217cff8a12d3f99cfb4118d61e6",
+   "bytes": 364244,
+   "sha256": "3de66f2d4b07555f61d7f801cca99e8aaa08b8da42889e88802af6c6b8987b95",
    "faces": [
     {
      "family": "Cobalt Mono",
@@ -7716,8 +7716,8 @@
   {
    "file": "CobaltMono-Regular.ttf",
    "slug": "cobalt-mono",
-   "bytes": 354208,
-   "sha256": "86eece0952bb1a73216aa3887862571817d50bcb642b60d44a71f8740879f0e1",
+   "bytes": 354148,
+   "sha256": "fe0b62b8e423806f7ff4ea1b7f8d3d1b5094da68637409171b4095c915ae3f51",
    "faces": [
     {
      "family": "Cobalt Mono",
@@ -14038,8 +14038,8 @@
   {
    "file": "Iodine-Regular.ttf",
    "slug": "iodine",
-   "bytes": 148492,
-   "sha256": "83969c6c1233d0052d84916b55b018dd48a7d069d90799a26dba3daa7562e241",
+   "bytes": 146888,
+   "sha256": "01e669f19f3af70b8062ecf2354ff9481ea85cf6c4ef753abf0ad1fdc6aa5978",
    "faces": [
     {
      "family": "Iodine",
@@ -28696,8 +28696,8 @@
   {
    "file": "Titanium-Bold.ttf",
    "slug": "titanium",
-   "bytes": 850616,
-   "sha256": "9a0ce31f8b2b3e8f708ec0bc1d0f3f8dc6bf1a2b9bdb2c2ea51242c9b4b01ab8",
+   "bytes": 850512,
+   "sha256": "4cdb955c85d2816aefec4042c098630c34936bcdd99ef8b7fadcac2d023f8846",
    "faces": [
     {
      "family": "Titanium",
@@ -28884,8 +28884,8 @@
   {
    "file": "Titanium-BoldItalic.ttf",
    "slug": "titanium",
-   "bytes": 849524,
-   "sha256": "aed5dc12ff2a13c74b1fff09814821731879d7aab17a781f022c83f0280a8de5",
+   "bytes": 849416,
+   "sha256": "db1d3f0c953660c0b1dfda72d8b61a705c2dc92d3e8efc7dee62f8c3476e4459",
    "faces": [
     {
      "family": "Titanium",
@@ -29072,8 +29072,8 @@
   {
    "file": "Titanium-Italic.ttf",
    "slug": "titanium",
-   "bytes": 845584,
-   "sha256": "b99073e0d2931f1caf7fb3eef21f455d98f704a85fddbab4e63d099151e742f4",
+   "bytes": 845480,
+   "sha256": "1b60f9f03582fa0be572813ccce9e1b5f3eed9ade9337e0b66a57872f297c27b",
    "faces": [
     {
      "family": "Titanium",
@@ -29260,8 +29260,8 @@
   {
    "file": "Titanium-Regular.ttf",
    "slug": "titanium",
-   "bytes": 787460,
-   "sha256": "f343565f6ac64902b090c6e24e358ebd577347a8ddee104e881239322dd92054",
+   "bytes": 787356,
+   "sha256": "9eac49d86d710549effae8d0ed20a61e4c9e36e3b118f675903ec444b559acea",
    "faces": [
     {
      "family": "Titanium",

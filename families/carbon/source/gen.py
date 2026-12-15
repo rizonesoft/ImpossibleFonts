@@ -1,13 +1,15 @@
 """Generate the Carbon and Calcium specimen pages.
-usage: python3 -I gen.py"""
+usage: python3 -I gen.py FAMILY TTF BASE_TTF OUTPUT"""
 import json, unicodedata as ud
 from fontTools.ttLib import TTFont
 
+import sys
+from pathlib import Path
+key, ttf, base_ttf, output = sys.argv[1:]
 FAM = {
  "carbon": dict(
   name="Carbon", base="Carlito", replaces="Calibri", kind="sans serif",
-  ttf="/mnt/project-files/impossible-fonts/carbon/fonts/ttf/Carbon-Regular.ttf",
-  basettf="/home/user/dl/carlito/Carlito-Regular.ttf",
+  ttf=ttf, basettf=base_ttf,
   hero="Ταύτα ☑ ₿",
   sample="Ταύτα Τύπος · ☑ Approved · e‑mail · 6′ 2″ · ₿ 0.25",
   lede="Carbon is the Impossible OS document sans serif. It stands in for Calibri: every letter keeps Calibri's width, so Word, Excel and PowerPoint files keep their line and page breaks. It is Carlito with its Greek kerned properly and the symbols, hyphens and currency signs that Calibri documents use filled in.",
@@ -21,8 +23,7 @@ FAM = {
   ]),
  "calcium": dict(
   name="Calcium", base="Caladea", replaces="Cambria", kind="serif",
-  ttf="/mnt/project-files/impossible-fonts/calcium/fonts/ttf/Calcium-Regular.ttf",
-  basettf="/home/user/dl/caladea/Caladea-Regular.ttf",
+  ttf=ttf, basettf=base_ttf,
   hero="Việt H₂O ☑",
   sample="Tiếng Việt có dấu · H₂O · x⁵ · ☑ Approved · ₫ 50 000",
   lede="Calcium is the Impossible OS document serif. It stands in for Cambria: every letter keeps Cambria's width, so Word, Excel and PowerPoint files keep their line and page breaks. It is Caladea with Vietnamese, real superscripts, subscripts and fractions, capital-height punctuation and the symbols documents use.",
@@ -61,8 +62,8 @@ def groups(new, base):
             out.append([title, [[c, int(c not in base)] for c in cs]])
     return out
 
-TPL = open("/home/user/work/spec/template.html").read()
-for key, d in FAM.items():
+TPL = Path(__file__).with_name("template.html").read_text()
+def generate(key, d):
     new, base = charset(d["ttf"]), charset(d["basettf"])
     data = dict(name=d["name"], base=d["base"], groups=groups(new, base))
     facts = "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in d["facts"])
@@ -74,5 +75,7 @@ for key, d in FAM.items():
             .replace("%KIND%", d["kind"]).replace("%HERO%", d["hero"]).replace("%LEDE%", d["lede"])
             .replace("%FACTS%", facts).replace("%IMPS%", imps).replace("%PANGRAM%", d["pangram"])
             .replace("%METRIC%", d["metric"]).replace("%TRY%", d["sample"]).replace("%DATA%", json.dumps(data, ensure_ascii=False)))
-    open(f"/home/user/work/spec/{key}/index.html", "w").write(html)
+    open(output, "w").write(html)
     print(key, len(new), sum(1 for c in new if c not in base), len(html))
+
+generate(key, FAM[key])

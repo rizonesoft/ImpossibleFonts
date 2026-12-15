@@ -326,7 +326,7 @@ def set_names(font, family, style, ps_family, version, copyright_extra, designer
     rec = {
         0: f"{old_copy}. {copyright_extra}",
         1: family, 2: style,
-        3: f"{version};NONE;{ps}",
+        3: f"{version};RZNT;{ps}",
         4: full, 5: f"Version {version}", 6: ps,
         8: manufacturer, 9: designer, 11: url, 13: license_desc, 14: license_url,
     }

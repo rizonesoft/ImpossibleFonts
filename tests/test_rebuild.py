@@ -36,6 +36,90 @@ class Rebuild(unittest.TestCase):
             "sha256": hashlib.sha256(self.data).hexdigest(),
         }
 
+    def test_post_recipe_tree(self):
+        recipes = self.fixture()
+        step = recipes["molybdenum"][0]
+        original = step[-1]
+        target = self.root / "outside"
+        target.write_text("preserved")
+        leaf = self.root / "build/rebuild/molybdenum/build/unsafe"
+        for make in (f"os.symlink({str(target)!r}, 'build/unsafe')", "os.mkfifo('build/unsafe')"):
+            step[-1] = original + ";import os;" + make
+            with self.assertRaisesRegex(ValueError, "molybdenum: unsafe entry.*build/unsafe"):
+                rb.run(self.root, ["molybdenum"])
+            self.assertEqual(target.read_text(), "preserved")
+            leaf.unlink()
+            step[-1] = original
+            rb.run(self.root, ["molybdenum"])
+
+    def test_bad_base_names_family(self):
+        import json
+        folder = self.root / "pack"
+        folder.mkdir()
+        (folder / "families.json").write_text(json.dumps({"families": [{"slug": "second"}]}))
+        (folder / "bases.json").write_text(json.dumps({"second": [dict(self.item, sha256="invalid")]}))
+        with patch.object(rb, "ROOT", self.root), redirect_stderr(io.StringIO()) as errors:
+            self.assertEqual(rb.main(["second"]), 1)
+        self.assertIn("second:", errors.getvalue())
+        self.assertIn("invalid sha256", errors.getvalue())
+
+    def test_open_recipes(self):
+        recipes, _ = rb.catalogue(ROOT)
+        for slug in "iodine neon neodymium cobalt-mono tellurium-mono carbon titanium".split():
+            with self.subTest(slug=slug):
+                self.assertTrue(recipes[slug])
+                source = ROOT / "families" / slug / "source"
+                self.assertIn("python tools/rebuild.py " + slug, (source / "README.md").read_text())
+                for script in source.rglob("*.py"):
+                    self.assertNotRegex(script.read_text(), r"/home/user|/mnt/project-files|/tmp")
+
+    def test_iodine_cells(self):
+        with TTFont(ROOT / "system/Iodine-Regular.ttf") as font:
+            em = font["head"].unitsPerEm
+            cmap = font.getBestCmap()
+            self.assertEqual(len(cmap), 1019)
+            for cp, name in cmap.items():
+                advance, margin = font["hmtx"][name]
+                glyph = font["glyf"][name]
+                if cp in (32, 160):
+                    self.assertEqual(advance, 512)
+                    continue
+                self.assertEqual(advance, em)
+                self.assertTrue(glyph.numberOfContours, name)
+                self.assertEqual(margin, glyph.xMin, name)
+                self.assertTrue(0 < glyph.xMin < glyph.xMax < em, name)
+                self.assertTrue(0 < glyph.yMin < glyph.yMax < em, name)
+
+    def test_iodine_rendered_cells(self):
+        import freetype
+        face = freetype.Face(str(ROOT / "system/Iodine-Regular.ttf"))
+        for size in [*range(9, 17), 20, 24, 32, 64]:
+            face.set_pixel_sizes(0, size)
+            for code, index in face.get_chars():
+                if code in (32, 160):
+                    continue
+                face.load_glyph(index, freetype.FT_LOAD_RENDER)
+                slot = face.glyph
+                self.assertEqual(slot.advance.x, size * 64)
+                self.assertTrue(0 <= slot.bitmap_left and slot.bitmap_left + slot.bitmap.width <= size,
+                                f"U+{code:04X} crosses its {size}px cell")
+
+    def test_tellurium_style_links(self):
+        for path in (ROOT / "families/tellurium-mono/fonts/ttf").glob("*.ttf"):
+            with TTFont(path) as font:
+                regular = font["name"].getDebugName(2) == "Regular"
+                self.assertEqual(bool(font["OS/2"].fsSelection & 0x40), regular, path.name)
+
+    def test_replacement_names(self):
+        for slug in ("iodine", "cobalt-mono", "titanium", "carbon", "neon", "tellurium-mono", "neodymium"):
+            for path in (ROOT / "families" / slug / "fonts").rglob("*"):
+                if not path.is_file():
+                    continue
+                with (TTCollection(path, lazy=True) if path.suffix == ".ttc" else TTFont(path, lazy=True)) as data:
+                    for font in getattr(data, "fonts", [data]):
+                        for record in font["name"].names:
+                            self.assertNotRegex(record.toUnicode(), r"(?i)Segoe|Courier New|Times New Roman|Calibri|Microsoft YaHei|Meiryo|Malgun Gothic|Yu Gothic|JhengHei|DengXian|MS Gothic", path.name)
+
     def test_inventory(self):
         recipes, bases = rb.catalogue(ROOT)
         self.assertEqual(len(recipes), 35)
@@ -229,6 +313,25 @@ class Rebuild(unittest.TestCase):
         c.fonts[1]["hhea"].ascent += 1
         c.save(b / "x.ttc")
         self.assertIn("hhea", str(rb.compare(a, b)))
+
+    def test_cff_collection_diagnostic(self):
+        from fontTools.ttLib.tables.DefaultTable import DefaultTable
+
+        src = ROOT / "system/Iodine-Regular.ttf"
+        for tag in ("CFF ", "CFF2"):
+            # Opaque table bytes exercise the comparator without parsing an outline.
+            for folder in ("expected", "actual"):
+                dest = self.root / folder
+                dest.mkdir(exist_ok=True)
+                collection = TTCollection()
+                collection.fonts = [TTFont(src, recalcBBoxes=False) for _ in range(2)]
+                table = DefaultTable(tag)
+                table.data = folder.encode()
+                collection.fonts[1][tag] = table
+                collection.save(dest / "faces.ttc")
+                collection.close()
+            self.assertEqual(rb.compare(self.root / "expected", self.root / "actual"),
+                             [f"faces.ttc face 1: {tag}"])
 
     def test_timeout(self):
         code = """import subprocess,sys,time,os

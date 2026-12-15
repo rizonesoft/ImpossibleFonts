@@ -15,6 +15,7 @@ Changes
 """
 import re, sys
 from fontTools.ttLib import TTFont, TTCollection
+from fontTools.ttLib.tables.DefaultTable import DefaultTable
 
 VERSION = 1.000
 SUFFIX = " Modifications (c) 2026 Rizonetech / Impossible OS."
@@ -86,21 +87,38 @@ def fix_cff(f):
         td.Notice = "Modifications (c) 2026 Rizonetech / Impossible OS. SIL Open Font License 1.1."
 
 def build_otc(src, dst):
-    col = TTCollection(src, lazy=True)
+    # The regional faces share outlines. Rename and compile each CFF once.
+    # Neither the names nor UI line metrics change the outline bounds.
+    renamed = {}
+    def prepare(f, ui=False):
+        fix_names(f, ui)
+        if 'CFF ' in f:
+            offset = f.reader.tables['CFF '].offset
+            if offset not in renamed:
+                fix_cff(f)
+                table = DefaultTable('CFF ')
+                table.data = f.getTableData('CFF ')
+                renamed[offset] = table, f.getGlyphOrder()
+            f['CFF '], order = renamed[offset]
+            f.setGlyphOrder(order)
+        out.append(f)
+
+    col = TTCollection(src, lazy=True, recalcBBoxes=False)
     out = []
     for f in col.fonts:
-        fix_names(f); fix_cff(f); out.append(f)
+        prepare(f)
     # UI fonts: fresh copies of the five proportional (non-Mono) fonts
-    ui = TTCollection(src, lazy=True)
+    ui = TTCollection(src, lazy=True, recalcBBoxes=False)
     for f in ui.fonts:
         if 'Mono' in f['name'].getDebugName(1): continue
-        fix_names(f, ui=True); fix_cff(f); out.append(f)
+        prepare(f, ui=True)
     col.fonts = out
     col.save(dst, shareTables=True)
     print(dst, 'fonts:', [f['name'].getDebugName(4) for f in out])
 
 def build_otf(src, dst, reg):
-    f = TTFont(src); fix_names(f); fix_cff(f)
+    f = TTFont(src, recalcBBoxes=False); fix_names(f); fix_cff(f)
+    if dst.endswith(".woff2"): f.flavor = "woff2"
     f.save(dst); print(dst, f['name'].getDebugName(1), f['name'].getDebugName(6))
 
 if __name__ == '__main__':

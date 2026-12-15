@@ -150,7 +150,7 @@ footer{{font-size:14px;color:var(--mute)}}
 </style></head><body>
 <header class="band"><div class="wrap hero">
 <div><h1>{N}</h1><p class="lede">{esc(C['lede'])}</p>
-<p class="lede" style="color:var(--mute);font-size:15px">Stand-in for {C['repl']} · base {B} · SIL Open Font License 1.1 · version 1.000</p></div>
+<p class="lede" style="color:var(--mute);font-size:15px">Stand-in for {C['repl']} · base {B} · SIL Open Font License 1.1 · version {'1.001' if fam == 'ti' else '1.000'}</p></div>
 <p class="big" aria-label="{N} sample">Aa<span class="sc">Rr</span><small>Small capitals 1984</small></p>
 </div></header>
 <nav class="scroll" aria-label="Sections"><a href="#compare">Compare</a><a href="#improved">What improved</a><a href="#styles">Styles</a><a href="#sizes">Sizes</a><a href="#glyphs">Characters</a><a href="#notes">Compatibility and rough edges</a></nav>
@@ -176,7 +176,7 @@ footer{{font-size:14px;color:var(--mute)}}
 <section class="band" id="notes"><div class="wrap"><h2>Compatibility and rough edges</h2>
 <p class="note" style="color:var(--ink)">Widths were checked by script for every glyph and style against {B}; the numbers above are the results. Vertical metrics are identical to {B}, so line spacing matches {C['repl']}.</p>
 <h3>Rough edges</h3><ul class="rough">{rough_html}</ul>
-<footer><p>Fonts, docs and build scripts are in the impossible-fonts/{'titanium' if fam=='ti' else 'germanium'} folder, with the zip {N}-1.000.zip. {N} is based on {B}, licensed under the SIL Open Font License 1.1. Modifications © 2026 Rizonetech / Impossible OS.</p></footer>
+<footer><p>Fonts, docs and build scripts are in the impossible-fonts/{'titanium' if fam=='ti' else 'germanium'} folder. {N} is based on {B}, licensed under the SIL Open Font License 1.1. Modifications © 2026 Rizonetech / Impossible OS.</p></footer>
 </div></section>
 <script>
 {{

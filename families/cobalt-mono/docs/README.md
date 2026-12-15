@@ -1,4 +1,6 @@
-# Cobalt Mono 1.000
+# Cobalt Mono 1.001
+
+Version 1.001 removes replacement font names from the name table. The drawings, advances and layout tables match version 1.000.
 
 Cobalt Mono is the Impossible OS monospaced font. It stands in for **Courier New**, and every
 character it shares with Courier New has exactly the same width, so documents, forms and code
@@ -19,7 +21,7 @@ characters Cousine was missing.
 | Base | Cousine 1.241 (Steve Matteson, Monotype), from the Google Fonts repository `ofl/cousine` |
 | Base licence | SIL OFL 1.1, "Copyright 2026 The Cousine Project Authors". Cousine has no Reserved Font Name. |
 | This font | A Modified Version under the same OFL 1.1. Copyright line kept, "Modifications (c) 2026 Rizonetech / Impossible OS" added in the font and in `OFL.txt`. |
-| Name table | Family "Cobalt Mono", vendor `RZNT`, version 1.000. The name "Cousine" appears only in the designer, manufacturer and description credits, never as a family or file name. |
+| Name table | Family "Cobalt Mono", vendor `RZNT`, version 1.001. The name "Cousine" appears only in the designer, manufacturer and description credits, never as a family or file name. |
 
 ## What improved compared with Cousine
 
@@ -158,7 +160,7 @@ Cobalt Mono answers for Courier New only when Courier New itself is not installe
 
 See `../source/README.md`.
 
-## Collection review (15 December 2026)
+## Collection review (16 December 2026)
 
 Changed when the ten families were checked against each other:
 

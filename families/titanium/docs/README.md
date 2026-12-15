@@ -1,11 +1,13 @@
-# Titanium 1.000
+# Titanium 1.001
+
+Version 1.001 removes replacement font names from the name table. The drawings, advances and layout tables match version 1.000.
 
 Titanium is the Impossible OS serif for documents, books and reports. It stands in for
 **Times New Roman** on systems where Times New Roman is not installed: every character takes
 exactly the same width as in Times New Roman, so a document laid out in Times New Roman keeps
 its line breaks and page breaks.
 
-- Version: 1.000 (15 December 2026).
+- Version: 1.001 (16 December 2026).
 - Base: **Tinos** 1.340, from the official Google Fonts repository (github.com/google/fonts, `ofl/tinos`).
   Tinos is metric compatible with Times New Roman.
 - Licence: SIL Open Font License 1.1 (see `OFL.txt`). Tinos has no Reserved Font Name. The Tinos
@@ -165,7 +167,7 @@ python3 source/verify_metrics.py TINOS_DIR/Tinos-Regular.ttf OUT_DIR/ttf/Titaniu
 
 `glyphsheet.py` and `rtext.py` draw the glyph sheets and sample lines used for checking.
 
-## Collection review (15 December 2026)
+## Collection review (16 December 2026)
 
 Changed when the ten families were checked against each other:
 

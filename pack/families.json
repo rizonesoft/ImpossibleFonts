@@ -17,13 +17,20 @@
     },
     {
       "slug": "titanium",
+      "build": [
+        ["python3", "-I", "source/build_titanium.py", "base", "fonts"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/Titanium-Bold.ttf", "-o", "fonts/woff2/Titanium-Bold.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/Titanium-BoldItalic.ttf", "-o", "fonts/woff2/Titanium-BoldItalic.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/Titanium-Italic.ttf", "-o", "fonts/woff2/Titanium-Italic.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/Titanium-Regular.ttf", "-o", "fonts/woff2/Titanium-Regular.woff2"]
+      ],
       "protected": false,
       "name": "Titanium",
       "role": "document",
       "replaces": "Times New Roman, Times",
       "base": "Tinos",
       "widths": "Width match",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -31,13 +38,20 @@
     },
     {
       "slug": "cobalt-mono",
+      "build": [
+        ["python3", "-I", "source/tools/build_cobalt.py", "base", "fonts/ttf", "build/report.json"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/CobaltMono-Bold.ttf", "-o", "fonts/woff2/CobaltMono-Bold.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/CobaltMono-BoldItalic.ttf", "-o", "fonts/woff2/CobaltMono-BoldItalic.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/CobaltMono-Italic.ttf", "-o", "fonts/woff2/CobaltMono-Italic.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/CobaltMono-Regular.ttf", "-o", "fonts/woff2/CobaltMono-Regular.woff2"]
+      ],
       "protected": false,
       "name": "Cobalt Mono",
       "role": "document",
       "replaces": "Courier New, Courier",
       "base": "Cousine",
       "widths": "Width match",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -45,6 +59,21 @@
     },
     {
       "slug": "tellurium-mono",
+      "build": [
+        ["python3", "-I", "source/tools/build_tellurium.py", "base", "fonts", "build/report.json"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/TelluriumMono-Bold.ttf", "-o", "fonts/woff2/TelluriumMono-Bold.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/TelluriumMono-BoldItalic.ttf", "-o", "fonts/woff2/TelluriumMono-BoldItalic.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/TelluriumMono-ExtraLight.ttf", "-o", "fonts/woff2/TelluriumMono-ExtraLight.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/TelluriumMono-ExtraLightItalic.ttf", "-o", "fonts/woff2/TelluriumMono-ExtraLightItalic.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/TelluriumMono-Italic.ttf", "-o", "fonts/woff2/TelluriumMono-Italic.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/TelluriumMono-Light.ttf", "-o", "fonts/woff2/TelluriumMono-Light.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/TelluriumMono-LightItalic.ttf", "-o", "fonts/woff2/TelluriumMono-LightItalic.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/TelluriumMono-Regular.ttf", "-o", "fonts/woff2/TelluriumMono-Regular.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/TelluriumMono-SemiBold.ttf", "-o", "fonts/woff2/TelluriumMono-SemiBold.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/TelluriumMono-SemiBoldItalic.ttf", "-o", "fonts/woff2/TelluriumMono-SemiBoldItalic.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/variable/TelluriumMono-Italic[wght].ttf", "-o", "fonts/woff2/TelluriumMono-VariableItalic.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/variable/TelluriumMono[wght].ttf", "-o", "fonts/woff2/TelluriumMono-Variable.woff2"]
+      ],
       "protected": true,
       "name": "Tellurium Mono",
       "role": "mono",
@@ -59,6 +88,21 @@
     },
     {
       "slug": "carbon",
+      "build": [
+        ["python3", "-I", "source/build_carbon.py", "base", "."],
+        ["python3", "-I", "source/finish_new.py", "base/Carlito-Regular.ttf", "fonts/ttf/Carbon-Regular.ttf"],
+        ["python3", "-I", "source/add_stat.py", "fonts/ttf/Carbon-Regular.ttf"],
+        ["python3", "-I", "source/finish_new.py", "base/Carlito-Bold.ttf", "fonts/ttf/Carbon-Bold.ttf"],
+        ["python3", "-I", "source/add_stat.py", "fonts/ttf/Carbon-Bold.ttf"],
+        ["python3", "-I", "source/finish_new.py", "base/Carlito-Italic.ttf", "fonts/ttf/Carbon-Italic.ttf"],
+        ["python3", "-I", "source/add_stat.py", "fonts/ttf/Carbon-Italic.ttf"],
+        ["python3", "-I", "source/finish_new.py", "base/Carlito-BoldItalic.ttf", "fonts/ttf/Carbon-BoldItalic.ttf"],
+        ["python3", "-I", "source/add_stat.py", "fonts/ttf/Carbon-BoldItalic.ttf"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/Carbon-Bold.ttf", "-o", "fonts/woff2/Carbon-Bold.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/Carbon-BoldItalic.ttf", "-o", "fonts/woff2/Carbon-BoldItalic.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/Carbon-Italic.ttf", "-o", "fonts/woff2/Carbon-Italic.woff2"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/Carbon-Regular.ttf", "-o", "fonts/woff2/Carbon-Regular.woff2"]
+      ],
       "protected": false,
       "name": "Carbon",
       "role": "document",
@@ -247,13 +291,17 @@
     },
     {
       "slug": "iodine",
+      "build": [
+        ["python3", "-I", "source/build_iodine.py", "source/data/auto_map.json", "fonts/ttf/Iodine-Regular.ttf", "base", "docs/iodine-map.json"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/Iodine-Regular.ttf", "-o", "fonts/woff2/Iodine-Regular.woff2"]
+      ],
       "protected": true,
       "name": "Iodine",
       "role": "icons",
       "replaces": "Segoe Fluent Icons, Segoe MDL2 Assets",
       "base": "Fluent UI System Icons",
-      "widths": "Same 2048 unit icon box and line metrics",
-      "version": "1.000",
+      "widths": "One em per icon with ink inside the cell",
+      "version": "1.001",
       "licence": "MIT",
       "licence_files": [
         "LICENSE.txt"
@@ -261,6 +309,10 @@
     },
     {
       "slug": "neon",
+      "build": [
+        ["python3", "-I", "source/build_neon.py", "base/Noto-COLRv1.ttf", "base/NotoColorEmoji.ttf", "base/NotoEmoji[wght].ttf", "build", "fonts"],
+        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/Neon-Regular.ttf", "-o", "fonts/woff2/Neon-Regular.woff2"]
+      ],
       "protected": true,
       "name": "Neon",
       "role": "emoji",
@@ -275,6 +327,17 @@
     },
     {
       "slug": "neodymium",
+      "build": [
+        ["python3", "-I", "source/build_neodymium.py", "otc", "base/NotoSansCJK-Light.ttc", "fonts/otc/Neodymium-Light.ttc"],
+        ["python3", "-I", "source/build_neodymium.py", "otc", "base/NotoSansCJK-Regular.ttc", "fonts/otc/Neodymium-Regular.ttc"],
+        ["python3", "-I", "source/build_neodymium.py", "otc", "base/NotoSansCJK-Bold.ttc", "fonts/otc/Neodymium-Bold.ttc"],
+        ["python3", "-I", "source/build_neodymium.py", "otc", "base/NotoSansCJK-VF.otf.ttc", "fonts/variable/Neodymium-VF.ttc"],
+        ["python3", "-I", "source/build_neodymium.py", "otf", "base/NotoSansJP-VF.otf", "fonts/woff2/NeodymiumJP-VF.woff2", "JP"],
+        ["python3", "-I", "source/build_neodymium.py", "otf", "base/NotoSansKR-VF.otf", "fonts/woff2/NeodymiumKR-VF.woff2", "KR"],
+        ["python3", "-I", "source/build_neodymium.py", "otf", "base/NotoSansSC-VF.otf", "fonts/woff2/NeodymiumSC-VF.woff2", "SC"],
+        ["python3", "-I", "source/build_neodymium.py", "otf", "base/NotoSansTC-VF.otf", "fonts/woff2/NeodymiumTC-VF.woff2", "TC"],
+        ["python3", "-I", "source/build_neodymium.py", "otf", "base/NotoSansHK-VF.otf", "fonts/woff2/NeodymiumHK-VF.woff2", "HK"]
+      ],
       "protected": true,
       "name": "Neodymium",
       "role": "cjk",

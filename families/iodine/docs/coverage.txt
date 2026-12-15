@@ -1,4 +1,4 @@
-Iodine 1.000 coverage of the documented Segoe icon code points (Microsoft Learn lists).
+Iodine 1.001 coverage of the documented Segoe icon code points (Microsoft Learn lists).
 
 Documented slots (Fluent and MDL2 lists combined): 1578
 Filled in Iodine: 1017 (64%)
