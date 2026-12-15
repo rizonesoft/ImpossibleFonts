@@ -1,6 +1,7 @@
 """The pack's rules, on real families in a scratch copy."""
 import fcntl
 import signal
+import subprocess
 import threading
 import json
 import os
@@ -42,40 +43,77 @@ class Pack(unittest.TestCase):
                        for code in ("Latn", "default")]
         self.policy.write_text(json.dumps(self.routes))
 
-    def timeout(self, signum, frame):
-        self.fail("fallback.json refusal timed out")
-
     def test_policy_refusals(self):
-        self.run_pack("build")
-        before = pack.listing(self.root / "system")
-        good = self.policy.read_bytes()
-        for raw in (None, b"\xff", b"{", b'{"a":1,"a":2}', b"{}", b"[null]", b"[]",
-                    good.replace(b'"Latn"', b'[]'), good.replace(b'null', b'{}'),
-                    good.replace(b'"Neon"', b'1'), good.replace(b'Neon', b'Missing'),
-                    good.replace(b'Molybdenum', b'Sulfur Symbol'), good.replace(b'Latn', b'default'),
-                    good.replace(b'"Neon", "Sulfur Symbol"', b'"Sulfur Symbol", "Neon"'),
-                    "link", "hard", "fifo"):
-            with self.subTest(raw=raw):
-                self.policy.unlink()
-                if raw == "link":
-                    self.policy.symlink_to(self.registry)
-                elif raw == "hard":
-                    os.link(self.registry, self.policy)
-                elif raw == "fifo":
-                    os.mkfifo(self.policy)
-                elif raw is not None:
-                    self.policy.write_bytes(raw)
-                previous = signal.signal(signal.SIGALRM, self.timeout)
+        # Run the shipped entry point with its real defaults in a private pack.
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / "tools").mkdir()
+            shutil.copyfile(ROOT / "tools/pack.py", root / "tools/pack.py")
+            shutil.copytree(ROOT / "pack", root / "pack")
+            shutil.copytree(ROOT / "substitution", root / "substitution")
+            for family in pack.catalogue(ROOT):
+                home = ROOT / "families" / family["slug"]
+                files = [home / path for path in family["licence_files"]]
+                files.extend(f for pattern in pack.INSTALLED for f in home.glob(pattern))
+                for source in files:
+                    target = root / source.relative_to(ROOT)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(source, target)
+            source = Path("families/bismuth/source/cp437.py")
+            (root / source.parent).mkdir()
+            shutil.copyfile(ROOT / source, root / source)
+            self.check_cli_policy(root)
+
+    def check_cli_policy(self, root):
+        def cli(command, expected):
+            with subprocess.Popen([sys.executable, "tools/pack.py", command], cwd=root,
+                                  start_new_session=True, stderr=subprocess.PIPE, text=True) as child:
                 try:
-                    signal.alarm(5)
-                    self.refused("fallback.json")
-                finally:
-                    signal.alarm(0)
-                    signal.signal(signal.SIGALRM, previous)
-                self.assertEqual(pack.listing(self.root / "system"), before)
-                self.policy.unlink(missing_ok=True)
-                self.policy.write_bytes(good)
-                self.run_pack("check")
+                    _, error = child.communicate(timeout=45)
+                except BaseException:
+                    try:
+                        os.killpg(child.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    child.communicate()
+                    raise
+                self.assertEqual(child.returncode, expected, error)
+                return error
+
+        cli("build", 0)
+        before = pack.listing(root / "system")
+        policy = root / "pack/fallback.json"
+        good = policy.read_bytes()
+        ordinary = "missing or not an ordinary file"
+        cases = [(None, ordinary), (b"\xff", "decode"), (b"{", "Expecting property name"),
+                 (b'{"a":1,"a":2}', "duplicate key"), (b"{}", "expected a list"),
+                 (b"[null]", "invalid route"), (b"[]", "missing routes"),
+                 (good.replace(b'"Latn"', b'[]'), "unexpected route"),
+                 (good.replace(b'null', b'{}'), "unexpected route"),
+                 (good.replace(b'"Neon"', b'1'), "invalid families"),
+                 (good.replace(b'Neon', b'Missing'), "uninstalled family"),
+                 (good.replace(b'Molybdenum', b'Sulfur Symbol'), "duplicate"),
+                 (good.replace(b'Latn', b'default'), "duplicate"),
+                 (good.replace(b'"Neon", "Manganese Math"', b'"Manganese Math", "Neon"'), "symbol order"),
+                 ("link", ordinary), ("hard", "hard link"), ("fifo", ordinary)]
+        for index, (raw, reason) in enumerate(cases):
+            with self.subTest(case=index, reason=reason):
+                policy.unlink(missing_ok=True)
+                if raw == "link":
+                    policy.symlink_to(root / "pack/families.json")
+                elif raw == "hard":
+                    os.link(root / "pack/families.json", policy)
+                elif raw == "fifo":
+                    os.mkfifo(policy)
+                elif raw is not None:
+                    policy.write_bytes(raw)
+                error = cli("build", 1)
+                self.assertIn("pack: fallback.json", error)
+                self.assertIn(reason, error)
+                self.assertEqual(pack.listing(root / "system"), before)
+                policy.unlink(missing_ok=True)
+                policy.write_bytes(good)
+                cli("check", 0)
 
     def test_reorder_and_restore(self):
         self.run_pack("build")
