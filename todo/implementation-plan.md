@@ -15,7 +15,7 @@ Sections: 16 | Checklist items: 92
 | [x]    | D01 T01 §1 | Rebuild command and pinned bases                          | none                 | 8     |
 | [ ]    | D01 T01 §2 | First release taken by Impossible OS                      | impossible-os-import | 5     |
 | [x]    | D01 T01 §3 | Registry facts in the manifest                            | none                 | 6     |
-| [ ]    | D01 T01 §4 | Links between the four sites                              | none                 | 5     |
+| [ ]    | D01 T01 §4 | Links between the four sites                              | impossible-os-links  | 5     |
 | [ ]    | D01 T01 §5 | Coverage and fallback order in the manifest               | none                 | 6     |
 | [ ]    | D01 T02 §1 | Families that need no measurements                        | none                 | 5     |
 | [ ]    | D01 T02 §2 | Private measurements of the replaced fonts                | windows-host         | 5     |

@@ -152,7 +152,7 @@ Each file gets a unique registry value. Each face gets an independently unique v
 `https://fonts.impossibleos.co/` is live since 2026-12-15. What remains is the links from the three sibling sites, asked for by message the same day.
 
 **Phase:** 1
-**Needs:** none
+**Needs:** impossible-os-links
 **Surface:** no
 
 **Threat model:** CPython 3.13 and 3.14 on Linux and WSL. The checker reads public GitHub HTTPS responses as untrusted data without executing templates, checking out files, writing state or following arbitrary page links. Concurrent readers are independent. Local paths, links and special files are never opened from responses.
@@ -160,6 +160,8 @@ Each file gets a unique registry value. Each face gets an independently unique v
 **Corrected 2026-12-15:** Read each sibling at a single resolved main commit. Check its GitHub-rendered README and home source for a clickable HTTPS link to the Fonts root. The OS uses `gh-pages/index.html` with `project.json` substitutions, SDK uses `site/home.html` and Brand redirects from `site/index.html` to `site/icons.html`. Verify the redirect before checking its target. Bound requests by time and size, report each missing link by repository and path with exit 1, distinguish unreadable sources with exit 2 and return 0 only for all six links. Test removal in copies, a text-only mention, read failure and retry in `tests/test_links.py`.
 
 The OS owns its missing links under D00 T10 section 34 of its own plan. The first request was 1797363053056270-adde98 on 2026-12-15 at 19:30:53 UTC. Follow up only if still missing after 2026-12-22 at 19:30:53 UTC. Keep the live checkpoint open until the links are present.
+
+**Parked 2026-12-15 (owner):** The checker is built and only the OS links are missing, so the section waits on `impossible-os-links` and holds up no other section. The need is met by itself once `python3 tools/links.py` exits 0. Then close the remaining items and review the section.
 
 **Corrected 2026-12-15:** Accept an active HTML anchor with text or image and only `https://fonts.impossibleos.co` with optional trailing slash, ignoring scheme and host case. Exclude comments, hidden and inert subtrees. A GitHub repository link alone does not count. The OS plan names repository links in its README, so explicitly request the Fonts site alongside any repository link if still missing at follow-up.
 

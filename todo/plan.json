@@ -18,13 +18,18 @@
     "owner-decision",
     "third-party",
     "operator",
-    "impossible-os-import"
+    "impossible-os-import",
+    "impossible-os-links"
   ],
   "probes": {
     "impossible-os-import": [
       "python3",
       "tools/os_sync.py",
       "imported"
+    ],
+    "impossible-os-links": [
+      "python3",
+      "tools/links.py"
     ],
     "windows-host": [
       "python3",
