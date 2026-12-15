@@ -3,6 +3,7 @@ usage: python3 -I verify.py BASE.ttf NEW.ttf [REPORT.txt]
 Checks that every base glyph keeps its advance width and outline/hinting bytes, that
 vertical metrics and cmap mappings are unchanged, and compares harfbuzz layout on a corpus."""
 import sys, itertools, unicodedata
+from pathlib import Path
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
@@ -11,7 +12,7 @@ rep = open(sys.argv[3], "w") if len(sys.argv) > 3 else sys.stdout
 def P(*a): print(*a, file=rep)
 B, N = TTFont(base_p), TTFont(new_p)
 ok = True
-P(f"base {base_p}\nnew  {new_p}")
+P(f"base {Path(base_p).name}\nnew  {Path(new_p).name}")
 # 1. glyphs
 bo = B.getGlyphOrder(); no = N.getGlyphOrder()
 same_order = no[:len(bo)] == bo

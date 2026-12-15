@@ -75,6 +75,21 @@ class Rebuild(unittest.TestCase):
                 self.assertEqual(rb.main(["second"]), 1)
             self.assertRegex(errors.getvalue(), cause)
 
+    def test_bad_recipe_names_family(self):
+        folder = self.root / "pack"
+        folder.mkdir()
+        for fields, cause in [
+            ('"build":[],"build":[],"slug":"iodine"', "iodine: duplicate build"),
+            ('"slug":"iodine","extra":{"id":1,"id":2}', "iodine: duplicate id"),
+            ('"slug":"iodine","slug":"other"', "iodine.*other.*duplicate slug"),
+            ('"build":[]', "families.*0.*slug"),
+            ('"slug":42', "families.*0.*slug"),
+        ]:
+            (folder / "families.json").write_text('{"families":[{' + fields + '}]}')
+            with self.subTest(fields=fields), patch.object(rb, "ROOT", self.root), redirect_stderr(io.StringIO()) as errors:
+                self.assertEqual(rb.main(["iodine"]), 1)
+                self.assertRegex(errors.getvalue(), cause)
+
     def test_open_recipes(self):
         recipes, _ = rb.catalogue(ROOT)
         for slug in "iodine neon neodymium cobalt-mono tellurium-mono carbon titanium".split():
@@ -82,8 +97,11 @@ class Rebuild(unittest.TestCase):
                 self.assertTrue(recipes[slug])
                 source = ROOT / "families" / slug / "source"
                 self.assertIn("python tools/rebuild.py " + slug, (source / "README.md").read_text())
-                for script in source.rglob("*.py"):
-                    self.assertNotRegex(script.read_text(), r"/home/user|/mnt/project-files|/tmp")
+                for path in source.parent.rglob("*"):
+                    if path.is_file():
+                        data = path.read_bytes()
+                        for prefix in (b"/home/user", b"/mnt/project-files", b"/tmp"):
+                            self.assertFalse(prefix in data, f"{path}: fixed path {prefix!r}")
 
     def test_iodine_cells(self):
         with TTFont(ROOT / "system/Iodine-Regular.ttf") as font:

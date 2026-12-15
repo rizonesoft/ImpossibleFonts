@@ -100,23 +100,50 @@ def validate(item):
 
 
 def catalogue(root):
-    # Preserve duplicate fields until we know which family owns each record.
-    class Pairs(list):
-        pass
+    # Delay duplicate checks until the owning family is known, even when
+    # the slug follows the bad field or the duplicate is in a nested record.
+    def decode(value, context):
+        if isinstance(value, tuple):
+            try:
+                fields = unique(value)
+            except ValueError as error:
+                raise ValueError(f"{context}: {error}") from error
+            return {key: decode(item, context) for key, item in fields.items()}
+        if isinstance(value, list):
+            return [decode(item, context) for item in value]
+        return value
 
-    def read(name, hook=unique):
+    def read(name):
         path = child(root, "pack/" + name)
         try:
-            return json.loads(path.read_text(encoding="utf8"), object_pairs_hook=hook)
+            raw = json.loads(path.read_text(encoding="utf8"), object_pairs_hook=tuple)
+            if not isinstance(raw, tuple):
+                raise ValueError("expected a catalogue object")
+            return unique(raw)
         except ValueError as e:
             raise ValueError(f"{path}: {e}") from e
 
-    families = read("families.json")["families"]
-    recipes = unique((f["slug"], f.get("build")) for f in families)
-    raw = read("bases.json", Pairs)
-    if not isinstance(raw, Pairs):
-        raise ValueError(f"pack/bases.json: expected records for {sorted(recipes)}")
-    bases = unique(raw)
+    metadata = read("families.json")
+    families = metadata.pop("families", None)
+    if not isinstance(families, list):
+        raise ValueError("pack/families.json: expected a families list")
+    for value in metadata.values():
+        decode(value, "pack/families.json")
+    recipes = {}
+    for i, fields in enumerate(families):
+        where = f"pack/families.json: families[{i}]"
+        if not isinstance(fields, tuple):
+            raise ValueError(f"{where}: expected family record with slug")
+        slugs = [v for k, v in fields if k == "slug"]
+        if len(slugs) > 1:
+            raise ValueError(f"{where}: {slugs!r}: duplicate slug")
+        if not slugs or not isinstance(slugs[0], str) or not re.fullmatch("[a-z0-9-]+", slugs[0]):
+            raise ValueError(f"{where}: invalid slug {slugs!r}")
+        slug = slugs[0]
+        if slug in recipes:
+            raise ValueError(f"{where}: duplicate {slug}")
+        recipes[slug] = decode(fields, slug).get("build")
+    bases = {slug: decode(items, slug) for slug, items in read("bases.json").items()}
     if recipes.keys() != bases.keys():
         missing = sorted(recipes.keys() - bases.keys())
         extra = sorted(bases.keys() - recipes.keys())
@@ -124,15 +151,13 @@ def catalogue(root):
     for slug, items in bases.items():
         if (
             not re.fullmatch("[a-z0-9-]+", slug)
-            or type(items) is not list
+            or not isinstance(items, list)
             or (not items) != (slug == "molybdenum")
         ):
             raise ValueError(f"{slug}: invalid base list")
         try:
-            for i, item in enumerate(items):
-                if isinstance(item, Pairs):
-                    items[i] = unique(item)
-                validate(items[i])
+            for item in items:
+                validate(item)
             unique((i["name"], i) for i in items)
         except ValueError as error:
             raise ValueError(f"{slug}: {error}") from error

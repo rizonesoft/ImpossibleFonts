@@ -1,5 +1,5 @@
-base /home/user/dl/carlito/Carlito-Bold.ttf
-new  carbon/fonts/ttf/Carbon-Bold.ttf
+base Carlito-Bold.ttf
+new  Carbon-Bold.ttf
 glyph order: base glyphs keep their ids: True (2783 base, 26 added)
 advance widths/lsb changed: 0 []
 outlines/hinting bytes changed: 0 []

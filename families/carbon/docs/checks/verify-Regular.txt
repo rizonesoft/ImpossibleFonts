@@ -1,5 +1,5 @@
-base /home/user/dl/carlito/Carlito-Regular.ttf
-new  carbon/fonts/ttf/Carbon-Regular.ttf
+base Carlito-Regular.ttf
+new  Carbon-Regular.ttf
 glyph order: base glyphs keep their ids: True (2783 base, 26 added)
 advance widths/lsb changed: 0 []
 outlines/hinting bytes changed: 0 []

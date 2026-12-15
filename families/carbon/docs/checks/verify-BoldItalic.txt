@@ -1,5 +1,5 @@
-base /home/user/dl/carlito/Carlito-BoldItalic.ttf
-new  carbon/fonts/ttf/Carbon-BoldItalic.ttf
+base Carlito-BoldItalic.ttf
+new  Carbon-BoldItalic.ttf
 glyph order: base glyphs keep their ids: True (2782 base, 26 added)
 advance widths/lsb changed: 0 []
 outlines/hinting bytes changed: 0 []
