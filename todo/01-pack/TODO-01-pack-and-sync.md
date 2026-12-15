@@ -182,22 +182,29 @@ The OS owns its missing links under D00 T10 section 34 of its own plan. The firs
 
 ## 5. Coverage and fallback order in the manifest
 
+> **Started:** 2026-12-15T21:38:52Z
+
 The OS chooses a font for a character the first one lacks. It can only do that well if the pack says what each family covers.
 
 **Phase:** 1
 **Needs:** none
 **Surface:** no
 
+**Threat model:** CPython 3.13 and 3.14 on Linux and WSL with pinned dependencies. One source writer, concurrent builders serialized for publication by the existing pack lock. Trusted checkout, directories and reviewed local fonts. Reject linked or special fallback files and malformed policy data. No network input, hostile local writers or changes outside the pack.
+
+**Corrected 2026-12-15:** The original checklist left bitmap coverage, script selection and publication unspecified. Keep schema 1 additive. Pin Unicode categories and shaping in `tools/requirements.txt` to the build versions. Use fontTools block and script data. Treat a script with a mapped letter as a candidate even when only partially covered. Exclude Common, Inherited and Unknown from word testing. Distinguish partial coverage from language support.
+
 **Build order:**
 
-1. Write the coverage. Done when: each face has its ranges.
-2. Write the order. Done when: the sample words resolve.
+1. Derive coverage in `tools/pack.py`. Done when: each face has block counts and code page data.
+2. Publish `pack/fallback.json` in the manifest. Done when: every script sample resolves through the installed order.
 
-- [ ] Write the Unicode blocks each face supports in `tools/pack.py`, from its character map. Done when: a block is listed only when the font has at least half of its assigned letters, and the count is beside it. Cheaper substitute: copying the bits of the OS/2 table.
-- [ ] Write the code pages each face supports, for programs that ask by character set. Done when: each equals the font's own OS/2 bits, or the difference is listed in `docs/manifest.md`. Cheaper substitute: leaving them out.
-- [ ] Write `pack/fallback.json`: for each script the families in order, with Neodymium ordered by language, Neon for emoji and the symbol fonts last. Done when: every family it names is installed. Cheaper substitute: one list for all.
-- [ ] Resolve a sample word in each script the pack covers in `tests/test_fallback.py`. Done when: each word is drawn by one named family with no missing character. Cheaper substitute: Latin only.
-- [ ] List the scripts no family covers in `docs/manifest.md`. Done when: Arabic, Hebrew, Thai and the Indic scripts each have a family or the word none. Cheaper substitute: silence.
+- [ ] Compute block records in `tools/pack.py` from distinct mapped letters (Unicode category L) in the best cmap or Bismuth FNT byte range with the graphic mapping from `families/bismuth/source/cp437.py`. Done when: blocks with nonzero letter totals and at least half mapped carry their names, mapped and assigned counts. Cheaper substitute: OS/2 block flags.
+- [ ] Export the OS/2 code page bit indices in `tools/pack.py`. Done when: both words round-trip for every outline face and FNT's OEM 437 exception is documented and tested. Cheaper substitute: guessing from script names.
+- [ ] Publish `pack/fallback.json` through `tools/pack.py` per the font system design step 5. Done when: each script has an ordered list starting with Selenium UI, then script choices, Neon and finally symbol families, with separate Neodymium orders for all five default locales and a default route for unknown scripts. Cheaper substitute: one global order.
+- [ ] Validate policy before publication in `tools/pack.py`. Done when: invalid UTF-8, malformed JSON, duplicate keys or families, missing routes, bad order and absent families produce exit 1 naming the policy and reason, leave the installed pack intact and permit corrected retry in `tests/test_pack.py`. Cheaper substitute: trusting the JSON.
+- [ ] Verify coverage and resolution in `tests/test_fallback.py` against the installed faces. Done when: independent counts, exact half and below, zero letters, both OS/2 words, bitmap resources, every script sample shaped with HarfBuzz in one ordered face without glyph zero, all five CJK preferences, emoji, symbols and final missing character are checked. Cheaper substitute: Latin cmap lookup alone.
+- [ ] Document the schema and unavailable scripts in `docs/manifest.md` from the installed inventory. Done when: every new field is described and Arabic, Hebrew, Thai and Indic scripts have named families or none. Cheaper substitute: omitting gaps.
 - [ ] Commit: `pack: what every family covers, and what comes next`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exits 0, and the new test fails when its production change is reverted.
