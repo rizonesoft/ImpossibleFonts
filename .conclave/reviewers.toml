@@ -17,6 +17,10 @@
 
 schema_version = 1
 
+# The Codex runner (scripts/codex-runner.sh) builds here and Astra reviews it,
+# as docs/codex-runner-prompt.md requires: the one same-family exception.
+same_family = ["codex"]
+
 # GPT-6.3 Astra through the Codex CLI, read-only sandbox. `effort` is optional
 # here and on every schedule step: with a schedule the step decides, and a
 # step without one leaves the choice to the Codex CLI's own configuration.
@@ -25,13 +29,13 @@ cli = "codex"
 model = "gpt-6.3-astra"
 effort = "medium"
 
-# Claude and Antigravity write. Codex (Astra) only reviews. To run a campaign
-# on Codex reviewed by Codex, put `same_family = ["codex"]` at the top of this
-# file (before the first table) and add `codex = ["astra"]` here; Codex is the
-# only writer the pin lets its own family review.
+# Claude, Antigravity and the Codex runner write; Astra reviews all three.
+# The `codex` route needs `same_family = ["codex"]` above; Codex is the only
+# writer the pin lets its own family review.
 [routes]
 claude = ["astra"]
 agy = ["astra"]
+codex = ["astra"]
 
 # The review schedule: three passes per section. Decision 2026-11-11: new
 # installs start on three-pass, the shape the projects built on this SDK run.
