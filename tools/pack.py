@@ -10,6 +10,9 @@ fonts only, because the variable ones share family names with them and only one 
 Needs fontTools (tools/requirements.txt).
 """
 import argparse
+from collections import Counter
+from functools import cache
+import runpy
 import fcntl
 import hashlib
 import json
@@ -20,6 +23,8 @@ import struct
 import sys
 from pathlib import Path
 
+import unicodedata2 as ucd
+from fontTools import unicodedata as unicode_data
 from fontTools.ttLib import TTCollection, TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,10 +53,46 @@ def plain(path):
     return path
 
 
+@cache
+def assigned_letters():
+    return Counter(unicode_data.block(chr(cp)) for cp in range(0x110000)
+                   if ucd.category(chr(cp)).startswith("L"))
+
+
+@cache
+def letter(cp):
+    char = chr(cp)
+    if ucd.category(char).startswith("L"):
+        return unicode_data.block(char), unicode_data.script(char)
+
+
+def coverage(points, encoding, bits=0):
+    counts, scripts = Counter(), set()
+    for cp in points:
+        if pair := letter(cp):
+            block, script = pair
+            counts[block] += 1
+            scripts.add(script)
+    totals = assigned_letters()
+    return {"encoding": encoding, "code_page_bits": [i for i in range(64) if bits & (1 << i)],
+            "scripts": sorted(scripts - {"Zyyy", "Zinh", "Zzzz"}),
+            "blocks": [{"name": name, "mapped": n, "assigned": totals[name]}
+                       for name, n in sorted(counts.items()) if 2 * n >= totals[name]]}
+
+
+@cache
+def graphic_map():
+    return runpy.run_path(str(ROOT / "families/bismuth/source/cp437.py"))["CP437"]
+
+
 def face(font):
     if "hhea" not in font or "head" not in font or not 16 <= font["head"].unitsPerEm <= 16384:
         raise PackError("missing or invalid line metrics")
     name, os2 = font["name"], font["OS/2"]
+    cmap = font.getBestCmap()
+    if not cmap and not font["cmap"].getcmap(3, 0):
+        raise PackError("no Unicode or Windows symbol cmap")
+    bits = os2.ulCodePageRange1 | (os2.ulCodePageRange2 << 32) if os2.version >= 1 else 0
     hhea = font["hhea"]
     suffix = "OpenType" if font.sfntVersion == "OTTO" else "TrueType"
 
@@ -61,7 +102,8 @@ def face(font):
             "registry_name": f"{text(4)} ({suffix})", "units_per_em": font["head"].unitsPerEm,
             "ascent": hhea.ascent, "descent": hhea.descent, "line_gap": hhea.lineGap,
             "weight": os2.usWeightClass, "width": os2.usWidthClass, "italic": bool(os2.fsSelection & 1),
-            "characters": len(font.getBestCmap() or {}), "embedding": os2.fsType}
+            **coverage(cmap or {}, "unicode" if cmap else "symbol", bits),
+            "characters": len(cmap or {}), "embedding": os2.fsType}
 
 
 def bitmap_faces(path):
@@ -92,7 +134,10 @@ def bitmap_faces(path):
                 family = record[name:record.index(b"\0", name)].decode("ascii")
                 if not width or not height or not 0 < ascent <= height:
                     raise PackError(f"{path.name}: invalid bitmap metrics")
-                found.append({"family": family, "style": "Regular", "weight": weight, "charset": charset, "cell": [width, height],
+                first, last = record[95:97]
+                if first > last:
+                    raise PackError(f"{path.name}: invalid FNT character range")
+                found.append({**coverage(graphic_map()[first:last + 1], "cp437"), "family": family, "style": "Regular", "weight": weight, "charset": charset, "cell": [width, height],
                               "registry_name": f"{family} {width}x{height} (Raster)", "units_per_em": height,
                               "ascent": ascent, "descent": ascent - height, "line_gap": gap})
             at += 8 + 12 * count
@@ -147,6 +192,64 @@ def substitutes(root):
             raise PackError(f"{REGISTRY} line {number} replaces {pair[1]} a second time")
         found[pair[1]] = pair[2]
     return found
+
+
+CJK = {"Bopo", "Hang", "Hani", "Hira", "Kana"}
+
+
+def fallback(root, fonts, families):
+    def unique(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise PackError("fallback.json: duplicate key")
+        return obj
+
+    path = plain(root / "pack/fallback.json")
+    if path.stat().st_nlink != 1:
+        raise PackError("fallback.json: hard link")
+    try:
+        routes = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+    except (ValueError, RecursionError) as error:
+        raise PackError(f"fallback.json: {error}") from None
+    if not isinstance(routes, list):
+        raise PackError("fallback.json: expected a list")
+    installed = {}
+    symbols = set()
+    roles = {family["slug"]: family["role"] for family in families}
+    for font in fonts:
+        for item in font["faces"]:
+            name = item["family"]
+            installed.setdefault(name, set()).update(item["scripts"])
+            if roles[font["slug"]] in ("symbols", "window-symbols"):
+                symbols.add(name)
+    scripts = set().union(*installed.values())
+    needed = {(script, None) for script in scripts | {"default"}}
+    cjk = DEFAULTS["cjk"]
+    needed.update((script, locale) for script in scripts & CJK for locale in cjk)
+    for route in routes:
+        if not isinstance(route, dict) or set(route) != {"script", "locale", "families"}:
+            raise PackError("fallback.json: invalid route")
+        script, locale, order = route["script"], route["locale"], route["families"]
+        if not isinstance(script, str) or (locale is not None and not isinstance(locale, str)) or (script, locale) not in needed:
+            raise PackError(f"fallback.json: duplicate or unexpected route {script}/{locale}")
+        needed.remove((script, locale))
+        if not isinstance(order, list) or not all(isinstance(name, str) for name in order):
+            raise PackError(f"fallback.json: invalid families for {script}")
+        if len(set(order)) != len(order) or not set(order) <= installed.keys():
+            raise PackError(f"fallback.json: duplicate or uninstalled family for {script}: {order}")
+        boundary = len(order) - len(symbols) - 1
+        if (boundary < 1 or order[0] != DEFAULTS["ui"] or order[boundary] != DEFAULTS["emoji"]
+                or set(order[boundary + 1:]) != symbols):
+            raise PackError(f"fallback.json: invalid UI, emoji or symbol order for {script}")
+        choices = order[1:boundary]
+        if script in CJK:
+            if set(choices) != set(cjk.values()) or (locale and choices[0] != cjk[locale]):
+                raise PackError(f"fallback.json: wrong CJK order for {script}/{locale}")
+        if script != "default" and not any(script in installed[name] for name in order[:boundary]):
+            raise PackError(f"fallback.json: no matching family for {script}")
+    if needed:
+        raise PackError(f"fallback.json: missing routes {sorted(needed, key=str)}")
+    return routes
 
 
 def plan(root):
@@ -208,7 +311,7 @@ def plan(root):
     if absent:
         raise PackError("no installed font has that name: " + "; ".join(absent))
     holds[REGISTRY] = plain(root / "substitution" / REGISTRY)
-    manifest = {"schema": 1, "destination": DESTINATION, "defaults": DEFAULTS, "families": families,
+    manifest = {"schema": 1, "fallback": fallback(root, fonts, families), "destination": DESTINATION, "defaults": DEFAULTS, "families": families,
                 "fonts": sorted(fonts, key=lambda font: font["file"]), "substitutes": dict(sorted(mapped.items()))}
     holds["manifest.json"] = (json.dumps(manifest, indent=1, ensure_ascii=False) + "\n").encode()
     return manifest, holds
@@ -246,6 +349,15 @@ def main(arguments=None, root=ROOT):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("build", "check"))
     command = parser.parse_args(arguments).command
+    if command == "check":
+        return process(root, command)
+    (root / "build").mkdir(exist_ok=True)
+    with open(root / "build/pack.lock", "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return process(root, command)
+
+
+def process(root, command):
     manifest, holds = plan(root)
     known = {font["file"]: font["sha256"] for font in manifest["fonts"]}
     new, old = {name: known.get(name) or digest(source) for name, source in holds.items()}, listing(root / "system")
@@ -253,10 +365,7 @@ def main(arguments=None, root=ROOT):
     if command == "check" and changed:
         raise PackError(f"system/ is not what its sources build ({len(changed)} files, first {changed[0]}): run python3 tools/pack.py build")
     if changed:
-        (root / "build").mkdir(exist_ok=True)
-        with open(root / "build/pack.lock", "w") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX)  # one build at a time: they share the work folder
-            replace(root, holds)
+        replace(root, holds)
     size = sum(font["bytes"] for font in manifest["fonts"])
     print(f"{len(manifest['families'])} families, {len(manifest['fonts'])} files, {sum(len(font['faces']) for font in manifest['fonts'])} faces, "
           f"{size / 1e6:.1f} MB, {len(manifest['substitutes'])} substitutes" + (f"; {len(changed)} files written" if changed else "; current"))

@@ -1,4 +1,6 @@
-"""The pack's rules, on two small real families in a scratch copy."""
+"""The pack's rules, on real families in a scratch copy."""
+import fcntl
+import threading
 import json
 import os
 import shutil
@@ -14,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import pack
 
-KEPT = ("sulfur-symbol", "molybdenum")
+KEPT = ("sulfur-symbol", "molybdenum", "selenium-ui", "neon")
 
 
 class Pack(unittest.TestCase):
@@ -31,8 +33,78 @@ class Pack(unittest.TestCase):
         (self.root / "substitution").mkdir()
         self.registry = self.root / "substitution" / pack.REGISTRY
         self.registry.write_text('"Symbol"="Sulfur Symbol"\n', encoding="utf-8")
-        defaults, pack.DEFAULTS = pack.DEFAULTS, {"cjk": {}}
+        defaults, pack.DEFAULTS = pack.DEFAULTS, {"cjk": {}, "ui": "Selenium UI", "emoji": "Neon"}
         self.addCleanup(setattr, pack, "DEFAULTS", defaults)
+
+        self.policy = self.root / "pack/fallback.json"
+        self.routes = [{"script": code, "locale": None, "families": ["Selenium UI", "Neon", "Sulfur Symbol", "Molybdenum"]}
+                       for code in ("Latn", "default")]
+        self.policy.write_text(json.dumps(self.routes))
+
+    def test_policy_refusals(self):
+        self.run_pack("build")
+        before = pack.listing(self.root / "system")
+        good = self.policy.read_bytes()
+        for raw in (None, b"\xff", b"{", b'{"a":1,"a":2}', b"{}", b"[null]", b"[]",
+                    good.replace(b'"Latn"', b'[]'), good.replace(b'null', b'{}'),
+                    good.replace(b'"Neon"', b'1'), good.replace(b'Neon', b'Missing'),
+                    good.replace(b'Molybdenum', b'Sulfur Symbol'), good.replace(b'Latn', b'default'),
+                    good.replace(b'"Neon", "Sulfur Symbol"', b'"Sulfur Symbol", "Neon"'),
+                    "link", "hard", "fifo"):
+            with self.subTest(raw=raw):
+                self.policy.unlink()
+                if raw == "link":
+                    self.policy.symlink_to(self.registry)
+                elif raw == "hard":
+                    os.link(self.registry, self.policy)
+                elif raw == "fifo":
+                    os.mkfifo(self.policy)
+                elif raw is not None:
+                    self.policy.write_bytes(raw)
+                self.refused("fallback.json")
+                self.assertEqual(pack.listing(self.root / "system"), before)
+                self.policy.unlink(missing_ok=True)
+                self.policy.write_bytes(good)
+                self.run_pack("check")
+
+    def test_reorder_and_restore(self):
+        self.run_pack("build")
+        for expected in ("Molybdenum", "Sulfur Symbol"):
+            for route in self.routes:
+                route["families"][-2:] = reversed(route["families"][-2:])
+            self.policy.write_text(json.dumps(self.routes))
+            self.refused("manifest.json", "check")
+            self.run_pack("build")
+            data = json.loads((self.root / "system/manifest.json").read_text())
+            self.assertEqual(data["fallback"], self.routes)
+            order = data["fallback"][0]["families"]
+            slots = {}
+            for entry in data["fonts"]:
+                with TTFont(self.root / "system" / entry["file"]) as font:
+                    table = font["cmap"].getcmap(3, 0)
+                    if table:
+                        slots[entry["faces"][0]["family"]] = table.cmap
+            self.assertEqual(next(name for name in order if 0xf030 in slots.get(name, {})), expected)
+
+    def test_queued_build_plans_after_lock(self):
+        self.run_pack("build")
+        reached = threading.Event()
+        real = fcntl.flock
+
+        def acquire(file, mode):
+            reached.set()
+            real(file, mode)
+
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(1) as pool, mock.patch.object(fcntl, "flock", acquire):
+            with (self.root / "build/pack.lock").open("r") as lock:
+                real(lock, fcntl.LOCK_EX)
+                self.policy.write_text("[]")
+                future = pool.submit(self.run_pack, "build")
+                self.assertTrue(reached.wait(5))
+                self.policy.write_text(json.dumps(self.routes))
+            future.result()
+        self.run_pack("check")
 
     def run_pack(self, command):
         pack.main([command], self.root)

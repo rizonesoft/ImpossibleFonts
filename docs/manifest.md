@@ -58,3 +58,26 @@ Metrics use horizontal header units for outline fonts. Divide by units per em an
 | `fonts[].faces[].charset` | FNT character set number |
 | `substitutes` | Family substitutions |
 | `substitutes.*` | Each key names a requested family and its value names the replacement |
+| `fonts[].faces[].encoding` | unicode, symbol or cp437 |
+| `fonts[].faces[].code_page_bits` | Set OS/2 code page bit indices, in ascending order |
+| `fonts[].faces[].scripts` | Sorted script codes with at least one mapped letter |
+| `fonts[].faces[].blocks` | Qualifying Unicode blocks by name |
+| `fonts[].faces[].blocks[].name` | Unicode block name |
+| `fonts[].faces[].blocks[].mapped` | Distinct mapped letters |
+| `fonts[].faces[].blocks[].assigned` | All assigned letters in this block |
+| `fallback` | Ordered lookup policies copied from pack/fallback.json |
+| `fallback[].script` | ISO 15924 code or default |
+| `fallback[].locale` | Exact CJK locale key or null for the script default |
+| `fallback[].families` | Installed typographic families in lookup order |
+
+## Coverage
+
+Use the best Unicode cmap. A block needs at least one assigned letter and at least half its letters mapped. Letter categories start with L in unicodedata2 18.0.0. Block and script assignments come from fontTools 4.69.1. Scripts exclude Common, Inherited and Unknown. Even a partial alphabet counts for discovery. Check individual glyphs before drawing. Code page bits 0 through 31 come from ulCodePageRange1 and 32 through 63 from ulCodePageRange2, including any reserved bits. Bismuth FNT has no OS/2 words, so its bit list is empty. Its OEM character set uses graphic CP437 for the resource's inclusive first to last byte range.
+
+Windows symbol faces have empty Unicode coverage and keep their own code page bits. For a symbol byte explicitly requested in one of these fonts, use platform 3 encoding 0 at U+F000 plus the byte, then the byte itself. Never interpret low aliases as Latin. For example, slot 0x30 in Molybdenum selects U+F030.
+
+## Choosing a family
+
+Select the script and exact locale, then the script with null locale, then default with null locale. Try each family from the beginning, selecting the requested style and shaping the entire cluster. Accept the first complete result without missing glyphs. Start with Selenium UI, then the script families, Neon and the symbol families. Draw a visible missing-character box if all fail. Use the requested symbol family for explicit legacy symbol text. Use the emoji route (default) for emoji. Neodymium defaults to JP for kana, KR for Hangul, TC for Bopomofo and SC for Han. Each of the five explicit locales overrides those defaults.
+
+The pack has letters in 20 scripts. Selenium UI covers Latin. Argon covers Greek, Cyrillic and Hebrew. Vanadium covers Arabic, Armenian, Canadian Aboriginal syllabics, Georgian, Lao, Lisu, NKo, Ogham, Old Italic, Tifinagh and a partial Coptic inventory limited to the letters in the Greek and Coptic block. Neodymium covers Bopomofo, Han, Hangul, Hiragana and Katakana. Every other script has no mapped letters, including Thai (none) and Indic scripts (none, including Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam and Sinhala).
