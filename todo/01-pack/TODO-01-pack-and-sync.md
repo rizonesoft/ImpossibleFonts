@@ -163,7 +163,7 @@ The OS owns its missing links under D00 T10 section 34 of its own plan. The firs
 
 **Corrected 2026-12-15:** Accept an active HTML anchor with text or image and only `https://fonts.impossibleos.co` with optional trailing slash, ignoring scheme and host case. Exclude comments, hidden and inert subtrees. A GitHub repository link alone does not count. The OS plan names repository links in its README, so explicitly request the Fonts site alongside any repository link if still missing at follow-up.
 
-Use a 15-second deadline and 4 MiB maximum per response. Exit 2 takes precedence over 1, retaining every confirmed omission. Test all six independent removals and combined removals, invalid URLs and markup, incorrect and absent Brand redirects, OS template substitution, rendered README and immutable commit selection, timeouts, oversized and interrupted bodies, mixed failure and retry. After the deadline recheck live. Record a successful new Heliograph message ID with each still missing file and insertion line. Never remind for restored links. Unreadable sources or failed delivery remain pending.
+**Corrected 2026-12-15:** Brand’s published gallery at 3a1d406c is 4,902,447 bytes, exceeding the initial 4 MiB estimate. Use a 15-second deadline and 8 MiB maximum per response. Exit 2 takes precedence over 1, retaining every confirmed omission. Test all six independent removals and combined removals, invalid URLs and markup, incorrect and absent Brand redirects, OS template substitution, rendered README and immutable commit selection, timeouts, oversized and interrupted bodies, mixed failure and retry. After the deadline recheck live. Record a successful new Heliograph message ID with each still missing file and insertion line. Never remind for restored links. Unreadable sources or failed delivery remain pending.
 
 **Build order:**
 
@@ -172,7 +172,7 @@ Use a 15-second deadline and 4 MiB maximum per response. Exit 2 takes precedence
 
 - [x] Set the custom domain and enforce HTTPS on GitHub Pages. Done when: `https://fonts.impossibleos.co/` answers 200 and the old address redirects. Cheaper substitute: a link from the old address. Already shipped: 7f543cd.
 - [x] Change the address in `README.md`, `site/index.html` and the repository page. Done when: no published file names `rizonesoft.github.io/ImpossibleFonts`. Cheaper substitute: leaving both. Already shipped: 7f543cd.
-- [ ] Write `tools/links.py`, which reads the README and the start page of Impossible OS, SDK and Brand from their main branches. Done when: it lists each missing link and exits 1. Cheaper substitute: looking once.
+- [x] Write `tools/links.py`, which reads the README and the start page of Impossible OS, SDK and Brand from their main branches. Done when: it lists each missing link and exits 1. Cheaper substitute: looking once.
 - [ ] Ask again by `helio` for each link that is missing a week after the first message. Done when: the message names the file and the line the link belongs in. Cheaper substitute: editing the sibling.
 - [ ] Commit: `site: the four sites link to each other`
 
