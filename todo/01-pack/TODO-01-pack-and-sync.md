@@ -38,20 +38,29 @@ title: "TODO-01 -- Pack and Sync"
 
 ## 1. Rebuild command and pinned bases
 
+> **Started:** 2026-12-15T20:11:59Z
+
 **Groomed 2026-12-15:** this section held the rebuild of all 35 families. The families are now in `TODO-02-family-builds.md`, and this section makes the command they share. The build scripts in `families/*/source/` were written for another machine: 11 families name its folders, and 18 have no base font beside them.
 
 **Phase:** 1
 **Needs:** none
 **Surface:** no
 
+**Threat model:** Linux and WSL with CPython 3.13 or 3.14, trusted reviewed scripts and catalogue, concurrent rebuilds in a user-owned checkout, no hostile local writer. Reject special files, links and escaping paths in work and input trees. Treat network responses and cached fonts as untrusted until verified.
+
+**Corrected 2026-12-15:** The catalogue has no build commands yet. This section owns Molybdenum's command from `families/molybdenum/source/README.md` and the shared runner. T02 owns the remaining commands. Use the pinned build environment inside the runner so the checkpoint still works with only fontTools in the caller. Check executable tools by running their version command.
+
+Hold an exclusive nonblocking lock under `build/` through verification and comparison. Refuse contention, invalid or duplicate records, missing commands, unsafe paths, download failures, bad hashes, write errors, failed or timed-out builds and missing outputs with exit 1 and the affected input and reason. Validate before publishing a cache entry by atomic rename. Discard incomplete work on retry, preserve existing inputs and test failure followed by retry in `tests/test_rebuild.py`.
+
 **Build order:**
 
 1. Write `pack/bases.json`. Done when: every family has its base, or says it has none.
 2. Write `tools/rebuild.py` and prove it on `families/molybdenum/`, which has no base. Done when: the rebuilt font equals the committed one.
 
-- [ ] Pin the build tools (`fonttools`, `skia-pathops`, `ttfautohint-py`, `fontmake`, `uharfbuzz`, `freetype-py`, `opentype-sanitizer`, `shapely`, `numpy`, `Pillow`) in `tools/requirements-build.txt`. Done when: `uv run` imports all of them in a clean environment. Cheaper substitute: the newest versions.
-- [ ] Record the name, version, address and sha256 of every base font in `pack/bases.json`, from `docs/README.md` and `source/README.md` of each family. Done when: a test finds an entry for all 35 and refuses one without a hash. Cheaper substitute: a link in the docs.
+- [ ] Pin the build tools (`fonttools`, `skia-pathops`, `ttfautohint-py`, `fontmake`, `uharfbuzz`, `freetype-py`, `opentype-sanitizer`, `shapely`, `numpy`, `Pillow`) in `tools/requirements-build.txt`. Done when: `uv run` imports the libraries and runs the executables in a clean environment. Cheaper substitute: the newest versions.
+- [ ] Record the name, version, address and sha256 of every base font in `pack/bases.json`, from `docs/README.md` and `source/README.md` of each family. Done when: a test covers all 35, accepts an explicit empty list for original drawings and refuses any base without a hash. Cheaper substitute: a link in the docs.
 - [ ] Download a base into the ignored folder `build/bases/` in `tools/rebuild.py`, and refuse one whose hash differs. Done when: a changed byte in a stored base is refused by name. Cheaper substitute: trusting the address.
+- [ ] Record the Molybdenum drawing, hinting and finishing steps in `pack/families.json` as argument lists from `families/molybdenum/source/README.md`. Done when: an empty work directory yields both TTF and WOFF2. Cheaper substitute: copying released files.
 - [ ] Run the command that `pack/families.json` names under `build`, in `build/rebuild/<slug>/`, and stop its whole process group at a time limit. Done when: a build that hangs is ended and leaves `families/` untouched. Cheaper substitute: building in place.
 - [ ] Compare the result with the committed font table by table, leaving out `head.modified` and `head.checkSumAdjustment`, and print each table that differs. Done when: one moved point in one glyph is reported with its font and glyph name. Cheaper substitute: comparing file sizes.
 - [ ] Commit: `tools: rebuild a family from its pinned base`
