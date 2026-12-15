@@ -51,10 +51,10 @@ jobs:
           $shell = New-Object -ComObject Shell.Application
           $folder = $shell.Namespace((Get-Item system).FullName)
           $key = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts'
-          function Read-FontValues {
+          function Read-FontValues($path) {
             $values = @{}
-            if (Test-Path $key) {
-              $item = Get-Item $key
+            if (Test-Path $path) {
+              $item = Get-Item $path
               foreach ($name in $item.GetValueNames()) { $values[$name] = $item.GetValue($name) }
             }
             return $values
@@ -68,20 +68,28 @@ jobs:
             foreach ($path in @("system/$file","families/$($font.slug)/fonts/$dir/$file")) {
               if ((Get-FileHash -LiteralPath $path).Hash -ne $font.sha256) { throw "Unexpected bytes in $path" }
             }
-            $before = Read-FontValues
+            $before = Read-FontValues $key
+            $machine = 'HKLM:\Software\Microsoft\Windows NT\CurrentVersion\Fonts'
+            $oldMachine = Read-FontValues $machine
             if ($before.ContainsKey($font.registry_name)) { throw "Already installed $file" }
             $entry = $folder.ParseName($file)
             if (-not $entry) { throw "Shell cannot see $file" }
-            $entry.InvokeVerb('install')
+            $install = @($entry.Verbs() | Where-Object { $_.Name.Replace('&','') -eq 'Install' })
+            if ($install.Count -ne 1) { throw "Missing single-user Install action for $file" }
+            $install[0].DoIt()
             $limit = [DateTime]::UtcNow.AddSeconds(25)
             do {
               Start-Sleep -Milliseconds 250
-              $after = Read-FontValues
+              $after = Read-FontValues $key
               $added = @($after.Keys | Where-Object {
-                -not $before.ContainsKey($_) -and [IO.Path]::GetFileName($after[$_]) -eq $file
+                -not $before.ContainsKey($_) -and (Test-Path -LiteralPath $after[$_]) -and
+                (Get-FileHash -LiteralPath $after[$_]).Hash -eq $font.sha256
               })
             } until ($added.Count -or [DateTime]::UtcNow -ge $limit)
             if ($added.Count -ne 1 -or $added[0] -cne $font.registry_name) {
+              $userDelta = @($after.Keys | Where-Object { -not $before.ContainsKey($_) })
+              $machineDelta = @((Read-FontValues $machine).Keys | Where-Object { -not $oldMachine.ContainsKey($_) })
+              Write-Output "New user names [$userDelta], machine names [$machineDelta]"
               throw "$file expected '$($font.registry_name)' but Windows wrote '$added'"
             }
             if ((Get-FileHash -LiteralPath $after[$added[0]]).Hash -ne $font.sha256) { throw "Installed bytes differ for $file" }
