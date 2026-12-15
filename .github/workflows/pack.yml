@@ -59,6 +59,7 @@ jobs:
             }
             return $values
           }
+          $mismatches = @()
           foreach ($font in $files) {
             $file = $font.file
             if ($file -notmatch '^[a-zA-Z0-9-]+\.(ttf|ttc|fon)$' -or $font.slug -notmatch '^[a-z0-9-]+$') {
@@ -90,8 +91,10 @@ jobs:
               $userDelta = @($after.Keys | Where-Object { -not $before.ContainsKey($_) })
               $machineDelta = @((Read-FontValues $machine).Keys | Where-Object { -not $oldMachine.ContainsKey($_) })
               Write-Output "New user names [$userDelta], machine names [$machineDelta]"
-              throw "$file expected '$($font.registry_name)' but Windows wrote '$added'"
+              $mismatches += "$file expected '$($font.registry_name)' but Windows wrote '$added'"
+              continue
             }
             if ((Get-FileHash -LiteralPath $after[$added[0]]).Hash -ne $font.sha256) { throw "Installed bytes differ for $file" }
             Write-Output "$file verified as $added"
           }
+          if ($mismatches.Count) { throw ($mismatches -join [Environment]::NewLine) }

@@ -76,9 +76,10 @@ class Pack(unittest.TestCase):
         folder.mkdir()
         for name in ("a.fon", "b.fon"):
             shutil.copyfile(ROOT / "system/Bismuth.fon", folder / name)
-        # Distinct resource subsets of the same bitmap family.
+        # Distinct face labels with the same bitmap file value.
         sizes = pack.bitmap_faces(folder / "a.fon")
-        with mock.patch.object(pack, "bitmap_faces", side_effect=[sizes[:4], sizes[4:]]):
+        other = [item | {"registry_name": "Other " + item["registry_name"]} for item in sizes]
+        with mock.patch.object(pack, "bitmap_faces", side_effect=[sizes, other]):
             self.refused("file registry")
         self.assertEqual(before, pack.listing(self.root / "system"))
 

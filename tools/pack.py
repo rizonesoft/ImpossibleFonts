@@ -181,7 +181,10 @@ def plan(root):
                 item["index"] = index
                 register(item["registry_name"], face_values, "face")
             if path.suffix == ".fon":
-                value = found[0]["family"] + " (Raster)"
+                if any(item["charset"] != 255 or item["family"] != found[0]["family"] for item in found):
+                    raise PackError(f"{path.name}: expected one OEM bitmap family")
+                sizes = " ".join(f"{w}x{h}" for w, h in (item["cell"] for item in found))
+                value = f"{found[0]['family']} {sizes} (OEM 437)"
             else:
                 suffix = found[0]["registry_name"].rsplit(" ", 1)[1]
                 value = " & ".join(item["full_name"] for item in found) + " " + suffix

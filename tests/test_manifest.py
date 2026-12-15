@@ -106,7 +106,7 @@ class Manifest(unittest.TestCase):
                 self.assertNotIn(label.casefold(), faces)
                 faces[label.casefold()] = (file, face["index"])
             expected = (
-                " & ".join(labels) + f" ({suffix})" if labels else "Bismuth (Raster)"
+                " & ".join(labels) + f" ({suffix})" if labels else "Bismuth 4x6 6x8 8x8 16x8 5x12 7x12 8x12 16x12 12x16 10x18 (OEM 437)"
             )
             self.assertEqual(font["registry_name"], expected)
         self.assertEqual((len(values), len(faces)), (262, 308))
