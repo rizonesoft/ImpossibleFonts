@@ -12,7 +12,7 @@ Sections: 16 | Checklist items: 92
 
 | Status | Reference  | Deliverable                                               | Needs                | Items |
 | ------ | ---------- | --------------------------------------------------------- | -------------------- | ----- |
-| [ ]    | D01 T01 §1 | Rebuild command and pinned bases                          | none                 | 8     |
+| [x]    | D01 T01 §1 | Rebuild command and pinned bases                          | none                 | 8     |
 | [ ]    | D01 T01 §2 | First release taken by Impossible OS                      | impossible-os-import | 5     |
 | [ ]    | D01 T01 §3 | Registry facts in the manifest                            | windows-host         | 6     |
 | [ ]    | D01 T01 §4 | Links between the four sites                              | none                 | 5     |
@@ -57,6 +57,6 @@ Sections: 21 | Checklist items: 118
 | [ ]    | D02 T02 §11 | Greek and Cyrillic in the display families      | none                          | 6     |
 | [ ]    | D02 T02 §12 | Every remaining open point answered             | none                          | 6     |
 
-Progress: 0/37 verified sections, 1 withdrawn, 6 ready to run now.
+Progress: 1/37 verified sections, 1 withdrawn, 7 ready to run now.
 
-Checklist: 7/210 items completed (includes Commit items).
+Checklist: 8/210 items completed (includes Commit items).

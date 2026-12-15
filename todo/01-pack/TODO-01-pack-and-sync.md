@@ -30,7 +30,7 @@ title: "TODO-01 -- Pack and Sync"
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | Rebuild command and pinned bases | -- | [ ] |
+| 1 | §1 | Rebuild command and pinned bases | -- | [x] |
 | 2 | §2 | First release taken by Impossible OS | -- | [ ] |
 | 3 | §3 | Registry facts in the manifest | -- | [ ] |
 | 4 | §4 | Links between the four sites | -- | [ ] |
@@ -80,9 +80,12 @@ Hold an exclusive nonblocking lock under `build/` through verification and compa
 - [x] Run the command that `pack/families.json` names under `build`, in `build/rebuild/<slug>/`, and stop its whole process group at a time limit. Done when: a build that hangs is ended and leaves `families/` untouched. Cheaper substitute: building in place.
 - [x] Compare the result with the committed font table by table, leaving out `head.modified` and `head.checkSumAdjustment`, and print each table that differs. Done when: one moved point in one glyph is reported with its font and glyph name. Cheaper substitute: comparing file sizes.
 - [x] Exercise the cache and comparison in `tests/test_rebuild.py` using offline fixtures and the dependencies installed by `.github/workflows/pack.yml`. Done when: a failed download publishes nothing, a retry verifies and caches the file, a corrupt cache fails by name and a missing or altered second output fails. Cheaper substitute: only testing the base-free family.
-- [ ] Commit: `tools: rebuild a family from its pinned base`
+- [x] Commit: `tools: rebuild a family from its pinned base`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py molybdenum` prints `equal` and exits 0, and exits 1 after one point of one glyph is moved.
+
+> **Verified:** 2026-12-15 | §1 | df9e9ffbbd6f64fdffed920d114941eb2fa5e48b
+> **Review:** `docs/reviews/d01-t01-s1.json`
 
 ## 2. First release taken by Impossible OS
 

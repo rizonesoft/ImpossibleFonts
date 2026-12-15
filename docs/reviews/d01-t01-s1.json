@@ -1,0 +1,110 @@
+{
+  "ref": "D01 T01 \u00a71",
+  "title": "Rebuild command and pinned bases",
+  "implementation_sha": "df9e9ffbbd6f64fdffed920d114941eb2fa5e48b",
+  "date": "2026-12-15",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/01-pack/D01-T01-s1.md",
+      "verdict": "fixed",
+      "writer_model": "gpt-6.3-astra"
+    }
+  ],
+  "checks": [
+    "uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py molybdenum -> molybdenum: equal on 3.13 and 3.14, changed arrowleft exited 1 in scratch",
+    "tests/rebuild_checkpoint.py -> passed, both formats equal after timeout",
+    "python -m unittest discover -s tests -> 34 passed",
+    "pack.yml -> green https://github.com/rizonesoft/ImpossibleFonts/actions/runs/49642529794"
+  ],
+  "completion": {
+    "report": "docs/reviews/01-pack/D01-T01-s1.md",
+    "verdict": "reconciled",
+    "candidate": "df9e9ffbbd6f64fdffed920d114941eb2fa5e48b",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "filed": [],
+    "writer_model": "gpt-6.3-astra"
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/01-pack/D01-T01-s1.md",
+    "candidate": "e2c2effb887547a91b90f29e373d67accff42e6e",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ],
+    "writer_model": "gpt-6.3-astra"
+  },
+  "schedule_sha": "e2c2effb887547a91b90f29e373d67accff42e6e",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "finding_classes": true,
+    "recurrence_cap": 3,
+    "replan_cap": 2,
+    "threat_model": true,
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 5,
+  "pass_cap": 33,
+  "writer_model": "gpt-6.3-astra",
+  "reconciliations": [
+    {
+      "run": "2026-12-15T20:41:00Z",
+      "candidate": "5dc52e277ad3b59ef6e3ba99ce94064f0d201b82",
+      "writer_model": "gpt-6.3-astra"
+    },
+    {
+      "run": "2026-12-15T20:42:29Z",
+      "candidate": "df9e9ffbbd6f64fdffed920d114941eb2fa5e48b",
+      "writer_model": "gpt-6.3-astra"
+    }
+  ]
+}
