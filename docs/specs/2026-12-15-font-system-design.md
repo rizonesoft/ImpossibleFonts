@@ -75,7 +75,7 @@ Tellurium Mono replaces Cascadia Code, its own base. Iodine does not replace the
 
 ## Who draws the icons?
 
-Impossible SDK draws every symbol (its Impossible Symbols, by the owner's decision of 2026-12-09), to the standard in Impossible Brand's `docs/icons.md`. Iodine is how those drawings reach a Windows program that asks for Segoe Fluent Icons or Segoe MDL2 Assets by code point (owner, 2026-12-15). Until the SDK's set is complete, Iodine fills the gaps with Fluent UI System Icons, and each release replaces the ones the SDK has drawn since. Programs built with the SDK and the OS shell use the SDK's drawings directly and never need the font.
+Impossible SDK draws every symbol (its Impossible Symbols, by the owner's decision of 2026-12-09), to the standard in Impossible Brand's `docs/icons.md`. Iodine is how those drawings reach a Windows program that asks for Segoe Fluent Icons or Segoe MDL2 Assets by code point (owner, 2026-12-15). Until the SDK's set is complete, Iodine fills the gaps with Fluent UI System Icons, and each release replaces the ones the SDK has drawn since. Every symbol is judged here one by one before it enters the font, with a recorded verdict for that exact drawing, because the SDK's checks prove a drawing is clean and not that it is good. A refused symbol goes back to the SDK with the reason. A daily check compares Iodine with the SDK as it compares the OS with this pack. Programs built with the SDK and the OS shell use the SDK's drawings directly and never need the font.
 
 ## What is Bismuth for?
 

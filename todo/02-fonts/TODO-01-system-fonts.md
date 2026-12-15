@@ -16,6 +16,7 @@ title: "TODO-01 -- System Fonts"
 
 - `families/selenium-ui/`, `families/iodine/`, `families/bismuth/`, `families/molybdenum/` and their `docs/README.md`.
 - The `font-family-builder` skill.
+- Impossible SDK `icons/`, read from its main branch, and the drawing standard in Impossible Brand `docs/icons.md`.
 - `docs/specs/2026-12-15-font-system-design.md`.
 
 ## Outcome
@@ -33,11 +34,13 @@ title: "TODO-01 -- System Fonts"
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Selenium UI at interface sizes | D01 T02 §3 | [ ] |
 | 2 | §2 | Greek in Selenium UI | §1 | [ ] |
-| 3 | §3 | Iodine built from the SDK's symbols | D01 T02 §1 | [ ] |
+| 3 | §3 | SDK symbols judged one by one | D01 T02 §1 | [ ] |
 | 4 | §4 | Bismuth on a real Windows console | D01 T02 §1 | [ ] |
 | 5 | §5 | Cyrillic in Selenium UI | §2 | [ ] |
 | 6 | §6 | Drawn italic for Selenium UI | §5 | [ ] |
 | 7 | §7 | Molybdenum measured against Marlett | D01 T02 §2 | [ ] |
+| 8 | §8 | Iodine built from the approved symbols | §3 | [ ] |
+| 9 | §9 | Sync and drift detection with the SDK's symbols | §8 | [ ] |
 
 ## 1. Selenium UI at interface sizes
 
@@ -81,9 +84,9 @@ The OS will draw with FreeType, and its type ramp runs from 12 to 68 pixels. Nob
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
 
-## 3. Iodine built from the SDK's symbols
+## 3. SDK symbols judged one by one
 
-Iodine and Impossible Symbols put different drawings on the same code points: 199 of the SDK's 203 on 2026-12-15. The owner decided that day that Impossible SDK draws every symbol and Iodine carries them to programs that ask for Segoe Fluent Icons. Fluent UI System Icons only fill what the SDK has not drawn yet. No icon is drawn in this repository.
+**Groomed 2026-12-15:** this section held the whole import. Building is now section 8 and the sync is section 9. Impossible SDK draws the symbols and Iodine carries them (owner, 2026-12-15). The SDK's checks prove that a drawing is clean, not that it is good, and the model that runs the SDK changes. So every symbol is looked at here before it enters the font, whoever drew it. A symbol that does not pass is not redrawn here: it goes back to the SDK with the reason, and Iodine keeps the Fluent drawing meanwhile. Never judge a drawing with the model that made it.
 
 **Phase:** 2
 **Needs:** none
@@ -91,16 +94,18 @@ Iodine and Impossible Symbols put different drawings on the same code points: 19
 
 **Build order:**
 
-1. Read the SDK's drawings at a pinned commit. Done when: the pin is in `families/iodine/source/symbols.json`.
-2. Build Iodine from them. Done when: every code point the SDK has shows the SDK's drawing.
+1. Make the card. Done when: one symbol can be judged from one picture.
+2. Judge all 203. Done when: each has a verdict.
 
-- [ ] Pin `icons/manifest.json`, `icons/legacy-aliases.json` and `icons/regular/` of Impossible SDK by commit in `families/iodine/source/symbols.json`, read from its main and never from a working tree. Done when: a build without the checkout fetches the same bytes. Cheaper substitute: a copy without a source.
-- [ ] Convert the 20 px drawings to outlines on Iodine's grid in `families/iodine/source/`, keeping each advance width. Done when: all 203 symbols and 13 older aliases are in the font and each is looked at from 16 to 48 px. Cheaper substitute: the 16 px drawing scaled.
-- [ ] Write which source every code point has to `families/iodine/docs/sources.csv`. Done when: a test fails if a symbol the pinned SDK commit has still comes from Fluent. Cheaper substitute: a count.
-- [ ] Say in `families/iodine/docs/README.md` and `LICENSES.md` what comes from where. Done when: both MIT notices are there. Cheaper substitute: one notice.
-- [ ] Commit: `iodine: drawn by Impossible SDK`
+- [ ] Pin `icons/manifest.json`, `icons/legacy-aliases.json` and the SVG files of Impossible SDK by commit in `families/iodine/source/symbols.json`, read from its main branch. Done when: a build without the checkout fetches the same bytes. Cheaper substitute: a copy without a source.
+- [ ] Draw one card per symbol in `tools/symbols.py card`: ours at 16, 20, 24, 32 and 48 px and large, light and dark, beside the Fluent drawing Iodine has now, with its name, code point and meaning. Done when: the card of `Settings` shows all of it. Cheaper substitute: one sheet of everything.
+- [ ] Open every card and judge five things: the meaning is clear without the name, the weight and size sit with its neighbours, it is sharp at 16 px, nothing is crooked or crowded, and it is better than or equal to the drawing it replaces. Done when: each of the 203 has five answers, never one for a group. Cheaper substitute: the verdict of the SDK's own review.
+- [ ] Record each verdict in `families/iodine/source/approvals.json` with the sha256 of the drawing, the judge, the date and one sentence. Done when: a changed drawing has no verdict any more, which a test shows. Cheaper substitute: a list of names.
+- [ ] Look at all approved symbols together once, sorted by meaning, and reopen those that stand out. Done when: the sheet and the reopened names are in the review. Cheaper substitute: the single cards only.
+- [ ] Send each refused symbol to `impossible/apps` with `helio find`: its card, what is wrong and what would be right. Done when: every refusal has its message id in `approvals.json`. Cheaper substitute: a general complaint.
+- [ ] Commit: `iodine: every SDK symbol judged`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/symbols.py approvals` exits 0 when every pinned symbol has a verdict for its present drawing, and exits 1 after one drawing is changed.
 
 ## 4. Bismuth on a real Windows console
 
@@ -186,6 +191,53 @@ Old programs place window buttons by the size of Marlett's glyphs. Molybdenum wa
 - [ ] Commit: `molybdenum: where Marlett draws`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+
+## 8. Iodine built from the approved symbols
+
+Iodine has 1,017 icons from Fluent UI System Icons today, and 199 of the SDK's 203 share their code points.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Convert the drawings. Done when: one symbol in the font equals its SVG.
+2. Build the font. Done when: every approved symbol is in it.
+
+- [ ] Convert the 20 px drawings to outlines on Iodine's grid in `families/iodine/source/`, keeping each advance width. Done when: a rendered glyph at 20 px equals the SDK's own rendering pixel for pixel, for all of them. Cheaper substitute: the 16 px drawing scaled.
+- [ ] Take only symbols with an approval for their present drawing. Done when: a test plants an unapproved one and the build keeps the Fluent drawing. Cheaper substitute: taking what the pin has.
+- [ ] Give the 13 older code points of `icons/legacy-aliases.json` the same glyphs. Done when: a test draws each pair alike. Cheaper substitute: leaving them empty.
+- [ ] Write the source of every code point to `families/iodine/docs/sources.csv`: SDK, Fluent or empty. Done when: the three counts add up to the 1,578 documented code points. Cheaper substitute: a count.
+- [ ] State both MIT notices in the font, `LICENSE.txt` and `LICENSES.md`. Done when: both are there. Cheaper substitute: one notice.
+- [ ] Look at the finished font at 16, 20 and 48 px, all SDK glyphs, in GDI or FreeType. Done when: the sheets are in the review. Cheaper substitute: the cards of section 3.
+- [ ] Commit: `iodine: drawn by Impossible SDK`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and `tests/test_symbols.py` fails when one approved symbol still shows its Fluent drawing.
+
+## 9. Sync and drift detection with the SDK's symbols
+
+The OS copy of the pack is compared with its pin every day. The symbols need the same in the other direction: the SDK will add more than a thousand, and correct old ones.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Build order:**
+
+1. Write the comparison. Done when: each state has a test.
+2. Run it daily. Done when: the workflow shows it.
+
+- [ ] Compare the pin with the main branch of Impossible SDK in `tools/symbols.py status`, symbol by symbol. Done when: it lists the new, the changed and the removed ones by name. Cheaper substitute: comparing commits.
+- [ ] Report `drift` when a glyph of Iodine that `sources.csv` gives to the SDK is not the drawing at the pin, or has no approval. Done when: a glyph edited in the font file is found, and the exit code is 1. Cheaper substitute: trusting the build.
+- [ ] Report `drift` when a pin is no full commit id on the SDK's main. Done when: a branch name is refused. Cheaper substitute: accepting any name.
+- [ ] Report `behind`, with exit code 0, when the SDK has newer drawings. Done when: the names and the number are printed. Cheaper substitute: failing the run.
+- [ ] Run it daily in `.github/workflows/pack.yml`, beside the comparison with the OS. Done when: a planted drift turns the run red. Cheaper substitute: running it by hand.
+- [ ] Add to `docs/unattended-prompt.md` and `docs/codex-runner-prompt.md` what a runner does with `behind`: move the pin, judge the new and changed symbols as section 3 says, build, release. Done when: a run that finds `behind` needs no further words. Cheaper substitute: leaving it to the message.
+- [ ] Keep the old drawing for a changed symbol until the new one is approved. Done when: a test changes one drawing and the font stays as it was. Cheaper substitute: an empty box.
+- [ ] Commit: `iodine: in step with the SDK`
+
+**Test checkpoint:** `python3 tools/symbols.py status` exits 0, and `tests/test_symbols.py` fails when one state is judged wrongly.
 
 ## Verification
 

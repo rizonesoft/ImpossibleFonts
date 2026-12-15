@@ -31,30 +31,32 @@ Sections: 16 | Checklist items: 90
 
 ### Phase 2: Font quality
 
-Sections: 19 | Checklist items: 101
+Sections: 21 | Checklist items: 118
 
-| Status | Reference   | Deliverable                                   | Needs                         | Items |
-| ------ | ----------- | --------------------------------------------- | ----------------------------- | ----- |
-| [ ]    | D02 T01 §1  | Selenium UI at interface sizes                | none                          | 5     |
-| [ ]    | D02 T01 §2  | Greek in Selenium UI                          | none                          | 5     |
-| [ ]    | D02 T01 §3  | Iodine built from the SDK's symbols           | none                          | 5     |
-| [ ]    | D02 T01 §4  | Bismuth on a real Windows console             | windows-host, display-session | 5     |
-| [ ]    | D02 T01 §5  | Cyrillic in Selenium UI                       | none                          | 5     |
-| [ ]    | D02 T01 §6  | Drawn italic for Selenium UI                  | none                          | 6     |
-| [ ]    | D02 T01 §7  | Molybdenum measured against Marlett           | windows-host                  | 5     |
-| [ ]    | D02 T02 §1  | One checker run over all 35 families          | none                          | 5     |
-| [ ]    | D02 T02 §2  | Greek and Cyrillic in Calcium                 | none                          | 6     |
-| [ ]    | D02 T02 §3  | Symbols and equations in Word                 | office                        | 6     |
-| [-]    | D02 T02 §4  | Names checked before the first stable release | none                          | 2     |
-| [ ]    | D02 T02 §5  | Variable fonts with names of their own        | none                          | 5     |
-| [ ]    | D02 T02 §6  | Francium Book                                 | windows-host                  | 5     |
-| [ ]    | D02 T02 §7  | The whole pack in real Windows programs       | windows-host, display-session | 6     |
-| [ ]    | D02 T02 §8  | Greek and Cyrillic in Germanium               | none                          | 6     |
-| [ ]    | D02 T02 §9  | Cyrillic in Nickel Mono                       | none                          | 6     |
-| [ ]    | D02 T02 §10 | Cyrillic in the serif families                | none                          | 6     |
-| [ ]    | D02 T02 §11 | Greek and Cyrillic in the display families    | none                          | 6     |
-| [ ]    | D02 T02 §12 | Every remaining open point answered           | none                          | 6     |
+| Status | Reference   | Deliverable                                     | Needs                         | Items |
+| ------ | ----------- | ----------------------------------------------- | ----------------------------- | ----- |
+| [ ]    | D02 T01 §1  | Selenium UI at interface sizes                  | none                          | 5     |
+| [ ]    | D02 T01 §2  | Greek in Selenium UI                            | none                          | 5     |
+| [ ]    | D02 T01 §3  | SDK symbols judged one by one                   | none                          | 7     |
+| [ ]    | D02 T01 §4  | Bismuth on a real Windows console               | windows-host, display-session | 5     |
+| [ ]    | D02 T01 §5  | Cyrillic in Selenium UI                         | none                          | 5     |
+| [ ]    | D02 T01 §6  | Drawn italic for Selenium UI                    | none                          | 6     |
+| [ ]    | D02 T01 §7  | Molybdenum measured against Marlett             | windows-host                  | 5     |
+| [ ]    | D02 T01 §8  | Iodine built from the approved symbols          | none                          | 7     |
+| [ ]    | D02 T01 §9  | Sync and drift detection with the SDK's symbols | none                          | 8     |
+| [ ]    | D02 T02 §1  | One checker run over all 35 families            | none                          | 5     |
+| [ ]    | D02 T02 §2  | Greek and Cyrillic in Calcium                   | none                          | 6     |
+| [ ]    | D02 T02 §3  | Symbols and equations in Word                   | office                        | 6     |
+| [-]    | D02 T02 §4  | Names checked before the first stable release   | none                          | 2     |
+| [ ]    | D02 T02 §5  | Variable fonts with names of their own          | none                          | 5     |
+| [ ]    | D02 T02 §6  | Francium Book                                   | windows-host                  | 5     |
+| [ ]    | D02 T02 §7  | The whole pack in real Windows programs         | windows-host, display-session | 6     |
+| [ ]    | D02 T02 §8  | Greek and Cyrillic in Germanium                 | none                          | 6     |
+| [ ]    | D02 T02 §9  | Cyrillic in Nickel Mono                         | none                          | 6     |
+| [ ]    | D02 T02 §10 | Cyrillic in the serif families                  | none                          | 6     |
+| [ ]    | D02 T02 §11 | Greek and Cyrillic in the display families      | none                          | 6     |
+| [ ]    | D02 T02 §12 | Every remaining open point answered             | none                          | 6     |
 
-Progress: 0/35 verified sections, 1 withdrawn, 6 ready to run now.
+Progress: 0/37 verified sections, 1 withdrawn, 6 ready to run now.
 
-Checklist: 0/191 items completed (includes Commit items).
+Checklist: 0/208 items completed (includes Commit items).
