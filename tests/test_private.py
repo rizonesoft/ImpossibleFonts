@@ -56,6 +56,8 @@ class Inventory(unittest.TestCase):
                     name = {"TungstenDings": "wingding", "TungstenDings2": "wingdng2", "TungstenDings3": "wingdng3"}[family]
                 if family == "VanadiumCondensed":
                     name = None
+                if slug == "vanadium" and style == "ExtraLight":
+                    extras["borrowed_from"] = "Vanadium-Regular"
                 if slug == "barium":
                     name = "bahnschrift"
                     extras["location"] = style
@@ -99,6 +101,18 @@ class Inventory(unittest.TestCase):
                         m.inventory()
             record["location"] = original
 
+    def test_borrowed_style(self):
+        path = ROOT / "pack/families.json"
+        data = json.loads(path.read_text())
+        styles = next(f["measured_from"] for f in data["families"] if f["slug"] == "vanadium")
+        for wrong in (None, "Vanadium-Bold"):
+            styles["Vanadium-ExtraLight"] = {"file": "verdana.ttf"}
+            if wrong:
+                styles["Vanadium-ExtraLight"]["borrowed_from"] = wrong
+            with self.subTest(wrong=wrong), patch.object(Path, "read_text", return_value=json.dumps(data)):
+                with self.assertRaisesRegex(ValueError, "Vanadium-ExtraLight"):
+                    m.inventory()
+
     def test_styles(self):
         entries = json.loads((ROOT / "pack/families.json").read_text())["families"]
         measured = {f["slug"]: f["measured_from"] for f in entries if "measured_from" in f}
@@ -111,6 +125,7 @@ class Inventory(unittest.TestCase):
         self.assertEqual(measured["manganese-math"]["ManganeseMath-Regular"], {"file":"cambria.ttc","face":1})
         self.assertTrue(all(v is None for k, v in measured["vanadium"].items() if "Condensed" in k))
         self.assertEqual(measured["vanadium"]["Vanadium-ExtraLight"]["file"], "verdana.ttf")
+        self.assertEqual(measured["vanadium"]["Vanadium-ExtraLight"].get("borrowed_from"), "Vanadium-Regular")
         self.assertEqual(measured["calcium"]["Calcium-Regular"]["face"], 0)
 
 
@@ -145,6 +160,30 @@ class Private(unittest.TestCase):
             for tag in ["glyf", "loca", "CFF ", "fpgm", "GPOS", "kern", "CBDT", "gvar", "prep"]:
                 with self.assertRaises(ValueError):
                     font[tag]
+
+    def test_reference_identity(self):
+        for slug, key, source in (
+                ("calcium", "Calcium-Regular", self.src),
+                ("barium", "Barium-Bold", ROOT / "families/argon/fonts/variable/Argon[wght].ttf")):
+            ref = {"file": source.name}
+            if slug == "barium":
+                ref["location"] = "Bold"
+            with self.subTest(slug=slug), patch.object(m, "WINDOWS", source.parent), \
+                    patch.object(m, "inventory", return_value={slug: {key: ref}}):
+                with self.assertRaisesRegex(ValueError, "identity"):
+                    m.collect()
+        coll = TTCollection()
+        coll.fonts = [TTFont(self.src), TTFont(self.src)]
+        coll.fonts[0]["name"].setName("Cambria", 4, 3, 1, 1033)
+        coll.save(self.root / "fixture.ttc")
+        coll.close()
+        ref = {"file": "fixture.ttc", "face": 0}
+        with patch.object(m, "WINDOWS", self.root), patch.object(m, "inventory",
+                return_value={"calcium": {"Calcium-Regular": ref}}):
+            self.assertIn("Calcium-Regular", m.collect()["families"]["calcium"])
+            ref["face"] = 1
+            with self.assertRaisesRegex(ValueError, "identity"):
+                m.collect()
 
     def test_symbol_only(self):
         with TTFont(ROOT / "system/TungstenDings-Regular.ttf") as font:
@@ -286,10 +325,13 @@ class Private(unittest.TestCase):
         path = self.root / "fixture.ttf"
         with patch.object(m, "WINDOWS", self.root), patch.object(m, "inventory", return_value=records), \
                 patch.object(m, "directory", return_value=self.out), patch.dict(m.os.environ):
-            path.write_bytes(self.src.read_bytes())
+            with TTFont(self.src) as fixture:
+                fixture["name"].setName("Consolas", 4, 3, 1, 1033)
+                fixture.save(path)
             m.os.environ["IMPOSSIBLE_METRICS"] = m.publish(self.out, m.encode(m.collect())).stem
             self.assertIn("width differences 0", self.execute(script, self.src, "Regular"))
             with TTFont(self.src) as font:
+                font["name"].setName("Consolas", 4, 3, 1, 1033)
                 font["hhea"].ascent = 13456
                 font["hmtx"]["space"] = (12345, 0)
                 font.save(path)
@@ -347,6 +389,159 @@ class Private(unittest.TestCase):
                 self.assertNotIn("slot_metrics.json", (folder / script).read_text())
 
 
+class Command(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        base = Path(temp.name)
+        repo = base / "checkout"
+        settings = repo / ".conclave"
+        settings.mkdir(parents=True)
+        loader = ".conclave/local_settings.py"
+        (repo / loader).write_bytes((ROOT / loader).read_bytes())
+        self.config = settings / "local.toml"
+        self.out = base / "private folder"
+        self.out.mkdir(mode=0o700)
+        self.config.write_text(f'[paths]\nmetrics = "{self.out}"\n')
+        self.font = base / "sample.ttf"
+        with TTFont(ROOT / "system/Iodine-Regular.ttf") as font:
+            font["name"].setName("Consolas", 4, 3, 1, 1033)
+            font.save(self.font)
+        records = {"nickel-mono": {"NickelMono-Regular": {"file": self.font.name}}}
+        self.enterContext(patch.object(m, "ROOT", repo))
+        self.enterContext(patch.object(m, "WINDOWS", base))
+        self.enterContext(patch.object(m, "inventory", return_value=records))
+        self.expected = m.encode(m.collect())
+        self.target = self.out / m.filename(self.expected)
+        self.previous = m.publish(self.out, b"prior")
+
+    def command(self):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                status = m.main()
+            except KeyboardInterrupt:
+                self.fail("interrupt escaped the command")
+        return status, out.getvalue(), err.getvalue()
+
+    def failure(self, message, *, status=1, published=False):
+        self.assertEqual(self.command(), (status, "", f"measure: {message}\n"))
+        self.assertEqual(self.previous.read_bytes(), b"prior")
+        files = {self.previous}
+        if published:
+            files.add(self.target)
+            self.assertEqual(self.target.read_bytes(), self.expected)
+        self.assertEqual(set(self.out.iterdir()), files)
+
+    def retry(self):
+        self.assertEqual(self.command(), (0, f"1 families, 1 reference styles, private snapshot {self.target.name}\n", ""))
+        self.assertEqual(self.target.read_bytes(), self.expected)
+        self.assertEqual(self.previous.read_bytes(), b"prior")
+
+    def test_configuration(self):
+        saved = self.config.read_bytes()
+        self.config.write_text("[invalid")
+        self.failure("check local settings and paths.metrics")
+        self.config.write_bytes(saved)
+        self.retry()
+
+    def test_directory(self):
+        self.out.chmod(0o755)
+        self.failure("check private directory location, ownership and permissions")
+        self.out.chmod(0o700)
+        self.retry()
+
+    def test_contention(self):
+        with m.locked(self.out):
+            self.failure("private directory busy, retry later")
+        self.retry()
+
+    def test_missing_input(self):
+        saved = self.font.read_bytes()
+        self.font.unlink()
+        self.failure("check reference sample.ttf face 0")
+        self.font.write_bytes(saved)
+        self.retry()
+
+    def test_inventory(self):
+        with patch.object(m, "inventory", side_effect=ValueError("private details")):
+            self.failure("check the reference inventory and public slot maps")
+        self.retry()
+
+    def test_disk_full(self):
+        with patch.object(m.os, "fsync", side_effect=OSError(28, "private details")):
+            self.failure("cannot publish snapshot, check storage and retry")
+        self.retry()
+
+    def test_link(self):
+        with patch.object(m.os, "link", side_effect=OSError("private details")):
+            self.failure("cannot publish snapshot, check storage and retry")
+        self.retry()
+
+    def test_directory_sync(self):
+        with patch.object(m.os, "fsync", side_effect=[None, OSError("private details")]):
+            self.failure("cannot publish snapshot, check storage and retry", published=True)
+        inode = self.target.stat().st_ino
+        self.retry()
+        self.assertEqual(self.target.stat().st_ino, inode)
+
+    def test_readback(self):
+        original = Path.read_bytes
+        def read(path):
+            if path == self.target:
+                raise OSError("private details")
+            return original(path)
+        with patch.object(Path, "read_bytes", read):
+            result = self.command()
+        self.assertEqual(result, (1, "", "measure: cannot verify snapshot, check private storage\n"))
+        self.assertEqual(self.target.read_bytes(), self.expected)
+        self.retry()
+
+    def test_interrupted(self):
+        with patch.object(m.os, "fsync", side_effect=KeyboardInterrupt()):
+            self.failure("interrupted, retry measurement", status=130)
+        self.retry()
+
+
+    def test_unset(self):
+        self.config.write_text("")
+        self.failure("configure paths.metrics outside the repository")
+
+    def test_wrong_font(self):
+        original = self.font.read_bytes()
+        for identity in ("Consolas Bold", "Iodine Regular"):
+            with self.subTest(identity=identity), TTFont(ROOT / "system/Iodine-Regular.ttf") as font:
+                font["name"].setName(identity, 4, 3, 1, 1033)
+                font.save(self.font)
+                self.failure("check reference sample.ttf face 0")
+        self.font.write_bytes(original)
+        self.retry()
+
+    def test_before_link(self):
+        fdopen = m.os.fdopen
+        for operation in ("write", "short", "flush"):
+            @contextlib.contextmanager
+            def faulty(*args):
+                with fdopen(*args) as stream:
+                    def write(data):
+                        if operation == "short":
+                            return stream.write(data[:-1])
+                        if operation == "write":
+                            raise OSError("private details")
+                        return stream.write(data)
+
+                    def flush():
+                        if operation == "flush":
+                            raise OSError("private details")
+                        stream.flush()
+                    yield SimpleNamespace(write=write, flush=flush)
+            with self.subTest(operation=operation):
+                with patch.object(m.os, "fdopen", faulty):
+                    self.failure("cannot publish snapshot, check storage and retry")
+                self.retry()
+                self.target.unlink()
+
+
 class CommitCheck(unittest.TestCase):
     def test_modes(self):
         import subprocess
@@ -369,22 +564,36 @@ class CommitCheck(unittest.TestCase):
             self.assertEqual(hook().returncode, 0)
             git("commit", "-qm", "open")
             base = git("rev-parse", "HEAD")
-            with TTFont(seed) as font:
-                font["name"].setName("Arial", 1, 3, 1, 1033)
-                font.save(path)
-            for kind in ["font", "snapshot", "legacy"]:
-                if kind == "snapshot":
-                    path.write_text('{"private_metrics":1,"families":{}}')
-                if kind == "legacy":
-                    path.write_text('{"upm":1,"widths":{"32":1},"vert":{}}')
-                git("add", ".")
-                result = hook()
-                self.assertNotEqual(result.returncode, 0)
-                self.assertIn("renamed.bin", result.stderr)
-                git("commit", "-qm", kind)
-                self.assertIn("renamed.bin", hook("--commit", "HEAD").stderr)
-            path.write_bytes(seed.read_bytes())
-            git("add", ".")
-            git("commit", "-qm", "clean")
-            self.assertIn("renamed.bin", hook("--commit-range", base, "HEAD").stderr)
-            self.assertEqual(hook().returncode, 0)
+            self.assertEqual(hook("--commit", "HEAD").returncode, 0)
+            git("commit", "--allow-empty", "-qm", "clean range")
+            self.assertEqual(hook("--commit-range", base, "HEAD").returncode, 0)
+            for kind in ("Arial", "Candara", "Corbel", "Constantia", "collection", "snapshot", "legacy"):
+                with self.subTest(kind=kind):
+                    base = git("rev-parse", "HEAD")
+                    if kind == "snapshot":
+                        path.write_text('{"private_metrics":1,"families":{}}')
+                    elif kind == "legacy":
+                        path.write_text('{"upm":1,"widths":{"32":1},"vert":{}}')
+                    elif kind == "collection":
+                        coll = TTCollection()
+                        coll.fonts = [TTFont(seed), TTFont(seed)]
+                        coll.fonts[1]["name"].setName("Candara", 16, 3, 1, 1033)
+                        coll.save(path)
+                        coll.close()
+                    else:
+                        with TTFont(seed) as font:
+                            font["name"].setName(kind, 1, 3, 1, 1033)
+                            font.save(path)
+                    git("add", ".")
+                    staged = hook()
+                    git("commit", "-qm", kind)
+                    single = hook("--commit", "HEAD")
+                    path.write_bytes(seed.read_bytes())
+                    git("add", ".")
+                    git("commit", "-qm", "clean")
+                    span = hook("--commit-range", base, "HEAD")
+                    self.assertEqual(hook("--commit", "HEAD").returncode, 0)
+                    for mode, result in (("staged", staged), ("single", single), ("range", span)):
+                        with self.subTest(mode=mode):
+                            self.assertNotEqual(result.returncode, 0)
+                            self.assertIn("renamed.bin", result.stderr)
