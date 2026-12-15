@@ -1,6 +1,7 @@
 """specimen.py nickel OUTDIR -- writes the Nickel Mono specimen page (index.html).
 (Adapted from Cobalt Mono's specimen script; the page layout is shared across the collection.)"""
 import sys, json, html
+from pathlib import Path
 from fontTools.ttLib import TTFont
 
 fam, outdir = sys.argv[1], sys.argv[2]
@@ -94,18 +95,18 @@ F = {
          "Consolas, eight weights with italics, and a full set of box drawing, blocks, Braille and Powerline.",
     newfiles=[("NickelMono-Variable", "200 900", "normal"), ("NickelMono-VariableItalic", "200 900", "italic")],
     basefiles=[("Inconsolata-VF", "200 900", "normal")],
-    newcmap="/home/user/work/nickel/out/fonts/variable/NickelMono[wght].ttf",
-    basecmap="/home/user/dl/inconsolata/Inconsolata[wdth,wght].ttf",
+    newcmap=Path(__file__).resolve().parents[2] / "fonts/variable/NickelMono[wght].ttf",
+    basecmap=Path(__file__).resolve().parents[1] / "base/Inconsolata[wdth,wght].ttf",
     weights=[(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"),
              (700, "Bold"), (800, "ExtraBold"), (900, "Black")], variable=True,
     features=[("ss02", "Plain zero (ss02)"), ("ss01", "Raised * ~ ^ (ss01)"), ("ss03", "Slanted quotes (ss03)")],
-    stats=[("413", "characters added"), ("1126", "units wide, as Consolas"), ("1,295", "characters per style"), ("16", "styles plus 2 variable fonts")],
+    stats=[("413", "characters added"), ("1", "cell per spacing glyph"), ("1,295", "characters per style"), ("16", "styles plus 2 variable fonts")],
     improve=[
-        ("Consolas width and line spacing", "Every character is 1126 units wide and lines are 1.171 em apart, the same as Consolas, so terminals and editors keep their columns and rows."),
+        ("Consolas width and line spacing", "The shared spacing characters follow the terminal grid. Check combining accents separately when moving text between editors."),
         ("Box drawing on the Consolas cell", "All 128 box characters and 32 blocks redrawn to fill the full line, so frames and bars join between rows."),
         ("Braille and legacy symbols", "All 256 Braille patterns for terminal graphs, plus 118 sextants, fills and diagonals that Inconsolata lacked."),
         ("Powerline and prompts", "All 20 Powerline pieces and the prompt symbols shell themes use, at every weight."),
-        ("Italics", "Inconsolata has no italic. Nickel Mono adds an 11 degree oblique, the same angle as Consolas Italic, with box and block characters kept upright."),
+        ("Italics", "Nickel Mono adds an oblique style while keeping box and block characters upright."),
     ],
     colors=dict(bg="light-dark(#f4f5f3,#121514)", ink="light-dark(#151a18,#e6ebe8)", band="light-dark(#4b5752,#2b3430)",
                 bandink="#f3f6f4", soft="light-dark(#ffffff,#1a201d)", acc="light-dark(#0f7d63,#4fd1ad)", line="light-dark(#c8cfcb,#2f3a35)"),

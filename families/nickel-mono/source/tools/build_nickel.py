@@ -13,12 +13,17 @@ import gen, kit, common
 S1, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 WEIGHTS = (200, 400, 900)
-CELL = 1126
-# Consolas 7.01 vertical metrics (read from Consolas's own files, 2048 upm). Line height 2398 units = 1.171 em.
-ASC, DESC, GAP = 1521, -527, 350
-WIN_ASC, WIN_DESC = 1884, 514
-B, T = -WIN_DESC, WIN_ASC          # terminal cell: Consolas draws its box and block characters on these limits
-ITALIC_ANGLE = 11.0                  # Consolas Italic: post.italicAngle -11
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools"))
+from measure import selected
+references = selected("nickel-mono")
+regular = references["NickelMono-Regular"]
+CELL = regular["widths"]["32"]
+ASC, DESC, GAP = regular["hhea"]
+WIN_ASC, WIN_DESC = regular["win"]
+B, T = -WIN_DESC, WIN_ASC
+ITALIC_ANGLE = -references["NickelMono-Italic"]["italicAngle"]
 UPRIGHT = [(0x2500, 0x259F), (0x2800, 0x28FF), (0x1FB00, 0x1FBFF), (0xE0A0, 0xE0D4)]
 
 def bounds(f, g):
@@ -131,7 +136,9 @@ for cp, g in masters[400].getBestCmap().items():
     if in_upright(cp): upright_glyphs.add(g)
 
 # Consolas's underline and strikeout (Regular and Bold), carried to the other weights in proportion
-UL = {400: (-266, 144), 700: (-217, 194)}; ST = {400: (512, 102), 700: (512, 194)}
+bold = references["NickelMono-Bold"]
+UL = {400: regular["underline"], 700: bold["underline"]}
+ST = {400: regular["strike"], 700: bold["strike"]}
 def lerp(tab, w, i):
     a, b = tab[400][i], tab[700][i]; return round(a + (b - a) * (w - 400) / 300)
 

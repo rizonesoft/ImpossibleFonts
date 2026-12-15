@@ -3,6 +3,18 @@
   "families": [
     {
       "slug": "argon",
+      "measured_from": {
+        "Argon-Bold": {"file": "arialbd.ttf"},
+        "Argon-BoldItalic": {"file": "arialbi.ttf"},
+        "Argon-Italic": {"file": "ariali.ttf"},
+        "Argon-Medium": null,
+        "Argon-MediumItalic": null,
+        "Argon-Regular": {"file": "arial.ttf"},
+        "Argon-SemiBold": null,
+        "Argon-SemiBoldItalic": null,
+        "Argon-Italic[wght]": null,
+        "Argon[wght]": null
+      },
       "protected": false,
       "name": "Argon",
       "role": "document",
@@ -17,6 +29,12 @@
     },
     {
       "slug": "titanium",
+      "measured_from": {
+        "Titanium-Bold": {"file": "timesbd.ttf"},
+        "Titanium-BoldItalic": {"file": "timesbi.ttf"},
+        "Titanium-Italic": {"file": "timesi.ttf"},
+        "Titanium-Regular": {"file": "times.ttf"}
+      },
       "build": [
         ["python3", "-I", "source/build_titanium.py", "base", "fonts"],
         ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/Titanium-Bold.ttf", "-o", "fonts/woff2/Titanium-Bold.woff2"],
@@ -38,6 +56,12 @@
     },
     {
       "slug": "cobalt-mono",
+      "measured_from": {
+        "CobaltMono-Bold": {"file": "courbd.ttf"},
+        "CobaltMono-BoldItalic": {"file": "courbi.ttf"},
+        "CobaltMono-Italic": {"file": "couri.ttf"},
+        "CobaltMono-Regular": {"file": "cour.ttf"}
+      },
       "build": [
         ["python3", "-I", "source/tools/build_cobalt.py", "base", "fonts/ttf", "build/report.json"],
         ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/CobaltMono-Bold.ttf", "-o", "fonts/woff2/CobaltMono-Bold.woff2"],
@@ -88,6 +112,12 @@
     },
     {
       "slug": "carbon",
+      "measured_from": {
+        "Carbon-Bold": {"file": "calibrib.ttf"},
+        "Carbon-BoldItalic": {"file": "calibriz.ttf"},
+        "Carbon-Italic": {"file": "calibrii.ttf"},
+        "Carbon-Regular": {"file": "calibri.ttf"}
+      },
       "build": [
         ["python3", "-I", "source/build_carbon.py", "base", "."],
         ["python3", "-I", "source/finish_new.py", "base/Carlito-Regular.ttf", "fonts/ttf/Carbon-Regular.ttf"],
@@ -117,6 +147,12 @@
     },
     {
       "slug": "calcium",
+      "measured_from": {
+        "Calcium-Bold": {"file": "cambriab.ttf"},
+        "Calcium-BoldItalic": {"file": "cambriaz.ttf"},
+        "Calcium-Italic": {"file": "cambriai.ttf"},
+        "Calcium-Regular": {"file": "cambria.ttc", "face": 0}
+      },
       "protected": false,
       "name": "Calcium",
       "role": "document",
@@ -131,6 +167,18 @@
     },
     {
       "slug": "germanium",
+      "measured_from": {
+        "Germanium-Bold": {"file": "georgiab.ttf"},
+        "Germanium-BoldItalic": {"file": "georgiaz.ttf"},
+        "Germanium-Italic": {"file": "georgiai.ttf"},
+        "Germanium-Medium": null,
+        "Germanium-MediumItalic": null,
+        "Germanium-Regular": {"file": "georgia.ttf"},
+        "Germanium-SemiBold": null,
+        "Germanium-SemiBoldItalic": null,
+        "Germanium-Italic[wght]": null,
+        "Germanium[wght]": null
+      },
       "protected": false,
       "name": "Germanium",
       "role": "document",
@@ -145,6 +193,17 @@
     },
     {
       "slug": "vanadium",
+      "measured_from": {
+        "Vanadium-Bold": {"file": "verdanab.ttf"},
+        "Vanadium-BoldOblique": {"file": "verdanaz.ttf"},
+        "Vanadium-ExtraLight": null,
+        "Vanadium-Oblique": {"file": "verdanai.ttf"},
+        "Vanadium-Regular": {"file": "verdana.ttf"},
+        "VanadiumCondensed-Bold": {"file": "verdanab.ttf"},
+        "VanadiumCondensed-BoldOblique": {"file": "verdanaz.ttf"},
+        "VanadiumCondensed-Oblique": {"file": "verdanai.ttf"},
+        "VanadiumCondensed-Regular": {"file": "verdana.ttf"}
+      },
       "protected": false,
       "name": "Vanadium",
       "role": "document",
@@ -159,6 +218,20 @@
     },
     {
       "slug": "selenium-ui",
+      "measured_from": {
+        "SeleniumUI-Bold": {"file": "segoeuib.ttf"},
+        "SeleniumUI-BoldItalic": {"file": "segoeuiz.ttf"},
+        "SeleniumUI-Italic": {"file": "segoeuii.ttf"},
+        "SeleniumUI-Light": {"file": "segoeuil.ttf"},
+        "SeleniumUI-LightItalic": {"file": "seguili.ttf"},
+        "SeleniumUI-Regular": {"file": "segoeui.ttf"},
+        "SeleniumUI-Semibold": {"file": "seguisb.ttf"},
+        "SeleniumUI-SemiboldItalic": {"file": "seguisbi.ttf"},
+        "SeleniumUI-Semilight": {"file": "segoeuisl.ttf"},
+        "SeleniumUI-SemilightItalic": {"file": "seguisli.ttf"},
+        "SeleniumUI-Variable": null,
+        "SeleniumUI-VariableItalic": null
+      },
       "protected": true,
       "name": "Selenium UI",
       "role": "ui",
@@ -187,12 +260,32 @@
     },
     {
       "slug": "nickel-mono",
+      "measured_from": {
+        "NickelMono-Black": null,
+        "NickelMono-BlackItalic": null,
+        "NickelMono-Bold": {"file": "consolab.ttf"},
+        "NickelMono-BoldItalic": {"file": "consolaz.ttf"},
+        "NickelMono-ExtraBold": null,
+        "NickelMono-ExtraBoldItalic": null,
+        "NickelMono-ExtraLight": null,
+        "NickelMono-ExtraLightItalic": null,
+        "NickelMono-Italic": {"file": "consolai.ttf"},
+        "NickelMono-Light": null,
+        "NickelMono-LightItalic": null,
+        "NickelMono-Medium": null,
+        "NickelMono-MediumItalic": null,
+        "NickelMono-Regular": {"file": "consola.ttf"},
+        "NickelMono-SemiBold": null,
+        "NickelMono-SemiBoldItalic": null,
+        "NickelMono-Italic[wght]": null,
+        "NickelMono[wght]": null
+      },
       "protected": false,
       "name": "Nickel Mono",
       "role": "document",
       "replaces": "Consolas",
       "base": "Inconsolata",
-      "widths": "Width match",
+      "widths": "Spacing characters match. The 25 combining marks differ.",
       "version": "1.000",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -201,6 +294,12 @@
     },
     {
       "slug": "argon-narrow",
+      "measured_from": {
+        "ArgonNarrow-Bold": {"file": "ARIALNB.TTF"},
+        "ArgonNarrow-BoldItalic": {"file": "ARIALNBI.TTF"},
+        "ArgonNarrow-Italic": {"file": "ARIALNI.TTF"},
+        "ArgonNarrow-Regular": {"file": "ARIALN.TTF"}
+      },
       "protected": false,
       "name": "Argon Narrow",
       "role": "document",
@@ -217,6 +316,12 @@
     },
     {
       "slug": "platinum",
+      "measured_from": {
+        "Platinum-Bold": {"file": "palab.ttf"},
+        "Platinum-BoldItalic": {"file": "palabi.ttf"},
+        "Platinum-Italic": {"file": "palai.ttf"},
+        "Platinum-Regular": {"file": "pala.ttf"}
+      },
       "protected": false,
       "name": "Platinum",
       "role": "document",
@@ -233,6 +338,20 @@
     },
     {
       "slug": "gold",
+      "measured_from": {
+        "Gold-Bold": {"file": "GARABD.TTF"},
+        "Gold-BoldItalic": null,
+        "Gold-ExtraBold": null,
+        "Gold-ExtraBoldItalic": null,
+        "Gold-Italic": {"file": "GARAIT.TTF"},
+        "Gold-Medium": null,
+        "Gold-MediumItalic": null,
+        "Gold-Regular": {"file": "GARA.TTF"},
+        "Gold-SemiBold": null,
+        "Gold-SemiBoldItalic": null,
+        "Gold-Italic[wght]": null,
+        "Gold[wght]": null
+      },
       "protected": false,
       "name": "Gold",
       "role": "document",
@@ -247,6 +366,12 @@
     },
     {
       "slug": "cesium",
+      "measured_from": {
+        "Cesium-Bold": {"file": "GOTHICB.TTF"},
+        "Cesium-BoldItalic": {"file": "GOTHICBI.TTF"},
+        "Cesium-Italic": {"file": "GOTHICI.TTF"},
+        "Cesium-Regular": {"file": "GOTHIC.TTF"}
+      },
       "protected": false,
       "name": "Cesium",
       "role": "document",
@@ -263,6 +388,14 @@
     },
     {
       "slug": "copper",
+      "measured_from": {
+        "Copper-Bold": {"file": "comicbd.ttf"},
+        "Copper-BoldItalic": {"file": "comicz.ttf"},
+        "Copper-Italic": {"file": "comici.ttf"},
+        "Copper-Light": null,
+        "Copper-LightItalic": null,
+        "Copper-Regular": {"file": "comic.ttf"}
+      },
       "protected": false,
       "name": "Copper",
       "role": "document",
@@ -277,6 +410,9 @@
     },
     {
       "slug": "manganese-math",
+      "measured_from": {
+        "ManganeseMath-Regular": {"file": "cambria.ttc", "face": 1}
+      },
       "protected": false,
       "name": "Manganese Math",
       "role": "math",
@@ -352,6 +488,11 @@
     },
     {
       "slug": "tungsten-dings",
+      "measured_from": {
+        "TungstenDings-Regular": {"file": "wingding.ttf"},
+        "TungstenDings2-Regular": {"file": "WINGDNG2.TTF"},
+        "TungstenDings3-Regular": {"file": "WINGDNG3.TTF"}
+      },
       "protected": false,
       "name": "Tungsten Dings",
       "role": "symbols",
@@ -366,6 +507,9 @@
     },
     {
       "slug": "rhodium-web",
+      "measured_from": {
+        "RhodiumWeb-Regular": {"file": "webdings.ttf"}
+      },
       "protected": false,
       "name": "Rhodium Web",
       "role": "symbols",
@@ -380,6 +524,9 @@
     },
     {
       "slug": "sulfur-symbol",
+      "measured_from": {
+        "SulfurSymbol-Regular": {"file": "symbol.ttf"}
+      },
       "protected": false,
       "name": "Sulfur Symbol",
       "role": "symbols",
@@ -413,6 +560,12 @@
     },
     {
       "slug": "thallium",
+      "measured_from": {
+        "Thallium-Bold": {"file": "tahomabd.ttf"},
+        "Thallium-BoldOblique": null,
+        "Thallium-Oblique": null,
+        "Thallium-Regular": {"file": "tahoma.ttf"}
+      },
       "protected": false,
       "name": "Thallium",
       "role": "document",
@@ -427,6 +580,26 @@
     },
     {
       "slug": "terbium",
+      "measured_from": {
+        "Terbium-Black": null,
+        "Terbium-BlackItalic": null,
+        "Terbium-Bold": {"file": "trebucbd.ttf"},
+        "Terbium-BoldItalic": {"file": "trebucbi.ttf"},
+        "Terbium-ExtraBold": null,
+        "Terbium-ExtraBoldItalic": null,
+        "Terbium-ExtraLight": null,
+        "Terbium-ExtraLightItalic": null,
+        "Terbium-Italic": {"file": "trebucit.ttf"},
+        "Terbium-Light": null,
+        "Terbium-LightItalic": null,
+        "Terbium-Medium": null,
+        "Terbium-MediumItalic": null,
+        "Terbium-Regular": {"file": "trebuc.ttf"},
+        "Terbium-SemiBold": null,
+        "Terbium-SemiBoldItalic": null,
+        "Terbium-Thin": null,
+        "Terbium-ThinItalic": null
+      },
       "protected": false,
       "name": "Terbium",
       "role": "document",
@@ -441,6 +614,12 @@
     },
     {
       "slug": "lutetium-mono",
+      "measured_from": {
+        "LutetiumMono-Bold": null,
+        "LutetiumMono-BoldOblique": null,
+        "LutetiumMono-Oblique": null,
+        "LutetiumMono-Regular": {"file": "lucon.ttf"}
+      },
       "protected": false,
       "name": "Lutetium Mono",
       "role": "document",
@@ -455,6 +634,9 @@
     },
     {
       "slug": "iridium",
+      "measured_from": {
+        "Iridium-Regular": {"file": "impact.ttf"}
+      },
       "protected": false,
       "name": "Iridium",
       "role": "document",
@@ -470,6 +652,18 @@
     },
     {
       "slug": "francium",
+      "measured_from": {
+        "Francium-Demi": {"file": "FRADM.TTF"},
+        "Francium-DemiCond": {"file": "FRADMCN.TTF"},
+        "Francium-DemiItalic": {"file": "FRADMIT.TTF"},
+        "Francium-Heavy": {"file": "FRAHV.TTF"},
+        "Francium-HeavyItalic": {"file": "FRAHVIT.TTF"},
+        "Francium-Medium": {"file": "framd.ttf"},
+        "Francium-MediumCond": {"file": "FRAMDCN.TTF"},
+        "Francium-MediumItalic": {"file": "framdit.ttf"},
+        "FranciumVariable-Italic[wght]": null,
+        "FranciumVariable[wght]": null
+      },
       "protected": false,
       "name": "Francium",
       "role": "document",
@@ -485,6 +679,23 @@
     },
     {
       "slug": "barium",
+      "measured_from": {
+        "Barium-Bold": {"file": "bahnschrift.ttf", "location": "Bold"},
+        "Barium-BoldCondensed": {"file": "bahnschrift.ttf", "location": "BoldCondensed"},
+        "Barium-BoldSemiCondensed": {"file": "bahnschrift.ttf", "location": "BoldSemiCondensed"},
+        "Barium-Condensed": {"file": "bahnschrift.ttf", "location": "Condensed"},
+        "Barium-Light": {"file": "bahnschrift.ttf", "location": "Light"},
+        "Barium-LightCondensed": {"file": "bahnschrift.ttf", "location": "LightCondensed"},
+        "Barium-LightSemiCondensed": {"file": "bahnschrift.ttf", "location": "LightSemiCondensed"},
+        "Barium-Regular": {"file": "bahnschrift.ttf", "location": "Regular"},
+        "Barium-SemiBold": {"file": "bahnschrift.ttf", "location": "SemiBold"},
+        "Barium-SemiBoldCondensed": {"file": "bahnschrift.ttf", "location": "SemiBoldCondensed"},
+        "Barium-SemiBoldSemiCondensed": {"file": "bahnschrift.ttf", "location": "SemiBoldSemiCondensed"},
+        "Barium-SemiCondensed": {"file": "bahnschrift.ttf", "location": "SemiCondensed"},
+        "Barium-SemiLight": {"file": "bahnschrift.ttf", "location": "SemiLight"},
+        "Barium-SemiLightCondensed": {"file": "bahnschrift.ttf", "location": "SemiLightCondensed"},
+        "Barium-SemiLightSemiCondensed": {"file": "bahnschrift.ttf", "location": "SemiLightSemiCondensed"}
+      },
       "protected": false,
       "name": "Barium",
       "role": "document",
@@ -500,6 +711,12 @@
     },
     {
       "slug": "argon-rounded",
+      "measured_from": {
+        "ArgonRounded-Bold": {"file": "ARLRDBD.TTF"},
+        "ArgonRounded-Medium": null,
+        "ArgonRounded-Regular": null,
+        "ArgonRounded-SemiBold": null
+      },
       "protected": false,
       "name": "Argon Rounded",
       "role": "document",
@@ -515,6 +732,12 @@
     },
     {
       "slug": "boron",
+      "measured_from": {
+        "Boron-Bold": {"file": "BOOKOSB.TTF"},
+        "Boron-BoldItalic": {"file": "BOOKOSBI.TTF"},
+        "Boron-Italic": {"file": "BOOKOSI.TTF"},
+        "Boron-Regular": {"file": "BOOKOS.TTF"}
+      },
       "protected": false,
       "name": "Boron",
       "role": "document",
@@ -531,6 +754,12 @@
     },
     {
       "slug": "cerium",
+      "measured_from": {
+        "Cerium-Bold": {"file": "SCHLBKB.TTF"},
+        "Cerium-BoldItalic": {"file": "SCHLBKBI.TTF"},
+        "Cerium-Italic": {"file": "SCHLBKI.TTF"},
+        "Cerium-Regular": {"file": "CENSCBK.TTF"}
+      },
       "protected": false,
       "name": "Cerium",
       "role": "document",
@@ -547,6 +776,46 @@
     },
     {
       "slug": "silicon",
+      "measured_from": {
+        "SiliconBanner-Bold": {"file": "SitkaVF.ttf", "location": "Banner-Bold"},
+        "SiliconBanner-BoldItalic": {"file": "SitkaVF-Italic.ttf", "location": "Banner-BoldItalic"},
+        "SiliconBanner-Italic": {"file": "SitkaVF-Italic.ttf", "location": "Banner-Italic"},
+        "SiliconBanner-Regular": {"file": "SitkaVF.ttf", "location": "Banner"},
+        "SiliconBanner-Semibold": {"file": "SitkaVF.ttf", "location": "Banner-Semibold"},
+        "SiliconBanner-SemiboldItalic": {"file": "SitkaVF-Italic.ttf", "location": "Banner-SemiboldItalic"},
+        "SiliconDisplay-Bold": {"file": "SitkaVF.ttf", "location": "Display-Bold"},
+        "SiliconDisplay-BoldItalic": {"file": "SitkaVF-Italic.ttf", "location": "Display-BoldItalic"},
+        "SiliconDisplay-Italic": {"file": "SitkaVF-Italic.ttf", "location": "Display-Italic"},
+        "SiliconDisplay-Regular": {"file": "SitkaVF.ttf", "location": "Display"},
+        "SiliconDisplay-Semibold": {"file": "SitkaVF.ttf", "location": "Display-Semibold"},
+        "SiliconDisplay-SemiboldItalic": {"file": "SitkaVF-Italic.ttf", "location": "Display-SemiboldItalic"},
+        "SiliconHeading-Bold": {"file": "SitkaVF.ttf", "location": "Heading-Bold"},
+        "SiliconHeading-BoldItalic": {"file": "SitkaVF-Italic.ttf", "location": "Heading-BoldItalic"},
+        "SiliconHeading-Italic": {"file": "SitkaVF-Italic.ttf", "location": "Heading-Italic"},
+        "SiliconHeading-Regular": {"file": "SitkaVF.ttf", "location": "Heading"},
+        "SiliconHeading-Semibold": {"file": "SitkaVF.ttf", "location": "Heading-Semibold"},
+        "SiliconHeading-SemiboldItalic": {"file": "SitkaVF-Italic.ttf", "location": "Heading-SemiboldItalic"},
+        "SiliconSmall-Bold": {"file": "SitkaVF.ttf", "location": "Small-Bold"},
+        "SiliconSmall-BoldItalic": {"file": "SitkaVF-Italic.ttf", "location": "Small-BoldItalic"},
+        "SiliconSmall-Italic": {"file": "SitkaVF-Italic.ttf", "location": "Small-Italic"},
+        "SiliconSmall-Regular": {"file": "SitkaVF.ttf", "location": "Small"},
+        "SiliconSmall-Semibold": {"file": "SitkaVF.ttf", "location": "Small-Semibold"},
+        "SiliconSmall-SemiboldItalic": {"file": "SitkaVF-Italic.ttf", "location": "Small-SemiboldItalic"},
+        "SiliconSubheading-Bold": {"file": "SitkaVF.ttf", "location": "Subheading-Bold"},
+        "SiliconSubheading-BoldItalic": {"file": "SitkaVF-Italic.ttf", "location": "Subheading-BoldItalic"},
+        "SiliconSubheading-Italic": {"file": "SitkaVF-Italic.ttf", "location": "Subheading-Italic"},
+        "SiliconSubheading-Regular": {"file": "SitkaVF.ttf", "location": "Subheading"},
+        "SiliconSubheading-Semibold": {"file": "SitkaVF.ttf", "location": "Subheading-Semibold"},
+        "SiliconSubheading-SemiboldItalic": {"file": "SitkaVF-Italic.ttf", "location": "Subheading-SemiboldItalic"},
+        "SiliconText-Bold": {"file": "SitkaVF.ttf", "location": "Text-Bold"},
+        "SiliconText-BoldItalic": {"file": "SitkaVF-Italic.ttf", "location": "Text-BoldItalic"},
+        "SiliconText-Italic": {"file": "SitkaVF-Italic.ttf", "location": "Text-Italic"},
+        "SiliconText-Regular": {"file": "SitkaVF.ttf", "location": "Text"},
+        "SiliconText-Semibold": {"file": "SitkaVF.ttf", "location": "Text-Semibold"},
+        "SiliconText-SemiboldItalic": {"file": "SitkaVF-Italic.ttf", "location": "Text-SemiboldItalic"},
+        "Silicon-Italic[opsz,wght]": {"file": "SitkaVF-Italic.ttf", "location": "default"},
+        "Silicon[opsz,wght]": {"file": "SitkaVF.ttf", "location": "default"}
+      },
       "protected": false,
       "name": "Silicon",
       "role": "document",

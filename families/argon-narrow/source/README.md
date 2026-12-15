@@ -1,5 +1,7 @@
 # Argon Narrow source
 
+Follow [the private measurement procedure](../../../docs/private-metrics.md) before building. Set `IMPOSSIBLE_METRICS` to the verified snapshot digest.
+
 Argon Narrow is a modified version of Liberation Sans Narrow 1.07.6 sources (name table 1.07.5; Copyright 2010 Oracle and/or
 its affiliates), taken from the upstream `liberation-sans-narrow` repository at commit
 `5462920fee502b688604472e65af49af951bdd56`. LIBERATION is a trademark of Red Hat, Inc.; it is used here
@@ -15,7 +17,6 @@ licence is the GNU GPL v2 with the font exceptions in `../License.txt`; the full
 | `tools/small_figures.pe` | FontForge script that draws ⁰ ⁶ ⁹ and the superior signs from the regular figures |
 | `tools/fontlib.py` | Small outline helpers shared with Argon (written for this project) |
 | `tools/verify_argon_narrow.py` | Compares a built font with a JSON of reference widths and metrics |
-| `tools/read_metrics.py` | Writes that JSON from a font you have a licence for (only numbers are read) |
 | `tools/glyphsheet.py`, `small_sizes.py`, `tile.py`, `doc_images.py` | The check sheets and the pictures in `docs/` |
 
 ## Build
@@ -31,7 +32,4 @@ writes `out/fonts/ttf/ArgonNarrow-*.ttf` and `out/fonts/woff2/ArgonNarrow-*.woff
 
 ## Checking against Arial Narrow
 
-The target widths for the handful of characters that had drifted are a table of numbers in
-`build_argon_narrow.py`. To check a build yourself, run `read_metrics.py` on your own copy of
-Arial Narrow and then `verify_argon_narrow.py` on each style. Arial Narrow itself is not part of this
-package.
+Run `python3 tools/verify_argon_narrow.py out/fonts/ttf/ArgonNarrow-Regular.ttf Regular` for the regular style. Supply the corresponding style for each of the other three files.

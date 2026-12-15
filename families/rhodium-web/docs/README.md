@@ -18,17 +18,12 @@ documents show the right symbols again.
 - Manufacturer Rizonetech / Impossible OS (rizonetech.com), vendor ID `RZNT`, embedding allowed (fsType 0).
 - **No outlines come from Webdings.** Every picture is a Noto drawing. The slot list comes from Unicode's published
   Webdings mapping (Unicode 7.0, from the source tables in Unicode document WG2 N4384, as tabulated at alanwood.net).
-  From Derick's copy of Webdings only the numbers were read: each slot's advance width and ink box and the line
-  heights. That file is not part of Rhodium Web, its source or its zip.
+  The private reference workflow supplies only advances and line metrics.
 
 ## Metric compatibility: matches
 
-- Units per em 2048, as in Webdings.
 - **Every slot has Webdings' advance width** (223 of 223), so rows of pictures keep their length.
-- Line metrics equal Webdings': ascent 1638, descent 410, no line gap, the same in hhea, OS/2 typo and the Windows
-  clipping heights.
-- Each picture is scaled and placed to fill the original picture's ink box. Where Noto's picture has a very different
-  shape, it is matched by area instead and kept inside the advance width and the line.
+- The line metrics follow Webdings. The rebuild uses open drawing bounds to center each picture inside its cell.
 
 ## Coverage
 

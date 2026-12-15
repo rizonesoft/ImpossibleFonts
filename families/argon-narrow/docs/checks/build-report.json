@@ -17,22 +17,6 @@
     "sups",
     "zero"
    ],
-   "hhea": [
-    1916,
-    -434,
-    0
-   ],
-   "typo": [
-    1491,
-    -431,
-    269
-   ],
-   "win": [
-    1888,
-    431
-   ],
-   "use_typo_metrics": false,
-   "italic_angle": 0.0,
    "arial_narrow_check": {
     "shared_characters": 656,
     "width_differences": 0,
@@ -58,22 +42,6 @@
     "sups",
     "zero"
    ],
-   "hhea": [
-    1916,
-    -434,
-    0
-   ],
-   "typo": [
-    1491,
-    -431,
-    269
-   ],
-   "win": [
-    1910,
-    431
-   ],
-   "use_typo_metrics": false,
-   "italic_angle": 0.0,
    "arial_narrow_check": {
     "shared_characters": 656,
     "width_differences": 0,
@@ -99,22 +67,6 @@
     "sups",
     "zero"
    ],
-   "hhea": [
-    1916,
-    -434,
-    0
-   ],
-   "typo": [
-    1491,
-    -425,
-    275
-   ],
-   "win": [
-    1873,
-    431
-   ],
-   "use_typo_metrics": false,
-   "italic_angle": -12.0,
    "arial_narrow_check": {
     "shared_characters": 656,
     "width_differences": 0,
@@ -140,22 +92,6 @@
     "sups",
     "zero"
    ],
-   "hhea": [
-    1916,
-    -434,
-    0
-   ],
-   "typo": [
-    1491,
-    -431,
-    269
-   ],
-   "win": [
-    1916,
-    434
-   ],
-   "use_typo_metrics": false,
-   "italic_angle": -12.0,
    "arial_narrow_check": {
     "shared_characters": 656,
     "width_differences": 0,

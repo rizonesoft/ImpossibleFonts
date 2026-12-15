@@ -9,6 +9,9 @@
 [paths]
 # Where temporary files and full logs go, outside the repository. Empty: the operating system's temporary folder.
 scratch = ""
+# An existing user-owned mode 0700 directory outside the checkout on Linux storage.
+# tools/measure.py refuses missing or unsafe settings. Example location: ~/.local/share/impossible-fonts/metrics
+metrics = ""
 
 [vault]
 # The vault command line tool: a name found on PATH, or an absolute path.

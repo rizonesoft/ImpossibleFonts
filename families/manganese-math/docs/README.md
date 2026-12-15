@@ -29,19 +29,8 @@ Manganese Math cannot match Cambria Math glyph for glyph, because its letters an
 Math's own drawings with their own widths. What it does match is the layout: Cambria Math's values were
 read from Derick's licensed copy (metrics only, nothing else), and STIX's own values were tuned to them.
 
-- **MATH table spacing: 40 of 56 constants now equal Cambria Math's** (to 1/1000 em). That covers script
-  sizes (73% and 60%), every superscript and subscript shift, limits, stacks, fractions, skewed fractions,
-  over and under bars, root gaps and the root degree position. Full table: `checks/cambria-math-match.txt`.
-- **Line spacing equals Cambria Math's**: ascent 0.779 em, descent 0.222 em, line gap 0.172 em (hhea and
-  OS/2 typo). A line holding an equation is as tall as it is in Word.
-- **Not matched, on purpose:**
-  - Rule thickness stays 0.068 em (Cambria 0.065), in 10 constants. It has to equal the stroke of STIX's own
-    minus sign, root bar and fraction bars, or they would look mismatched.
-  - Math axis stays 0.258 em (Cambria 0.286). It is the middle of STIX's own plus, minus and equals signs.
-  - Accent base heights and the radical extra ascender stay STIX's, because they follow STIX's letter heights.
-  - Windows clipping heights (usWinAscent and usWinDescent) stay STIX's 2.627 and 1.641 em. They only
-    control where Windows cuts off tall glyphs, and STIX's are already tall enough for its largest
-    delimiters. Cambria Math's are taller still (3.117 and 2.463).
+- Forty of 56 layout values match. These cover script sizes and shifts, limits, stacks, fractions, bars and roots. See `checks/cambria-math-match.txt`.
+- Line spacing matches Cambria Math. The math axis, accent heights and rule thickness follow the STIX drawings. The Windows clipping heights accommodate large delimiters.
   - Advance widths of letters and symbols are STIX's. An equation is about as wide as in Cambria Math but
     not exactly; this doesn't move text around it the way a body font would, because equations sit on
     their own line or inline as a block.
@@ -50,9 +39,7 @@ read from Derick's licensed copy (metrics only, nothing else), and STIX's own va
 
 ### 1. Cambria Math's layout values
 
-The 40 MATH constants and the line metrics above. In practice: superscripts and subscripts are slightly
-larger and easier to read on screen, limits sit closer to ∑ and ∫, display fractions open up a little, and
-the degree of a cube root sits higher, at 65% of the root's height.
+The layout adjustments change the sizes of scripts and the placement of limits, fractions and root degrees.
 
 ### 2. Reaction and paired arrows that stretch
 
@@ -175,17 +162,8 @@ python3 -I source/build_manganese.py STIXTwoMath-Regular.ttf fonts/ttf/Manganese
 python3 -I source/make_woff2.py fonts/ttf/ManganeseMath-Regular.ttf fonts/woff2/ManganeseMath-Regular.woff2
 ```
 
-The Cambria Math values are written into `build_manganese.py` as numbers; the script does not read any
-Microsoft file. Needs fontTools and skia-pathops.
+The build requires fontTools, skia-pathops and a [private measurement snapshot](../../../docs/private-metrics.md).
 
 ## Cambria and Calcium (collection review)
 
-Optional check asked for with the Cambria upload: the uploaded Cambria Regular (version 6.99, from current
-Windows) against Calcium 1.000 Regular, advance widths only (`checks/calcium-vs-cambria-widths.txt`, read-only, Calcium not edited). Of 611 characters in both
-fonts, 430 differ by 1/1000 em or more, including most of Basic Latin (57 of 95) and Latin-1. Examples:
-figures are 554 units in Cambria (all the same width) against 362 to 517 in Calcium's default figures; A is
-623 against 599; e is 488 against 441; o is 531 against 480 (all in 1/1000 em). So Calcium's letters, which are Caladea's, do not carry the widths of this Cambria version. Caladea was
-made to match an earlier Cambria; whether Microsoft changed the widths since, or Caladea only ever matched
-loosely, the "same widths as Cambria" statement in Calcium's docs needs a second look by whoever owns
-Calcium. Calcium's
-tabular figures (554) do match Cambria's figures.
+An earlier comparison found width differences between Calcium and Cambria. The full comparison belongs to the pack width checks. See `checks/calcium-vs-cambria-widths.txt` for the historical counts.

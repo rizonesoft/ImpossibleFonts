@@ -1,8 +1,10 @@
 # Manganese Math build scripts
 
+Follow [the private measurement procedure](../../../docs/private-metrics.md) before building. Set `IMPOSSIBLE_METRICS` to the verified snapshot digest.
+
 - `build_manganese.py`: builds Manganese Math from STIX Two Math 2.12. Usage:
   `python3 -I build_manganese.py STIXTwoMath-Regular.ttf ManganeseMath-Regular.ttf build-log.txt`.
-  Cambria Math's layout values are written in it as plain numbers; it reads no Microsoft file.
+  The private snapshot supplies the individual math layout values and line metrics.
   Needs fontTools and skia-pathops.
 - `make_woff2.py`: writes the WOFF2 web font.
 - `mathtest.html`, `arrows.html`: the MathML test pages used for the checks. They expect `before.ttf`

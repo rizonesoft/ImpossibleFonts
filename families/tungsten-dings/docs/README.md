@@ -23,9 +23,7 @@ WOFF2 copies are in `fonts/woff2/`.
 - Manufacturer Rizonetech / Impossible OS (rizonetech.com), vendor ID `RZNT`, embedding allowed (fsType 0).
 - **No outlines come from Wingdings.** Every drawing is a Noto drawing (or new). The slot list, meaning which symbol
   belongs at which key, comes from Unicode's published Wingdings mappings (added to Unicode 7.0 from the source
-  tables in Unicode document WG2 N4384, as tabulated at alanwood.net). From Derick's copies of the Microsoft fonts
-  only the numbers were read: each slot's advance width and ink box and the line heights, so Tungsten Dings lines up
-  the same way. Those files are not part of Tungsten Dings, its source or its zip.
+  tables in Unicode document WG2 N4384, as tabulated at alanwood.net). Only advances and line metrics come from the private reference workflow.
 
 ## Three families, not three styles
 
@@ -37,13 +35,9 @@ check boxes for arrows.
 
 ## Metric compatibility: matches
 
-- Units per em 2048, as in the originals.
 - **Every slot has the original's advance width** (223 of 223 in Tungsten Dings, 217 of 217 in Tungsten Dings 2,
   208 of 208 in Tungsten Dings 3), so lines of symbols, bullets and table columns keep their length.
-- Line metrics equal each original's: ascent/descent 1841/432 (Tungsten Dings), 1727/432 (2) and 1900/432 (3), the
-  same in hhea, OS/2 typo and the Windows clipping heights, with no line gap. Line spacing doesn't change.
-- Each symbol is scaled and placed to fill the original symbol's ink box. Where Noto's symbol has a very different
-  shape from the original's box, it is matched by area instead and kept inside the advance width and the line.
+- The line metrics follow the originals. The rebuild uses open drawing bounds to center each symbol inside its cell.
 
 ## Coverage
 

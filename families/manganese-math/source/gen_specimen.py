@@ -39,11 +39,11 @@ FORMULAS = [
     ("Gauss's law", m('<mo>&#x222E;</mo><mi mathvariant="bold">E</mi><mo>&#x22C5;</mo><mi>d</mi><mi mathvariant="bold">A</mi><mo>=</mo><mfrac><msub><mi>Q</mi><mtext>enc</mtext></msub><msub><mi>&#x3B5;</mi><mn>0</mn></msub></mfrac>', True)),
 ]
 BETTER = [
-    ("Script sizes like Cambria Math", "Superscripts and subscripts are a little larger: 73% and 60% of the text size, as in Cambria Math, up from 70% and 55%, so exponents stay readable on screen.",
+    ("Script sizes like Cambria Math", "Larger superscripts and subscripts make nested expressions easier to read.",
      m('<msup><mi>e</mi><msup><mi>x</mi><msup><mi>y</mi><mi>z</mi></msup></msup></msup><mo>+</mo><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup>')),
     ("Limits and fractions placed as in Word", "The gaps and shifts for limits, fractions and stacks use Cambria Math's values, so equations typed in Word keep the same height and spacing.",
      m('<munderover><mo>&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>c</mi><mo>&#x2212;</mo><mi>d</mi></mrow></mfrac>', True)),
-    ("Root degree raised", "The 3 in a cube root sits higher and closer to the root sign, at 65% of the root's height, as in Cambria Math.",
+    ("Root degree raised", "The degree of a cube root sits higher and closer to the root sign.",
      m('<mroot><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mn>3</mn></mroot>')),
     ("Stacked arrows that stretch", "Reaction arrows such as ⇌ and ⇄ now stretch under text like → does. STIX Two Math kept them at one size.",
      m('<mi>A</mi><mover><mo stretchy="true">&#x21CC;</mo><mtext>catalyst</mtext></mover><mi>B</mi>')),
@@ -52,7 +52,6 @@ BETTER = [
     ("Three new symbols", "⟊ (vertical bar with a crossbar), ⟎ and ⟏ (squared logical and, or) are drawn to match the rest of the font.",
      '<span class="mf">p ⟎ q ⟏ r ⟊ s</span>'),
 ]
-CONSTS = open(sys.argv[3]).read() if len(sys.argv) > 3 else ''
 
 e = html.escape
 better_html = ''.join(

@@ -1,4 +1,5 @@
 import json, sys, html
+from pathlib import Path
 from fontTools.ttLib import TTFont
 
 def ranges(cps):
@@ -13,7 +14,7 @@ def ranges(cps):
 
 def cm(p): return set(TTFont(p).getBestCmap())
 
-B = '/home/user/base/libnarrow/LiberationSansNarrow-'
+B = str(Path(__file__).resolve().parents[2] / "specimen/f/OriginalNarrow-")
 N = sys.argv[1] + '/ArgonNarrow-'   # folder with the four Argon Narrow TTFs
 
 AN = dict(
@@ -40,11 +41,11 @@ AN = dict(
    ('Romanian letters','With the text marked as Romanian, Ş and Ţ get the correct comma below.','<span lang=ro>Şcoala, ţară, Ştefan, Ţepeş</span>','locl',None),
    ('Italic too','Every feature works in the italics and bolds.','<span class=f-frac>3/8</span> x<span class=f-sups>2</span> H<span class=f-subs>2</span>O <span class=f-zero>0O</span>','','italic'),
   ],
-  cmaps={'regular': (cm(B+'Regular.ttf'), cm(N+'Regular.ttf')), 'italic': (cm(B+'Italic.ttf'), cm(N+'Italic.ttf'))},
+  cmaps={'regular': (cm(B+'Regular.woff2'), cm(N+'Regular.ttf')), 'italic': (cm(B+'Italic.woff2'), cm(N+'Italic.ttf'))},
   gridstyles=[('regular','Regular','normal',400),('italic','Italic','italic',400)],
   styles=[('Argon Narrow',400,'normal','Regular'),('Argon Narrow',400,'italic','Italic'),('Argon Narrow',700,'normal','Bold'),('Argon Narrow',700,'italic','Bold Italic')],
-  rough=['The italic angle in the font says -12 degrees, the true slant of the letters; Arial Narrow says -9.7. Widths and line breaks are not affected.',
-         'In Bold the no-break space is twice as wide as the space, because Arial Narrow Bold has the same widths.',
+  rough=['The italic angle follows the slant of the open drawings and differs from Arial Narrow.',
+         'In Bold the no-break space is wider than the space.',
          'New superiors, inferiors and signs are made from the existing figures by scaling and weight correction, not drawn by hand.',
          'No Vietnamese, and Greek and Cyrillic only as far as the WGL4 set.',
          'The fontbakery checker still flags Arial Narrow’s own line-spacing values and the figure kerning kept from the base. Both are on purpose.'],

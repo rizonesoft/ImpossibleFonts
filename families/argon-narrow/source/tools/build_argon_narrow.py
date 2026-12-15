@@ -42,21 +42,13 @@ DESC = ("Argon Narrow is the Impossible OS condensed sans serif for documents th
 SMALL = {"Regular": (58.65, 19.6, 563), "Bold": (48.43, 37.6, 694),
          "Italic": (58.56, 21.0, 563), "BoldItalic": (48.50, 36.6, 693)}
 
-# --- Arial Narrow advance widths where the base differs (numbers read from Arial Narrow 2.40) ----------
-WIDTHS = {
-    "Regular":    {0x00AF: 1024, 0x00B5: 1180, 0x02C9: 559, 0x0439: 934, 0x2126: 1573, 0x2190: 2048, 0x2219: 467},
-    "Bold":       {0x00A0: 934, 0x00AF: 1024, 0x00B5: 1180, 0x01FA: 1251, 0x01FB: 1024, 0x02C9: 559,
-                   0x0439: 1026, 0x2126: 1573, 0x2219: 467},
-    "Italic":     {0x00AF: 1024, 0x02C9: 559, 0x045E: 909, 0x2126: 1573, 0x2190: 2048, 0x2206: 1253, 0x2219: 467},
-    "BoldItalic": {0x00AF: 1024, 0x00B5: 1180, 0x02C9: 559, 0x2126: 1573, 0x2219: 467},
-}
-# --- Arial Narrow vertical metrics (hhea, typo, win), underline, strikeout, xAvgCharWidth -----------
-VMET = {
-    "Regular":    dict(hhea=(1916, -434, 0), typo=(1491, -431, 269), win=(1888, 431), ul=(-217, 150), avg=741),
-    "Bold":       dict(hhea=(1916, -434, 0), typo=(1491, -431, 269), win=(1910, 431), ul=(-217, 150), avg=803),
-    "Italic":     dict(hhea=(1916, -434, 0), typo=(1491, -425, 275), win=(1873, 431), ul=(-217, 150), avg=741),
-    "BoldItalic": dict(hhea=(1916, -434, 0), typo=(1491, -431, 269), win=(1916, 434), ul=(-217, 215), avg=803),
-}
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools"))
+from measure import selected
+references = selected("argon-narrow")
+VMET = {style: references["ArgonNarrow-" + style] for style in STYLES}
+WIDTHS = {style: {int(cp): width for cp, width in ref["widths"].items()} for style, ref in VMET.items()}
 SUP_NATIVE = {0x2074: "glyph653", 0x2075: "glyph654", 0x2077: "glyph655", 0x2078: "glyph656"}
 INF_DROP = -930        # inferior figures sit 930 units below the superiors (as in Argon)
 
@@ -101,7 +93,7 @@ def outlines(f, style):
     italic = "Italic" in style; ang = 12.0 if italic else 0.0; slant = math.tan(math.radians(ang))
     if "FFTM" in f: del f["FFTM"]
     # 2a  U+02C9 gets its own glyph (the old one stays as the accent inside Ā ā Ē ...), U+00AF a full-width bar
-    # U+02C9 takes a copy of the base's spacing macron (its bar fits Arial Narrow's 559 advance); the old
+    # U+02C9 takes a copy of the base's spacing macron (its bar fits the target advance); the old
     # uni02C9 glyph, a wider bar, stays as the accent inside the precomposed letters
     g = copy.deepcopy(glyf[cm[0x00AF]]); add_glyph(f, "macronmod", g, hmtx[cm[0x00AF]][0], 0x02C9)
     mac = glyf[cm[0x00AF]]
@@ -116,7 +108,7 @@ def outlines(f, style):
     cm = f.getBestCmap()
     # 2c  remaining advance widths: change the advance and keep the drawing centred in it
     for cp, w in WIDTHS[style].items():
-        if cp == 0x00AF: continue
+        if cp == 0x00AF or cp not in cm: continue
         n = cm[cp]; a = hmtx[n][0]
         if a == w: continue
         if any(c != cp and g == n for c, g in cm.items()):     # glyph shared with another character: split it
@@ -233,8 +225,8 @@ def tables(f, style, sups, signs):
     hh.ascent, hh.descent, hh.lineGap = m["hhea"]
     o.sTypoAscender, o.sTypoDescender, o.sTypoLineGap = m["typo"]
     o.usWinAscent, o.usWinDescent = m["win"]
-    post.underlinePosition, post.underlineThickness = m["ul"]
-    o.yStrikeoutPosition, o.yStrikeoutSize = 530, 102
+    post.underlinePosition, post.underlineThickness = m["underline"]
+    o.yStrikeoutPosition, o.yStrikeoutSize = m["strike"]
     o.xAvgCharWidth = m["avg"]
     bold, italic = "Bold" in style, "Italic" in style
     o.fsSelection = (1 if italic else 0) | (32 if bold else 0) | (64 if not (bold or italic) else 0)   # no USE_TYPO_METRICS, as Arial Narrow

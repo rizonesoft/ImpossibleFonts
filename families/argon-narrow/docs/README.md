@@ -34,10 +34,10 @@ The base was drawn to Arial Narrow's widths, but 5 to 9 characters per style had
 |---|---|
 | Characters shared with Arial Narrow | 656 in each style; Arial Narrow has none that Argon Narrow lacks |
 | Advance widths | **0 differences** in all four styles. Fixed from the base: macron ¯ (widened to 1024), modifier macron ˉ, micro µ, ohm Ω, й, ў, left arrow ←, increment ∆, bullet operator ∙, Ǻ ǻ (Bold) and the no-break space (Bold). Each outline was kept centred in its new width. |
-| Line spacing | Same as Arial Narrow: hhea 1916 / -434 / 0, typo 1491 / -431 / 269 (Italic -425 / 275), Windows ascent and descent per style (Regular 1888 / 431, Bold 1910 / 431, Italic 1873 / 431, Bold Italic 1916 / 434), USE_TYPO_METRICS off. |
-| xAvgCharWidth | Same (741 Regular and Italic, 803 Bold and Bold Italic) |
-| Underline and strikeout | Same as Arial Narrow, including Bold Italic's thicker underline |
-| Italic angle | **Kept at -12 degrees**, the true slant of the outlines; Arial Narrow says -9.7. Changing only the number would make carets and synthetic layout lean the wrong amount. Layout and line breaks are not affected. |
+| Line spacing | Matches Arial Narrow |
+| Average width | Matches Arial Narrow |
+| Underline and strikeout | Match Arial Narrow |
+| Italic angle | Follows the open drawings |
 
 Arial Narrow's font files were used only to read these numbers. No outline, glyph or other data from
 them is in this package, and they are not part of any release.
@@ -77,8 +77,7 @@ language. Kerning (GPOS) is unchanged from the base.
 
 ## Known rough edges
 
-- The italic angle says -12 degrees where Arial Narrow says -9.7 (see above).
-- In Bold, the no-break space is 934 units wide while the space is 467, because Arial Narrow Bold has the same two widths. Text that uses no-break spaces will look looser in Bold, exactly as with Arial Narrow.
+- The italic angle differs from Arial Narrow. In Bold the no-break space is wider than the space.
 - The slash of the slashed zero is a little shorter in Bold, to keep it inside the narrow counter.
 - New superiors, inferiors and signs are drawn from the existing figures by scaling and weight correction, not hand-drawn.
 - Kerning between figures is kept from the base, so figures in tables can shift by a few units.

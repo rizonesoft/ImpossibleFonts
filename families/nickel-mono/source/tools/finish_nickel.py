@@ -11,6 +11,12 @@ from fontTools.otlLib.builder import buildStatTable
 from fontTools.ttLib.removeOverlaps import removeOverlaps
 import ttfautohint
 
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools"))
+from measure import selected
+references = selected("nickel-mono")
+CELL = references["NickelMono-Regular"]["widths"]["32"]
 SRC, OUT = sys.argv[1], sys.argv[2]
 FAMILY, PS, VERSION = "Nickel Mono", "NickelMono", "1.000"
 VFAMILY, VPS = "Nickel Mono Variable", "NickelMonoVariable"
@@ -40,7 +46,7 @@ def base_names(f, fam, sub, full, ps, typo=None):
     o = f["OS/2"]
     o.panose.bFamilyType, o.panose.bProportion = 2, 9   # Latin text, monospaced
     o.achVendID = "RZNT"
-    o.xAvgCharWidth = 1126        # Consolas's value: every character is one cell (ligature glyphs left out)
+    o.xAvgCharWidth = references["NickelMono-Regular"]["avg"]
     f["head"].fontRevision = float(VERSION)
     cr = f.getBestCmap().get(0x0D)
     if cr and not f["glyf"][cr].numberOfContours:
@@ -77,7 +83,7 @@ def finish_vf(path, italic):
     f["head"].macStyle = 2 if italic else 0
     add_notdef(f)
     # U+2800 BRAILLE PATTERN BLANK has no dots, so the generator made no glyph for it; it is an empty
-    # cell, so map it to the space glyph (same 1126 advance) rather than leave it missing
+    # cell, so map it to the space glyph (same cell advance) rather than leave it missing
     for t in f["cmap"].tables:
         if t.isUnicode(): t.cmap[0x2800] = t.cmap.get(0x20, "space")
     name_stylistic_sets(f)
@@ -111,7 +117,7 @@ def add_notdef(f):
         p.moveTo(pts[0]); [p.lineTo(q) for q in pts[1:]]; p.closePath()
     g = p.glyph(); g.recalcBounds(f["glyf"])
     f["glyf"][".notdef"] = g
-    f["hmtx"][".notdef"] = (1126, g.xMin)
+    f["hmtx"][".notdef"] = (CELL, g.xMin)
     if "gvar" in f and ".notdef" in f["gvar"].variations: del f["gvar"].variations[".notdef"]
 
 

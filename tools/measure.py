@@ -1,0 +1,300 @@
+"""Read licensed layout numbers only, into a private immutable snapshot on WSL."""
+import csv
+import fcntl
+import hashlib
+import importlib.util
+import json
+import os
+import stat
+import sys
+from contextlib import contextmanager
+from pathlib import Path
+
+from fontTools.misc.fixedTools import otRound
+from fontTools.ttLib import TTFont
+from fontTools.varLib.varStore import VarStoreInstancer
+from fontTools.varLib.mvar import MVAR_ENTRIES
+
+ROOT = Path(__file__).resolve().parents[1]
+WINDOWS = Path("/mnt/c/Windows/Fonts")
+SKILL = ROOT / ".codex/skills/font-family-builder/scripts/read_metrics.py"
+EXCLUDED = {"iodine", "neodymium", "neon", "tellurium-mono", "molybdenum", "bismuth", "indium"}
+
+
+def module(path):
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    result = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(result)
+    return result
+
+
+class Reference(TTFont):
+    """Limit the skill reader to layout numbers, including lazy dependencies."""
+    permitted = {"head", "maxp", "name", "hhea", "hmtx", "OS/2", "cmap", "post",
+                 "MATH", "fvar", "avar", "HVAR", "MVAR"}
+
+    def __getitem__(self, tag):
+        if tag not in self.permitted:
+            raise ValueError(f"unapproved table {tag}")
+        return super().__getitem__(tag)
+
+
+def vary(font, location):
+    if location == "default":
+        return
+    axes = font["fvar"].axes
+    # The named styles use the registered Windows instance coordinates.
+    for instance in font["fvar"].instances:
+        label = font["name"].getDebugName(instance.subfamilyNameID)
+        if label and label.replace(" ", "").casefold() == location.replace("-", "").casefold():
+            coords = instance.coordinates
+            break
+    else:
+        raise ValueError(f"missing variable style {location}")
+    normalized = font.normalizeLocation(coords)
+    if "HVAR" in font:
+        table = font["HVAR"].table
+        store = VarStoreInstancer(table.VarStore, axes, normalized)
+        metrics = font["hmtx"].metrics
+        for gid, name in enumerate(font.getGlyphOrder()):
+            index = table.AdvWidthMap.mapping[name] if table.AdvWidthMap else gid
+            width, bearing = metrics[name]
+            metrics[name] = width + otRound(store[index]), bearing
+    elif "gvar" in font and any(normalized.values()):
+        raise ValueError("variable widths unavailable without outlines")
+    if "MVAR" in font:
+        table = font["MVAR"].table
+        store = VarStoreInstancer(table.VarStore, axes, normalized)
+        for record in table.ValueRecord:
+            tag, attr = MVAR_ENTRIES.get(record.ValueTag, (None, None))
+            if tag in ("OS/2", "hhea", "post"):
+                setattr(font[tag], attr, getattr(font[tag], attr) + otRound(store[record.VarIdx]))
+
+
+def read(path, face=0, slots=None, math_fields=(), location=None):
+    try:
+        if not path.is_file() or path.is_symlink():
+            raise ValueError("missing or unsafe reference")
+        with Reference(path, fontNumber=face, lazy=True) as font:
+            if location:
+                vary(font, location)
+            if slots is not None:
+                table = font["cmap"].getcmap(3, 0)
+                if table is None:
+                    raise ValueError("missing symbol cmap")
+                # Only public slots are queried. No proprietary slot list is emitted.
+                public = {cp: table.cmap[0xf000 + cp] for cp in slots if 0xf000 + cp in table.cmap}
+                font.getBestCmap = lambda: public
+            # Each call owns a private module instance. Its only font handle
+            # is the restricted, face-selected reader above.
+            reader = module(SKILL)
+            reader.TTFont = lambda *args, **kwargs: font
+            values = reader.read(path)
+            if not values["widths"]:
+                raise ValueError("empty required coverage")
+            result = {k: v for k, v in values["vert"].items() if v is not None}
+            os2 = font["OS/2"]
+            result.update(upm=values["upm"], widths=values["widths"], avg=os2.xAvgCharWidth,
+                          strike=[os2.yStrikeoutPosition, os2.yStrikeoutSize])
+            if math_fields:
+                constants = font["MATH"].table.MathConstants
+                result["math"] = {}
+                for key in math_fields:
+                    value = getattr(constants, key)
+                    result["math"][key] = getattr(value, "Value", value)
+            return result
+    except Exception as exc:
+        reason = str(exc) if isinstance(exc, ValueError) and str(exc).startswith(
+            ("missing ", "empty ", "unapproved ", "variable ")) else "invalid reference"
+        raise ValueError(f"{path.name} face {face}: {reason}") from exc
+
+
+def directory():
+    settings = module(ROOT / ".conclave/local_settings.py").read_local_settings(ROOT)
+    value = settings.get("paths", {}).get("metrics")
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("configure paths.metrics outside the repository")
+    return Path(value).expanduser()
+
+
+@contextmanager
+def locked(folder):
+    if (not folder.is_absolute() or ".." in folder.parts or folder.resolve(strict=True) != folder
+            or folder.is_relative_to(ROOT) or ROOT.is_relative_to(folder)):
+        raise ValueError("unsafe paths.metrics")
+    fd = os.open(folder, os.O_DIRECTORY | os.O_NOFOLLOW | os.O_RDONLY)
+    try:
+        info = os.fstat(fd)
+        if info.st_uid != os.getuid() or info.st_mode & 0o077:
+            raise ValueError("paths.metrics must be private and owned by this user")
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield fd
+    finally:
+        os.close(fd)
+
+
+def verify(path, data):
+    info = path.lstat()
+    if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_nlink != 1
+            or info.st_mode & 0o077 or info.st_size != len(data) or path.read_bytes() != data):
+        raise ValueError("unowned, damaged or stale private snapshot")
+
+
+def filename(data):
+    return hashlib.sha256(data).hexdigest() + ".json"
+
+
+def publish(folder, data):
+    path = folder / filename(data)
+    with locked(folder) as fd:
+        if not os.path.lexists(path):
+            tmp = os.open(folder, os.O_TMPFILE | os.O_RDWR, 0o600)
+            with os.fdopen(tmp, "wb") as stream:
+                stream.write(data)
+                stream.flush()
+                os.fsync(tmp)
+                os.link(f"/proc/self/fd/{tmp}", path.name, dst_dir_fd=fd, follow_symlinks=True)
+        os.fsync(fd)
+        verify(path, data)
+    return path
+
+
+MATH_FIELDS = (
+    'ScriptPercentScaleDown',
+    'ScriptScriptPercentScaleDown',
+    'DelimitedSubFormulaMinHeight',
+    'DisplayOperatorMinHeight',
+    'SubscriptShiftDown',
+    'SubscriptTopMax',
+    'SubscriptBaselineDropMin',
+    'SuperscriptShiftUp',
+    'SuperscriptShiftUpCramped',
+    'SuperscriptBottomMin',
+    'SuperscriptBaselineDropMax',
+    'SubSuperscriptGapMin',
+    'SuperscriptBottomMaxWithSubscript',
+    'SpaceAfterScript',
+    'UpperLimitGapMin',
+    'UpperLimitBaselineRiseMin',
+    'LowerLimitGapMin',
+    'LowerLimitBaselineDropMin',
+    'StackTopShiftUp',
+    'StackTopDisplayStyleShiftUp',
+    'StackBottomShiftDown',
+    'StackBottomDisplayStyleShiftDown',
+    'StackGapMin',
+    'StackDisplayStyleGapMin',
+    'StretchStackTopShiftUp',
+    'StretchStackBottomShiftDown',
+    'FractionNumeratorShiftUp',
+    'FractionNumeratorDisplayStyleShiftUp',
+    'FractionDenominatorShiftDown',
+    'FractionDenominatorDisplayStyleShiftDown',
+    'FractionNumDisplayStyleGapMin',
+    'FractionDenomDisplayStyleGapMin',
+    'SkewedFractionHorizontalGap',
+    'OverbarVerticalGap',
+    'UnderbarVerticalGap',
+    'RadicalVerticalGap',
+    'RadicalDisplayStyleVerticalGap',
+    'RadicalKernAfterDegree',
+    'RadicalDegreeBottomRaisePercent',
+)
+
+
+def slots_for(slug, name):
+    if slug == "sulfur-symbol":
+        with (ROOT / "families/sulfur-symbol/source/symbol-slots.csv").open(newline="") as stream:
+            return {int(row["code"], 16) for row in csv.DictReader(stream)}
+    if slug in {"tungsten-dings", "rhodium-web"}:
+        stem = {"TungstenDings": "wingdings", "TungstenDings2": "wingdings2",
+                "TungstenDings3": "wingdings3", "RhodiumWeb": "webdings"}[name.split("-")[0]]
+        text = (ROOT / "families/tungsten-dings/source/data" / (stem + ".txt")).read_text()
+        return {int(pair.split()[0], 16) for pair in text.replace("\n", "|").split("|") if pair.strip()}
+    return None
+
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate inventory field {key}")
+        result[key] = value
+    return result
+
+
+def encode(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+
+
+def inventory():
+    source = json.loads((ROOT / "pack/families.json").read_text(), object_pairs_hook=unique)["families"]
+    records = unique((f["slug"], f["measured_from"]) for f in source if "measured_from" in f)
+    if len(records) != 28 or set(records) != {f["slug"] for f in source} - EXCLUDED:
+        raise ValueError("incomplete reference inventory")
+    for slug, styles in records.items():
+        expected = {p.stem for p in (ROOT / "families" / slug / "fonts").rglob("*.ttf")}
+        if not isinstance(styles, dict) or set(styles) != expected or not any(styles.values()):
+            raise ValueError(f"{slug}: incorrect reference styles")
+        for name, record in styles.items():
+            if record is None:
+                continue
+            if (not isinstance(record, dict) or record.keys() - {"file", "face", "location"}
+                    or not isinstance(record.get("file"), str) or Path(record["file"]).name != record["file"]
+                    or Path(record["file"]).suffix.lower() not in {".ttf", ".ttc"}
+                    or type(record.get("face", 0)) is not int or record.get("face", 0) < 0
+                    or ("location" in record and not isinstance(record["location"], str))):
+                raise ValueError(f"{slug}/{name}: malformed reference")
+    return records
+
+
+def collect():
+    records = inventory()
+    result = {}
+    for slug, styles in records.items():
+        result[slug] = {}
+        for name, ref in styles.items():
+            if ref is None:
+                continue
+            try:
+                result[slug][name] = read(WINDOWS / ref["file"], face=ref.get("face", 0),
+                                          slots=slots_for(slug, name), location=ref.get("location"),
+                                          math_fields=MATH_FIELDS if slug == "manganese-math" else ())
+            except ValueError as exc:
+                raise ValueError(f"{slug}/{name}: {exc}") from exc
+    return {"private_metrics": 1, "inventory": list(hashlib.sha256(encode(records)).digest()), "families": result}
+
+
+def select(path, slug):
+    folder = directory()
+    with locked(folder):
+        data = collect()
+        raw = encode(data)
+        if Path(path) != folder / filename(raw):
+            raise ValueError("stale snapshot or wrong inventory")
+        verify(Path(path), raw)
+        return data["families"][slug]
+
+
+def selected(slug):
+    digest = os.environ.get("IMPOSSIBLE_METRICS", "")
+    if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+        raise ValueError("set IMPOSSIBLE_METRICS to the digest printed by tools/measure.py")
+    return select(directory() / (digest + ".json"), slug)
+
+
+def main():
+    try:
+        folder = directory()
+        data = collect()
+        path = publish(folder, encode(data))
+        count = sum(map(len, data["families"].values()))
+        print(f"{len(data['families'])} families, {count} reference styles, private snapshot {path.name}")
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        print(f"measure: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

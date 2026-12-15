@@ -5,7 +5,6 @@ from PIL import Image, ImageDraw, ImageFont
 
 build, data, root = sys.argv[1:4]
 report = json.load(open(os.path.join(build, 'build-report.json')))
-metrics = json.load(open(os.path.join(data, 'slot_metrics.json')))
 FAM = {
     'wingdings':  ('Tungsten Dings',   'TungstenDings-Regular',  'Wingdings',   'tungsten-dings', 'tungsten-dings'),
     'wingdings2': ('Tungsten Dings 2', 'TungstenDings2-Regular', 'Wingdings 2', 'tungsten-dings', 'tungsten-dings-2'),
@@ -27,7 +26,8 @@ for key, (fam, ps, orig, folder, slug) in FAM.items():
     rows = report[key]
     docs = os.path.join(root, folder, 'docs'); os.makedirs(docs, exist_ok=True)
     review = os.path.join(docs, 'checks', 'review'); os.makedirs(review, exist_ok=True)
-    origslots = sorted(int(s, 16) for s in metrics[key]['slots'])
+    with open(os.path.join(data, key + '.txt')) as stream:
+        origslots = sorted(int(item.split()[0], 16) for item in stream.read().replace('\n', '|').split('|') if item.strip())
     filled = {int(r['slot'], 16): r for r in rows}
     # mapping CSV
     with open(os.path.join(docs, f'{slug}-mapping.csv'), 'w', newline='') as f:

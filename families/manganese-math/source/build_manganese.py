@@ -58,36 +58,23 @@ f['head'].fontRevision = float(VERSION)
 f['head'].created = f['head'].modified = timestampFromString('Tue Dec 15 12:00:00 2026')
 
 # ---------------------------------------------------------------- 2. MATH constants
-# Cambria Math values, per em, read from the user's own copy (numbers only).
-CAMBRIA = {
-    'ScriptPercentScaleDown': 73, 'ScriptScriptPercentScaleDown': 60,
-    'DelimitedSubFormulaMinHeight': 1.465, 'DisplayOperatorMinHeight': 1.221,
-    'SubscriptShiftDown': 0.204, 'SubscriptTopMax': 0.371, 'SubscriptBaselineDropMin': 0.156,
-    'SuperscriptShiftUp': 0.366, 'SuperscriptShiftUpCramped': 0.300, 'SuperscriptBottomMin': 0.117,
-    'SuperscriptBaselineDropMax': 0.225, 'SubSuperscriptGapMin': 0.146, 'SuperscriptBottomMaxWithSubscript': 0.374,
-    'SpaceAfterScript': 0.042,
-    'UpperLimitGapMin': 0.065, 'UpperLimitBaselineRiseMin': 0.244, 'LowerLimitGapMin': 0.065, 'LowerLimitBaselineDropMin': 0.605,
-    'StackTopShiftUp': 0.459, 'StackTopDisplayStyleShiftUp': 0.757, 'StackBottomShiftDown': 0.376,
-    'StackBottomDisplayStyleShiftDown': 0.669, 'StackGapMin': 0.195, 'StackDisplayStyleGapMin': 0.322,
-    'StretchStackTopShiftUp': 0.781, 'StretchStackBottomShiftDown': 0.576,
-    'FractionNumeratorShiftUp': 0.586, 'FractionNumeratorDisplayStyleShiftUp': 0.757,
-    'FractionDenominatorShiftDown': 0.503, 'FractionDenominatorDisplayStyleShiftDown': 0.669,
-    'FractionNumDisplayStyleGapMin': 0.127, 'FractionDenomDisplayStyleGapMin': 0.127,
-    'SkewedFractionHorizontalGap': 0.391,
-    'OverbarVerticalGap': 0.168, 'UnderbarVerticalGap': 0.168,
-    'RadicalVerticalGap': 0.081, 'RadicalDisplayStyleVerticalGap': 0.168,
-    'RadicalKernAfterDegree': -0.312, 'RadicalDegreeBottomRaisePercent': 65,
-}
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+from measure import selected
+references = selected("manganese-math")
+reference = references["ManganeseMath-Regular"]
+CAMBRIA = reference["math"]
 MC = f['MATH'].table.MathConstants
 for k, v in CAMBRIA.items():
     cur = getattr(MC, k)
-    new = v if 'Percent' in k else round(v * UPM)
+    new = v if 'Percent' in k else round(v * UPM / reference["upm"])
     old = getattr(cur, 'Value', cur)
     if hasattr(cur, 'Value'):
         cur.Value = new
     else:
         setattr(MC, k, new)
-    log.append('MATH %s: %s -> %s' % (k, old, new))
+    log.append('MATH %s applied' % k)
 
 # ---------------------------------------------------------------- helpers
 def add_glyph(name, g, adv, lsb=None):
@@ -315,10 +302,11 @@ for g in flat:
 
 # ---------------------------------------------------------------- 6. line metrics
 hhea = f['hhea']
-for name, val in (('ascent', 779), ('descent', -222), ('lineGap', 172)):
-    log.append('hhea %s: %s -> %s' % (name, getattr(hhea, name), val)); setattr(hhea, name, val)
-log.append('OS/2 typo: %s/%s/%s -> 779/-222/172' % (os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap))
-os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = 779, -222, 172
+def scaled(field):
+    return [round(v * UPM / reference["upm"]) for v in reference[field]]
+hhea.ascent, hhea.descent, hhea.lineGap = scaled("hhea")
+os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = scaled("typo")
+log.append("Line metrics applied")
 os2.ulUnicodeRange2 |= 0  # unchanged blocks
 f['head'].checkSumAdjustment = 0
 # Decompose composites whose components are scaled or flipped (fontbakery transformed_components)

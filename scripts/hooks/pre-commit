@@ -92,6 +92,7 @@ sys.exit(3 if files or plans else 0)' "$1" "$2" "$3"
 }
 
 if [ "$mode" = "staged" ]; then
+    "$python" -I "$scripts_dir/private_fonts.py" staged || exit 1
     if [ -f "$scripts_dir/design-lint.py" ]; then
         "$python" -I "$scripts_dir/design-lint.py" --staged || exit 1
     fi
@@ -524,6 +525,7 @@ recover_abandoned_worktrees
 
 if [ "$mode" = "commit" ]; then
     commit_oid=$(resolve_commit_oid "$commit_arg") || exit $?
+    "$python" -I "$scripts_dir/private_fonts.py" "$commit_oid" || exit 1
     plan_lines=$(printf '%s\n' "$commit_oid" | classify_commits) || exit $?
     run_classified_plan "$plan_lines"
     exit $?
@@ -560,6 +562,7 @@ else
 fi
 
 [ -z "$commits" ] && exit 0
+printf '%s\n' "$commits" | "$python" -I "$scripts_dir/private_fonts.py" || exit 1
 plan_lines=$(printf '%s\n' "$commits" | classify_commits) || exit $?
 run_classified_plan "$plan_lines"
 exit $?

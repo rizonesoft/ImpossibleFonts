@@ -3,7 +3,6 @@
 
 Inputs (all in source/data/):
   <map>.txt            slot -> Unicode character, from Unicode's published Wingdings/Webdings mappings
-  slot_metrics.json    per-slot advance width and ink box, plus line metrics, of the font each family stands in for
   overrides.json       hand decisions (new drawings, emboldened duplicates)
 Glyph drawings come only from the open-source base fonts (SIL OFL 1.1) given with --bases.
 
@@ -96,22 +95,12 @@ def notdef(upm, asc):
         p.moveTo(pts[0]); [p.lineTo(q) for q in pts[1:]]; p.closePath()
     return p.glyph(), w
 
-def fit(rec, box, adv, asc, desc):
-    """Place a drawing in a slot. Where its shape is close to the slot's ink box, scale it to fit inside that box.
-    Where the shapes differ a lot, match the ink area instead, kept inside the advance width and the line.
-    Either way it is centred on the slot's ink box."""
+def fit(rec, adv, asc, desc):
+    """Center an open drawing with a small margin inside its advance and line."""
     gx0, gy0, gx1, gy1 = bounds(rec)
-    bx0, by0, bx1, by1 = box
     gw, gh = max(gx1 - gx0, 1), max(gy1 - gy0, 1)
-    bw, bh = max(bx1 - bx0, 1), max(by1 - by0, 1)
-    s = min(bw / gw, bh / gh)
-    ar = (gw / gh) / (bw / bh)
-    if ar > 1.35 or ar < 1 / 1.35:
-        s = min((bw * bh / (gw * gh)) ** 0.5, (adv * 0.96) / gw, (asc + desc) * 0.96 / gh, max(bw, bh) / max(gw, gh))
-    cx = (bx0 + bx1) / 2; cy = (by0 + by1) / 2
-    w2 = gw * s / 2; h2 = gh * s / 2
-    cx = min(max(cx, w2 + adv * 0.02), adv * 0.98 - w2) if gw * s < adv else adv / 2
-    cy = min(max(cy, -desc + h2), asc - h2)
+    s = min(adv / gw, (asc + desc) / gh) * 0.96
+    cx, cy = adv / 2, (asc - desc) / 2
     dx = cx - s * (gx0 + gx1) / 2
     dy = cy - s * (gy0 + gy1) / 2
     tt = TTGlyphPen(None)
@@ -123,15 +112,15 @@ def build(fam, args, bases, metrics, overrides, version):
     slotmap = load_map(os.path.join(args.data, F['map'] + '.txt'))
     ov = overrides.get(fam, {})
     order = ['.notdef', 'space']; glyphs = {}; adv = {}; cmap = {}; rows = []; used = set()
-    g, w = notdef(upm, M['ascent']); glyphs['.notdef'] = g; adv['.notdef'] = w
-    glyphs['space'] = TTGlyphPen(None).glyph(); adv['space'] = M['slots']['20']['adv']
+    g, w = notdef(upm, M['hhea'][0]); glyphs['.notdef'] = g; adv['.notdef'] = w
+    glyphs['space'] = TTGlyphPen(None).glyph(); adv['space'] = M['widths']['32']
     cmap[0x20] = cmap[0xF020] = 'space'
     names_used = {}
     for code in range(0x21, 0x100):
         key = '%02X' % code
-        if key not in M['slots']:
+        if str(code) not in M['widths']:
             continue  # the original leaves this slot empty, so do we
-        sm = M['slots'][key]; o = ov.get(key, {})
+        advance = M['widths'][str(code)]; o = ov.get(key, {})
         u = slotmap.get(code)
         if o.get('draw') == 'four_pane_window':
             rec, src, srcg, status = draw_four_pane_window(), 'new drawing', 'four-pane window', 'new'
@@ -149,8 +138,8 @@ def build(fam, args, bases, metrics, overrides, version):
         if gname in names_used:
             gname = '%s.s%s' % (gname, key)
         names_used[gname] = 1
-        glyph, s = fit(rec, sm['box'], sm['adv'], M['ascent'], -M['descent'])
-        glyphs[gname] = glyph; adv[gname] = sm['adv']; order.append(gname)
+        glyph, s = fit(rec, advance, M['hhea'][0], -M['hhea'][1])
+        glyphs[gname] = glyph; adv[gname] = advance; order.append(gname)
         cmap[code] = cmap[0xF000 + code] = gname
         if src != 'new drawing': used.add(src)
         rows.append(dict(slot=key, unicode=u, status=status, glyph=gname, source=src, source_glyph=srcg, scale=round(s, 3)))
@@ -161,7 +150,7 @@ def build(fam, args, bases, metrics, overrides, version):
     glyf = fb.font['glyf']
     hm = {gn: (adv[gn], glyf[gn].xMin if hasattr(glyf[gn], 'xMin') and glyf[gn].numberOfContours else 0) for gn in order}
     fb.setupHorizontalMetrics(hm)
-    fb.setupHorizontalHeader(ascent=M['ascent'], descent=M['descent'], lineGap=0)
+    fb.setupHorizontalHeader(ascent=M['hhea'][0], descent=M['hhea'][1], lineGap=0)
     labels = [b for b in BASES if b[0] in used]
     copyright = '; '.join(sorted({b[2] for b in labels})) + '. Modifications (c) 2026 Rizonetech / Impossible OS.'
     fam_name = F['name']
@@ -177,8 +166,8 @@ def build(fam, args, bases, metrics, overrides, version):
     }
     fb.setupNameTable(names, mac=False)
     fb.setupOS2(version=4, achVendID=VENDOR, usWeightClass=400, usWidthClass=5, fsType=0, fsSelection=0x40,
-                sTypoAscender=M['ascent'], sTypoDescender=M['descent'], sTypoLineGap=0,
-                usWinAscent=M['winAscent'], usWinDescent=M['winDescent'],
+                sTypoAscender=M['hhea'][0], sTypoDescender=M['hhea'][1], sTypoLineGap=0,
+                usWinAscent=M['win'][0], usWinDescent=M['win'][1],
                 ulCodePageRange1=1 << 31, ulCodePageRange2=0,
                 ulUnicodeRange1=0, ulUnicodeRange2=1 << (60 - 32), ulUnicodeRange3=0, ulUnicodeRange4=0,
                 usFirstCharIndex=0xF020, usLastCharIndex=0xF000 + max(c for c in cmap if c < 0x100),
@@ -208,7 +197,12 @@ def main():
     ap.add_argument('--version', default='1.000'); ap.add_argument('--only', nargs='*')
     a = ap.parse_args()
     bases = Bases(a.bases)
-    metrics = json.load(open(os.path.join(a.data, 'slot_metrics.json')))
+    from pathlib import Path
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+    from measure import selected
+    records = selected("tungsten-dings") | selected("rhodium-web")
+    metrics = {fam: records[info["ps"]] for fam, info in FAMILIES.items()}
     overrides = json.load(open(os.path.join(a.data, 'overrides.json')))
     os.makedirs(a.out, exist_ok=True)
     report = {}

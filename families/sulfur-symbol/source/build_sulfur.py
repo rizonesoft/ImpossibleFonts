@@ -2,16 +2,14 @@
 """Build Sulfur Symbol, the Impossible OS stand-in for the Symbol font.
 
 Usage:
-  python3 -I build_sulfur.py STIXTwoMath-Regular.ttf symbol-slots.csv OUT.ttf [--line-from FONT.ttf] [--log LOG]
+  python3 -I build_sulfur.py STIXTwoMath-Regular.ttf symbol-slots.csv OUT.ttf [--log LOG]
 
 * Outlines come only from STIX Two Math (SIL OFL 1.1).
 * The slot list and advance widths come from symbol-slots.csv, made from Adobe's public
   Symbol AFM metrics (the Core 14 AFM files, freely redistributable). Every glyph sits at the
   same code as in the Symbol encoding: U+F020-U+F0FE (Windows symbol cmap 3,0) and
   0x20-0xFE (Mac 1,0 mirror), exactly the layout Windows' Symbol uses.
-* --line-from: optional path to your own copy of a font whose line spacing should be matched
-  (the release was built against Windows' Symbol so lines keep the same height). Only the
-  ascent and descent are read; nothing else. Without it, STIX Two's own line spacing is used.
+* The selected private snapshot supplies line spacing.
 """
 import csv, sys, argparse
 import pathops
@@ -28,7 +26,7 @@ K = UPM / 1000.0
 
 ap = argparse.ArgumentParser()
 ap.add_argument('stix'); ap.add_argument('slots'); ap.add_argument('out')
-ap.add_argument('--line-from'); ap.add_argument('--log', default=None)
+ap.add_argument('--log', default=None)
 a = ap.parse_args()
 LOG = []
 def log(*x): LOG.append(' '.join(str(i) for i in x))
@@ -38,15 +36,14 @@ scm = src.getBestCmap(); sgs = src.getGlyphSet(); shm = src['hmtx'].metrics
 assert src['head'].unitsPerEm == 1000
 
 # ---- line spacing -------------------------------------------------------
-if a.line_from:
-    ref = TTFont(a.line_from)
-    s = UPM / ref['head'].unitsPerEm
-    ASC = round(ref['OS/2'].usWinAscent * s); DESC = round(ref['OS/2'].usWinDescent * s)
-    log('line spacing matched to', a.line_from.split('/')[-1])
-else:
-    ASC = round(src['hhea'].ascent * K); DESC = round(-src['hhea'].descent * K)
-    log('line spacing from STIX Two Math')
-log('ascent', ASC, 'descent', DESC)
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+from measure import selected
+references = selected("sulfur-symbol")
+reference = references["SulfurSymbol-Regular"]
+ASC, DESC = [round(v * UPM / reference["upm"]) for v in reference["win"]]
+log('Private line spacing applied')
 
 # ---- helpers ------------------------------------------------------------
 def path_of(u, dx=0, dy=0, sx=K, sy=K):

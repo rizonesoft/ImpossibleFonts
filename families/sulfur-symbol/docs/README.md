@@ -28,9 +28,7 @@ Symbol has one style, and so does Sulfur Symbol.
 
 - **Widths:** every slot has Adobe's Symbol width (scaled to 2048 units per em), so a line typed in Symbol is
   exactly as long in Sulfur Symbol. The glyph is centred in its slot when STIX's own drawing is narrower or wider.
-- **Line spacing:** ascent 1.005 em and descent 0.220 em with no line gap, the same as Windows' Symbol, so lines
-  set in it are as tall as before. These were read once from Derick's licensed copy of Symbol (line spacing only)
-  and are stored only in the font itself. To rebuild, the build reads them back from the released font (below).
+- **Line spacing** matches the Windows Symbol reference. The private measurement snapshot supplies the line height.
 - **Character map:** built like Windows' symbol fonts: a Windows symbol map at U+F020 to U+F0FE and a Mac map at
   0x20 to 0xFE, with the symbol character set flag. Programs that ask for Symbol by letter, by Alt code or by its
   private-use code points (U+F0xx) all get the right symbol.
@@ -73,7 +71,7 @@ None. Symbol has none, and a symbol font is used letter by letter.
 - Hinted with ttfautohint 1.8.4 in symbol mode.
 - OTS sanitiser: pass for TTF and WOFF2 (`checks/ots.txt`).
 - fontbakery universal profile: results and the reasons for what is left in `checks/fontbakery-summary.txt`.
-- Rebuilt from `source/` with the line spacing read from the released font: the new file is byte-for-byte the same.
+- The source build now reads line spacing from the selected private snapshot. See the [build instructions](../source/README.md).
 
 ## Name clashes
 

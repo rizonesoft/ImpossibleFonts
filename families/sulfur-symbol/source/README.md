@@ -1,5 +1,7 @@
 # Building Sulfur Symbol
 
+Follow [the private measurement procedure](../../../docs/private-metrics.md) before building. Set `IMPOSSIBLE_METRICS` to the verified snapshot digest.
+
 Needs Python 3 with fontTools, skia-pathops, Pillow and ttfautohint-py (`python3 -m pip install fonttools skia-pathops pillow ttfautohint-py`).
 
 1. Get STIX Two Math 2.12: `npm pack @expo-google-fonts/stix-two-math@0.4.0`, unpack it, and use
@@ -7,18 +9,13 @@ Needs Python 3 with fontTools, skia-pathops, Pillow and ttfautohint-py (`python3
 2. Build, hint, and write the WOFF2:
 
 ```
-python3 -I source/build_sulfur.py STIXTwoMath_400Regular.ttf source/symbol-slots.csv build/raw.ttf --line-from fonts/ttf/SulfurSymbol-Regular.ttf --log docs/checks/build-log.txt
+python3 -I source/build_sulfur.py STIXTwoMath_400Regular.ttf source/symbol-slots.csv build/raw.ttf --log docs/checks/build-log.txt
 python3 -m ttfautohint --symbol --no-info --windows-compatibility build/raw.ttf build/hinted.ttf
 python3 -I source/finish.py build/hinted.ttf fonts/ttf/SulfurSymbol-Regular.ttf fonts/woff2/SulfurSymbol-Regular.woff2
 python3 -I source/make_docs.py sulfur fonts/ttf/SulfurSymbol-Regular.ttf source/symbol-slots.csv .   # mapping tables and samples
 python3 -I source/sheet.py fonts/ttf/SulfurSymbol-Regular.ttf build/review                         # review sheets
 python3 -I source/gen_specimen.py sulfur . specimen/f                                                                 # specimen/index.html
 ```
-
-`--line-from` takes the line spacing (Windows ascent and descent) from a font. Pointing it at the released
-Sulfur Symbol reproduces the release byte for byte (checked). The release took it from a licensed copy of
-Symbol; nothing else was read from that file and no Symbol numbers are written in these scripts. Without
-`--line-from`, STIX's own line spacing is used.
 
 ## Inputs
 

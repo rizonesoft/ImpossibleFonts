@@ -1,8 +1,6 @@
 # Nickel Mono 1.000
 
-Nickel Mono is the Impossible OS monospaced font for text set in **Consolas**: code editors,
-terminals, consoles and documents that ask for Consolas. Every character is 1126 units wide and
-lines are 1.171 em apart, exactly as in Consolas, so columns, line breaks and page counts stay put.
+Nickel Mono is the Impossible OS monospaced font for editors, terminals and documents that request Consolas.
 It is built on **Inconsolata** and adds the terminal and text-interface characters Inconsolata lacks.
 
 - Styles: 8 weights (ExtraLight 200 to Black 900), each with an italic. Regular, Italic, Bold and
@@ -28,22 +26,18 @@ It is built on **Inconsolata** and adds the terminal and text-interface characte
 
 ## Matching Consolas: what was possible and what was chosen
 
-Consolas is a strict monospace: every glyph is 1126 units wide on a 2048-unit em. Inconsolata has a
-designed width axis (50 to 200), so the cell could be set to exactly 1126 units by choosing a width
-of 112.45 on that axis, instead of stretching outlines or padding the sides. That keeps Inconsolata's
-own proportions for the slightly wider cell, so **matching the Consolas width did not harm the design**
-and it was chosen. The fonts were then set to Consolas's vertical metrics.
+Inconsolata's width axis sets the cell without stretching individual outlines. The private reference supplies the cell and line metrics.
 
 Checked by script (`source/tools/verify_nickel.py`) against Consolas 7.01's own numbers:
 
 | | Result |
 |---|---|
-| Advance width | 1126 for every character, as Consolas, except 25 combining accents (U+0300 to U+0338), which are zero-width in Nickel Mono so they stack on the letter before them. Consolas gives them a full cell. |
+| Advance width | Spacing characters use a common cell. 25 combining marks differ. |
 | Characters shared with Consolas | 822 in the light-to-regular styles, 734 compared with Consolas Bold (Consolas Bold has fewer extras) |
-| Line spacing | Same: hhea 1521 / -527 / 350, typo 1521 / -527 / 350, Windows 1884 / 514, USE_TYPO_METRICS off. Line height 2398 units (1.171 em) everywhere. |
-| xAvgCharWidth | Same (1126) |
+| Line spacing | Matches the private reference |
+| xAvgCharWidth | Matches the private reference |
 | Underline and strikeout | Same as Consolas (Regular values for light weights, Bold values for heavy ones, in between for the middle weights) |
-| Italic angle | Same (-11 degrees) |
+| Italic angle | Matches the private reference |
 
 Consolas's own font files were used only to read these numbers. No outline, glyph or other data from
 them is in this package, and they are not part of any release.
@@ -52,14 +46,14 @@ them is in this package, and they are not part of any release.
 
 | Area | Inconsolata | Nickel Mono |
 |---|---|---|
-| Cell and line spacing | 1024-unit cell (at 2048 upm), its own line height | Consolas cell (1126) and Consolas line height, so terminals and editors keep their grid |
+| Cell and line spacing | Original cell and line height | Terminal grid aligned to the private reference |
 | Box drawing (U+2500 to U+257F) | Drawn 1.4 em tall and 16% wider than the cell, so pieces run into the next row and column (dark spots at joins, clipped tops in GDI apps) | All 128 redrawn to fill the full line height and cell width, joining across rows and columns |
 | Blocks and shades (U+2580 to U+259F) | Present, but 1.4 em tall, so stacked rows overlap | All 32 redrawn on the full cell; shades tile with no seam |
 | Braille (U+2800 to U+28FF) | Missing | All 256, for terminal graphs (btop, gdu, sparklines) |
 | Legacy computing (U+1FB00 to U+1FBFF) | Missing | 118: sextants, fills, diagonal lines and eighth blocks |
 | Powerline (U+E0A0 to U+E0D4) | Missing | All 20 pieces at every weight, overlapping 10 units so segments never show a hairline |
 | Prompt and status symbols | A few | Arrows, check marks, play and gear symbols shell themes use (⇐ ⇒ ⇔ ⎇ ⏴ ⏵ ▶ ◀ and more) |
-| Italic | None | 11 degree oblique (the Consolas angle) for all 8 weights; box, block, Braille, legacy and Powerline glyphs stay upright so frames still join |
+| Italic | None | Oblique letters with upright box drawing |
 | Missing-character box | Empty .notdef (missing characters disappear) | Visible hollow box |
 | Stylistic sets | Unnamed | Named in the font: ss01 "Raised asterisk, tilde and caret", ss02 "Zero without slash", ss03 "Slanted quotes" |
 | Hinting | Hinted for its own 1024-unit cell (the hints no longer fit once the cell changed, so they were removed) | ttfautohint on every static file (Windows compatibility mode); box, block, Braille and Powerline glyphs left unhinted on purpose so hinting cannot squash them |
@@ -85,7 +79,7 @@ Greek and Cyrillic.
 
 ## Known rough edges
 
-- Inconsolata's x-height (936) and cap height (1276) are a little smaller than Consolas's (1004 and 1307), so Nickel Mono looks slightly smaller at the same size. Outlines were not scaled up, because that would thicken the strokes against the cell.
+- Inconsolata's x-height and capitals are slightly smaller than their Consolas counterparts.
 - 42 accented capitals and comma-below letters reach above or below the Consolas Windows limits (1884 / 514), so GDI apps on Windows can clip their very tops or bottoms, as they also can with Consolas. The ExtraBold and Black weights clip a few more.
 - The 7 `dlig` ligature glyphs are wider than one cell, as in Inconsolata. They only appear if `dlig` is switched on.
 - The italics are an oblique (slanted roman), not a true cursive italic like Consolas Italic.
@@ -118,7 +112,7 @@ different family names) but show twice in font menus.
 fontconfig (`config/45-nickel-mono.conf`, also merged into the collection's `45-impossible-os-fonts.conf`):
 
 ```xml
-<!-- Nickel Mono: same widths and line spacing as Consolas -->
+<!-- Nickel Mono: matching spacing characters and line height -->
 <alias binding="same"><family>Consolas</family><accept><family>Nickel Mono</family></accept></alias>
 ```
 
