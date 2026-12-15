@@ -24,7 +24,6 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MARK = "impossible-os-font-substitutes.reg"  # only a copy of system/ holds this file
 SOURCE = "impossible-fonts"
 OS_REMOTE = "https://github.com/rizonesoft/impossible-os.git"
 
@@ -47,7 +46,8 @@ def compare(fonts, main, system, os_main):
         raise SyncError("the OS has no readable todo/imports.json")
     source = json.loads(raw).get("sources", {}).get(SOURCE)
     if source is None or not source.get("commit"):
-        left = [name for name in git(system, "ls-tree", "-r", "--name-only", os_main).splitlines() if name.rsplit("/", 1)[-1] == MARK]
+        ours = set(git(fonts, "ls-tree", "--name-only", f"{main}:system").splitlines()) - {"manifest.json", "licences"}  # names others use too
+        left = [name for name in git(system, "ls-tree", "-r", "--name-only", os_main).splitlines() if name.rsplit("/", 1)[-1] in ours]
         if left:
             return "drift", f"{left[0].rpartition('/')[0]} holds a copy of the pack that no pin names"
     if source is None:
@@ -55,7 +55,7 @@ def compare(fonts, main, system, os_main):
     pin = source.get("commit")
     if not pin:
         return "not-imported", f"registered at {source.get('path')}, nothing imported yet"
-    if not re.fullmatch(r"[0-9a-f]{40}", pin):
+    if not isinstance(pin, str) or not re.fullmatch(r"[0-9a-f]{40}", pin):
         return "drift", f"the pin {pin!r} is not a full commit id, so it can come to mean another pack"
     if git(fonts, "merge-base", "--is-ancestor", pin, main, check=False) is None:
         return "drift", f"the pin {pin[:12]} is not on the main branch of this repository"

@@ -79,6 +79,9 @@ class Pack(unittest.TestCase):
         font.unlink()
         font.symlink_to(next((self.root / "families").rglob(font.name)))
         self.refused("is not what its sources build", "check")
+        self.run_pack("build")
+        (self.root / "system/Extra.ttf").symlink_to(next((self.root / "families").rglob("*.ttf")))
+        self.refused("first Extra.ttf", "check")
 
     def test_a_failed_build_keeps_the_old_pack(self):
         self.run_pack("build")
@@ -111,9 +114,10 @@ class Pack(unittest.TestCase):
         self.assertEqual(sorted(tuple(face["cell"]) for face in found),
                          [(4, 6), (5, 12), (6, 8), (7, 12), (8, 8), (8, 12), (10, 18), (12, 16), (16, 8), (16, 12)])
         short = self.root / "Short.fon"
-        short.write_bytes(library.read_bytes()[:-2000])
-        with self.assertRaisesRegex(pack.PackError, "cut short"):
-            pack.bitmap_faces(short)
+        for missing in (1, 2000):
+            short.write_bytes(library.read_bytes()[:-missing])
+            with self.assertRaisesRegex(pack.PackError, "cut short"):
+                pack.bitmap_faces(short)
 
     def test_an_unlisted_family_is_refused(self):
         (self.root / "families/unobtainium").mkdir()

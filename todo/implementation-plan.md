@@ -19,14 +19,14 @@ Sections: 4 | Checklist items: 17
 
 ### Phase 2: Font quality
 
-Sections: 8 | Checklist items: 28
+Sections: 8 | Checklist items: 29
 
 | Status | Reference  | Deliverable                                    | Needs                         | Items |
 | ------ | ---------- | ---------------------------------------------- | ----------------------------- | ----- |
 | [ ]    | D02 T01 §1 | Selenium UI at interface sizes                 | none                          | 4     |
 | [ ]    | D02 T01 §2 | Greek and Cyrillic in Selenium UI              | none                          | 4     |
 | [ ]    | D02 T01 §3 | Icons the OS asks for in Iodine                | none                          | 3     |
-| [ ]    | D02 T01 §4 | Bismuth on a real Windows console              | windows-host, display-session | 4     |
+| [ ]    | D02 T01 §4 | Bismuth on a real Windows console              | windows-host, display-session | 5     |
 | [ ]    | D02 T02 §1 | One checker run over all 35 families           | none                          | 3     |
 | [ ]    | D02 T02 §2 | Greek and Cyrillic where the original has them | none                          | 4     |
 | [ ]    | D02 T02 §3 | Symbols and equations in Word                  | office                        | 3     |
@@ -34,4 +34,4 @@ Sections: 8 | Checklist items: 28
 
 Progress: 0/12 verified sections, 8 ready to run now.
 
-Checklist: 0/45 items completed (includes Commit items).
+Checklist: 0/46 items completed (includes Commit items).

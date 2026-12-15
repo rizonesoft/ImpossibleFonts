@@ -10,6 +10,7 @@ fonts only, because the variable ones share family names with them and only one 
 Needs fontTools (tools/requirements.txt).
 """
 import argparse
+import fcntl
 import hashlib
 import json
 import os
@@ -69,7 +70,9 @@ def bitmap_faces(path):
         while (kind := struct.unpack_from("<H", data, at)[0]):
             count = struct.unpack_from("<H", data, at + 2)[0]
             for number in range(count):
-                offset, _ = struct.unpack_from("<HH", data, at + 8 + 12 * number)
+                offset, length = struct.unpack_from("<HH", data, at + 8 + 12 * number)
+                if (offset + length) << shift > len(data):
+                    raise PackError(f"{path.name} is cut short")
                 if kind != 0x8008:
                     continue
                 offset <<= shift
@@ -175,8 +178,8 @@ def plan(root):
 
 
 def listing(folder):
-    """Every path under the folder: its hash, or None for anything that is not an ordinary file."""
-    return {path.relative_to(folder).as_posix(): None if path.is_symlink() else digest(path)
+    """Every path under the folder: its hash, or "link" for a link, which no source ever builds."""
+    return {path.relative_to(folder).as_posix(): "link" if path.is_symlink() else digest(path)
             for path in folder.rglob("*") if path.is_symlink() or not path.is_dir()}
 
 
@@ -207,12 +210,16 @@ def main(arguments=None, root=ROOT):
     parser.add_argument("command", choices=("build", "check"))
     command = parser.parse_args(arguments).command
     manifest, holds = plan(root)
-    new, old = {name: digest(source) for name, source in holds.items()}, listing(root / "system")
-    changed = sorted(name for name in new.keys() | old.keys() if name not in old or old[name] != new.get(name))
+    known = {font["file"]: font["sha256"] for font in manifest["fonts"]}
+    new, old = {name: known.get(name) or digest(source) for name, source in holds.items()}, listing(root / "system")
+    changed = sorted(name for name in new.keys() | old.keys() if old.get(name) != new.get(name))
     if command == "check" and changed:
         raise PackError(f"system/ is not what its sources build ({len(changed)} files, first {changed[0]}): run python3 tools/pack.py build")
     if changed:
-        replace(root, holds)
+        (root / "build").mkdir(exist_ok=True)
+        with open(root / "build/pack.lock", "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)  # one build at a time: they share the work folder
+            replace(root, holds)
     size = sum(font["bytes"] for font in manifest["fonts"])
     print(f"{len(manifest['families'])} families, {len(manifest['fonts'])} files, {sum(len(font['faces']) for font in manifest['fonts'])} faces, "
           f"{size / 1e6:.1f} MB, {len(manifest['substitutes'])} substitutes" + (f"; {len(changed)} files written" if changed else "; current"))

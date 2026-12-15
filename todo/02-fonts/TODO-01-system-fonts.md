@@ -110,6 +110,7 @@ Iodine answers to Segoe Fluent Icons. Impossible SDK draws its own control symbo
 
 - [ ] Install `Bismuth.fon` and read the ten sizes back through GDI. Done when: the names and cells equal the design. Cheaper substitute: opening the file.
 - [ ] Draw all 256 characters of code page 437 in the classic console and compare them with the BDF source. Done when: no pixel differs at any size. Cheaper substitute: a photo of one size.
+- [ ] Point `Terminal` at Bismuth in `substitution/impossible-os-font-substitutes.reg` and retire the optional file. Done when: the manifest maps it and the collection page says so. Cheaper substitute: leaving two answers.
 - [ ] Remove it again and leave Windows as it was. Done when: the font list equals the one from before. Cheaper substitute: leaving it.
 - [ ] Commit: `bismuth: proved on Windows`
 

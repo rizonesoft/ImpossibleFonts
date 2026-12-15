@@ -121,15 +121,18 @@ def main():
         subprocess.run(["rsvg-convert", "-w", "256", "-h", "256", str(HERE / "icon/icon-small.svg"), "-o", str(small)], check=True, timeout=60)
         subprocess.run([sys.executable, str(ROOT / "scripts/campaign-icon.py"), "frames", str(HERE / "png/icon-256.png"), str(small), str(HERE / "icon.ico")], check=True, timeout=60)
     with sync_playwright() as playwright:
+        pictures = {}  # written together at the end, so a font that fails leaves the old set whole
         browser = playwright.chromium.launch(executable_path=chrome())
         for name, light, social in (("banner-light", True, False), ("banner-dark", False, False), ("social-preview", False, True)):
             tab = browser.new_page(viewport={"width": 1280, "height": 640 if social else 360}, device_scale_factor=1 if social else 2)
             tab.set_content(page(light, social), wait_until="networkidle")
             if not tab.evaluate("async () => { await document.fonts.ready; const f = [...document.fonts]; return ['700', '800'].every(w => f.some(x => x.family.includes('Plus Jakarta Sans') && x.weight === w && x.status === 'loaded')) && f.every(x => x.status !== 'error') }"):
                 sys.exit("identity: a font did not load, nothing to trust in that picture")
-            tab.screenshot(path=str(HERE / f"{name}.png"))
+            pictures[name] = tab.screenshot()
             tab.close()
         browser.close()
+    for name, picture in pictures.items():
+        (HERE / f"{name}.png").write_bytes(picture)
 
 
 if __name__ == "__main__":
