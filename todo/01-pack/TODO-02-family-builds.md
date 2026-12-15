@@ -52,20 +52,25 @@ title: "TODO-02 -- Family Builds"
 
 **Threat model:** Linux and WSL with CPython 3.13 and 3.14 callers and pinned 3.13 builds. One source writer, concurrent runners excluded by the existing rebuild lock. Trusted reviewed scripts in ordinary directories without hostile local writers. Reject links, special files and escapes in staged trees. Treat downloads and archives as untrusted until verified against the pinned hashes.
 
-The comparison in `tools/rebuild.py` rejects every difference except the two ignored head fields. The old documentation alternative cannot satisfy the checkpoint. Fix the source until all outputs match, including web and variable fonts and every collection face. Preserve the installed pack. Never use the release as a build input. On bad inputs, timeout, failed recipe or mismatch require exit 1 naming the family and cause. Correct the source and retry from a clean staged tree under the existing lock. Use only verified bases and the pinned build environment in T01 §1.
+**Corrected 2026-12-16:** The operator confirmed the Iodine overlap and authorized reference corrections under the revised runner brief. The old common scale depended on private measurements and let 298 mapped icons exceed the cell. Use only open Fluent drawing bounds, transform each icon uniformly to fit the advance and em, and preserve the mapping and advance. Remove proprietary measurement claims. Replace prohibited names in the affected generators. Compare against v2.003, documenting each intentional change, bump affected versions, regenerate fonts, web copies, both specimens, docs and the installed pack, then require equality against the corrected references. Keep unrelated tables unchanged.
+
+Build only from verified inputs. In a clean scratch run with released fonts and unrelated families unavailable to recipes, retain references separately and compare after building. Exercise each documented invocation, Carbon without Calcium, checking every output including web and variable fonts and every collection face. Only the existing two head exceptions apply. On bad inputs, timeout, unsafe trees, failed recipe or mismatch require exit 1 naming family and cause. Preserve outside targets and retry from clean staging under the existing lock after correcting inputs and removing only the offending scratch entry.
 
 **Build order:**
 
 1. Give each family its `build` command in `pack/families.json`. Done when: `tools/rebuild.py` runs it without a hand.
 2. Compare every output with `tools/rebuild.py`. Done when: all seven families are equal.
 
+- [ ] Fit `families/iodine/source/build_iodine.py` drawings to their cells from Fluent alone, per the operator and plan finding 1. Done when: all 1019 mappings retain advances, none exceeds cell bounds and repeated icons have no colliding ink at small sizes in regression tests. Cheaper substitute: one measured scale.
+- [ ] Correct name records in the family generators under `families/` per the font builder licence rules and finding 2. Done when: tests inspect all name records for replaced names and corrected references, versions, documentation and specimens agree with the generated pack. Cheaper substitute: patching binaries.
+- [ ] Validate the entire staged tree after each recipe and qualify malformed input diagnostics in `tools/rebuild.py` per findings 4 and 7. Done when: `tests/test_rebuild.py` proves link and special file refusal, outside preservation, clean retry and family-qualified invalid catalogue failures. Cheaper substitute: checking only fonts.
 - [ ] Replace fixed folders with arguments in the build sources of `iodine`, `neon`, `neodymium`, `cobalt-mono`, `tellurium-mono`, `carbon`, `titanium`. Done when: all inputs and outputs resolve from the staged work directory and none of their files names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
 - [ ] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for all seven, including WOFF2 generation and Carbon independent of Calcium. Cheaper substitute: a note in the README.
-- [ ] Write or correct `source/README.md` of each, with the bases, the command and the time it takes. Done when: someone who follows only that file gets the same fonts. Cheaper substitute: the script as its own explanation.
-- [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal` and a scratch glyph change fails by name before a successful retry. Cheaper substitute: accepting a difference unread.
+- [ ] Write or correct `source/README.md` of each, with the bases, the command and the time it takes. Done when: each documented command runs from clean inputs and produces the full matching inventory per findings 3 and 8. Cheaper substitute: the script as its own explanation.
+- [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal` and the negative checkpoint below proves the cause per findings 5 and 6. Cheaper substitute: accepting a difference unread.
 - [ ] Commit: `fonts: families that need no measurements`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py iodine neon neodymium cobalt-mono tellurium-mono carbon titanium` exits 0, and exits 1 when one glyph of one of them is moved.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py iodine neon neodymium cobalt-mono tellurium-mono carbon titanium` exits 0. Move a TrueType drawing point in scratch source with references unchanged, require exit 1 naming family, file and glyph, then reverse and require equality for all seven. For CFF and CFF2 expect the collection face index and table. Run pack check and the unit suite.
 
 ## 2. Private measurements of the replaced fonts
 
