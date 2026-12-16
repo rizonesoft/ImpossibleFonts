@@ -344,11 +344,21 @@ Silicon and Gold keep the widths of their base and match only the line height, w
 
 ## 7. Width claims proved against the originals
 
+> **Started:** 2026-12-16T15:20Z
+
 The website and the README say that 20 families keep the exact widths of the font they replace. That was measured elsewhere and never here, and a change to a font could break it unseen.
 
 **Phase:** 1
 **Needs:** windows-host
 **Surface:** no
+
+**Corrected 2026-12-16:** The advertised count is a hypothesis. Determine exactness for direct counterparts alone. Name every null variant and the borrowed Vanadium style separately. Cover the full reviewed inventory, including collections, selected reference locations, static fonts, default variable faces and public symbol slots through Windows symbol cmap 3,0 at F000 plus the slot. Compare all shared advances as exact fractions of em, with the largest absolute difference expressed as an aggregate in em. Reject empty intersections, absent required symbol slots and changes in coverage. Report only equality for each hhea and typo line field, the Windows pair and useTypo. Do not infer identical wrapping from equal advances.
+
+**Threat model:** One trusted writer on licensed WSL, supported Python 3.13 and 3.14 callers and isolated 3.13 build workers, with public Linux CI using open fixtures. Treat external font files, inventory, maps, local configuration, command inputs, caches, Markdown and snapshots as untrusted. Preserve section 2 protections for installed read-only references and private files, including ownership, permissions, hard links, special entries, path escapes and symlinks. Preserve the rebuild lock, private lock, isolation and diagnostic redaction. Exclude hostile concurrent path replacement. Test competing lock users, interruption, I/O errors and retry. Never publish raw reference values, paths or snapshot identifiers. Permit only aggregate width results and equality indicators. Retire only the selected owned, validated snapshot after dependent verification. Never delete unrelated files.
+
+**Proof:** Test one-unit changes in exact and partial families, equal counts with altered public widths, line movement, symbol coverage, different units per em, stale claims and versions, duplicate and malformed data, explicit non-direct variants and private failure paths. Compare regenerated reports exactly with a dated ledger and bind the public layout independently of the counts. Use public layout checks after a successful family build, including the three open width claimants. No new selection requirement for any open build. Keep table comparison and compare-only semantics intact. Verify that a staged change fails even when the publication shares it. Run the full group and standalone audit before retiring the live snapshot. Document remeasurement for future runs. Verify retirement and retry on open fixtures before the final live operation.
+
+**Publication:** Use a structured catalogue classification tied to report rows. Correct claims at every source including specimen generators, both copies, family guides and the index. Preserve licensing and comparison attribution. Build and check the site, inspect rendered changes and verify pack identity.
 
 **Build order:**
 
@@ -357,9 +367,9 @@ The website and the README say that 20 families keep the exact widths of the fon
 
 - [ ] Compare every shared character of every style with the private measurements in `tools/widths.py`. Done when: it prints how many are equal, how many differ and the largest difference, and no number of the original. Cheaper substitute: a sample of letters.
 - [ ] Compare ascent, descent and line gap the same way. Done when: a family whose lines would move is named. Cheaper substitute: widths alone.
-- [ ] Write the counts into `docs/widths.md` and the date and version they were measured with. Done when: every family that claims a match has a row. Cheaper substitute: the old report.
-- [ ] Correct each claim that is not true in `README.md`, `pack/families.json`, `site/index.html` and the family docs. Done when: a test compares the claim in `pack/families.json` with the row. Cheaper substitute: rounding up.
-- [ ] Run it from `tools/rebuild.py` after a family is built. Done when: a changed width in a matched family fails the rebuild. Cheaper substitute: remembering to.
+- [ ] Write the counts into `docs/widths.md` with the date and family versions. Done when: every family that claims a match has a row. Cheaper substitute: the old report.
+- [ ] Correct each claim that is not true in `README.md`, `pack/families.json`, `site/index.html` and the family docs. Done when: a test compares the claim in `pack/families.json` with the row and both specimen copies are current. Cheaper substitute: rounding up.
+- [ ] Run the public checks from `tools/rebuild.py` after a family is built. Done when: a changed width in a matched family fails the rebuild. Cheaper substitute: remembering to.
 - [ ] Retire owned private measurements in `tools/measure.py` after the dependent checks per section 2. Done when: retirement under the same lock validates ownership, schema and digest, preserves unrelated files and recovers from deletion failure. Cheaper substitute: leaving the files behind.
 - [ ] Commit: `fonts: the width claims are measured`
 
@@ -367,5 +377,5 @@ The website and the README say that 20 families keep the exact widths of the fon
 
 ## Verification
 
-- `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py --all` and `uv run --no-project --with-requirements tools/requirements.txt python tools/widths.py` exit 0.
+- `command -p python3 -I tools/rebuild.py --all` and `uv run --no-project --with-requirements tools/requirements.txt python tools/widths.py` exit 0.
 - `python3 scripts/todo-graph.py validate` and `python3 scripts/todo-graph.py plan --check` pass.
