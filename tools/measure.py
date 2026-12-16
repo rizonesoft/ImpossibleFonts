@@ -129,7 +129,19 @@ def vary(font, location):
                 setattr(font[tag], attr, getattr(font[tag], attr) + otRound(store[record.VarIdx]))
 
 
-def regular_input(path, *, reference=False):
+def installed_reference(path, face, location, expected):
+    if path.parent != INSTALLED_FONTS or not expected:
+        return False
+    for slug, styles in inventory().items():
+        for name, record in styles.items():
+            if (record and record["file"] == path.name and record.get("face", 0) == face
+                    and record.get("location") == location
+                    and expected_name(slug, record.get("borrowed_from", name)) == expected):
+                return True
+    return False
+
+
+def regular_input(path, *, reference=None):
     """Check each component before reading from a stable local input tree."""
     path = path.absolute()
     if ".." in path.parts:
@@ -142,14 +154,14 @@ def regular_input(path, *, reference=False):
         raise ValueError("unsafe input file")
     # Windows manages shared links for installed fonts. Only the restricted,
     # read-only reference reader consumes those files. Public inputs never share.
-    if info.st_nlink != 1 and not (reference and path.parent == INSTALLED_FONTS):
+    if info.st_nlink != 1 and not (reference and installed_reference(path, *reference)):
         raise ValueError("shared input file")
     return path
 
 
 def read(path, face=0, slots=None, math_fields=(), location=None, expected=None):
     try:
-        path = regular_input(path, reference=True)
+        path = regular_input(path, reference=(face, location, expected))
         with path.open("rb") as stream:
             collection = stream.read(4) == b"ttcf"
         if type(face) is not int or face < 0 or (face != 0 and not collection):
@@ -424,10 +436,15 @@ def needs_reference(slug, name):
     return True
 
 
+# Pin the reviewed public assignments, including collection faces and variable locations.
+EXPECTED_INVENTORY = "7d7ffe782107a9d1fc24a7d54ce575f0c898a5612ac16f70a56361cdbe376cae"
+
+
 def inventory():
     source = json.loads(regular_input(ROOT / "pack/families.json").read_text(), object_pairs_hook=unique)["families"]
     records = unique((f["slug"], f["measured_from"]) for f in source if "measured_from" in f)
-    if len(records) != 28 or set(records) != {f["slug"] for f in source} - EXCLUDED:
+    if (records.keys() != REFERENCE_FAMILIES.keys() or len(source) != len(records) + len(EXCLUDED)
+            or {f["slug"] for f in source} != records.keys() | EXCLUDED):
         raise ValueError("incomplete reference inventory")
     for slug, styles in records.items():
         expected = {p.stem for p in (ROOT / "families" / slug / "fonts").rglob("*.ttf")}
@@ -449,6 +466,8 @@ def inventory():
                     or record.get("location") != expected_location(slug, name)
                     or ("location" in record and record["location"] is None)):
                 raise ValueError(f"{slug}/{name}: malformed reference")
+    if hashlib.sha256(encode(records)).hexdigest() != EXPECTED_INVENTORY:
+        raise ValueError("unexpected reference inventory")
     return records
 
 
@@ -487,7 +506,12 @@ def selected(slug):
     digest = os.environ.get("IMPOSSIBLE_METRICS", "")
     if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
         raise ValueError("set IMPOSSIBLE_METRICS to the digest printed by tools/measure.py")
-    return select(directory() / (digest + ".json"), slug)
+    try:
+        return select(directory() / (digest + ".json"), slug)
+    except FileNotFoundError:
+        raise FileNotFoundError("private snapshot unavailable, repeat measurement") from None
+    except OSError:
+        raise ValueError("cannot access private snapshot, check storage and retry") from None
 
 
 def main():

@@ -38,6 +38,29 @@ def measurements(obj):
     return isinstance(obj, list) and any(map(measurements, obj))
 
 
+def bitmap_reference(data):
+    """Check only the NE resource directory and FNT family metadata."""
+    header = struct.unpack_from("<I", data, 0x3C)[0]
+    if data[header:header + 2] != b"NE":
+        return False
+    table = header + struct.unpack_from("<H", data, header + 0x24)[0]
+    shift = struct.unpack_from("<H", data, table)[0]
+    pos = table + 2
+    while kind := struct.unpack_from("<H", data, pos)[0]:
+        count = struct.unpack_from("<H", data, pos + 2)[0]
+        if kind == 0x8008:
+            for index in range(count):
+                offset, length = struct.unpack_from("<HH", data, pos + 8 + index * 12)
+                start, end = offset << shift, (offset + length) << shift
+                if end > len(data) or end - start < 109:
+                    return True
+                name = start + struct.unpack_from("<I", data, start + 105)[0]
+                if data[name:min(name + 8, end)] != b"Bismuth\0":
+                    return True
+        pos += 8 + count * 12
+    return False
+
+
 def reference(data):
     """Read just the SFNT family labels, including every collection face."""
     def u32(pos):
@@ -46,6 +69,8 @@ def reference(data):
     def u16(pos):
         return struct.unpack_from(">H", data, pos)[0]
 
+    if data[:2] == b"MZ":
+        return bitmap_reference(data)
     if data[:4] == b"ttcf":
         offsets = (u32(12 + i * 4) for i in range(u32(8)))
     elif data[:4] in (b"OTTO", b"\0\1\0\0", b"true"):
@@ -84,7 +109,8 @@ def private(data):
         except (ValueError, UnicodeError):
             # A truncated write can retain a recognizable measurement header.
             keys = set(re.findall(rb'"([a-zA-Z_]+)"\s*:', data))
-            return (b"advance_widths_outside_combining_marks" in keys or {b"arial_narrow_check", b"hhea"} <= keys
+            return (b"families" in keys and bool({b"avg", b"hhea", b"fsSel", b"upm", b"widths"} & keys)
+                    or b"advance_widths_outside_combining_marks" in keys or {b"arial_narrow_check", b"hhea"} <= keys
                     or b"private_metrics" in keys or {b"slots", b"upm"} <= keys
                     or b"widths" in keys and bool({b"upm", b"vert"} & keys))
     return reference(data)
