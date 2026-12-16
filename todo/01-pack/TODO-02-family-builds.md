@@ -194,24 +194,37 @@ Argon comes first, because Argon Rounded is built from it and Barium, Francium a
 
 ## 4. Serif and handwriting families that match a replaced font
 
+> **Started:** 2026-12-16T06:07Z
+
 Silicon and Gold keep the widths of their base and match only the line height, which is stated on the website.
 
 **Phase:** 1
-**Needs:** none
+**Needs:** windows-host
 **Surface:** no
+
+**Threat model:** Licensed Windows reference fonts read on WSL, local Linux storage, CPython 3.13 and 3.14 callers with pinned Python 3.13 generators, open Linux CI. One trusted checkout writer. Serialize rebuilds with build/rebuild.lock and retain private snapshot locking. Trust reviewed recipes, validate catalogue inputs and hashes before use, reject links, special files and path escapes. Exclude hostile simultaneous path swaps. Include interruption, failed downloads, full disks, incomplete transfers and I/O errors.
+
+**Corrected 2026-12-16:** The old plan claimed no host need, checked three fixed paths and allowed documented mismatches. All nine require measured input. Supply one verified family record from the selected private snapshot through the isolated launcher of §3. Use docs/private-metrics.md, pack/bases.json and docs/rebuild.md. Resolve no installed originals inside a recipe. Remove old folder loaders and hardcoded private values, including Silicon spacing and specimen output. Use line metrics alone for Silicon and Gold and preserve their open advances. Never record private numbers, source files or selection digests in build outputs or diagnostics.
+
+**Reference:** Compare the 80 static fonts, six variable fonts and 86 web fonts against v2.005 using the existing table rules. Pin released creation times and preserve Silicon's two published variable web names. Correct prohibited replaced-font names at source under the font-family-builder licence rules. Retain original attribution and licences. For each changed family increment the version, explain each difference by file and table and verify all other content against the preceding release. Adopt only verified isolated results, regenerate both specimens, docs and system pack, check shaping and rendered glyphs and release the pack after green CI. Preserve the prior publication until verification. Restore interrupted adoption from a verified backup before retry.
+
+**Recovery:** Preserve the §3 launcher, comparison and privacy contract. Refuse missing, malformed or stale selection, invalid pins, busy lock, interrupted generation, failed transfers and unsafe paths with exit 1 and a cause, naming the family and failing stage where known. Preserve released files, inputs and snapshots, stop process groups, discard disposable work on retry and prove a clean rerun. Test the existing recipes and run each new recipe alone and as a relocated batch. Use two sets of open fixture measurements in Linux CI to check the intended per-style width and spacing response, including unchanged advances in both line-only families.
 
 **Build order:**
 
-1. Give each family its `build` command in `pack/families.json`. Done when: `tools/rebuild.py` runs it without a hand.
-2. Explain or remove each difference. Done when: the list is empty or every line has a reason.
+1. Verify pins and inspect release metadata. Implement the measured recipes and compare every file before adopting any repair. Done when: every discrepancy against v2.005 has a file, table, cause and verified resolution.
+2. Regenerate affected outputs and verify the full batch against the adopted releases. Done when: each of the nine families is equal with its full inventory.
 
-- [ ] Replace fixed folders with arguments in the build sources of `calcium`, `germanium`, `platinum`, `boron`, `cerium`, `cesium`, `copper`, `gold`, `silicon`. Done when: none of their files names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
-- [ ] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for all 9. Cheaper substitute: a note in the README.
-- [ ] Write or correct `source/README.md` of each, with the bases, the command and the time it takes. Done when: someone who follows only that file gets the same fonts. Cheaper substitute: the script as its own explanation.
-- [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal`, or `docs/rebuild.md` gives the table and the reason. Cheaper substitute: accepting a difference unread.
+- [ ] Replace fixed folders in the build sources of `calcium`, `germanium`, `platinum`, `boron`, `cerium`, `cesium`, `copper`, `gold`, `silicon` with staged inputs under §3. Done when: all nine build in isolation and no family file names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
+- [ ] Extend `tools/rebuild.py` and `tools/sans.py` under docs/private-metrics.md. Done when: the nine consume verified measurements with no legacy or embedded private input and preserve all published paths. Cheaper substitute: loading saved metric files.
+- [ ] Record the one build command of each in `pack/families.json` from pack/bases.json. Done when: the launcher runs each alone and in the group. Cheaper substitute: a note in the README.
+- [ ] Verify the measured responses and failure recovery in `tests/test_rebuild.py` and `tests/rebuild_sans.py` under the recovery contract above. Done when: both open batches pass on Linux and the named refusals preserve the reference and permit retry. Cheaper substitute: comparing only final files.
+- [ ] Repair and version affected fonts from `families/<slug>/source` under the reference contract above. Done when: desktop and web names pass, every table difference is justified, both specimens and the pack match, and rendered glyphs pass inspection. Cheaper substitute: changing metadata in the binary.
+- [ ] Write or correct `source/README.md` of each under docs/rebuild.md. Done when: each lists its verified bases, measured runtime and standalone command that reproduces the release. Cheaper substitute: the script as its own explanation.
+- [ ] Record the comparison against v2.005 in `docs/rebuild.md`. Done when: all 172 outputs are accounted for and all nine families report equal after repairs. Cheaper substitute: accepting a documented difference.
 - [ ] Commit: `fonts: serif and handwriting families that match a replaced font`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py calcium germanium platinum boron cerium cesium copper gold silicon` exits 0, and exits 1 when one glyph of one of them is moved.
+**Test checkpoint:** With the private selection, `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py calcium germanium platinum boron cerium cesium copper gold silicon` exits 0 with nine equal results and 172 paths. Move a glyph separately in one staged static TTF, variable TTF and WOFF2. For each, `command -p python3 -I tools/rebuild.py --compare-only <slug>` exits 1 naming the family, file, glyf table and glyph, leaves the staged tree unchanged and exits 0 after restoration.
 
 ## 5. Remaining families that match a replaced font
 
