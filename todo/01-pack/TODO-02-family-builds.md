@@ -241,25 +241,39 @@ Silicon and Gold keep the widths of their base and match only the line height, w
 
 ## 5. Remaining families that match a replaced font
 
+> **Started:** 2026-12-16T09:08Z
+
 **Corrected 2026-12-16:** Retain all build, documentation and equality obligations from section 1 for Manganese Math, Sulfur Symbol and Nickel Mono here, after section 2. Each must rebuild equal from verified bases and private measurements, without released outputs as inputs. Tungsten Dings and Rhodium Web share one source, kept in both folders today.
 
 **Phase:** 1
-**Needs:** none
+**Needs:** windows-host
 **Surface:** no
+
+**Corrected 2026-12-16 after input inspection:** The old plan omitted the host, slot input staging, mirror consumers and changed placement. A documented mismatch cannot satisfy the launcher. A fresh build discards mutations, so use compare-only on each changed output.
+
+**Threat model:** One trusted writer in WSL on a licensed Windows host, pinned Python 3.13 workers, Python 3.13 and 3.14 callers and public Linux CI. Preserve the private and build locks, isolated input and publication rules of sections 3 and 4. Reject unsafe links, special files and path escapes, corrupt or stale measurements, unverified downloads, malformed or altered slot maps and short transfers. Handle interruption, full disks and I/O errors with verified recovery. Exclude hostile simultaneous path swaps. No private numbers, reference paths, selection digests or proprietary data in public records, diagnostics or fixtures.
+
+**Inputs:** Manganese Math, Sulfur Symbol, Nickel Mono, Lutetium Mono, Tungsten Dings and Rhodium Web need the private selection under docs/private-metrics.md. Supply only the requested family record. Indium builds from the flat pinned Inter 4.1 inputs without measurements. Use only verified pack/bases.json files, staged sources, pinned public maps and the isolated runtime. No installed font or released output in a generator. Remove obsolete loaders and unpinned downloads. Preserve hand drawing, hinting, licensing, style inheritance, mappings and layout obligations. Compare MATH, variable axes, monospacing, symbol placement and shaping independently.
+
+**Shared symbols:** Keep the one public mapping, overrides, parser and recipe under the Tungsten source or shared public tools as appropriate. Use the same verified maps in measurement and generation. Rhodium keeps a guide, references the exact shared source and builds on its own with its four approved inputs. Tungsten has the extra Noto Sans input. Update all mirror assumptions in tests/test_private.py, tools/measure.py and docs/private-metrics.md. Check the historical placement changes against both approved releases and actual drawings. Check for clipped ink, wrong mapping or unexpected blank slots at representative sizes. Exercise each family without the other measurement record.
+
+**Comparison:** Account for 62 static TTFs, four variable TTFs and 66 WOFF2 files at v2.006. Repair prohibited name records or rendering defects at source, preserve attribution, bump versions and verify every table difference before adoption. Follow section 4 for the rollback drill, both specimen copies, site, system, documentation, independent rendered inspection and annotated release after a green stamp. Require equality after adoption. Keep all 132 paths. Verify standalone builds, relocated batch and both open measurement sets, including desktop and web response, refusal, preservation and retry. Use compare-only for the three staged glyph mutations.
 
 **Build order:**
 
-1. Give each family its `build` command in `pack/families.json`. Done when: `tools/rebuild.py` runs it without a hand.
-2. Explain or remove each difference. Done when: the list is empty or every line has a reason.
+1. Verify the public pins and the prior release. Remove duplicate inputs and integrate the isolated recipes. Done when: each family builds alone from its approved inputs.
+2. Resolve each discrepancy and adopt verified repairs. Done when: a fresh batch matches all published files.
 
-- [ ] Replace fixed folders with arguments in the build sources of `manganese-math`, `sulfur-symbol`, `nickel-mono`, `lutetium-mono`, `indium`, `tungsten-dings`, `rhodium-web`. Done when: none of their files names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
-- [ ] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for all seven. Cheaper substitute: a note in the README.
+- [ ] Replace fixed folders with arguments in the build sources of `manganese-math`, `sulfur-symbol`, `nickel-mono`, `lutetium-mono`, `indium`, `tungsten-dings`, `rhodium-web`. Done when: each builds in isolation and none of their files names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
+- [ ] Record the one `build` command of each in `pack/families.json`. Done when: tools/rebuild.py uses the correct inputs and one command for each of the seven, including flat Inter files. Cheaper substitute: a note in the README.
 - [ ] Write or correct `source/README.md` of each, with the bases, the command and the time it takes. Done when: someone who follows only that file gets the same fonts. Cheaper substitute: the script as its own explanation.
-- [ ] Keep the shared symbol source once, in `families/tungsten-dings/source/`, and name it from `families/rhodium-web/`. Done when: `tools/rebuild.py` builds both from it. Cheaper substitute: two copies that drift.
-- [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal`, or `docs/rebuild.md` gives the table and the reason. Cheaper substitute: accepting a difference unread.
+- [ ] Keep the shared symbol source once, in `families/tungsten-dings/source/`, and name it from `families/rhodium-web/`. Done when: measurement, both isolated builds and the private tests use the single verified source under the shared symbols contract. Cheaper substitute: two copies that drift.
+- [ ] Exercise paired open measurements and failure recovery in tests and Linux CI under the input and comparison contracts. Done when: all six measured families respond as specified, Indium stays independent, and refusal and retry preserve inputs and publications. Cheaper substitute: testing only a successful run.
+- [ ] Repair names and glyph placement at source under the comparison contract. Done when: every difference is accounted for in docs/rebuild.md, affected releases and specimens are regenerated, and rendered glyphs and the system pack pass inspection. Cheaper substitute: correcting only desktop binaries.
+- [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: all seven are equal with the complete v2.006 inventory. Cheaper substitute: accepting a difference unread.
 - [ ] Commit: `fonts: remaining families that match a replaced font`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py manganese-math sulfur-symbol nickel-mono lutetium-mono indium tungsten-dings rhodium-web` exits 0, and exits 1 when one glyph of one of them is moved.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py manganese-math sulfur-symbol nickel-mono lutetium-mono indium tungsten-dings rhodium-web` exits 0 with seven equal results and all 132 paths. Move one glyph separately in staged static TTF, variable TTF and WOFF2. For each run `command -p python3 -I tools/rebuild.py --compare-only <slug>` and require exit 1 with the family, path, glyf table and glyph, unchanged staged files and exit 0 after restoration.
 
 ## 6. Argon Narrow and the bitmap containers
 
