@@ -7,7 +7,7 @@ uv run --no-project --with-requirements tools/requirements.txt python tools/site
 uv run --no-project --with-requirements tools/requirements.txt python tools/site.py check
 ```
 
-Edit specimen markup, comparison fonts and other original resources in `families/<slug>/specimen/`. Edit the index at `site/index.html`. When changing a version in `pack/families.json`, update the family card and its version in the fontconfig example where present. The index describes repository files. Publish archive links only when downloads exist.
+Edit specimen markup, comparison fonts and other original resources in `families/<slug>/specimen/`. Edit the index at `site/index.html`. When changing a version in `pack/families.json`, update the family card using one plain text version label without nested elements and update its version in the fontconfig example where present. The index describes repository files. Publish archive links only when downloads exist.
 
 The builder locks the checkout directory during publication. On failure, correct the reported path and rerun. Inspect unexpected files manually. A failed write leaves earlier replacements complete. A stopped writer's staging file in ignored `build/` is outside the site and never reused.
 

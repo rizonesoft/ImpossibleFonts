@@ -9,7 +9,7 @@ outside hosts. Plain <a href> links to other sites are allowed (they load nothin
 Exit 1 on errors.
 """
 import sys, os, re, glob
-from urllib.parse import urlparse, unquote
+from urllib.parse import urlsplit, unquote
 
 ATTR = re.compile(r'<(link|script|img|source|iframe|video|audio|embed|object)\b[^>]*?\b(href|src|data|srcset)\s*=\s*["\']([^"\']+)["\']', re.I)
 URL = re.compile(r'url\(\s*["\']?([^"\')]+)["\']?\s*\)', re.I)
@@ -22,15 +22,16 @@ def check(root):
     files = glob.glob(os.path.join(root, '**', '*.html'), recursive=True) + glob.glob(os.path.join(root, '**', '*.css'), recursive=True)
     for p in sorted(files):
         pages += 1
-        t = open(p, encoding='utf-8', errors='replace').read()
+        with open(p, encoding='utf-8', errors='replace') as source:
+            t = source.read()
         # strip <code>/<pre> blocks so code examples are not flagged
         t_scan = re.sub(r'<(pre|code)\b.*?</\1>', '', t, flags=re.S | re.I)
         found = [m.group(3) for m in ATTR.finditer(t_scan)] + URL.findall(t_scan) + IMPORT.findall(t_scan)
-        local_a = [h for h in A.findall(t_scan) if not urlparse(h).scheme and not h.startswith(('#', 'mailto:', '//'))]
+        local_a = [h for h in A.findall(t_scan) if not urlsplit(h).scheme and not h.startswith(('#', 'mailto:', '//'))]
         for u in found + local_a:
             for part in ([s.strip().split(' ')[0] for s in u.split(',')] if ',' in u and ' ' in u else [u]):
                 refs += 1
-                pu = urlparse(part)
+                pu = urlsplit(part)
                 if part.startswith('data:') or part.startswith('#'):
                     continue
                 if pu.scheme in ('http', 'https') or part.startswith('//'):

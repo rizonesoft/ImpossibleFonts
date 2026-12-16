@@ -151,8 +151,10 @@ def visible(node):
 def validate_card(index, text, tree, slug, name, version):
     cards = [el for el in visible(tree) if el.get("id") == slug and el.tag == "article"]
     require(len(cards) == 1, index, f"missing or duplicate card for {slug}")
-    versions = ["".join(el.itertext()) for el in visible(cards[0]) if "file" in el.get("class", "").split()]
-    require(versions == [f"Version {version}"], index, f"expected {slug} version {version}")
+    labels = [el for el in visible(cards[0]) if "file" in el.get("class", "").split()]
+    # A release label is one plain text node. Nested markup can hide part of a version.
+    require(len(labels) == 1 and len(labels[0]) == 0 and labels[0].text == f"Version {version}",
+            index, f"expected {slug} version {version} as plain text")
     if slug != "tellurium-mono":
         label = name if slug != "tungsten-dings" else "Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3"
         versions = re.findall(r"&lt;!-- " + re.escape(label) + r" \(([^)]+)\)", text)

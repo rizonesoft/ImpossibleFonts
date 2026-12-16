@@ -275,6 +275,24 @@ runpy.run_path('tools/site.py', run_name='__main__')
         self.assertTrue(abandoned.exists())
         self.assertNotEqual(old, self.font.read_bytes())
 
+    def test_existing_path_parameters(self):
+        self.fixture()
+        name = "image;v2.svg"
+        (self.index.parent / name).write_text("<svg/>")
+        self.index.write_text(self.index.read_text() + f'<img src="{name}?size=2#view">')
+        self.run_site("build")
+        self.run_site("check")
+
+    def test_complete_visible_label(self):
+        self.fixture()
+        version = FAMILIES[0]["version"]
+        text = self.index.read_text()
+        for attr in ["hidden", "inert", 'style="display:none"', 'class="invisible"']:
+            with self.subTest(attr=attr):
+                value = version[:-1] + f"<b {attr}>" + version[-1] + "</b>"
+                self.index.write_text(text.replace("Version " + version, "Version " + value))
+                self.run_site("check", "site/index.html")
+
     def test_publication_references(self):
         self.fixture()
         text = self.index.read_text()
