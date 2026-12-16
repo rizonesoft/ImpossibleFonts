@@ -11,7 +11,7 @@ import runpy
 import stat
 import sys
 import tempfile
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urlsplit
 
 import html5lib
 import tinycss2
@@ -151,7 +151,7 @@ def visible(node):
 def validate_card(index, text, tree, slug, name, version):
     cards = [el for el in visible(tree) if el.get("id") == slug and el.tag == "article"]
     require(len(cards) == 1, index, f"missing or duplicate card for {slug}")
-    versions = [el.text for el in visible(cards[0]) if "file" in el.get("class", "").split()]
+    versions = ["".join(el.itertext()) for el in visible(cards[0]) if "file" in el.get("class", "").split()]
     require(versions == [f"Version {version}"], index, f"expected {slug} version {version}")
     if slug != "tellurium-mono":
         label = name if slug != "tungsten-dings" else "Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3"
@@ -246,6 +246,10 @@ def css_urls(tokens):
             yield token.value
         elif token.type == "function" and token.lower_name == "url":
             yield tinycss2.serialize(token.arguments).strip().strip("'\"")
+        elif token.type == "function" and token.lower_name in ("image-set", "-webkit-image-set", "image"):
+            for arg in token.arguments:
+                if arg.type == "string":
+                    yield arg.value
         elif token.type == "at-rule" and token.lower_at_keyword == "import":
             for arg in token.prelude:
                 if arg.type == "string":
@@ -273,7 +277,7 @@ def resources(page, text):
                     if item.strip():
                         yield item.split()[0]
             elif key in ("src", "href", "poster") or (el.tag == "object" and key == "data"):
-                if el.tag == "a" and urlparse(value).scheme in ("https", "http", "mailto"):
+                if el.tag == "a" and urlsplit(value).scheme in ("https", "http", "mailto"):
                     continue
                 yield value
 
@@ -283,14 +287,14 @@ def check_links(page, data, paths, checker):
     text = re.sub(r'<(pre|code)\b.*?</\1>', '', decode(page, data), flags=re.S | re.I)
     refs = [m.group(3) for m in checker["ATTR"].finditer(text)]
     refs += checker["URL"].findall(text) + checker["IMPORT"].findall(text)
-    refs += [h for h in checker["A"].findall(text) if not urlparse(h).scheme and not h.startswith("//")]
+    refs += [h for h in checker["A"].findall(text) if not urlsplit(h).scheme and not h.startswith("//")]
     refs.extend(resources(page, decode(page, data)))
     for ref in refs:
         parts = [s.strip().split(" ")[0] for s in ref.split(",")] if "," in ref and " " in ref else [ref]
         for part in parts:
             if part.startswith(("#", "data:")):
                 continue
-            url = urlparse(part)
+            url = urlsplit(part)
             path = unquote(url.path)
             require(not url.scheme and not url.netloc and "\\" not in path and not path.startswith("/"),
                     page, f"unsafe reference {part}")

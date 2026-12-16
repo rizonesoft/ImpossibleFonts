@@ -67,7 +67,22 @@ class Publication(unittest.TestCase):
         names.update(["Indium-SemiBold.woff2", "IndiumDisplay-SemiBold.woff2",
                       "TungstenDings2-Regular.woff2", "TungstenDings3-Regular.woff2"])
         self.assertEqual(names, {p.name for p in assets.glob("*.woff2")})
-        self.assertEqual(len(list((assets / "licences").iterdir())), 40)
+        # Independent of the site recipe. The inventory in docs/site.md names the exceptions.
+        exceptions = {
+            "argon-narrow": ["COPYING", "License.txt"],
+            "iodine": ["LICENSE.txt"],
+            **{slug: ["LICENSE"] for slug in ("vanadium", "thallium", "lutetium-mono")},
+            **{slug: ["GUST-FONT-LICENSE.txt", "lppl.txt"] for slug in ("boron", "cerium", "cesium", "platinum")},
+        }
+        licences = {}
+        for f in FAMILIES:
+            slug = f["slug"]
+            for filename in exceptions.get(slug, ["OFL.txt"]):
+                source = (ROOT / "families" / slug / filename).read_bytes()
+                self.assertEqual((ROOT / "site" / slug / filename).read_bytes(), source)
+                licences[f["name"].replace(" ", "") + "-" + filename] = source
+        self.assertEqual(len(licences), 40)
+        self.assertEqual({p.name: p.read_bytes() for p in (assets / "licences").iterdir()}, licences)
         for name, source in {
             "Bismuth": "bismuth/fonts/woff2/Bismuth8x12-Regular.woff2",
             "Francium": "francium/fonts/woff2/Francium-Medium.woff2",
@@ -259,6 +274,20 @@ runpy.run_path('tools/site.py', run_name='__main__')
         self.assertNotEqual(local_before, self.local.read_bytes())
         self.assertTrue(abandoned.exists())
         self.assertNotEqual(old, self.font.read_bytes())
+
+    def test_publication_references(self):
+        self.fixture()
+        text = self.index.read_text()
+        for value in ['<style>body{background:image-set("../missing.png" 1x)}</style>',
+                      '<style>body{background:-webkit-image-set("index.html" 1x, "missing.png" 2x)}</style>',
+                      '<img src="index.html;bad">', '<img src="index.html;bad?cache=1#p">']:
+            with self.subTest(value=value):
+                self.index.write_text(text + value)
+                self.run_site("check", "site/index.html")
+        for suffix in ["<strong>9</strong>", "<b></b>9"]:
+            with self.subTest(suffix=suffix):
+                self.index.write_text(text.replace("</span>", suffix + "</span>"))
+                self.run_site("check", "site/index.html")
 
     def test_browser_paths(self):
         self.fixture()
