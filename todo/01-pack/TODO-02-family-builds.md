@@ -300,7 +300,7 @@ Silicon and Gold keep the widths of their base and match only the line height, w
 
 **Corrected 2026-12-16:** Argon Narrow needs a private selection and an isolated FontForge worker. Bismuth uses open inputs alone. Both retain the full equality requirement after any justified change has been reviewed and adopted. The first checkpoint compares a fresh build. A negative checkpoint must preserve its deliberately altered file and use compare-only.
 
-**Threat model:** One trusted writer on a licensed WSL host, public Linux CI for open fixtures and local non-administrator Python 3.13 workers. Preserve the private selection, isolation, locking, comparison, publication and recovery boundaries of sections 3 through 5. Reject damaged downloads, changed cache bytes, unsafe links and path escapes, incomplete transfers, failed child processes and missing inputs. Exclude hostile concurrent path substitution. Never expose private values, paths or selection digests. Preserve existing publications on failure. Explain recovery and test a successful retry.
+**Threat model:** One trusted writer on a licensed WSL host, public Linux CI for open fixtures and Python 3.13 and 3.14 callers and local non-administrator Python 3.13 workers. Preserve the private selection, isolation, locking, comparison, publication and recovery boundaries of sections 3 through 5. Reject damaged downloads, changed cache bytes, unsafe links and path escapes, incomplete transfers, failed child processes and missing inputs. Exclude hostile concurrent path substitution. Never expose private values, paths or selection digests. Preserve existing publications on failure. Explain recovery and test a successful retry.
 
 **Toolchain:** Pin the upstream Linux x86-64 FontForge AppImage by release, HTTPS address and SHA-256. Reuse verified fetching. Prove warm and cold operation and refusal of changed bytes before execution. Use fresh extraction from verified bytes outside the staged source tree without FUSE, system installation or administrator access. Isolate runtime inputs and execute only the verified tool for both builds. Check bdftopcf and pass it explicitly for Bismuth. Keep network access out of the workers.
 
@@ -308,10 +308,18 @@ Silicon and Gold keep the widths of their base and match only the line height, w
 
 **Comparison and adoption:** Pin the previous inventory at v2.007. Expect eight Argon Narrow files and 61 Bismuth files, including ten each of BDF, compressed PCF, compressed PSF, OTB, TTF and WOFF2 and one Windows FON. Require table equality for every SFNT and exact comparison for other containers. Set deterministic metadata in the recipes. Do not extend the comparison exclusions to hide tool drift. Verify bitmap cells against their drawings, including OTB, and inspect the rendered results. Test the private response with open measurements, the absence of a selection for Bismuth, and relocated builds. Retain the existing licensing notices. Repair prohibited replacement names in both families at source, bump affected versions, account for every table or container difference against the tag and follow section 5 for the publication drill, guides, specimens, site, system pack and release.
 
+**Verification after plan review:**
+
+1. Use two open fixture sets with distinct style records for Argon Narrow. Check every shared advance, hhea, typo, Windows box, underline, strike, angle, useTypo and average in TTF and WOFF2, including unchanged controls. Make the verifier fail discrepancies. Compare glyphs, components, positioning, hinting and style links with v2.007. Shape fractions, superiors, local forms and alternates in both formats.
+2. Exercise download failure, bad cache, partial extraction, stale runtime, interrupted or failed conversion, missing output after successful exit, failed transfer and storage failure. Verify safe diagnostics, terminated process trees, lock reuse, preserved publications and fresh retry.
+3. Decode each BDF, PCF, PSF, FON, TTF, OTB and WOFF2 directly. Use FreeType for PCF so no pcf2bdf is required. Check all CP437 and Unicode mappings, dimensions, advances and pixels at each cell size. Break a mapping and a drawing in tests.
+4. Probe both workers through the launcher for access to unrelated records, private files, installed fonts, network and prior outputs. Check success and error streams for disclosure markers. Refuse missing, stale and damaged Argon selections. Verify standalone Bismuth and refusal and retry for a missing PCF tool.
+5. Check both inventories against an independent v2.007 path digest. Reject missing, extra and renamed paths. Run both relocated callers and verify the pinned worker.
+
 **Build order:**
 
-1. Give each family its `build` command in `pack/families.json`. Done when: `tools/rebuild.py` runs it without a hand.
-2. Review the initial differences, repair the sources and adopt verified changes. Done when: both families rebuild equal.
+1. Provision and verify the tools, stage non-Python inputs, wire both isolated workers and pass the selected record in memory. Done when: each family has a single callable command.
+2. Exercise the first builds, repair the sources and adopt verified changes. Done when: both families rebuild equal.
 
 - [ ] Replace fixed folders with arguments in the build sources of `argon-narrow` and `bismuth`. Done when: both build in isolation from staged inputs and none of their files names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
 - [ ] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for both. Cheaper substitute: a note in the README.
@@ -323,7 +331,7 @@ Silicon and Gold keep the widths of their base and match only the line height, w
 - [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal` with the complete 69 paths. Cheaper substitute: accepting a difference unread.
 - [ ] Commit: `fonts: argon Narrow and the bitmap containers`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py argon-narrow bismuth` exits 0 with two equal results. Move one glyph separately in an Argon Narrow TTF and WOFF2 and one Bismuth OTB. Run `command -p python3 -I tools/rebuild.py --compare-only <slug>` each time. Require exit 1 identifying the file and table, unchanged staged files and exit 0 after restoration.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py argon-narrow bismuth` exits 0 with two equal results. Move one glyph separately in an Argon Narrow TTF and WOFF2 and one Bismuth OTB. Separately change a byte in each of BDF, PCF, PSF and FON. Run `command -p python3 -I tools/rebuild.py --compare-only <slug>` each time. Require exit 1 identifying the file and table or byte difference, unchanged staged files and exit 0 after restoration.
 
 ## 7. Width claims proved against the originals
 
