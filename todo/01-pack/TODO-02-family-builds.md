@@ -33,7 +33,7 @@ title: "TODO-02 -- Family Builds"
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Families that need no measurements | T01 §1 | [x] |
-| 2 | §2 | Private measurements of the replaced fonts | T01 §1 | [ ] |
+| 2 | §2 | Private measurements of the replaced fonts | T01 §1 | [x] |
 | 3 | §3 | Sans families that match a replaced font | §1, §2 | [ ] |
 | 4 | §4 | Serif and handwriting families that match a replaced font | §1, §2 | [ ] |
 | 5 | §5 | Remaining families that match a replaced font | §1, §2 | [ ] |
@@ -121,9 +121,12 @@ Consumers select a snapshot by its explicit digest and verify its schema, invent
 - [x] Check staged, single-commit and commit-range content from `scripts/hooks/pre-commit` with regressions in `tests/test_private.py` per the licence rules. Done when: a planted measurement file and a Windows font are both refused by the staged check even after renaming, clean open files pass and tests never copy a Windows font into Git. Cheaper substitute: a line in .gitignore.
 - [x] Verify the command refusal and retry contract in `tests/test_private.py` against `tools/measure.py` as specified in the correction above. Done when: each command case has a recorded baseline, each new refusal has an individual pre-fix failure and passing regression, private details stay out of diagnostics and a retry returns the complete expected snapshot. Cheaper substitute: testing exceptions only in internal functions.
 - [x] Enforce the revised input boundary in `tools/measure.py` and `tests/test_private.py` per the threat model. Done when: the real run includes the installed multi-link inputs, open fixtures prove the boundary for public inputs and licensed references, and earlier snapshots remain intact. Cheaper substitute: treating every file under the installed directory as a reference.
-- [ ] Commit: `tools: measure the replaced fonts privately`
+- [x] Commit: `tools: measure the replaced fonts privately`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/measure.py` on WSL processes all 28 families. Verify private readback and a clean repeat. Run `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests`, require exit 0, and prove each new refusal with a negative test before the fix. Run pack check and confirm the installed tree is unchanged.
+
+> **Verified:** 2026-12-16 | §2 | 70d70794ef3747cd511c748800299cf2d88f50c3
+> **Review:** `docs/reviews/d01-t02-s2.json`
 
 ## 3. Sans families that match a replaced font
 
