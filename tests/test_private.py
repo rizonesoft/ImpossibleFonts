@@ -101,6 +101,21 @@ class Inventory(unittest.TestCase):
                         m.inventory()
             record["location"] = original
 
+    def test_catalogue_boundary(self):
+        data = json.loads((ROOT / "pack/families.json").read_text())
+        family = next(f for f in data["families"] if f["slug"] == "sulfur-symbol")
+        family["slug"] = "../families/sulfur-symbol"
+        with self.subTest(traversal=True), patch.object(Path, "read_text", return_value=json.dumps(data)), patch.object(Path, "rglob") as scan:
+            with self.assertRaises(ValueError):
+                m.inventory()
+            scan.assert_not_called()
+        family["slug"] = "sulfur-symbol"
+        for bad in ({"file": "another.ttf"}, {"file": "symbol.ttf", "face": 1}):
+            family["measured_from"]["SulfurSymbol-Regular"] = bad
+            with self.subTest(bad=bad), patch.object(Path, "read_text", return_value=json.dumps(data)):
+                with self.assertRaises(ValueError):
+                    m.inventory()
+
     def test_required_style(self):
         path = ROOT / "pack/families.json"
         data = json.loads(path.read_text())
@@ -494,6 +509,63 @@ class Command(unittest.TestCase):
         self.font.write_bytes(saved)
         self.retry()
 
+    def test_installed_reference_boundary(self):
+        alias = self.font.with_name("alias.ttf")
+        alias.hardlink_to(self.font)
+        with patch.object(m, "INSTALLED_FONTS", self.font.parent):
+            for name in (alias, self.font):
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    m.read(name)
+            self.assertEqual(m.encode(m.collect()), self.expected)
+            with self.assertRaises(ValueError):
+                m.regular_input(self.font)
+            m.inventory.return_value["nickel-mono"]["NickelMono-Regular"]["face"] = 1
+            with self.assertRaises(ValueError):
+                m.collect()
+        self.assertEqual(alias.read_bytes(), self.font.read_bytes())
+
+    def test_private_snapshot_links(self):
+        self.retry()
+        alias = self.out / "backup"
+        alias.hardlink_to(self.target)
+        with patch.dict(m.os.environ, {"IMPOSSIBLE_METRICS": self.target.stem}):
+            with self.assertRaises(ValueError):
+                m.selected("nickel-mono")
+            with self.assertRaises(ValueError):
+                m.publish(self.out, self.expected)
+            self.assertTrue(alias.samefile(self.target))
+            self.assertEqual(alias.read_bytes(), self.expected)
+            alias.unlink()
+            self.retry()
+            self.assertIn("NickelMono-Regular", m.selected("nickel-mono"))
+
+    def test_consumer_diagnostics(self):
+        import traceback
+        entry = ROOT / "families/nickel-mono/source/tools/prep.py"
+        original = Path.read_bytes
+        for failure in ("missing", "unreadable", "damaged"):
+            with self.subTest(failure=failure), patch.dict(m.os.environ, {"IMPOSSIBLE_METRICS": self.target.stem}):
+                if failure != "missing":
+                    self.target.write_bytes(self.expected if failure == "unreadable" else b"bad")
+                    self.target.chmod(0o600)
+                def read(path):
+                    if path == self.target and failure == "unreadable":
+                        raise PermissionError(13, "access denied", str(path))
+                    return original(path)
+                out, err = io.StringIO(), io.StringIO()
+                with patch.object(sys, "argv", [str(entry), str(self.font), str(m.ROOT / "out")]), \
+                        patch.object(sys, "path", sys.path.copy()), patch.object(Path, "read_bytes", read), \
+                        contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    try:
+                        runpy.run_path(str(entry), run_name="__main__")
+                    except (OSError, ValueError):
+                        traceback.print_exc()
+                    else:
+                        self.fail("snapshot problem ignored")
+                self.assertNotIn(str(self.out), out.getvalue() + err.getvalue())
+                self.assertNotIn(self.target.stem, out.getvalue() + err.getvalue())
+                self.assertIn("snapshot", err.getvalue())
+
     def test_public_hard_links(self):
         for source in (ROOT / "families/tungsten-dings/source/data/webdings.txt",
                        ROOT / "families/rhodium-web/source/data/overrides.json",
@@ -722,10 +794,21 @@ class CommitCheck(unittest.TestCase):
             self.assertEqual(hook("--commit", "HEAD").returncode, 0)
             git("commit", "--allow-empty", "-qm", "clean range")
             self.assertEqual(hook("--commit-range", base, "HEAD").returncode, 0)
-            for kind in ("Ink Free", "Lucida Sans Unicode", "Arial", "Candara", "Corbel", "Constantia", "collection", "snapshot", "legacy"):
+            bitmap = (ROOT / "families/bismuth/fonts/fon/Bismuth.fon").read_bytes()
+            path.write_bytes(bitmap)
+            git("add", ".")
+            self.assertEqual(hook().returncode, 0)
+            git("commit", "-qm", "open bitmap")
+            for kind in ("bitmap", "partial", "Ink Free", "Lucida Sans Unicode", "Arial", "Candara", "Corbel", "Constantia", "collection", "snapshot", "legacy"):
                 with self.subTest(kind=kind):
                     base = git("rev-parse", "HEAD")
-                    if kind == "snapshot":
+                    if kind == "bitmap":
+                        path.write_bytes(bitmap.replace(b"Bismuth\0", b"Courier\0"))
+                    elif kind == "partial":
+                        snapshot = m.encode({"private_metrics": 1, "families": {"argon": {"Argon-Regular":
+                            {"avg": 1, "hhea": [7, -2, 0], "upm": 10, "widths": {"32": 1}}}}})
+                        path.write_bytes(snapshot.split(b'"widths"')[0])
+                    elif kind == "snapshot":
                         path.write_text('{"private_metrics":1,"families":{}}')
                     elif kind == "legacy":
                         path.write_text('{"upm":1,"widths":{"32":1},"vert":{}}')
