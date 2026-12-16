@@ -91,6 +91,14 @@ The pages were made quickly and never checked with a keyboard, a screen reader's
 
 **Verification:** Use a local locked npm installation in `tools/site/` and exercise the audit in CI with Chromium. Mutate a real label, contrast, focus indicator, viewport overflow, clipped text and metadata separately. Require exit 1 for the removed label and verify reported targets. Also exercise malformed and unsafe paths, missing pages and recovery. Run the successful checkpoint again on the committed publication. Keep the full audit read-only. The command is `node tools/site/audit.mjs site`.
 
+**Corrected 2026-12-16 after plan review:**
+
+1. Require a successful audit of the publishing checkout before Pages upload and in pack CI. Assert the ordering in tests/test_site.py.
+2. Exercise demo controls by keyboard, including weight, italic, family, size, filters, pagination, empty search and clearing. Assert output, selection and focus continuity and repeat axe and clipping checks on changed states.
+3. Check exact clipboard text, accessible success and refusal feedback, label restoration and retry on the index.
+4. Verify the independent matrix of results, reject skips and test individual mutations including single-theme and single-width faults. Force browser loss, timeout and interruption and prove cleanup and retry in tools/site tests.
+5. Require visible keyboard access to https://github.com/rizonesoft/ImpossibleFonts/blob/main/todo/implementation-plan.md and reject stale Open points content, the old fragment and dangling navigation.
+
 **Build order:**
 
 1. Audit all 36 pages. Done when: each fault is listed.
@@ -100,7 +108,7 @@ The pages were made quickly and never checked with a keyboard, a screen reader's
 - [ ] Correct contrast, headings, labels and focus in the specimen sources. Done when: the audit reports none. Cheaper substitute: hiding the element.
 - [ ] Stop sideways scrolling and cut letters at 360 px. Done when: the page is as wide as the window on all 36. Cheaper substitute: a smaller font for everything.
 - [ ] Give every page a title, a description, a canonical address and the social picture. Done when: a test finds the four on all 36. Cheaper substitute: the index only.
-- [ ] Replace the Open points block of `site/index.html` with a link to the roadmap. Done when: no page repeats a list the plan owns. Cheaper substitute: keeping both.
+- [ ] Replace the Open points block of `site/index.html` with a link to the roadmap. Done when: the visible link reaches the exact plan by keyboard and the old section and fragment are gone. Cheaper substitute: keeping both.
 - [ ] Commit: `site: readable for everyone`
 
 **Test checkpoint:** `node tools/site/audit.mjs site` exits 0, and exits 1 when one label is removed.
