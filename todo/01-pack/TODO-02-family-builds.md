@@ -164,6 +164,12 @@ Argon comes first, because Argon Rounded is built from it and Barium, Francium a
 
 **Executable proof:** Add `tools/rebuild.py --compare-only <slug>` to compare existing staged fonts under the rebuild lock, without recreating or mutating them. Reject unknown families, missing or unsafe staging trees, mismatched inventories and damaged fonts. After the successful nine-family build, move a glyph in each format in turn and run this command for that family. Require the named diagnostics, restore the isolated output and require exit 0. Provision pinned uv and bubblewrap on disposable Linux CI in `.github/workflows/pack.yml`. Run the real uv entry point with the pinned build requirements on open inputs there, with no private snapshot or Windows dependency. Check both supported callers locally. A missing isolation tool is a named failure, never a skipped test or an unisolated run.
 
+**Corrected 2026-12-16:** The launcher previously inherited uv and Python settings. Resolve the installed uv from trusted user and system locations and isolate its configuration, dependency set, working directory and Python 3.13 selection before launching the recipe process. Test hostile overrides using the documented entry point. Exercise comparison-only success and named failures from the CLI, including missing, truncated, extra, unsafe and unreadable outputs and a busy lock. Compare the complete tree before and after each refusal and prove clean recovery.
+
+**Privacy and dependencies:** Retire the nine obsolete metric exporters and per-style file routes. Check all surviving files after success, failure and cancellation for distinctive open fixture measurements and snapshot identifiers, alongside output streams and generated pages. Regenerate Argon and Vanadium specimens separately with the other family inaccessible. Independently update the expected Argon fixture when testing an intentional donor change. Confirm every dependent consumes the new symbol through the real dependency route. An unapproved mismatch must still stop the batch.
+
+**Separate adoption:** Store the complete original family trees in scratch before replacing any file. Use v2.004 as the baseline. Verify every intended reference path and table difference, rendering and names. Replace only reviewed complete outputs from a separate staging area, by atomic file replacement. Recover interrupted adoption by restoring only changed paths from the verified original inventory and compare every path and byte before retry. Exercise the interruption on scratch copies. After adoption require all nine distinct equal lines, exactly the baseline inventory of 166 outputs, per-format mutation diagnostics and successful restored comparisons. Rebuild the site and installed pack from adopted inputs and run the full gates before release.
+
 **Build order:**
 
 1. Give each family its `build` command in `pack/families.json`. Done when: the catalogue reader validates and discovers all nine recipes.
@@ -181,7 +187,7 @@ Argon comes first, because Argon Rounded is built from it and Barium, Francium a
 - [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: all nine are `equal` and `docs/rebuild.md` records each resolved difference and reason. Cheaper substitute: accepting a difference unread.
 - [ ] Commit: `fonts: sans families that match a replaced font`
 
-**Test checkpoint:** With the private snapshot selected, `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui` exits 0, and the comparison-only command above exits 1 for each controlled glyph mutation.
+**Test checkpoint:** With the private snapshot selected, `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui` reports all nine distinct families equal with the exact 166 files and exits 0. The comparison-only command above exits 1 with the family, file, glyf table and glyph for each mutation and exits 0 after restoration.
 
 ## 4. Serif and handwriting families that match a replaced font
 
