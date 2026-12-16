@@ -118,23 +118,23 @@ def check_styles(root, private, delta):
             else:
                 raise AssertionError("test measurements did not change the output")
         assert {
-            p.relative_to(target) for p in (target / "fonts").rglob("*") if p.is_file()
+            p.relative_to(target) for p in rb.tree(target / "fonts")
         } == {
             p.relative_to(ROOT / "families" / slug)
-            for p in (ROOT / "families" / slug / "fonts").rglob("*")
-            if p.is_file()
+            for p in rb.tree(ROOT / "families" / slug / "fonts")
         }
-        for p in target.rglob("*"):
-            if p.is_file():
-                raw = p.read_bytes()
-                assert path.stem.encode() not in raw and b"921567832" not in raw, p
+        for p in rb.tree(target):
+            raw = p.read_bytes()
+            assert path.stem.encode() not in raw and b"921567832" not in raw, p
         rec = data["families"][slug]
         for style, r in rec.items():
             with TTFont(target / "fonts/ttf" / (style + ".ttf")) as f:
                 assert f["hhea"].lineGap == r["hhea"][2], style
                 assert f["hmtx"][f.getBestCmap()[65]][0] == r["widths"]["65"], style
                 assert f["hmtx"][f.getBestCmap()[66]][0] == r["widths"]["66"], style
-        for p in (target / "fonts/variable").glob("*.ttf"):
+        for p in rb.tree(target / "fonts"):
+            if p.parent != target / "fonts/variable" or p.suffix != ".ttf":
+                continue
             style = {
                 "francium": "Francium-Medium",
                 "argon": "Argon-",

@@ -397,16 +397,26 @@ Path('fonts/item.psf').write_bytes(Path('base/base.ttf').read_bytes() + record["
         launcher = documented.split("tools/rebuild.py")[0] + "tools/rebuild.py"
         retained = {}
 
+        def inventory(path):
+            info = path.lstat()
+            yield path, info
+            if stat.S_ISDIR(info.st_mode):
+                if not info.st_mode & 0o444 or not info.st_mode & 0o111:
+                    raise PermissionError(f"cannot inspect directory {path.name}")
+                with os.scandir(path) as entries:
+                    for entry in entries:
+                        yield from inventory(Path(entry.path))
+
         def inspect_tree():
             result = {}
-            for p in self.root.parent.rglob("*"):
-                info = p.lstat()
+            for p, info in inventory(self.root.parent):
                 payload = None
                 if stat.S_ISREG(info.st_mode):
                     if p in retained:
                         handle = retained[p]
                         self.assertTrue(os.path.samestat(info, os.fstat(handle.fileno())))
                         payload = os.pread(handle.fileno(), info.st_size, 0)
+                        self.assertEqual(len(payload), info.st_size)
                     elif not info.st_mode & 0o444:
                         self.fail(f"cannot inspect surviving file {p.name}")
                     else:
@@ -419,6 +429,24 @@ Path('fonts/item.psf').write_bytes(Path('base/base.ttf').read_bytes() + record["
                 result[p.relative_to(self.root.parent)] = (info.st_mode, info.st_ino, info.st_nlink,
                                                          info.st_mtime_ns, info.st_ctime_ns, payload)
             return result
+
+        with patch("os.scandir", side_effect=OSError(5, "inventory error")):
+            with self.assertRaisesRegex(OSError, "inventory error"):
+                inspect_tree()
+        restricted = staged / "build/restricted"
+        restricted.mkdir()
+        survivor = restricted / "measurement"
+        survivor.write_bytes(b"1234567")
+        restricted.chmod(0)
+        try:
+            with self.assertRaisesRegex(PermissionError, "restricted"):
+                inspect_tree()
+        finally:
+            restricted.chmod(0o700)
+        with self.assertRaises(AssertionError):
+            inspect_tree()
+        survivor.unlink()
+        restricted.rmdir()
 
         def invoke(args, code, expected):
             checking = args[0] == "--compare-only"
