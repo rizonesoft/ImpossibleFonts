@@ -504,6 +504,36 @@ class Command(unittest.TestCase):
                 (folder / "overrides.json").write_text(invalid)
                 self.failure("check the reference inventory and public slot maps")
 
+    def test_public_slot_coverage(self):
+        rel = Path("families/sulfur-symbol/source/symbol-slots.csv")
+        path = m.ROOT / rel
+        path.parent.mkdir(parents=True)
+        rows = (ROOT / rel).read_text().splitlines(keepends=True)
+        m.inventory.return_value = {"sulfur-symbol": {"SulfurSymbol-Regular": {"file": self.font.name}}}
+        for case, body in (("partial", rows[:2]), ("duplicate", rows + [rows[1]]),
+                           ("oversize", rows[:1] + ["x" * 140000]), ("trailing", rows[:-1] + ["0xFE"])):
+            with self.subTest(case=case):
+                path.write_text("".join(body))
+                self.failure("check the reference inventory and public slot maps")
+        path.write_text("".join(rows))
+        self.assertEqual(len(m.slots_for("sulfur-symbol", "SulfurSymbol-Regular")), 188)
+
+    def test_truncated_symbol_maps(self):
+        rel = Path("families/tungsten-dings/source/data")
+        dest = m.ROOT / rel
+        dest.mkdir(parents=True)
+        (dest / "overrides.json").write_bytes((ROOT / rel / "overrides.json").read_bytes())
+        for stem, name in (("wingdings", "TungstenDings"), ("wingdings2", "TungstenDings2"),
+                           ("wingdings3", "TungstenDings3"), ("webdings", "RhodiumWeb")):
+            slug = "rhodium-web" if stem == "webdings" else "tungsten-dings"
+            key = name + "-Regular"
+            path = dest / (stem + ".txt")
+            path.write_text("20 0020")
+            with self.subTest(stem=stem), self.assertRaises(ValueError):
+                m.slots_for(slug, key)
+            path.write_bytes((ROOT / rel / path.name).read_bytes())
+            self.assertIn(32, m.slots_for(slug, key))
+
     def test_inventory(self):
         with patch.object(m, "inventory", side_effect=ValueError("private details")):
             self.failure("check the reference inventory and public slot maps")

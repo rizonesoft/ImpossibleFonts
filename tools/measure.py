@@ -284,11 +284,28 @@ MATH_FIELDS = (
 )
 
 
+def checked_slots(codes, expected):
+    if len(codes) != len(expected) or set(codes) != expected:
+        raise ValueError("incomplete or duplicate public slots")
+    return expected
+
+
 def slots_for(slug, name):
     if slug == "sulfur-symbol":
         with (ROOT / "families/sulfur-symbol/source/symbol-slots.csv").open(newline="") as stream:
+            rows = csv.reader(stream, strict=True)
+            if next(rows, None) != ["code", "symbol_pua", "adobe_glyph_name", "unicode",
+                                    "character", "adobe_width_per_1000"]:
+                raise ValueError("invalid public symbol header")
+            codes = []
+            for code, pua, _, _, _, _ in rows:
+                slot = int(code, 16)
+                if pua != f"U+{0xF000 + slot:04X}":
+                    raise ValueError("invalid public symbol code")
+                codes.append(slot)
             # Adobe Symbol adds a Euro at A0. Windows Symbol has no such slot.
-            return {int(row["code"], 16) for row in csv.DictReader(stream)} - {0xA0}
+            expected = set(range(0x20, 0x7F)) | (set(range(0xA0, 0xFF)) - {0xF0})
+            return checked_slots(codes, expected) - {0xA0}
     if slug in {"tungsten-dings", "rhodium-web"}:
         stem = {"TungstenDings": "wingdings", "TungstenDings2": "wingdings2",
                 "TungstenDings3": "wingdings3", "RhodiumWeb": "webdings"}[name.split("-")[0]]
@@ -296,13 +313,19 @@ def slots_for(slug, name):
         overrides = json.loads((ROOT / "families/tungsten-dings/source/data/overrides.json").read_text())
         if not isinstance(overrides, dict) or not isinstance(overrides.get(stem, {}), dict):
             raise ValueError("invalid slot overrides")
-        custom = set()
+        codes = []
+        for pair in text.replace("\n", "|").split("|"):
+            if pair.strip():
+                code, point = pair.split()
+                chr(int(point, 16))
+                codes.append(int(code, 16))
         for key, item in overrides.get(stem, {}).items():
             if not isinstance(item, dict):
                 raise ValueError("invalid override entry")
             if "draw" in item:
-                custom.add(int(key, 16))
-        return custom | {int(pair.split()[0], 16) for pair in text.replace("\n", "|").split("|") if pair.strip()}
+                codes.append(int(key, 16))
+        last = {"wingdings": 0xFF, "wingdings2": 0xF9, "wingdings3": 0xF0, "webdings": 0xFF}
+        return checked_slots(codes, set(range(0x20, last[stem] + 1)) - {0x7F})
     return None
 
 
@@ -431,7 +454,7 @@ def main():
         message = f"check reference {exc.filename} face {exc.face}"
     except ReadbackError:
         message = "cannot verify snapshot, check private storage"
-    except (OSError, ValueError, TypeError, KeyError):
+    except (OSError, ValueError, TypeError, KeyError, csv.Error, OverflowError):
         # Report the failing operation without an exception's private payload.
         pass
     print(f"measure: {message}", file=sys.stderr)
