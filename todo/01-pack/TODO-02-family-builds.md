@@ -373,6 +373,8 @@ The website and the README say that 20 families keep the exact widths of the fon
 
 **Corrected 2026-12-16:** [The first candidate](https://github.com/rizonesoft/ImpossibleFonts/actions/runs/49846086723) passed completion review but the hosted recovery fixture adopted both Rhodium Web files without their public fingerprint. Its clean review cannot certify the repair. Extend the public check to prove that the old fingerprint fails on the matching open pair, then adopt the fingerprint of that pair in the disposable catalogue alone and repeat every existing recovery check. Require the full open remaining suite before the repaired candidate goes to review. Keep the verified licensed build, audit and retirement evidence from chain 1 for unchanged production inputs and code. If these change, remeasure and repeat their dependent verification.
 
+**Corrected 2026-12-16 after renewed plan review:** Check each numerical width claim in its own context, including separate metadata, prose and fact panel occurrences. Mutate the Germanium prose in all copies while retaining the correct metadata. Verify both internal revision and name version of each measured desktop and web file. Compare a single aggregate digest of shared public character membership across all paired styles, without reference-only codes, private identifiers or measured values. Test an exchange of shared characters that preserves every reported count and line result. Rebuild, audit and retire the freshly measured selection again.
+
 **Build order:**
 
 1. Write `tools/widths.py`. Done when: it prints one line per style.
