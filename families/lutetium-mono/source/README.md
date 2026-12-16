@@ -6,4 +6,13 @@ Use WSL with bubblewrap, uv installed in ~/.local/bin and Python 3.13 available 
 
 Run `command -p python3 -I tools/rebuild.py lutetium-mono` from the repository root. The isolated build writes build/rebuild/lutetium-mono/fonts and compares every file with the published family. Expect `lutetium-mono: equal` and exit 0. A standalone run took about 10 seconds with local or cached inputs. See [rebuild checks](../../../docs/rebuild.md) for comparison and retry.
 
-To compare a style after rebuilding, run source/tools/verify_respace.py with the staged build/stage1 TTF and the corresponding final TTF. The verifier uses the same selection. The specimen is static HTML in specimen/index.html.
+The grid follows the original joining edges of the open box and solid block drawings. Extend those edges only where a wider cell or taller line would leave a gap. Leave the three dotted shades alone. The Euro uses the same advance as the rest of the grid.
+
+To check the Regular build from the repository root, use the same private selection and run the following command. Substitute Bold, Oblique or BoldOblique in both paths to check another style.
+
+~~~sh
+w=build/rebuild/lutetium-mono
+uv run --no-project --with-requirements tools/requirements-build.txt python -I families/lutetium-mono/source/tools/verify_respace.py "$w/build/stage1/LutetiumMono-Regular.ttf" "$w/fonts/ttf/LutetiumMono-Regular.ttf"
+~~~
+
+The verifier exits 1 on a width, outline, hint or shaping discrepancy. The specimen is static HTML in specimen/index.html.

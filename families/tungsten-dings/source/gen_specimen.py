@@ -24,6 +24,10 @@ PAGES = {
     hero='&#xF0FC;&#xF0EB;&#xF054;&#xF06E;&#xF059;&#xF0A4;',
     lede='A picture font built from Noto Sans Symbols 2 and its Noto companions, with every picture at the same keyboard slot as Webdings, so pages and documents that ask for Webdings show the right symbols again.'),
 }
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from publication import publication
+
 for folder, p in PAGES.items():
     if family != folder:
         continue
@@ -151,6 +155,8 @@ render();list();
 }}
 </script>
 </body></html>'''
-    d = os.path.join(root, folder, 'specimen'); os.makedirs(os.path.join(d, 'f'), exist_ok=True)
-    open(os.path.join(d, 'index.html'), 'w').write(page)
+    with publication(root) as output:
+        d = output / folder / "specimen"
+        d.mkdir(parents=True)
+        (d / "index.html").write_text(page, encoding="utf-8")
     print(folder, len(page))

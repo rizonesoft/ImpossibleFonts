@@ -10,58 +10,48 @@ from collections import Counter
 from fontTools.ttLib import TTFont
 
 
-def flat(font, g):
-    glyf = font['glyf']
-    c, e, fl = glyf[g].getCoordinates(glyf)
-    return list(c), list(e)
-
-
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools"))
 from measure import selected
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_lutetium import fit_terminal, make_plan, apply_plan
+
 
 def main(oldp, newp):
     old, new, ref = TTFont(oldp), TTFont(newp), selected("lutetium-mono")["LutetiumMono-Regular"]
-    oc, nc = old.getBestCmap(), new.getBestCmap()
-    marks = {g for g, c in new['GDEF'].table.GlyphClassDef.classDefs.items() if c == 3}
-    res = Counter(); bad = []
-    # 1 widths
-    for cp, w in ref['widths'].items():
-        cp = int(cp)
-        g = nc.get(cp)
-        if g is None:
-            res['reference characters not in font'] += 1; continue
-        a = new['hmtx'][g][0]
-        if a == w:
-            res['width matches reference'] += 1
-        elif g in marks and a == 0:
-            res['combining mark kept zero width'] += 1
-        else:
-            res['WIDTH MISMATCH'] += 1; bad.append(('width', hex(cp), g))
-    # 2/3 outlines and hinting
-    shifted = Counter(); exceptions = []
-    for g in new.getGlyphOrder():
-        oc_, oe = flat(old, g); nc_, ne = flat(new, g)
-        if oe != ne or len(oc_) != len(nc_):
-            exceptions.append(g); continue
-        if not oc_:
-            continue
-        dxs = {(n[0] - o[0], n[1] - o[1]) for o, n in zip(oc_, nc_)}
-        if len(dxs) == 1 and next(iter(dxs))[1] == 0:
-            shifted['outline identical' if next(iter(dxs))[0] == 0 else 'outline moved sideways only'] += 1
-        else:
+    nc = new.getBestCmap()
+    res = Counter()
+    bad, exceptions = [], []
+    cell = Counter(ref["widths"].values()).most_common(1)[0][0]
+    if old.getGlyphOrder() != new.getGlyphOrder() or old.getBestCmap() != nc:
+        raise SystemExit("Unexpected glyph inventory or cmap")
+    # The Euro follows the modal cell too. Preserve zero advances from the open source.
+    for cp in ref["widths"]:
+        if int(cp) not in nc:
+            bad.append(("missing", hex(int(cp))))
+    target = {g: cell for g, (advance, _) in old["hmtx"].metrics.items() if advance}
+    expected = TTFont(oldp)
+    apply_plan(expected, make_plan(expected, target))
+    expected["OS/2"].usWinAscent = new["OS/2"].usWinAscent
+    expected["OS/2"].usWinDescent = new["OS/2"].usWinDescent
+    fit_terminal(old, expected)
+    for g in old.getGlyphOrder():
+        if new["hmtx"][g][0] != target.get(g, 0):
+            bad.append(("width", g))
+        before, after = old["glyf"][g], new["glyf"][g]
+        if getattr(before, "program", None) != getattr(after, "program", None):
+            bad.append(("hinting", g))
+        if expected["glyf"][g].getCoordinates(expected["glyf"]) != after.getCoordinates(new["glyf"]):
             exceptions.append(g)
-        og, ng = old['glyf'][g], new['glyf'][g]
-        if not og.isComposite() and not ng.isComposite():
-            if og.program.getBytecode() != ng.program.getBytecode():
-                res['hinting program changed'] += 1
-    res.update(shifted)
-    res['outline exceptions'] = len(exceptions)
+    res["checked glyphs"] = len(old.getGlyphOrder())
+    res["unexpected outlines"] = len(exceptions)
     # 4 shaping
     try:
         import uharfbuzz as hb
     except ImportError:
+        if "--skip-shaping" not in sys.argv:
+            raise
         hb = None
     if hb is not None and '--skip-shaping' not in sys.argv:
         def shaper(p):
@@ -138,4 +128,5 @@ def main(oldp, newp):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:3])
+    results, unexpected, errors = main(*sys.argv[1:3])
+    sys.exit(int(bool(unexpected or errors or results["MARK PLACEMENT DIFFERS"])))

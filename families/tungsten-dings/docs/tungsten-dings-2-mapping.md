@@ -146,7 +146,7 @@ Each row is one Wingdings 2 slot. Type the character in the first column with Tu
 | 0xAD | ­ | U+F0AD | U+2B25 | Black Medium Diamond | Noto Sans Symbols 2 |
 | 0xAE | ® | U+F0AE | U+25C6 | Black Diamond | Noto Sans Symbols 2 |
 | 0xAF | ¯ | U+F0AF | U+25C7 | White Diamond | Noto Sans Symbols 2 |
-| 0xB0 | ° | U+F0B0 | U+1F79A | White Diamond Containing Black Very Small Diamond | Noto Sans Symbols 2 |
+| 0xB0 | ° | U+F0B0 | U+1F79A | See U+1F79A in the CSV | Noto Sans Symbols 2 |
 | 0xB1 | ± | U+F0B1 | U+25C8 | White Diamond Containing Black Small Diamond | Noto Sans Symbols 2 |
 | 0xB2 | ² | U+F0B2 | U+1F79B | White Diamond Containing Black Medium Diamond | Noto Sans Symbols 2 |
 | 0xB3 | ³ | U+F0B3 | U+1F79C | Diamond Target | Noto Sans Symbols 2 |

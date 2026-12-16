@@ -15,3 +15,5 @@ for script in make_docs make_samples gen_specimen; do
     uv run --no-project --with-requirements tools/requirements-build.txt python -I families/tungsten-dings/source/"$script.py" build/rebuild/rhodium-web/build families rhodium-web
 done
 ~~~
+
+Each script stages its full output, rejects linked destinations and restores the previous files if a replacement fails. Correct the destination or available space before retrying. The sample text pairs hex slot labels with pasteable symbol codes. The images show each occupied slot at 16, 24 and 40 pixels.

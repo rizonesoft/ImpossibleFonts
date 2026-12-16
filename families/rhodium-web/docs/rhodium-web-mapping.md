@@ -28,8 +28,8 @@ Each row is one Webdings slot. Type the character in the first column with Rhodi
 | 0x36 | 6 | U+F036 | U+23F7 | Black Medium Down-Pointing Triangle | Noto Sans Symbols 2 |
 | 0x37 | 7 | U+F037 | U+23EA | Black Left-Pointing Double Triangle | Noto Sans Symbols 2 |
 | 0x38 | 8 | U+F038 | U+23E9 | Black Right-Pointing Double Triangle | Noto Sans Symbols 2 |
-| 0x39 | 9 | U+F039 | U+23EE | Black Left-Pointing Double Triangle With Vertical Bar | Noto Sans Symbols 2 |
-| 0x3A | : | U+F03A | U+23ED | Black Right-Pointing Double Triangle With Vertical Bar | Noto Sans Symbols 2 |
+| 0x39 | 9 | U+F039 | U+23EE | See U+23EE in the CSV | Noto Sans Symbols 2 |
+| 0x3A | : | U+F03A | U+23ED | See U+23ED in the CSV | Noto Sans Symbols 2 |
 | 0x3B | ; | U+F03B | U+23F8 | Double Vertical Bar | Noto Sans Symbols 2 |
 | 0x3C | &lt; | U+F03C | U+23F9 | Black Square For Stop | Noto Sans Symbols 2 |
 | 0x3D | = | U+F03D | U+23FA | Black Circle For Record | Noto Sans Symbols 2 |

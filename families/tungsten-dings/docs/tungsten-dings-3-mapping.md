@@ -18,8 +18,8 @@ Each row is one Wingdings 3 slot. Type the character in the first column with Tu
 | 0x2C | , | U+F02C | U+2B73 | Downwards Triangle-Headed Arrow To Bar | Noto Sans Symbols 2 |
 | 0x2D | - | U+F02D | U+2B76 | North West Triangle-Headed Arrow To Bar | Noto Sans Symbols 2 |
 | 0x2E | . | U+F02E | U+2B78 | South East Triangle-Headed Arrow To Bar | Noto Sans Symbols 2 |
-| 0x2F | / | U+F02F | U+2B7B | Upwards Triangle-Headed Arrow With Double Horizontal Stroke | Noto Sans Symbols 2 |
-| 0x30 | 0 | U+F030 | U+2B7D | Downwards Triangle-Headed Arrow With Double Horizontal Stroke | Noto Sans Symbols 2 |
+| 0x2F | / | U+F02F | U+2B7B | See U+2B7B in the CSV | Noto Sans Symbols 2 |
+| 0x30 | 0 | U+F030 | U+2B7D | See U+2B7D in the CSV | Noto Sans Symbols 2 |
 | 0x31 | 1 | U+F031 | U+2B64 | Left Right Triangle-Headed Arrow | Noto Sans Symbols 2 |
 | 0x32 | 2 | U+F032 | U+2B65 | Up Down Triangle-Headed Arrow | Noto Sans Symbols 2 |
 | 0x33 | 3 | U+F033 | U+2B6A | Leftwards Triangle-Headed Dashed Arrow | Noto Sans Symbols 2 |
@@ -27,20 +27,20 @@ Each row is one Wingdings 3 slot. Type the character in the first column with Tu
 | 0x35 | 5 | U+F035 | U+2B6B | Upwards Triangle-Headed Dashed Arrow | Noto Sans Symbols 2 |
 | 0x36 | 6 | U+F036 | U+2B6D | Downwards Triangle-Headed Dashed Arrow | Noto Sans Symbols 2 |
 | 0x37 | 7 | U+F037 | U+2B4D | Downwards Triangle-Headed Zigzag Arrow | Noto Sans Symbols 2 |
-| 0x38 | 8 | U+F038 | U+2BA0 | Downwards Triangle-Headed Arrow With Long Tip Leftwards | Noto Sans Symbols 2 |
-| 0x39 | 9 | U+F039 | U+2BA1 | Downwards Triangle-Headed Arrow With Long Tip Rightwards | Noto Sans Symbols 2 |
-| 0x3A | : | U+F03A | U+2BA2 | Upwards Triangle-Headed Arrow With Long Tip Leftwards | Noto Sans Symbols 2 |
-| 0x3B | ; | U+F03B | U+2BA3 | Upwards Triangle-Headed Arrow With Long Tip Rightwards | Noto Sans Symbols 2 |
-| 0x3C | &lt; | U+F03C | U+2BA4 | Leftwards Triangle-Headed Arrow With Long Tip Upwards | Noto Sans Symbols 2 |
-| 0x3D | = | U+F03D | U+2BA5 | Rightwards Triangle-Headed Arrow With Long Tip Upwards | Noto Sans Symbols 2 |
-| 0x3E | &gt; | U+F03E | U+2BA6 | Leftwards Triangle-Headed Arrow With Long Tip Downwards | Noto Sans Symbols 2 |
-| 0x3F | ? | U+F03F | U+2BA7 | Rightwards Triangle-Headed Arrow With Long Tip Downwards | Noto Sans Symbols 2 |
+| 0x38 | 8 | U+F038 | U+2BA0 | See U+2BA0 in the CSV | Noto Sans Symbols 2 |
+| 0x39 | 9 | U+F039 | U+2BA1 | See U+2BA1 in the CSV | Noto Sans Symbols 2 |
+| 0x3A | : | U+F03A | U+2BA2 | See U+2BA2 in the CSV | Noto Sans Symbols 2 |
+| 0x3B | ; | U+F03B | U+2BA3 | See U+2BA3 in the CSV | Noto Sans Symbols 2 |
+| 0x3C | &lt; | U+F03C | U+2BA4 | See U+2BA4 in the CSV | Noto Sans Symbols 2 |
+| 0x3D | = | U+F03D | U+2BA5 | See U+2BA5 in the CSV | Noto Sans Symbols 2 |
+| 0x3E | &gt; | U+F03E | U+2BA6 | See U+2BA6 in the CSV | Noto Sans Symbols 2 |
+| 0x3F | ? | U+F03F | U+2BA7 | See U+2BA7 in the CSV | Noto Sans Symbols 2 |
 | 0x40 | @ | U+F040 | U+2B90 | Return Left | Noto Sans Symbols 2 |
 | 0x41 | A | U+F041 | U+2B91 | Return Right | Noto Sans Symbols 2 |
 | 0x42 | B | U+F042 | U+2B92 | Newline Left | Noto Sans Symbols 2 |
 | 0x43 | C | U+F043 | U+2B93 | Newline Right | Noto Sans Symbols 2 |
-| 0x44 | D | U+F044 | U+2B80 | Leftwards Triangle-Headed Arrow Over Rightwards Triangle-Headed Arrow | Noto Sans Symbols 2 |
-| 0x45 | E | U+F045 | U+2B83 | Downwards Triangle-Headed Arrow Leftwards Of Upwards Triangle-Headed Arrow | Noto Sans Symbols 2 |
+| 0x44 | D | U+F044 | U+2B80 | See U+2B80 in the CSV | Noto Sans Symbols 2 |
+| 0x45 | E | U+F045 | U+2B83 | See U+2B83 in the CSV | Noto Sans Symbols 2 |
 | 0x46 | F | U+F046 | U+2B7E | Horizontal Tab Key | Noto Sans Symbols 2 |
 | 0x47 | G | U+F047 | U+2B7F | Vertical Tab Key | Noto Sans Symbols 2 |
 | 0x48 | H | U+F048 | U+2B84 | Leftwards Triangle-Headed Paired Arrows | Noto Sans Symbols 2 |
@@ -48,9 +48,9 @@ Each row is one Wingdings 3 slot. Type the character in the first column with Tu
 | 0x4A | J | U+F04A | U+2B85 | Upwards Triangle-Headed Paired Arrows | Noto Sans Symbols 2 |
 | 0x4B | K | U+F04B | U+2B87 | Downwards Triangle-Headed Paired Arrows | Noto Sans Symbols 2 |
 | 0x4C | L | U+F04C | U+2B8F | Anticlockwise Triangle-Headed Top U-Shaped Arrow | Noto Sans Symbols 2 |
-| 0x4D | M | U+F04D | U+2B8D | Anticlockwise Triangle-Headed Bottom U-Shaped Arrow | Noto Sans Symbols 2 |
-| 0x4E | N | U+F04E | U+2B8E | Anticlockwise Triangle-Headed Left U-Shaped Arrow | Noto Sans Symbols 2 |
-| 0x4F | O | U+F04F | U+2B8C | Anticlockwise Triangle-Headed Right U-Shaped Arrow | Noto Sans Symbols 2 |
+| 0x4D | M | U+F04D | U+2B8D | See U+2B8D in the CSV | Noto Sans Symbols 2 |
+| 0x4E | N | U+F04E | U+2B8E | See U+2B8E in the CSV | Noto Sans Symbols 2 |
+| 0x4F | O | U+F04F | U+2B8C | See U+2B8C in the CSV | Noto Sans Symbols 2 |
 | 0x50 | P | U+F050 | U+2B6E | Clockwise Triangle-Headed Open Circle Arrow | Noto Sans Symbols 2 |
 | 0x51 | Q | U+F051 | U+2B6F | Anticlockwise Triangle-Headed Open Circle Arrow | Noto Sans Symbols 2 |
 | 0x52 | R | U+F052 | U+238B | Broken Circle With Northwest Arrow | Noto Sans Symbols |
@@ -108,7 +108,7 @@ Each row is one Wingdings 3 slot. Type the character in the first column with Tu
 | 0x87 | Alt+0135 | U+F087 | U+2B9D | Black Upwards Equilateral Arrowhead | Noto Sans Symbols 2 |
 | 0x88 | Alt+0136 | U+F088 | U+2B9F | Black Downwards Equilateral Arrowhead | Noto Sans Symbols 2 |
 | 0x89 | Alt+0137 | U+F089 | U+1F810 | Leftwards Arrow With Small Equilateral Arrowhead | Noto Sans Symbols 2 |
-| 0x8A | Alt+0138 | U+F08A | U+1F812 | Rightwards Arrow With Small Equilateral Arrowhead | Noto Sans Symbols 2 |
+| 0x8A | Alt+0138 | U+F08A | U+1F812 | See U+1F812 in the CSV | Noto Sans Symbols 2 |
 | 0x8B | Alt+0139 | U+F08B | U+1F811 | Upwards Arrow With Small Equilateral Arrowhead | Noto Sans Symbols 2 |
 | 0x8C | Alt+0140 | U+F08C | U+1F813 | Downwards Arrow With Small Equilateral Arrowhead | Noto Sans Symbols 2 |
 | 0x8D | Alt+0141 | U+F08D | U+1F814 | Leftwards Arrow With Equilateral Arrowhead | Noto Sans Symbols 2 |
@@ -116,13 +116,13 @@ Each row is one Wingdings 3 slot. Type the character in the first column with Tu
 | 0x8F | Alt+0143 | U+F08F | U+1F815 | Upwards Arrow With Equilateral Arrowhead | Noto Sans Symbols 2 |
 | 0x90 | Alt+0144 | U+F090 | U+1F817 | Downwards Arrow With Equilateral Arrowhead | Noto Sans Symbols 2 |
 | 0x91 | Alt+0145 | U+F091 | U+1F818 | Heavy Leftwards Arrow With Equilateral Arrowhead | Noto Sans Symbols 2 |
-| 0x92 | Alt+0146 | U+F092 | U+1F81A | Heavy Rightwards Arrow With Equilateral Arrowhead | Noto Sans Symbols 2 |
+| 0x92 | Alt+0146 | U+F092 | U+1F81A | See U+1F81A in the CSV | Noto Sans Symbols 2 |
 | 0x93 | Alt+0147 | U+F093 | U+1F819 | Heavy Upwards Arrow With Equilateral Arrowhead | Noto Sans Symbols 2 |
 | 0x94 | Alt+0148 | U+F094 | U+1F81B | Heavy Downwards Arrow With Equilateral Arrowhead | Noto Sans Symbols 2 |
-| 0x95 | Alt+0149 | U+F095 | U+1F81C | Heavy Leftwards Arrow With Large Equilateral Arrowhead | Noto Sans Symbols 2 |
-| 0x96 | Alt+0150 | U+F096 | U+1F81E | Heavy Rightwards Arrow With Large Equilateral Arrowhead | Noto Sans Symbols 2 |
-| 0x97 | Alt+0151 | U+F097 | U+1F81D | Heavy Upwards Arrow With Large Equilateral Arrowhead | Noto Sans Symbols 2 |
-| 0x98 | Alt+0152 | U+F098 | U+1F81F | Heavy Downwards Arrow With Large Equilateral Arrowhead | Noto Sans Symbols 2 |
+| 0x95 | Alt+0149 | U+F095 | U+1F81C | See U+1F81C in the CSV | Noto Sans Symbols 2 |
+| 0x96 | Alt+0150 | U+F096 | U+1F81E | See U+1F81E in the CSV | Noto Sans Symbols 2 |
+| 0x97 | Alt+0151 | U+F097 | U+1F81D | See U+1F81D in the CSV | Noto Sans Symbols 2 |
+| 0x98 | Alt+0152 | U+F098 | U+1F81F | See U+1F81F in the CSV | Noto Sans Symbols 2 |
 | 0x99 | Alt+0153 | U+F099 | U+1F800 | Leftwards Arrow With Small Triangle Arrowhead | Noto Sans Symbols 2 |
 | 0x9A | Alt+0154 | U+F09A | U+1F802 | Rightwards Arrow With Small Triangle Arrowhead | Noto Sans Symbols 2 |
 | 0x9B | Alt+0155 | U+F09B | U+1F801 | Upwards Arrow With Small Triangle Arrowhead | Noto Sans Symbols 2 |
@@ -135,10 +135,10 @@ Each row is one Wingdings 3 slot. Type the character in the first column with Tu
 | 0xA2 | ¢ | U+F0A2 | U+1F80A | Rightwards Arrow With Large Triangle Arrowhead | Noto Sans Symbols 2 |
 | 0xA3 | £ | U+F0A3 | U+1F809 | Upwards Arrow With Large Triangle Arrowhead | Noto Sans Symbols 2 |
 | 0xA4 | ¤ | U+F0A4 | U+1F80B | Downwards Arrow With Large Triangle Arrowhead | Noto Sans Symbols 2 |
-| 0xA5 | ¥ | U+F0A5 | U+1F820 | Leftwards Triangle-Headed Arrow With Narrow Shaft | Noto Sans Symbols 2 |
-| 0xA6 | ¦ | U+F0A6 | U+1F822 | Rightwards Triangle-Headed Arrow With Narrow Shaft | Noto Sans Symbols 2 |
-| 0xA7 | § | U+F0A7 | U+1F824 | Leftwards Triangle-Headed Arrow With Medium Shaft | Noto Sans Symbols 2 |
-| 0xA8 | ¨ | U+F0A8 | U+1F826 | Rightwards Triangle-Headed Arrow With Medium Shaft | Noto Sans Symbols 2 |
+| 0xA5 | ¥ | U+F0A5 | U+1F820 | See U+1F820 in the CSV | Noto Sans Symbols 2 |
+| 0xA6 | ¦ | U+F0A6 | U+1F822 | See U+1F822 in the CSV | Noto Sans Symbols 2 |
+| 0xA7 | § | U+F0A7 | U+1F824 | See U+1F824 in the CSV | Noto Sans Symbols 2 |
+| 0xA8 | ¨ | U+F0A8 | U+1F826 | See U+1F826 in the CSV | Noto Sans Symbols 2 |
 | 0xA9 | © | U+F0A9 | U+1F828 | Leftwards Triangle-Headed Arrow With Bold Shaft | Noto Sans Symbols 2 |
 | 0xAA | ª | U+F0AA | U+1F82A | Rightwards Triangle-Headed Arrow With Bold Shaft | Noto Sans Symbols 2 |
 | 0xAB | « | U+F0AB | U+1F82C | Leftwards Triangle-Headed Arrow With Heavy Shaft | Noto Sans Symbols 2 |
@@ -146,9 +146,9 @@ Each row is one Wingdings 3 slot. Type the character in the first column with Tu
 | 0xAD | ­ | U+F0AD | U+1F89D | Heavy Arrow Shaft Width Two Thirds | Noto Sans Symbols 2 |
 | 0xAE | ® | U+F0AE | U+1F89E | Heavy Arrow Shaft Width One Half | Noto Sans Symbols 2 |
 | 0xAF | ¯ | U+F0AF | U+1F89F | Heavy Arrow Shaft Width One Third | Noto Sans Symbols 2 |
-| 0xB0 | ° | U+F0B0 | U+1F82E | Rightwards Triangle-Headed Arrow With Heavy Shaft | Noto Sans Symbols 2 |
-| 0xB1 | ± | U+F0B1 | U+1F830 | Leftwards Triangle-Headed Arrow With Very Heavy Shaft | Noto Sans Symbols 2 |
-| 0xB2 | ² | U+F0B2 | U+1F832 | Rightwards Triangle-Headed Arrow With Very Heavy Shaft | Noto Sans Symbols 2 |
+| 0xB0 | ° | U+F0B0 | U+1F82E | See U+1F82E in the CSV | Noto Sans Symbols 2 |
+| 0xB1 | ± | U+F0B1 | U+1F830 | See U+1F830 in the CSV | Noto Sans Symbols 2 |
+| 0xB2 | ² | U+F0B2 | U+1F832 | See U+1F832 in the CSV | Noto Sans Symbols 2 |
 | 0xB3 | ³ | U+F0B3 | U+1F834 | Leftwards Finger-Post Arrow | Noto Sans Symbols 2 |
 | 0xB4 | ´ | U+F0B4 | U+1F836 | Rightwards Finger-Post Arrow | Noto Sans Symbols 2 |
 | 0xB5 | µ | U+F0B5 | U+1F838 | Leftwards Squared Arrow | Noto Sans Symbols 2 |

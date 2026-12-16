@@ -17,3 +17,5 @@ done
 ~~~
 
 The files wingdings.txt, wingdings2.txt, wingdings3.txt and webdings.txt use hexadecimal slot and Unicode pairs from the published Unicode 7.0 tables at alanwood.net, with the hand corrections in the family documentation. The overrides.json file selects alternate sources, heavier strokes or custom drawings.
+
+Each script stages its full output, rejects linked destinations and restores the previous files if a replacement fails. Correct the destination or available space before retrying. The sample text pairs hex slot labels with pasteable symbol codes. The images show each occupied slot at 16, 24 and 40 pixels.

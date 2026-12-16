@@ -96,8 +96,8 @@ Each row is one Wingdings slot. Type the character in the first column with Tung
 | 0x7A | z | U+F07A | U+2318 | Place Of Interest Sign | Noto Sans Symbols 2 |
 | 0x7B | { | U+F07B | U+1F3F5 | Rosette | Noto Sans Symbols 2 |
 | 0x7C | \| | U+F07C | U+1F3F6 | Black Rosette | Noto Sans Symbols 2 |
-| 0x7D | } | U+F07D | U+1F676 | Sans-Serif Heavy Double Turned Comma Quotation Mark Ornament | Noto Sans Symbols 2 |
-| 0x7E | ~ | U+F07E | U+1F677 | Sans-Serif Heavy Double Comma Quotation Mark Ornament | Noto Sans Symbols 2 |
+| 0x7D | } | U+F07D | U+1F676 | See U+1F676 in the CSV | Noto Sans Symbols 2 |
+| 0x7E | ~ | U+F07E | U+1F677 | See U+1F677 in the CSV | Noto Sans Symbols 2 |
 | 0x80 | Alt+0128 | U+F080 | U+24EA | Circled Digit Zero | Noto Sans Symbols |
 | 0x81 | Alt+0129 | U+F081 | U+2460 | Circled Digit One | Noto Sans Symbols |
 | 0x82 | Alt+0130 | U+F082 | U+2461 | Circled Digit Two | Noto Sans Symbols |
@@ -185,10 +185,10 @@ Each row is one Wingdings slot. Type the character in the first column with Tung
 | 0xD4 | Ô | U+F0D4 | U+1F653 | South East Pointing Leaf | Noto Sans Symbols 2 |
 | 0xD5 | Õ | U+F0D5 | U+232B | Erase To The Left | Noto Sans Symbols 2 |
 | 0xD6 | Ö | U+F0D6 | U+2326 | Erase To The Right | Noto Sans Symbols 2 |
-| 0xD7 | × | U+F0D7 | U+2B98 | Three-D Top-Lighted Leftwards Equilateral Arrowhead | Noto Sans Symbols 2 |
-| 0xD8 | Ø | U+F0D8 | U+2B9A | Three-D Top-Lighted Rightwards Equilateral Arrowhead | Noto Sans Symbols 2 |
-| 0xD9 | Ù | U+F0D9 | U+2B99 | Three-D Right-Lighted Upwards Equilateral Arrowhead | Noto Sans Symbols 2 |
-| 0xDA | Ú | U+F0DA | U+2B9B | Three-D Left-Lighted Downwards Equilateral Arrowhead | Noto Sans Symbols 2 |
+| 0xD7 | × | U+F0D7 | U+2B98 | See U+2B98 in the CSV | Noto Sans Symbols 2 |
+| 0xD8 | Ø | U+F0D8 | U+2B9A | See U+2B9A in the CSV | Noto Sans Symbols 2 |
+| 0xD9 | Ù | U+F0D9 | U+2B99 | See U+2B99 in the CSV | Noto Sans Symbols 2 |
+| 0xDA | Ú | U+F0DA | U+2B9B | See U+2B9B in the CSV | Noto Sans Symbols 2 |
 | 0xDB | Û | U+F0DB | U+2B88 | Leftwards Black Circled White Arrow | Noto Sans Symbols 2 |
 | 0xDC | Ü | U+F0DC | U+2B8A | Rightwards Black Circled White Arrow | Noto Sans Symbols 2 |
 | 0xDD | Ý | U+F0DD | U+2B89 | Upwards Black Circled White Arrow | Noto Sans Symbols 2 |
@@ -225,4 +225,4 @@ Each row is one Wingdings slot. Type the character in the first column with Tung
 | 0xFC | ü | U+F0FC | U+2714 | Heavy Check Mark | Noto Sans Symbols 2 |
 | 0xFD | ý | U+F0FD | U+1F5F7 | Ballot Box With Bold Script X | Noto Sans Symbols 2 |
 | 0xFE | þ | U+F0FE | U+1F5F9 | Ballot Box With Bold Check | Noto Sans Symbols 2 |
-| 0xFF | ÿ | U+F0FF | — | Four-pane window (new drawing; no Unicode equivalent) | new drawing |
+| 0xFF | ÿ | U+F0FF | null | Four-pane window | new drawing |

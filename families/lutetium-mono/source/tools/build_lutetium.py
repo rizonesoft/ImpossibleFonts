@@ -17,7 +17,6 @@ def win_split(paths, cps):
                 if gg.numberOfContours: gg.recalcBounds(gl); deep = max(deep, -gg.yMin)
     return deep
 
-SRC, OUT = sys.argv[1:]
 VERSION = "1.001"
 DESC = ("Lutetium Mono is the Impossible OS monospaced sans for terminals, code and documents. "
         "It is a modified version of DejaVu Sans Mono 2.37 (Bitstream Vera licence with DejaVu and Arev additions) "
@@ -32,7 +31,48 @@ STYLES = [
     ("DejaVuSansMono-BoldOblique.ttf", "LutetiumMono-BoldOblique", "DejaVuSansMono-Bold.ttf", "Lutetium Mono", "Bold Italic", "Bold Oblique", 700),
 ]
 
+def fit_terminal(before, font):
+    """Extend joining edges only when the target grid exceeds the original ink."""
+    glyf, metrics = font["glyf"], font["hmtx"]
+    o = font["OS/2"]
+    for name in ("underscore", "bar"):
+        glyph = glyf[name]
+        glyph.recalcBounds(glyf)
+        dy = -o.usWinDescent - glyph.yMin
+        if dy > 0:
+            if glyph.yMax + dy > o.usWinAscent:
+                raise ValueError(f"{name} cannot fit inside the line box")
+            glyph.coordinates.translate((0, dy))
+            glyph.recalcBounds(glyf)
+
+    cmap = before.getBestCmap()
+    block = before["glyf"][cmap[0x2588]]
+    for cp in range(0x2500, 0x25A0):
+        # The three stippled shades have intentional gaps between dots.
+        if cp not in cmap or cp in (0x2591, 0x2592, 0x2593):
+            continue
+        name = cmap[cp]
+        source, glyph = before["glyf"][name], glyf[name]
+        if glyph.isComposite():
+            continue
+        glyph.recalcBounds(glyf)
+        width = metrics[name][0]
+        left = min(glyph.xMin, 0) if source.xMin <= 0 else glyph.xMin
+        right = max(glyph.xMax, width) if source.xMax >= before["hmtx"][name][0] else glyph.xMax
+        top = max(glyph.yMax, o.usWinAscent) if source.yMax >= block.yMax else glyph.yMax
+        bottom = min(glyph.yMin, -o.usWinDescent) if source.yMin <= block.yMin else glyph.yMin
+        if (left, right, top, bottom) == (glyph.xMin, glyph.xMax, glyph.yMax, glyph.yMin):
+            continue
+        edges_x = {glyph.xMin: left, glyph.xMax: right}
+        edges_y = {glyph.yMin: bottom, glyph.yMax: top}
+        for index, (x, y) in enumerate(glyph.coordinates):
+            glyph.coordinates[index] = (edges_x.get(x, x), edges_y.get(y, y))
+        glyph.recalcBounds(glyf)
+        metrics[name] = (width, glyph.xMin)
+
+
 if __name__ == "__main__":
+    SRC, OUT = sys.argv[1:]
     os.makedirs(f"{OUT}/ttf", exist_ok=True); os.makedirs(f"{OUT}/stage1", exist_ok=True)
     ref = METRICS["LutetiumMono-Regular"]
     cell = Counter(ref['widths'].values()).most_common(1)[0][0]
@@ -75,17 +115,7 @@ if __name__ == "__main__":
             o2.usWinDescent = DEEP; o2.usWinAscent = tot - DEEP
             i = max(k for k, l in enumerate(log) if 'line metrics' in l)
             log[i] = log[i].replace("line metrics (hhea, typo, win): Lucida Console's values", "line metrics: hhea and typo Lucida Console's values; win values with the same total, moved down so descenders are not clipped")
-        # Fit the complete low punctuation strokes inside the final GDI box.
-        for name in ("underscore", "bar"):
-            glyph = f["glyf"][name]
-            glyph.recalcBounds(f["glyf"])
-            dy = -o2.usWinDescent - glyph.yMin
-            if dy > 0:
-                if glyph.yMax + dy > o2.usWinAscent:
-                    raise ValueError(f"{name} cannot fit inside the line box")
-                glyph.coordinates.translate((0, dy))
-                glyph.recalcBounds(f["glyf"])
-                log.append(f"  {name} raised inside the Windows descent")
+        fit_terminal(before, f)
         f.save(f"{OUT}/ttf/{out}.ttf")
         print('\n'.join(log[-6:]))
     open(f"{OUT}/build-log.txt", "w").write('\n'.join(log) + '\n')

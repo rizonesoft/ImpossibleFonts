@@ -1,8 +1,8 @@
 """Open layout checks for the math, symbol and monospaced recipes."""
 
-import csv
 import fcntl
 import hashlib
+import io
 import json
 import os
 import runpy
@@ -20,7 +20,9 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from rebuild_sans import ROOT, m, rb
-from rebuild_serif import check_web, copy_inputs
+from rebuild_serif import check_web as check_metrics
+from rebuild_serif import copy_inputs
+from test_symbol_assets import check_assets
 
 SYMBOLS = {"tungsten-dings", "rhodium-web"}
 MONO = {"nickel-mono", "lutetium-mono"}
@@ -93,6 +95,15 @@ def check_mono(font, slug, name, records, *, instance=False):
             assert advance == width * cells, (name, glyph)
     cmap = font.getBestCmap()
     assert font["hmtx"][cmap[0x301]][0] == r["widths"]["769"]
+    if slug == "lutetium-mono":
+        o = font["OS/2"]
+        for cp in (0x2500, 0x2502, 0x253C, 0x2588):
+            g = font["glyf"][cmap[cp]]
+            g.recalcBounds(font["glyf"])
+            if cp != 0x2502:
+                assert g.xMin <= 0 and g.xMax >= width, (name, hex(cp), "width")
+            if cp != 0x2500:
+                assert g.yMin <= -o.usWinDescent and g.yMax >= o.usWinAscent, (name, hex(cp), "height")
     if slug == "nickel-mono":
         # FontTools recalculates the mean advance when it creates a static instance.
         expected = r["avg"]
@@ -185,6 +196,56 @@ def check_drawings(work, slug, report):
                                for a, b in zip(old, new)), (key, slot)
 
 
+def verify_lutetium(work, records):
+    import contextlib
+
+    script = ROOT / "families/lutetium-mono/source/tools/verify_respace.py"
+    final = work / "fonts/ttf/LutetiumMono-Regular.ttf"
+    start = work / "build/stage1" / final.name
+
+    def verify(path, success):
+        with (patch.object(m, "selected", return_value=records),
+              patch.object(sys, "path", sys.path.copy()),
+              patch.object(sys, "argv", [str(script), str(start), str(path), "--skip-shaping"]),
+              contextlib.redirect_stdout(io.StringIO())):
+            try:
+                runpy.run_path(str(script), run_name="__main__")
+            except SystemExit as exit_status:
+                assert exit_status.code == int(not success), (exit_status.code, success)
+            else:
+                assert success, "verifier accepted a damaged font"
+
+    verify(final, True)
+    for kind in ("width", "outline", "hint"):
+        with TTFont(final) as font:
+            glyph = font["glyf"]["A"]
+            if kind == "width":
+                advance, left = font["hmtx"]["A"]
+                font["hmtx"]["A"] = (advance + 1, left)
+            elif kind == "outline":
+                x, y = glyph.coordinates[0]
+                glyph.coordinates[0] = x + 10, y
+            else:
+                glyph.program.fromBytecode([0x00, 0x01])
+            with tempfile.TemporaryDirectory() as temp:
+                bad = Path(temp) / (kind + ".ttf")
+                font.save(bad)
+                verify(bad, False)
+
+
+def check_web(desktop, web):
+    check_metrics(desktop, web)
+    with TTFont(desktop) as a, TTFont(web) as b:
+        for tag in ("MATH", "post", "cmap", "GSUB", "GPOS", "GDEF"):
+            if tag in a or tag in b:
+                assert tag in a and tag in b and a.getTableData(tag) == b.getTableData(tag), (web.name, tag)
+        assert a.getGlyphOrder() == b.getGlyphOrder(), web.name
+        for name in a.getGlyphOrder():
+            original, rebuilt = a["glyf"][name], b["glyf"][name]
+            assert original.getCoordinates(a["glyf"]) == rebuilt.getCoordinates(b["glyf"]), (web.name, name)
+            assert getattr(original, "program", None) == getattr(rebuilt, "program", None), (web.name, name)
+
+
 def exercise(root, slug, delta):
     print("starting", slug, delta, flush=True)
     private = root / "fixtures"
@@ -207,6 +268,8 @@ def exercise(root, slug, delta):
         else:
             raise AssertionError("no layout change")
     work = root / "build/rebuild" / slug
+    if slug == "lutetium-mono":
+        verify_lutetium(work, records)
     paths = {p.relative_to(work) for p in rb.tree(work / "fonts")}
     assert paths == {p.relative_to(ROOT / "families" / slug)
                      for p in rb.tree(ROOT / "families" / slug / "fonts")}
@@ -216,9 +279,11 @@ def exercise(root, slug, delta):
         stem = p.stem
         if p.parent.name == "variable":
             stem = "NickelMono-Variable" + ("Italic" if "Italic" in stem else "")
-        check_web(work / p, work / "fonts/woff2" / (stem + ".woff2"))
-        with TTFont(work / p) as font:
-            check_layout(font, slug, p.stem, records, work / "base")
+        web = work / "fonts/woff2" / (stem + ".woff2")
+        check_web(work / p, web)
+        for path in (work / p, web):
+            with TTFont(path) as font:
+                check_layout(font, slug, p.stem, records, work / "base")
     if slug == "nickel-mono":
         assert "params" not in json.loads((work / "build/stage2/stage2-report.json").read_text())
     if slug in SYMBOLS:
@@ -230,9 +295,7 @@ def exercise(root, slug, delta):
                 subprocess.run([sys.executable, "-I", ROOT / "families/tungsten-dings/source" / (script + ".py"),
                                 work / "build", tmp, slug], check=True)
             assert [p.name for p in Path(tmp).iterdir()] == [slug]
-            for path in (Path(tmp) / slug / "docs").glob("*-mapping.csv"):
-                with path.open() as stream:
-                    assert all(len(row) == 8 for row in csv.reader(stream))
+            check_assets(Path(tmp) / slug, slug)
     print("verified", slug, delta, flush=True)
 
 
@@ -252,25 +315,32 @@ def check_indium(work):
     defaults = {"cv05": True, "cv08": True, "ss01": True}
     for path in sorted(work.glob("fonts/*/*.ttf")):
         base = work / "base" / path.name.replace("Indium", "Inter", 1)
-        old, new = [hb.Font(hb.Face(p.read_bytes())) for p in (base, path)]
-        locations = [{}]
-        if path.parent.name == "variable":
-            locations += [{"wght": w, "opsz": size} for w in range(100, 901, 100) for size in (14, 32)]
-        for location in locations:
-            old.set_variations(location)
-            new.set_variations(location)
-            for feature, text in reverse.items():
-                plain = shape(old, text)
-                alternate = shape(old, text, **{feature: True})
-                assert plain != alternate, (path.name, location, feature)
-                assert alternate == shape(new, text), (path.name, location, feature)
-                assert plain == shape(new, text, **{feature: True}), (path.name, location, feature)
-            for text, features in (("Il3469", {}), ("AVATAR", {}), ("AVATAR", {"kern": False}),
-                                   ("1/2 3/4 6/9", {"frac": True}), ("3469", {"tnum": True})):
-                assert shape(old, text, **defaults, **features) == shape(new, text, **features), (
-                    path.name, location, text, features)
-            assert shape(new, "3/4", frac=True) != shape(new, "3/4")
-            assert shape(new, "AVATAR", kern=True) != shape(new, "AVATAR", kern=False)
+        web = work / "fonts/woff2" / (path.stem + ".woff2")
+        check_web(path, web)
+        with TTFont(web) as font:
+            stream = io.BytesIO()
+            font.flavor = None
+            font.save(stream)
+        for binary in (path.read_bytes(), stream.getvalue()):
+            old, new = hb.Font(hb.Face(base.read_bytes())), hb.Font(hb.Face(binary))
+            locations = [{}]
+            if path.parent.name == "variable":
+                locations += [{"wght": w, "opsz": size} for w in range(100, 901, 100) for size in (14, 32)]
+            for location in locations:
+                old.set_variations(location)
+                new.set_variations(location)
+                for feature, text in reverse.items():
+                    plain = shape(old, text)
+                    alternate = shape(old, text, **{feature: True})
+                    assert plain != alternate, (path.name, location, feature)
+                    assert alternate == shape(new, text), (path.name, location, feature)
+                    assert plain == shape(new, text, **{feature: True}), (path.name, location, feature)
+                for text, features in (("Il3469", {}), ("AVATAR", {}), ("AVATAR", {"kern": False}),
+                                       ("1/2 3/4 6/9", {"frac": True}), ("3469", {"tnum": True})):
+                    assert shape(old, text, **defaults, **features) == shape(new, text, **features), (
+                        path.name, location, text, features)
+                assert shape(new, "3/4", frac=True) != shape(new, "3/4")
+                assert shape(new, "AVATAR", kern=True) != shape(new, "AVATAR", kern=False)
 
 
 class OpenRemaining(unittest.TestCase):
@@ -367,6 +437,22 @@ def directory():
             assert old == snapshot()
             invoke(0, "rhodium-web: equal")
             assert old == snapshot()
+
+    def test_web_changes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            for slug, name in (("manganese-math", "ManganeseMath-Regular"), ("rhodium-web", "RhodiumWeb-Regular")):
+                folder = ROOT / "families" / slug / "fonts"
+                desktop = folder / "ttf" / (name + ".ttf")
+                altered = Path(temp) / (name + ".woff2")
+                with TTFont(folder / "woff2" / altered.name) as font:
+                    if slug == "manganese-math":
+                        font["MATH"].table.MathConstants.AxisHeight.Value += 10
+                    else:
+                        symbol = font["cmap"].getcmap(3, 0).cmap[0xF021]
+                        font["glyf"][symbol].coordinates.translate((7, 3))
+                    font.save(altered)
+                with self.subTest(slug=slug), self.assertRaises(AssertionError):
+                    check_web(desktop, altered)
 
     def test_recipes(self):
         with tempfile.TemporaryDirectory() as tmp:
