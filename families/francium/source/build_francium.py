@@ -1,21 +1,5 @@
-"""Francium 1.000: Libre Franklin (SIL OFL 1.1) made into the eight Franklin Gothic styles that come with Windows,
-each with that style's advance widths and line spacing, plus Francium Variable (Libre Franklin's own widths).
-
-usage: python3 build_francium.py SOURCE_DIR METRICS_DIR OUT_DIR
-
-SOURCE_DIR: librefranklin/LibreFranklin[wght].ttf, librefranklin/LibreFranklin-Italic[wght].ttf and
-argon/Argon-{SemiBold,Bold}.ttf (Argon 1.100, for arrows and geometric shapes)
-METRICS_DIR: FRAMD.json, FRAMDIT.json, FRADM.json, FRADMIT.json, FRAHV.json, FRAHVIT.json, FRAMDCN.json, FRADMCN.json
-made by msmetrics.py from your own copies of Franklin Gothic (advance widths per character and line metrics only;
-nothing else is read from Franklin Gothic, and neither its files nor the JSON are released).
-
-How each static style is made: every outline is scaled to 94.3 percent so capitals reach Franklin Gothic's
-typographic ascender (1434 units), then narrowed by SX. Narrowing would thin the vertical strokes, so the x
-coordinates come from a heavier instance of the variable font (chosen so its stems, once narrowed, are as thick as
-the target weight's) and the y coordinates from the target weight. Then the characters Franklin Gothic has and
-Libre Franklin lacks are added, and every glyph gets Franklin Gothic's advance width.
-"""
-import sys, os, json, math, datetime
+"""Build Francium from verified open inputs with in-memory layout records."""
+import sys, os, math, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.scaleUpem import scale_upem
@@ -31,7 +15,6 @@ from wgl4 import add_box_and_blocks, borrow, BOX, BLOCKS
 from additions import Adder, make_long_s
 from common import respace, vertical, set_names, stat, finish, precondense, reload, VERSION, OFL_DESC, OFL_URL
 
-U = 1434 / 1520     # Franklin Gothic's typographic ascender over Libre Franklin's cap height (2048 units)
 # ps suffix, legacy family, legacy style, typographic style, metrics, italic, target wght, SX, weight class, width class
 STYLES = [
     ('Medium', 'Francium Medium', 'Regular', 'Medium', 'FRAMD', False, 560, 0.94, 500, 5),
@@ -49,10 +32,7 @@ SYMBOLS = [0x2190, 0x2191, 0x2192, 0x2193, 0x2194, 0x2195, 0x21A8, 0x221F, 0x222
 COPYRIGHT = ("Copyright 2020 The Libre Franklin Project Authors (https://github.com/impallari/Libre-Franklin). Symbols "
              "from Argon: Copyright 2020 The Arimo Project Authors (https://github.com/googlefonts/arimo). "
              "Modifications (c) 2026 Rizonetech / Impossible OS.")
-DESC = ("Francium is the Impossible OS gothic sans serif for documents that ask for Franklin Gothic. Each of its eight "
-        "styles has the advance widths and line spacing of the Franklin Gothic style of the same name, so text keeps "
-        "its line breaks. It is a modified version of Libre Franklin (SIL Open Font License 1.1) with box drawing, "
-        "block, arrow and symbol characters added.")
+DESC = "Francium is a gothic sans derived from Libre Franklin with added box drawing and currency signs."
 DESIGNER = 'Pablo Impallari, Rodrigo Fuenzalida (Libre Franklin); Impossible OS modifications'
 MAKER = 'Rizonetech / Impossible OS (modifications); original by Impallari Type'
 
@@ -81,7 +61,7 @@ def heavier(vf, target_stem, lo=100, hi=900):
     return round((lo + hi) / 2, 1)
 
 
-def make_static(vfp, w, sx, italic, log):
+def make_static(vfp, w, sx, italic, log, U):
     vf = TTFont(vfp)
     A = instance(vf, w)
     stem_a = stem_width(A, 'l')
@@ -130,12 +110,15 @@ def make_static(vfp, w, sx, italic, log):
 
 
 def main(src, metrics, out):
+    # Libre Franklin capitals stand 1520 units high after conversion to 2048 UPM.
+    cap = metrics["Francium-Medium"]["typo"][0]
+    U = cap / 1520
     log = [f"Francium {VERSION} build, {datetime.date.today()}"]
-    argon = {n: TTFont(os.path.join(src, 'argon', f'Argon-{n}.ttf')) for n in ('SemiBold', 'Bold')}
+    argon = {n: TTFont(os.path.join(src, f'Argon-{n}.ttf')) for n in ('SemiBold', 'Bold')}
     for ps, lfam, lsty, tsty, ref, italic, w, sx, wc, wd in STYLES:
         log.append(f"\nFrancium {tsty} ({'italic' if italic else 'upright'} Libre Franklin, for {ref})")
-        vfp = os.path.join(src, 'librefranklin', 'LibreFranklin-Italic[wght].ttf' if italic else 'LibreFranklin[wght].ttf')
-        f = make_static(vfp, w, sx, italic, log)
+        vfp = os.path.join(src, 'LibreFranklin-Italic[wght].ttf' if italic else 'LibreFranklin[wght].ttf')
+        f = make_static(vfp, w, sx, italic, log, U)
         Adder(f, log).all(sup_ref='uni2077')
         make_long_s(f, log)
         hy = f.getBestCmap().get(0x2D)
@@ -145,21 +128,20 @@ def main(src, metrics, out):
         log.append("  soft hyphen mapped to the hyphen")
         stem = stem_width(f, 'l')
         src_ar = argon['SemiBold'] if stem < 270 else argon['Bold']
-        s = 1434 / glyph_bounds(src_ar, 'H')[3]
+        s = cap / glyph_bounds(src_ar, 'H')[3]
         emb = max(0, round(stem - stem_width(src_ar, 'l') * s))
         borrow(f, src_ar, SYMBOLS, s, embolden=emb, log=log,
-               label='Argon ' + ('SemiBold' if src_ar is argon['SemiBold'] else 'Bold') + ' 1.100')
-        R = json.load(open(os.path.join(metrics, ref + '.json'))) if metrics != '-' else None
-        widths = {int(k): v for k, v in R['widths'].items()} if R else {}
+               label='Argon ' + ('SemiBold' if src_ar is argon['SemiBold'] else 'Bold') + ' 1.101')
+        R = metrics["Francium-" + ps]
+        widths = {int(k): v for k, v in R['widths'].items()}
         fallback = f['hmtx'][f.getBestCmap()[0x30]][0]
         cell = {cp: widths.get(cp, fallback) for cp in list(BOX) + BLOCKS}
-        top, bot = (R['vert']['win'][0], -R['vert']['win'][1]) if R else (f['hhea'].ascent, f['hhea'].descent)
+        top, bot = (R['win'][0], -R['win'][1])
         add_box_and_blocks(f, cell, top, bot, round(stem * 0.5), log)
-        if R:
-            rp = os.path.join(metrics, ref + '.json')
-            precondense(f, rp, stem, log, slant=-math.tan(math.radians(f['post'].italicAngle)) if italic else 0.0)
-            respace(f, rp, log)
-            vertical(f, R, log)
+        rp = metrics["Francium-" + ps]
+        precondense(f, rp, stem, log, slant=-math.tan(math.radians(f['post'].italicAngle)) if italic else 0.0)
+        respace(f, rp, log)
+        vertical(f, R, log)
         set_names(f, legacy_family=lfam, legacy_style=lsty, typo_family='Francium', typo_style=tsty,
                   ps=f'Francium-{ps}', weight=wc, width=wd, italic=italic, copyright=COPYRIGHT, description=DESC,
                   designer=DESIGNER, manufacturer=MAKER, bold_flag=False)
@@ -168,16 +150,14 @@ def main(src, metrics, out):
                 ('ital', 'Italic', 1 if italic else 0, 'Italic' if italic else 'Roman', not italic)]
         stat(f, axes)
         finish(f, os.path.join(out), f'Francium-{ps}', log)
-    build_variable(src, metrics, out, log)
-    open(os.path.join(out, 'build-log.txt'), 'w').write('\n'.join(log) + '\n')
-    print('\n'.join(log))
+    build_variable(src, metrics, out, log, U)
 
 
-def build_variable(src, metrics, out, log):
+def build_variable(src, metrics, out, log, U):
     """Francium Variable: Libre Franklin's design space and widths, scaled like the statics, renamed"""
     for vfn, outn in (('LibreFranklin[wght].ttf', 'FranciumVariable[wght].ttf'),
                       ('LibreFranklin-Italic[wght].ttf', 'FranciumVariable-Italic[wght].ttf')):
-        f = TTFont(os.path.join(src, 'librefranklin', vfn))
+        f = TTFont(os.path.join(src, vfn))
         scale_upem(f, round(2048 * U))
         f['head'].unitsPerEm = 2048
         drop_hinting(f)
@@ -187,10 +167,9 @@ def build_variable(src, metrics, out, log):
                 if 0xAD not in t.cmap: t.cmap[0xAD] = cm[0x2D]
                 for cp, g in ((0xFB00, 'f_f'), (0xFB03, 'f_f_i'), (0xFB04, 'f_f_l')):
                     if cp not in t.cmap and g in f.getGlyphOrder(): t.cmap[cp] = g
-        if metrics != '-':
-            R = json.load(open(os.path.join(metrics, 'FRAMD.json')))
-            from respace import set_vertical
-            set_vertical(f, R)
+        R = metrics["Francium-Medium"]
+        from respace import set_vertical
+        set_vertical(f, R)
         nm = f['name']
         for r in list(nm.names):
             s = r.toUnicode()
@@ -202,7 +181,7 @@ def build_variable(src, metrics, out, log):
             if r.nameID == 5:
                 s2 = f'Version {VERSION}'
             r.string = s2
-        for i, s in ((0, COPYRIGHT), (8, MAKER), (9, DESIGNER), (10, DESC.replace('Each of its eight styles has the advance widths and line spacing of the Franklin Gothic style of the same name, so text keeps its line breaks.', 'Francium Variable keeps Libre Franklin\'s own widths across the whole weight range; use the static styles where Franklin Gothic\'s widths matter.')), (11, 'https://rizonetech.com'), (13, OFL_DESC), (14, OFL_URL)):
+        for i, s in ((0, COPYRIGHT), (8, MAKER), (9, DESIGNER), (10, DESC), (11, 'https://rizonetech.com'), (13, OFL_DESC), (14, OFL_URL)):
             nm.removeNames(nameID=i)
             nm.setName(s, i, 3, 1, 0x409)
         for i in (7, 12):
@@ -220,4 +199,4 @@ def build_variable(src, metrics, out, log):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(sys.argv[1], METRICS, sys.argv[2])

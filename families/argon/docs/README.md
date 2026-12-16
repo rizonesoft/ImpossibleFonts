@@ -1,10 +1,12 @@
-# Argon 1.100
+# Argon 1.101
+
+Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).
 
 Argon is the Impossible OS sans serif for documents and web pages that ask for **Arial**. It is a modified version of
 **Arimo 1.341**. Every character Argon shares with Arial has exactly Arial's width, and lines are spaced like Arial's,
 so text set in Arial keeps its line breaks and page length when Argon stands in for it.
 
-- Version: 1.100 (15 December 2026). See Version history at the end.
+- Version: 1.101 (16 December 2026).
 
 ![Arimo and Argon compared](images/before-after.png)
 
@@ -211,19 +213,7 @@ Add this entry only on systems where Arial is not installed.
 
 ## Rebuilding
 
-`source/build_argon.py ARIMO_DIR OUT_DIR` rebuilds everything from Arimo's two variable fonts (Python 3, fontTools,
-ttfautohint-py, skia-pathops). `source/verify_argon.py ARIMO_DIR OUT_DIR` repeats the metric check.
-
-Version 1.100 is built from the 1.000 fonts. `source/msmetrics.py ARIAL.TTF OUT.json` (run once per Arial style,
-on your own licensed copy) reads only the advance widths and line-spacing values into JSON. Then:
-
-```
-python3 source/build_argon_1100.py ARGON_1000_FONTS_DIR ARIAL_JSON_DIR OUT_DIR
-python3 source/verify_respace.py OLD_INSTANCE.ttf NEW_INSTANCE.ttf ARIAL.json
-```
-
-`build_argon_1100.py` uses `source/respace.py` (the same code as Germanium 1.100 and Vanadium 1.100);
-`verify_respace.py` also needs uharfbuzz. The JSON files and Arial itself are not included.
+Follow [the source instructions](../source/README.md) from the repository root.
 
 ## Collection review (15 December 2026)
 

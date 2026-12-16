@@ -1,4 +1,6 @@
-# Thallium 1.000
+# Thallium 1.001
+
+Corrected the embedded names and version at source. Preserved licence and copyright records while removing reserved names from descriptive and vendor fields. See [the reproducible build](../source/README.md).
 
 Thallium is the Impossible OS condensed sans for documents, dialogs and web pages that ask for **Tahoma**. It is a
 modified version of **DejaVu Sans Condensed 2.37**, spaced to Tahoma's character widths and line spacing, so text set
@@ -29,7 +31,7 @@ The collection's earlier mapping of Tahoma to Vanadium Condensed (which only loo
 | Base | DejaVu Sans Condensed 2.37, the four Condensed styles from the official `dejavu-fonts-ttf-2.37` release |
 | Base licence | Bitstream Vera Fonts licence (Bitstream outlines), Arev Fonts licence (glyphs from Arev, Tavmjong Bah), DejaVu changes in the public domain. Full text in `../LICENSE` and in each font. |
 | What the licence asks, and how Thallium meets it | A modified font must not carry the names "Bitstream", "Vera" or "Arev" (Thallium's names don't, and "DejaVu" was removed too); the copyright and licence notice stays with the fonts (kept in every font and in `LICENSE`); the fonts may not be sold by themselves (they ship with Impossible OS and are given away). |
-| This font | Copyright lines kept, "Modifications (c) 2026 Rizonetech / Impossible OS." added. Vendor `RZNT`, version 1.000, unique ID `1.000;RZNT;Thallium-Regular` (and so on per style). Embedding: installable (fsType 0). |
+| This font | Copyright lines kept, "Modifications (c) 2026 Rizonetech / Impossible OS." added. Vendor `RZNT`, version 1.001, unique ID `1.001;RZNT;Thallium-Regular` (and so on per style). Embedding: installable (fsType 0). |
 | Name check | No existing typeface called "Thallium" was found in a web search. |
 
 ## Matching Tahoma
@@ -128,6 +130,6 @@ applies a substitute even when the original font is present:
 
 `../samples/sample-text.txt` and `../samples/waterfall.png` (9 to 72 px).
 
-## Build
+## Rebuilding
 
-See `../source/README.md`.
+Follow [the source instructions](../source/README.md) from the repository root.

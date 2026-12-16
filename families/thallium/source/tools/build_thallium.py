@@ -1,14 +1,4 @@
-"""Build Thallium 1.000 (Impossible OS's Tahoma slot) from DejaVu Sans Condensed 2.37.
-
-usage: python3 build_thallium.py DEJAVU_TTF_DIR TAHOMA_METRICS_DIR OUT_DIR
-
-Stage 1 (dejavu_stage1.py): additions and features on DejaVu's untouched outlines.
-Stage 2 (respace.py): every outline moves sideways so the advance widths become Tahoma's, and the line
-spacing values become Tahoma's. TAHOMA_METRICS_DIR holds TAHOMA.json and TAHOMABD.json made by msmetrics.py
-from your own copy of Tahoma: advance widths per character and line metrics only. Nothing else is read from
-Tahoma, and neither the Tahoma files nor the JSON go into the release. Tahoma has no italic, so the obliques
-take the upright widths (as Windows does when it slants Tahoma).
-"""
+"""Build Thallium with the verified style records supplied by tools/sans.py."""
 import sys, os, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dejavu_stage1 import build
@@ -26,12 +16,9 @@ def win_split(paths, cps):
                 if gg.numberOfContours: gg.recalcBounds(gl); deep = max(deep, -gg.yMin)
     return deep
 
-SRC, METRICS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
-VERSION = "1.000"
-DESC = ("Thallium is the Impossible OS condensed humanist sans for documents and interfaces that ask for Tahoma. "
-        "It takes Tahoma's character widths and line spacing, so text keeps its line breaks. It is a modified "
-        "version of DejaVu Sans Condensed 2.37 (Bitstream Vera licence with DejaVu and Arev additions) with extra "
-        "symbols, fraction and figure features, a slashed zero, a clearer I and l (ss01) and fuller obliques.")
+SRC, OUT = sys.argv[1:3]
+VERSION = "1.001"
+DESC = "Thallium is a compact humanist sans with a slashed zero, alternate figures and additional symbols."
 CFG = dict(condensed=True, typo_family="Thallium", desc=DESC,
            replace=(("DejaVu Sans Condensed", "Thallium"), ("DejaVuSansCondensed", "Thallium"), ("DejaVu Sans", "Thallium"), ("DejaVuSans", "Thallium")))
 STYLES = [  # source, out, upright source for the gap fill, family, name-2 style, typo style, weight, Tahoma metrics
@@ -50,7 +37,7 @@ if __name__ == "__main__":
         f.save(f"{OUT}/stage1/{out}.ttf")
         log.append(f"\n{out}\n  stage 1 added: " + "; ".join(f"{k} {len(v)}" for k, v in added.items()))
         before = TTFont(f"{OUT}/stage1/{out}.ttf"); f = TTFont(f"{OUT}/stage1/{out}.ttf")
-        tg, conf, refdata = load_targets(f, os.path.join(METRICS, ref + '.json'))
+        tg, conf, refdata = load_targets(f, METRICS["Thallium-Bold" if w == 700 else "Thallium-Regular"])
         plan = make_plan(f, tg)
         scaled = plan_scaling(f, plan)
         stats = apply_plan(f, plan)
@@ -82,5 +69,3 @@ if __name__ == "__main__":
             i = max(k for k, l in enumerate(log) if 'line metrics' in l)
             log[i] = log[i].replace("line metrics (hhea, typo, win): Tahoma's values", "line metrics: hhea and typo Tahoma's values; win values with the same total, moved down so descenders are not clipped")
         f.save(f"{OUT}/ttf/{out}.ttf")
-        print('\n'.join(log[-12:]))
-    open(f"{OUT}/build-log.txt", "w").write('\n'.join(log) + '\n')

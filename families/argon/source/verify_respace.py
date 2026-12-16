@@ -1,11 +1,12 @@
 """Check a respaced font against the font it came from and the reference widths.
 
-usage: verify_respace.py OLD.ttf NEW.ttf REF.json [--skip-shaping]
+usage: verify_respace.py OLD.ttf NEW.ttf [--skip-shaping]
 Checks: (1) every reference character's width, (2) every outline is the old one moved sideways
 (apart from listed exceptions), (3) hinting programs unchanged, (4) with HarfBuzz: mark positions
 relative to their base and the ink gap of kerned pairs.
 """
-import sys, json, unicodedata
+import sys, unicodedata
+from pathlib import Path
 from collections import Counter
 from fontTools.ttLib import TTFont
 
@@ -16,8 +17,8 @@ def flat(font, g):
     return list(c), list(e)
 
 
-def main(oldp, newp, refp):
-    old, new, ref = TTFont(oldp), TTFont(newp), json.load(open(refp))
+def main(oldp, newp, ref):
+    old, new = TTFont(oldp), TTFont(newp)
     oc, nc = old.getBestCmap(), new.getBestCmap()
     marks = {g for g, c in new['GDEF'].table.GlyphClassDef.classDefs.items() if c == 3}
     res = Counter(); bad = []
@@ -128,9 +129,12 @@ def main(oldp, newp, refp):
     if exceptions:
         print('  outline exceptions:', ' '.join(exceptions[:30]))
     for b in bad[:20]:
-        print('  ', b)
+        print('  ', b[0], b[1])
     return res, exceptions, bad
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    root = next(p for p in Path(__file__).resolve().parents if p.name == "families").parent
+    sys.path.insert(0, str(root / "tools"))
+    from measure import selected
+    main(sys.argv[1], sys.argv[2], selected("argon")[Path(sys.argv[2]).stem])

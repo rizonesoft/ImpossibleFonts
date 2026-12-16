@@ -205,10 +205,11 @@ feature ordn {{ sub @fig {cm[0x61]}' by {cm[0xAA]}; sub @fig {cm[0x6F]}' by {cm[
     elif typo in ("Bold",): full = f"{TF} Bold"
     else: full = f"{TF} {typo}"
     set_names(f, family, st2, typo_family=TF, typo_style=typo, ps=outname, version=version, copyright=cp,
-              extra={4: full, 10: cfg['desc'], 8: "Rizonetech / Impossible OS (modifications); DejaVu fonts team (original)",
+              extra={4: full, 10: cfg['desc'], 8: "Rizonetech / Impossible OS", 11: "https://rizonetech.com",
                      3: f"{version};RZNT;{outname}"},
               replace=cfg['replace'])
     f['name'].names = [r for r in f['name'].names if r.platformID != 1]
+    f['name'].removeNames(nameID=14)
     f['name'].removeNames(nameID=10); f['name'].setName(cfg['desc'], 10, 3, 1, 0x409)
     for r in f['name'].names:   # nothing of DejaVu's names may remain outside the licence texts and description
         if r.nameID not in (0, 8, 10, 13, 14) and 'DejaVu' in r.toUnicode():

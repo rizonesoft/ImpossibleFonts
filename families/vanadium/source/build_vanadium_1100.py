@@ -1,18 +1,11 @@
-"""Vanadium 1.100: respace Vanadium 1.000 to Verdana's advance widths and line metrics.
-
-usage: python3 build_vanadium_1100.py VANADIUM_1000_TTF_DIR VERDANA_METRICS_DIR OUT_DIR
-
-VERDANA_METRICS_DIR holds VERDANA.json, VERDANAB.json, VERDANAI.json, VERDANAZ.json made by
-msmetrics.py from your own copy of Verdana (advance widths per character and line metrics only;
-nothing else is read from Verdana, and neither the Verdana files nor the JSON go into the release).
-"""
+"""Rebuild Vanadium from the first-stage fonts and verified in-memory measurements."""
 import sys, os, json, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from respace import *
 from fontTools.ttLib import TTFont
 from fontTools.misc.timeTools import timestampNow
 
-VERSION = "1.100"
+VERSION = "1.101"
 STYLES = [  # file, Verdana style whose widths it takes
     ("Vanadium-Regular", "VERDANA"),
     ("Vanadium-Bold", "VERDANAB"),
@@ -24,21 +17,19 @@ STYLES = [  # file, Verdana style whose widths it takes
     ("VanadiumCondensed-Oblique", None),
     ("VanadiumCondensed-BoldOblique", None),
 ]
-DESC = ("Vanadium is the Impossible OS humanist sans for documents that ask for Verdana. Its Regular, Bold, "
-        "Oblique and Bold Oblique take Verdana's character widths and line spacing, so text keeps its line "
-        "breaks. It is a modified version of DejaVu Sans 2.37 (Bitstream Vera licence with DejaVu and Arev "
-        "additions) with extra symbols, fraction and figure features, a slashed zero, a clearer I and l (ss01), "
-        "and fuller ExtraLight and Oblique styles.")
-DESC_COND = ("Vanadium Condensed is the Impossible OS condensed humanist sans, a stand-in for Tahoma. It is a "
-             "modified version of DejaVu Sans Condensed 2.37 (Bitstream Vera licence with DejaVu and Arev "
-             "additions) with extra symbols and fraction and figure features.")
+DESC = "Vanadium is the Impossible OS humanist sans with a slashed zero, additional symbols and alternate figures."
+DESC_COND = "Vanadium Condensed is the compact humanist sans with additional symbols and fraction features."
 
 
 def set_version(f, condensed):
     nm = f['name']
+    for name_id in (8, 11, 14):
+        nm.removeNames(nameID=name_id)
+    nm.setName("Rizonetech / Impossible OS", 8, 3, 1, 0x409)
+    nm.setName("https://rizonetech.com", 11, 3, 1, 0x409)
     for n in nm.names:
         if n.nameID == 3:
-            n.string = n.toUnicode().replace('1.000;', VERSION + ';', 1)
+            n.string = f"{VERSION};RZNT;{nm.getDebugName(6)}"
         elif n.nameID == 5:
             n.string = 'Version ' + VERSION
         elif n.nameID == 10:
@@ -55,7 +46,7 @@ def main(src, metrics, out):
         log.append(f"\n{name}")
         if ref:
             before = TTFont(os.path.join(src, name + '.ttf'))
-            refp = os.path.join(metrics, ref + '.json')
+            refp = metrics[name]
             tg, conf, refdata = load_targets(f, refp)
             plan = make_plan(f, tg)
             scaled = plan_scaling(f, plan)
@@ -71,21 +62,18 @@ def main(src, metrics, out):
                        f"{len(plan['newadv'])} widths changed")
             log.append("  combining marks kept at zero width: " + ', '.join(g for g, *_ in plan['skipped']))
             if conf:
-                log.append(f"  code points sharing a glyph with different Verdana widths: {conf}")
+                log.append(f"  code points sharing a glyph with different Verdana widths: {len(conf)}")
             log.append("  scaled (symbols that cannot fit otherwise): " + (', '.join(scaled) or 'none'))
             if plan.get('decomposed'):
                 log.append("  composites made simple first: " + ', '.join(plan['decomposed']))
             log.append("  " + ', '.join(f"{k}: {v}" for k, v in sorted(stats.items())))
             log.append("  kerning: " + ', '.join(f"{k}: {v}" for k, v in sorted(kst.items())))
-            v = refdata['vert']
             log.append("  Applied reference line metrics")
         else:
             log.append("  unchanged apart from the version (Tahoma stand-in; no Tahoma widths to match)")
         set_version(f, ref is None)
         f.save(os.path.join(out, 'ttf', name + '.ttf'))
-    open(os.path.join(out, 'build-log-1.100.txt'), 'w').write('\n'.join(log) + '\n')
-    print('\n'.join(log))
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(sys.argv[1], METRICS, sys.argv[2])

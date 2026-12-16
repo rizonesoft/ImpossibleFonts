@@ -1,4 +1,6 @@
-# Terbium 1.000
+# Terbium 1.001
+
+Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).
 
 Terbium is the Impossible OS humanist sans for interfaces, web pages and documents that ask for **Trebuchet MS**.
 It is a modified version of **Fira Sans** (Mozilla's typeface by Erik Spiekermann and Carrois), set to Trebuchet MS's
@@ -25,7 +27,7 @@ character widths and line spacing in its four main styles so text reflows the sa
 | Base | Fira Sans 4.203 (the 18 static styles in Google Fonts' `ofl/firasans`) |
 | Base licence | SIL Open Font License 1.1, no Reserved Font Name. Full text in `../OFL.txt` and in each font. |
 | Trademark | "Fira Sans" is a trademark of the Mozilla Foundation. Terbium does not use the name: the trademark line (name ID 7) was removed and the description says Terbium is a modified version of Fira Sans and is not made or endorsed by Mozilla. |
-| This font | Copyright lines kept, "Modifications (c) 2026 Rizonetech / Impossible OS." added. Vendor `RZNT`, version 1.000, unique ID `1.000;RZNT;Terbium-Regular` (and so on per style). Embedding: installable (fsType 0). |
+| This font | Copyright lines kept, "Modifications (c) 2026 Rizonetech / Impossible OS." added. Vendor `RZNT`, version 1.001, unique ID `1.001;RZNT;Terbium-Regular` (and so on per style). Embedding: installable (fsType 0). |
 | Name check | No typeface called "Terbium" was found in the main font libraries, but a web search shows a small textured display font sold online under the name "Terbium". It is a different kind of font and, as far as the search shows, not a registered name, so the name was kept as agreed for the collection. Worth knowing before any public release. |
 
 ## Matching Trebuchet MS
@@ -118,6 +120,6 @@ Windows applies a substitute even when the original font is present:
 
 `../samples/sample-text.txt` and `../samples/waterfall.png` (9 to 72 px).
 
-## Build
+## Rebuilding
 
-See `../source/README.md`.
+Follow [the source instructions](../source/README.md) from the repository root.

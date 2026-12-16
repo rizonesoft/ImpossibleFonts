@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.005 (16 December 2026)
+
+- Argon, Vanadium and Selenium UI 1.101 and Argon Rounded, Barium, Francium, Iridium, Terbium and Thallium 1.001 correct embedded names. All nine preserve their glyphs and advances.
+- Selenium UI Semibold Italic uses its own measured line gap in the desktop and web fonts.
+- The [isolated recipes](docs/rebuild.md) consume verified measurements in memory and build Argon before its four dependents. Comparison-only mode diagnoses an existing staged font without replacing it.
+
 ## 2.004 (16 December 2026)
 
 - Iodine 1.001 fits the open Fluent drawings to the icon cell. All 1,019 mappings keep their advances, including the two spaces. This corrects 298 horizontal overruns.

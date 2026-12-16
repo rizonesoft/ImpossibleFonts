@@ -178,7 +178,7 @@ feature ordn {{ sub @fig {cm[0x61]}' by {cm[0xAA]}; sub @fig {cm[0x6F]}' by {cm[
               extra={4: full, 10: DESC, 8: "Rizonetech / Impossible OS (modifications); DejaVu fonts team (original)"},
               replace=(("DejaVu Sans", "Vanadium"), ("DejaVuSans", "Vanadium")))
     f['name'].names = [r for r in f['name'].names if r.platformID != 1]   # Windows/Unicode names only
-    o = f['OS/2']; o.usWeightClass = weight; o.achVendID = "IMPO"
+    o = f['OS/2']; o.usWeightClass = weight; o.achVendID = "RZNT"
     sel = o.fsSelection & ~(1 | 32 | 64)
     if 'Italic' in st2: sel |= 1
     if 'Bold' in st2: sel |= 32

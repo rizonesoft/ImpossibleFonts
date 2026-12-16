@@ -866,6 +866,14 @@
       "version": "2.37",
       "address": "families/thallium/source/base/DejaVuSansCondensed.ttf",
       "sha256": "8550cd5ca1acb65a8fc7877c46939cd0b4d909f8e7bc1e24716873d918c5e549"
+    },
+    {
+      "name": "DejaVuSans.ttf",
+      "version": "2.37",
+      "address": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip",
+      "sha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+      "member": "dejavu-fonts-ttf-2.37/ttf/DejaVuSans.ttf",
+      "archive_sha256": "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a"
     }
   ],
   "terbium": [
@@ -1010,27 +1018,9 @@
       "version": "2.116",
       "address": "families/iridium/source/anton/Anton-Regular.ttf",
       "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab"
-    },
-    {
-      "name": "Argon-Bold.ttf",
-      "version": "1.100",
-      "address": "families/iridium/source/argon/Argon-Bold.ttf",
-      "sha256": "0dc471c2afb93688092f995170aea69d76fc53707a61c138fd7df280dda06352"
     }
   ],
   "francium": [
-    {
-      "name": "Argon-Bold.ttf",
-      "version": "1.100",
-      "address": "families/francium/source/argon/Argon-Bold.ttf",
-      "sha256": "0dc471c2afb93688092f995170aea69d76fc53707a61c138fd7df280dda06352"
-    },
-    {
-      "name": "Argon-SemiBold.ttf",
-      "version": "1.100",
-      "address": "families/francium/source/argon/Argon-SemiBold.ttf",
-      "sha256": "16a4fb6ed16105a09e683b401e780bd9ee946bd3b715d1e2227cb85e6990a5a5"
-    },
     {
       "name": "LibreFranklin-Italic[wght].ttf",
       "version": "3.000",
@@ -1045,30 +1035,6 @@
     }
   ],
   "barium": [
-    {
-      "name": "Argon-Bold.ttf",
-      "version": "1.100",
-      "address": "families/barium/source/argon/Argon-Bold.ttf",
-      "sha256": "0dc471c2afb93688092f995170aea69d76fc53707a61c138fd7df280dda06352"
-    },
-    {
-      "name": "Argon-Medium.ttf",
-      "version": "1.100",
-      "address": "families/barium/source/argon/Argon-Medium.ttf",
-      "sha256": "71f595de4a8d8d3bf5d096070ee06774fcde8ac22c7f60d0c6a3ee5c98120fda"
-    },
-    {
-      "name": "Argon-Regular.ttf",
-      "version": "1.100",
-      "address": "families/barium/source/argon/Argon-Regular.ttf",
-      "sha256": "d5e36bb0679b184d0af3cf9d6e8df38c6a48bfe4f5261b358b6947ac61bd24fc"
-    },
-    {
-      "name": "Argon-SemiBold.ttf",
-      "version": "1.100",
-      "address": "families/barium/source/argon/Argon-SemiBold.ttf",
-      "sha256": "16a4fb6ed16105a09e683b401e780bd9ee946bd3b715d1e2227cb85e6990a5a5"
-    },
     {
       "name": "Barlow-Bold.ttf",
       "version": "1.408",
@@ -1160,32 +1126,7 @@
       "sha256": "bd299f4bc5b44d30be8d42e9bad3a5df7d66af1cd55d0ed72a8b8916360a1424"
     }
   ],
-  "argon-rounded": [
-    {
-      "name": "Argon-Bold.ttf",
-      "version": "1.100",
-      "address": "families/argon-rounded/source/argon/Argon-Bold.ttf",
-      "sha256": "0dc471c2afb93688092f995170aea69d76fc53707a61c138fd7df280dda06352"
-    },
-    {
-      "name": "Argon-Medium.ttf",
-      "version": "1.100",
-      "address": "families/argon-rounded/source/argon/Argon-Medium.ttf",
-      "sha256": "71f595de4a8d8d3bf5d096070ee06774fcde8ac22c7f60d0c6a3ee5c98120fda"
-    },
-    {
-      "name": "Argon-Regular.ttf",
-      "version": "1.100",
-      "address": "families/argon-rounded/source/argon/Argon-Regular.ttf",
-      "sha256": "d5e36bb0679b184d0af3cf9d6e8df38c6a48bfe4f5261b358b6947ac61bd24fc"
-    },
-    {
-      "name": "Argon-SemiBold.ttf",
-      "version": "1.100",
-      "address": "families/argon-rounded/source/argon/Argon-SemiBold.ttf",
-      "sha256": "16a4fb6ed16105a09e683b401e780bd9ee946bd3b715d1e2227cb85e6990a5a5"
-    }
-  ],
+  "argon-rounded": [],
   "boron": [
     {
       "name": "texgyrebonum-bold.otf",

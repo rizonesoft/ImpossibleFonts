@@ -1,11 +1,13 @@
-# Francium 1.000
+# Francium 1.001
+
+Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).
 
 Francium is the Impossible OS American gothic: a sturdy sans for headings, reports, signs and forms. It stands
 in for the **Franklin Gothic** styles that come with Microsoft Office on systems where they are not installed:
 each Francium style takes the widths of the Franklin Gothic style of the same name, and lines are spaced like
 Franklin Gothic's, so a document set in Franklin Gothic keeps its line and page breaks.
 
-- Version: 1.000 (15 December 2026).
+- Version: 1.001 (16 December 2026).
 - Base: **Libre Franklin** 3.000 by Pablo Impallari, Rodrigo Fuenzalida and Nhung Nguyen (Impallari Type,
   Google Fonts), itself an interpretation of Morris Fuller Benton's 1902 Franklin Gothic. The unmodified
   variable files are in `source/librefranklin/`.
@@ -87,7 +89,7 @@ Checked by script against the eight Franklin Gothic styles. Results are in `docs
   from 690, Heavy from 840. The condensed styles start from a heavier instance so their stems, once narrowed,
   are as thick as the uprights'.
 - Only advance widths and line-spacing values were read from Franklin Gothic (into a private file, with
-  `source/msmetrics.py`). No outline, kerning or other data was copied, and no Microsoft file is part of
+  `tools/measure.py`). No outline, kerning or other data was copied, and no Microsoft file is part of
   Francium, its source or its zip.
 
 ## Coverage

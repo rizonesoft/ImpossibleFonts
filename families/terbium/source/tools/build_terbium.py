@@ -1,16 +1,4 @@
-"""Build Terbium 1.000 (Impossible OS's Trebuchet MS slot) from Fira Sans 4.203, all 18 styles.
-
-usage: python3 build_terbium.py FIRA_DIR TREBUCHET_METRICS_DIR OUT_DIR
-
-Stage 1 (fira_stage1.py): units per em to 2048, old hinting removed, added characters, names.
-Stage 2 (respace.py): every outline moves sideways so the advance widths of Regular, Italic, Bold and Bold
-Italic become Trebuchet MS's. The other weights get the same change in proportion (each character's width
-ratio from Regular or Bold, or a mix of the two for Medium and SemiBold), so the family stays consistent.
-Line spacing values become Trebuchet's in every style. Then ttfautohint hints every font.
-TREBUCHET_METRICS_DIR holds TREBUC/TREBUCBD/TREBUCIT/TREBUCBI.json made by msmetrics.py from your own copy
-of Trebuchet MS: advance widths and line metrics only. Nothing else is read from Trebuchet, and neither the
-Trebuchet files nor the JSON go into the release.
-"""
+"""Build Terbium with the verified style records supplied by tools/sans.py."""
 import sys, os, json, datetime, io
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fira_stage1 import build
@@ -18,16 +6,11 @@ from respace import *
 from fontTools.ttLib import TTFont
 import ttfautohint
 
-FIRA, METRICS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
-VERSION = "1.000"
-DESC = ("Terbium is the Impossible OS humanist sans for documents and web pages that ask for Trebuchet MS. "
-        "In Regular, Italic, Bold and Bold Italic it takes Trebuchet MS's character widths, and in every weight its "
-        "line spacing, so text keeps its line breaks. It is a modified version of Fira Sans 4.203 (SIL Open Font "
-        "Licence 1.1) with the characters Trebuchet MS has that Fira Sans lacked, keyboard symbols and more "
-        "currency signs. Fira Sans is a trademark of The Mozilla Corporation; Terbium is not endorsed by Mozilla.")
+FIRA, OUT = sys.argv[1:3]
+VERSION = "1.001"
+DESC = "Terbium is a humanist sans derived from Fira Sans with additional currency signs and keyboard symbols."
 WEIGHTS = [("Thin", 100), ("ExtraLight", 200), ("Light", 300), ("Regular", 400), ("Medium", 500),
            ("SemiBold", 600), ("Bold", 700), ("ExtraBold", 800), ("Black", 900)]
-REF = {(False, False): "TREBUC", (True, False): "TREBUCBD", (False, True): "TREBUCIT", (True, True): "TREBUCBI"}
 
 
 def styles():
@@ -74,7 +57,8 @@ def targets_for(f, ref_widths):
 
 if __name__ == "__main__":
     for d in ("stage1", "unhinted", "ttf"): os.makedirs(f"{OUT}/{d}", exist_ok=True)
-    refs = {k: json.load(open(os.path.join(METRICS, v + '.json'))) for k, v in REF.items()}
+    refs = {(bold, italic): METRICS["Terbium-" + (("Bold" if bold else "") + ("Italic" if italic else "") or "Regular")]
+            for bold in (False, True) for italic in (False, True)}
     log = [f"Terbium {VERSION} build, {datetime.date.today()}"]
     ST = list(styles())
     # stage 1 for every style
@@ -141,5 +125,3 @@ if __name__ == "__main__":
         data = ttfautohint.ttfautohint(in_file=f"{OUT}/unhinted/{ps}.ttf", windows_compatibility=True,
                                        hint_composites=True, no_info=True)
         open(f"{OUT}/ttf/{ps}.ttf", "wb").write(data)
-        print('\n'.join(log[-8:]), flush=True)
-    open(f"{OUT}/build-log.txt", "w").write('\n'.join(log) + '\n')

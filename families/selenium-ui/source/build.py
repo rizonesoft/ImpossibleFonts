@@ -57,10 +57,10 @@ if os.path.exists(f"{work}/build/fm"): shutil.rmtree(f"{work}/build/fm")
 for italic in (False, True):
     ds = designspace(italic)
     tag = "italic" if italic else "roman"
-    run(["fontmake", "-m", ds, "-o", "ttf", "-i", "--output-dir", f"{work}/build/fm/static", "--verbose", "WARNING"])
-    run(["fontmake", "-m", ds, "-o", "variable", "--output-path", f"{work}/build/fm/var/{PS}-Variable{'Italic' if italic else ''}.ttf", "--verbose", "WARNING"])
+    run([sys.executable, "-I", "-m", "fontmake", "-m", ds, "-o", "ttf", "-i", "--output-dir", f"{work}/build/fm/static", "--verbose", "WARNING"])
+    run([sys.executable, "-I", "-m", "fontmake", "-m", ds, "-o", "variable", "--output-path", f"{work}/build/fm/var/{PS}-Variable{'Italic' if italic else ''}.ttf", "--verbose", "WARNING"])
 
-os.makedirs(f"{out}/static", exist_ok=True); os.makedirs(f"{out}/variable", exist_ok=True); os.makedirs(f"{out}/web", exist_ok=True)
+os.makedirs(f"{out}/ttf", exist_ok=True); os.makedirs(f"{out}/variable", exist_ok=True); os.makedirs(f"{out}/woff2", exist_ok=True)
 
 def set_name(font, nid, s):
     font["name"].setName(s, nid, 3, 1, 0x409)
@@ -100,7 +100,7 @@ for p in sorted(glob.glob(f"{work}/build/fm/static/*.ttf")):
 # ---- statics: autohint (TrueType instructions for Windows), keep unhinted overlap-free outlines
 for p in sorted(glob.glob(f"{work}/build/fm/static/*.ttf")):
     name = os.path.basename(p)
-    dst = f"{out}/static/{name}"
+    dst = f"{out}/ttf/{name}"
     ttfautohint.ttfautohint(in_file=p, out_file=dst, windows_compatibility=True, no_info=True,
                             hinting_range_max=50, increase_x_height=14)
     f = TTFont(dst)
@@ -115,7 +115,7 @@ for p in sorted(glob.glob(f"{work}/build/fm/var/*.ttf")):
     set_name(f, 2, "Italic" if italic else "Regular")
     set_name(f, 4, f"{VF_FAMILY}{' Italic' if italic else ''}")
     set_name(f, 6, f"{PS}Variable-{'Italic' if italic else 'Regular'}")
-    set_name(f, 3, f"1.100;RZNT;{PS}Variable-{'Italic' if italic else 'Regular'}")
+    set_name(f, 3, f"1.101;RZNT;{PS}Variable-{'Italic' if italic else 'Regular'}")
     f["name"].removeNames(nameID=16); f["name"].removeNames(nameID=17)
     f["name"].removeNames(nameID=25)
     set_name(f, 25, f"{PS}Variable{'Italic' if italic else ''}")
@@ -145,27 +145,26 @@ for p in sorted(glob.glob(f"{work}/build/fm/var/*.ttf")):
     dst = f"{out}/variable/{PS}-Variable{'Italic' if italic else ''}.ttf"
     f.save(dst)
 
-# ---- 1.100: vertical metrics are Segoe UI's (ascent 2210, descent 514, typo 1491/-431/269, typo metrics
-# not preferred), so lines and baselines fall where they do with Segoe UI. prep.py keeps every glyph inside
-# them (the comma below was shortened); this stops the build if anything would be clipped.
-ALL = glob.glob(f"{out}/static/*.ttf") + glob.glob(f"{out}/variable/*.ttf")
-ymax = max(TTFont(p)["head"].yMax for p in ALL); ymin = min(TTFont(p)["head"].yMin for p in ALL)
-ASC, DESC = 2210, 514
-assert ymax <= ASC and -ymin <= DESC, (ymax, ymin)
+# Variable fonts use the line metrics of the default master.
+ALL = glob.glob(f"{out}/ttf/*.ttf") + glob.glob(f"{out}/variable/*.ttf")
 for p in ALL:
     f = TTFont(p); o = f["OS/2"]; h = f["hhea"]
-    o.usWinAscent, o.usWinDescent = ASC, DESC
-    o.sTypoAscender, o.sTypoDescender, o.sTypoLineGap = 1491, -431, 269
-    h.ascent, h.descent, h.lineGap = ASC, -DESC, 0
+    style = f["name"].getDebugName(6).replace("UIVariable-", "UI-")
+    record = METRICS[style]
+    o.usWinAscent, o.usWinDescent = record["win"]
+    if f["head"].yMax > o.usWinAscent or -f["head"].yMin > o.usWinDescent:
+        raise ValueError("clipped glyph")
+    o.sTypoAscender, o.sTypoDescender, o.sTypoLineGap = record["typo"]
+    h.ascent, h.descent, h.lineGap = record["hhea"]
     o.fsSelection &= ~(1 << 7)
     if o.version < 4: o.version = 4
     f.save(p)
-print("vertical metrics", ASC, DESC)
+
 
 # ---- 1.000: STAT for the statics (weight + italic), so apps group the family correctly
 from fontTools.otlLib.builder import buildStatTable
 WEIGHTS = [(300, "Light"), (350, "Semilight"), (400, "Regular"), (600, "Semibold"), (700, "Bold")]
-for p in glob.glob(f"{out}/static/*.ttf"):
+for p in glob.glob(f"{out}/ttf/*.ttf"):
     f = TTFont(p)
     wv = f["OS/2"].usWeightClass; it = bool(f["head"].macStyle & 2)
     wname = dict(WEIGHTS)[wv]
@@ -186,9 +185,9 @@ for p in glob.glob(f"{out}/variable/*.ttf"):
     buildStatTable(f, axes, elidedFallbackName=2)
     f.save(p)
 
-for p in glob.glob(f"{out}/static/*.ttf") + glob.glob(f"{out}/variable/*.ttf"):
+for p in glob.glob(f"{out}/ttf/*.ttf") + glob.glob(f"{out}/variable/*.ttf"):
     f = TTFont(p); f["name"].removeNames(platformID=1); f.save(p)
 
-for p in glob.glob(f"{out}/static/*.ttf") + glob.glob(f"{out}/variable/*.ttf"):
-    compress(p, f"{out}/web/{os.path.basename(p)[:-4]}.woff2")
+for p in glob.glob(f"{out}/ttf/*.ttf") + glob.glob(f"{out}/variable/*.ttf"):
+    compress(p, f"{out}/woff2/{os.path.basename(p)[:-4]}.woff2")
 print("done")

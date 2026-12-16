@@ -1,11 +1,13 @@
-# Iridium 1.000
+# Iridium 1.001
+
+Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).
 
 Iridium is the Impossible OS poster face: a heavy, tightly spaced condensed sans for headlines, posters,
 memes and banners. It stands in for **Impact** on systems where Impact is not installed: every character
 Iridium shares with Impact takes exactly Impact's width, and lines are spaced like Impact's, so a headline
 set in Impact keeps its line breaks.
 
-- Version: 1.000 (15 December 2026).
+- Version: 1.001 (16 December 2026).
 - Base: **Anton** 2.116 by Vernon Adams and the Anton Project Authors (Google Fonts). The unmodified file is in
   `source/anton/`.
 - Licence: **SIL Open Font License 1.1** (see `OFL.txt`). Checked:
@@ -70,7 +72,7 @@ Checked by script against Impact. Results are in `docs/checks/metric-check-1.000
 - **Where matching Impact would harm Anton's design:** nothing was left unmatched. Three letters (Ĵ ĵ and the
   small-cap ĵ) sit noticeably tighter than in Anton.
 - Only advance widths and line-spacing values were read from Impact (into a private file, with
-  `source/msmetrics.py`). No outline, kerning or other data was copied, and no Microsoft file is part of
+  `tools/measure.py`). No outline, kerning or other data was copied, and no Microsoft file is part of
   Iridium, its source or its zip.
 
 ## Coverage

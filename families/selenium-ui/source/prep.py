@@ -14,7 +14,7 @@ from fontTools.misc.transform import Transform
 FAMILY = "Selenium UI"
 VF_FAMILY = "Selenium UI Variable"
 PS = "SeleniumUI"
-VERSION = (1, 100)        # 1.100: widths matched to Segoe UI
+VERSION = (1, 101)        # 1.100: widths matched to Segoe UI
 SLANT = 10.0            # degrees, obliques
 MASTERS = [("Light", 300), ("Regular", 400), ("Bold", 700)]
 COPYRIGHT = ("Copyright 2015 Microsoft Corporation (www.microsoft.com), with Reserved Font Name Selawik. "
@@ -22,7 +22,7 @@ COPYRIGHT = ("Copyright 2015 Microsoft Corporation (www.microsoft.com), with Res
 LICENSE = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
            "This license is available with a FAQ at: https://openfontlicense.org")
 DESCRIPTION = ("Selenium UI is a modified version of Selawik (Microsoft, SIL OFL 1.1), made for Impossible OS: "
-               "advance widths matching Segoe UI, collision-checked kerning, italics with a cursive a, a variable weight axis, extra figures and UI symbols.")
+               "collision-checked kerning, italics with a cursive a, a variable weight axis, extra figures and UI symbols.")
 
 src, out = sys.argv[1], sys.argv[2]
 ITALIC = "--italic" in sys.argv
@@ -513,11 +513,8 @@ for m, wv in MASTERS:
     pen.addComponent("ordmasculine", (1, 0, 0, 1, f["N"].width - 40, 0))
 
 # ---------------------------------------------------------------- 1.100: comma below fits Segoe UI's descent
-# Selenium UI 1.100 uses Segoe UI's line metrics (ascent 2210, descent 514), so lines lay out the same.
-# Selawik's comma below reaches 594 to 674 units down, past 514, where Windows would clip it. The comma
-# below is redrawn shorter (scaled about its top, so the gap to the letter stays), from a slightly heavier
-# comma so its stroke keeps the weight of the text.
-COMMA_FLOOR = -506
+# Shorten the comma below about its top, leaving eight units of clearance.
+COMMA_FLOOR = 8 - min(record["win"][1] for record in METRICS.values())
 COMMA_CASE_GAP = -100   # the capital form sits under a flat base, so it may come a little closer
 COMMA_SRC = {"Light": ("Light", "Regular", 0.45), "Regular": ("Regular", "Bold", 0.35), "Bold": ("Regular", "Bold", 1.35)}
 from fontTools.pens.boundsPen import BoundsPen as _BP
@@ -692,17 +689,15 @@ if ITALIC:
 # Two more masters (Semilight 350, Semibold 600) so every named weight can carry its own widths; their
 # outlines are exactly the interpolation of the three drawn masters, so no shape changes. Then every
 # glyph is fitted to the target widths (see respace.py) before kerning is generated.
-TDIR = None
-if "--targets" in sys.argv:
-    TDIR = sys.argv[sys.argv.index("--targets") + 1]
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import respace
-    F["Semilight"] = respace.interpolate_master(F, "Light", "Regular", 0.5, "Semilight")
-    F["Semibold"] = respace.interpolate_master(F, "Regular", "Bold", 2 / 3, "Semibold")
-    MASTERS[:] = [("Light", 300), ("Semilight", 350), ("Regular", 400), ("Semibold", 600), ("Bold", 700)]
-    respace.respace(F, [m for m, _ in MASTERS], TDIR, ITALIC, TAN)
-    bad = respace.check(F, [m for m, _ in MASTERS], TDIR, ITALIC)
-    print("width mismatches after fitting:", len(bad), bad[:10])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import respace
+F["Semilight"] = respace.interpolate_master(F, "Light", "Regular", 0.5, "Semilight")
+F["Semibold"] = respace.interpolate_master(F, "Regular", "Bold", 2 / 3, "Semibold")
+MASTERS[:] = [("Light", 300), ("Semilight", 350), ("Regular", 400), ("Semibold", 600), ("Bold", 700)]
+respace.respace(F, [m for m, _ in MASTERS], METRICS, ITALIC, TAN)
+bad = respace.check(F, [m for m, _ in MASTERS], METRICS, ITALIC)
+if bad:
+    raise ValueError("width mismatch after fitting")
 
 # ---------------------------------------------------------------- kerning
 UC = [chr(c) for c in range(65, 91)]

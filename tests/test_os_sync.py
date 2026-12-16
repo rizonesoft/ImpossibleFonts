@@ -42,6 +42,45 @@ class Sync(unittest.TestCase):
     def pinned(self, commit):
         return {os_sync.SOURCE: {"path": COPY, "commit": commit}}
 
+    def test_retry_notification_keeps_published_tag(self):
+        remote = self.fonts.parent / "remote.git"
+        subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
+        git = lambda *args: os_sync.git(self.fonts, *args)
+        git("remote", "add", "origin", str(remote))
+        git("config", "user.name", "Test")
+        git("config", "user.email", "test@example.invalid")
+        git("push", "-q", "origin", "main")
+        calls = []
+        runner = subprocess.run
+
+        def isolated(cmd, **kwargs):
+            if cmd[0] == "helio":
+                calls.append((cmd, kwargs["input"]))
+                if len(calls) == 1:
+                    raise subprocess.CalledProcessError(1, cmd)
+                return
+            return runner(cmd, **kwargs)
+
+        with mock.patch.object(os_sync, "ROOT", self.fonts), mock.patch.object(subprocess, "run", isolated):
+            commit = self.commit(self.fonts, {"tools/pack.py": "import sys\nassert sys.argv[1:] == ['check']\n"})
+            git("push", "-q", "origin", "main")
+            with self.assertRaises(subprocess.CalledProcessError):
+                os_sync.release("2.005", "fixture")
+            tag = os_sync.git(remote, "rev-parse", "v2.005")
+            self.assertEqual(os_sync.git(remote, "cat-file", "-t", tag), "tag")
+            self.assertEqual(os_sync.release("2.005", "fixture"), 0)
+            self.assertEqual(os_sync.git(remote, "rev-parse", "v2.005"), tag)
+            self.assertEqual(os_sync.git(remote, "rev-parse", "v2.005^{}"), commit)
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(calls[0], calls[1])
+            self.assertIn(git("rev-parse", "HEAD:system"), calls[1][1])
+            self.assertIn("impossible/main", calls[1][0])
+            self.commit(self.fonts, {"system/A.ttf": "changed"})
+            git("push", "-q", "origin", "main")
+            with self.assertRaisesRegex(os_sync.SyncError, "never moves"):
+                os_sync.release("2.005", "changed")
+            self.assertEqual(os_sync.git(remote, "rev-parse", "v2.005"), tag)
+
     def test_before_the_import(self):
         self.assertEqual(self.state({}, None), "not-registered")
         self.assertEqual(self.state(self.pinned(None), None), "not-imported")

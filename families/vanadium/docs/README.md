@@ -1,4 +1,6 @@
-# Vanadium 1.100
+# Vanadium 1.101
+
+Corrected the embedded names and version at source. Preserved licence and copyright records while removing reserved names from descriptive and vendor fields. See [the reproducible build](../source/README.md).
 
 Vanadium is the Impossible OS sans serif for documents and web pages that ask for **Verdana**. It is a modified
 version of **DejaVu Sans 2.37**, chosen because, like Verdana, it is a wide, open, humanist sans made to stay readable
@@ -206,15 +208,7 @@ Add this entry only on systems where Verdana is not installed.
 
 ## Rebuilding
 
-`source/build_vanadium.py DEJAVU_TTF_DIR OUT_DIR` rebuilds all nine fonts from the DejaVu 2.37 release (Python 3,
-fontTools, skia-pathops). `source/verify_vanadium.py DEJAVU_TTF_DIR OUT_DIR` repeats the identity check. `build-log.txt`
-lists what was added to each style.
-
-Version 1.100 is built from the 1.000 fonts: `source/msmetrics.py VERDANA.TTF OUT.json` (run once per Verdana style,
-on your own licensed copy) reads only the advance widths and line-spacing values into JSON;
-`source/build_vanadium_1100.py VANADIUM_1000_TTF_DIR JSON_DIR OUT_DIR` respaces the fonts (using `source/respace.py`)
-and writes `build-log-1.100.txt`; `source/verify_respace.py OLD.ttf NEW.ttf REF.json` repeats the checks. The JSON
-files and Verdana itself are not included.
+Follow [the source instructions](../source/README.md) from the repository root.
 
 ## Collection review (15 December 2026)
 

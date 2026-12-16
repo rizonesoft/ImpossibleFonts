@@ -1,11 +1,13 @@
-# Selenium UI 1.100
+# Selenium UI 1.101
+
+Corrected the embedded names and version at source. Semibold Italic now uses its own measured horizontal header line gap in desktop and web formats. See [the reproducible build](../source/README.md).
 
 Selenium UI is the Impossible OS system interface font: menus, title bars, buttons, dialogs,
 tabs, status bars and settings labels. It stands in for **Segoe UI** on systems where Segoe UI
 is not installed.
 
-- Version: 1.100 (15 December 2026): advance widths matched to Segoe UI in all ten styles.
-  Previous builds: 1.000 (same day), 0.100.
+- Version: 1.101 (16 December 2026).
+  Previous builds include 1.100, 1.000 and 0.100.
 - Base: **Selawik** by Microsoft (Aaron Bell), from the official repository
   github.com/microsoft/Selawik (Glyphs source, converted to UFO).
 - Licence: SIL Open Font License 1.1 (see `OFL.txt`). Selawik is a Reserved Font Name, so the name
@@ -204,7 +206,7 @@ even when the original is present):
 
 ## Rebuilding
 
-See `source/README.md`.
+Follow [the source instructions](../source/README.md) from the repository root.
 
 ## Collection review (15 December 2026)
 

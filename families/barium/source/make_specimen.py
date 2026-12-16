@@ -3,7 +3,40 @@ usage: make_specimen.py SLUG FAMILY_DIR"""
 import sys, os, glob, html, json
 from fontTools.ttLib import TTFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from package import FAM
+FAM = {
+ 'iridium': dict(name='Iridium', replaces=['Impact'], base='Anton 2.116', base_files=['source/anton/Anton-Regular.ttf'],
+     subs=[('Impact', 'Iridium')], build='build_iridium.py', inputs='anton/ and argon/Argon-Bold.ttf',
+     sample='HEADLINE NEWS · Breaking: Quick brown fox jumps the lazy dog',
+     cmp_text=['ANTON 2.116 / IRIDIUM 1.001', 'Hamburgefonstiv 0123456789', 'Breaking news: ‼ ‛ ‗ ⁿ ℅ ﬀ ﬃ ♠ ♥ ← →']),
+ 'francium': dict(name='Francium', replaces=['Franklin Gothic Medium', 'Franklin Gothic Demi', 'Franklin Gothic Heavy',
+     'Franklin Gothic Medium Cond', 'Franklin Gothic Demi Cond'], base='Libre Franklin 3.000',
+     base_files=['source/librefranklin/LibreFranklin[wght].ttf', 'source/librefranklin/LibreFranklin-Italic[wght].ttf'],
+     subs=[('Franklin Gothic Medium', 'Francium Medium'), ('Franklin Gothic Demi', 'Francium Demi'),
+           ('Franklin Gothic Heavy', 'Francium Heavy'), ('Franklin Gothic Medium Cond', 'Francium Medium Cond'),
+           ('Franklin Gothic Demi Cond', 'Francium Demi Cond')],
+     build='build_francium.py', inputs='librefranklin/ and argon/',
+     sample='Annual Report 2026 · Quick brown fox jumps over the lazy dog',
+     cmp_text=['LIBRE FRANKLIN 3.000 / FRANCIUM 1.001', 'Hamburgefonstiv 0123456789', 'Annual report: ſ ‼ ⁿ ℅ ﬀ ﬃ ← → ♠ ┌─┐']),
+ 'barium': dict(name='Barium', replaces=['Bahnschrift'], base='Barlow 1.408 (Barlow, Barlow Semi Condensed, Barlow Condensed)',
+     base_files=['source/barlow/Barlow-Medium.ttf', 'source/barlowcondensed/BarlowCondensed-SemiBold.ttf'],
+     subs=[('Bahnschrift', 'Barium'), ('Bahnschrift Light', 'Barium Light'), ('Bahnschrift SemiLight', 'Barium SemiLight'),
+           ('Bahnschrift SemiBold', 'Barium SemiBold'), ('Bahnschrift SemiCondensed', 'Barium SemiCondensed'),
+           ('Bahnschrift Light SemiCondensed', 'Barium Light SemiCondensed'),
+           ('Bahnschrift SemiLight SemiCondensed', 'Barium SemiLight SemiCondensed'),
+           ('Bahnschrift SemiBold SemiCondensed', 'Barium SemiBold SemiCondensed'),
+           ('Bahnschrift Condensed', 'Barium Condensed'), ('Bahnschrift Light Condensed', 'Barium Light Condensed'),
+           ('Bahnschrift SemiLight Condensed', 'Barium SemiLight Condensed'),
+           ('Bahnschrift SemiBold Condensed', 'Barium SemiBold Condensed')],
+     build='build_barium.py', inputs='barlow/, barlowsemicondensed/, barlowcondensed/ and argon/',
+     sample='Platform 9 · Departure 14:35 · Quick brown fox jumps over the lazy dog',
+     cmp_text=['BARLOW 1.408 / BARIUM 1.001', 'Hamburgefonstiv 0123456789', 'Platform 9: № 5 · ₹ ₦ ₵ ₿ · Ɔ ɔ Ǝ ǝ Ṣ ṣ ⁰']),
+ 'argon-rounded': dict(name='Argon Rounded', replaces=['Arial Rounded MT Bold'], base='Argon 1.101 (from Arimo)',
+     base_files=['source/argon/Argon-Bold.ttf', 'source/argon/Argon-Regular.ttf'],
+     subs=[('Arial Rounded MT Bold', 'Argon Rounded Bold')],
+     build='build_argon_rounded.py', inputs='argon/',
+     sample='Friendly signs · Quick brown fox jumps over the lazy dog',
+     cmp_text=['ARGON 1.101 / ARGON ROUNDED 1.001', 'Hamburgefonstiv 0123456789', 'Kitchen, Bus Stop, AVENUE 42 · Wave!']),
+}
 
 INFO = {
  'iridium': dict(intro='A heavy, tightly spaced condensed display sans for headlines and posters. It stands in for Impact: every character the two share has Impact\'s width, and lines are spaced like Impact\'s.',
@@ -56,12 +89,12 @@ def main(slug, d):
     sizes = '\n'.join(f"<div class=sz><span class=lab>{px}px</span><span style=\"font-family:'{main_key}';font-size:{px}px\">The quick brown fox jumps over the lazy dog 0123456789</span></div>" for px in (9, 10, 11, 12, 13, 14, 16, 20, 28, 40, 64))
     imp = '\n'.join(f'<li>{html.escape(x)}</li>' for x in info['improve'])
     basecmp = ''.join(f"<div class=row><span class=lab>{lab}</span><span class=s style=\"font-family:'{k}';{'font-weight:560' if (slug == 'francium' and k == 'Base0') else ''}\">{html.escape(cfg['cmp_text'][1])}<br>{html.escape(cfg['cmp_text'][2])}</span></div>"
-                      for k, lab in (('Base0', html.escape(cfg['base'].split(' (')[0])), (main_key, html.escape(fam + ' 1.000'))))
+                      for k, lab in (('Base0', html.escape(cfg['base'].split(' (')[0])), (main_key, html.escape(fam + ' 1.001'))))
     subs = '<br>'.join(f'{html.escape(a)} → {html.escape(b)}' for a, b in cfg['subs'])
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(fam)} 1.000 specimen</title>
-<meta name="claude:search" content="Type specimen for {html.escape(fam)} 1.000, an open-source font in the Impossible OS collection that stands in for {html.escape(', '.join(cfg['replaces']))}. Shows every style with editable sample text, the base font side by side, sizes from 9 to 64 px and the full character set. A font specimen sheet or type sampler.">
+<title>{html.escape(fam)} 1.001 specimen</title>
+<meta name="claude:search" content="Type specimen for {html.escape(fam)} 1.001, an open-source font in the Impossible OS collection that stands in for {html.escape(', '.join(cfg['replaces']))}. Shows every style with editable sample text, the base font side by side, sizes from 9 to 64 px and the full character set. A font specimen sheet or type sampler.">
 <style>
 {chr(10).join(faces)}
 :root{{color-scheme:light dark;--ink:light-dark(#18181b,#ececef);--mute:light-dark(#5f5f67,#a1a1aa);--line:light-dark(#e4e4e7,#33333a);--bg:light-dark(#fff,#141416)}}
@@ -81,7 +114,7 @@ li{{margin:6px 0}} code{{font-size:13px}}
 </style></head><body><main>
 <h1>{html.escape(fam)}</h1>
 <p class=lead>{html.escape(info['intro'])}</p>
-<p class=meta>Version 1.000 · Impossible OS · Based on {html.escape(cfg['base'])} · SIL Open Font License 1.1 · Stands in for {html.escape(', '.join(cfg['replaces']))}</p>
+<p class=meta>Version 1.001 · Impossible OS · Based on {html.escape(cfg['base'])} · SIL Open Font License 1.1 · Stands in for {html.escape(', '.join(cfg['replaces']))}</p>
 <h2>Styles (click a line to type your own text)</h2>
 {rows}
 <h2>Base and {html.escape(fam)} side by side</h2>

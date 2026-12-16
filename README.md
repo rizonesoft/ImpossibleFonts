@@ -63,7 +63,7 @@ The 35 system font families of [Impossible OS](https://github.com/rizonesoft/imp
 | [Iridium](families/iridium/docs/README.md) | Impact | Anton | OFL-1.1 |
 | [Francium](families/francium/docs/README.md) | Franklin Gothic Medium and more | Libre Franklin | OFL-1.1 |
 | [Barium](families/barium/docs/README.md) | Bahnschrift | Barlow | OFL-1.1 |
-| [Argon Rounded](families/argon-rounded/docs/README.md) | Arial Rounded MT Bold | Argon 1.100 | OFL-1.1 |
+| [Argon Rounded](families/argon-rounded/docs/README.md) | Arial Rounded MT Bold | Argon 1.101 | OFL-1.1 |
 | [Boron](families/boron/docs/README.md) | Bookman Old Style | TeX Gyre Bonum | LPPL-1.3c |
 | [Cerium](families/cerium/docs/README.md) | Century Schoolbook | TeX Gyre Schola | LPPL-1.3c |
 | [Silicon](families/silicon/docs/README.md) | Sitka (Small and others | Source Serif 4 | OFL-1.1 |
@@ -116,6 +116,8 @@ uv run --no-project --with-requirements tools/requirements.txt python -m unittes
 ```
 
 To check Molybdenum against its released TTF and WOFF2 on Linux or WSL, run `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py molybdenum`. The runner uses uv to load the pinned Python 3.13 environment, stages a fresh copy under `build/rebuild/molybdenum/` and reports the differing tables or `equal`. The released fonts stay untouched.
+
+See [rebuilding the sans families](docs/rebuild.md) for the nine measured recipes, their input requirements and comparisons against v2.004. The Linux integration tests require bubblewrap and uv. Tests use open fixtures and need no Windows fonts.
 
 The runner accepts several family slugs or `--all`. It lists missing recipes and exits 1 while other families await their build commands. Input hashes live in `pack/bases.json`. If a cached input fails verification, move the named file out of `build/bases/` and retry. A concurrent rebuild must finish before another can take the lock.
 

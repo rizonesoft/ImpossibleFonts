@@ -15,9 +15,8 @@ from fontTools.ttLib.tables import otTables as ot
 
 
 # ------------------------------------------------------------------ targets
-def load_targets(font, refjson):
+def load_targets(font, ref):
     """glyph -> target width; conflicts when one glyph serves code points the reference spaces differently"""
-    ref = json.load(open(refjson))
     cmap = font.getBestCmap()
     per = defaultdict(list)
     for cp, w in ref['widths'].items():
@@ -439,7 +438,7 @@ def add_wcorr(font, plan):
 
 # ------------------------------------------------------------------ vertical metrics
 def set_vertical(font, ref):
-    v = ref['vert']
+    v = ref
     hh, os2 = font['hhea'], font['OS/2']
     hh.ascent, hh.descent, hh.lineGap = v['hhea']
     os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = v['typo']

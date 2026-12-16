@@ -1,4 +1,4 @@
-"""Shared build steps for Iridium, Francium, Barium and Argon Rounded (Impossible OS 1.000)."""
+"""Shared build steps for Iridium, Francium, Barium and Argon Rounded."""
 import io, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ttfautohint
@@ -9,7 +9,18 @@ from fontTools.ttLib.woff2 import compress as woff2_compress
 from respace import load_targets, make_plan, apply_plan, side_changes, rekern_exact, set_vertical, sidebearing_report, \
     plan_scaling, apply_scaling
 
-VERSION = "1.000"
+VERSION = "1.001"
+# Creation times of the original open faces, fixed across rebuilds.
+CREATED = {
+    "Francium-Demi": 3880189395,
+    "Francium-DemiCond": 3880189441,
+    "Francium-DemiItalic": 3880189404,
+    "Francium-Heavy": 3880189413,
+    "Francium-HeavyItalic": 3880189422,
+    "Francium-Medium": 3880189378,
+    "Francium-MediumCond": 3880189432,
+    "Francium-MediumItalic": 3880189387,
+}
 URL = 'https://rizonetech.com'
 OFL_URL = 'https://openfontlicense.org'
 OFL_DESC = 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org'
@@ -20,12 +31,12 @@ def reload(f):
     return TTFont(bio)
 
 
-def respace(f, refjson, log, keep=(), scale_cats=None, scale_limit=-40):
+def respace(f, record, log, keep=(), scale_cats=None, scale_limit=-40):
     """give every glyph of a reference character the reference's advance width (side bearings shared out), keep
     every kerned pair's gap. Returns (plan, refdata)."""
     f = f
     before = reload(f)
-    tg, conf, R = load_targets(f, refjson)
+    tg, conf, R = load_targets(f, record)
     plan = make_plan(f, tg, keep=keep)
     rep = sidebearing_report(f, plan)
     scaled = []
@@ -48,7 +59,6 @@ def respace(f, refjson, log, keep=(), scale_cats=None, scale_limit=-40):
 
 def vertical(f, R, log):
     set_vertical(f, R)
-    v = R['vert']
     log.append("  Applied reference line metrics")
 
 
@@ -75,7 +85,8 @@ def set_names(f, *, legacy_family, legacy_style, typo_family, typo_style, ps, we
     os2.fsSelection = sel
     f['head'].macStyle = (1 if bd else 0) | (2 if it else 0)
     f['head'].fontRevision = float(VERSION)
-    f['head'].created = f['head'].modified = timestampNow()
+    f['head'].created = CREATED[ps]
+    f['head'].modified = timestampNow()
     if os2.version < 4:
         os2.version = 4
     if 'post' in f:
@@ -112,7 +123,7 @@ def finish(f, out_dir, ps, log, hint=True):
     return ttf
 
 
-def precondense(f, refjson, stem, log, keep_frac=0.5, min_sx=0.55, skip=(), split_below=0.9, slant=0.0):
+def precondense(f, record, stem, log, keep_frac=0.5, min_sx=0.55, skip=(), split_below=0.9, slant=0.0):
     """Before respacing: a glyph whose reference width leaves less room than keep_frac of its old side bearings
     (scaled to the new width) is condensed horizontally so it fits, and its vertical strokes are thickened back by
     the stroke lost (its own stroke weight times 1-sx) so it keeps its weight. Punctuation and symbols that would
@@ -123,7 +134,7 @@ def precondense(f, refjson, stem, log, keep_frac=0.5, min_sx=0.55, skip=(), spli
     from geom import embolden_xy, stroke_estimate
     from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
     from fontTools.misc.fixedTools import otRound
-    tg, conf, R = load_targets(f, refjson)
+    tg, conf, R = load_targets(f, record)
     glyf, hm = f['glyf'], f['hmtx'].metrics
     cmap = f.getBestCmap(); rc = {}
     for cp, g in cmap.items():

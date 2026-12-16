@@ -24,6 +24,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import rebuild as rb
 
+SANS = "argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui".split()
+
 
 class Rebuild(unittest.TestCase):
     def setUp(self):
@@ -103,6 +105,311 @@ class Rebuild(unittest.TestCase):
                         for prefix in (b"/home/user", b"/mnt/project-files", b"/tmp"):
                             self.assertFalse(prefix in data, f"{path}: fixed path {prefix!r}")
 
+    def test_sans_recipes(self):
+        recipes, _ = rb.catalogue(ROOT)
+        for slug in SANS:
+            with self.subTest(slug=slug):
+                self.assertTrue(recipes[slug])
+                home = ROOT / "families" / slug
+                self.assertIn("python tools/rebuild.py " + slug, (home / "source/README.md").read_text())
+                for path in home.rglob("*"):
+                    if path.is_file():
+                        data = path.read_bytes()
+                        for token in [b"/home/user", b"/mnt/project-files", b"/tmp", b"/root/"]:
+                            self.assertNotIn(token, data, str(path))
+                        self.assertNotIn(path.name, ["msmetrics.py", "measure_targets.py"])
+
+    def test_measured_scale_inputs(self):
+        # The donor symbols must follow the same cap line as the letters.
+        source = ROOT / "families/francium/source/build_francium.py"
+        self.assertNotRegex(source.read_text(), r"\bs = [0-9]+ / glyph_bounds\(src_ar")
+        iridium = ROOT / "families/iridium/source/build_iridium.py"
+        self.assertNotRegex(iridium.read_text(), r"\bCAP = [0-9]+")
+
+    def test_sans_names(self):
+        replaced = re.compile(r"Arial|Helvetica|Verdana|Tahoma|Trebuchet|Bahnschrift|Franklin Gothic|Impact|Segoe", re.I)
+        paths = [p for slug in SANS for p in (ROOT / "families" / slug / "fonts").rglob("*") if p.is_file()]
+        self.assertEqual(len(paths), 166)
+        for path in paths:
+            with self.subTest(path=path.name), TTFont(path, lazy=True) as font:
+                self.assertEqual(font["OS/2"].achVendID, "RZNT")
+                for rec in font["name"].names:
+                    self.assertNotEqual(rec.nameID, 7)
+                    self.assertNotRegex(rec.toUnicode(), replaced)
+                    if path.name.startswith(("Vanadium", "Thallium")) and rec.nameID not in (0, 13):
+                        self.assertNotRegex(rec.toUnicode(), r"(?i)Bitstream|Vera|Arev|DejaVu")
+
+    def test_standalone_specimens(self):
+        import shutil
+        import subprocess
+
+        for slug in ("argon", "vanadium"):
+            source = ROOT / "families" / slug
+            target = self.root / slug
+            shutil.copytree(source / "specimen/f", target / "web")
+            for name in ("specimen_gen.py", "specimen.html"):
+                shutil.copyfile(source / "source" / name, target / name)
+            subprocess.run([sys.executable, "-I", "specimen_gen.py", "web", "index.html"],
+                           check=True, cwd=target)
+            self.assertTrue((target / "index.html").read_bytes() == (source / "specimen/index.html").read_bytes())
+
+    def test_sans_inventory_and_versions(self):
+        import json
+        from collections import Counter
+
+        expected = {
+            "argon": (8, 2), "argon-rounded": (4, 0), "vanadium": (9, 0),
+            "thallium": (4, 0), "terbium": (18, 0), "barium": (15, 0),
+            "francium": (8, 2), "iridium": (1, 0), "selenium-ui": (10, 2),
+        }
+        catalogue = json.loads((ROOT / "pack/families.json").read_text())["families"]
+        self.assertEqual(set(SANS), set(expected))
+        for slug, (static, variable) in expected.items():
+            family = next(f for f in catalogue if f["slug"] == slug)
+            root = ROOT / "families" / slug / "fonts"
+            files = [p for p in root.rglob("*") if p.is_file()]
+            self.assertEqual(Counter(p.parent.name for p in files),
+                             Counter(ttf=static, variable=variable, woff2=static + variable))
+            self.assertEqual({p.stem for p in files if p.suffix == ".ttf"}, set(family["measured_from"]))
+            for p in files:
+                with self.subTest(path=p.name), TTFont(p, lazy=True) as font:
+                    self.assertEqual(f"{font['head'].fontRevision:.3f}", family["version"])
+                    self.assertIn(family["version"], font["name"].getDebugName(5))
+                    self.assertIn(family["version"], font["name"].getDebugName(3))
+
+    def test_interrupted_donor_and_retry(self):
+        import shutil
+        recipes = rb.Recipes()
+        recipes.update(argon=[["build"]], iridium=[["build"]])
+        recipes.after = {"argon": [], "iridium": ["argon"]}
+        families = self.root / "families"
+        font = Path("fonts/ttf/Argon-Bold.ttf")
+        original = (ROOT / "families/argon" / font).read_bytes()
+        for slug in recipes:
+            home = families / slug
+            (home / "source").mkdir(parents=True)
+            (home / "source/recipe.py").write_text("# recipe")
+            (home / font).parent.mkdir(parents=True)
+            (home / font).write_bytes(original)
+        calls = []
+
+        def build(root, slug, work, step):
+            calls.append(slug)
+            if slug == "iridium":
+                self.assertTrue((work / "base/Argon-Bold.ttf").read_bytes() == original)
+            (work / font).write_bytes(original)
+
+        copying = shutil.copyfile
+        with (patch.object(rb, "catalogue", return_value=(recipes, {"argon": [], "iridium": []})),
+              patch.object(rb, "measured", build)):
+            for folder, step in [("source", "source"), ("base", "donor")]:
+                for failure in [OSError("disk full"), InterruptedError(), None]:
+                    def interrupt(src, dst):
+                        if dst.parent.name == folder:
+                            dst.write_bytes(b"short")
+                            if failure is not None:
+                                raise failure
+                            return dst
+                        return copying(src, dst)
+                    calls.clear()
+                    with self.subTest(step=step, failure=failure), patch.object(shutil, "copyfile", interrupt):
+                        with self.assertRaisesRegex(ValueError, ("argon" if folder == "source" else "iridium") + ": .*" + step):
+                            rb.run(self.root, ["iridium"])
+                    self.assertNotIn("iridium", calls)
+                    calls.clear()
+                    rb.run(self.root, ["iridium"])
+                    self.assertEqual(calls, ["argon", "iridium"])
+                    for slug in recipes:
+                        self.assertTrue((families / slug / font).read_bytes() == original)
+
+    def test_dependencies(self):
+        import shutil
+        shutil.copytree(ROOT / "pack", self.root / "pack")
+        args = ["iridium", "barium", "argon"]
+        with patch.object(rb, "rebuild") as build:
+            rb.run(self.root, args)
+            self.assertEqual([c.args[1] for c in build.call_args_list], ["argon", "iridium", "barium"])
+            build.reset_mock()
+            build.side_effect = ValueError("predecessor mismatch")
+            with self.assertRaisesRegex(ValueError, "argon: predecessor mismatch"):
+                rb.run(self.root, ["barium"])
+            self.assertEqual([c.args[1] for c in build.call_args_list], ["argon"])
+            build.side_effect = None
+            build.reset_mock()
+            rb.run(self.root, ["barium"])
+            self.assertEqual([c.args[1] for c in build.call_args_list], ["argon", "barium"])
+
+    def test_invalid_graph(self):
+        import json
+        pack = self.root / "pack"
+        pack.mkdir()
+        families = json.loads((ROOT / "pack/families.json").read_text())
+        bases = json.loads((ROOT / "pack/bases.json").read_text())
+        (pack / "bases.json").write_text(json.dumps(bases))
+        by_slug = {f["slug"]: f for f in families["families"]}
+        with patch.object(rb, "rebuild") as recipe:
+            for slug, after in [("argon", ["missing"]), ("argon", ["argon"]), ("argon", ["barium"]),
+                                ("barium", ["argon", "argon"]), ("barium", "argon"), ("barium", [None]),
+                                ("barium", []), ("barium", ["vanadium"])]:
+                with self.subTest(slug=slug, after=after), patch.dict(by_slug[slug], after=after):
+                    (pack / "families.json").write_text(json.dumps(families))
+                    with self.assertRaisesRegex(ValueError, "after"):
+                        rb.run(self.root, ["barium"])
+            (pack / "families.json").write_text(json.dumps(families))
+            bases["barium"].append(dict(self.item, name="Argon-Bold.ttf"))
+            (pack / "bases.json").write_text(json.dumps(bases))
+            with self.assertRaisesRegex(ValueError, "donor"):
+                rb.run(self.root, ["barium"])
+            recipe.assert_not_called()
+
+    def test_measured_launcher(self):
+        import json
+        import subprocess
+        import shutil
+
+        tools = self.root / "tools"
+        tools.mkdir()
+        for name in ["rebuild.py", "requirements-build.txt"]:
+            shutil.copyfile(ROOT / "tools" / name, tools / name)
+        import measure
+
+        snapshots = self.root.parent / "snapshots"
+        snapshots.mkdir(mode=0o700)
+        # Substitute only the input inventory. Use the real snapshot verifier and reader.
+        script = (ROOT / "tools/measure.py").read_text()
+        script += f"""
+def directory():
+    return Path({str(snapshots)!r})
+
+def collect():
+    return json.loads((ROOT / "fixture").read_bytes())
+"""
+        (tools / "measure.py").write_text(script)
+
+        def publish(width):
+            raw = measure.encode({"families": {"argon": {"fixture": {"upm": 1234567, "advance": width}}}})
+            (self.root / "fixture").write_bytes(raw)
+            return measure.publish(snapshots, raw).stem
+
+        first = publish(711)
+        (self.root / "pack").mkdir()
+        home = self.root / "families/argon"
+        (home / "source").mkdir(parents=True)
+        (home / "fonts").mkdir()
+        (home / "fonts/item.psf").write_bytes(b"verified")
+        (home / "source/base.ttf").write_bytes(self.data)
+        base = dict(self.item, address="families/argon/source/base.ttf")
+        (self.root / "pack/bases.json").write_text(json.dumps({"argon": [base]}))
+        recipe = {"slug": "argon", "build": [["python3", "-I", "source/probe.py"]]}
+        (self.root / "pack/families.json").write_text(json.dumps({"families": [recipe]}))
+        for name in ["snapshot.json", "licensed.ttf", "unrelated", "old"]:
+            (self.root / name).write_text("private fixture")
+        probe = f"""import sys, os, json, socket
+from pathlib import Path
+assert sys.version_info[:2] == (3, 13)
+assert not os.getenv('IMPOSSIBLE_METRICS')
+assert not os.getenv('PYTHONPATH')
+assert not Path({str(self.root)!r}).exists()
+assert not Path('build/old').exists()
+assert not Path("source/base.ttf").exists()
+for name in ["snapshot.json", "licensed.ttf", "unrelated", "old", "families/argon/fonts/item.psf"]:
+    assert not (Path({str(self.root)!r}) / name).exists()
+assert not Path({str(snapshots)!r}).exists()
+assert not Path('/proc/1/root{self.root}').exists()
+assert not any(n != 'lo' for _, n in socket.if_nameindex())
+record = json.load(sys.stdin)["fixture"]
+assert record["upm"] == 1234567
+Path('fonts/item.psf').write_bytes(Path('base/base.ttf').read_bytes() + record["advance"].to_bytes(2))
+"""
+        source = home / "source/probe.py"
+        source.write_text(probe)
+        fake = self.root / "uv"
+        fake.write_text("#!/bin/sh\nexit 41\n")
+        fake.chmod(0o755)
+        env = dict(os.environ, IMPOSSIBLE_METRICS=first, UV_PROJECT=str(self.root), UV_PYTHON="3.6",
+                   UV_CONSTRAINT="missing", PATH=str(self.root) + ":" + os.environ["PATH"])
+        staged = self.root / "build/rebuild/argon"
+        (staged / "build").mkdir(parents=True)
+        (staged / "build/old").touch()
+
+        def invoke(args, code, expected):
+            result = subprocess.run([sys.executable, str(tools / "rebuild.py"), *args], cwd=self.root,
+                                    env=env, capture_output=True)
+            self.assertEqual(result.returncode, code, result.stderr[:500])
+            self.assertIn(expected, result.stdout + result.stderr)
+            for content in [result.stdout, result.stderr] + [p.read_bytes() for p in staged.rglob("*")
+                                                            if p.is_file() and p.name != "probe.py" and p.stat().st_mode & 0o444]:
+                self.assertNotIn(b"1234567", content)
+                self.assertNotIn(env["IMPOSSIBLE_METRICS"].encode(), content)
+        reference = home / "fonts/item.psf"
+        reference.write_bytes(self.data + (711).to_bytes(2))
+        invoke(["argon"], 0, b"argon: equal")
+        second = publish(843)
+        invoke(["argon"], 1, b"stale snapshot")
+        env["IMPOSSIBLE_METRICS"] = second
+        invoke(["argon"], 1, b"item.psf: bytes differ")
+        reference.write_bytes(self.data + (843).to_bytes(2))
+        invoke(["argon"], 0, b"argon: equal")
+        output = staged / "fonts/item.psf"
+        for name in ("extra", "missing", "unreadable"):
+            if name == "extra":
+                extra = output.with_name("extra.psf")
+                extra.touch()
+            elif name == "missing":
+                output.unlink()
+            else:
+                output.chmod(0)
+            invoke(["--compare-only", "argon"], 1, b"argon")
+            if name == "extra":
+                extra.unlink()
+            else:
+                if output.exists():
+                    output.chmod(0o644)
+                output.write_bytes(reference.read_bytes())
+            invoke(["--compare-only", "argon"], 0, b"argon: equal")
+        invoke(["--compare-only", "unknown"], 1, b"unknown")
+        output.write_bytes(b"broken")
+        invoke(["--compare-only", "argon"], 1, b"item.psf: bytes differ")
+        self.assertEqual(output.read_bytes(), b"broken")
+        source.write_text("import json,sys\nraise RuntimeError(json.load(sys.stdin))")
+        invoke(["argon"], 1, b"argon")
+        source.write_text(probe)
+        invoke(["argon"], 0, b"argon: equal")
+        invoke(["--compare-only", "argon"], 0, b"argon: equal")
+
+    def test_compare_only(self):
+        import fcntl
+        self.fixture()
+        work = self.root / "build/rebuild/molybdenum/fonts"
+        work.mkdir(parents=True)
+        output = work / "a.psf"
+        args = ["--compare-only", "molybdenum"]
+
+        def refuse(reason):
+            with self.assertRaisesRegex(ValueError, reason):
+                rb.run(self.root, args)
+
+        refuse("missing")
+        output.write_bytes(b"")
+        refuse("bytes differ")
+        self.assertEqual(output.read_bytes(), b"")
+        output.write_bytes(b"a")
+        other = work / "extra"
+        other.touch()
+        refuse("unexpected")
+        other.unlink()
+        other.symlink_to(output)
+        refuse("unsafe")
+        other.unlink()
+        output.chmod(0)
+        refuse("unreadable|Permission denied")
+        output.chmod(0o600)
+        with (self.root / "build/rebuild.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            refuse("another rebuild")
+        rb.run(self.root, args)
+        self.assertEqual(output.read_bytes(), b"a")
+
     def test_iodine_cells(self):
         with TTFont(ROOT / "system/Iodine-Regular.ttf") as font:
             em = font["head"].unitsPerEm
@@ -167,7 +474,7 @@ class Rebuild(unittest.TestCase):
         recipes, bases = rb.catalogue(ROOT)
         self.assertEqual(len(recipes), 35)
         self.assertEqual(set(bases), set(recipes))
-        self.assertEqual([k for k, v in bases.items() if not v], ["molybdenum"])
+        self.assertEqual([k for k, v in bases.items() if not v], ["molybdenum", "argon-rounded"])
         self.assertTrue(
             all(step[:2] == ["python3", "-I"] for step in recipes["molybdenum"])
         )
@@ -181,6 +488,7 @@ class Rebuild(unittest.TestCase):
             "rhodium-web": symbols,
             "tungsten-dings": symbols | {"NotoSans[wdth,wght].ttf"},
             "selenium-ui": {"selawik.glyphs"},
+            "thallium": {"DejaVuSans.ttf"} | {"DejaVuSansCondensed" + s + ".ttf" for s in ("", "-Bold", "-Oblique", "-BoldOblique")},
             "neon": {"NotoEmoji[wght].ttf", "NotoColorEmoji.ttf", "Noto-COLRv1.ttf"},
             "neodymium": {
                 "NotoSansCJK-" + s + ".ttc"
@@ -399,7 +707,7 @@ time.sleep(8)"""
                 try:
                     if stat.read_text().split()[2] == "Z":
                         break
-                except FileNotFoundError:
+                except (FileNotFoundError, ProcessLookupError):
                     break
                 time.sleep(0.01)
             else:

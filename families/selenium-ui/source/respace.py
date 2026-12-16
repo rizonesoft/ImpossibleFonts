@@ -1,9 +1,6 @@
 """1.100: width matching for Selenium UI.
 
-Gives every character that Selenium UI shares with Segoe UI the advance width that Segoe UI gives it,
-in each of the ten styles, without copying anything else from Segoe UI. The target widths are read by
-measure_targets.py from the user's own Segoe UI files (only cmap + hmtx); they are not stored in this
-repository and the Segoe UI files are never part of a release.
+Receives verified style records in memory from the isolated recipe.
 
 Called from prep.py after all glyphs are built and the italics are slanted, and before kerning is
 generated, so kerning and the collision guard work on the new spacing.
@@ -27,7 +24,7 @@ Combining marks keep zero width (Segoe UI's static fonts give U+0300, U+0301 and
 U+0327, U+0328 a spacing width; copying that would break accented text). Characters Segoe UI does
 not have keep Selenium UI's own widths.
 """
-import json, os, unicodedata
+import unicodedata
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
@@ -44,9 +41,8 @@ def style_name(master, italic):
     if not italic: return master
     return "Italic" if master == "Regular" else master + "Italic"
 
-def load_targets(tdir, master, italic):
-    p = os.path.join(tdir, f"segoe_{style_name(master, italic)}.json")
-    d = json.load(open(p))
+def load_targets(records, master, italic):
+    d = records["SeleniumUI-" + style_name(master, italic)]
     return {int(k): v for k, v in d["widths"].items()}
 
 def interpolate_master(F, a, b, t, name):
@@ -367,7 +363,7 @@ def decompose(f, names):
         g.clearContours(); g.clearComponents()
         rp.replay(g.getPen())
 
-def respace(F, masters, tdir, italic, tan):
+def respace(F, masters, records, italic, tan):
     import copy
     # A glyph that has to be narrowed in one master is decomposed in every master, so the
     # masters stay compatible. A dry run finds them; glyphs whose structure already differs
@@ -382,7 +378,7 @@ def respace(F, masters, tdir, italic, tan):
         for m in masters:
             trial = copy.deepcopy(F[m])
             decompose(trial, need)
-            fi = Fitter(trial, load_targets(tdir, m, italic), italic, tan, F[m].info.xHeight / 2, [])
+            fi = Fitter(trial, load_targets(records, m, italic), italic, tan, F[m].info.xHeight / 2, [])
             fi.run()
             found |= fi.decomposed
         if found <= need: break
@@ -393,17 +389,17 @@ def respace(F, masters, tdir, italic, tan):
     for m in masters:
         log = []
         c = F[m].info.xHeight / 2       # the obliques are slanted about half the x-height
-        T = load_targets(tdir, m, italic)
+        T = load_targets(records, m, italic)
         st = Fitter(F[m], T, italic, tan, c, log).run()
         report[m] = (st, log)
         print(f"respace {style_name(m, italic)}: {st}")
         for line in log: print("   ", line)
     return report
 
-def check(F, masters, tdir, italic):
+def check(F, masters, records, italic):
     bad = []
     for m in masters:
-        T = load_targets(tdir, m, italic)
+        T = load_targets(records, m, italic)
         for g in F[m]:
             for u in g.unicodes:
                 if u in T and unicodedata.category(chr(u)) not in ("Mn", "Me") and g.width != T[u]:

@@ -3,6 +3,7 @@
   "families": [
     {
       "slug": "argon",
+      "build": [["python3", "-I", "/recipe.py", "argon"]],
       "measured_from": {
         "Argon-Bold": {"file": "arialbd.ttf"},
         "Argon-BoldItalic": {"file": "arialbi.ttf"},
@@ -21,7 +22,7 @@
       "replaces": "Arial, Helvetica",
       "base": "Arimo",
       "widths": "Width match",
-      "version": "1.100",
+      "version": "1.101",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -193,6 +194,7 @@
     },
     {
       "slug": "vanadium",
+      "build": [["python3", "-I", "/recipe.py", "vanadium"]],
       "measured_from": {
         "Vanadium-Bold": {"file": "verdanab.ttf"},
         "Vanadium-BoldOblique": {"file": "verdanaz.ttf"},
@@ -210,7 +212,7 @@
       "replaces": "Verdana",
       "base": "DejaVu Sans",
       "widths": "Verdana: width and line-spacing match (4 styles). Tahoma now goes to Thallium",
-      "version": "1.100",
+      "version": "1.101",
       "licence": "Bitstream-Vera",
       "licence_files": [
         "LICENSE"
@@ -218,6 +220,7 @@
     },
     {
       "slug": "selenium-ui",
+      "build": [["python3", "-I", "/recipe.py", "selenium-ui"]],
       "measured_from": {
         "SeleniumUI-Bold": {"file": "segoeuib.ttf"},
         "SeleniumUI-BoldItalic": {"file": "segoeuiz.ttf"},
@@ -238,7 +241,7 @@
       "replaces": "Segoe UI",
       "base": "Selawik",
       "widths": "Width match",
-      "version": "1.100",
+      "version": "1.101",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -560,6 +563,7 @@
     },
     {
       "slug": "thallium",
+      "build": [["python3", "-I", "/recipe.py", "thallium"]],
       "measured_from": {
         "Thallium-Bold": {"file": "tahomabd.ttf"},
         "Thallium-BoldOblique": null,
@@ -572,7 +576,7 @@
       "replaces": "Tahoma",
       "base": "DejaVu Sans Condensed",
       "widths": "Width match",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "Bitstream-Vera",
       "licence_files": [
         "LICENSE"
@@ -580,6 +584,7 @@
     },
     {
       "slug": "terbium",
+      "build": [["python3", "-I", "/recipe.py", "terbium"]],
       "measured_from": {
         "Terbium-Black": null,
         "Terbium-BlackItalic": null,
@@ -606,7 +611,7 @@
       "replaces": "Trebuchet MS",
       "base": "Fira Sans",
       "widths": "Width match",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -634,6 +639,8 @@
     },
     {
       "slug": "iridium",
+      "after": ["argon"],
+      "build": [["python3", "-I", "/recipe.py", "iridium"]],
       "measured_from": {
         "Iridium-Regular": {"file": "impact.ttf"}
       },
@@ -643,7 +650,7 @@
       "replaces": "Impact",
       "base": "Anton",
       "widths": "Width match",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "CHANGES-Iridium.txt",
@@ -652,6 +659,8 @@
     },
     {
       "slug": "francium",
+      "after": ["argon"],
+      "build": [["python3", "-I", "/recipe.py", "francium"]],
       "measured_from": {
         "Francium-Demi": {"file": "FRADM.TTF"},
         "Francium-DemiCond": {"file": "FRADMCN.TTF"},
@@ -670,7 +679,7 @@
       "replaces": "Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond",
       "base": "Libre Franklin",
       "widths": "Width match per static style; variable keeps Libre Franklin widths",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "CHANGES-Francium.txt",
@@ -679,6 +688,8 @@
     },
     {
       "slug": "barium",
+      "after": ["argon"],
+      "build": [["python3", "-I", "/recipe.py", "barium"]],
       "measured_from": {
         "Barium-Bold": {"file": "bahnschrift.ttf", "location": "Bold"},
         "Barium-BoldCondensed": {"file": "bahnschrift.ttf", "location": "BoldCondensed"},
@@ -702,7 +713,7 @@
       "replaces": "Bahnschrift",
       "base": "Barlow",
       "widths": "Width match",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "CHANGES-Barium.txt",
@@ -711,6 +722,8 @@
     },
     {
       "slug": "argon-rounded",
+      "after": ["argon"],
+      "build": [["python3", "-I", "/recipe.py", "argon-rounded"]],
       "measured_from": {
         "ArgonRounded-Bold": {"file": "ARLRDBD.TTF"},
         "ArgonRounded-Medium": null,
@@ -721,9 +734,9 @@
       "name": "Argon Rounded",
       "role": "document",
       "replaces": "Arial Rounded MT Bold",
-      "base": "Argon 1.100",
+      "base": "Argon 1.101",
       "widths": "Bold: width match (240 of 241); other weights keep Argon widths",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "CHANGES-Argon-Rounded.txt",

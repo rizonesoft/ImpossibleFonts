@@ -1,16 +1,20 @@
 """Metric check: does each style carry the reference widths and line spacing?
-usage: check_metrics.py OUT.txt FONT=REF.json ...
+usage: check_metrics.py OUT.txt FONT.ttf ...
 Writes counts and glyph names only (no reference numbers), so the report can ship."""
-import sys, json
+import sys
+from pathlib import Path
 from fontTools.ttLib import TTFont
 
 def main(out, pairs):
     lines = []
-    for pr in pairs:
-        fp, rp = pr.split('=')
-        spacing_only = rp.endswith(':v')
-        rp = rp[:-2] if spacing_only else rp
-        f = TTFont(fp); R = json.load(open(rp)); cm = f.getBestCmap(); hm = f['hmtx']
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+    from measure import selected
+    records = selected("iridium")
+    for fp in pairs:
+        style = Path(fp).stem
+        spacing_only = style.startswith("ArgonRounded-") and style != "ArgonRounded-Bold"
+        R = records["ArgonRounded-Bold" if spacing_only else style]
+        f = TTFont(fp); cm = f.getBestCmap(); hm = f['hmtx']
         ok = 0; miss = 0; diff = []
         for cp, w in R['widths'].items():
             g = cm.get(int(cp))
@@ -18,7 +22,7 @@ def main(out, pairs):
                 miss += 1; continue
             if hm[g][0] == w: ok += 1
             else: diff.append(f"U+{int(cp):04X} {g}")
-        v = R.get('vert') or {}
+        v = R
         hh, os2 = f['hhea'], f['OS/2']
         got = {'hhea': [hh.ascent, hh.descent, hh.lineGap], 'typo': [os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap],
                'win': [os2.usWinAscent, os2.usWinDescent]}

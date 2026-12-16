@@ -1,11 +1,13 @@
-# Barium 1.000
+# Barium 1.001
+
+Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).
 
 Barium is the Impossible OS DIN-style sans: a plain, technical face for interfaces, signs, tables and
 dashboards. It stands in for **Bahnschrift** on systems where Bahnschrift is not installed: each of Barium's
 fifteen styles takes the widths of the Bahnschrift style of the same name, and lines are spaced like
 Bahnschrift's, so a layout set in Bahnschrift keeps its line breaks.
 
-- Version: 1.000 (15 December 2026).
+- Version: 1.001 (16 December 2026).
 - Base: **Barlow** 1.408 by Jeremy Tribby (Google Fonts), in its three widths: Barlow, Barlow Semi Condensed and
   Barlow Condensed. The unmodified files used are in `source/barlow/`, `source/barlowsemicondensed/` and
   `source/barlowcondensed/`.
@@ -82,7 +84,7 @@ Checked by script against the fifteen named Bahnschrift styles. Results are in
   Kerning was adjusted so kerned pairs keep their spacing.
 - **Where matching Bahnschrift would harm Barlow's design:** nothing was left unmatched.
 - Only advance widths and line-spacing values were read from Bahnschrift (into a private file, with
-  `source/msmetrics.py`), plus the darkness of rendered text, compared side by side to pick each style's
+  `tools/measure.py`), plus the darkness of rendered text, compared side by side to pick each style's
   stroke weight. No outline, kerning or other data was copied, and no Microsoft file is part of Barium, its
   source or its zip.
 

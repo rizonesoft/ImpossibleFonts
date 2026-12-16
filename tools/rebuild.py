@@ -5,6 +5,8 @@ import hashlib
 import json
 import os
 import re
+import pwd
+import runpy
 import shutil
 import signal
 import stat
@@ -99,6 +101,40 @@ def validate(item):
             raise ValueError(f"invalid address {address}")
 
 
+SANS = frozenset("argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui".split())
+DONORS = {
+    "argon-rounded": ("Regular", "Medium", "SemiBold", "Bold"),
+    "barium": ("Regular", "Medium", "SemiBold", "Bold"),
+    "francium": ("SemiBold", "Bold"),
+    "iridium": ("Bold",),
+}
+
+
+def ordered(selected, edges):
+    result = []
+    active = set()
+
+    def visit(slug):
+        if slug in active or slug not in edges:
+            raise ValueError(f"{slug}: cycle or unknown dependency in after")
+        if slug not in result:
+            active.add(slug)
+            for before in edges[slug]:
+                visit(before)
+            active.remove(slug)
+            result.append(slug)
+
+    for slug in selected:
+        visit(slug)
+    return result
+
+
+class Recipes(dict):
+    def __init__(self):
+        super().__init__()
+        self.after = {}
+
+
 def catalogue(root):
     # Delay duplicate checks until the owning family is known, even when
     # the slug follows the bad field or the duplicate is in a nested record.
@@ -129,7 +165,7 @@ def catalogue(root):
         raise ValueError("pack/families.json: expected a families list")
     for value in metadata.values():
         decode(value, "pack/families.json")
-    recipes = {}
+    recipes = Recipes()
     for i, fields in enumerate(families):
         where = f"pack/families.json: families[{i}]"
         if not isinstance(fields, tuple):
@@ -142,7 +178,14 @@ def catalogue(root):
         slug = slugs[0]
         if slug in recipes:
             raise ValueError(f"{where}: duplicate {slug}")
-        recipes[slug] = decode(fields, slug).get("build")
+        record = decode(fields, slug)
+        recipes[slug] = record.get("build")
+        after = record.get("after", [])
+        if (not isinstance(after, list) or not all(isinstance(key, str) for key in after)
+                or len(set(after)) != len(after) or (slug in DONORS and after != ["argon"])):
+            raise ValueError(f"{slug}: invalid after list")
+        recipes.after[slug] = after
+    ordered(recipes, recipes.after)
     bases = {slug: decode(items, slug) for slug, items in read("bases.json").items()}
     if recipes.keys() != bases.keys():
         missing = sorted(recipes.keys() - bases.keys())
@@ -152,12 +195,14 @@ def catalogue(root):
         if (
             not re.fullmatch("[a-z0-9-]+", slug)
             or not isinstance(items, list)
-            or (not items) != (slug == "molybdenum")
+            or (not items) != (slug in ("molybdenum", "argon-rounded"))
         ):
             raise ValueError(f"{slug}: invalid base list")
         try:
             for item in items:
                 validate(item)
+                if slug in DONORS and (item["name"].startswith("Argon-") or "/argon/" in item["address"]):
+                    raise ValueError("stale Argon donor record")
             unique((i["name"], i) for i in items)
         except ValueError as error:
             raise ValueError(f"{slug}: {error}") from error
@@ -280,7 +325,7 @@ def base(cache, item, root, archives=None):
         return publish(stream, path, digest, name)
 
 
-def command(argv, work, seconds=900):
+def command(argv, work, seconds=900, *, label=None, **options):
     # Defer cancellation through process creation and teardown so the lock
     # cannot be released while a recipe still owns its work directory.
     cancelled = False
@@ -294,19 +339,19 @@ def command(argv, work, seconds=900):
         for sig in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT)
     }
     try:
-        proc = subprocess.Popen(argv, cwd=work, start_new_session=True)
+        proc = subprocess.Popen(argv, cwd=work, start_new_session=True, **options)
         try:
             deadline = time.monotonic() + seconds
             while not cancelled:
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
-                    raise ValueError(f"{argv}: timed out")
+                    raise ValueError(f"{label or argv}: timed out")
                 try:
                     status = proc.wait(timeout=min(remaining, 0.25))
                 except subprocess.TimeoutExpired:
                     continue
                 if status:
-                    raise ValueError(f"{argv}: exit {status}")
+                    raise ValueError(f"{label or argv}: exit {status}")
                 break
         finally:
             try:
@@ -318,7 +363,7 @@ def command(argv, work, seconds=900):
         for sig, handler in handlers.items():
             signal.signal(sig, handler)
     if cancelled:
-        raise InterruptedError(f"{argv}: cancelled")
+        raise InterruptedError(f"{label or argv}: cancelled")
 
 
 def differences(a, b):
@@ -375,6 +420,62 @@ def compare(expected, actual):
     return errors
 
 
+def measured(root, slug, work, step):
+    """Give the recipe one family of numbers on stdin and only its own open inputs."""
+    launcher = shutil.which("bwrap", path=os.defpath)
+    if not launcher:
+        raise ValueError("install bubblewrap to isolate the recipe")
+    if step[:2] != ["python3", "-I"] or sys.version_info[:2] != (3, 13):
+        raise ValueError("expected an isolated Python 3.13 recipe")
+    reader = runpy.run_path(str(child(root, "tools/measure.py")))
+    records = reader["selected"](slug)
+    args = [launcher, "--unshare-all", "--die-with-parent", "--clearenv", "--dev", "/dev",
+            "--proc", "/proc", "--tmpfs", "/tmp", "--bind", str(work), "/work", "--chdir", "/work",
+            "--setenv", "HOME", "/tmp", "--setenv", "PATH", str(Path(sys.executable).parent) + ":/usr/bin",
+            "--setenv", "LANG", "C.UTF-8"]
+    python = Path(sys.executable)
+    runtime = ["/usr", "/lib", "/lib64", sys.base_prefix, sys.prefix]
+    if python.is_symlink() and python.readlink().is_absolute():
+        runtime.append(str(python.readlink().parent.parent))
+    runtime.extend(p for p in sys.path if Path(p).name == "site-packages" and not Path(p).is_relative_to(sys.prefix))
+    for folder in dict.fromkeys(runtime):
+        if Path(folder).is_dir():
+            args.extend(["--ro-bind", folder, folder])
+    if step[2:] == ["/recipe.py", slug]:
+        args.extend(["--ro-bind", str(child(root, "tools/sans.py")), "/recipe.py"])
+    with os.fdopen(os.memfd_create("layout"), "w+b") as stream:
+        payload = json.dumps(records).encode()
+        if stream.write(payload) != len(payload):
+            raise ValueError("incomplete layout input")
+        stream.seek(0)
+        # Third-party tools can echo the input on exceptions. Keep their streams private.
+        command([*args, sys.executable, *step[1:]], work, stdin=stream, env={},
+                label="isolated recipe", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def compare_family(home, work, slug):
+    for folder in (home / "fonts", work / "fonts"):
+        for path in tree(folder):
+            if not path.stat().st_mode & 0o444:
+                raise ValueError(f"unreadable {path}")
+    errors = compare(home / "fonts", work / "fonts")
+    if errors:
+        raise ValueError("\n".join(errors))
+    print(f"{slug}: equal")
+
+
+def stage(src, dest, kind, digest=None):
+    """Never start a consumer on a partial copy, even after a silent short write."""
+    try:
+        if digest is None:
+            with src.open("rb") as stream:
+                digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        shutil.copyfile(src, dest)
+        verify(dest, digest, dest.name)
+    except (ValueError, OSError) as exc:
+        raise ValueError(f"{kind} transfer failed for {dest.name}: {exc}") from exc
+
+
 def rebuild(root, slug, steps, items):
     home = child(root, "families/" + slug)
     src = child(home, "source")
@@ -392,16 +493,26 @@ def rebuild(root, slug, steps, items):
         (work / output.relative_to(home)).parent.mkdir(parents=True, exist_ok=True)
     for folder in ("build", "docs", "base"):
         (work / folder).mkdir(parents=True)
-    shutil.copytree(src, work / "source")
+    if slug in SANS:
+        # Only verified bases and fresh predecessor outputs belong in the input set.
+        for path in src.rglob("*.py"):
+            target = work / "source" / path.relative_to(src)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            stage(path, target, "source")
+    else:
+        shutil.copytree(src, work / "source")
     with Archives() as archives:
         for item in items:
             try:
-                shutil.copyfile(
-                    base(cache, item, root, archives), work / "base" / item["name"]
-                )
+                stage(base(cache, item, root, archives), work / "base" / item["name"],
+                      "base", item["sha256"])
             except Exception as e:
                 raise ValueError(f"{item['name']}: {e}") from e
-    if not isinstance(steps, list):
+    for style in DONORS.get(slug, ()):
+        filename = f"Argon-{style}.ttf"
+        src = child(root, "build/rebuild/argon/fonts/ttf/" + filename)
+        stage(src, work / "base" / filename, "donor")
+    if not isinstance(steps, list) or not steps:
         raise TypeError("invalid recipe")
     for step in steps:
         if (
@@ -410,24 +521,34 @@ def rebuild(root, slug, steps, items):
             or not all(isinstance(arg, str) for arg in step)
         ):
             raise ValueError("invalid command")
-        command([sys.executable, *step[1:]] if step[0] == "python3" else step, work)
+        if slug in SANS:
+            measured(root, slug, work, step)
+        else:
+            command([sys.executable, *step[1:]] if step[0] == "python3" else step, work)
     list(tree(work))
-    errors = compare(home / "fonts", work / "fonts")
-    if errors:
-        raise ValueError("\n".join(errors))
-    print(f"{slug}: equal")
+    compare_family(home, work, slug)
 
 
 def run(root, args):
     recipes, bases = catalogue(root)
     if not args or len(args) != len(set(args)):
         raise ValueError("supply distinct family slugs or --all")
+    checking = args[0] == "--compare-only"
+    if checking:
+        if len(args) != 2 or args[1].startswith("-"):
+            raise ValueError("--compare-only requires one family")
+        args = args[1:]
     selected = list(recipes) if args == ["--all"] else args
     missing = [s for s in selected if not recipes.get(s)]
     if missing:
         raise ValueError(
             "unknown family or missing build command: " + ", ".join(missing)
         )
+    if not checking and isinstance(recipes, Recipes):
+        selected = ordered(selected, recipes.after)
+        for slug in selected:
+            if not recipes[slug]:
+                raise ValueError(f"{slug}: missing dependency recipe")
     build = safe(root / "build")
     build.mkdir(exist_ok=True)
     with safe(build / "rebuild.lock").open("a") as lock:
@@ -437,7 +558,10 @@ def run(root, args):
             raise ValueError("another rebuild holds build/rebuild.lock") from None
         for slug in selected:
             try:
-                rebuild(root, slug, recipes[slug], bases[slug])
+                if checking:
+                    compare_family(child(root, "families/" + slug), child(root, "build/rebuild/" + slug), slug)
+                else:
+                    rebuild(root, slug, recipes[slug], bases[slug])
             except Exception as e:
                 raise ValueError(f"{slug}: {e}") from e
 
@@ -455,15 +579,23 @@ if __name__ == "__main__":
     # Replace the pack interpreter so each recipe owns its own process group.
     try:
         requirements = child(ROOT, "tools/requirements-build.txt")
-        if not shutil.which("uv"):
+        home = Path(pwd.getpwuid(os.getuid()).pw_dir)
+        trusted = os.pathsep.join([str(home / ".local/bin"), str(Path(sys.base_prefix) / "bin"),
+                                   "/usr/local/bin", os.defpath])
+        uv = shutil.which("uv", path=trusted)
+        if not uv:
             raise ValueError(
                 "install uv to provide Python 3.13 and the pinned build tools"
             )
-        os.execvp(
-            "uv",
+        env = {"HOME": str(home), "PATH": trusted, "LANG": "C.UTF-8"}
+        if "IMPOSSIBLE_METRICS" in os.environ:
+            env["IMPOSSIBLE_METRICS"] = os.environ["IMPOSSIBLE_METRICS"]
+        os.execve(
+            uv,
             [
-                "uv",
+                uv,
                 "run",
+                "--no-config",
                 "--no-project",
                 "--python",
                 "3.13",
@@ -475,7 +607,7 @@ if __name__ == "__main__":
                 "import runpy,sys; sys.exit(runpy.run_path(sys.argv[1])['main'](sys.argv[2:]))",
                 __file__,
                 *sys.argv[1:],
-            ],
+            ], env,
         )
     except (OSError, ValueError) as e:
         sys.exit(f"rebuild: {e}")

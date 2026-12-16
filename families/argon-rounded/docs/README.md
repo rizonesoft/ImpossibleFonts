@@ -1,4 +1,6 @@
-# Argon Rounded 1.000
+# Argon Rounded 1.001
+
+Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).
 
 Argon Rounded is the Impossible OS rounded sans: a friendly face for signs, labels, buttons, posters and
 children's material. Its Bold stands in for **Arial Rounded MT Bold** on systems where that font is not
@@ -6,8 +8,8 @@ installed: every character the two share takes Arial Rounded MT Bold's width (π
 are spaced like Arial Rounded MT Bold's, so a layout set in it keeps its line breaks. Regular, Medium and
 SemiBold complete the family.
 
-- Version: 1.000 (15 December 2026).
-- Base: **Argon** 1.100, the collection's own Arial stand-in, which is a modified version of **Arimo** by
+- Version: 1.001 (16 December 2026).
+- Base: **Argon** 1.101, the collection's own Arial stand-in, which is a modified version of **Arimo** by
   Steve Matteson (Google Fonts). Arial Rounded MT Bold is Arial with its corners rounded, so the closest match
   is Argon with its corners rounded. The four Argon files used are in `source/argon/`. (Nunito, a rounded OFL
   sans, was also tried and set aside: its letter shapes are not Arial's.)
@@ -73,7 +75,7 @@ Checked by script. Results are in `docs/checks/metric-check-1.000.txt`.
   kerning was adjusted so kerned pairs keep their spacing. A few letters (X Y Ý Ÿ x and the underscore and
   overline) sit tighter than in Argon.
 - Only advance widths and line-spacing values were read from Arial Rounded MT Bold (into a private file, with
-  `source/msmetrics.py`). No outline, kerning or other data was copied, and no Microsoft file is part of Argon
+  `tools/measure.py`). No outline, kerning or other data was copied, and no Microsoft file is part of Argon
   Rounded, its source or its zip.
 
 ## Coverage

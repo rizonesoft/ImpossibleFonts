@@ -1,12 +1,4 @@
-"""Argon 1.100: respace Argon 1.000 to Arial's advance widths and line spacing.
-
-usage: python3 -I build_argon_1100.py ARGON_1000_FONTS_DIR METRICS_DIR OUT_DIR
-ARGON_1000_FONTS_DIR holds variable/ and ttf/ (the 1.000 fonts). METRICS_DIR holds the advance widths
-and vertical metrics read from Arial by msmetrics.py (ARIAL.json, ARIALBD.json, ARIALI.json,
-ARIALBI.json); no Arial outline, kerning or other data is used.
-Writes OUT/variable/*.ttf, OUT/unhinted/*.ttf, OUT/ttf/*.ttf (ttfautohint) and OUT/build-log-1.100.txt.
-The respacing itself (respace.py) is the same code used for Germanium 1.100 and Vanadium 1.100.
-"""
+"""Rebuild Argon from the first-stage fonts and verified in-memory measurements."""
 import sys, os, io, json, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fontTools.ttLib import TTFont
@@ -16,14 +8,12 @@ import ttfautohint
 import respace as R
 
 FAMILY = "Argon"
-VERSION = "1.100"
+VERSION = "1.101"
 VENDOR = "RZNT"
-DESCRIPTION = ("Argon is the Impossible OS sans serif for documents that ask for Arial. It is a modified version of "
-               "Arimo (SIL Open Font License 1.1). From version 1.100 every character it shares with Arial has Arial's "
-               "advance width at the Regular and Bold weights, and its line spacing matches Arial's. It adds extra "
-               "symbols, fraction and figure features, a slashed zero, a clearer I and l (ss01) and hinted static fonts.")
-SOURCES = [("Argon[wght].ttf", False, "ARIAL", "ARIALBD"),
-           ("Argon-Italic[wght].ttf", True, "ARIALI", "ARIALBI")]
+DESCRIPTION = ("Argon is the Impossible OS document sans serif, derived from Arimo with additional symbols, "
+               "fraction and figure features, a slashed zero and alternate forms for I and l.")
+SOURCES = [("Argon[wght].ttf", False, "Argon-Regular", "Argon-Bold"),
+           ("Argon-Italic[wght].ttf", True, "Argon-Italic", "Argon-BoldItalic")]
 WEIGHTS = [(400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold")]
 
 
@@ -67,7 +57,7 @@ def avg_from_old(old, new):
 
 def build_vf(src, metrics, out_dir, name, ref0n, ref1n, log):
     vf = TTFont(os.path.join(src, 'variable', name))
-    ref0 = os.path.join(metrics, ref0n + '.json'); ref1 = os.path.join(metrics, ref1n + '.json')
+    ref0, ref1 = metrics[ref0n], metrics[ref1n]
     i0, i1 = inst(vf, 400), inst(vf, 700)
     o0, o1 = clone(i0), clone(i1)
     plans = []
@@ -80,18 +70,13 @@ def build_vf(src, metrics, out_dir, name, ref0n, ref1n, log):
         tight = R.sidebearing_report(i, p)
         log.append(f"  wght {w} vs {rn}: {len(t)} glyphs targeted, {len(ch)} widths changed, "
                    f"scaled: {', '.join(sc) or 'none'}, decomposed: {', '.join(p.get('decomposed', [])) or 'none'}")
-        log.append("    changed: " + ' '.join(f"{g} {i['hmtx'][g][0]}->{p['newadv'][g]}" for g in ch))
-        log.append("    shared glyphs whose code points Arial spaces differently (majority width used): " +
-                   (' '.join(f"{g}->{b}" for g, lst, b in conf) or 'none'))
-        log.append("    combining marks kept zero width: " + str(len(p.get('skipped', []))))
-        log.append("    tighter than 30 units past the edge: " + (' '.join(x[0] for x in tight) or 'none'))
         plans.append(p)
     p0, p1 = plans
     st = R.apply_vf(vf, p0, p1)
     R.scaled_vf_override(vf, o0, o1, p0, p1)
     R.fix_varstore(vf)
     del vf['HVAR']; add_HVAR(vf)
-    R.set_vertical(vf, json.load(open(ref0)))
+    R.set_vertical(vf, ref0)
     n0, n1 = inst(vf, 400), inst(vf, 700)
     dL0, dR0 = R.side_changes(o0, n0); dL1, dR1 = R.side_changes(o1, n1)
     kst = R.rekern_vf(vf, dL0, dR0, dL1, dR1)
@@ -121,7 +106,7 @@ def make_static(vf_path, weight, wname, italic, out_dir, metrics, refn, log, src
     fix_names(f, psn)
     # line spacing of the matching Arial style (Arial Italic's typo descender differs from the others)
     if refn:
-        R.set_vertical(f, json.load(open(os.path.join(metrics, refn + '.json'))))
+        R.set_vertical(f, metrics[refn])
     os2.xAvgCharWidth = avg_from_old(old, f)
     unh = os.path.join(out_dir, 'unhinted', psn + '.ttf'); os.makedirs(os.path.dirname(unh), exist_ok=True)
     f.save(unh)
@@ -141,9 +126,7 @@ def main(src, metrics, out_dir):
         for w, wn in WEIGHTS:
             refn = r1 if w == 700 else r0
             make_static(vfp, w, wn, italic, out_dir, metrics, refn, log, src)
-    open(os.path.join(out_dir, f'build-log-{VERSION}.txt'), 'w').write('\n'.join(log) + '\n')
-    print('\n'.join(log))
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(sys.argv[1], METRICS, sys.argv[2])

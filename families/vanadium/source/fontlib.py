@@ -349,7 +349,7 @@ def set_names(font, family, style, typo_family=None, typo_style=None, ps=None, v
     if typo_family and typo_style: full = f"{typo_family} {typo_style}".replace(" Regular", "") if typo_style != "Regular" else typo_family
     ps = ps or full.replace(" ", "") + ("" if "-" in full else "")
     vals = {1: family, 2: style, 4: full, 5: f"Version {version}", 6: ps,
-            3: f"{version};IMPOS;{ps}"}
+            3: f"{version};RZNT;{ps}"}
     if copyright: vals[0] = copyright
     if extra: vals.update(extra)
     for nid in (16, 17):
