@@ -1,5 +1,8 @@
 """Stage a complete generator run before replacing any published file."""
 
+import fcntl
+import hashlib
+import json
 import os
 import stat
 import tempfile
@@ -25,47 +28,102 @@ def prepare(path, data, mode):
     path.chmod(mode)
 
 
+def digest(path):
+    try:
+        entry = path.lstat()
+    except FileNotFoundError:
+        return None
+    if not stat.S_ISREG(entry.st_mode) or entry.st_nlink != 1:
+        raise ValueError("unsafe publication target")
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def retire(pending):
+    # A rename is the commit point. Never remove recovery data from a live journal.
+    with tempfile.TemporaryDirectory(dir=pending.parent) as temp:
+        pending.rename(Path(temp) / "finished")
+
+
+def recover(root, pending):
+    if not os.path.lexists(pending):
+        return
+    directory(pending)
+    manifest = pending / "manifest.json"
+    if not digest(manifest):
+        raise ValueError("missing recovery manifest")
+    entries = json.loads(manifest.read_bytes())
+    failures = []
+    for index, (name, before, after) in reversed(list(enumerate(entries))):
+        try:
+            relative = Path(name)
+            if relative.is_absolute() or ".." in relative.parts or relative.parts[0] == pending.name:
+                raise ValueError("unsafe recovery path")
+            target = root / relative
+            directory(target.parent)
+            current = digest(target)
+            if current == before:
+                continue
+            if current != after:
+                raise ValueError("publication changed outside this run")
+            if before is None:
+                target.unlink()
+            else:
+                backup = pending / f"old-{index}"
+                if digest(backup) != before:
+                    raise ValueError("damaged backup")
+                os.replace(backup, target)
+            if digest(target) != before:
+                raise OSError("restored file failed verification")
+        except (OSError, ValueError) as error:
+            failures.append(error)
+    if failures:
+        raise OSError("publication recovery incomplete, preserve journal and retry") from failures[0]
+    retire(pending)
+
+
 @contextmanager
 def publication(destination):
     root = Path(destination).absolute()
     directory(root)
-    with tempfile.TemporaryDirectory(dir=root) as temp:
-        staging = Path(temp)
-        output = staging / "new"
-        output.mkdir()
-        yield output
-        changes = []
-        for index, source in enumerate(sorted(output.rglob("*"))):
-            if source.is_dir():
-                continue
-            target = root / source.relative_to(output)
-            directory(target.parent)
-            backup = None
-            mode = 0o644
-            try:
-                entry = target.lstat()
-            except FileNotFoundError:
-                pass
-            else:
-                if not stat.S_ISREG(entry.st_mode) or entry.st_nlink != 1:
-                    raise ValueError("unsafe publication target")
-                mode = stat.S_IMODE(entry.st_mode)
-                backup = staging / f"old-{index}"
-                prepare(backup, target.read_bytes(), mode)
-            prepared = staging / f"ready-{index}"
-            prepare(prepared, source.read_bytes(), mode)
-            changes.append((prepared, target, backup))
-        applied = []
-        try:
-            for prepared, target, backup in changes:
-                applied.append((prepared, target, backup))
-                os.replace(prepared, target)
-        except BaseException:
-            for prepared, target, backup in reversed(applied):
-                if prepared.exists():
+    lock = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        pending = root / ".symbol-publication"
+        recover(root, pending)
+        with tempfile.TemporaryDirectory(dir=root) as temp:
+            staging = Path(temp)
+            output = staging / "new"
+            output.mkdir()
+            yield output
+            entries = []
+            for source in sorted(output.rglob("*")):
+                if source.is_dir():
                     continue
-                if backup is None:
-                    target.unlink()
-                else:
-                    os.replace(backup, target)
-            raise
+                target = root / source.relative_to(output)
+                directory(target.parent)
+                before, after = digest(target), digest(source)
+                if before == after:
+                    continue
+                index = len(entries)
+                mode = 0o644
+                if before is not None:
+                    mode = stat.S_IMODE(target.stat().st_mode)
+                    prepare(staging / f"old-{index}", target.read_bytes(), mode)
+                prepare(staging / f"ready-{index}", source.read_bytes(), mode)
+                entries.append((str(source.relative_to(output)), before, after))
+            if not entries:
+                return
+            prepare(staging / "manifest.json", json.dumps(entries).encode(), 0o600)
+            staging.rename(pending)
+            try:
+                for index, (name, _, after) in enumerate(entries):
+                    target = root / name
+                    os.replace(pending / f"ready-{index}", target)
+                    if digest(target) != after:
+                        raise OSError("publication readback failed")
+            except BaseException:
+                recover(root, pending)
+                raise
+            retire(pending)
+    finally:
+        os.close(lock)

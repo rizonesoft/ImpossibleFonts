@@ -95,15 +95,16 @@ def check_mono(font, slug, name, records, *, instance=False):
             assert advance == width * cells, (name, glyph)
     cmap = font.getBestCmap()
     assert font["hmtx"][cmap[0x301]][0] == r["widths"]["769"]
-    if slug == "lutetium-mono":
-        o = font["OS/2"]
-        for cp in (0x2500, 0x2502, 0x253C, 0x2588):
-            g = font["glyf"][cmap[cp]]
-            g.recalcBounds(font["glyf"])
-            if cp != 0x2502:
-                assert g.xMin <= 0 and g.xMax >= width, (name, hex(cp), "width")
-            if cp != 0x2500:
-                assert g.yMin <= -o.usWinDescent and g.yMax >= o.usWinAscent, (name, hex(cp), "height")
+    o = font["OS/2"]
+    for cp in (0x2500, 0x2502, 0x253C, 0x2588):
+        g = font["glyf"][cmap[cp]]
+        g.recalcBounds(font["glyf"])
+        if cp != 0x2502:
+            assert g.xMin <= 0 and g.xMax >= width, (name, hex(cp), "width")
+        if cp != 0x2500:
+            assert g.yMin <= -o.usWinDescent and g.yMax >= o.usWinAscent, (name, hex(cp), "height")
+        if slug == "nickel-mono" and cp in (0x2502, 0x2588):
+            assert len({x for x, _ in g.coordinates}) == 2, (name, hex(cp), "slanted grid")
     if slug == "nickel-mono":
         # FontTools recalculates the mean advance when it creates a static instance.
         expected = r["avg"]
@@ -157,6 +158,27 @@ def check_layout(font, slug, name, records, base):
     assert [h.ascent, h.descent, h.lineGap] == hh, name
     assert [o.sTypoAscender, o.sTypoDescender, o.sTypoLineGap] == typo, name
     assert [o.usWinAscent, o.usWinDescent] == win, name
+
+
+def check_upright(work):
+    # Every upright terminal glyph must retain the same ink at the matching italic weight.
+    for directory, pattern in (("ttf", "*.ttf"), ("variable", "*.ttf"), ("woff2", "*.woff2")):
+        for italic in sorted((work / "fonts" / directory).glob(pattern)):
+            if "Italic" not in italic.name:
+                continue
+            roman = italic.with_name(italic.name.replace("-Italic[", "[").replace("-Italic.", "-Regular.")
+                                      .replace("VariableItalic", "Variable").replace("Italic", ""))
+            with TTFont(roman) as upright, TTFont(italic) as sloped:
+                weights = range(200, 901, 100) if "fvar" in upright else [None]
+                for weight in weights:
+                    pair = [instantiateVariableFont(f, {"wght": weight}) if weight else f for f in (upright, sloped)]
+                    a, b = pair
+                    cmap, other = a.getBestCmap(), b.getBestCmap()
+                    for cp, glyph in cmap.items():
+                        if (0x2500 <= cp <= 0x259F or 0x2800 <= cp <= 0x28FF or
+                                0x1FB00 <= cp <= 0x1FBFF or 0xE0A0 <= cp <= 0xE0D4):
+                            assert a["glyf"][glyph].getCoordinates(a["glyf"]) == (
+                                b["glyf"][other[cp]].getCoordinates(b["glyf"])), (italic.name, weight, hex(cp))
 
 
 def check_drawings(work, slug, report):
@@ -285,6 +307,7 @@ def exercise(root, slug, delta):
             with TTFont(path) as font:
                 check_layout(font, slug, p.stem, records, work / "base")
     if slug == "nickel-mono":
+        check_upright(work)
         assert "params" not in json.loads((work / "build/stage2/stage2-report.json").read_text())
     if slug in SYMBOLS:
         report = json.loads((work / "build/build-report.json").read_text())

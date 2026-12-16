@@ -91,3 +91,45 @@ class SymbolAssets(unittest.TestCase):
                 (output / target.name).write_bytes(b"partial")
                 raise InterruptedError
             self.assertEqual(target.read_bytes(), b"original")
+
+    def test_restart_after_crash_and_failed_restore(self):
+        publish = runpy.run_path(str(SOURCE / "publication.py"))["publication"]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            a, b, c = [root / name for name in ("a", "b", "c")]
+            for target in (a, b, c):
+                target.write_bytes(b"original")
+            replace = os.replace
+
+            def crash(src, dst):
+                replace(src, dst)
+                if Path(dst) == b:
+                    os._exit(12)
+
+            pid = os.fork()
+            if pid == 0:
+                try:
+                    with patch.object(os, "replace", crash), publish(root) as output:
+                        for name in ("a", "b", "c"):
+                            (output / name).write_bytes(b"new")
+                finally:
+                    os._exit(13)
+            self.assertEqual(os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]), 12)
+            self.assertEqual(a.read_bytes(), b"new")
+            self.assertEqual(c.read_bytes(), b"original")
+
+            def fail(src, dst):
+                if Path(dst) == b:
+                    raise OSError("storage unavailable")
+                replace(src, dst)
+
+            with patch.object(os, "replace", fail), self.assertRaises(OSError), publish(root):
+                self.fail("new generation started before recovery")
+            self.assertEqual(a.read_bytes(), b"original")
+            with publish(root) as output:
+                for target in (a, b, c):
+                    self.assertEqual(target.read_bytes(), b"original")
+                    (output / target.name).write_bytes(b"retry")
+            self.assertEqual(sorted(p.name for p in root.iterdir()), ["a", "b", "c"])
+            for target in (a, b, c):
+                self.assertEqual(target.read_bytes(), b"retry")

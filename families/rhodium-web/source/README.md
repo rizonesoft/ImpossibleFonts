@@ -16,4 +16,4 @@ for script in make_docs make_samples gen_specimen; do
 done
 ~~~
 
-Each script stages its full output, rejects linked destinations and restores the previous files if a replacement fails. Correct the destination or available space before retrying. The sample text pairs hex slot labels with pasteable symbol codes. The images show each occupied slot at 16, 24 and 40 pixels.
+Each script stages its full output, rejects linked destinations and restores the previous files if a replacement fails. After a process interruption the next invocation first restores and verifies the original files. If recovery fails, keep the .symbol-publication directory in the output root, correct the destination or available space and rerun the command. The sample text pairs hex slot labels with pasteable symbol codes. The images show each occupied slot at 16, 24 and 40 pixels.
