@@ -200,6 +200,10 @@ Iodine has 1,017 icons from Fluent UI System Icons today, and 199 of the SDK's 2
 **Needs:** none
 **Surface:** no
 
+**Requested-by:** impossible/main 1797448269334050-3d5bd4
+
+Impossible SDK owns the symbols, names, drawing code and controls. Iodine carries the approved symbols at their Segoe code points. Judge them beside Selenium UI. Impossible Brand owns program identities. Keep the Fluent Backspace drawing at E94F, E750, E925, E926 and EB96 until the SDK ships an approved CalculatorBackspace. Import that drawing through this section only for the code points the SDK names and mark those rows SDK in `families/iodine/docs/sources.csv`. Verify the other entries keep their existing source. Do not draw a replacement here.
+
 **Build order:**
 
 1. Convert the drawings. Done when: one symbol in the font equals its SVG.
@@ -222,6 +226,10 @@ The OS copy of the pack is compared with its pin every day. The symbols need the
 **Phase:** 2
 **Needs:** none
 **Surface:** no
+
+**Requested-by:** impossible/main 1797448269334050-3d5bd4
+
+Watch for CalculatorBackspace through `behind`. Until the comparison exists, a shipment message from the SDK also triggers the section 8 approval and import checks. Route program requests for symbols to `impossible/apps` with the original message ID. Check the SDK manifest, roadmap and Heliograph log before requesting missing work. Include the meaning, program, control, sizes, styles, known Segoe code points and a picture. Record the request ID on the owning roadmap. Programs consume their pinned SDK through Impossible UI. A preview stand-in is removed when the SDK pin advances and the rendered result is checked.
 
 **Build order:**
 
