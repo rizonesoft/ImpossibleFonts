@@ -130,7 +130,9 @@ Consumers select a snapshot by its explicit digest and verify its schema, invent
 
 ## 3. Sans families that match a replaced font
 
-> **Started:** 2026-12-16T02:53Z
+> **Started:** 2026-12-16T02:55Z
+
+**Corrected 2026-12-16:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-16T02:53Z; its review chain is kept as `docs/reviews/01-pack/D01-T02-s3-chain2.md`.
 
 **Corrected 2026-12-16:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-16T02:51:46Z; its review chain is kept as `docs/reviews/01-pack/D01-T02-s3-chain1.md`.
 
@@ -140,7 +142,7 @@ Argon comes first, because Argon Rounded is built from it and Barium, Francium a
 **Needs:** windows-host
 **Surface:** no
 
-**Threat model:** CPython 3.13 and 3.14 callers on WSL, pinned 3.13 recipe interpreter, Linux CI on 3.13 for open tests. One trusted checkout and trusted pinned recipes, one writer using the rebuild lock. Reject malformed catalogue and dependency records, external links, hard links and special files in recipe paths. No hostile concurrent path swaps. Treat downloaded bases and private inputs as untrusted. Preserve pin verification, private snapshot restrictions and timeouts with full process group teardown.
+**Threat model:** CPython 3.13 and 3.14 callers on WSL, pinned 3.13 recipe interpreter, Linux CI on 3.13 for open tests. One trusted checkout and trusted pinned recipes, one writer using the rebuild lock. Reject malformed catalogue and dependency records, external links, hard links and special files in recipe paths. No hostile concurrent path swaps. Include disk exhaustion, I/O errors, truncated files, crashes, signals, timeout and cancellation during staging, donor transfer, output generation and comparison. Do not trust prior work directories or inherited environment variables. Fail closed if isolation or a prerequisite is unavailable. Treat downloaded bases and private inputs as untrusted. Preserve pin verification, private snapshot restrictions and timeouts with full process group teardown.
 
 **Corrected 2026-12-16:** Four families import generated Argon faces according to pack/bases.json. Argon Rounded uses them as bases. Barium, Francium and Iridium use them as donors. The old claim that five other families here borrow Argon symbols confuses the three other independent copies of geometric symbol code with generated input dependencies. Validate the closure of after, topologically order the requested subset and rebuild every predecessor once. Reject unknown, cyclic, repeated, malformed and self dependencies by name before running commands. Test reverse order, a standalone dependent and shared predecessors. Pass verified current predecessor outputs directly to the consumers. Never fall back to cached donor copies. Prove propagation with an actual transferred outline in each family in isolation.
 
@@ -156,10 +158,16 @@ Argon comes first, because Argon Rounded is built from it and Barium, Francium a
 
 **Release after green stamp:** Run `tools/os_sync.py release` on the clean pushed stamp with the next available version. Verify remote annotated tag, peeled commit, system tree and successful OS notification. Exercise retry after a failed notification using an isolated remote and test lane. Never move an existing tag. Record the real release in the lane announcement.
 
+**Corrected 2026-12-16:** The previous contract left positive measurement proof, filesystem recovery and open CI setup implicit. At each new stage inject interrupted and failed writes, including donor transfer and final font generation. Exit 1 naming the family and step on detected failure, terminate the recipe process group, leave the lock reusable, preserve reference and snapshot bytes and never admit partial results. A killed run must not leave a child or a reusable donor. Recreate the complete dependency closure on retry. Treat a short or incomplete result as failure even after exit 0. Never print private data in a diagnostic.
+
+**Positive evidence:** Use paired verified open fixture snapshots with distinctive widths and line metrics through the same in-memory consumer path. Independently assert generated advances and vertical metrics for the corresponding mapped styles of each family, including borrowed Vanadium, interpolated and unmatched styles and unchanged controls. Do not compare only the input records. Probe access to the identifier, snapshot directory and file, licensed fonts, released references, old intermediates, network and unrelated families from an open recipe through the real isolated launcher. Require failed access while the intended numeric input works. Keep the launcher environment minimal and close unrelated descriptors. The same isolation applies to ordinary measured rebuilds.
+
+**Executable proof:** Add `tools/rebuild.py --compare-only <slug>` to compare existing staged fonts under the rebuild lock, without recreating or mutating them. Reject unknown families, missing or unsafe staging trees, mismatched inventories and damaged fonts. After the successful nine-family build, move a glyph in each format in turn and run this command for that family. Require the named diagnostics, restore the isolated output and require exit 0. Provision pinned uv and bubblewrap on disposable Linux CI in `.github/workflows/pack.yml`. Run the real uv entry point with the pinned build requirements on open inputs there, with no private snapshot or Windows dependency. Check both supported callers locally. A missing isolation tool is a named failure, never a skipped test or an unisolated run.
+
 **Build order:**
 
-1. Give each family its `build` command in `pack/families.json`. Done when: `tools/rebuild.py` runs it without a hand.
-2. Repair the sources and compare every output. Done when: all nine are equal.
+1. Give each family its `build` command in `pack/families.json`. Done when: the catalogue reader validates and discovers all nine recipes.
+2. Integrate inputs and isolated staging, repair the sources, run each recipe unattended and compare every output. Done when: all nine are equal.
 
 - [ ] Replace fixed folders with arguments in the build sources of `argon`, `argon-rounded`, `vanadium`, `thallium`, `terbium`, `barium`, `francium`, `iridium`, `selenium-ui`. Done when: none of their files names `/home/user`, `/mnt/project-files`, `/tmp` or `/root`. Cheaper substitute: editing paths by hand.
 - [ ] Connect each staged generator to `tools/measure.py` per `docs/private-metrics.md`. Done when: each uses its verified records without persisting private measurements and a stale selection fails by name. Cheaper substitute: reuse an old export.
@@ -168,11 +176,12 @@ Argon comes first, because Argon Rounded is built from it and Barium, Francium a
 - [ ] Write or correct `source/README.md` of each, with the bases, the command and the time it takes. Done when: someone who follows only that file gets the same fonts. Cheaper substitute: the script as its own explanation.
 - [ ] Build Argon before the families that take glyphs from it, through `after` in `pack/families.json`. Done when: a changed Argon symbol reaches Argon Rounded, Barium, Francium and Iridium. Cheaper substitute: building in alphabetical order.
 - [ ] Create `docs/rebuild.md` from v2.004 and the isolated comparison. Done when: every affected output, difference, reason and final comparison result is accounted for. Cheaper substitute: recording final hashes alone.
+- [ ] Provision the open integration job in `.github/workflows/pack.yml` and exercise real isolated launches. Done when: paired fixture measurements affect the intended generated outputs and access probes and interrupted stages meet the contract. Cheaper substitute: testing a mocked launch.
 - [ ] Exercise the privacy, graph, interpreter and mutation cases above through `tools/rebuild.py` and open fixtures in `tests/test_rebuild.py`. Done when: each named failure and successful retry has recorded evidence. Cheaper substitute: any exit 1.
 - [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: all nine are `equal` and `docs/rebuild.md` records each resolved difference and reason. Cheaper substitute: accepting a difference unread.
 - [ ] Commit: `fonts: sans families that match a replaced font`
 
-**Test checkpoint:** With the private snapshot selected, `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui` exits 0, and exits 1 when one glyph of one of them is moved.
+**Test checkpoint:** With the private snapshot selected, `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui` exits 0, and the comparison-only command above exits 1 for each controlled glyph mutation.
 
 ## 4. Serif and handwriting families that match a replaced font
 
