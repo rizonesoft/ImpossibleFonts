@@ -494,6 +494,27 @@ class Command(unittest.TestCase):
         self.font.write_bytes(saved)
         self.retry()
 
+    def test_public_hard_links(self):
+        for source in (ROOT / "families/tungsten-dings/source/data/webdings.txt",
+                       ROOT / "families/rhodium-web/source/data/overrides.json",
+                       ROOT / "families/sulfur-symbol/source/symbol-slots.csv",
+                       ROOT / "pack/families.json"):
+            original = m.ROOT / source.name
+            original.write_bytes(source.read_bytes())
+            alias = m.ROOT / ("alias-" + source.name)
+            alias.hardlink_to(original)
+            for path in (original, alias):
+                with self.subTest(path=path), self.assertRaises(ValueError):
+                    if source.name == "families.json":
+                        m.regular_input(path)
+                    else:
+                        m.public_map(path, source.name)
+            alias.unlink()
+            self.assertEqual(m.regular_input(original), original)
+        (m.ROOT / "another.ttf").hardlink_to(self.font)
+        with self.assertRaises(ValueError):
+            m.read(self.font)
+
     def test_safe_public_inputs(self):
         name = "webdings.txt"
         real = ROOT / "families/tungsten-dings/source/data" / name

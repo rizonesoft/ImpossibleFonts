@@ -8,6 +8,8 @@ The inventory in `pack/families.json` names every desktop style for the 28 measu
 
 The command reports an operation on failure and exits 1. Check the local settings, directory ownership and permissions, or the named input as indicated. If publication or readback stops, check available space and retry. An interrupt exits 130. An error before linking leaves no partial target. An error after linking can leave a complete snapshot that the retry verifies and reuses. Only success prints the snapshot filename.
 
+Repository inputs must be regular files with one link. The restricted reader accepts Windows-managed hard links only for installed references directly in `/mnt/c/Windows/Fonts`. It never writes to that directory. A symbolic link or a non-directory parent is invalid for both input types. Private snapshot files also require exactly one link.
+
 Each consumer compares the selected snapshot with a fresh measurement of the current inventory. After a reference update, run the command again and select the new digest. If a lock is busy, retry when the other process finishes. If a file is missing or damaged, use a new private directory or restore the licensed input. The tool never replaces an existing snapshot. Keep snapshots private through the dependent builds and final width checks. Section 7 owns retirement.
 
 The Git hook inspects changed blobs in staged, commit and commit-range modes for private JSON formats and Windows reference family labels in desktop fonts. Tests use open fixtures only. This protects against accidental inclusion, including renamed files. It does not inspect archives or deliberately disguised data.

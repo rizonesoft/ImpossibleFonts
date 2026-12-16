@@ -17,7 +17,8 @@ from fontTools.varLib.varStore import VarStoreInstancer
 from fontTools.varLib.mvar import MVAR_ENTRIES
 
 ROOT = Path(__file__).resolve().parents[1]
-WINDOWS = Path("/mnt/c/Windows/Fonts")
+INSTALLED_FONTS = Path("/mnt/c/Windows/Fonts")
+WINDOWS = INSTALLED_FONTS
 SKILL = ROOT / ".codex/skills/font-family-builder/scripts/read_metrics.py"
 EXCLUDED = {"iodine", "neodymium", "neon", "tellurium-mono", "molybdenum", "bismuth", "indium"}
 
@@ -128,7 +129,7 @@ def vary(font, location):
                 setattr(font[tag], attr, getattr(font[tag], attr) + otRound(store[record.VarIdx]))
 
 
-def regular_input(path):
+def regular_input(path, *, reference=False):
     """Check each component before reading from a stable local input tree."""
     path = path.absolute()
     if ".." in path.parts:
@@ -136,14 +137,19 @@ def regular_input(path):
     for parent in reversed(path.parents):
         if not stat.S_ISDIR(parent.lstat().st_mode):
             raise ValueError("unsafe input directory")
-    if not stat.S_ISREG(path.lstat().st_mode):
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode):
         raise ValueError("unsafe input file")
+    # Windows manages shared links for installed fonts. Only the restricted,
+    # read-only reference reader consumes those files. Public inputs never share.
+    if info.st_nlink != 1 and not (reference and path.parent == INSTALLED_FONTS):
+        raise ValueError("shared input file")
     return path
 
 
 def read(path, face=0, slots=None, math_fields=(), location=None, expected=None):
     try:
-        path = regular_input(path)
+        path = regular_input(path, reference=True)
         with path.open("rb") as stream:
             collection = stream.read(4) == b"ttcf"
         if type(face) is not int or face < 0 or (face != 0 and not collection):
