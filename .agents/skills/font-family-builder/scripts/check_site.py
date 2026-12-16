@@ -23,7 +23,7 @@ def candidates(value):
         value = value.lstrip(" ,\t\r\n\f")
         if not value:
             return
-        fields = value.split(None, 1)
+        fields = re.split(r"[ \t\r\n\f]+", value, maxsplit=1)
         url = fields[0]
         value = fields[1] if len(fields) > 1 else ""
         yield url.rstrip(",")

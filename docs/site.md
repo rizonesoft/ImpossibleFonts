@@ -1,5 +1,7 @@
 # Publishing the specimen site
 
+Install the matching Chromium headless shell once with `uv run --no-project --with-requirements tools/requirements.txt python -m playwright install --only-shell chromium`. The checker reads the static index at 360 and 1280 pixels with scripts and network disabled. Keep every part of a version label visible and accessible, including inline formatting.
+
 Run these commands at the repository root after updating a family. Commit the family sources, changed local copies and site together. The build updates mapped local specimen fonts and publishes all specimens and index assets. Check compares paths and bytes without writing. Both Pack and Pages check the checkout before further work.
 
 ```sh

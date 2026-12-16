@@ -33,6 +33,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: python3 -m pip install --quiet -r tools/requirements.txt
+      - run: python3 -m playwright install --only-shell chromium
       - run: python3 tools/site.py check
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

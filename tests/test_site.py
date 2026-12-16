@@ -323,6 +323,30 @@ runpy.run_path('tools/site.py', run_name='__main__')
         (self.index.parent / name).write_text("<svg/>")
         self.run_site("check")
 
+    def test_rendered_labels(self):
+        self.fixture()
+        text = self.index.read_text()
+        version = FAMILIES[0]["version"]
+        for style in ["@media screen{.gone{display:none}}", "@media (min-width:900px){.gone{visibility:hidden}}"]:
+            with self.subTest(style=style):
+                label = version[:-1] + '<b class="gone">' + version[-1] + "</b>"
+                self.index.write_text(f"<style>{style}</style>" + text.replace("Version " + version, "Version " + label))
+                self.run_site("check", "site/index.html")
+        with self.subTest(inert=True):
+            self.index.write_text(text.replace("</span>", "<b inert>9</b></span>"))
+            self.run_site("check", "site/index.html")
+        with self.subTest(popover=True):
+            self.index.write_text("<style>button:popover-open{display:block}</style>" + text)
+            self.run_site("check")
+
+    def test_responsive_unicode_path(self):
+        self.fixture()
+        name = "index.html\u00a0copy.svg"
+        self.index.write_text(self.index.read_text() + f'<img srcset="{name} 1x, index.html 2x">')
+        self.run_site("check", "site/index.html")
+        (self.index.parent / name).write_text("<svg/>")
+        self.run_site("check")
+
     def test_publication_references(self):
         self.fixture()
         text = self.index.read_text()

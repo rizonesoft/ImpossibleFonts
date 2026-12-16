@@ -13,9 +13,9 @@ import sys
 import tempfile
 from urllib.parse import unquote, urlsplit
 
-import cssselect2
 import html5lib
 import tinycss2
+from playwright.sync_api import Error as BrowserError, sync_playwright
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
@@ -139,61 +139,37 @@ def document(text):
     return html5lib.parse(text, namespaceHTMLElements=False)
 
 
-def display_rules(tokens):
-    for rule in tinycss2.parse_declaration_list(tokens):
-        if rule.type == "declaration" and rule.lower_name in {"display", "visibility", "content-visibility", "opacity"}:
-            yield rule.lower_name, tinycss2.serialize(rule.value).strip().lower(), rule.important
+def rendered_cards(index, text):
+    """Read the static index as rendered. No page scripts, network or local file origin."""
+    try:
+        with sync_playwright() as api:
+            browser = api.chromium.launch()
+            try:
+                page = browser.new_page(java_script_enabled=False, offline=True, service_workers="block")
+                page.route("**/*", lambda route: route.abort())
+                page.set_content(text, wait_until="domcontentloaded")
+                cards = []
+                for width in (360, 1280):
+                    page.set_viewport_size({"width": width, "height": 800})
+                    cards.append(page.locator("article[id]").evaluate_all("""articles => articles.map(article => [
+                        article.id,
+                        Array.from(article.querySelectorAll(".file"), label => {
+                            if (!label.checkVisibility({opacityProperty: true, visibilityProperty: true})
+                                || label.closest("[inert]") || label.querySelector("[inert]")) return null;
+                            return label.innerText;
+                        })
+                    ])"""))
+                return cards
+            finally:
+                browser.close()
+    except BrowserError as exc:
+        raise ValueError(f"{index}: Chromium label check failed: {exc}") from exc
 
 
-def displayed(tree):
-    """Resolve the index's static style rules once, then walk only displayed subtrees."""
-    matcher = cssselect2.Matcher()
-    for sheet in tree.iter("style"):
-        for rule in tinycss2.parse_stylesheet(sheet.text or ""):
-            if rule.type == "qualified-rule":
-                values = list(display_rules(rule.content))
-                if values:
-                    for selector in cssselect2.compile_selector_list(rule.prelude):
-                        if selector.pseudo_element is None:
-                            matcher.add_selector(selector, values)
-
-    def walk(wrapper):
-        node = wrapper.etree_element
-        if node.tag in ("template", "style", "script", "noscript") or "hidden" in node.attrib or "inert" in node.attrib:
-            return
-        properties = {}
-        declarations = [values for _, _, _, values in matcher.match(wrapper)]
-        declarations.append(display_rules(node.get("style", "")))
-        for group in declarations:
-            for prop, value, important in group:
-                if important or not properties.get(prop, (False,))[0]:
-                    properties[prop] = (important, value)
-        if any((prop, val) in {("display", "none"), ("visibility", "hidden"), ("visibility", "collapse"),
-                              ("content-visibility", "hidden"), ("opacity", "0")}
-               for prop, (_, val) in properties.items()):
-            return
-        yield node
-        for child in wrapper.iter_children():
-            yield from walk(child)
-
-    return set(walk(cssselect2.ElementWrapper.from_html_root(tree)))
-
-
-def label_text(node, shown):
-    if node in shown:
-        yield node.text or ""
-        for child in node:
-            yield from label_text(child, shown)
-            # The tail belongs to the parent even when the child is hidden or a comment.
-            yield child.tail or ""
-
-
-def validate_card(index, text, shown, slug, name, version):
-    cards = [el for el in shown if el.get("id") == slug and el.tag == "article"]
-    require(len(cards) == 1, index, f"missing or duplicate card for {slug}")
-    labels = [el for el in cards[0].iter() if el in shown and "file" in el.get("class", "").split()]
-    require(len(labels) == 1 and "".join(label_text(labels[0], shown)) == f"Version {version}",
-            index, f"expected {slug} version {version}")
+def validate_card(index, text, views, slug, name, version):
+    for cards in views:
+        labels = [values for key, values in cards if key == slug]
+        require(labels == [[f"Version {version}"]], index, f"expected {slug} version {version}")
     if slug != "tellurium-mono":
         label = name if slug != "tungsten-dings" else "Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3"
         versions = re.findall(r"&lt;!-- " + re.escape(label) + r" \(([^)]+)\)", text)
@@ -218,7 +194,7 @@ def sources():
     index = site / "index.html"
     text = decode(index, read(index))
     require(".zip" not in text.lower(), index, "unpublished archive reference")
-    shown = displayed(document(text))
+    views = rendered_cards(index, text)
     slugs = [f["slug"] for f in families]
     require(slugs and all(re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", s) and s != "assets" for s in slugs)
             and len(set(slugs)) == len(slugs), catalogue, "invalid or duplicate slug")
@@ -235,7 +211,7 @@ def sources():
         name = f["name"]
         prefix = name.replace(" ", "")
         require(re.fullmatch("[A-Za-z0-9]+", prefix), catalogue, "unsafe family name")
-        validate_card(index, text, shown, slug, name, f["version"])
+        validate_card(index, text, views, slug, name, f["version"])
         root = ROOT / "families" / slug
         spec = root / "specimen"
         fonts = root / "fonts/woff2"
