@@ -37,18 +37,28 @@ title: "TODO-03 -- Site and Releases"
 
 ## 1. One source for the specimens
 
+> **Started:** 2026-12-16T01:15:05Z
+
 A font that changes has to be copied into `site/` by hand today, in three places.
 
 **Phase:** 1
 **Needs:** none
 **Surface:** no
 
+**Threat model:** CPython 3.13 and 3.14 on WSL and Linux CI, a trusted local checkout and one writer. Use a nonblocking directory lock for competing site commands. No concurrent hostile path swaps. Treat all paths, catalogue slugs, markup and assets as fallible. Reject traversal, duplicate destinations, links and special files before reading or writing them. Do not touch unrelated files or follow links.
+
+**Corrected 2026-12-16:** The 35 specimen directories have identical fonts but need index navigation and copies of their family licences. Account for all of them in docs/site.md. The index uses 39 WOFF2 assets and 40 licence files. Account for the four filename aliases and the intentional Neon emoji subset. Derive the subset from the family WOFF2 and the fixed index sample with pinned fontTools, preserving the joiner and checking coverage. Preserve the index itself, existing paths, public navigation and licence text. Treat the family specimen as the source for the published specimen, and the canonical family WOFF2 as the index source except for Neodymium's supplied web sample. Check a changed Argon source in both roles independently.
+
+**Recovery:** tools/site.py check is read-only. Compare relative path sets and bytes in every managed directory. Exit 1 with the affected path on missing, extra, malformed, stale or unsafe data. The build command validates sources and destinations first. Refuse unexpected files without deleting them. Replace each changed output atomically using a temporary file in the same directory. Clean up failed writes, preserve complete earlier outputs, report a busy lock or write error and support retry. Recheck before success. Cover missing outputs, stale copies, partial failure, repeat builds, licence propagation and the navigation link in tests/test_site.py. Run the existing site link checker after generating and add the read-only check to the Pack workflow.
+
+**Source boundaries:** Use a separate module name in tests to avoid Python's built-in site module. Own only the 35 published specimen directories and site/assets/fonts. Leave site/index.html, .nojekyll, site/README.md, assets/icon.svg and assets/social-preview.png intact. Both licence destinations come from family root files. Distinguish the 136 same-name web fonts and six renamed variable copies in Argon, Germanium and Gold from the 119 specimen-only inputs. Derive both copies of a duplicated font from the family WOFF2. Check the local specimen copy too. Preserve Neodymium's language samples, Neon's outline comparison and independent interface and base fonts. Test real Argon variable and static propagation, stale local and web specimen copies and unrelated-file preservation.
+
 **Build order:**
 
 1. List the differences between the two copies. Done when: each is wanted or a fault.
-2. Write `tools/site.py`. Done when: it makes `site/` from its sources.
+2. Write `tools/site.py`. Done when: it makes the published specimens and index assets from their sources.
 
-- [ ] Record what differs between `families/<slug>/specimen/` and `site/<slug>/` for all 35. Done when: each difference is named as wanted or a fault. Cheaper substitute: assuming they are equal.
+- [ ] Record in `docs/site.md` what differs between `families/<slug>/specimen/` and `site/<slug>/` for all 35. Done when: each difference is named as wanted or a fault. Cheaper substitute: assuming they are equal.
 - [ ] Build `site/<slug>/` from the family's specimen in `tools/site.py`, adding the link to the index. Done when: a second run changes nothing. Cheaper substitute: copying by hand.
 - [ ] Take the fonts of `site/assets/fonts/` from `families/` in the same tool. Done when: a changed Argon is in the index page after one command. Cheaper substitute: a separate step.
 - [ ] Refuse a stale `site/` with `tools/site.py check` in `.github/workflows/pack.yml`. Done when: a font changed only in `families/` turns the run red. Cheaper substitute: a note in `AGENTS.md`.
