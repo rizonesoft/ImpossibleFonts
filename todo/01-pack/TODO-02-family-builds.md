@@ -2,7 +2,7 @@
 schema_version: 1
 id: family-builds
 domain: 01-pack
-status: active
+status: done
 title: "TODO-02 -- Family Builds"
 ---
 
@@ -38,7 +38,7 @@ title: "TODO-02 -- Family Builds"
 | 4 | §4 | Serif and handwriting families that match a replaced font | §1, §2 | [x] |
 | 5 | §5 | Remaining families that match a replaced font | §1, §2 | [x] |
 | 6 | §6 | Argon Narrow and the bitmap containers | §2 | [x] |
-| 7 | §7 | Width claims proved against the originals | §2 | [ ] |
+| 7 | §7 | Width claims proved against the originals | §2 | [x] |
 
 ## 1. Families that need no measurements
 
@@ -389,6 +389,9 @@ The website and the README say that 20 families keep the exact widths of the fon
 - [x] Commit: `fonts: the width claims are measured`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/widths.py` exits 0, and exits 1 when one advance width of Argon is changed by one unit.
+
+> **Verified:** 2026-12-16 | §7 | 8f9138c7459684cf4eeac8efcdb404929934f8fe
+> **Review:** `docs/reviews/d01-t02-s7.json`
 
 ## Verification
 
