@@ -37,7 +37,7 @@ title: "TODO-02 -- Family Builds"
 | 3 | §3 | Sans families that match a replaced font | §1, §2 | [x] |
 | 4 | §4 | Serif and handwriting families that match a replaced font | §1, §2 | [x] |
 | 5 | §5 | Remaining families that match a replaced font | §1, §2 | [x] |
-| 6 | §6 | Argon Narrow and the bitmap containers | §2 | [ ] |
+| 6 | §6 | Argon Narrow and the bitmap containers | §2 | [x] |
 | 7 | §7 | Width claims proved against the originals | §2 | [ ] |
 
 ## 1. Families that need no measurements
@@ -338,6 +338,9 @@ Silicon and Gold keep the widths of their base and match only the line height, w
 - [x] Commit: `fonts: argon Narrow and the bitmap containers`
 
 **Test checkpoint:** `command -p python3 -I tools/rebuild.py argon-narrow bismuth` exits 0 with two equal results. Exercise both supported callers with conflicting Python and uv settings. Move one glyph separately in an Argon Narrow TTF and WOFF2 and one Bismuth OTB. Separately change a byte in each of BDF, PCF, PSF and FON. Run `command -p python3 -I tools/rebuild.py --compare-only <slug>` each time. Require exit 1 identifying the file and table or byte difference, unchanged staged files and exit 0 after restoration.
+
+> **Verified:** 2026-12-16 | §6 | 26abf78c3f16bbb905bbfff7c5ec193fd2a8711f
+> **Review:** `docs/reviews/d01-t02-s6.json`
 
 ## 7. Width claims proved against the originals
 

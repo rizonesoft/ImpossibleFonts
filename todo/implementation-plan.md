@@ -22,7 +22,7 @@ Sections: 16 | Checklist items: 112
 | [x]    | D01 T02 §3 | Sans families that match a replaced font                  | windows-host         | 11    |
 | [x]    | D01 T02 §4 | Serif and handwriting families that match a replaced font | windows-host         | 8     |
 | [x]    | D01 T02 §5 | Remaining families that match a replaced font             | windows-host         | 8     |
-| [ ]    | D01 T02 §6 | Argon Narrow and the bitmap containers                    | windows-host         | 9     |
+| [x]    | D01 T02 §6 | Argon Narrow and the bitmap containers                    | windows-host         | 9     |
 | [ ]    | D01 T02 §7 | Width claims proved against the originals                 | windows-host         | 7     |
 | [x]    | D01 T03 §1 | One source for the specimens                              | none                 | 5     |
 | [ ]    | D01 T03 §2 | Website for every reader and screen                       | none                 | 6     |
@@ -57,6 +57,6 @@ Sections: 21 | Checklist items: 118
 | [ ]    | D02 T02 §11 | Greek and Cyrillic in the display families      | none                          | 6     |
 | [ ]    | D02 T02 §12 | Every remaining open point answered             | none                          | 6     |
 
-Progress: 9/37 verified sections, 1 withdrawn, 13 ready to run now.
+Progress: 10/37 verified sections, 1 withdrawn, 12 ready to run now.
 
 Checklist: 81/230 items completed (includes Commit items).
