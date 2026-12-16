@@ -107,6 +107,8 @@ Consumers select a snapshot by its explicit digest and verify its schema, invent
 
 **Corrected 2026-12-16 after reconciliation:** The blanket link refusal conflicts with the required measurement on this host. At 84dc43b, 66 of the 94 distinct installed files had two links. Use the explicit input boundaries in the revised threat model. Do not copy, modify or remove any Windows font or link. Require read-only access, verified identity, face and location, with the same restricted tables and allowed fields. Test installed and local paths independently with open fixtures. Do not infer trust from a filename supplied by a caller. Preserve all prior regression and recovery checks. Chain 2 holds the command baseline and its repairs. Record any new red assertion before its repair on the new baseline, and retest all accepted obligations on the final candidate.
 
+**Corrected 2026-12-16 after input review:** Prove the approved set of family slugs before directory enumeration. Require independent filename, face and location validation before reading installed files. Check rejection, preservation and retry for a hard-linked private snapshot at publication and selection. Protect migrated command diagnostics against disclosure of snapshot paths and digests with missing, damaged and unreadable input tests. Test renamed Windows bitmap containers through metadata alone, plus interrupted numeric snapshots before the widths field, in every hook mode. Use only open fixtures. Preserve the open Bismuth container.
+
 **Build order:**
 
 1. Inventory sources in `pack/families.json` and implement `tools/measure.py`. Done when: the restricted reader publishes all 28 families privately.
