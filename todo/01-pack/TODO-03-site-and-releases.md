@@ -31,7 +31,7 @@ title: "TODO-03 -- Site and Releases"
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | One source for the specimens | -- | [x] |
-| 2 | §2 | Website for every reader and screen | §1 | [ ] |
+| 2 | §2 | Website for every reader and screen | §1 | [x] |
 | 3 | §3 | Downloads on the release page | T02 §7 | [ ] |
 | 4 | §4 | Guide for people who want to help | -- | [ ] |
 
@@ -112,6 +112,9 @@ The pages were made quickly and never checked with a keyboard, a screen reader's
 - [x] Commit: `site: readable for everyone`
 
 **Test checkpoint:** `node tools/site/audit.mjs site` exits 0, and exits 1 when one label is removed.
+
+> **Verified:** 2026-12-17 | §2 | 53fa1457c4f0665e23217a28a5c50834c0a99d56
+> **Review:** `docs/reviews/d01-t03-s2.json`
 
 ## 3. Downloads on the release page
 
