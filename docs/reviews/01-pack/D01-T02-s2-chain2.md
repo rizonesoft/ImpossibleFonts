@@ -458,3 +458,77 @@ RECONCILIATION: gaps
 ## Writer note: hard links
 
 At d1d2455 nine assertions reproduced shared public inputs and a linked local reference fixture. The shared check now requires one link for each public file, including both names of a linked pair. Unlinking the alias restores access. The only multi-link reference case is a licensed font directly in the installed Windows directory, read without writing. On this host 66 of the 94 distinct licensed inputs have two links. That directory is outside the repository. The snapshot check continues to require one link. The 43 focused tests passed and the real measurement repeated. Both Dings builds filled 871 slots and Sulfur built 190 glyphs. All 108 tests passed in 186.171s, pack check was current, system unchanged, 37 sections valid, plan current and all 443 site references checked.
+
+## Writer note: public input ownership
+
+- Implemented: gap 6, reject hard links across public inputs and all local fixtures, in 84dc43b38978cabc01c5a9b3252c22184f96fefa at tools/measure.py:132; test_public_hard_links and the real measurement repeat -> nine negative cases passed and all 28 families verified
+
+The reconciliation candidate 84dc43b38978cabc01c5a9b3252c22184f96fefa passed the following checks.
+
+- 28 families, 146 reference styles, same private snapshot
+- 35 families, 262 files, 308 faces, 166.1 MB, 79 substitutes; current
+- Ran 108 tests in 186.171s
+- OK
+- valid: 37 sections
+- plan current
+- pages and stylesheets: 54, references checked: 443
+- RESULT: PASS
+- git diff --exit-code c4a99e8 -- system returned 0.
+
+## Redesign: dings-point-validation
+
+Mechanism: Replaced separate slot-count and code-point parsing in the builders with one reader shared by both builders and measurement. The reader now establishes ownership of the file before opening it, then verifies the entire reviewed public input before interpreting any assignment. Every parent must be a real directory and the final input a single-link regular file. Both copies and their drawing overrides are checked against the same public digests. This covers damaged but parseable assignments as well as shared or redirected sources. The separate read-only route for installed Windows references never applies to public files.
+
+Regression: tests/test_private.py exercises changed Unicode payloads in every map and mirror in test_truncated_symbol_maps, observes the actual malformed override reads in test_bad_slot_map, rejects linked parents, symlinks and a FIFO in test_safe_public_inputs, and checks both names of hard-linked files as well as recovery in test_public_hard_links. Both full builders and 108 tests passed on 84dc43b.
+
+## Reconciliation review: astra (`gpt-6.3-astra` via `codex`)
+
+- Writer: codex
+- Writer model: gpt-6
+- Run: 2026-12-16T00:38:52Z
+- Candidate: 84dc43b38978cabc01c5a9b3252c22184f96fefa
+- Effort: low
+- Lenses: adversarial, integration, plan-delivery, record
+- Lines: 40
+- Digest: c47c73e78608c446
+
+1. **closed.** Incomplete public symbol coverage.  
+   Class: incomplete-symbol-coverage  
+   `tools/measure.py:337` enforces exact coverage. I reproduced all five expected slot counts. The passing implementation record at `docs/reviews/01-pack/D01-T02-s2.md:204` resolves to `4bfe8784`.
+
+2. **closed.** Malformed CSV error handling.  
+   Class: csv-error-handling  
+   `tools/measure.py:517` catches CSV parsing errors. `tests/test_private.py:560` exercises damaged inputs. The implementation record at `docs/reviews/01-pack/D01-T02-s2.md:205` resolves to `4bfe8784`.
+
+3. **closed.** Candidate-specific checkpoint evidence.  
+   Class: checkpoint-evidence  
+   `docs/reviews/01-pack/D01-T02-s2.md:120` and `docs/reviews/01-pack/D01-T02-s2.md:189` establish the six obligations and checkpoint results. The implementation record at `docs/reviews/01-pack/D01-T02-s2.md:206` resolves to `4bfe8784`. I verified identical TODO and installed-tree Git object IDs across all three specified candidates.
+
+4. **closed.** Truncated Adobe Symbol records.  
+   Class: symbol-field-validation  
+   `tools/measure.py:343` validates complete records through the shared parser consumed at `families/sulfur-symbol/source/build_sulfur.py:89`. The implementation record at `docs/reviews/01-pack/D01-T02-s2.md:262` resolves to `72ef111e`.
+
+5. **closed.** Truncated Webdings Unicode assignments.  
+   Class: dings-point-validation  
+   `tools/measure.py:317` verifies exact public assignments before parsing. `tests/test_private.py:581` exercises mutations in both copies. The implementation record at `docs/reviews/01-pack/D01-T02-s2.md:324` resolves to `3b348763`.
+
+6. **closed.** Shared public inputs and special files.  
+   Class: dings-point-validation  
+   `tools/measure.py:132` rejects linked public inputs, unsafe parents and special objects. `tests/test_private.py:497` and `tests/test_private.py:518` cover these cases. The implementation records at `docs/reviews/01-pack/D01-T02-s2.md:393` and `docs/reviews/01-pack/D01-T02-s2.md:464` resolve to `d1d24555` and `84dc43b3`.
+
+7. **closed.** Malformed override regression short-circuit.  
+   Class: dings-point-validation  
+   `tests/test_private.py:538` supplies complete fixtures and `tests/test_private.py:556` verifies the actual failing input. The implementation record at `docs/reviews/01-pack/D01-T02-s2.md:394` resolves to `d1d24555`.
+
+8. **P1.** Installed Windows references receive an unauthorized link-refusal exception.  
+   Class: installed-reference-link-exemption  
+   Path: The normal licensed WSL measurement workflow reads installed Windows fonts with multiple hard links.  
+   Evidence: ran `python3 -B` against the actual inventory and `regular_input(path, reference=True)`. Of 94 distinct references, 66 had two links and all 66 were accepted. `tools/measure.py:145` explicitly exempts that directory, and `tools/measure.py:152` enables the exemption. `docs/private-metrics.md:11` documents this narrower behaviour. The fixed contract at `todo/01-pack/TODO-02-family-builds.md:94` requires link refusal without granting this exception. The real checkpoint consequently depends on behaviour the accepted contract prohibits. Resolving that conflict requires an explicit contract decision or compliant reference inputs.
+
+LENS adversarial: findings
+LENS integration: findings
+LENS plan-delivery: findings
+LENS record: clean
+HIGHEST: P1
+RECURRING: none
+RECONCILIATION: gaps
