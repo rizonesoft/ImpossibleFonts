@@ -52,7 +52,7 @@ for folder, p in PAGES.items():
 {faces}:root{{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--sky:light-dark(#4fb3e8,#16466b);--on:light-dark(#10223a,#ffffff);--acc:#ff7a1a;--soft:light-dark(#eef5fb,#13243a);--line:light-dark(#d5e3ef,#24384f);--mute:color-mix(in srgb,var(--ink) 65%,var(--bg))}}
 :root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
 *{{box-sizing:border-box;min-width:0}}html{{scroll-padding-top:72px}}
-body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}}
 .band{{padding:clamp(28px,4vw,60px) max(4vw,16px)}}.wrap{{max-width:1240px;margin:0 auto}}
 h1,h2{{font-family:Outfit,Inter,sans-serif;font-weight:700;line-height:1.05;margin:0 0 .35em}}
 h1{{font-size:clamp(40px,7vw,52px)}}h2{{font-size:clamp(28px,4vw,40px)}}
@@ -77,7 +77,7 @@ textarea{{width:100%;resize:vertical}}input[type=range]{{padding:0;accent-color:
 .cell{{background:var(--soft);border-radius:10px;padding:10px 8px 8px;text-align:center;border:1px solid transparent;cursor:pointer;font:inherit;color:inherit}}
 .cell:hover,.cell:focus-visible{{border-color:var(--acc)}}
 .cell .g{{display:block;font-size:46px;line-height:1.25}}
-.cell .k{{display:block;font:600 13px Outfit,Inter,sans-serif}}.cell .n{{display:block;font-size:12px;color:var(--mute);line-height:1.3;height:2.6em;overflow:hidden}}
+.cell .k{{display:block;font:600 13px Outfit,Inter,sans-serif}}.cell .n{{display:block;font-size:12px;color:var(--mute);line-height:1.3;min-height:2.6em;overflow-wrap:anywhere}}
 .pick{{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--soft);border-radius:12px;padding:18px;margin-bottom:18px}}
 .pick .g{{font-size:110px;line-height:1}}.pick dl{{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 12px;margin:0}}.pick dt{{color:var(--mute)}}.pick dd{{margin:0;overflow-wrap:anywhere}}
 .cols{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}}
@@ -86,6 +86,7 @@ pre{{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding
 .note{{color:var(--mute);font-size:14px}}
 footer{{border-top:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
+:focus-visible{{outline:3px solid currentColor;outline-offset:2px}}html{{scroll-padding-block:6rem 1rem}}
 </style></head><body>
 <header class="band hero"><div class="wrap"><div>
 <p class="tag">Impossible OS fonts</p>
@@ -94,6 +95,7 @@ footer{{border-top:1px solid var(--line)}}
 <div class="facts">{counts}</div>
 </div><div class="big" aria-hidden="true">{p['hero']}</div></div></header>
 <nav><div class="scroll"><a href="#type">Type</a><a href="#slots">Every slot</a><a href="#use">Use it</a><a href="#about">About</a></div></nav>
+<main>
 <section class="band" id="type"><div class="wrap">
 <h2>Type and watch the keys turn into symbols</h2>
 <div class="ctl"><label>Font<select id="fam">{tabs}</select></label>
@@ -113,13 +115,14 @@ footer{{border-top:1px solid var(--line)}}
 <div class="cols">
 <article><h3>In documents</h3><p>Pick the font and type, just as with the original: in {html.escape(fams[0][2])}, J shows {example}. On Impossible OS the substitution rule makes documents that ask for the original use this font automatically.</p></article>
 <article><h3>On the web</h3><p>Load the WOFF2 and write each symbol by its code point, which works in every browser:</p>
-<pre>@font-face{{font-family:"{first}";
+<pre tabindex="0">@font-face{{font-family:"{first}";
   src:url({fams[0][1]}.woff2) format("woff2")}}
 .sym{{font-family:"{first}"}}
 
 &lt;span class="sym" aria-hidden="true"&gt;&amp;#xF04A;&lt;/span&gt;</pre></article>
 <article><h3>For accessibility</h3><p>A symbol font's text is still letters underneath, so a screen reader says "J" where {example} appears. Add a text label, or use the Unicode character from the slot list with an ordinary symbol font.</p></article>
 </div></div></section>
+</main>
 <footer class="band" id="about"><div class="wrap">
 <h2>About</h2>
 <p>Version 1.001. Drawings from {sources}, all under the SIL Open Font License 1.1, placed and sized for each slot by Rizonetech / Impossible OS. No Microsoft outlines are used. The slot list comes from Unicode's published Wingdings and Webdings mappings.</p>
@@ -140,13 +143,14 @@ function render(){{
   out.textContent=[...txt.value].map(c=>{{const n=c.codePointAt(0);return n>=0x21&&n<=0xFF?String.fromCharCode(0xF000+n):c}}).join('');
 }}
 function show(r){{
+  for(const b of grid.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',Number(b.dataset.s)===r[0]);
   pick.innerHTML='<div class="g" style="font-family:'+face()+'">'+String.fromCharCode(0xF000+r[0])+'</div><dl><dt>Slot</dt><dd>0x'+hex(r[0],2)+' (key '+esc(keyOf(r[0]))+')</dd><dt>Symbol code point</dt><dd>U+F0'+hex(r[0],2)+'</dd><dt>Unicode</dt><dd>'+(r[1]?'U+'+hex(r[1],4)+' '+esc(r[2]):esc(r[2]))+'</dd><dt>Original</dt><dd>'+esc(FAMS[cur][1])+'</dd></dl>';
 }}
 function list(){{
   const t=q.value.trim().toLowerCase(),rows=DATA[FAMS[cur][2]];
   const m=rows.filter(r=>!t||r[2].includes(t)||('0x'+hex(r[0],2)).toLowerCase()===t||('u+'+hex(r[1],4)).toLowerCase()===t||(t.length===1&&String.fromCharCode(r[0]).toLowerCase()===t)||keyOf(r[0]).toLowerCase()===t);
   grid.innerHTML=m.map(r=>'<button class="cell" data-s="'+r[0]+'"><span class="g" style="font-family:'+face()+'" aria-hidden="true">'+String.fromCharCode(0xF000+r[0])+'</span><span class="k">'+esc(keyOf(r[0]))+' · 0x'+hex(r[0],2)+'</span><span class="n">'+esc(r[2])+'</span></button>').join('')||'<p>No slot matches.</p>';
-  if(m.length)show(m[0]);
+  if(m.length)show(m[0]);else pick.replaceChildren();
 }}
 grid.addEventListener('click',e=>{{const b=e.target.closest('.cell');if(b)show(DATA[FAMS[cur][2]].find(r=>r[0]==b.dataset.s))}});
 fam.addEventListener('change',()=>{{cur=+fam.value;render();list()}});

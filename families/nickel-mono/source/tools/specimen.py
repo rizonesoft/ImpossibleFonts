@@ -197,7 +197,7 @@ page = f"""<!DOCTYPE html>
 :root{{color-scheme:light dark;--bg:{C['bg']};--ink:{C['ink']};--band:{C['band']};--bandink:{C['bandink']};--soft:{C['soft']};--acc:{C['acc']};--line:{C['line']};--term:#0d1017;--tink:#e9edf5;--lh:{F['lh']}}}
 :root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
 *{{box-sizing:border-box;min-width:0}}
-body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
 .mono{{font-family:"{F['name']}",ui-monospace,monospace}}
 .wrap{{max-width:1240px;margin:0 auto;padding:0 20px}}
 header{{background:var(--band);color:var(--bandink);padding:28px 0 30px}}
@@ -235,7 +235,7 @@ ul.imp{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 ul.imp p{{margin:0}}
 .wf div{{display:flex;gap:16px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}}
 .wf span{{flex:none;width:7.5em;font-size:13px;opacity:.7}}
-.wf p{{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.wf p{{margin:0;overflow-wrap:anywhere}}
 .gtools{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px}}
 .grid i{{font-style:normal;display:flex;align-items:center;justify-content:center;height:54px;border:1px solid var(--line);border-radius:6px;font-size:24px;position:relative;background:var(--soft)}}
@@ -246,6 +246,7 @@ pre.code{{background:var(--term);color:var(--tink);padding:14px;border-radius:8p
 footer{{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px}}
 a{{color:var(--acc)}}
 @media(prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
+:focus-visible{{outline:3px solid currentColor;outline-offset:2px}}html{{scroll-padding-block:6rem 1rem}}
 </style></head><body>
 <header><div class="wrap">
 <h1>{html.escape(F['name'])}</h1>
@@ -266,8 +267,8 @@ a{{color:var(--acc)}}
 <div class="controls">{feat_html}</div>
 <textarea id="own" hidden spellcheck="false" aria-label="Your text"></textarea>
 <div class="panes" style="margin-top:12px">
-<div class="pane"><div class="bar"><b>{html.escape(F['base'])}</b><span>base, unmodified</span></div><div class="scr"><pre id="pb" style="font-family:'{F['base']} base',monospace"></pre></div></div>
-<div class="pane"><div class="bar"><b>{html.escape(F['name'])}</b><span>1.001</span></div><div class="scr"><pre id="pn" class="mono"></pre></div></div>
+<div class="pane"><div class="bar"><b>{html.escape(F['base'])}</b><span>base, unmodified</span></div><div class="scr" tabindex="0"><pre id="pb" style="font-family:'{F['base']} base',monospace"></pre></div></div>
+<div class="pane"><div class="bar"><b>{html.escape(F['name'])}</b><span>1.001</span></div><div class="scr" tabindex="0"><pre id="pn" class="mono"></pre></div></div>
 </div>
 <p class="note">Both panes use the font's own line height, as a terminal does. Characters a font lacks show as a dashed box instead of falling back to another font. Feature switches apply to {html.escape(F['name'])} only.</p>
 </div></section>
@@ -300,7 +301,7 @@ a{{color:var(--acc)}}
 <section><div class="wrap">
 <h2>Use it</h2>
 <p>Desktop files, web files, full documentation and the build scripts come in the {html.escape(F['name'])} package. Substitution on Impossible OS and Linux uses fontconfig:</p>
-<pre class="code">{html.escape(SUBST[fam])}</pre>
+<pre class="code" tabindex="0">{html.escape(SUBST[fam])}</pre>
 </div></section>
 </main>
 <footer><div class="wrap">{html.escape(F['name'])} is a Modified Version of {html.escape(F['base'])} under the SIL Open Font License 1.1. {html.escape(LIC[fam])} The {html.escape(F['base'])} panes load the original font, unmodified, for comparison.</div></footer>

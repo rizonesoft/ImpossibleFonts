@@ -58,7 +58,7 @@ better_html = ''.join(
     '<article><h3>%s</h3><p>%s</p><div class="ba"><div><small>STIX Two Math</small><div class="s b">%s</div></div><div><small>Manganese Math</small><div class="s n">%s</div></div></div></article>'
     % (e(t), e(p), x, x) for t, p, x in BETTER)
 form_opts = ''.join('<option value="%d">%s</option>' % (i, e(t)) for i, (t, _) in enumerate(FORMULAS))
-gallery = ''.join('<div class="row"><small>%s</small><div class="out n">%s</div></div>' % (e(t), x) for t, x in FORMULAS)
+gallery = ''.join('<div class="row"><small>%s</small><div class="out n" tabindex="0">%s</div></div>' % (e(t), x) for t, x in FORMULAS)
 
 page = open(sys.argv[0].replace('gen_specimen.py', 'specimen_template.html')).read()
 page = (page.replace('{{BETTER}}', better_html).replace('{{FORMOPTS}}', form_opts)

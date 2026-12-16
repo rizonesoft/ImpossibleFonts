@@ -6,6 +6,7 @@ Every <link href>, <script src>, <img src>, <source src>, <iframe src>, CSS url(
 *.html and *.css under DIR must be a local file that exists. Anything loaded from another host
 (Google Fonts, CDNs, analytics) is an ERROR: pages must work offline and send no requests to
 outside hosts. Plain <a href> links to other sites are allowed (they load nothing by themselves).
+Only the exact self-canonical tag on a published index is exempt from resource checks.
 Exit 1 on errors.
 """
 import sys, os, re, glob
@@ -31,9 +32,19 @@ def candidates(value):
             value = value.partition(",")[2]
 
 
-def references(text):
+def canonical(path):
+    if path == "index.html":
+        return "https://fonts.impossibleos.co/"
+    if re.fullmatch(r"[a-z0-9-]+/index.html", path):
+        return "https://fonts.impossibleos.co/" + path[:-10]
+    return None
+
+
+def references(text, address=None):
     scan = re.sub(r'<(pre|code)\b.*?</\1>', '', text, flags=re.S | re.I)
     for match in ATTR.finditer(scan):
+        if address and match[0] + ">" == f'<link rel="canonical" href="{address}">' and scan.startswith(">", match.end()):
+            continue
         if match.group(2).lower() == "srcset":
             yield from candidates(match.group(3))
         else:
@@ -52,7 +63,7 @@ def check(root):
         pages += 1
         with open(p, encoding='utf-8', errors='replace') as source:
             t = source.read()
-        for part in references(t):
+        for part in references(t, canonical(os.path.relpath(p, root).replace(os.sep, "/"))):
             refs += 1
             pu = urlsplit(part)
             if part.startswith('data:') or part.startswith('#'):

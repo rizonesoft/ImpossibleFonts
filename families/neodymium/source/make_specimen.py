@@ -40,11 +40,11 @@ page = r'''<!DOCTYPE html>
 <link rel="stylesheet" href="f/ui-fonts.css">
 <style>
 __FACES__
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#111315,#eef0f2);--soft:light-dark(#e9ecef,#1f2328);--acc:light-dark(#b4261a,#ff8a7a);--mute:color-mix(in srgb,var(--ink) 62%,var(--bg))}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#111315,#eef0f2);--soft:light-dark(#e9ecef,#1f2328);--acc:light-dark(#b4261a,#ff8a7a);--mute:color-mix(in srgb,var(--ink) 74%,var(--bg))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif}
 .band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{font-family:"Hanken Grotesk",sans-serif;font-weight:600;line-height:1.05;margin:0 0 .4em}
@@ -80,7 +80,7 @@ textarea{width:100%;min-height:96px}
 .menu span{padding:0 14px}
 .frow{display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--soft);padding:6px 0}
 .frow .lab{width:3em;flex:none}.frow span:last-child{font-size:clamp(26px,4vw,40px);letter-spacing:.05em;overflow-wrap:anywhere}
-.wrow,.size{margin:0;padding:10px 0;border-top:1px solid var(--soft);line-height:1.3;overflow:hidden;white-space:nowrap}
+.wrow,.size{margin:0;padding:10px 0;border-top:1px solid var(--soft);line-height:1.3;overflow-wrap:anywhere}
 .wrow span,.size span{font:13px "Hanken Grotesk",sans-serif;color:var(--mute);display:inline-block;width:6.5em}
 .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .tabs button{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer}
@@ -95,6 +95,7 @@ code{overflow-wrap:anywhere}
 pre,.scroll{overflow-x:auto}
 footer{font-size:14px;color:var(--mute)}
 @media(max-width:700px){.hero,.cmp,.pair{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}html{scroll-padding-block:6rem 1rem}
 </style></head><body>
 <header class="band"><div class="wrap hero">
 <div><h1>Neodymium</h1><p class="lede">The Impossible OS sans for Chinese, Japanese and Korean. Adobe and Google's Pan-CJK design with all five regional forms, renamed for Impossible OS, plus new UI faces with tighter line spacing for menus, lists and dialogs.</p>
@@ -103,6 +104,7 @@ footer{font-size:14px;color:var(--mute)}
 <p class="big" lang="ja" aria-label="Neodymium sample">永あ<small>한글 字体 Aa</small></p>
 </div></header>
 <nav class="scroll" aria-label="Sections"><a href="#compare">Compare</a><a href="#improved">What improved</a><a href="#styles">Styles</a><a href="#sizes">Sizes</a><a href="#glyphs">Characters</a><a href="#notes">Compatibility and rough edges</a></nav>
+<main>
 <section class="band alt" id="compare"><div class="wrap">
 <h2>The base and Neodymium, side by side</h2>
 <p class="note">Pick a region and weight. The outlines are the same as the base; what changes is the name and, in the UI faces, the line spacing. Characters that aren't used elsewhere on this page aren't in the page's fonts and show in your system font.</p>
@@ -150,6 +152,7 @@ __FORMS__
 <li>About 58 MB for the three static collections; install only Regular and Bold if space matters.</li>
 </ul>
 </div></section>
+</main>
 <footer class="band"><div class="wrap">Neodymium 1.000 · Impossible OS fonts · folder <code>neodymium/</code>, download <code>Neodymium-1.000.zip</code> · © 2014-2021 Adobe, modifications © 2026 Rizonetech / Impossible OS · SIL Open Font License 1.1 · web fonts on this page are subsets · UI type Hanken Grotesk (OFL).</div></footer>
 <script>
 {

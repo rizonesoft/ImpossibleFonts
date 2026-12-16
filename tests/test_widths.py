@@ -260,7 +260,7 @@ class PublicLayout(unittest.TestCase):
                 home = root / "families" / slug
                 staged = root / "build/rebuild" / slug
                 shutil.copytree(ROOT / "families" / slug / "fonts", home / "fonts")
-                shutil.copytree(ROOT / "tools", root / "tools")
+                shutil.copytree(ROOT / "tools", root / "tools", ignore=shutil.ignore_patterns("node_modules"))
                 shutil.copytree(ROOT / "pack", root / "pack")
                 shutil.copytree(home, staged)
                 rebuild.compare_family(home, staged, slug)
@@ -449,7 +449,7 @@ class Claims(unittest.TestCase):
         registry = (ROOT / "substitution/impossible-os-font-substitutes.reg").read_text()
         import html
         for name, text in (("conf", conf), ("reg", registry)):
-            self.assertEqual(html.unescape(index.split(f'<pre id="{name}">')[1].split("</pre>")[0]), text)
+            self.assertEqual(html.unescape(index.split(f'<pre id="{name}" tabindex="0">')[1].split("</pre>")[0]), text)
         self.assertEqual(registry, (ROOT / "system/impossible-os-font-substitutes.reg").read_text())
         count = 0
         import rebuild

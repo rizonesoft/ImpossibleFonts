@@ -63,7 +63,45 @@ class Publication(unittest.TestCase):
             index = steps.index(command)
             actions = [s.get("uses", "").split("@")[0] or s.get("run") for s in steps]
             self.assertLess(actions.index("actions/checkout"), index)
-            self.assertLess(index, actions.index(step))
+            install = {"run": "npm ci --prefix tools/site --ignore-scripts --no-audit --no-fund"}
+            audit = {"run": "node tools/site/audit.mjs site"}
+            self.assertLess(actions.index("actions/setup-node"), steps.index(install))
+            self.assertLess(steps.index(install), steps.index(audit))
+            self.assertLess(index, steps.index(audit))
+            self.assertLess(steps.index(audit), actions.index(step))
+
+    def test_metadata_and_roadmap(self):
+        import html5lib
+        base = "https://fonts.impossibleos.co/"
+        self.assertTrue((ROOT / "site/assets/social-preview.png").is_file())
+        for slug in [""] + [f["slug"] for f in FAMILIES]:
+            text = (ROOT / "site" / slug / "index.html").read_text()
+            head = html5lib.parse(text, namespaceHTMLElements=False).find("head")
+            with self.subTest(slug=slug):
+                self.assertEqual(len(head.findall("title")), 1)
+                self.assertTrue(head.findtext("title").strip())
+                desc = head.findall("meta[@name='description']")
+                self.assertEqual(len(desc), 1)
+                self.assertTrue(desc[0].get("content", "").strip())
+                self.assertEqual([e.get("href") for e in head.findall("link[@rel='canonical']")],
+                                 [base + (slug + "/" if slug else "")])
+                self.assertEqual([e.get("content") for e in head.findall("meta[@property='og:image']")],
+                                 [base + "assets/social-preview.png"])
+        index = (ROOT / "site/index.html").read_text()
+        self.assertNotRegex(index.lower(), 'open points|#open|id="open"|waiting on a decision')
+        self.assertIn('href="https://github.com/rizonesoft/ImpossibleFonts/blob/main/todo/implementation-plan.md"', index)
+
+    def test_offline_canonical_only(self):
+        import runpy
+        checker = runpy.run_path(str(ROOT / CHECKER))
+        tool = runpy.run_path(str(ROOT / "tools/site.py"))
+        page = ROOT / "site/argon/index.html"
+        tag = '<link rel="canonical" href="https://fonts.impossibleos.co/argon/">'
+        tool["check_links"](page, tag.encode(), {page}, checker)
+        for bad in (tag.replace("canonical", "stylesheet canonical"), tag.replace("argon", "cerium"),
+                    tag.replace("link", "link rel='preload'"), tag.replace("link", "img").replace("href", "src")):
+            with self.assertRaises(ValueError):
+                tool["check_links"](page, bad.encode(), {page}, checker)
 
     def test_code_example_is_not_a_resource(self):
         spec = importlib.util.spec_from_file_location("publish_site", ROOT / "tools/site.py")

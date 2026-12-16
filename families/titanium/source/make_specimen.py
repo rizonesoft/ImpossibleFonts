@@ -27,7 +27,7 @@ C = {
    sample='Hamburgefonstiv — The quick brown fox jumps over the lazy dog. 0123456789',
  ),
  'ge': dict(name='Germanium', base='Gelasio', repl='Georgia', title='Germanium type specimen',
-   bg='#1c1e21', bgd='#1c1e21', ink='#efece6', inkd='#efece6', soft='#2a2d31', softd='#2a2d31', acc='#6fd3c4', accd='#6fd3c4',
+   bg='#fbfcfd', bgd='#1c1e21', ink='#1d2527', inkd='#efece6', soft='#e3efec', softd='#2a2d31', acc='#00695d', accd='#6fd3c4',
    faces=[], vf=True,
    lede='A serif for reading on screen: articles, web pages and e-books. Four static styles match 445 of 453 shared advances with Georgia. Built on Gelasio, with real small caps and the characters Gelasio lacked.',
    facts=[('0','advance widths changed, at 400, 500, 600 and 700'),('0','shaping differences in 458 test lines'),('312','new small caps per style, varying with weight'),('927','characters: Latin and Vietnamese')],
@@ -92,11 +92,11 @@ page = f'''<!DOCTYPE html>
 <link rel="stylesheet" href="f/ui-fonts.css">
 <style>
 {faces_css}
-:root{{color-scheme:{'dark' if fam=='ge' else 'light dark'};--bg:light-dark({C['bg']},{C['bgd']});--ink:light-dark({C['ink']},{C['inkd']});--soft:light-dark({C['soft']},{C['softd']});--acc:light-dark({C['acc']},{C['accd']});--mute:color-mix(in srgb,var(--ink) 62%,var(--bg))}}
+:root{{color-scheme:{'dark' if fam=='ge' else 'light dark'};--bg:light-dark({C['bg']},{C['bgd']});--ink:light-dark({C['ink']},{C['inkd']});--soft:light-dark({C['soft']},{C['softd']});--acc:light-dark({C['acc']},{C['accd']});--mute:color-mix(in srgb,var(--ink) 74%,var(--bg))}}
 :root[data-theme=light]{{color-scheme:{'dark' if fam=='ge' else 'light'}}}:root[data-theme=dark]{{color-scheme:dark}}
 *{{box-sizing:border-box;min-width:0}}
 html{{scroll-padding-top:72px}}
-body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif}}
 .band{{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}}
 .wrap{{max-width:1240px;margin:0 auto}}
 h1,h2,h3{{font-family:"{N}",serif;font-weight:400;line-height:1.05;margin:0 0 .4em}}
@@ -133,7 +133,7 @@ textarea{{width:100%;min-height:72px;font-family:"{N}",serif}}
 .smp{{font-size:26px;line-height:1.3;margin:4px 0 0;overflow-wrap:anywhere}}
 .pair>div:last-child .lab{{color:var(--acc)}}
 .wrow,.size{{font-family:"{N}",serif;margin:0;padding:10px 0;border-top:1px solid var(--soft);font-size:28px;line-height:1.25;overflow-wrap:anywhere}}
-.size{{white-space:nowrap;overflow:hidden;text-overflow:clip}}
+.size{{overflow-wrap:anywhere}}
 .tabs{{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}}
 .tabs button{{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer}}
 .tabs button[aria-pressed=true]{{background:var(--acc);border-color:var(--acc);color:var(--bg)}}
@@ -147,6 +147,7 @@ code{{overflow-wrap:anywhere}}
 pre,.scroll{{overflow-x:auto}}
 footer{{font-size:14px;color:var(--mute)}}
 @media(max-width:700px){{.hero,.cmp,.pair{{grid-template-columns:minmax(0,1fr)}}.hero{{min-height:0}}}}
+:focus-visible{{outline:3px solid currentColor;outline-offset:2px}}html{{scroll-padding-block:6rem 1rem}}
 </style></head><body>
 <header class="band"><div class="wrap hero">
 <div><h1>{N}</h1><p class="lede">{esc(C['lede'])}</p>
@@ -154,6 +155,7 @@ footer{{font-size:14px;color:var(--mute)}}
 <p class="big" aria-label="{N} sample">Aa<span class="sc">Rr</span><small>Small capitals 1984</small></p>
 </div></header>
 <nav class="scroll" aria-label="Sections"><a href="#compare">Compare</a><a href="#improved">What improved</a><a href="#styles">Styles</a><a href="#sizes">Sizes</a><a href="#glyphs">Characters</a><a href="#notes">Compatibility and rough edges</a></nav>
+<main>
 <section class="band alt" id="compare"><div class="wrap">
 <h2>{B} and {N}, side by side</h2>
 <p class="note">Type anything and switch features on. Both lines use the same settings; the widths underneath show that plain text stays the same length.</p>
@@ -178,6 +180,7 @@ footer{{font-size:14px;color:var(--mute)}}
 <h3>Rough edges</h3><ul class="rough">{rough_html}</ul>
 <footer><p>Fonts, docs and build scripts are in the impossible-fonts/{'titanium' if fam=='ti' else 'germanium'} folder. {N} is based on {B}, licensed under the SIL Open Font License 1.1. Modifications © 2026 Rizonetech / Impossible OS.</p></footer>
 </div></section>
+</main>
 <script>
 {{
 const CPS={json.dumps(cps)}, LOW={json.dumps(lower)}, VF={'true' if C['vf'] else 'false'};

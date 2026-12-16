@@ -85,7 +85,7 @@ def main(slug, d):
     cm = TTFont(glob.glob(f'{d}/fonts/ttf/*.ttf')[0]).getBestCmap()
     chars = '<wbr>'.join((html.escape(chr(c)) if c != 0xFFFD else "&#xFFFD;") for c in sorted(cm) if c > 0x20 and not 0x7f <= c < 0xa0 and c != 0xad
                     and not 0x300 <= c < 0x370)
-    rows = '\n'.join(f"<div class=row><span class=lab>{html.escape(n)}</span><span class=s style=\"font-family:'{k}'\" contenteditable>{html.escape(cfg['sample'])}</span></div>" for k, n, *_ in styles)
+    rows = '\n'.join(f"<div class=row><span class=lab>{html.escape(n)}</span><span class=s style=\"font-family:'{k}'\" role=textbox aria-label=\"Edit {html.escape(n)} sample\" contenteditable>{html.escape(cfg['sample'])}</span></div>" for k, n, *_ in styles)
     sizes = '\n'.join(f"<div class=sz><span class=lab>{px}px</span><span style=\"font-family:'{main_key}';font-size:{px}px\">The quick brown fox jumps over the lazy dog 0123456789</span></div>" for px in (9, 10, 11, 12, 13, 14, 16, 20, 28, 40, 64))
     imp = '\n'.join(f'<li>{html.escape(x)}</li>' for x in info['improve'])
     basecmp = ''.join(f"<div class=row><span class=lab>{lab}</span><span class=s style=\"font-family:'{k}';{'font-weight:560' if (slug == 'francium' and k == 'Base0') else ''}\">{html.escape(cfg['cmp_text'][1])}<br>{html.escape(cfg['cmp_text'][2])}</span></div>"
@@ -100,17 +100,18 @@ def main(slug, d):
 :root{{color-scheme:light dark;--ink:light-dark(#18181b,#ececef);--mute:light-dark(#5f5f67,#a1a1aa);--line:light-dark(#e4e4e7,#33333a);--bg:light-dark(#fff,#141416)}}
 :root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
 *{{box-sizing:border-box;min-width:0}}
-body{{overflow-x:clip;margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}}
 main{{max-width:1100px;margin:0 auto;padding:32px 20px 80px}}
 h1{{font-family:'{main_key}';font-size:72px;line-height:1.05;margin:0 0 8px;font-weight:normal}}
 h2{{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:48px 0 12px;border-top:1px solid var(--line);padding-top:16px}}
 .lead{{font-size:17px;max-width:760px}} .meta{{color:var(--mute)}}
 .row{{display:flex;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}}
-.lab{{flex:0 0 220px;color:var(--mute);font-size:13px}} .s{{font-size:34px;line-height:1.2;outline:none;overflow-wrap:anywhere}}
-.sz{{display:flex;gap:16px;align-items:baseline;padding:4px 0;white-space:nowrap;overflow:hidden}} .sz .lab{{flex:0 0 60px}}
+.lab{{flex:0 0 220px;color:var(--mute);font-size:13px}} .s{{font-size:34px;line-height:1.2;overflow-wrap:anywhere}}
+.sz{{display:flex;gap:16px;align-items:baseline;padding:4px 0;overflow-wrap:anywhere}} .sz .lab{{flex:0 0 60px}}
 .glyphs{{font-family:'{main_key}';font-size:30px;line-height:1.5;letter-spacing:.12em}}
 li{{margin:6px 0}} code{{font-size:13px}}
 @media (max-width:640px){{.row{{flex-direction:column;gap:2px}} .lab{{flex:none}} h1{{font-size:48px}}}}
+:focus-visible{{outline:3px solid currentColor;outline-offset:2px}}html{{scroll-padding-block:6rem 1rem}}
 </style></head><body><main>
 <h1>{html.escape(fam)}</h1>
 <p class=lead>{html.escape(info['intro'])}</p>

@@ -30,7 +30,14 @@ jobs:
           python3 -m pip install --user uv==0.11.31
       - run: python3 -m pip install --quiet -r tools/requirements.txt
       - run: python3 -m playwright install --only-shell chromium
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - run: npm ci --prefix tools/site --ignore-scripts --no-audit --no-fund
       - run: python3 tools/site.py check
+      - run: node --test tools/site/audit.test.mjs
+      - run: node tools/site/audit.mjs site
       - run: python3 tools/pack.py check
       - run: python3 -m unittest discover -s tests
       - run: $HOME/.local/bin/uv run --no-project --python 3.13 --with-requirements tools/requirements-build.txt python tests/rebuild_sans.py

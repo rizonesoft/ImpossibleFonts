@@ -8,11 +8,11 @@
 @font-face{font-family:"Neon Outline";src:url(f/Neon-Outline.woff2) format("woff2")}
 @font-face{font-family:"Base Emoji";src:url(f/Base-COLRv1.woff2) format("woff2")}
 @font-face{font-family:"Base No Colour";src:url(f/Base-NoColour.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#111315,#eef0f2);--soft:light-dark(#e9ecef,#1f2328);--acc:light-dark(#c2185b,#ff7ab0);--mute:color-mix(in srgb,var(--ink) 62%,var(--bg))}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#111315,#eef0f2);--soft:light-dark(#e9ecef,#1f2328);--acc:light-dark(#c2185b,#ff7ab0);--mute:color-mix(in srgb,var(--ink) 74%,var(--bg))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif}
 .band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{font-family:"Hanken Grotesk",sans-serif;font-weight:600;line-height:1.05;margin:0 0 .4em}
@@ -42,7 +42,7 @@ textarea{width:100%;min-height:72px;background:var(--bg);color:var(--ink);border
 .note{max-width:68ch;margin:0 0 12px;color:var(--mute)}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .smp{font-size:40px;line-height:1.3;margin:4px 0 0;overflow-wrap:anywhere}
-.size{margin:0;padding:10px 0;border-top:1px solid var(--soft);line-height:1.25;white-space:nowrap;overflow:hidden;font-family:"Neon"}
+.size{margin:0;padding:10px 0;border-top:1px solid var(--soft);line-height:1.25;overflow-wrap:anywhere;font-family:"Neon"}
 .size span{font:13px "Hanken Grotesk",sans-serif;color:var(--mute);display:inline-block;width:4.5em}
 .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .tabs button{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer}
@@ -57,8 +57,12 @@ code{overflow-wrap:anywhere}
 pre,.scroll{overflow-x:auto}
 footer{font-size:14px;color:var(--mute)}
 @media(max-width:700px){.hero,.cmp,.pair{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}}
-</style></head><body>
-<div style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a></div>
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}html{scroll-padding-block:6rem 1rem}
+</style><meta name="description" content="Explore the Neon type specimen for Impossible OS. See the lettering and try Neon in your browser.">
+<link rel="canonical" href="https://fonts.impossibleos.co/neon/">
+<meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">
+</head><body>
+<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a></div>
 <header class="band"><div class="wrap hero">
 <div><h1>Neon</h1><p class="lede">The Impossible OS colour emoji font. Google's emoji artwork in COLRv1 vector colour, with a black-and-white outline inside every emoji that has one, so apps that can't draw colour still show a picture instead of a blank.</p>
 <p class="lede" style="color:var(--mute);font-size:15px">Stand-in for Segoe UI Emoji · base Noto Color Emoji 2.057 and Noto Emoji · SIL Open Font License 1.1 · version 1.000</p>
@@ -66,6 +70,7 @@ footer{font-size:14px;color:var(--mute)}
 <p class="big" aria-label="Neon sample">😀🌍🎉<small>☺︎ ❤︎ ✈︎ ☎︎</small></p>
 </div></header>
 <nav class="scroll" aria-label="Sections"><a href="#compare">Compare</a><a href="#improved">What improved</a><a href="#styles">Presentation</a><a href="#sizes">Sizes</a><a href="#glyphs">Characters</a><a href="#notes">Compatibility and rough edges</a></nav>
+<main>
 <section class="band alt" id="compare"><div class="wrap">
 <h2>The base and Neon, side by side</h2>
 <p class="note">Type or paste any emoji. The top pair is what a browser with colour support draws: the same artwork. The bottom pair is what an app without COLRv1 support gets: nothing from the base, outlines from Neon.</p>
@@ -116,6 +121,7 @@ footer{font-size:14px;color:var(--mute)}
 <li>Other fonts named Neon exist: a display typeface by Superfried, GitHub's Monaspace Neon and Google's Tilt Neon.</li>
 </ul>
 </div></section>
+</main>
 <footer class="band"><div class="wrap">Neon 1.000 · Impossible OS fonts · folder <code>neon/</code>, download <code>Neon-1.000.zip</code> · artwork © 2013 Google LLC, modifications © 2026 Rizonetech / Impossible OS · SIL Open Font License 1.1 · UI type Hanken Grotesk (OFL).</div></footer>
 <script>
 {

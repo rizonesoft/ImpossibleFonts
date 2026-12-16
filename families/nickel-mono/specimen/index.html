@@ -10,7 +10,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f4f5f3,#121514);--ink:light-dark(#151a18,#e6ebe8);--band:light-dark(#4b5752,#2b3430);--bandink:#f3f6f4;--soft:light-dark(#ffffff,#1a201d);--acc:light-dark(#0f7d63,#4fd1ad);--line:light-dark(#c8cfcb,#2f3a35);--term:#0d1017;--tink:#e9edf5;--lh:normal}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .mono{font-family:"Nickel Mono",ui-monospace,monospace}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 header{background:var(--band);color:var(--bandink);padding:28px 0 30px}
@@ -48,7 +48,7 @@ ul.imp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:rep
 ul.imp p{margin:0}
 .wf div{display:flex;gap:16px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
 .wf span{flex:none;width:7.5em;font-size:13px;opacity:.7}
-.wf p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wf p{margin:0;overflow-wrap:anywhere}
 .gtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px}
 .grid i{font-style:normal;display:flex;align-items:center;justify-content:center;height:54px;border:1px solid var(--line);border-radius:6px;font-size:24px;position:relative;background:var(--soft)}
@@ -59,6 +59,7 @@ pre.code{background:var(--term);color:var(--tink);padding:14px;border-radius:8px
 footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px}
 a{color:var(--acc)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}html{scroll-padding-block:6rem 1rem}
 </style></head><body>
 <header><div class="wrap">
 <h1>Nickel Mono</h1>
@@ -79,8 +80,8 @@ a{color:var(--acc)}
 <div class="controls"><label class="chk"><input type="checkbox" data-f="ss02"> Plain zero (ss02)</label><label class="chk"><input type="checkbox" data-f="ss01"> Raised * ~ ^ (ss01)</label><label class="chk"><input type="checkbox" data-f="ss03"> Slanted quotes (ss03)</label></div>
 <textarea id="own" hidden spellcheck="false" aria-label="Your text"></textarea>
 <div class="panes" style="margin-top:12px">
-<div class="pane"><div class="bar"><b>Inconsolata</b><span>base, unmodified</span></div><div class="scr"><pre id="pb" style="font-family:'Inconsolata base',monospace"></pre></div></div>
-<div class="pane"><div class="bar"><b>Nickel Mono</b><span>1.001</span></div><div class="scr"><pre id="pn" class="mono"></pre></div></div>
+<div class="pane"><div class="bar"><b>Inconsolata</b><span>base, unmodified</span></div><div class="scr" tabindex="0"><pre id="pb" style="font-family:'Inconsolata base',monospace"></pre></div></div>
+<div class="pane"><div class="bar"><b>Nickel Mono</b><span>1.001</span></div><div class="scr" tabindex="0"><pre id="pn" class="mono"></pre></div></div>
 </div>
 <p class="note">Both panes use the font's own line height, as a terminal does. Characters a font lacks show as a dashed box instead of falling back to another font. Feature switches apply to Nickel Mono only.</p>
 </div></section>
@@ -113,7 +114,7 @@ a{color:var(--acc)}
 <section><div class="wrap">
 <h2>Use it</h2>
 <p>Desktop files, web files, full documentation and the build scripts come in the Nickel Mono package. Substitution on Impossible OS and Linux uses fontconfig:</p>
-<pre class="code">&lt;alias binding=&quot;same&quot;&gt;
+<pre class="code" tabindex="0">&lt;alias binding=&quot;same&quot;&gt;
   &lt;family&gt;Consolas&lt;/family&gt;
   &lt;accept&gt;&lt;family&gt;Nickel Mono&lt;/family&gt;&lt;/accept&gt;
 &lt;/alias&gt;</pre>

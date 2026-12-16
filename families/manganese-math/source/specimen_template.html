@@ -10,7 +10,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
 .band{padding:clamp(28px,4vw,60px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .n,.n math{font-family:"Manganese Math",serif}.b,.b math{font-family:"STIX Two Math",serif}.mf{font-family:"Manganese Math",serif}
@@ -52,7 +52,7 @@ article p{margin:0 0 14px;color:var(--mute);font-size:15px}
 :root[data-theme=dark] .over .n{mix-blend-mode:screen}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .over .n{mix-blend-mode:screen}}
 .styles .row .out{font-size:clamp(22px,3vw,32px)}
-.sizes .out{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.sizes .out{overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px;margin:10px 0 26px}
 .grid span{font-family:"Manganese Math",sans-serif;font-size:26px;text-align:center;padding:8px 0;border-radius:6px;background:var(--soft);line-height:1.2}
 .grid span.new{background:var(--acc);color:#10223a}
@@ -66,6 +66,7 @@ table.c{border-collapse:collapse;width:100%;font-size:15px}table.c th,table.c td
 .big math{font-size:.75em}
 #formulas .out{font-size:28px}#formulas .out math[display=block]{text-align:left}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}html{scroll-padding-block:6rem 1rem}
 </style></head><body>
 <header class="band hero"><div class="wrap">
 <div><p class="tag">Impossible OS math font · stands in for Cambria Math</p>
@@ -74,6 +75,7 @@ table.c{border-collapse:collapse;width:100%;font-size:15px}table.c th,table.c td
 <div class="big n" aria-hidden="true"><math><msup><mi>e</mi><mrow><mi>i</mi><mi>&#x3C0;</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math></div>
 </div></header>
 <nav><div class="scroll"><a href="#try">Try it</a><a href="#better">What's better</a><a href="#cambria">Cambria Math</a><a href="#formulas">Formulas</a><a href="#chars">Characters</a></div></nav>
+<main>
 
 <section class="band" id="try"><div class="wrap">
 <h2>STIX Two Math and Manganese Math, side by side</h2>
@@ -82,10 +84,10 @@ table.c{border-collapse:collapse;width:100%;font-size:15px}table.c th,table.c td
 <label style="flex:1 1 280px">Or type symbols<input id="txt" value="∀ε&gt;0 ∃δ: |x−a|&lt;δ ⇒ |f(x)−f(a)|&lt;ε · H₂O · Xₐ"></label>
 <label>Size <span id="szv">28 px</span><input id="sz" type="range" min="14" max="72" value="28"></label>
 </div>
-<div class="row"><small>STIX Two Math</small><div class="out b" id="ob"></div></div>
-<div class="row"><small>Manganese Math</small><div class="out n" id="on"></div></div>
-<div class="row"><small>STIX Two Math</small><div class="out b" id="tb"></div></div>
-<div class="row"><small>Manganese Math</small><div class="out n" id="tn"></div></div>
+<div class="row"><small>STIX Two Math</small><div class="out b" tabindex="0" id="ob"></div></div>
+<div class="row"><small>Manganese Math</small><div class="out n" tabindex="0" id="on"></div></div>
+<div class="row"><small>STIX Two Math</small><div class="out b" tabindex="0" id="tb"></div></div>
+<div class="row"><small>Manganese Math</small><div class="out n" tabindex="0" id="tn"></div></div>
 <p class="note">Equations are MathML, drawn by your browser with each font's own math table. Characters a font lacks show in your browser's fallback font.</p>
 </div></section>
 
@@ -123,6 +125,7 @@ table.c{border-collapse:collapse;width:100%;font-size:15px}table.c th,table.c td
 <div id="cs"></div>
 </div></section>
 
+</main>
 <footer class="band"><div class="wrap">
 <h3>Licence and files</h3>
 <p>Manganese Math is a Modified Version of STIX Two Math under the SIL Open Font License 1.1: free to use, embed, share and change. The STIX copyright is kept in the font and in OFL.txt. "STIX" and the reserved name "TM Math" are not used in its names.</p>

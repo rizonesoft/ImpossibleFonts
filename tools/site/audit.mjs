@@ -1,0 +1,181 @@
+import assert from 'node:assert/strict';
+import { lstatSync, readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { chromium } from 'playwright-core';
+import { exercise } from './controls.mjs';
+
+const read = name => JSON.parse(readFileSync(new URL('../../pack/' + name, import.meta.url)));
+const slugs = Object.keys(read('site.json'));
+const catalogue = read('families.json').families.map(f => f.slug);
+assert.equal(slugs.length, 35);
+assert.deepEqual([...slugs].sort(), [...catalogue].sort());
+assert(slugs.every(s => /^[a-z0-9-]+$/.test(s)));
+const file = slug => (slug ? slug + '/' : '') + 'index.html';
+const origin = 'https://fonts.invalid';
+const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+
+export function inventory(path) {
+  assert(path && !path.split('/').includes('..'), 'expected a site directory without parent traversal');
+  const root = resolve(path);
+  let current = '/';
+  for (const segment of root.split('/').filter(Boolean)) {
+    current = join(current, segment);
+    assert(lstatSync(current).isDirectory(), 'unsafe directory ' + current);
+  }
+  const files = new Map();
+  function visit(dir) {
+    for (const name of readdirSync(join(root, dir))) {
+      const relative = join(dir, name), local = join(root, relative), stat = lstatSync(local);
+      if (stat.isDirectory()) visit(relative);
+      else {
+        assert(stat.isFile(), 'unsafe entry ' + relative);
+        files.set(relative, local);
+      }
+    }
+  }
+  visit('');
+  assert.deepEqual([...files.keys()].filter(p => /\.html?$/i.test(p)).sort(),
+    ['', ...catalogue].map(file).sort(), 'missing or extra HTML page');
+  assert(files.has('assets/social-preview.png'), 'missing social image');
+  return files;
+}
+
+// Run in Chromium with fonts loaded. Check actual clipping even inside a page that fits.
+function inspect(address) {
+  const faults = [];
+  const identify = el => el.id ? '#' + el.id : el.outerHTML.split('>')[0].slice(0, 120) + '>';
+  const report = (rule, el, detail) => faults.push([rule, identify(el), detail]);
+  const html = document.documentElement;
+  if (html.scrollWidth !== innerWidth) report('page-width', html, html.scrollWidth);
+  for (const [selector, attr, expected] of [
+    ['title', 'textContent'], ['meta[name="description"]', 'content'],
+    ['link[rel~="canonical"]', 'href', address],
+    ['meta[property="og:image"]', 'content', 'https://fonts.impossibleos.co/assets/social-preview.png'],
+  ]) {
+    const items = document.head.querySelectorAll(selector), value = items[0]?.[attr]?.trim();
+    if (items.length !== 1 || !value || (expected && value !== expected))
+      faults.push(['metadata', selector, expected || 'one nonempty value']);
+  }
+  for (const a of document.querySelectorAll('a[href^="#"]')) {
+    if (!document.getElementById(decodeURIComponent(a.hash.slice(1)))) report('fragment', a, a.hash);
+  }
+  for (const el of document.querySelectorAll('a[href],input,select,textarea,button,[contenteditable]')) {
+    if (el.getClientRects().length && !el.disabled && el.tabIndex < 0 &&
+        (!el.isContentEditable || el.hasAttribute('tabindex'))) report('tab-order', el, 'removed from keyboard navigation');
+  }
+  for (const el of document.querySelectorAll('body *')) {
+    if (!el.clientWidth || !el.clientHeight || el.matches('input, textarea, select')) continue;
+    const css = getComputedStyle(el);
+    if ((['hidden','clip'].includes(css.overflowX) && el.scrollWidth > el.clientWidth + 1) ||
+        (['hidden','clip'].includes(css.overflowY) && el.scrollHeight > el.clientHeight + 1))
+      report('clipping', el, [el.scrollWidth, el.clientWidth, el.scrollHeight, el.clientHeight]);
+  }
+  const [r,g,b] = getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number);
+  if ((r+g+b < 384) !== matchMedia('(prefers-color-scheme: dark)').matches)
+    report('theme', document.body, [r,g,b]);
+  const faces = [...document.fonts];
+  if (!faces.some(face => face.status === 'loaded')) faults.push(['font', 'body', 'no loaded font']);
+  for (const face of faces) if (face.status === 'error') faults.push(['font', face.family, 'failed']);
+  return faults;
+}
+
+async function scan(page, address, report) {
+  await page.evaluate(async () => { await document.fonts.ready; });
+  for (const fault of await page.evaluate(inspect, address)) report(...fault);
+  const failures = await page.evaluate(async () => {
+    const result = await axe.run({ runOnly: {type: 'tag', values: [
+      'wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'
+    ]}});
+    return result.violations.flatMap(v => v.nodes.map(n => [v.id, n.target.join(' '), n.failureSummary]));
+  });
+  for (const fault of failures) report(...fault);
+}
+
+export async function check(browser, files, slug, width, colorScheme, report) {
+  const context = await browser.newContext({viewport:{width,height:850}, colorScheme,
+    offline:true, serviceWorkers:'block', acceptDownloads:false});
+  try {
+    context.setDefaultTimeout(5000);
+    await context.routeWebSocket('**/*', socket => {
+      report('network', 'WebSocket', 'blocked');
+      socket.close();
+    });
+    await context.route('**/*', async route => {
+      const url = new URL(route.request().url());
+      const path = files.get(decodeURIComponent(url.pathname.slice(1)));
+      if (url.origin !== origin || !path || route.request().method() !== 'GET') {
+        report('network', url.pathname, 'blocked');
+        return route.abort();
+      }
+      await route.fulfill({path, headers:{
+        'Content-Security-Policy': "default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline' 'unsafe-eval'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'",
+        'X-DNS-Prefetch-Control':'off',
+      }});
+    });
+    const page = await context.newPage();
+    page.on('pageerror', e => report('script', 'page', e.message));
+    page.on('console', msg => { if (msg.type() === 'error') report('console', 'page', msg.text()); });
+    await page.goto(origin + '/' + file(slug));
+    await page.addScriptTag({content:axe});
+    const audit = () => scan(page, 'https://fonts.impossibleos.co/' + (slug ? slug + '/' : ''), report);
+    await audit();
+    await exercise(page, slug, audit);
+  } finally {
+    await context.close();
+  }
+}
+
+export function verify(results) {
+  const remaining = new Set();
+  for (const slug of ['', ...catalogue]) {
+    for (const variant of ['360 light','360 dark','1280 light','1280 dark'])
+      remaining.add(file(slug) + ' ' + variant);
+  }
+  for (const key of results) assert(remaining.delete(key), 'duplicate or unexpected result ' + key);
+  assert.equal(remaining.size, 0, 'missing result ' + [...remaining][0]);
+}
+
+export async function audit(path, run = check, timeout = 90000) {
+  const files = inventory(path), results = [];
+  let failures = 0, interrupted = false, browser;
+  const stop = () => { interrupted = true; void browser?.close(); };
+  const signals = ['SIGINT','SIGTERM','SIGHUP'];
+  for (const signal of signals) process.on(signal, stop);
+  try {
+    browser = await chromium.launch({handleSIGINT:false, handleSIGTERM:false, handleSIGHUP:false});
+    for (const slug of ['', ...slugs]) for (const width of [360,1280]) for (const theme of ['light','dark']) {
+      const key = [file(slug),width,theme].join(' ');
+      const report = (rule, target, detail) => {
+        failures++;
+        console.error(JSON.stringify([key,rule,target,String(detail).slice(0,600)]));
+      };
+      let timer;
+      try {
+        assert(!interrupted, 'interrupted');
+        await Promise.race([run(browser, files, slug, width, theme, report),
+          new Promise((_, reject) => { timer = setTimeout(() => reject(Error('timeout')), timeout); })]);
+        assert(!interrupted && browser.isConnected(), 'interrupted or browser closed');
+        results.push(key);
+        console.log(key);
+      } catch (error) {
+        report('audit', 'page', error.message);
+        throw error;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    verify(results);
+    assert.equal(failures, 0, failures + ' accessibility failures');
+    console.log(results.length + ' combinations passed');
+  } finally {
+    await browser?.close();
+    for (const signal of signals) process.off(signal, stop);
+  }
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  assert.equal(process.argv.length, 3, 'usage: node tools/site/audit.mjs site');
+  await audit(process.argv[2]);
+}

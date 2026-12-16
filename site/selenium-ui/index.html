@@ -9,10 +9,10 @@
 @font-face{font-family:"Old";src:url(fonts/prev-1000-Italic.woff2) format('woff2');font-weight:300 700;font-style:italic;font-display:swap}
 @font-face{font-family:"Base";src:url(fonts/base-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Base";src:url(fonts/base-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#0d0e10,#ecedef);--mut:light-dark(#5b5f66,#9a9ea6);--line:light-dark(#c9cbcf,#2e3136);--acc:#ff4f00;--win:light-dark(#ffffff,#22252a);--bar:light-dark(#f0f1f3,#2a2d33)}
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#0d0e10,#ecedef);--mut:light-dark(#5b5f66,#9a9ea6);--line:light-dark(#c9cbcf,#2e3136);--acc:light-dark(#ab3100,#ff8c5a);--win:light-dark(#ffffff,#22252a);--bar:light-dark(#f0f1f3,#2a2d33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "New",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "New",system-ui,sans-serif}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 main{max-width:1240px;margin:0 auto;padding:0 20px}
 header.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;padding:22px 0 10px}
@@ -28,21 +28,21 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 6px;font-weight:6
 .cmp .row{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:16px;padding:6px 0}
 .cmp .lab{font-size:15px;color:var(--mut)}
 .cmp .row.new .lab{color:var(--acc);font-weight:600}
-.cmp .txt{font-size:clamp(44px,10vw,138px);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.cmp .txt{font-size:clamp(44px,10vw,138px);line-height:1.15;overflow-wrap:anywhere}
 .cmp .row.new{border-top:3px solid var(--acc)}
 .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);border-top:1px solid var(--ink);margin-top:14px;padding-top:6px}
 .win{max-width:640px;background:var(--win);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.18);overflow:hidden;margin:6px 0 0}
 .win .tb{display:flex;align-items:center;justify-content:space-between;background:var(--bar);padding:8px 12px;font-size:13px}
 .win .tb span:last-child{letter-spacing:12px;color:var(--mut)}
 .win .bd{padding:20px 22px;display:grid;gap:14px;font-size:14px}
-.win h3{margin:0;font-size:22px;font-weight:600}
+.win h2{margin:0;font-size:22px;font-weight:600}
 .win .r{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
 .win .r small{display:block;color:var(--mut);font-size:12px}
 .sw{width:40px;height:20px;border-radius:10px;background:var(--acc);position:relative;flex:none}.sw::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
 .sw.off{background:var(--line)}.sw.off::after{right:auto;left:3px}
 .win .btns{display:flex;justify-content:flex-end;gap:8px}
 .win .b{border:1px solid var(--line);border-radius:6px;padding:6px 18px;font-size:14px;background:var(--card);color:var(--ink);font-family:inherit}
-.win .b.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.win .b.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 .seg{display:inline-flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden;margin:0 0 14px}
 .seg button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -50,7 +50,7 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 6px;font-weight:6
 .ctl label{display:flex;gap:8px;align-items:center;min-height:44px}
 input[type=range]{accent-color:var(--acc);width:180px}input[type=checkbox]{accent-color:var(--acc);width:20px;height:20px}
 .tester{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
-.tester .ed{outline:none;font-family:"New";overflow-wrap:anywhere;line-height:1.3}
+.tester .ed{font-family:"New";overflow-wrap:anywhere;line-height:1.3}
 .tester .ed:focus-visible{box-shadow:0 0 0 2px var(--acc)}
 .tester .base{font-family:"Base";color:var(--mut);border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;overflow-wrap:anywhere;line-height:1.3}
 .tag{font-size:13px;color:var(--mut);display:block;margin-bottom:4px;font-family:"New"}
@@ -63,9 +63,9 @@ input[type=range]{accent-color:var(--acc);width:180px}input[type=checkbox]{accen
 .ba .s{white-space:nowrap;overflow-x:auto;line-height:1.3}
 ul.more{margin:18px 0 0;padding-left:20px;max-width:80ch}ul.more li{margin:6px 0}
 .wt .row{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding:8px 0}
-.wt .row span{font-size:14px;color:var(--mut)}.wt .row div{font-size:clamp(26px,4vw,44px);white-space:nowrap;overflow:hidden;line-height:1.2}
+.wt .row span{font-size:14px;color:var(--mut)}.wt .row div{font-size:clamp(26px,4vw,44px);overflow-wrap:anywhere;line-height:1.2}
 .sz .row{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:baseline;padding:4px 0}
-.sz .row span{font-size:13px;color:var(--mut)}.sz .row div{white-space:nowrap;overflow:hidden}
+.sz .row span{font-size:13px;color:var(--mut)}.sz .row div{overflow-wrap:anywhere}
 table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:baseline}
 th{font-weight:600;font-size:14px;color:var(--mut)}td.f{font-size:24px;white-space:nowrap}td code{font-size:14px}
 td.f.on{color:var(--acc)}
@@ -77,7 +77,7 @@ td.f.on{color:var(--acc)}
 .blk h3{font-size:16px;font-weight:600;margin:22px 0 8px}.blk h3 span{color:var(--mut);font-weight:400}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:2px}
 .grid button{font:inherit;font-size:24px;height:52px;border:0;background:var(--card);color:var(--ink);cursor:pointer;border-radius:4px;padding:0}
-.grid button:hover,.grid button[aria-pressed=true]{background:var(--acc);color:#fff}
+.grid button:hover,.grid button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
 .grid button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
@@ -86,8 +86,12 @@ td.f.on{color:var(--acc)}
 footer{padding:28px 0 48px;color:var(--mut);font-size:14px}
 @media(max-width:800px){.gl{grid-template-columns:minmax(0,1fr)}.insp{position:static;order:-1}.insp .big{font-size:110px;height:140px}.cmp .row{grid-template-columns:70px minmax(0,1fr)}.ba{grid-template-columns:80px minmax(0,1fr)}.wt .row{grid-template-columns:90px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
-<div style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a></div>
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}html{scroll-padding-block:6rem 1rem}
+</style><meta name="description" content="Explore the Selenium UI type specimen for Impossible OS. See the lettering and try Selenium UI in your browser.">
+<link rel="canonical" href="https://fonts.impossibleos.co/selenium-ui/">
+<meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">
+</head><body>
+<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a></div>
 <main>
 <header class="top"><h1 id="name"></h1><p id="role"></p></header>
 <nav class="scroll"><a href="#look">At a glance</a><a href="#try">Try it</a><a href="#changes">What changed</a><a href="#weights">Weights</a><a href="#sizes">Sizes</a><a href="#features">Features</a><a href="#glyphs">Characters</a><a href="#about">Files and licence</a></nav>
@@ -96,14 +100,14 @@ footer{padding:28px 0 48px;color:var(--mut);font-size:14px}
 <div class="ctl"><label>Size <input type="range" id="size" min="10" max="120" value="40"><span id="sizev">40 px</span></label>
 <label>Weight <input type="range" id="wght" value="400"><span id="wghtv">400</span></label>
 <label><input type="checkbox" id="ital"> Italic</label><label><input type="checkbox" id="showb" checked> Compare</label></div>
-<div class="tester"><span class="tag" id="newtag"></span><div class="ed" id="ed" contenteditable="true" spellcheck="false"></div>
+<div class="tester"><span class="tag" id="newtag"></span><div class="ed" id="ed" role="textbox" aria-label="Edit sample text" aria-multiline="true" contenteditable="true" spellcheck="false"></div>
 <div class="base" id="bline"><span class="tag" id="basetag"></span><div id="btxt"></div></div></div></section>
 <section id="changes"><h2>What changed</h2><p class="lead" id="chlead"></p><div class="fixes" id="fixes"></div><ul class="more" id="more"></ul></section>
 <section id="weights"><h2>Weights</h2><p class="lead">Every named weight, from the variable font.</p>
 <div class="ctl"><label><input type="checkbox" id="wit"> Italic</label></div><div class="wt" id="wt"></div></section>
 <section id="sizes"><h2>Sizes</h2><p class="lead">The same line from small labels up to headings. Small sizes here use your browser's rendering of the variable font; the installed static fonts are hinted for Windows.</p><div class="sz" id="sz"></div></section>
 <section id="features"><h2>OpenType features</h2><p class="lead">Each feature, off and on. Apps and CSS can turn these on with <code>font-feature-settings</code>.</p>
-<div class="scroll"><table><thead><tr><th>Feature</th><th>Off</th><th>On</th></tr></thead><tbody id="ft"></tbody></table></div></section>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Feature</th><th>Off</th><th>On</th></tr></thead><tbody id="ft"></tbody></table></div></section>
 <section id="glyphs"><h2>Characters</h2><p class="lead" id="glead"></p>
 <div class="gl"><div id="blocks"></div><aside class="insp" aria-live="polite"><div class="big" id="ig"></div><div class="big b" id="ib"></div><p id="iname"></p><p id="icode"></p></aside></div></section>
 <section id="about"><h2>Files and licence</h2><div class="facts" id="facts"></div><ul class="more" id="rough"></ul></section>
@@ -122,7 +126,7 @@ const hero=$('look');
 if(D.hero==='dialog'){
   hero.innerHTML=`<div class="seg" role="group" aria-label="Font for the sample window"><button type="button" id="hn" aria-pressed="true">${esc(D.name)}</button><button type="button" id="hb" aria-pressed="false">${esc(baseName)}</button></div>
   <div class="win" id="win"><div class="tb"><span>Settings</span><span>– ▢ ✕</span></div><div class="bd">
-  <h3>Network and internet</h3>
+  <h2>Network and internet</h2>
   <div class="r"><div>Wi‑Fi<small>Connected to Home‑5G, secured</small></div><div class="sw"></div></div>
   <div class="r"><div>Airplane mode<small>Turns off wireless communication</small></div><div class="sw off"></div></div>
   <div class="r"><div>Metered connection<small>Limit data use on this network</small></div><div class="sw off"></div></div>
@@ -150,8 +154,8 @@ $('chlead').textContent=D.hero==='dialog'?`Each change shown live: the earlier b
 $('fixes').innerHTML=D.fixes.map(f=>{const st=`font-size:${f.size}px;font-weight:${f.w||400};font-style:${f.it?'italic':'normal'}`;
   const bl=f.b==='Old'?D.beforeLabel:baseName+(f.bf?' with '+f.bf.replace(/'/g,''):'');
   return `<div class="fix"><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p><div class="ba">
-  <span class="l">${esc(bl)}</span><div class="s" style="${st};font-family:${f.b};font-feature-settings:${f.bf||'normal'}">${esc(f.txt)}</div>
-  <span class="l n">${esc(D.name)}</span><div class="s" style="${st}">${esc(f.txt)}</div></div></div>`}).join('');
+  <span class="l">${esc(bl)}</span><div class="s" tabindex="0" style="${st};font-family:${f.b};font-feature-settings:${f.bf||'normal'}">${esc(f.txt)}</div>
+  <span class="l n">${esc(D.name)}</span><div class="s" tabindex="0" style="${st}">${esc(f.txt)}</div></div></div>`}).join('');
 $('more').innerHTML=D.textfixes.map(t=>`<li>${esc(t)}</li>`).join('');
 // weights
 const drawW=()=>{const it=$('wit').checked?'italic':'normal';$('wt').innerHTML=D.weights.map(([w,n])=>`<div class="row"><span>${w} ${esc(n)}</span><div style="font-weight:${w};font-style:${it}">Handgloves 1234 Settings Ąé</div></div>`).join('')};

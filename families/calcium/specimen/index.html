@@ -16,7 +16,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
 .band{padding:clamp(28px,4vw,60px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .n{font-family:"Calcium",serif}.b{font-family:"Caladea",serif}
@@ -57,13 +57,14 @@ article p{margin:0 0 14px;color:var(--mute);font-size:15px}
 :root[data-theme=dark] .over .n{mix-blend-mode:screen}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .over .n{mix-blend-mode:screen}}
 .styles .row .out{font-size:clamp(22px,3vw,32px)}
-.sizes .out{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.sizes .out{overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px;margin:10px 0 26px}
 .grid span{font-family:"Calcium",sans-serif;font-size:26px;text-align:center;padding:8px 0;border-radius:6px;background:var(--soft);line-height:1.2}
 .grid span.new{background:var(--acc);color:#10223a}
 .key{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--acc);vertical-align:-2px;margin-right:6px}
 footer{background:var(--sky);color:var(--on)}
 footer p{max-width:70ch;margin:0 0 10px}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}html{scroll-padding-block:6rem 1rem}
 </style></head><body>
 <header class="band hero"><div class="wrap">
 <div><p class="tag">Impossible OS document serif · stands in for Cambria</p>
@@ -71,6 +72,7 @@ footer p{max-width:70ch;margin:0 0 10px}
 <div class="big" aria-hidden="true">Việt H₂O ☑</div>
 </div></header>
 <nav><div class="scroll"><a href="#try">Try it</a><a href="#better">What's better</a><a href="#widths">Compare widths</a><a href="#styles">Styles</a><a href="#sizes">Sizes</a><a href="#chars">Characters</a></div></nav>
+<main>
 
 <section class="band" id="try"><div class="wrap">
 <h2>Caladea and Calcium, side by side</h2>
@@ -97,7 +99,7 @@ footer p{max-width:70ch;margin:0 0 10px}
 
 <section class="band styles" id="styles" style="background:var(--soft)"><div class="wrap">
 <h2>Four styles</h2>
-<div class="row"><small>Regular</small><div class="out n">Sphinx of black quartz, judge my vow. 0123456789</div></div>
+<div class="row"><small>Regular</small><div class="out n" tabindex="0">Sphinx of black quartz, judge my vow. 0123456789</div></div>
 <div class="row"><small>Italic</small><div class="out n" style="font-style:italic">Sphinx of black quartz, judge my vow. 0123456789</div></div>
 <div class="row"><small>Bold</small><div class="out n" style="font-weight:700">Sphinx of black quartz, judge my vow. 0123456789</div></div>
 <div class="row"><small>Bold Italic</small><div class="out n" style="font-weight:700;font-style:italic">Sphinx of black quartz, judge my vow. 0123456789</div></div>
@@ -114,6 +116,7 @@ footer p{max-width:70ch;margin:0 0 10px}
 <div id="cs"></div>
 </div></section>
 
+</main>
 <footer class="band"><div class="wrap">
 <h3>Licence and files</h3>
 <p>Calcium is a Modified Version of Caladea under the SIL Open Font License 1.1: free to use, embed, share and change. Caladea's copyright is kept in the font and in OFL.txt.</p>

@@ -21,7 +21,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -34,7 +34,13 @@ jobs:
           python-version: "3.13"
       - run: python3 -m pip install --quiet -r tools/requirements.txt
       - run: python3 -m playwright install --only-shell chromium
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - run: npm ci --prefix tools/site --ignore-scripts --no-audit --no-fund
       - run: python3 tools/site.py check
+      - run: node tools/site/audit.mjs site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

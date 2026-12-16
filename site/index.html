@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Impossible OS fonts</title>
-<meta name="description" content="Thirty-five system font families for Impossible OS by Rizonetech, laid out like a periodic table. Each is built from an open-source base and stands in for a font Windows apps ask for.">
+<meta name="description" content="Thirty-five system font families for Impossible OS by Rizonetech, laid out like a periodic table. Try the open fonts and compare their spacing with the fonts Windows apps request.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://fonts.impossibleos.co/">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <meta property="og:title" content="Impossible OS fonts">
 <meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">
@@ -48,10 +49,10 @@
 @font-face{font-family:'IndiumDisplay';src:url(assets/fonts/IndiumDisplay-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
 
 :root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#121316);--ink:light-dark(#16171a,#eceae4);--mute:light-dark(#5b5d63,#a5a7ad);--line:light-dark(#dedcd5,#2c2e34);--panel:light-dark(#ffffff,#1b1d21);
---sans:light-dark(#2f6fde,#7aa7ff);--serif:light-dark(#b1452b,#ff8a6b);--mono:light-dark(#17805d,#5fd3a6);--doc:light-dark(#8a5a00,#f2b84b);--ui:light-dark(#7a3fc4,#c29bff);--disp:light-dark(#b0306e,#f59ac6);--symb:light-dark(#4d7a12,#a9d466);--world:light-dark(#0e7490,#5fcbe3);--hero:light-dark(#16171a,#0b0c0e)}
+--sans:light-dark(#2f6fde,#7aa7ff);--serif:light-dark(#b1452b,#ff8a6b);--mono:light-dark(#116749,#5fd3a6);--doc:light-dark(#8a5a00,#f2b84b);--ui:light-dark(#7a3fc4,#c29bff);--disp:light-dark(#b0306e,#f59ac6);--symb:light-dark(#4d7a12,#a9d466);--world:light-dark(#0e7490,#5fcbe3);--hero:light-dark(#16171a,#0b0c0e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Indium,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Indium,system-ui,sans-serif}
 a{color:inherit}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
 .w{max-width:1240px;margin:0 auto;padding:0 20px}
@@ -99,7 +100,8 @@ ul{padding-left:1.2em;margin:0}li{margin:0 0 8px}
 .checked{background:var(--panel);border:1px solid var(--line);border-left:0;border-radius:8px;padding:16px 18px;margin-bottom:24px}
 footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:13px;color:var(--mute)}.stack td:empty{display:none}}
-.note{font-size:13px;color:var(--mute);margin:-8px 0 12px}.group{font:600 18px Indium,sans-serif;margin:30px 0 12px}.group:first-of-type{margin-top:0}ol.open li{margin-bottom:10px}
+.note{font-size:13px;color:var(--mute);margin:-8px 0 12px}.group{font:600 18px Indium,sans-serif;margin:30px 0 12px}.group:first-of-type{margin-top:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}html{scroll-padding-block:6rem 1rem}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <header><div class="w">
 <h1>Thirty-five system fonts for Impossible OS</h1>
@@ -107,7 +109,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <div class="table"><a class="t sans" href="argon/"><span class="z">18</span><span class="s" style="font-family:'Argon'">Ar</span><span class="nm">Argon</span><span class="r">Arial</span></a><a class="t sans" href="vanadium/"><span class="z">23</span><span class="s" style="font-family:'Vanadium'">V</span><span class="nm">Vanadium</span><span class="r">Verdana</span></a><a class="t sans" href="indium/"><span class="z">49</span><span class="s" style="font-family:'Indium'">In</span><span class="nm">Indium</span><span class="r">Inter</span></a><a class="t sans" href="argon-narrow/"><span class="z">18</span><span class="s" style="font-family:'ArgonNarrow'">Ar</span><span class="nm">Argon Narrow</span><span class="r">Arial Narrow</span></a><a class="t sans" href="thallium/"><span class="z">81</span><span class="s" style="font-family:'Thallium'">Tl</span><span class="nm">Thallium</span><span class="r">Tahoma</span></a><a class="t sans" href="terbium/"><span class="z">65</span><span class="s" style="font-family:'Terbium'">Tb</span><span class="nm">Terbium</span><span class="r">Trebuchet MS</span></a><a class="t sans" href="francium/"><span class="z">87</span><span class="s" style="font-family:'Francium'">Fr</span><span class="nm">Francium</span><span class="r">Franklin Gothic Medium</span></a><a class="t sans" href="barium/"><span class="z">56</span><span class="s" style="font-family:'Barium'">Ba</span><span class="nm">Barium</span><span class="r">Bahnschrift</span></a><a class="t sans" href="argon-rounded/"><span class="z">18</span><span class="s" style="font-family:'ArgonRounded'">Ar</span><span class="nm">Argon Rounded</span><span class="r">Arial Rounded MT Bold</span></a><a class="t serif" href="titanium/"><span class="z">22</span><span class="s" style="font-family:'Titanium'">Ti</span><span class="nm">Titanium</span><span class="r">Times New Roman</span></a><a class="t serif" href="germanium/"><span class="z">32</span><span class="s" style="font-family:'Germanium'">Ge</span><span class="nm">Germanium</span><span class="r">Georgia</span></a><a class="t serif" href="platinum/"><span class="z">78</span><span class="s" style="font-family:'Platinum'">Pt</span><span class="nm">Platinum</span><span class="r">Palatino Linotype</span></a><a class="t serif" href="gold/"><span class="z">79</span><span class="s" style="font-family:'Gold'">Au</span><span class="nm">Gold</span><span class="r">Garamond</span></a><a class="t serif" href="boron/"><span class="z">5</span><span class="s" style="font-family:'Boron'">B</span><span class="nm">Boron</span><span class="r">Bookman Old Style</span></a><a class="t serif" href="cerium/"><span class="z">58</span><span class="s" style="font-family:'Cerium'">Ce</span><span class="nm">Cerium</span><span class="r">Century Schoolbook</span></a><a class="t serif" href="silicon/"><span class="z">14</span><span class="s" style="font-family:'Silicon'">Si</span><span class="nm">Silicon</span><span class="r">Sitka</span></a><a class="t mono" href="cobalt-mono/"><span class="z">27</span><span class="s" style="font-family:'CobaltMono'">Co</span><span class="nm">Cobalt Mono</span><span class="r">Courier New</span></a><a class="t mono" href="tellurium-mono/"><span class="z">52</span><span class="s" style="font-family:'TelluriumMono'">Te</span><span class="nm">Tellurium Mono</span><span class="r">Terminal</span></a><a class="t mono" href="nickel-mono/"><span class="z">28</span><span class="s" style="font-family:'NickelMono'">Ni</span><span class="nm">Nickel Mono</span><span class="r">Consolas</span></a><a class="t mono" href="lutetium-mono/"><span class="z">71</span><span class="s" style="font-family:'LutetiumMono'">Lu</span><span class="nm">Lutetium Mono</span><span class="r">Lucida Console</span></a><a class="t mono" href="bismuth/"><span class="z">83</span><span class="s" style="font-family:'Bismuth'">Bi</span><span class="nm">Bismuth</span><span class="r">Terminal</span></a><a class="t doc" href="carbon/"><span class="z">6</span><span class="s" style="font-family:'Carbon'">C</span><span class="nm">Carbon</span><span class="r">Calibri</span></a><a class="t doc" href="calcium/"><span class="z">20</span><span class="s" style="font-family:'Calcium'">Ca</span><span class="nm">Calcium</span><span class="r">Cambria</span></a><a class="t ui" href="selenium-ui/"><span class="z">34</span><span class="s" style="font-family:'SeleniumUI'">Se</span><span class="nm">Selenium UI</span><span class="r">Segoe UI</span></a><a class="t display" href="cesium/"><span class="z">55</span><span class="s" style="font-family:'Cesium'">Cs</span><span class="nm">Cesium</span><span class="r">Century Gothic</span></a><a class="t display" href="copper/"><span class="z">29</span><span class="s" style="font-family:'Copper'">Cu</span><span class="nm">Copper</span><span class="r">Comic Sans MS</span></a><a class="t display" href="iridium/"><span class="z">77</span><span class="s" style="font-family:'Iridium'">Ir</span><span class="nm">Iridium</span><span class="r">Impact</span></a><a class="t symbol" href="manganese-math/"><span class="z">25</span><span class="s" style="font-family:'ManganeseMath'">Mn</span><span class="nm">Manganese Math</span><span class="r">Cambria Math</span></a><a class="t symbol" href="iodine/"><span class="z">53</span><span class="s" style="font-family:'Indium'">I</span><span class="nm">Iodine</span><span class="r">Segoe Fluent Icons</span></a><a class="t symbol" href="tungsten-dings/"><span class="z">74</span><span class="s" style="font-family:'Indium'">W</span><span class="nm">Tungsten Dings</span><span class="r">Wingdings</span></a><a class="t symbol" href="tungsten-dings/"><span class="z">74</span><span class="s" style="font-family:'Indium'">W</span><span class="nm">Tungsten Dings 2</span><span class="r">Wingdings 2</span></a><a class="t symbol" href="tungsten-dings/"><span class="z">74</span><span class="s" style="font-family:'Indium'">W</span><span class="nm">Tungsten Dings 3</span><span class="r">Wingdings 3</span></a><a class="t symbol" href="rhodium-web/"><span class="z">45</span><span class="s" style="font-family:'Indium'">Rh</span><span class="nm">Rhodium Web</span><span class="r">Webdings</span></a><a class="t symbol" href="sulfur-symbol/"><span class="z">16</span><span class="s" style="font-family:'Indium'">S</span><span class="nm">Sulfur Symbol</span><span class="r">Symbol</span></a><a class="t symbol" href="molybdenum/"><span class="z">42</span><span class="s" style="font-family:'Indium'">Mo</span><span class="nm">Molybdenum</span><span class="r">Marlett</span></a><a class="t world" href="neon/"><span class="z">10</span><span class="s" style="font-family:'Indium'">Ne</span><span class="nm">Neon</span><span class="r">Segoe UI Emoji</span></a><a class="t world" href="neodymium/"><span class="z">60</span><span class="s" style="font-family:'Neodymium'">Nd</span><span class="nm">Neodymium</span><span class="r">Microsoft YaHei</span></a></div>
 <div class="key"><span style="--c:#7aa7ff">Sans</span><span style="--c:#ff8a6b">Serif</span><span style="--c:#5fd3a6">Mono</span><span style="--c:#f2b84b">Office</span><span style="--c:#c29bff">Interface</span><span style="--c:#f59ac6">Display</span><span style="--c:#a9d466">Symbols</span><span style="--c:#5fcbe3">Emoji and CJK</span></div>
 </div></header>
-<nav><div class="w"><a href="#families">Families</a><a href="#map">Substitution map</a><a href="#open">Open points</a><a href="#files">Files</a><a href="https://impossibleos.co/">Impossible OS</a><a href="https://sdk.impossibleos.co/">SDK</a><a href="https://rizonesoft.github.io/ImpossibleBrand/">Brand</a><a href="https://github.com/rizonesoft/ImpossibleFonts">GitHub</a></div></nav>
+<nav><div class="w"><a href="#families">Families</a><a href="#map">Substitution map</a><a href="https://github.com/rizonesoft/ImpossibleFonts/blob/main/todo/implementation-plan.md">Roadmap</a><a href="#files">Files</a><a href="https://impossibleos.co/">Impossible OS</a><a href="https://sdk.impossibleos.co/">SDK</a><a href="https://rizonesoft.github.io/ImpossibleBrand/">Brand</a><a href="https://github.com/rizonesoft/ImpossibleFonts">GitHub</a></div></nav>
 <main>
 <section id="families"><div class="w">
 <h2>The families</h2>
@@ -436,7 +438,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <table class="stack"><thead><tr><th>Replaces</th><th>Impossible OS font</th><th>Widths</th><th>Licence</th></tr></thead><tbody><tr><td>Arial, Helvetica</td><td style="font-family:'Argon'">Argon</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Times New Roman, Times</td><td style="font-family:'Titanium'">Titanium</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Courier New, Courier</td><td style="font-family:'CobaltMono'">Cobalt Mono</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Terminal fallback, console, default monospace</td><td style="font-family:'TelluriumMono'">Tellurium Mono</td><td><span class="b na">No match possible</span></td><td>OFL 1.1</td></tr><tr><td>Calibri</td><td style="font-family:'Carbon'">Carbon</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Cambria</td><td style="font-family:'Calcium'">Calcium</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Georgia</td><td style="font-family:'Germanium'">Germanium</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Verdana</td><td style="font-family:'Vanadium'">Vanadium</td><td><span class="b pt">Partial</span></td><td>Bitstream Vera and Arev</td></tr><tr><td>Segoe UI</td><td style="font-family:'SeleniumUI'">Selenium UI</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Inter (and the default sans-serif)</td><td style="font-family:'Indium'">Indium</td><td><span class="b na">Not a stand-in</span></td><td>OFL 1.1</td></tr><tr><td>Consolas</td><td style="font-family:'NickelMono'">Nickel Mono</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Arial Narrow</td><td style="font-family:'ArgonNarrow'">Argon Narrow</td><td><span class="b ok">Width match</span></td><td>GPL-2.0 with font exception</td></tr><tr><td>Palatino Linotype, Palatino, Book Antiqua</td><td style="font-family:'Platinum'">Platinum</td><td><span class="b ok">Width match</span></td><td>GUST Font License</td></tr><tr><td>Garamond</td><td style="font-family:'Gold'">Gold</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Century Gothic</td><td style="font-family:'Cesium'">Cesium</td><td><span class="b pt">Partial</span></td><td>GUST Font License</td></tr><tr><td>Comic Sans MS, Comic Sans</td><td style="font-family:'Copper'">Copper</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Cambria Math</td><td style="font-family:'ManganeseMath'">Manganese Math</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Segoe Fluent Icons, Segoe MDL2 Assets</td><td style="font-family:'Indium'">Iodine</td><td><span class="b pt">Partly matched</span></td><td>MIT</td></tr><tr><td>Segoe UI Emoji</td><td style="font-family:'Indium'">Neon</td><td><span class="b no">Not a width match</span></td><td>OFL 1.1</td></tr><tr><td>Microsoft YaHei, DengXian, JhengHei, Meiryo, Yu Gothic, Malgun Gothic, MS Gothic and 8 more CJK fonts</td><td style="font-family:'Neodymium'">Neodymium</td><td><span class="b no">Not a width match</span></td><td>OFL 1.1</td></tr><tr><td>Wingdings, Wingdings 2, Wingdings 3</td><td style="font-family:'Indium'">Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Webdings</td><td style="font-family:'Indium'">Rhodium Web</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Symbol</td><td style="font-family:'Indium'">Sulfur Symbol</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Marlett</td><td style="font-family:'Indium'">Molybdenum</td><td><span class="b pt">Partly matched</span></td><td>OFL 1.1</td></tr><tr><td>Tahoma</td><td style="font-family:'Thallium'">Thallium</td><td><span class="b pt">Partial</span></td><td>Bitstream Vera and Arev</td></tr><tr><td>Trebuchet MS</td><td style="font-family:'Terbium'">Terbium</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Lucida Console</td><td style="font-family:'LutetiumMono'">Lutetium Mono</td><td><span class="b pt">Partial</span></td><td>Bitstream Vera</td></tr><tr><td>Impact</td><td style="font-family:'Iridium'">Iridium</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond</td><td style="font-family:'Francium'">Francium</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Bahnschrift</td><td style="font-family:'Barium'">Barium</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Arial Rounded MT Bold</td><td style="font-family:'ArgonRounded'">Argon Rounded</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Bookman Old Style</td><td style="font-family:'Boron'">Boron</td><td><span class="b pt">Partial</span></td><td>GUST Font License</td></tr><tr><td>Century Schoolbook</td><td style="font-family:'Cerium'">Cerium</td><td><span class="b pt">Partial</span></td><td>GUST Font License</td></tr><tr><td>Sitka (Small, Text, Subheading, Heading, Display, Banner)</td><td style="font-family:'Silicon'">Silicon</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Terminal (bitmap)</td><td style="font-family:'Bismuth'">Bismuth</td><td><span class="b na">No match possible</span></td><td>OFL 1.1</td></tr></tbody></table>
 <div class="code"><div class="bar"><h3>Linux and BSD: fontconfig</h3><button type="button" data-copy="conf">Copy</button></div>
 <p>Save as 45-impossible-os-fonts.conf in /etc/fonts/conf.d/, then run fc-cache -f. It also makes Indium the default sans-serif, Tellurium Mono the default monospace and Neon the default emoji font, and picks the right Neodymium face for Chinese, Japanese and Korean. Use it instead of the per-family files, not alongside them.</p>
-<pre id="conf">&lt;?xml version=&quot;1.0&quot;?&gt;
+<div role="status" id="conf-feedback"></div><pre id="conf" tabindex="0">&lt;?xml version=&quot;1.0&quot;?&gt;
 &lt;!DOCTYPE fontconfig SYSTEM &quot;fonts.dtd&quot;&gt;
 &lt;!--
   Impossible OS fonts 2.009 combined substitution rules for all 35 families (16 December 2026).
@@ -624,7 +626,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 </pre></div>
 <div class="code"><div class="bar"><h3>Windows: FontSubstitutes</h3><button type="button" data-copy="reg">Copy</button></div>
 <p>Windows applies a substitute even when the original font is installed, so import this only on systems that don’t have the originals.</p>
-<pre id="reg">Windows Registry Editor Version 5.00
+<div role="status" id="reg-feedback"></div><pre id="reg" tabindex="0">Windows Registry Editor Version 5.00
 
 ; Impossible OS fonts 2.009: FontSubstitutes entries for 34 families (16 December 2026).
 ; IMPORTANT: Windows applies a substitute even when the original font is installed.
@@ -727,7 +729,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 </pre></div>
 <div class="code"><div class="bar"><h3>Windows, optional: Marlett to Molybdenum</h3><button type="button" data-copy="om">Copy</button></div>
 <p>Windows draws window buttons with Marlett, so import this only where Marlett is missing.</p>
-<pre id="om">Windows Registry Editor Version 5.00
+<div role="status" id="om-feedback"></div><pre id="om" tabindex="0">Windows Registry Editor Version 5.00
 
 ; Impossible OS fonts 2.000, optional: Molybdenum answers for Marlett.
 ; Windows draws its own window frames and caption buttons with Marlett. Import this ONLY on a system
@@ -739,7 +741,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 </pre></div>
 <div class="code"><div class="bar"><h3>Windows, optional: Terminal to Bismuth</h3><button type="button" data-copy="ob">Copy</button></div>
 <p>Puts the Bismuth bitmap font in place of Tellurium Mono for Terminal. Not yet tested on Windows.</p>
-<pre id="ob">Windows Registry Editor Version 5.00
+<div role="status" id="ob-feedback"></div><pre id="ob" tabindex="0">Windows Registry Editor Version 5.00
 
 ; Impossible OS fonts 2.000, optional: the Bismuth bitmap font answers for Terminal.
 ; impossible-os-font-substitutes.reg maps &quot;Terminal&quot; to Tellurium Mono (an outline font, any size).
@@ -752,24 +754,6 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 &quot;Terminal&quot;=&quot;Bismuth&quot;
 </pre></div>
 </div></section>
-<section id="open"><div class="w">
-<h2>Open points</h2>
-<p class="lead">What is waiting on a decision or a test. The collection README and each family’s README have the full lists.</p>
-<div class="two"><div><h3>Waiting on a decision</h3><ol class="open">
-<li><b>Selenium UI:</b> whether to offer a wider italic.</li>
-<li><b>Scripts and docs:</b> no licence is set yet; MIT is common for font tooling.</li>
-<li><b>Terminal on Windows:</b> Tellurium Mono (the default file) or the Bismuth bitmap font (the optional file).</li>
-<li><b>Molybdenum:</b> the right to left size grips in slots x and y; empty slots such as 0x60.</li>
-<li><b>Names:</b> sixteen element names are also used by other fonts. They were kept and are worth checking before a public release.</li>
-<li><b>Coverage:</b> whether to draw Iodine's 561 missing icons, or add Neodymium's other weights (about 80 MB).</li></ol></div>
-<div><h3>Not yet tested, and known gaps</h3><ul>
-<li>Bismuth's .fon has not been installed on a real Windows PC.</li>
-<li>Sulfur Symbol and Manganese Math have not been tried in Word or Excel.</li>
-<li>Francium has no Book style, because Franklin Gothic Book was not among the files.</li>
-<li>Barium is built on Barlow, not the planned D-DIN.</li>
-<li>Gold and Silicon keep their bases' widths, so text set in Garamond or Sitka rewraps.</li>
-<li>Several families have no Greek or Cyrillic yet; each family's README lists its gaps.</li></ul></div></div>
-</div></section>
 <section id="files"><div class="w">
 <h2>Files</h2>
 <p class="lead">Browse the <a href="https://github.com/rizonesoft/ImpossibleFonts/tree/main/families">family folders on GitHub</a> for the fonts, specimens, sources and licences.</p>
@@ -781,6 +765,26 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 const tt=document.getElementById('tt'),ts=document.getElementById('ts'),ss=[...document.querySelectorAll('.sample')];
 const upd=()=>{const v=tt.value||'The quick brown fox';for(const s of ss){if(!s.classList.contains('fixed'))s.textContent=v;s.style.setProperty('--sz',ts.value+'px')}};
 tt.addEventListener('input',upd);ts.addEventListener('input',upd);
-for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy',1600)});
+for(const button of document.querySelectorAll('[data-copy]')){
+  const id=button.dataset.copy, status=document.getElementById(id+'-feedback');
+  let timer;
+  button.addEventListener('click',async()=>{
+    if(button.getAttribute('aria-disabled')==='true')return;
+    clearTimeout(timer);
+    button.setAttribute('aria-disabled','true');
+    status.textContent='';
+    try{
+      await navigator.clipboard.writeText(document.getElementById(id).textContent);
+      button.textContent='Copied';
+      status.textContent='Copied to clipboard.';
+    }catch{
+      button.textContent='Retry';
+      status.textContent='Copy failed. Try again or select the text below and copy it manually.';
+    }finally{
+      button.removeAttribute('aria-disabled');
+      timer=setTimeout(()=>button.textContent='Copy',1600);
+    }
+  });
+}
 }</script>
 </body></html>

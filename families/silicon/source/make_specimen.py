@@ -77,11 +77,11 @@ page = f'''<!DOCTYPE html>
 <link rel="stylesheet" href="f/ui-fonts.css">
 <style>
 {faces_css}
-:root{{color-scheme:{C['scheme']};--bg:light-dark({C['bg']},{C['bgd']});--ink:light-dark({C['ink']},{C['inkd']});--soft:light-dark({C['soft']},{C['softd']});--acc:light-dark({C['acc']},{C['accd']});--mute:color-mix(in srgb,var(--ink) 62%,var(--bg))}}
+:root{{color-scheme:{C['scheme']};--bg:light-dark({C['bg']},{C['bgd']});--ink:light-dark({C['ink']},{C['inkd']});--soft:light-dark({C['soft']},{C['softd']});--acc:light-dark({C['acc']},{C['accd']});--mute:color-mix(in srgb,var(--ink) 74%,var(--bg))}}
 :root[data-theme=light]{{color-scheme:{light}}}:root[data-theme=dark]{{color-scheme:dark}}
 *{{box-sizing:border-box;min-width:0}}
 html{{scroll-padding-top:72px}}
-body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif}}
 .band{{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}}
 .wrap{{max-width:1240px;margin:0 auto}}
 h1,h2,h3{{font-family:"{N}",serif;font-weight:400;line-height:1.05;margin:0 0 .4em}}
@@ -117,7 +117,7 @@ textarea{{width:100%;min-height:72px;font-family:"{N}",serif}}
 .smp{{font-size:26px;line-height:1.3;margin:4px 0 0;overflow-wrap:anywhere}}
 .pair>div:last-child .lab{{color:var(--acc)}}
 .wrow,.size{{font-family:"{N}",serif;margin:0;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);font-size:28px;line-height:1.25;overflow-wrap:anywhere}}
-.size{{white-space:nowrap;overflow:hidden;text-overflow:clip}}
+.size{{overflow-wrap:anywhere}}
 .tabs{{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}}
 .tabs button{{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer}}
 .tabs button[aria-pressed=true]{{background:var(--acc);border-color:var(--acc);color:var(--bg)}}
@@ -130,6 +130,7 @@ ul.rough li{{margin-bottom:8px;max-width:72ch}}
 pre,.scroll{{overflow-x:auto}}
 footer{{font-size:14px;color:var(--mute)}}
 @media(max-width:700px){{.hero,.cmp,.pair{{grid-template-columns:minmax(0,1fr)}}.hero{{min-height:0}}}}
+:focus-visible{{outline:3px solid currentColor;outline-offset:2px}}html{{scroll-padding-block:6rem 1rem}}
 </style></head><body>
 <header class="band"><div class="wrap hero">
 <div><h1>{N}</h1><p class="lede">{esc(C['lede'])}</p>
@@ -137,6 +138,7 @@ footer{{font-size:14px;color:var(--mute)}}
 <p class="big" aria-label="{N} sample">{C['big']}<span class="sc">{C['bigsc']}</span><small>{C['bigsmall']}</small></p>
 </div></header>
 <nav class="scroll" aria-label="Sections"><a href="#compare">Compare</a><a href="#improved">What improved</a><a href="#styles">Styles</a><a href="#sizes">Sizes</a><a href="#glyphs">Characters</a><a href="#notes">Compatibility and rough edges</a></nav>
+<main>
 <section class="band alt" id="compare"><div class="wrap">
 <h2>{B} and {N}, side by side</h2>
 <p class="note">{esc(C['cmpnote'])}</p>
@@ -161,6 +163,7 @@ footer{{font-size:14px;color:var(--mute)}}
 <h3>Rough edges</h3><ul class="rough">{rough_html}</ul>
 <footer><p>Fonts, docs and build scripts are in the families/{C['folder']} folder. {N} is based on {B}, licensed under the {C['lic']}. Modifications © 2026 Rizonetech / Impossible OS. The {B} fonts on this page are the unmodified originals, for comparison.</p></footer>
 </div></section>
+</main>
 <script>
 {{
 const CPS={json.dumps(cps)}, LOW={json.dumps(lower)}, VF={'true' if C['vf'] else 'false'}, FL={json.dumps(featlist)};

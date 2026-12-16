@@ -16,30 +16,31 @@
 :root{color-scheme:light dark;--ink:light-dark(#18181b,#ececef);--mute:light-dark(#5f5f67,#a1a1aa);--line:light-dark(#e4e4e7,#33333a);--bg:light-dark(#fff,#141416)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{overflow-x:clip;margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1100px;margin:0 auto;padding:32px 20px 80px}
 h1{font-family:'S5';font-size:72px;line-height:1.05;margin:0 0 8px;font-weight:normal}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:48px 0 12px;border-top:1px solid var(--line);padding-top:16px}
 .lead{font-size:17px;max-width:760px} .meta{color:var(--mute)}
 .row{display:flex;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
-.lab{flex:0 0 220px;color:var(--mute);font-size:13px} .s{font-size:34px;line-height:1.2;outline:none;overflow-wrap:anywhere}
-.sz{display:flex;gap:16px;align-items:baseline;padding:4px 0;white-space:nowrap;overflow:hidden} .sz .lab{flex:0 0 60px}
+.lab{flex:0 0 220px;color:var(--mute);font-size:13px} .s{font-size:34px;line-height:1.2;overflow-wrap:anywhere}
+.sz{display:flex;gap:16px;align-items:baseline;padding:4px 0;overflow-wrap:anywhere} .sz .lab{flex:0 0 60px}
 .glyphs{font-family:'S5';font-size:30px;line-height:1.5;word-break:break-all;letter-spacing:.12em}
 li{margin:6px 0} code{font-size:13px}
 @media (max-width:640px){.row{flex-direction:column;gap:2px} .lab{flex:none} h1{font-size:48px}}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}html{scroll-padding-block:6rem 1rem}
 </style></head><body><main>
 <h1>Francium</h1>
 <p class=lead>A workhorse American gothic for headings, reports and signs. It stands in for the Franklin Gothic styles that come with Office: each style has the matching Franklin Gothic style&#x27;s widths and line spacing.</p>
 <p class=meta>Version 1.001 · Impossible OS · Based on Libre Franklin 3.000 · SIL Open Font License 1.1 · Stands in for Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond</p>
 <h2>Styles (click a line to type your own text)</h2>
-<div class=row><span class=lab>Francium Medium</span><span class=s style="font-family:'S5'" contenteditable>Annual Report 2026 · Quick brown fox jumps over the lazy dog</span></div>
-<div class=row><span class=lab>Francium Demi</span><span class=s style="font-family:'S0'" contenteditable>Annual Report 2026 · Quick brown fox jumps over the lazy dog</span></div>
-<div class=row><span class=lab>Francium Heavy</span><span class=s style="font-family:'S3'" contenteditable>Annual Report 2026 · Quick brown fox jumps over the lazy dog</span></div>
-<div class=row><span class=lab>Francium Medium Italic</span><span class=s style="font-family:'S7'" contenteditable>Annual Report 2026 · Quick brown fox jumps over the lazy dog</span></div>
-<div class=row><span class=lab>Francium Demi Italic</span><span class=s style="font-family:'S2'" contenteditable>Annual Report 2026 · Quick brown fox jumps over the lazy dog</span></div>
-<div class=row><span class=lab>Francium Heavy Italic</span><span class=s style="font-family:'S4'" contenteditable>Annual Report 2026 · Quick brown fox jumps over the lazy dog</span></div>
-<div class=row><span class=lab>Francium Medium Condensed</span><span class=s style="font-family:'S6'" contenteditable>Annual Report 2026 · Quick brown fox jumps over the lazy dog</span></div>
-<div class=row><span class=lab>Francium Demi Condensed</span><span class=s style="font-family:'S1'" contenteditable>Annual Report 2026 · Quick brown fox jumps over the lazy dog</span></div>
+<div class=row><span class=lab>Francium Medium</span><span class=s style="font-family:'S5'" role=textbox aria-label="Edit Francium Medium sample" contenteditable>Annual Report 2026 · Quick brown fox jumps over the lazy dog</span></div>
+<div class=row><span class=lab>Francium Demi</span><span class=s style="font-family:'S0'" role=textbox aria-label="Edit Francium Demi sample" contenteditable>Annual Report 2026 · Quick brown fox jumps over the lazy dog</span></div>
+<div class=row><span class=lab>Francium Heavy</span><span class=s style="font-family:'S3'" role=textbox aria-label="Edit Francium Heavy sample" contenteditable>Annual Report 2026 · Quick brown fox jumps over the lazy dog</span></div>
+<div class=row><span class=lab>Francium Medium Italic</span><span class=s style="font-family:'S7'" role=textbox aria-label="Edit Francium Medium Italic sample" contenteditable>Annual Report 2026 · Quick brown fox jumps over the lazy dog</span></div>
+<div class=row><span class=lab>Francium Demi Italic</span><span class=s style="font-family:'S2'" role=textbox aria-label="Edit Francium Demi Italic sample" contenteditable>Annual Report 2026 · Quick brown fox jumps over the lazy dog</span></div>
+<div class=row><span class=lab>Francium Heavy Italic</span><span class=s style="font-family:'S4'" role=textbox aria-label="Edit Francium Heavy Italic sample" contenteditable>Annual Report 2026 · Quick brown fox jumps over the lazy dog</span></div>
+<div class=row><span class=lab>Francium Medium Condensed</span><span class=s style="font-family:'S6'" role=textbox aria-label="Edit Francium Medium Condensed sample" contenteditable>Annual Report 2026 · Quick brown fox jumps over the lazy dog</span></div>
+<div class=row><span class=lab>Francium Demi Condensed</span><span class=s style="font-family:'S1'" role=textbox aria-label="Edit Francium Demi Condensed sample" contenteditable>Annual Report 2026 · Quick brown fox jumps over the lazy dog</span></div>
 <h2>Base and Francium side by side</h2>
 <div class=row><span class=lab>Libre Franklin 3.000</span><span class=s style="font-family:'Base0';font-weight:560">Hamburgefonstiv 0123456789<br>Annual report: ſ ‼ ⁿ ℅ ﬀ ﬃ ← → ♠ ┌─┐</span></div><div class=row><span class=lab>Francium 1.001</span><span class=s style="font-family:'S5';">Hamburgefonstiv 0123456789<br>Annual report: ſ ‼ ⁿ ℅ ﬀ ﬃ ← → ♠ ┌─┐</span></div>
 <h2>What was improved</h2>

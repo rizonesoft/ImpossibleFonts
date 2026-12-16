@@ -443,7 +443,7 @@ class Rebuild(unittest.TestCase):
         original = (ROOT / "families/argon" / font).read_bytes()
         web = Path("fonts/woff2/Argon-Bold.woff2")
         compressed = (ROOT / "families/argon" / web).read_bytes()
-        shutil.copytree(ROOT / "tools", self.root / "tools")
+        shutil.copytree(ROOT / "tools", self.root / "tools", ignore=shutil.ignore_patterns("node_modules"))
         (self.root / "pack").mkdir()
         manifest = [dict(slug=s, **self.donor_layout()) for s in recipes]
         (self.root / "pack/families.json").write_text(json.dumps({"families": manifest}))

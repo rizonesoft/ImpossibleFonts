@@ -10,7 +10,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
 .band{padding:clamp(28px,4vw,60px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .n,.n math{font-family:"Manganese Math",serif}.b,.b math{font-family:"STIX Two Math",serif}.mf{font-family:"Manganese Math",serif}
@@ -52,7 +52,7 @@ article p{margin:0 0 14px;color:var(--mute);font-size:15px}
 :root[data-theme=dark] .over .n{mix-blend-mode:screen}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .over .n{mix-blend-mode:screen}}
 .styles .row .out{font-size:clamp(22px,3vw,32px)}
-.sizes .out{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.sizes .out{overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px;margin:10px 0 26px}
 .grid span{font-family:"Manganese Math",sans-serif;font-size:26px;text-align:center;padding:8px 0;border-radius:6px;background:var(--soft);line-height:1.2}
 .grid span.new{background:var(--acc);color:#10223a}
@@ -66,8 +66,12 @@ table.c{border-collapse:collapse;width:100%;font-size:15px}table.c th,table.c td
 .big math{font-size:.75em}
 #formulas .out{font-size:28px}#formulas .out math[display=block]{text-align:left}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
-</style></head><body>
-<div style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a></div>
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}html{scroll-padding-block:6rem 1rem}
+</style><meta name="description" content="Explore the Manganese Math type specimen for Impossible OS. See the lettering and try Manganese Math in your browser.">
+<link rel="canonical" href="https://fonts.impossibleos.co/manganese-math/">
+<meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">
+</head><body>
+<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a></div>
 <header class="band hero"><div class="wrap">
 <div><p class="tag">Impossible OS math font · stands in for Cambria Math</p>
 <h1>Manganese Math</h1><p class="lede">Manganese Math sets equations in Impossible OS. It stands in for Cambria Math, the font Word, PowerPoint and OneNote use for equations. It is STIX Two Math with Cambria Math's script sizes and spacing, reaction arrows that stretch, and the subscript letters STIX left out.</p>
@@ -75,6 +79,7 @@ table.c{border-collapse:collapse;width:100%;font-size:15px}table.c th,table.c td
 <div class="big n" aria-hidden="true"><math><msup><mi>e</mi><mrow><mi>i</mi><mi>&#x3C0;</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math></div>
 </div></header>
 <nav><div class="scroll"><a href="#try">Try it</a><a href="#better">What's better</a><a href="#cambria">Cambria Math</a><a href="#formulas">Formulas</a><a href="#chars">Characters</a></div></nav>
+<main>
 
 <section class="band" id="try"><div class="wrap">
 <h2>STIX Two Math and Manganese Math, side by side</h2>
@@ -83,10 +88,10 @@ table.c{border-collapse:collapse;width:100%;font-size:15px}table.c th,table.c td
 <label style="flex:1 1 280px">Or type symbols<input id="txt" value="∀ε&gt;0 ∃δ: |x−a|&lt;δ ⇒ |f(x)−f(a)|&lt;ε · H₂O · Xₐ"></label>
 <label>Size <span id="szv">28 px</span><input id="sz" type="range" min="14" max="72" value="28"></label>
 </div>
-<div class="row"><small>STIX Two Math</small><div class="out b" id="ob"></div></div>
-<div class="row"><small>Manganese Math</small><div class="out n" id="on"></div></div>
-<div class="row"><small>STIX Two Math</small><div class="out b" id="tb"></div></div>
-<div class="row"><small>Manganese Math</small><div class="out n" id="tn"></div></div>
+<div class="row"><small>STIX Two Math</small><div class="out b" tabindex="0" id="ob"></div></div>
+<div class="row"><small>Manganese Math</small><div class="out n" tabindex="0" id="on"></div></div>
+<div class="row"><small>STIX Two Math</small><div class="out b" tabindex="0" id="tb"></div></div>
+<div class="row"><small>Manganese Math</small><div class="out n" tabindex="0" id="tn"></div></div>
 <p class="note">Equations are MathML, drawn by your browser with each font's own math table. Characters a font lacks show in your browser's fallback font.</p>
 </div></section>
 
@@ -115,7 +120,7 @@ table.c{border-collapse:collapse;width:100%;font-size:15px}table.c th,table.c td
 
 <section class="band" id="formulas" style="background:var(--soft)"><div class="wrap">
 <h2>Formulas</h2>
-<div class="row"><small>Quadratic formula</small><div class="out n"><math display="block"><mi>x</mi><mo>=</mo><mfrac><mrow><mo>&#x2212;</mo><mi>b</mi><mo>&#xB1;</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>&#x2212;</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math></div></div><div class="row"><small>Gaussian integral</small><div class="out n"><math display="block"><msubsup><mo>&#x222B;</mo><mrow><mo>&#x2212;</mo><mi>&#x221E;</mi></mrow><mi>&#x221E;</mi></msubsup><msup><mi>e</mi><mrow><mo>&#x2212;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.17em"/><mi>d</mi><mi>x</mi><mo>=</mo><msqrt><mi>&#x3C0;</mi></msqrt></math></div></div><div class="row"><small>Sum with limits</small><div class="out n"><math display="block"><munderover><mo>&#x2211;</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mi>k</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>6</mn></mfrac></math></div></div><div class="row"><small>Matrix</small><div class="out n"><math display="block"><mi>A</mi><mo>=</mo><mrow><mo>[</mo><mtable><mtr><mtd><msub><mi>a</mi><mn>11</mn></msub></mtd><mtd><msub><mi>a</mi><mn>12</mn></msub></mtd></mtr><mtr><mtd><msub><mi>a</mi><mn>21</mn></msub></mtd><mtd><msub><mi>a</mi><mn>22</mn></msub></mtd></mtr></mtable><mo>]</mo></mrow></math></div></div><div class="row"><small>Continued fraction</small><div class="out n"><math display="block"><mi>&#x3C6;</mi><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mo>&#x22EF;</mo></mrow></mfrac></mrow></mfrac></mrow></mfrac></math></div></div><div class="row"><small>Gauss&#x27;s law</small><div class="out n"><math display="block"><mo>&#x222E;</mo><mi mathvariant="bold">E</mi><mo>&#x22C5;</mo><mi>d</mi><mi mathvariant="bold">A</mi><mo>=</mo><mfrac><msub><mi>Q</mi><mtext>enc</mtext></msub><msub><mi>&#x3B5;</mi><mn>0</mn></msub></mfrac></math></div></div>
+<div class="row"><small>Quadratic formula</small><div class="out n" tabindex="0"><math display="block"><mi>x</mi><mo>=</mo><mfrac><mrow><mo>&#x2212;</mo><mi>b</mi><mo>&#xB1;</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>&#x2212;</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math></div></div><div class="row"><small>Gaussian integral</small><div class="out n" tabindex="0"><math display="block"><msubsup><mo>&#x222B;</mo><mrow><mo>&#x2212;</mo><mi>&#x221E;</mi></mrow><mi>&#x221E;</mi></msubsup><msup><mi>e</mi><mrow><mo>&#x2212;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.17em"/><mi>d</mi><mi>x</mi><mo>=</mo><msqrt><mi>&#x3C0;</mi></msqrt></math></div></div><div class="row"><small>Sum with limits</small><div class="out n" tabindex="0"><math display="block"><munderover><mo>&#x2211;</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mi>k</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>6</mn></mfrac></math></div></div><div class="row"><small>Matrix</small><div class="out n" tabindex="0"><math display="block"><mi>A</mi><mo>=</mo><mrow><mo>[</mo><mtable><mtr><mtd><msub><mi>a</mi><mn>11</mn></msub></mtd><mtd><msub><mi>a</mi><mn>12</mn></msub></mtd></mtr><mtr><mtd><msub><mi>a</mi><mn>21</mn></msub></mtd><mtd><msub><mi>a</mi><mn>22</mn></msub></mtd></mtr></mtable><mo>]</mo></mrow></math></div></div><div class="row"><small>Continued fraction</small><div class="out n" tabindex="0"><math display="block"><mi>&#x3C6;</mi><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mo>&#x22EF;</mo></mrow></mfrac></mrow></mfrac></mrow></mfrac></math></div></div><div class="row"><small>Gauss&#x27;s law</small><div class="out n" tabindex="0"><math display="block"><mo>&#x222E;</mo><mi mathvariant="bold">E</mi><mo>&#x22C5;</mo><mi>d</mi><mi mathvariant="bold">A</mi><mo>=</mo><mfrac><msub><mi>Q</mi><mtext>enc</mtext></msub><msub><mi>&#x3B5;</mi><mn>0</mn></msub></mfrac></math></div></div>
 </div></section>
 
 <section class="band" id="chars"><div class="wrap">
@@ -124,6 +129,7 @@ table.c{border-collapse:collapse;width:100%;font-size:15px}table.c th,table.c td
 <div id="cs"></div>
 </div></section>
 
+</main>
 <footer class="band"><div class="wrap">
 <h3>Licence and files</h3>
 <p>Manganese Math is a Modified Version of STIX Two Math under the SIL Open Font License 1.1: free to use, embed, share and change. The STIX copyright is kept in the font and in OFL.txt. "STIX" and the reserved name "TM Math" are not used in its names.</p>

@@ -10,7 +10,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
 .band{padding:clamp(28px,4vw,60px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .s{font-family:"Molybdenum";font-style:normal}
 h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:700;line-height:1.05;margin:0 0 .35em}
@@ -43,8 +43,12 @@ pre{background:var(--soft);border-radius:8px;padding:14px;overflow-x:auto;font-s
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
 footer{background:var(--band);color:var(--on)}footer p{max-width:70ch;margin:0 0 10px}footer a{color:inherit}
 
-</style></head><body>
-<div style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a></div>
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}html{scroll-padding-block:6rem 1rem}
+</style><meta name="description" content="Explore the Molybdenum type specimen for Impossible OS. See the lettering and try Molybdenum in your browser.">
+<link rel="canonical" href="https://fonts.impossibleos.co/molybdenum/">
+<meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">
+</head><body>
+<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a></div>
 <header class="band hero"><div class="wrap">
 <div><p class="tag">Impossible OS interface font · stands in for Marlett</p>
 <h1>Molybdenum</h1><p class="lede">Windows programs draw window buttons, scroll arrows, menu check marks, classic check boxes and radio buttons with a tiny font called Marlett, asking for each picture by a letter. Molybdenum answers with the same pictures in the same slots, all drawn new, so those programs keep their buttons where Marlett is missing.</p>
@@ -68,6 +72,7 @@ footer{background:var(--band);color:var(--on)}footer p{max-width:70ch;margin:0 0
 .layerdemo{display:flex;flex-wrap:wrap;gap:20px;align-items:end}.layerdemo figure{margin:0;text-align:center}.layerdemo .big2{--c:64px;background:#d4d0c8;outline:8px solid #d4d0c8}
 .layerdemo figcaption{font-size:13px;color:var(--mute);margin-top:12px}
 </style><nav><div class="scroll"><a href="#layers">Controls from layers</a><a href="#slots">Every slot</a><a href="#use">How to use it</a></div></nav>
+<main>
 <section class="band" id="layers"><div class="wrap">
 <h2>Controls built from layers</h2>
 <p>The window above is made only of Molybdenum glyphs painted on top of each other in different colours, the way classic Windows draws a check box (outer frame, inner frame, face, check) and a radio button (ring halves, face, dot). Click the check boxes and radio buttons to try them, or change the size.</p>
@@ -83,7 +88,7 @@ footer{background:var(--band);color:var(--on)}footer p{max-width:70ch;margin:0 0
 </div></section>
 <section class="band" id="use"><div class="wrap cols">
 <div><h3>Install</h3><p><b>Impossible OS and Linux:</b> copy Molybdenum-Regular.ttf to ~/.local/share/fonts and run fc-cache -f.<br><b>Web:</b> load the WOFF2 with @font-face and type the key letters in an element set in "Molybdenum".</p>
-<h3>Fontconfig rule</h3><p>Answers for "Marlett" only where Marlett isn't installed. <button type="button" data-copy="c1">Copy</button></p><pre id="c1">&lt;?xml version=&quot;1.0&quot;?&gt;
+<h3>Fontconfig rule</h3><p>Answers for "Marlett" only where Marlett isn't installed. <button type="button" data-copy="c1">Copy</button></p><div role="status" id="c1-feedback"></div><pre id="c1" tabindex="0">&lt;?xml version=&quot;1.0&quot;?&gt;
 &lt;!DOCTYPE fontconfig SYSTEM &quot;fonts.dtd&quot;&gt;
 &lt;!-- Impossible OS: use Molybdenum for programs that ask for Marlett (window buttons, check boxes, radio buttons).
      Marlett itself is still used where it is installed, because &lt;accept&gt; adds Molybdenum after it. --&gt;
@@ -94,7 +99,7 @@ footer{background:var(--band);color:var(--on)}footer p{max-width:70ch;margin:0 0
   &lt;/alias&gt;
 &lt;/fontconfig&gt;
 </pre></div>
-<div><h3>Windows substitute</h3><p>Windows draws its own window frames with Marlett, so never add this where Marlett is installed. <button type="button" data-copy="c2">Copy</button></p><pre id="c2">Windows Registry Editor Version 5.00
+<div><h3>Windows substitute</h3><p>Windows draws its own window frames with Marlett, so never add this where Marlett is installed. <button type="button" data-copy="c2">Copy</button></p><div role="status" id="c2-feedback"></div><pre id="c2" tabindex="0">Windows Registry Editor Version 5.00
 
 ; Impossible OS: Molybdenum answers for Marlett.
 ; Windows applies a substitute even when the original is installed, so use this only where Marlett is not.
@@ -104,11 +109,32 @@ footer{background:var(--band);color:var(--on)}footer p{max-width:70ch;margin:0 0
 </pre>
 <h3>What's in it</h3><p>36 new drawings by Rizonetech / Impossible OS, version 1.000, under the SIL Open Font License 1.1.</p></div>
 </div></section>
+</main>
 <footer class="band"><div class="wrap"><p>Molybdenum 1.000 is part of the Impossible OS font collection by Rizonetech. Licence: SIL Open Font License 1.1; the page text uses Inter and Outfit, also OFL. Everything on this page loads from the page itself.</p></div></footer>
 <script>{
 const pua=s=>[...s].map(c=>{const k=c.codePointAt(0);return k>=32&&k<=255?String.fromCodePoint(0xF000+k):c}).join('');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select and copy the text'}setTimeout(()=>b.textContent='Copy',2000)}));
+for(const button of document.querySelectorAll('[data-copy]')){
+  const id=button.dataset.copy, status=document.getElementById(id+'-feedback');
+  let timer;
+  button.addEventListener('click',async()=>{
+    if(button.getAttribute('aria-disabled')==='true')return;
+    clearTimeout(timer);
+    button.setAttribute('aria-disabled','true');
+    status.textContent='';
+    try{
+      await navigator.clipboard.writeText(document.getElementById(id).textContent);
+      button.textContent='Copied';
+      status.textContent='Copied to clipboard.';
+    }catch{
+      button.textContent='Retry';
+      status.textContent='Copy failed. Try again or select the text below and copy it manually.';
+    }finally{
+      button.removeAttribute('aria-disabled');
+      timer=setTimeout(()=>button.textContent='Copy',1600);
+    }
+  });
+}
 const D=[["0x30", "0", "Minimize button", "U+1F5D5"], ["0x31", "1", "Maximize button", "U+1F5D6"], ["0x32", "2", "Restore button", "U+1F5D7"], ["0x33", "3", "Scroll arrow left", "U+23F4"], ["0x34", "4", "Scroll arrow right", "U+23F5"], ["0x35", "5", "Scroll arrow up", "U+23F6"], ["0x36", "6", "Scroll arrow down / drop-down", "U+23F7"], ["0x37", "7", "Down arrow to bar", "U+2B73"], ["0x38", "8", "Small right arrow (submenu)", "U+1F782"], ["0x39", "9", "Small down arrow", "U+1F783"], ["0x57", "W", "Window picture", "U+1FA9F"], ["0x61", "a", "Menu check mark", "U+2714"], ["0x62", "b", "Check box check mark", "U+2713"], ["0x63", "c", "Check box inner frame, top and left", "U+1FB7D"], ["0x64", "d", "Check box inner frame, bottom and right", "U+1FB7F"], ["0x65", "e", "Check box outer frame, top and left", "U+23BE"], ["0x66", "f", "Check box outer frame, bottom and right", "U+23CC"], ["0x67", "g", "Check box face", "U+2B1B"], ["0x68", "h", "Menu radio bullet", "U+2022"], ["0x69", "i", "Radio button dot (selected)", "U+25CF"], ["0x6A", "j", "Radio button outer ring, top-left half", "U+25DC"], ["0x6B", "k", "Radio button outer ring, bottom-right half", "U+25DE"], ["0x6C", "l", "Radio button inner ring, top-left half", "U+25DC"], ["0x6D", "m", "Radio button inner ring, bottom-right half", "U+25DE"], ["0x6E", "n", "Radio button face", "U+2B24"], ["0x6F", "o", "Size grip, light lines", "U+1FB9E"], ["0x70", "p", "Size grip, shadow lines", "U+1FB9E"], ["0x71", "q", "Horizontal line", "U+2500"], ["0x72", "r", "Close button", "U+1F5D9"], ["0x73", "s", "Help (?) button", "U+2753"], ["0x74", "t", "Spin button up", "U+2BC5"], ["0x75", "u", "Spin button down", "U+2BC6"], ["0x76", "v", "Up-down arrow", "U+2B0D"], ["0x77", "w", "Small left arrow (submenu, right-to-left)", "U+1F780"], ["0x78", "x", "Size grip for right-to-left windows, light lines", "U+1FB9F"], ["0x79", "y", "Size grip for right-to-left windows, shadow lines", "U+1FB9F"]];
 const sz=document.getElementById('sz'),win=document.getElementById('win');
 const sz2=()=>{win.style.setProperty('--c',sz.value+'px');document.getElementById('szv').textContent=sz.value+' px'};sz.addEventListener('input',sz2);sz2();

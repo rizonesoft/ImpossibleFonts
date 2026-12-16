@@ -202,7 +202,7 @@ class OpenSamples(unittest.TestCase):
             private.mkdir(mode=0o700)
             for slug in rb.SANS:
                 shutil.copytree(ROOT / "families" / slug, root / "families" / slug)
-            shutil.copytree(ROOT / "tools", root / "tools")
+            shutil.copytree(ROOT / "tools", root / "tools", ignore=shutil.ignore_patterns("node_modules"))
             if (ROOT / "build/bases").is_dir():
                 shutil.copytree(ROOT / "build/bases", root / "build/bases")
             for delta in (11, 42):

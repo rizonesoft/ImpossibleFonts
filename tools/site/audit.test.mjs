@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict';
+import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { chromium } from 'playwright-core';
+import { audit, check, inventory, verify } from './audit.mjs';
+
+test('reject partial or repeated evidence', () => {
+  assert.throws(() => verify([]), /missing result/);
+  assert.throws(() => verify(['index.html 360 dark','index.html 360 dark']), /duplicate/);
+  assert.throws(() => verify(['index.html 320 dark']), /unexpected/);
+});
+
+test('reject unsafe paths, missing and extra pages before launching', t => {
+  const root = mkdtempSync(join(tmpdir(), 'site-test-'));
+  t.after(() => rmSync(root,{recursive:true,force:true}));
+  symlinkSync(process.cwd(), join(root,'link'));
+  assert.throws(() => inventory(root), /unsafe entry/);
+  assert.throws(() => inventory(join(root,'link','site')), /unsafe directory/);
+  assert.throws(() => inventory('site/../site'), /traversal/);
+  assert.throws(() => inventory('site/index.html'), /unsafe directory/);
+  rmSync(join(root,'link'));
+  assert.throws(() => inventory(root), /missing or extra/);
+  cpSync('site', root, {recursive:true});
+  writeFileSync(join(root,'extra.html'),'');
+  assert.throws(() => inventory(root), /missing or extra/);
+});
+
+test('shutdown after loss, timeout and interruption, then retry', async () => {
+  for (const error of ['closed','timeout','interrupted']) {
+    let instance;
+    await assert.rejects(audit('site', async browser => {
+      instance = browser;
+      if (error === 'closed') await browser.close();
+      if (error === 'timeout') await new Promise(resolve => browser.once('disconnected', resolve));
+      if (error === 'interrupted') process.emit('SIGTERM');
+    }, 500), new RegExp(error));
+    assert.equal(instance.isConnected(),false);
+  }
+  const browser = await chromium.launch();
+  try {
+    const issues = [];
+    await check(browser,inventory('site'),'barium',360,'dark',(...args) => issues.push(args));
+    assert.deepEqual(issues,[]);
+    assert.deepEqual(browser.contexts(),[]);
+  } finally {
+    await browser.close();
+  }
+});
+
+test('rendered mutations identify the intended rule and element', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'site-test-'));
+  t.after(() => rmSync(root,{recursive:true,force:true}));
+  cpSync('site',root,{recursive:true});
+  const files = inventory(root), path = files.get('barium/index.html');
+  const source = readFileSync(path,'utf8');
+  const browser = await chromium.launch();
+  try {
+    for (const [bad,rule,target] of [
+      [source.replace('<body>','<body><input id="unlabelled">'),'label','#unlabelled'],
+      [source.replace('contenteditable>', 'tabindex="-1" contenteditable>'), 'tab-order', 'textbox'],
+      [source.replace('</style>', '@media(prefers-color-scheme:light){h1{color:#eee;background:white}}</style>'),'color-contrast','h1'],
+      [source.replace('</style>', 'a:focus-visible{outline:none}</style>'),'focus','focus'],
+      [source.replace('</style>', '@media(max-width:400px){body{width:600px}}</style>'),'page-width','html'],
+      [source.replace('<main>', '<main><div id="cut" style="width:4px;overflow:hidden;white-space:nowrap">Long text</div>'),'clipping','#cut'],
+      [source.replace('rel="canonical"', 'rel="other"'),'metadata','canonical'],
+    ]) {
+      assert.notEqual(bad,source);
+      writeFileSync(path,bad);
+      const faults = [];
+      try {
+        await check(browser,files,'barium',360,'light',(...args) => faults.push(args));
+      } catch (error) {
+        if (rule !== 'focus') throw error;
+        assert.match(error.message,/keyboard focus/);
+        continue;
+      }
+      assert(faults.some(([id,el]) => id === rule && el.includes(target)), JSON.stringify([rule,faults]));
+    }
+  } finally {
+    await browser.close();
+  }
+});

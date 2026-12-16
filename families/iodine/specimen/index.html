@@ -9,7 +9,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
 .band{padding:clamp(28px,4vw,60px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .i{font-family:"Iodine";font-style:normal;line-height:1}
@@ -46,7 +46,7 @@ article p{margin:0 0 14px;color:var(--mute);font-size:15px}
 .ba .n{color:var(--ink)}.ba .b{color:var(--mute)}
 .note{font-size:14px;color:var(--mute)}
 .styles .row .out{font-size:clamp(22px,3vw,32px)}
-.sizes .out{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.sizes .out{overflow-wrap:anywhere}
 .key{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--acc);vertical-align:-2px;margin-right:6px}
 footer{background:var(--sky);color:var(--on)}
 footer p{max-width:70ch;margin:0 0 10px}
@@ -62,6 +62,7 @@ pre{background:var(--soft);border-radius:8px;padding:14px;overflow-x:auto;font-s
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
 .ui{display:flex;flex-wrap:wrap;gap:10px}.ui span{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border-radius:8px;padding:10px 14px;font-size:15px}.ui .i{font-size:20px}
 .bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--acc)}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}html{scroll-padding-block:6rem 1rem}
 </style></head><body>
 <header class="band hero"><div class="wrap">
 <div><p class="tag">Impossible OS icon font · stands in for Segoe Fluent Icons and Segoe MDL2 Assets</p>
@@ -70,6 +71,7 @@ pre{background:var(--soft);border-radius:8px;padding:14px;overflow-x:auto;font-s
 <div class="big" aria-hidden="true">&#xE713; &#xE721; &#xE80F;<br>&#xE715; &#xE701; &#xE767;</div>
 </div></header>
 <nav><div class="scroll"><a href="#find">Find an icon</a><a href="#ui">In use</a><a href="#coverage">Coverage</a><a href="#use">How to use it</a></div></nav>
+<main>
 
 <section class="band" id="find"><div class="wrap">
 <h2>Every Segoe icon code point</h2>
@@ -79,7 +81,7 @@ pre{background:var(--soft);border-radius:8px;padding:14px;overflow-x:auto;font-s
 <label>Size <span id="szv">32 px</span><input id="sz" type="range" min="16" max="64" value="32"></label>
 </div>
 <p class="note"><span class="key2"></span>Gap: no icon yet, so apps show an empty box or another font's icon there. <span class="keyx"></span>A Fluent icon turned or mirrored to face the way Segoe's does. Names are Segoe Fluent Icons' names, with the MDL2 name added where it differs.</p>
-<p id="count" class="note"></p>
+<p id="count" class="note" role="status"></p>
 <div class="tiles" id="tiles"></div>
 <p style="text-align:center"><button id="more" style="font:600 15px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer">Show more</button></p>
 </div></section>
@@ -111,13 +113,14 @@ pre{background:var(--soft);border-radius:8px;padding:14px;overflow-x:auto;font-s
 <p>Install Iodine-Regular.ttf. The substitution rule makes apps that ask for Segoe Fluent Icons or Segoe MDL2 Assets get Iodine when those fonts aren't installed.</p>
 </div><div>
 <h3>On the web</h3>
-<pre>&lt;link rel="stylesheet" href="iodine.css"&gt;
+<pre tabindex="0">&lt;link rel="stylesheet" href="iodine.css"&gt;
 &lt;span class="iodine iodine-Settings"
       aria-hidden="true"&gt;&lt;/span&gt;</pre>
 <p class="note">Or set font-family: Iodine and use the code point, for example &amp;#xE713;.</p>
 </div></div>
 </div></section>
 
+</main>
 <footer class="band"><div class="wrap">
 <h3>Licence and files</h3>
 <p>Iodine is built from Fluent UI System Icons, Copyright (c) 2020 Microsoft Corporation, under the MIT License, kept in the font and in LICENSE.txt. No outlines come from Segoe Fluent Icons or Segoe MDL2 Assets; only Microsoft's public list of code points and names was used to place the icons.</p>
@@ -140,7 +143,7 @@ function render(){
  more.hidden=L.length<=limit;
 }
 q.addEventListener('input',()=>{limit=240;render()});show.addEventListener('input',()=>{limit=240;render()});sz.addEventListener('input',render);
-more.addEventListener('click',()=>{limit+=480;render()});
+more.addEventListener('click',()=>{const start=limit;limit+=480;render();const first=tiles.children[start];if(first){first.tabIndex=-1;first.focus()}});
 render();
 }
 </script>

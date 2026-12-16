@@ -4,3 +4,5 @@ __pycache__/
 sources/
 
 .private/
+
+/tools/site/node_modules/

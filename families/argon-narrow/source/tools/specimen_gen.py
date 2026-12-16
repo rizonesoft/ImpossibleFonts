@@ -81,18 +81,18 @@ def build(F, out):
     note = f'<p class=warn>{e(F["note"])}</p>' if F['note'] else ''
     chips = "".join(f'<button class=tg data-g="{g["k"]}" aria-pressed="{"true" if i==0 else "false"}">{e(g["l"])}</button>' for i,g in enumerate(gs))
     sizes = [9,10,11,12,13,14,16,18,24,32,48,72]
-    wf = "".join(f'<div class=wr><span class=wz>{s}px</span><span class=wt style="font-size:{s}px">{e(F["sample"])}</span></div>' for s in sizes)
+    wf = "".join(f'<div class=wr><span class=wz>{s}px</span><span class=wt tabindex=0 style="font-size:{s}px">{e(F["sample"])}</span></div>' for s in sizes)
     doc = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{F['title']}</title>
 <meta name="claude:search" content="{e(F['search'])}">
 <style>
 {faces}
-:root{{color-scheme:light dark;--bg:{pal['bg']};--ink:{pal['ink']};--soft:{pal['soft']};--acc:{pal['acc']};--mute:color-mix(in srgb,var(--ink) 62%,var(--bg));--line:color-mix(in srgb,var(--ink) 14%,var(--bg))}}
+:root{{color-scheme:light dark;--bg:{pal['bg']};--ink:{pal['ink']};--soft:{pal['soft']};--acc:{pal['acc']};--mute:color-mix(in srgb,var(--ink) 74%,var(--bg));--line:color-mix(in srgb,var(--ink) 14%,var(--bg))}}
 :root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
 *{{box-sizing:border-box;min-width:0}}
 html{{scroll-padding-top:72px}}
-body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "{fam}",system-ui,sans-serif;overflow-x:clip}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "{fam}",system-ui,sans-serif}}
 pre,.scroll{{overflow-x:auto}}
 .band{{padding:clamp(28px,5vw,72px) max(5vw,16px)}}
 .wrap{{max-width:1240px;margin:0 auto}}
@@ -112,7 +112,6 @@ p{{max-width:68ch}}
 @media(max-width:520px){{.figs{{grid-template-columns:minmax(0,1fr)}}}}
 .fig b{{display:block;font-size:clamp(26px,4vw,36px);color:{pal['glow']};line-height:1.1}}.fig span{{font-size:14px;color:#d8d3e4}}
 nav.scroll{{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap;background:var(--bg)}}
-@media(min-width:900px){{nav.scroll{{position:sticky;top:0;z-index:5}}}}
 nav a{{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px}}nav a:hover,nav a:focus-visible{{background:var(--soft)}}
 .alt{{background:var(--soft)}}
 .lede2{{color:var(--mute)}}
@@ -121,7 +120,7 @@ nav a{{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-
 .para{{font-size:17px;line-height:1.5;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}}
 .para .who,.who{{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}}
 .ov{{position:relative;margin-top:20px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:17px;line-height:1.5}}
-.ov .l{{grid-area:1/1}}.ovg{{display:grid}}.ov .a{{color:var(--acc)}}.ov .b{{color:var(--ink);opacity:.55}}
+.ov .l{{grid-area:1/1}}.ovg{{display:grid}}.ov .a{{color:var(--acc)}}.ov .b{{color:var(--ink);opacity:.74}}
 .warn{{border-left:4px solid var(--acc);padding:10px 14px;background:var(--bg);margin-top:20px}}
 .feat{{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:24px;padding:22px 0;border-top:1px solid var(--line)}}
 @media(max-width:760px){{.feat{{grid-template-columns:minmax(0,1fr);gap:8px}}}}
@@ -141,7 +140,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{{outline:3px solid var(
 @media(max-width:600px){{.st{{grid-template-columns:minmax(0,1fr);gap:2px}}}}
 .sn{{font-size:14px;color:var(--mute)}}.ss{{font-size:clamp(24px,4vw,34px)}}
 .wr{{display:grid;grid-template-columns:3.5em minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}}
-.wz{{font-size:13px;color:var(--mute)}}.wt{{white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:1.25}}
+.wz{{font-size:13px;color:var(--mute)}}.wt{{white-space:nowrap;overflow:auto;line-height:1.4;padding-block:.1em}}
 .chips{{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}}
 .det{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.2fr);gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin:12px 0}}
 @media(max-width:600px){{.det{{grid-template-columns:repeat(2,minmax(0,1fr))}}.det .info{{grid-column:1/-1}}}}
@@ -156,12 +155,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{{outline:3px solid var(
 ul.r li{{margin:.4em 0;max-width:72ch}}
 .foot{{background:{pal['tile']};color:#e7e3f0}}.foot a{{color:{pal['glow']}}}
 @media(prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
+:focus-visible{{outline:3px solid currentColor;outline-offset:2px}}html{{scroll-padding-block:6rem 1rem}}
 </style></head><body>
 <header class="band hero"><div class="wrap hgrid">
 <div class=tile aria-hidden=true><span class=n>{F['num']}</span><span class=s>{F['sym']}</span><span class=nm>{fam}</span><span class=m>{F['mass']}</span></div>
 <div><h1>{fam}</h1><p>{e(F['lede'])}</p><p style="font-size:15px;opacity:.8">Replaces {F['replaces']} · built on {base} · version 1.001</p><div class=figs>{figs}</div></div>
 </div></header>
 <nav class=scroll aria-label=Sections><a href="#same">Side by side</a><a href="#new">What’s new</a><a href="#styles">Styles</a><a href="#sizes">Sizes</a><a href="#chars">Characters</a><a href="#notes">Rough edges and licence</a></nav>
+<main>
 <section id=same class="band alt"><div class=wrap>
 <h2>{e(F['sameh'])}</h2><p class=lede2>{e(F['samep'])}</p>
 <div class=two><div class=para style="font-family:'{base}'"><span class=who>{base}</span>{e(F['sample'])}</div><div class=para style="font-family:'{fam}'"><span class=who>{fam}</span>{e(F['sample'])}</div></div>
@@ -179,13 +180,14 @@ ul.r li{{margin:.4em 0;max-width:72ch}}
 <div class=chips role=group aria-label=Style>{chips}</div>
 <div class=chips role=group aria-label=Filter><button class=tg data-f=new aria-pressed=true>New only</button><button class=tg data-f=all aria-pressed=false>All characters</button></div>
 <div class=det aria-live=polite><div class=dg><span class=who>{base}</span><span id=gb class=g></span></div><div class=dg><span class=who>{fam}</span><span id=gn class=g></span></div><div class=info><b id=cp></b><p id=ci></p></div></div>
-<p id=cnt class=cnt></p><div id=grid class=grid></div><button id=more class="tg more" hidden>Show more</button>
+<p id=cnt class=cnt role=status></p><div id=grid class=grid></div><button id=more class="tg more" hidden>Show more</button>
 </div></section>
 <section id=notes class=band><div class=wrap>
 <h2>Rough edges</h2><ul class=r>{rough}</ul>
 <h2 style="margin-top:1.2em">Licence</h2><p>{e(F['lic'])}</p>
 <p class=lede2>The fonts, docs and build scripts are in the Impossible OS fonts folder under {F['slug']}/, with a zip of the whole family.</p>
 </div></section>
+</main>
 <footer class="band foot"><div class=wrap>{fam} 1.001 · Impossible OS · Modifications © 2026 Rizonetech</div></footer>
 <script>
 {{
@@ -212,7 +214,7 @@ function render(reset){{const L=list();if(reset){{grid.innerHTML='';shown=0}}con
  shown+=next.length;more.hidden=shown>=L.length;cnt.textContent=L.length.toLocaleString()+' characters'+(f==='new'?' new in '+FAM+' ('+g.l+')':' in '+FAM+' '+g.l)+(shown<L.length?', showing '+shown.toLocaleString():'');
  if(reset&&L.length)pick(L[0])}}
 grid.addEventListener('click',ev=>{{const b=ev.target.closest('button');if(b)pick(+b.dataset.c)}});
-more.addEventListener('click',()=>render(false));
+more.addEventListener('click',()=>{{const start=shown;render(false);grid.children[start]?.focus()}});
 for(const b of document.querySelectorAll('[data-g]'))b.addEventListener('click',()=>{{document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));g=G.find(x=>x.k===b.dataset.g);render(true)}});
 for(const b of document.querySelectorAll('[data-f]'))b.addEventListener('click',()=>{{document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));f=b.dataset.f;render(true)}});
 render(true);

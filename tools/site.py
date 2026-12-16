@@ -20,7 +20,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
-NAV = ('\n<div style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px">'
+NAV = ('\n<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px">'
        '<a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a></div>')
 REGULAR = {"bismuth": "Bismuth8x12-Regular", "francium": "Francium-Medium", "silicon": "SiliconText-Regular"}
 EXTRA = {"indium": ["Indium-SemiBold", "IndiumDisplay-SemiBold"],
@@ -88,21 +88,34 @@ def decode(path, data):
 
 class Specimen(HTMLParser):
     """Locate the real opening body, excluding comments and stylesheets."""
-    def __init__(self, path, data):
+    def __init__(self, path, data, slug, name):
         super().__init__()
         text = decode(path, data)
         self.starts = []
+        self.heads = []
         self.feed(text)
         self.close()
         require(len(self.starts) == 1 and "All Impossible OS fonts" not in text, path, "expected one body without navigation")
         line, col, tag = self.starts[0]
         offset = sum(len(part) + 1 for part in text.split("\n")[:line-1]) + col + len(tag)
-        result = text[:offset] + NAV + text[offset:]
+        require(len(self.heads) == 1, path, "expected one closing head")
+        line, col = self.heads[0]
+        head = sum(len(part) + 1 for part in text.split("\n")[:line-1]) + col
+        require(head < offset, path, "expected head before body")
+        metadata = (f'<meta name="description" content="Explore the {name} type specimen for Impossible OS. '
+                    f'See the lettering and try {name} in your browser.">\n'
+                    f'<link rel="canonical" href="https://fonts.impossibleos.co/{slug}/">\n'
+                    '<meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">\n')
+        result = text[:head] + metadata + text[head:offset] + NAV + text[offset:]
         body = document(result).find("body")
         require(body is not None and len(body) and body[0].find("a[@href='../']") is not None
                 and not any(k in body.attrib for k in ("hidden", "inert")),
                 path, "navigation must start the document body")
         self.published = result.encode()
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.heads.append(self.getpos())
 
     def handle_starttag(self, tag, attrs):
         if tag == "body":
@@ -226,7 +239,7 @@ def sources():
             if path not in outputs:
                 data = read(path)
                 if path == spec / "index.html":
-                    data = Specimen(path, data).published
+                    data = Specimen(path, data, slug, name).published
                 if path.suffix == ".woff2":
                     canonical = fonts / source_name(slug, path.name)
                     require(not plain(canonical, optional=True), manifest, f"unmapped copy {path}")
@@ -275,7 +288,7 @@ def css_urls(tokens):
             yield from css_urls(getattr(token, attr, None) or [])
 
 
-def resources(page, text, candidates):
+def resources(page, text, candidates, address):
     if page.suffix == ".css":
         yield from css_urls(tinycss2.parse_stylesheet(text))
         return
@@ -292,6 +305,8 @@ def resources(page, text, candidates):
             elif key in ("srcset", "imagesrcset"):
                 yield from candidates(value)
             elif key in ("src", "href", "poster") or (el.tag == "object" and key == "data"):
+                if el.tag == "link" and el.attrib == {"rel": "canonical", "href": address}:
+                    continue
                 if el.tag == "a" and urlsplit(value).scheme in ("https", "http", "mailto"):
                     continue
                 yield value
@@ -300,8 +315,9 @@ def resources(page, text, candidates):
 def check_links(page, data, paths, checker):
     """Preflight the offline checker's references without probing targets."""
     text = decode(page, data)
-    refs = list(checker["references"](text))
-    refs.extend(resources(page, text, checker["candidates"]))
+    address = checker["canonical"](page.relative_to(ROOT / "site").as_posix())
+    refs = list(checker["references"](text, address))
+    refs.extend(resources(page, text, checker["candidates"], address))
     for part in refs:
         if part.startswith(("#", "data:")):
             continue

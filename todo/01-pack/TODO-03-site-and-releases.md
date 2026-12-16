@@ -104,12 +104,12 @@ The pages were made quickly and never checked with a keyboard, a screen reader's
 1. Audit all 36 pages. Done when: each fault is listed.
 2. Fix them in the specimen source. Done when: the audit is clean.
 
-- [ ] Run axe over the index and all 35 specimens, light and dark, at 360 and 1280 px, from `tools/site/audit.mjs`. Done when: each fault has its page and element. Cheaper substitute: the index only.
-- [ ] Correct contrast, headings, labels and focus in the specimen sources. Done when: the audit reports none. Cheaper substitute: hiding the element.
-- [ ] Stop sideways scrolling and cut letters at 360 px. Done when: the page is as wide as the window on all 36. Cheaper substitute: a smaller font for everything.
-- [ ] Give every page a title, a description, a canonical address and the social picture. Done when: a test finds the four on all 36. Cheaper substitute: the index only.
-- [ ] Replace the Open points block of `site/index.html` with a link to the roadmap. Done when: the visible link reaches the exact plan by keyboard and the old section and fragment are gone. Cheaper substitute: keeping both.
-- [ ] Commit: `site: readable for everyone`
+- [x] Run axe over the index and all 35 specimens, light and dark, at 360 and 1280 px, from `tools/site/audit.mjs`. Done when: each fault has its page and element. Cheaper substitute: the index only.
+- [x] Correct contrast, headings, labels and focus in the specimen sources. Done when: the audit reports none. Cheaper substitute: hiding the element.
+- [x] Stop sideways scrolling and cut letters at 360 px. Done when: the page is as wide as the window on all 36. Cheaper substitute: a smaller font for everything.
+- [x] Give every page a title, a description, a canonical address and the social picture. Done when: a test finds the four on all 36. Cheaper substitute: the index only.
+- [x] Replace the Open points block of `site/index.html` with a link to the roadmap. Done when: the visible link reaches the exact plan by keyboard and the old section and fragment are gone. Cheaper substitute: keeping both.
+- [x] Commit: `site: readable for everyone`
 
 **Test checkpoint:** `node tools/site/audit.mjs site` exits 0, and exits 1 when one label is removed.
 

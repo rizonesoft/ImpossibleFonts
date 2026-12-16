@@ -12,7 +12,7 @@ CSS = """
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
 .band{padding:clamp(28px,4vw,60px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .s{font-family:"%(fam)s";font-style:normal}
 h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:700;line-height:1.05;margin:0 0 .35em}
@@ -54,6 +54,7 @@ def page(title, search, fam, woff, band, acc, body, script):
 <style>
 @font-face{{font-family:"{fam}";src:url(f/{woff}) format("woff2");font-display:block}}
 {CSS % dict(band=band, acc=acc, fam=fam)}
+:focus-visible{{outline:3px solid currentColor;outline-offset:2px}}html{{scroll-padding-block:6rem 1rem}}
 </style></head><body>
 {body}
 <script>{{
@@ -64,7 +65,27 @@ def page(title, search, fam, woff, band, acc, body, script):
 PUA = lambda s: ''.join(chr(0xF000 + ord(c)) if 0x20 <= ord(c) <= 0xFF else c for c in s)
 COPY = """const pua=s=>[...s].map(c=>{const k=c.codePointAt(0);return k>=32&&k<=255?String.fromCodePoint(0xF000+k):c}).join('');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select and copy the text'}setTimeout(()=>b.textContent='Copy',2000)}));"""
+for(const button of document.querySelectorAll('[data-copy]')){
+  const id=button.dataset.copy, status=document.getElementById(id+'-feedback');
+  let timer;
+  button.addEventListener('click',async()=>{
+    if(button.getAttribute('aria-disabled')==='true')return;
+    clearTimeout(timer);
+    button.setAttribute('aria-disabled','true');
+    status.textContent='';
+    try{
+      await navigator.clipboard.writeText(document.getElementById(id).textContent);
+      button.textContent='Copied';
+      status.textContent='Copied to clipboard.';
+    }catch{
+      button.textContent='Retry';
+      status.textContent='Copy failed. Try again or select the text below and copy it manually.';
+    }finally{
+      button.removeAttribute('aria-disabled');
+      timer=setTimeout(()=>button.textContent='Copy',1600);
+    }
+  });
+}"""
 if which == 'sulfur':
     fam, woff = 'Sulfur Symbol', 'SulfurSymbol-Regular.woff2'
     shutil.copy(f'{out}/fonts/woff2/{woff}', f'{f}/{woff}'); shutil.copy(f'{out}/OFL.txt', f'{f}/OFL-SulfurSymbol.txt')
@@ -81,6 +102,7 @@ if which == 'sulfur':
 <div class="big s" aria-label="Sample symbols">{hero}</div>
 </div></header>
 <nav><div class="scroll"><a href="#try">Type in it</a><a href="#slots">Every slot</a><a href="#pieces">Tall brackets</a><a href="#use">How to use it</a></div></nav>
+<main>
 <section class="band" id="try"><div class="wrap">
 <h2>Type the way a Symbol document does</h2>
 <p>Type ordinary keys below. The line under the box shows them as Sulfur Symbol draws them, the way they appear in a document set in Symbol.</p>
@@ -102,10 +124,11 @@ if which == 'sulfur':
 </div></section>
 <section class="band" id="use" style="background:var(--soft)"><div class="wrap cols">
 <div><h3>Install</h3><p><b>Impossible OS and Linux:</b> copy SulfurSymbol-Regular.ttf to ~/.local/share/fonts and run fc-cache -f.<br><b>Windows:</b> right-click the TTF and choose Install for all users.<br><b>Web:</b> load the WOFF2 with @font-face and set text in "Sulfur Symbol".</p>
-<h3>Fontconfig rule</h3><p>Answers for "Symbol" only where Symbol isn't installed. <button type="button" data-copy="c1">Copy</button></p><pre id="c1">{html.escape(conf)}</pre></div>
-<div><h3>Windows substitute</h3><p>Windows applies a substitute even when Symbol is installed, so add this only where it isn't. <button type="button" data-copy="c2">Copy</button></p><pre id="c2">{html.escape(reg)}</pre>
+<h3>Fontconfig rule</h3><p>Answers for "Symbol" only where Symbol isn't installed. <button type="button" data-copy="c1">Copy</button></p><div role="status" id="c1-feedback"></div><pre id="c1" tabindex="0">{html.escape(conf)}</pre></div>
+<div><h3>Windows substitute</h3><p>Windows applies a substitute even when Symbol is installed, so add this only where it isn't. <button type="button" data-copy="c2">Copy</button></p><div role="status" id="c2-feedback"></div><pre id="c2" tabindex="0">{html.escape(reg)}</pre>
 <h3>What's in it</h3><p>Drawings from STIX Two Math 2.12 (SIL Open Font License 1.1). Slots and widths from Adobe's published Symbol font metrics. No outlines from Symbol. Version 1.001, Rizonetech / Impossible OS.</p></div>
 </div></section>
+</main>
 <footer class="band"><div class="wrap"><p>Sulfur Symbol 1.001 is part of the Impossible OS font collection by Rizonetech. Licence: SIL Open Font License 1.1; the page text uses Inter and Outfit, also OFL. Everything on this page loads from the page itself.</p></div></footer>"""
     css_extra = '<style>.pieces{display:flex;flex-wrap:wrap;gap:28px;font-size:56px;line-height:1}.stack{display:inline-block;line-height:1.225}</style>'
     body = body.replace('<nav>', css_extra + '<nav>', 1)
@@ -143,6 +166,7 @@ else:
 <div>{window}</div>
 </div></header>
 <nav><div class="scroll"><a href="#layers">Controls from layers</a><a href="#slots">Every slot</a><a href="#use">How to use it</a></div></nav>
+<main>
 <section class="band" id="layers"><div class="wrap">
 <h2>Controls built from layers</h2>
 <p>The window above is made only of Molybdenum glyphs painted on top of each other in different colours, the way classic Windows draws a check box (outer frame, inner frame, face, check) and a radio button (ring halves, face, dot). Click the check boxes and radio buttons to try them, or change the size.</p>
@@ -158,10 +182,11 @@ else:
 </div></section>
 <section class="band" id="use"><div class="wrap cols">
 <div><h3>Install</h3><p><b>Impossible OS and Linux:</b> copy Molybdenum-Regular.ttf to ~/.local/share/fonts and run fc-cache -f.<br><b>Web:</b> load the WOFF2 with @font-face and type the key letters in an element set in "Molybdenum".</p>
-<h3>Fontconfig rule</h3><p>Answers for "Marlett" only where Marlett isn't installed. <button type="button" data-copy="c1">Copy</button></p><pre id="c1">{html.escape(conf)}</pre></div>
-<div><h3>Windows substitute</h3><p>Windows draws its own window frames with Marlett, so never add this where Marlett is installed. <button type="button" data-copy="c2">Copy</button></p><pre id="c2">{html.escape(reg)}</pre>
+<h3>Fontconfig rule</h3><p>Answers for "Marlett" only where Marlett isn't installed. <button type="button" data-copy="c1">Copy</button></p><div role="status" id="c1-feedback"></div><pre id="c1" tabindex="0">{html.escape(conf)}</pre></div>
+<div><h3>Windows substitute</h3><p>Windows draws its own window frames with Marlett, so never add this where Marlett is installed. <button type="button" data-copy="c2">Copy</button></p><div role="status" id="c2-feedback"></div><pre id="c2" tabindex="0">{html.escape(reg)}</pre>
 <h3>What's in it</h3><p>36 new drawings by Rizonetech / Impossible OS, version 1.000, under the SIL Open Font License 1.1.</p></div>
 </div></section>
+</main>
 <footer class="band"><div class="wrap"><p>Molybdenum 1.000 is part of the Impossible OS font collection by Rizonetech. Licence: SIL Open Font License 1.1; the page text uses Inter and Outfit, also OFL. Everything on this page loads from the page itself.</p></div></footer>"""
     css_extra = """<style>
 .ctrlx{position:relative;display:inline-block;width:1em;height:1em;font-size:var(--c,16px);vertical-align:-.15em;cursor:pointer}

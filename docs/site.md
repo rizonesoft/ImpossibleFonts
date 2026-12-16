@@ -13,9 +13,27 @@ Edit specimen markup, comparison fonts and other original resources in `families
 
 The builder locks the checkout directory during publication. On failure, correct the reported path and rerun. Inspect unexpected files manually. A failed write leaves earlier replacements complete. A stopped writer's staging file in ignored `build/` is outside the site and never reused.
 
+## Reading and testing the pages
+
+The publisher adds a labelled return landmark, a description for the family, the canonical address and the social preview to each specimen. The index owns its own metadata. Only a self-canonical link in the exact published form is exempt from resource checks. Ordinary links to the roadmap and other sites are reader navigation. The image for sharing is in `site/assets/social-preview.png`.
+
+Use Node 22 with the same Chromium revision as the Python check. From the repository root run the following commands.
+
+```sh
+npm ci --prefix tools/site --ignore-scripts --no-audit --no-fund
+node --test tools/site/audit.test.mjs
+node tools/site/audit.mjs site
+```
+
+Each run renders the index and all 35 specimens in fresh offline Chromium contexts at 360 and 1280 CSS pixels in both colour schemes. A successful audit prints 144 distinct results. A diagnostic identifies the page, width, scheme, rule and element. Fix the family specimen and its generator or template together, rebuild and run the checks again. The audit only reads the site. Pack runs the fault tests and the audit. Pages independently checks and audits the exact files before upload.
+
+The original axe scan found insufficient contrast on 18 pages, scrollable regions without keyboard access on 13, missing main landmarks on 26, content outside landmarks on all 35 published specimens and a skipped heading level in Selenium UI. The family styles now wrap long text or provide local scrolling for code, long single-line samples, formulas and bitmap grids. The three dark-only specimens gained light palettes. Tab reaches editable text, copy controls and the roadmap. The character browser moves focus into new results and symbol searches clear the previous selection when nothing matches.
+
+The audit runs automated axe rules for WCAG A and AA through 2.2 and best practices. It also measures the layout and tests representative keyboard sequences, including pagination, comparison settings and empty searches. The copy tests simulate granted and denied clipboard writes inside the page. These checks cannot certify WCAG conformance, speech output, individual glyph ink bounds or rendering in other browsers. Inspect the rendered fonts as part of each design change.
+
 ## Inventory on 2026-12-16
 
-For each family below, the only intended differences from its local specimen are the return link in `index.html` and the listed root licence files. Manganese Math contained the only navigation fault. Its link appeared inside the stylesheet and belongs immediately inside the body. All other files matched byte for byte.
+At the first publication check, the only intended differences from its local specimen are the return link in `index.html` and the listed root licence files. Manganese Math contained the only navigation fault. Its link appeared inside the stylesheet and belongs immediately inside the body. All other files matched byte for byte.
 
 | Family | Return link | Added licence files |
 | --- | --- | --- |
