@@ -81,13 +81,9 @@ Checked against Garamond 2.40 (Regular, Italic and Bold). Results in `docs/check
   Garamond's type, with different proportions (Monotype's italic in particular is much narrower). Measured on
   the 73 basic letters, figures and punctuation, fitting EB Garamond into Garamond's widths would have
   squeezed or spread 32 of them noticeably in Regular, 46 in Bold and 68 in Italic, which would visibly
-  spoil the design. Gold keeps EB Garamond's own widths and spacing. In plain prose, compared with Garamond,
-  Gold Regular runs about 3% narrower, Bold about 1% narrower, Bold Italic about 1% narrower than Garamond's
-  slanted Bold, and Italic about 9% wider. A document laid out in Garamond will rewrap, and long italic
-  passages may run longer.
-- Only advance widths and line-spacing values were read from Garamond (into JSON, with
-  `source/msmetrics.py`), to measure the above. No outline, kerning or other data was copied, and no
-  Microsoft file is part of Gold, its source or its zip.
+  spoil the design. Gold keeps EB Garamond's own widths and spacing. A document laid out in Garamond can rewrap.
+- The private measurement workflow reads only the approved layout data from Garamond. No Microsoft file is part of Gold.
+
 
 ## Coverage
 
@@ -174,16 +170,14 @@ Windows (only on a system without Garamond): `substitution/gold-font-substitutes
 
 ## Building from source
 
-With Python 3, fontTools 4.69, ttfautohint-py and brotli installed:
+Follow [the private measurement instructions](../../../docs/private-metrics.md) at the repository root first. Set `IMPOSSIBLE_METRICS` to the verified digest. From this family directory, use the Python environment from `tools/requirements-build.txt` and a scratch output directory.
 
 ```
 python3 source/build_gold.py source/base OUT_DIR
-python3 source/verify_gold.py source/base OUT_DIR [GARA.json]
+python3 source/verify_gold.py source/base OUT_DIR
 ```
 
-`build_gold.py` writes `OUT_DIR/variable`, `OUT_DIR/unhinted`, `OUT_DIR/ttf` and `OUT_DIR/build-log.txt`.
-The optional `GARA.json` (from `source/msmetrics.py GARA.TTF GARA.json`, run on your own licensed copy of
-Garamond) only adds Garamond's line metrics to the report; it is not included. `source/sheet.py`, `zoom.py`,
+The builder writes static and variable fonts and a build log. The verifier compares the open drawings and checks the released line spacing against the selected private reference. `source/sheet.py`, `zoom.py`,
 `waterfall.py` and `docimages.py` draw the check sheets and the pictures in these docs.
 `python3 source/make_specimen.py gd OUT_DIR/variable/Gold[wght].ttf specimen` writes the specimen page (its web fonts go in `specimen/f/`).
 

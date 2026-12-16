@@ -1,11 +1,18 @@
 """Gold 1.000 checks: every glyph EB Garamond already had keeps its advance width and outline at each weight;
-lists what Gold adds, and prints the line metrics against Garamond's (from msmetrics JSON, if given)."""
-import sys, json, io
+lists what Gold adds, and checks line spacing against the selected private snapshot."""
+import io
+import sys
+from pathlib import Path
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.recordingPen import DecomposingRecordingPen
-base, gold = sys.argv[1], sys.argv[2]
-ms = sys.argv[3:]
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+from measure import selected
+
+if len(sys.argv) != 3:
+    sys.exit("usage: verify_gold.py BASE_DIR FONT_DIR")
+base, gold = sys.argv[1:]
+reference = selected("gold")["Gold-Regular"]
 WEIGHTS = [(400, 'Regular'), (500, 'Medium'), (600, 'SemiBold'), (700, 'Bold'), (800, 'ExtraBold')]
 for italic in (False, True):
     src = f"{base}/EBGaramond{'-Italic' if italic else ''}[wght].ttf"
@@ -32,8 +39,8 @@ for italic in (False, True):
 v = TTFont(f'{gold}/ttf/Gold-Regular.ttf')
 u = v['head'].unitsPerEm
 print("Gold line metric comparison")
-for m in ms:
-    d = json.load(open(m)); vt = d['vert']; U = d['upm']
-    h = vt['hhea']
-    same = (v["hhea"].ascent - v["hhea"].descent + v["hhea"].lineGap) * U == (h[0] - h[1] + h[2]) * u
-    print("Line height matches" if same else "Line height differs")
+ascent, descent = (round(value * u / reference["upm"]) for value in reference["hhea"][:2])
+hh = v["hhea"]
+if (hh.ascent, hh.descent, hh.lineGap) != (ascent, descent, 0):
+    sys.exit("Gold Regular line spacing differs")
+print("Gold Regular line spacing matches")

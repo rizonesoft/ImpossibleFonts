@@ -294,7 +294,14 @@ def slots_for(slug, name):
                 "TungstenDings3": "wingdings3", "RhodiumWeb": "webdings"}[name.split("-")[0]]
         text = (ROOT / "families/tungsten-dings/source/data" / (stem + ".txt")).read_text()
         overrides = json.loads((ROOT / "families/tungsten-dings/source/data/overrides.json").read_text())
-        custom = {int(key, 16) for key, item in overrides.get(stem, {}).items() if "draw" in item}
+        if not isinstance(overrides, dict) or not isinstance(overrides.get(stem, {}), dict):
+            raise ValueError("invalid slot overrides")
+        custom = set()
+        for key, item in overrides.get(stem, {}).items():
+            if not isinstance(item, dict):
+                raise ValueError("invalid override entry")
+            if "draw" in item:
+                custom.add(int(key, 16))
         return custom | {int(pair.split()[0], 16) for pair in text.replace("\n", "|").split("|") if pair.strip()}
     return None
 
@@ -312,6 +319,28 @@ def encode(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
 
 
+def needs_reference(slug, name):
+    """Only the supported desktop styles have Windows counterparts."""
+    style = name.partition("-")[2]
+    if slug in {"argon", "germanium", "nickel-mono", "copper", "terbium"}:
+        return style in {"Regular", "Bold", "Italic", "BoldItalic"}
+    if slug == "vanadium":
+        return name.startswith("Vanadium-")
+    if slug == "selenium-ui":
+        return not style.startswith("Variable")
+    if slug == "francium":
+        return not name.startswith("FranciumVariable")
+    if slug == "gold":
+        return style in {"Regular", "Bold", "Italic"}
+    if slug == "thallium":
+        return style in {"Regular", "Bold"}
+    if slug == "lutetium-mono":
+        return style == "Regular"
+    if slug == "argon-rounded":
+        return style == "Bold"
+    return True
+
+
 def inventory():
     source = json.loads((ROOT / "pack/families.json").read_text(), object_pairs_hook=unique)["families"]
     records = unique((f["slug"], f["measured_from"]) for f in source if "measured_from" in f)
@@ -323,7 +352,9 @@ def inventory():
             raise ValueError(f"{slug}: incorrect reference styles")
         for name, record in styles.items():
             borrowed = "Vanadium-Regular" if name == "Vanadium-ExtraLight" else None
-            if record is None and not borrowed:
+            if (record is not None) != needs_reference(slug, name):
+                raise ValueError(f"{slug}/{name}: incorrect reference assignment")
+            if record is None:
                 continue
             if (not isinstance(record, dict) or record.keys() - {"file", "face", "location", "borrowed_from"}
                     or record.get("borrowed_from") != borrowed

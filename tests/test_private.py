@@ -101,6 +101,15 @@ class Inventory(unittest.TestCase):
                         m.inventory()
             record["location"] = original
 
+    def test_required_style(self):
+        path = ROOT / "pack/families.json"
+        data = json.loads(path.read_text())
+        styles = next(f["measured_from"] for f in data["families"] if f["slug"] == "gold")
+        styles["Gold-Regular"] = None
+        with patch.object(Path, "read_text", return_value=json.dumps(data)):
+            with self.assertRaisesRegex(ValueError, "Gold-Regular"):
+                m.inventory()
+
     def test_borrowed_style(self):
         path = ROOT / "pack/families.json"
         data = json.loads(path.read_text())
@@ -376,13 +385,23 @@ class Private(unittest.TestCase):
         gold = ROOT / "families/gold"
         for slug in ("gold", "platinum"):
             script = ROOT / "families" / slug / "source/make_specimen.py"
-            self.execute(script, "gd", gold / "fonts/variable/Gold[wght].ttf", self.root)
-            page = (self.root / "index.html").read_bytes()
+            dest = self.root / slug
+            self.execute(script, "gd", gold / "fonts/variable/Gold[wght].ttf", dest)
+            page = (dest / "index.html").read_bytes()
+            self.assertNotRegex(page.decode(), r"\d+% (narrower|wider)")
             self.assertTrue(page == (gold / "specimen/index.html").read_bytes())
             self.assertNotIn(b"Garamond sets its lines", page)
         for path in (gold / "docs/README.md", ROOT / "families/nickel-mono/docs/README.md",
                      ROOT / "site/gold/index.html"):
             self.assertNotRegex(path.read_text(), r"Consolas Windows limits \(\d|hhea and typo \d|Garamond sets its lines")
+
+    def test_gold_verification(self):
+        gold = ROOT / "families/gold"
+        self.assertFalse((gold / "source/msmetrics.py").exists())
+        self.assertNotIn("GARA.json", (gold / "docs/README.md").read_text())
+        with patch.dict(m.os.environ, {"IMPOSSIBLE_METRICS": ""}):
+            with self.assertRaisesRegex(ValueError, "IMPOSSIBLE_METRICS"):
+                self.execute(gold / "source/verify_gold.py", gold / "source/base", gold / "fonts")
 
     def test_public_disclosures(self):
         for slug in ("nickel-mono", "manganese-math", "argon-narrow"):
@@ -474,6 +493,16 @@ class Command(unittest.TestCase):
         self.failure("check reference sample.ttf face 0")
         self.font.write_bytes(saved)
         self.retry()
+
+    def test_bad_slot_map(self):
+        folder = m.ROOT / "families/tungsten-dings/source/data"
+        folder.mkdir(parents=True)
+        (folder / "wingdings.txt").write_text("20 0020")
+        m.inventory.return_value = {"tungsten-dings": {"TungstenDings-Regular": {"file": self.font.name}}}
+        for invalid in ("[]", '{"wingdings":[]}', '{"wingdings":{"FF":false}}'):
+            with self.subTest(invalid=invalid):
+                (folder / "overrides.json").write_text(invalid)
+                self.failure("check the reference inventory and public slot maps")
 
     def test_inventory(self):
         with patch.object(m, "inventory", side_effect=ValueError("private details")):
@@ -591,7 +620,7 @@ class CommitCheck(unittest.TestCase):
             self.assertEqual(hook("--commit", "HEAD").returncode, 0)
             git("commit", "--allow-empty", "-qm", "clean range")
             self.assertEqual(hook("--commit-range", base, "HEAD").returncode, 0)
-            for kind in ("Arial", "Candara", "Corbel", "Constantia", "collection", "snapshot", "legacy"):
+            for kind in ("Ink Free", "Lucida Sans Unicode", "Arial", "Candara", "Corbel", "Constantia", "collection", "snapshot", "legacy"):
                 with self.subTest(kind=kind):
                     base = git("rev-parse", "HEAD")
                     if kind == "snapshot":

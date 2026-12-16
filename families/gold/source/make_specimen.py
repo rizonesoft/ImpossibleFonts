@@ -60,7 +60,7 @@ C = {
      ('Reversed quote and double low line','', '‛Tis the season ‗‗‗ <i>‛Tis the season</i>', 'U+201B is drawn as its own outline, slanted in the italic and following the weight. U+2017 is Garamond’s double low line.', ''),
      ('Small caps, swashes and ligatures, kept','smcp,onum,swsh,dlig', 'The Quest of Quentin, 1984 — Act the first', 'Everything EB Garamond had is kept unchanged: small and petite caps, figures, fractions, swashes, historical ligatures and seven stylistic sets.', ''),
    ],
-   rough=['Widths are EB Garamond’s, not Garamond’s. In prose, Gold Regular runs about 3% narrower than Garamond, Bold about 1% narrower and Italic about 9% wider, so text set in Garamond rewraps.',
+   rough=['Gold retains EB Garamond’s widths, so text set in Garamond can rewrap.',
           'Older Windows apps use more space between lines to fit the deeper descenders in EB Garamond. A few stacked capitals above 890 units can be clipped there.',
           'Garamond’s 76 DOS-era symbols (box drawing, shades, card suits, smileys) are not included and fall back to another font.',
           'The italic still lacks some IPA and archaic Greek characters that EB Garamond never drew in italic.',

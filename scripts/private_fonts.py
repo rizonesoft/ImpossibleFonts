@@ -5,14 +5,27 @@ import struct
 import subprocess
 import sys
 
-FAMILIES = re.compile(
-    r"^(Candara|Corbel|Constantia|Gabriola|Gadugi|Ebrima|Javanese Text|Leelawadee|Myanmar Text|"
-    r"Nirmala UI|Sylfaen|SimSun|SimHei|Microsoft|Mongolian Baiti|MV Boli|"
-    r"Arial|Times New Roman|Courier New|Calibri|Cambria|Georgia|Verdana|Segoe|Consolas|"
-    r"Palatino Linotype|Garamond|Century Gothic|Comic Sans MS|Wingdings|Webdings|Symbol|"
-    r"Tahoma|Trebuchet MS|Lucida Console|Impact|Franklin Gothic|Bahnschrift|Bookman Old Style|"
-    r"Century Schoolbook|Sitka|Marlett|Terminal|DengXian|"
-    r"Meiryo|Yu Gothic|Malgun Gothic|MS Gothic|NSimSun|MingLiU|GulimChe)(?:[ _-]|$)", re.I)
+# Family labels from https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list
+# plus collection aliases and the pack's Office references. Match complete family prefixes.
+WINDOWS_NAMES = (
+    "Aharoni|Aldhabi|Andalus|Angsana New|AngsanaUPC|Aparajita|Arabic Typesetting|Arial|BIZ UDGothic|"
+    "BIZ UDMincho|BIZ UDPGothic|BIZ UDPMincho|Bahnschrift|Batang|BatangChe|Bookman Old Style|"
+    "Browallia New|BrowalliaUPC|Calibri|Cambria|Candara|Cascadia Code|Cascadia Mono|Century Gothic|"
+    "Century Schoolbook|Comic Sans MS|Consolas|Constantia|Corbel|Cordia New|CordiaUPC|Courier New|"
+    "DFKai-SB|DaunPenh|David|DengXian|DilleniaUPC|DokChampa|Dotum|DotumChe|Ebrima|Estrangelo Edessa|"
+    "EucrosiaUPC|Euphemia|FangSong|FrankRuehl|Franklin Gothic|FreesiaUPC|Gabriola|Gadugi|"
+    "Garamond|Gautami|Georgia|Gill Sans Nova|Gisha|Gulim|GulimChe|Gungsuh|GungsuhChe|HoloLens MDL2 Assets|"
+    "Impact|Ink Free|IrisUPC|Iskoola Pota|JasmineUPC|Javanese Text|KaiTi|Kalinga|Kartika|"
+    "Khmer UI|KodchiangUPC|Kokila|Lao UI|Latha|Leelawadee|Levenim MT|LilyUPC|Lucida Console|"
+    "Lucida Sans Unicode|MS Gothic|MS Mincho|MS PGothic|MS PMincho|MS UI Gothic|MV Boli|"
+    "Malgun Gothic|Mangal|Marlett|Meiryo|Microsoft|MingLiU|MingLiU_HKSCS|Miriam|Mongolian Baiti|"
+    "MoolBoran|Myanmar Text|NSimSun|Narkisim|Neue Haas Grotesk Text Pro|Nirmala UI|Nyala|"
+    "PMingLiU|Palatino Linotype|Plantagenet Cherokee|Raavi|Rockwell Nova|Rod|Sakkal Majalla|"
+    "Sanskrit Text|Segoe|Shonar Bangla|Shruti|SimHei|SimSun|Simplified Arabic|Sitka|Sylfaen|"
+    "Symbol|Tahoma|Terminal|Times New Roman|Traditional Arabic|Trebuchet MS|Tunga|UD Digi Kyokasho|"
+    "Urdu Typesetting|Utsaah|Vani|Verdana|Vijaya|Vrinda|Webdings|Wingdings|Yu Gothic|Yu Mincho"
+).split("|")
+FAMILIES = re.compile(r"^(?:" + "|".join(map(re.escape, WINDOWS_NAMES)) + r")(?:[ _-]|$)", re.I)
 
 
 def measurements(obj):
