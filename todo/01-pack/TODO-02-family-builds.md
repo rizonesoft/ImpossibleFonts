@@ -360,6 +360,15 @@ The website and the README say that 20 families keep the exact widths of the fon
 
 **Publication:** Use a structured catalogue classification tied to report rows. Correct claims at every source including specimen generators, both copies, family guides and the index. Preserve licensing and comparison attribution. Build and check the site, inspect rendered changes and verify pack identity.
 
+**Corrected 2026-12-16 after plan review:**
+
+1. Compare desktop and web advances, mappings and line fields independently for each style including defaults and Silicon and Nickel Mono filename aliases. Detect a web-only change even when staged and published bytes agree.
+2. Use `command -p python3 -I tools/rebuild.py --all --retire` only as the final licensed operation. Hold the rebuild lock throughout, verify the same explicit selection under the private lock before and after the batch, require successful complete rebuild and width audit, then retire through tools/measure.py. Reject competing, failed and interrupted builds without deletion. Ordinary commands retain their selection.
+3. Correct both shared substitution sources, affected family instructions, embedded copies and generated pack. Verify identical mappings and font files. Release the new system tree.
+4. Check public wording against the measured classification and direct-style scope, including the total. Mutate the README, family guide, generator, index, both specimen destinations and substitution text. Run site and pack build and check and inspect rendered changes.
+5. Synchronize the private directory after unlink. Distinguish failure before removal from uncertain completion. Retrying a verified absent selection synchronizes the directory and reports absence without claiming a new build. Test interruption and storage errors on either side of unlink and preserve unrelated snapshots.
+6. Establish a good baseline, mutate a valid Argon advance by one unit in a disposable copy and require the affected style, changed equality count and maximum difference with unchanged control rows. Restore and recheck. Exercise every line field independently with open known answers.
+
 **Build order:**
 
 1. Write `tools/widths.py`. Done when: it prints one line per style.
