@@ -4,7 +4,7 @@
     {
       "slug": "argon",
       "width_claim": "exact",
-      "layout_sha256": "e2bfb6dd72e0b31f91708199824f23b9ebbcf2e982b8b05d6a73e42f103610a9",
+      "layout_sha256": "4f4fff8bc823fdef50a0d8b42f624aacadc2472a6edc9bdcf7d04740c8c0061a",
       "build": [["python3", "-I", "/recipe.py", "argon"]],
       "measured_from": {
         "Argon-Bold": {"file": "arialbd.ttf"},
@@ -33,7 +33,7 @@
     {
       "slug": "titanium",
       "width_claim": "partial",
-      "layout_sha256": "80fdd7d6e48bce91811e295078eaf48b4daf20ef0327a8972c5668762908cb9e",
+      "layout_sha256": "230c6463eb79fb5edca20230b4253c754d38b32aa0a1a7901128aef5c40f4212",
       "measured_from": {
         "Titanium-Bold": {"file": "timesbd.ttf"},
         "Titanium-BoldItalic": {"file": "timesbi.ttf"},
@@ -62,7 +62,7 @@
     {
       "slug": "cobalt-mono",
       "width_claim": "partial",
-      "layout_sha256": "c1d24d8bbce509a65c579928c48500e5868bede24ba1ee0fb25efda834e05718",
+      "layout_sha256": "7569cf2abf9badd92eca832fc971ad8049e7bf3e45f9328ec5ac30d4f43a8a3f",
       "measured_from": {
         "CobaltMono-Bold": {"file": "courbd.ttf"},
         "CobaltMono-BoldItalic": {"file": "courbi.ttf"},
@@ -121,7 +121,7 @@
     {
       "slug": "carbon",
       "width_claim": "partial",
-      "layout_sha256": "9a2aaa1b3bed35c554b23113dcfc087f91c177de251066b13c9558b4f9a93543",
+      "layout_sha256": "c3c13f4c1e76afcef17b45f03571cdee433250623d7e1cf298ae33bb553d0e3b",
       "measured_from": {
         "Carbon-Bold": {"file": "calibrib.ttf"},
         "Carbon-BoldItalic": {"file": "calibriz.ttf"},
@@ -158,7 +158,7 @@
     {
       "slug": "calcium",
       "width_claim": "exact",
-      "layout_sha256": "1ccf4911636940a1220321ceb99d1308f8df181e70fd0c1856f89ea5cc2857d9",
+      "layout_sha256": "cab5b5692369ba2bc5c51b87782218aa75e28b605ffa407faea430db4fbad971",
       "build": [["python3", "-I", "/recipe.py", "calcium"]],
       "measured_from": {
         "Calcium-Bold": {"file": "cambriab.ttf"},
@@ -181,7 +181,7 @@
     {
       "slug": "germanium",
       "width_claim": "partial",
-      "layout_sha256": "5151831b77dcb2d129e6e820fea21b79890ac843b0590a485717b3a93d5eafa6",
+      "layout_sha256": "d483c6b5df69dfb6cb4071bd2bbe40c519c2df50426ed25200882860c62d1c13",
       "build": [["python3", "-I", "/recipe.py", "germanium"]],
       "measured_from": {
         "Germanium-Bold": {"file": "georgiab.ttf"},
@@ -210,7 +210,7 @@
     {
       "slug": "vanadium",
       "width_claim": "partial",
-      "layout_sha256": "e36b4962713fcf7bf0eec3d32853e3dda8980d3d76d78b78ee9ad2e622eb98b0",
+      "layout_sha256": "246e41a0e28e20e65c09d827e125c4bd2c71ec9e185dce2809af3b108a672aa5",
       "build": [["python3", "-I", "/recipe.py", "vanadium"]],
       "measured_from": {
         "Vanadium-Bold": {"file": "verdanab.ttf"},
@@ -238,7 +238,7 @@
     {
       "slug": "selenium-ui",
       "width_claim": "partial",
-      "layout_sha256": "49e375da8cc9b0f95413286f65dbb4d77cd2cf50b90064776edab9f942da49e6",
+      "layout_sha256": "3c51105bfda8ac05d8a85009d81826ca452f32026cee34d1814b964cbc416c4c",
       "build": [["python3", "-I", "/recipe.py", "selenium-ui"]],
       "measured_from": {
         "SeleniumUI-Bold": {"file": "segoeuib.ttf"},
@@ -285,7 +285,7 @@
     {
       "slug": "nickel-mono",
       "width_claim": "partial",
-      "layout_sha256": "af9b9e5be7afde8ca2499838e5132808d69e97da46471d6f64226bf3a12a1f28",
+      "layout_sha256": "21f57cb3e81339e9a655b2e19421b93b77e6ba5ddc86c9a8120ca76c3c612d2e",
       "build": [["python3", "-I", "/recipe.py", "nickel-mono"]],
       "measured_from": {
         "NickelMono-Black": null,
@@ -322,7 +322,7 @@
     {
       "slug": "argon-narrow",
       "width_claim": "exact",
-      "layout_sha256": "823d8f18680393e09bb577d02d5eacc924aeadedd395b27cd3e927c5ed06075e",
+      "layout_sha256": "0944ed892d182e39708bc4e7c2be143f40e1440010d6d0e4f9769a0e43927f84",
       "build": [["python3", "-I", "/recipe.py", "argon-narrow"]],
       "measured_from": {
         "ArgonNarrow-Bold": {"file": "ARIALNB.TTF"},
@@ -347,7 +347,7 @@
     {
       "slug": "platinum",
       "width_claim": "exact",
-      "layout_sha256": "7f177d3be0bede3e47c6b6c56a1c3ceb449b62cc945f33a0592eb8f5e9a92898",
+      "layout_sha256": "93676e39a05548589075adfd6d22bdff9ad78b8b3dcb19d549b62fa7349e6e3c",
       "build": [["python3", "-I", "/recipe.py", "platinum"]],
       "measured_from": {
         "Platinum-Bold": {"file": "palab.ttf"},
@@ -372,7 +372,7 @@
     {
       "slug": "gold",
       "width_claim": "partial",
-      "layout_sha256": "299603e50487b76d812cdab67743062f9b75ff24792ada4f8ded5132bed70530",
+      "layout_sha256": "b0467373e85f6a37cbfa9ff1ce64c90139f3b8d1e653309660c305e65f540b8a",
       "build": [["python3", "-I", "/recipe.py", "gold"]],
       "measured_from": {
         "Gold-Bold": {"file": "GARABD.TTF"},
@@ -403,7 +403,7 @@
     {
       "slug": "cesium",
       "width_claim": "partial",
-      "layout_sha256": "40c977a030f359310d31e21fefe56ee2b0b1938766cd0fd42d18b1fc93eee42f",
+      "layout_sha256": "1be0e22ec3703b6ec273484bb0ca0f53e2f197cd2f6e8898bc914f6232e7dc05",
       "build": [["python3", "-I", "/recipe.py", "cesium"]],
       "measured_from": {
         "Cesium-Bold": {"file": "GOTHICB.TTF"},
@@ -428,7 +428,7 @@
     {
       "slug": "copper",
       "width_claim": "partial",
-      "layout_sha256": "4d2648da07c1cc633c63f5d96014723ac6869b17f07e6c747f1649756d9303af",
+      "layout_sha256": "a38ce22ffdc8a4aeb80c7021da90987a0af149c331a0d6054279c162bee19f49",
       "build": [["python3", "-I", "/recipe.py", "copper"]],
       "measured_from": {
         "Copper-Bold": {"file": "comicbd.ttf"},
@@ -453,7 +453,7 @@
     {
       "slug": "manganese-math",
       "width_claim": "partial",
-      "layout_sha256": "f6feb63d3f9da9327ec7ea7c69005f588ac136c934265d94fc6b4be77f930080",
+      "layout_sha256": "2e944e8391f510f780c7a98479c8eda9ed60083511c84ee63a160a45cfb079a7",
       "build": [["python3", "-I", "/recipe.py", "manganese-math"]],
       "measured_from": {
         "ManganeseMath-Regular": {"file": "cambria.ttc", "face": 1}
@@ -537,7 +537,7 @@
     {
       "slug": "tungsten-dings",
       "width_claim": "exact",
-      "layout_sha256": "930671dbf22c4e7e3ad6a1586df07e8ab12ce822a35023688ab95677c14a34fa",
+      "layout_sha256": "6512d85f0e58675ab0e3e7de8f9761b1a95d292b6afe1df328be08d68e0839bf",
       "build": [["python3", "-I", "/recipe.py", "tungsten-dings"]],
       "measured_from": {
         "TungstenDings-Regular": {"file": "wingding.ttf"},
@@ -559,7 +559,7 @@
     {
       "slug": "rhodium-web",
       "width_claim": "exact",
-      "layout_sha256": "34ba99f5e40a5ce9064fbccce7405ad354fe9458a895e3f72057097ed900e37f",
+      "layout_sha256": "9cf1566f44942835fd75af383e4db69f6a6441d19b645e025aca063fc8baec9c",
       "build": [["python3", "-I", "/recipe.py", "rhodium-web"]],
       "measured_from": {
         "RhodiumWeb-Regular": {"file": "webdings.ttf"}
@@ -579,7 +579,7 @@
     {
       "slug": "sulfur-symbol",
       "width_claim": "exact",
-      "layout_sha256": "1e3776329dbcf9b07f0946ac836e6754b04f25cafaf052528b11ebe15869da55",
+      "layout_sha256": "d942a7aaf1f8be89a9a0c2eb5bc381899e4b873bb11b7588f54032ae491e6ffa",
       "build": [["python3", "-I", "/recipe.py", "sulfur-symbol"]],
       "measured_from": {
         "SulfurSymbol-Regular": {"file": "symbol.ttf"}
@@ -619,7 +619,7 @@
     {
       "slug": "thallium",
       "width_claim": "partial",
-      "layout_sha256": "d55d1361941188f30d3253a38057a6dc438aac1568709320467901b35d96e67e",
+      "layout_sha256": "9bc8cbd0964b22b55676c362d108424cd75af1ac97ad2937d9db7e86d58251e5",
       "build": [["python3", "-I", "/recipe.py", "thallium"]],
       "measured_from": {
         "Thallium-Bold": {"file": "tahomabd.ttf"},
@@ -642,7 +642,7 @@
     {
       "slug": "terbium",
       "width_claim": "exact",
-      "layout_sha256": "55014fea07c45f01b510a7247d8946cad31c3d45d9e2484e23710558285006ff",
+      "layout_sha256": "a3b3f0c5d19599f137b9f574ae6404c0bcf3ebf31855d1c21c815382c11ed771",
       "build": [["python3", "-I", "/recipe.py", "terbium"]],
       "measured_from": {
         "Terbium-Black": null,
@@ -679,7 +679,7 @@
     {
       "slug": "lutetium-mono",
       "width_claim": "partial",
-      "layout_sha256": "5357a8470f2c344c06d2ee19c4265a66800d763163b5d579e0a5af862a27c57c",
+      "layout_sha256": "9cb9aa2cdc7394f2b50e79fbb2fd60aab864175fdcbe5f35936461e5ee728b82",
       "build": [["python3", "-I", "/recipe.py", "lutetium-mono"]],
       "measured_from": {
         "LutetiumMono-Bold": null,
@@ -702,7 +702,7 @@
     {
       "slug": "iridium",
       "width_claim": "exact",
-      "layout_sha256": "56da33db4c3e156e0e6c768dfd85d084bf4cea57effd501bda55040d2e8bfbe8",
+      "layout_sha256": "b334e61776b92fd32fc1a53b79fcadaa5838143288b33390bffbd15ff2d8087b",
       "after": ["argon"],
       "build": [["python3", "-I", "/recipe.py", "iridium"]],
       "measured_from": {
@@ -724,7 +724,7 @@
     {
       "slug": "francium",
       "width_claim": "exact",
-      "layout_sha256": "529debc1ba21d03f4febcf7b3fe32b7d0bd6bc08499f9b6e77a5f285235e3f7f",
+      "layout_sha256": "9ec6ad81484f0a75f7acd9405c9c4d83baa598d556f5ff513579d700fa14b344",
       "after": ["argon"],
       "build": [["python3", "-I", "/recipe.py", "francium"]],
       "measured_from": {
@@ -755,7 +755,7 @@
     {
       "slug": "barium",
       "width_claim": "exact",
-      "layout_sha256": "7fe99f156c9ecaaec0ead0c5e8a6ebc059890ef52e23b8e38832cd73490e77f4",
+      "layout_sha256": "99342468ec9c7fcb3fbdb8264128567aeceb78853fda0c2fa1893c112f8c37be",
       "after": ["argon"],
       "build": [["python3", "-I", "/recipe.py", "barium"]],
       "measured_from": {
@@ -791,7 +791,7 @@
     {
       "slug": "argon-rounded",
       "width_claim": "partial",
-      "layout_sha256": "55e03d3ef0ac4d34887af41cbf9ad7f3d1bed8896f2090b0cd3607885a63ccdf",
+      "layout_sha256": "e217a9215655ed8003909a61b9652185841296bdaf05b1c815db240136dfe55f",
       "after": ["argon"],
       "build": [["python3", "-I", "/recipe.py", "argon-rounded"]],
       "measured_from": {
@@ -816,7 +816,7 @@
     {
       "slug": "boron",
       "width_claim": "partial",
-      "layout_sha256": "80a2d14e8af766173396641755fd00dba497f4720707485fde11baab808166b8",
+      "layout_sha256": "bb039af130d54e928932518fda62c8e855aad738e2fa32200d5f15206f7c76e9",
       "build": [["python3", "-I", "/recipe.py", "boron"]],
       "measured_from": {
         "Boron-Bold": {"file": "BOOKOSB.TTF"},
@@ -841,7 +841,7 @@
     {
       "slug": "cerium",
       "width_claim": "partial",
-      "layout_sha256": "356630b68903a675f4d1f9f9336c2d98fa5a97b53ae5fde06c8ed6af49d0c495",
+      "layout_sha256": "c23d938c4a464e6a3c645707179b42d4a9b8fe3ccde16c6ef9109f4ee9202ed7",
       "build": [["python3", "-I", "/recipe.py", "cerium"]],
       "measured_from": {
         "Cerium-Bold": {"file": "SCHLBKB.TTF"},
@@ -866,7 +866,7 @@
     {
       "slug": "silicon",
       "width_claim": "partial",
-      "layout_sha256": "48f9cbe12dc1cc9aed1b8c4fa0b8454ff48675b03bff0eb380513127b4a40ff0",
+      "layout_sha256": "44513dd9f25cf3e4a11e5d94d3efea207e38cd6dc2afa22e49d30b5b6290a23b",
       "build": [["python3", "-I", "/recipe.py", "silicon"]],
       "measured_from": {
         "SiliconBanner-Bold": {"file": "SitkaVF.ttf", "location": "Banner-Bold"},

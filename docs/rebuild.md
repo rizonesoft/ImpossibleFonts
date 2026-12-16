@@ -221,7 +221,7 @@ The [hosted FontForge job](https://github.com/rizonesoft/ImpossibleFonts/actions
 
 ## Width comparison
 
-After the normal file comparison, the rebuild checks the desktop and web style inventories and the public layout digest for each of the 28 families with counterparts. This also works offline for Carbon, Titanium and Cobalt Mono. The digest covers the public character advances, units per em, line fields and selection flags. A change can preserve aggregate counts while altering individual advances.
+After the normal file comparison, the rebuild checks the desktop and web style inventories and the public layout digest for each of the 28 families with counterparts. This also works offline for Carbon, Titanium and Cobalt Mono. The digest covers the public character to glyph mappings, advances, units per em, line fields and selection flags. A change can preserve aggregate counts while altering individual advances.
 
 To verify a release on a licensed host, follow [private measurement and retirement](private-metrics.md). Run the full batch and compare the standalone audit output with [the ledger](widths.md) before retirement. For a deliberate change, review the affected public styles, update the version and measurement date, then capture the audit output in scratch. An outdated ledger or catalogue gives a nonzero exit even when the report prints. Review each changed row, update the public digest, classification and description in the catalogue, and update the guides, specimen sources and substitution comments together. Rebuild the site and pack and run the audit again. Never use an incomplete report.
 

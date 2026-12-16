@@ -10,7 +10,7 @@ Max em is the largest absolute advance difference as a fraction of an em. The ni
 
 ## Argon 1.101 (exact)
 
-Public layout SHA-256 `e2bfb6dd72e0b31f91708199824f23b9ebbcf2e982b8b05d6a73e42f103610a9`
+Public layout SHA-256 `4f4fff8bc823fdef50a0d8b42f624aacadc2472a6edc9bdcf7d04740c8c0061a`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -27,7 +27,7 @@ Public layout SHA-256 `e2bfb6dd72e0b31f91708199824f23b9ebbcf2e982b8b05d6a73e42f1
 
 ## Titanium 1.001 (partial)
 
-Public layout SHA-256 `80fdd7d6e48bce91811e295078eaf48b4daf20ef0327a8972c5668762908cb9e`
+Public layout SHA-256 `230c6463eb79fb5edca20230b4253c754d38b32aa0a1a7901128aef5c40f4212`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -38,7 +38,7 @@ Public layout SHA-256 `80fdd7d6e48bce91811e295078eaf48b4daf20ef0327a8972c5668762
 
 ## Cobalt Mono 1.001 (partial)
 
-Public layout SHA-256 `c1d24d8bbce509a65c579928c48500e5868bede24ba1ee0fb25efda834e05718`
+Public layout SHA-256 `7569cf2abf9badd92eca832fc971ad8049e7bf3e45f9328ec5ac30d4f43a8a3f`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -49,7 +49,7 @@ Public layout SHA-256 `c1d24d8bbce509a65c579928c48500e5868bede24ba1ee0fb25efda83
 
 ## Carbon 1.000 (partial)
 
-Public layout SHA-256 `9a2aaa1b3bed35c554b23113dcfc087f91c177de251066b13c9558b4f9a93543`
+Public layout SHA-256 `c3c13f4c1e76afcef17b45f03571cdee433250623d7e1cf298ae33bb553d0e3b`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -60,7 +60,7 @@ Public layout SHA-256 `9a2aaa1b3bed35c554b23113dcfc087f91c177de251066b13c9558b4f
 
 ## Calcium 1.100 (exact)
 
-Public layout SHA-256 `1ccf4911636940a1220321ceb99d1308f8df181e70fd0c1856f89ea5cc2857d9`
+Public layout SHA-256 `cab5b5692369ba2bc5c51b87782218aa75e28b605ffa407faea430db4fbad971`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -71,7 +71,7 @@ Public layout SHA-256 `1ccf4911636940a1220321ceb99d1308f8df181e70fd0c1856f89ea5c
 
 ## Germanium 1.101 (partial)
 
-Public layout SHA-256 `5151831b77dcb2d129e6e820fea21b79890ac843b0590a485717b3a93d5eafa6`
+Public layout SHA-256 `d483c6b5df69dfb6cb4071bd2bbe40c519c2df50426ed25200882860c62d1c13`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -88,7 +88,7 @@ Public layout SHA-256 `5151831b77dcb2d129e6e820fea21b79890ac843b0590a485717b3a93
 
 ## Vanadium 1.101 (partial)
 
-Public layout SHA-256 `e36b4962713fcf7bf0eec3d32853e3dda8980d3d76d78b78ee9ad2e622eb98b0`
+Public layout SHA-256 `246e41a0e28e20e65c09d827e125c4bd2c71ec9e185dce2809af3b108a672aa5`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -104,7 +104,7 @@ Public layout SHA-256 `e36b4962713fcf7bf0eec3d32853e3dda8980d3d76d78b78ee9ad2e62
 
 ## Selenium UI 1.101 (partial)
 
-Public layout SHA-256 `49e375da8cc9b0f95413286f65dbb4d77cd2cf50b90064776edab9f942da49e6`
+Public layout SHA-256 `3c51105bfda8ac05d8a85009d81826ca452f32026cee34d1814b964cbc416c4c`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -123,7 +123,7 @@ Public layout SHA-256 `49e375da8cc9b0f95413286f65dbb4d77cd2cf50b90064776edab9f94
 
 ## Nickel Mono 1.001 (partial)
 
-Public layout SHA-256 `af9b9e5be7afde8ca2499838e5132808d69e97da46471d6f64226bf3a12a1f28`
+Public layout SHA-256 `21f57cb3e81339e9a655b2e19421b93b77e6ba5ddc86c9a8120ca76c3c612d2e`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -148,7 +148,7 @@ Public layout SHA-256 `af9b9e5be7afde8ca2499838e5132808d69e97da46471d6f64226bf3a
 
 ## Argon Narrow 1.001 (exact)
 
-Public layout SHA-256 `823d8f18680393e09bb577d02d5eacc924aeadedd395b27cd3e927c5ed06075e`
+Public layout SHA-256 `0944ed892d182e39708bc4e7c2be143f40e1440010d6d0e4f9769a0e43927f84`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -159,7 +159,7 @@ Public layout SHA-256 `823d8f18680393e09bb577d02d5eacc924aeadedd395b27cd3e927c5e
 
 ## Platinum 1.001 (exact)
 
-Public layout SHA-256 `7f177d3be0bede3e47c6b6c56a1c3ceb449b62cc945f33a0592eb8f5e9a92898`
+Public layout SHA-256 `93676e39a05548589075adfd6d22bdff9ad78b8b3dcb19d549b62fa7349e6e3c`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -170,7 +170,7 @@ Public layout SHA-256 `7f177d3be0bede3e47c6b6c56a1c3ceb449b62cc945f33a0592eb8f5e
 
 ## Gold 1.001 (partial)
 
-Public layout SHA-256 `299603e50487b76d812cdab67743062f9b75ff24792ada4f8ded5132bed70530`
+Public layout SHA-256 `b0467373e85f6a37cbfa9ff1ce64c90139f3b8d1e653309660c305e65f540b8a`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -189,7 +189,7 @@ Public layout SHA-256 `299603e50487b76d812cdab67743062f9b75ff24792ada4f8ded5132b
 
 ## Cesium 2.001 (partial)
 
-Public layout SHA-256 `40c977a030f359310d31e21fefe56ee2b0b1938766cd0fd42d18b1fc93eee42f`
+Public layout SHA-256 `1be0e22ec3703b6ec273484bb0ca0f53e2f197cd2f6e8898bc914f6232e7dc05`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -200,7 +200,7 @@ Public layout SHA-256 `40c977a030f359310d31e21fefe56ee2b0b1938766cd0fd42d18b1fc9
 
 ## Copper 1.001 (partial)
 
-Public layout SHA-256 `4d2648da07c1cc633c63f5d96014723ac6869b17f07e6c747f1649756d9303af`
+Public layout SHA-256 `a38ce22ffdc8a4aeb80c7021da90987a0af149c331a0d6054279c162bee19f49`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -213,7 +213,7 @@ Public layout SHA-256 `4d2648da07c1cc633c63f5d96014723ac6869b17f07e6c747f1649756
 
 ## Manganese Math 1.001 (partial)
 
-Public layout SHA-256 `f6feb63d3f9da9327ec7ea7c69005f588ac136c934265d94fc6b4be77f930080`
+Public layout SHA-256 `2e944e8391f510f780c7a98479c8eda9ed60083511c84ee63a160a45cfb079a7`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -221,7 +221,7 @@ Public layout SHA-256 `f6feb63d3f9da9327ec7ea7c69005f588ac136c934265d94fc6b4be77
 
 ## Tungsten Dings 1.001 (exact)
 
-Public layout SHA-256 `930671dbf22c4e7e3ad6a1586df07e8ab12ce822a35023688ab95677c14a34fa`
+Public layout SHA-256 `6512d85f0e58675ab0e3e7de8f9761b1a95d292b6afe1df328be08d68e0839bf`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -231,7 +231,7 @@ Public layout SHA-256 `930671dbf22c4e7e3ad6a1586df07e8ab12ce822a35023688ab95677c
 
 ## Rhodium Web 1.001 (exact)
 
-Public layout SHA-256 `34ba99f5e40a5ce9064fbccce7405ad354fe9458a895e3f72057097ed900e37f`
+Public layout SHA-256 `9cf1566f44942835fd75af383e4db69f6a6441d19b645e025aca063fc8baec9c`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -239,7 +239,7 @@ Public layout SHA-256 `34ba99f5e40a5ce9064fbccce7405ad354fe9458a895e3f72057097ed
 
 ## Sulfur Symbol 1.001 (exact)
 
-Public layout SHA-256 `1e3776329dbcf9b07f0946ac836e6754b04f25cafaf052528b11ebe15869da55`
+Public layout SHA-256 `d942a7aaf1f8be89a9a0c2eb5bc381899e4b873bb11b7588f54032ae491e6ffa`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -247,7 +247,7 @@ Public layout SHA-256 `1e3776329dbcf9b07f0946ac836e6754b04f25cafaf052528b11ebe15
 
 ## Thallium 1.001 (partial)
 
-Public layout SHA-256 `d55d1361941188f30d3253a38057a6dc438aac1568709320467901b35d96e67e`
+Public layout SHA-256 `9bc8cbd0964b22b55676c362d108424cd75af1ac97ad2937d9db7e86d58251e5`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -258,7 +258,7 @@ Public layout SHA-256 `d55d1361941188f30d3253a38057a6dc438aac1568709320467901b35
 
 ## Terbium 1.001 (exact)
 
-Public layout SHA-256 `55014fea07c45f01b510a7247d8946cad31c3d45d9e2484e23710558285006ff`
+Public layout SHA-256 `a3b3f0c5d19599f137b9f574ae6404c0bcf3ebf31855d1c21c815382c11ed771`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -283,7 +283,7 @@ Public layout SHA-256 `55014fea07c45f01b510a7247d8946cad31c3d45d9e2484e237105582
 
 ## Lutetium Mono 1.001 (partial)
 
-Public layout SHA-256 `5357a8470f2c344c06d2ee19c4265a66800d763163b5d579e0a5af862a27c57c`
+Public layout SHA-256 `9cb9aa2cdc7394f2b50e79fbb2fd60aab864175fdcbe5f35936461e5ee728b82`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -294,7 +294,7 @@ Public layout SHA-256 `5357a8470f2c344c06d2ee19c4265a66800d763163b5d579e0a5af862
 
 ## Iridium 1.001 (exact)
 
-Public layout SHA-256 `56da33db4c3e156e0e6c768dfd85d084bf4cea57effd501bda55040d2e8bfbe8`
+Public layout SHA-256 `b334e61776b92fd32fc1a53b79fcadaa5838143288b33390bffbd15ff2d8087b`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -302,7 +302,7 @@ Public layout SHA-256 `56da33db4c3e156e0e6c768dfd85d084bf4cea57effd501bda55040d2
 
 ## Francium 1.001 (exact)
 
-Public layout SHA-256 `529debc1ba21d03f4febcf7b3fe32b7d0bd6bc08499f9b6e77a5f285235e3f7f`
+Public layout SHA-256 `9ec6ad81484f0a75f7acd9405c9c4d83baa598d556f5ff513579d700fa14b344`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -319,7 +319,7 @@ Public layout SHA-256 `529debc1ba21d03f4febcf7b3fe32b7d0bd6bc08499f9b6e77a5f2852
 
 ## Barium 1.001 (exact)
 
-Public layout SHA-256 `7fe99f156c9ecaaec0ead0c5e8a6ebc059890ef52e23b8e38832cd73490e77f4`
+Public layout SHA-256 `99342468ec9c7fcb3fbdb8264128567aeceb78853fda0c2fa1893c112f8c37be`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -341,7 +341,7 @@ Public layout SHA-256 `7fe99f156c9ecaaec0ead0c5e8a6ebc059890ef52e23b8e38832cd734
 
 ## Argon Rounded 1.001 (partial)
 
-Public layout SHA-256 `55e03d3ef0ac4d34887af41cbf9ad7f3d1bed8896f2090b0cd3607885a63ccdf`
+Public layout SHA-256 `e217a9215655ed8003909a61b9652185841296bdaf05b1c815db240136dfe55f`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -352,7 +352,7 @@ Public layout SHA-256 `55e03d3ef0ac4d34887af41cbf9ad7f3d1bed8896f2090b0cd3607885
 
 ## Boron 1.001 (partial)
 
-Public layout SHA-256 `80a2d14e8af766173396641755fd00dba497f4720707485fde11baab808166b8`
+Public layout SHA-256 `bb039af130d54e928932518fda62c8e855aad738e2fa32200d5f15206f7c76e9`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -363,7 +363,7 @@ Public layout SHA-256 `80a2d14e8af766173396641755fd00dba497f4720707485fde11baab8
 
 ## Cerium 1.001 (partial)
 
-Public layout SHA-256 `356630b68903a675f4d1f9f9336c2d98fa5a97b53ae5fde06c8ed6af49d0c495`
+Public layout SHA-256 `c23d938c4a464e6a3c645707179b42d4a9b8fe3ccde16c6ef9109f4ee9202ed7`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -374,7 +374,7 @@ Public layout SHA-256 `356630b68903a675f4d1f9f9336c2d98fa5a97b53ae5fde06c8ed6af4
 
 ## Silicon 1.001 (partial)
 
-Public layout SHA-256 `48f9cbe12dc1cc9aed1b8c4fa0b8454ff48675b03bff0eb380513127b4a40ff0`
+Public layout SHA-256 `44513dd9f25cf3e4a11e5d94d3efea207e38cd6dc2afa22e49d30b5b6290a23b`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |

@@ -38,6 +38,7 @@ def layout(font, slots=None):
         raise ValueError("empty character map")
     os2, hh, metrics = font["OS/2"], font["hhea"], font["hmtx"]
     return dict(upm=font["head"].unitsPerEm,
+                glyph_ids={str(cp): font.getGlyphID(name) for cp, name in cmap.items()},
                 widths={str(cp): metrics[name][0] for cp, name in cmap.items()},
                 hhea=[hh.ascent, hh.descent, hh.lineGap],
                 typo=[os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap],

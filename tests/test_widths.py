@@ -61,6 +61,34 @@ class Widths(unittest.TestCase):
             with self.assertRaises(ValueError):
                 w.layout(font, {32})
 
+    def test_private_font_diagnostics(self):
+        import logging
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "fixture.ttf"
+            with TTFont(ROOT / "system/Argon-Regular.ttf") as font:
+                font["hmtx"][".notdef"] = (40001, 0)
+                font.save(path)
+            stream = io.StringIO()
+            logger = logging.getLogger("fontTools")
+            handler = logging.StreamHandler(stream)
+            logger.addHandler(handler)
+            try:
+                with contextlib.redirect_stderr(stream):
+                    w.measure.read(path)
+            finally:
+                logger.removeHandler(handler)
+            self.assertNotIn("40001", stream.getvalue())
+
+    def test_mapping_swap(self):
+        folder = ROOT / "families/cobalt-mono/fonts"
+        with TTFont(folder / "woff2/CobaltMono-Regular.woff2") as font:
+            before = w.layout(font)
+            cmap = font.getBestCmap()
+            cmap[65], cmap[66] = cmap[66], cmap[65]
+            after = w.layout(font)
+            self.assertEqual(before["widths"], after["widths"])
+            self.assertNotEqual(w.fingerprint(before), w.fingerprint(after))
+
     def test_private_error(self):
         output = io.StringIO()
         with patch.object(w.measure, "selected", side_effect=ValueError("private-marker-987654")), \
@@ -246,11 +274,61 @@ class Claims(unittest.TestCase):
         for text in (index, registry, ledger, (ROOT / "README.md").read_text()):
             self.assertIn(f"{count} families match every shared advance across directly compared styles", text)
 
+    def test_specimen_counts(self):
+        import re
+        ledger = (ROOT / "docs/widths.md").read_text()
+        # Numeric comparisons in prose and fact panels. A missing generator
+        # means the specimen itself owns that passage.
+        sources = {
+            "argon": "specimen.html", "titanium": "make_specimen.py",
+            "cobalt-mono": "tools/specimen.py", "calcium": "gen.py",
+            "germanium": "template.html", "vanadium": "specimen.html",
+            "selenium-ui": None, "argon-narrow": "tools/specimen_gen.py",
+            "platinum": "make_specimen.py", "cesium": "specimen_cesium.py",
+            "copper": "specimen_copper.py", "sulfur-symbol": "gen_specimen.py",
+            "thallium": None, "terbium": None, "lutetium-mono": None,
+            "iridium": "make_specimen.py", "argon-rounded": "make_specimen.py",
+            "boron": "specimen_config.py", "cerium": "specimen_config.py",
+        }
+        families = w.catalogue(ROOT)
+        for slug, source in sources.items():
+            home = ROOT / "families" / slug
+            family = families[slug]
+            body = ledger.split(f"## {family['name']} {family['version']} (")[1].split("\n## ")[0]
+            pairs = [(int(a), int(b)) for a, b in re.findall(r"\| direct \| (\d+) \| (\d+) ", body)]
+            low, high = min(a for a, b in pairs), max(a for a, b in pairs)
+            totals = {a + b for a, b in pairs}
+            expected = {low, high}
+            if len(totals) == 1:
+                expected.update(totals)
+            paths = [home / "specimen/index.html", ROOT / "site" / slug / "index.html"]
+            if source:
+                paths.append(home / "source" / source)
+
+            def check(text):
+                for count in expected:
+                    self.assertIn(f"{count:,}", text)
+                if slug == "argon":
+                    self.assertIn(f"on all {low:,} shared advances", text)
+                    self.assertIn(f"<b>{low:,}</b><span>shared advances", text)
+                if slug == "copper":
+                    equal, different = re.search(r"Copper-Regular \| direct \| (\d+) \| (\d+)", body).groups()
+                    percent = 100 * int(equal) / (int(equal) + int(different))
+                    self.assertIn(f"{percent:.1f} %", text)
+
+            for path in paths:
+                with self.subTest(path=path.relative_to(ROOT)):
+                    text = path.read_text()
+                    check(text)
+                    with self.assertRaises(AssertionError):
+                        check(text.replace(f"{low:,}", "9,999"))
+
     def test_visible_claims(self):
         import html
         import re
         stale = re.compile(
             r"spaced to (?:Georgia|Verdana|Tahoma|Trebuchet MS).s (?:exact )?widths|set to Lucida Console.s cell width|"
+            r"without reflowing|it uses Comic Sans MS Regular.s widths|"
             r"20 (?:families |keep the )|(?:keep|keeps|preserve|preserves) (?:their |its |the )?"
             r"(?:line (?:and page )?breaks|document layout)|(?:break|breaks) in the same places|"
             r"every character is exactly as wide as in Times New Roman|same widths as (?:Courier New|Calibri|Segoe UI)|"

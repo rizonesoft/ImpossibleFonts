@@ -5,6 +5,8 @@ import hashlib
 import io
 import importlib.util
 import json
+import logging
+import warnings
 import os
 import stat
 import sys
@@ -186,6 +188,21 @@ class LayoutView:
         return self._identity.get(name_id)
 
 
+@contextmanager
+def private_diagnostics():
+    # This single-threaded reader must not forward library log arguments or
+    # Python warning text from private tables to any configured handler.
+    previous = logging.root.manager.disable
+    try:
+        logging.disable(logging.CRITICAL)
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            yield
+    finally:
+        logging.disable(previous)
+
+
+@private_diagnostics()
 def read(path, face=0, slots=None, math_fields=(), location=None, expected=None):
     try:
         path = regular_input(path, reference=(face, location, expected))

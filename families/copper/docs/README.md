@@ -20,9 +20,7 @@ comic-lettering style. It has six styles (Light, Light Italic, Regular, Italic, 
 | Comic Sans MS Bold | Copper Bold |
 | Comic Sans MS Bold Italic | Copper Bold Italic |
 
-Copper Light and Light Italic have no Comic Sans MS counterpart (Comic Sans has no light weight). They keep Comic Neue's
-Light design with Comic Sans MS Regular's and Italic's widths, so a document can switch between Light and Regular
-without reflowing.
+Copper Light and Light Italic have no Comic Sans MS counterpart. They keep the lighter Comic Neue design. Switching from Regular to Light changes nine shared advances. Switching from Italic to Light Italic changes seventeen. Check the line breaks after changing weight.
 
 ## Base and licence
 
@@ -55,18 +53,16 @@ The private comparison checks shared advances and vertical spacing. The referenc
 | Italic | Comic Sans MS Italic | 425 (98.2 %) |
 | Bold | Comic Sans MS Bold | 427 (98.6 %) |
 | Bold Italic | Comic Sans MS Bold Italic | 421 (97.2 %) |
-| Light | Comic Sans MS | 423 (97.7 %) |
-| Light Italic | Comic Sans MS Italic | 415 (95.8 %) |
 
 - **Matched:** every basic and accented Latin letter except those listed below, all digits, punctuation, spaces, the
   currency signs Copper has, the maths signs, box drawing and the symbols added in this version.
 - **Line spacing.** Light and Light Italic use the Regular and Italic measurements. Each other style has a direct counterpart.
-- **Not matched, on purpose** (6 to 18 characters per style), because forcing Comic Sans MS's width would have made
+- **Not matched, on purpose** (6 to 12 shared characters per directly compared style), because forcing Comic Sans MS's width would have made
   letters touch or collide:
   - **G** and Ĝ Ğ Ġ Ģ in every style (Comic Sans's G is about 15 % wider than Comic Neue's round G can be spread
     without looking broken, and narrowing the neighbours is worse);
   - in some styles **ß ÿ ą ł ţ** (Comic Neue's tails and descenders reach further than Comic Sans's);
-  - in Bold Italic and Light Italic also **C** and its accented forms, **P**, and in Light Italic **F Æ œ Ǽ**.
+  - in Bold Italic also **C** and its accented forms and **P**.
 - **Not covered at all:** about 270 Comic Sans MS characters, mostly Greek and Cyrillic (Comic Neue has neither), plus
   a few signs (₤ ₧ ₹ ₺ ₻ ₼ ₾ ℓ Ω ℮ ∂) and the Armenian ligatures. Text in those scripts falls back to another font.
 - **How:** the outlines were scaled up uniformly by 12 % (Comic Neue is drawn smaller on the em than Comic Sans MS),
