@@ -101,6 +101,35 @@ class Inventory(unittest.TestCase):
                         m.inventory()
             record["location"] = original
 
+    def test_desktop_input_types(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "pack").mkdir()
+            shutil.copyfile(ROOT / "pack/families.json", root / "pack/families.json")
+            for file in (ROOT / "families").glob("*/fonts/**/*.ttf"):
+                path = root / file.relative_to(ROOT)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+            with patch.object(m, "ROOT", root):
+                self.assertEqual(len(m.inventory()), 28)
+                original = root / "fixture"
+                original.touch()
+                for kind in ("symlink", "fifo", "hardlink", "parent"):
+                    path.unlink()
+                    if kind == "symlink":
+                        path.symlink_to(original)
+                    elif kind == "fifo":
+                        m.os.mkfifo(path)
+                    elif kind == "hardlink":
+                        path.hardlink_to(original)
+                    else:
+                        path.touch()
+                        path.parent.rename(root / "styles")
+                        path.parent.symlink_to(root / "styles", target_is_directory=True)
+                    with self.subTest(kind=kind), self.assertRaises(ValueError):
+                        m.inventory()
+
     def test_catalogue_boundary(self):
         data = json.loads((ROOT / "pack/families.json").read_text())
         family = next(f for f in data["families"] if f["slug"] == "sulfur-symbol")
@@ -414,7 +443,8 @@ class Private(unittest.TestCase):
         gold = ROOT / "families/gold"
         self.assertFalse((gold / "source/msmetrics.py").exists())
         self.assertNotIn("GARA.json", (gold / "docs/README.md").read_text())
-        with patch.dict(m.os.environ, {"IMPOSSIBLE_METRICS": ""}):
+        with patch.dict(m.os.environ, {"IMPOSSIBLE_METRICS": ""}), patch.object(
+                m, "directory", side_effect=m.MissingDirectory("unconfigured")):
             with self.assertRaisesRegex(ValueError, "IMPOSSIBLE_METRICS"):
                 self.execute(gold / "source/verify_gold.py", gold / "source/base", gold / "fonts")
 
@@ -509,6 +539,38 @@ class Command(unittest.TestCase):
         self.font.write_bytes(saved)
         self.retry()
 
+    def test_reference_lookup(self):
+        path = self.font.with_suffix(".ttc")
+        collection = TTCollection()
+        collection.fonts = [TTFont(self.font), TTFont(self.font)]
+        collection.save(path)
+        collection.close()
+        m.inventory.return_value["nickel-mono"]["NickelMono-Regular"] = {"file": path.name, "face": 0}
+        with patch.object(m, "INSTALLED_FONTS", self.font.parent):
+            with self.subTest("unapproved"), self.assertRaises(ValueError):
+                m.read(self.font, expected="Consolas")
+            for links in (1, 2):
+                if links == 2:
+                    path.with_suffix(".alias").hardlink_to(path)
+                with self.subTest(links=links), self.assertRaises(ValueError):
+                    m.read(path, face=1, expected="Consolas")
+                self.assertTrue(m.read(path, face=0, expected="Consolas")["widths"])
+            m.inventory.reset_mock()
+            m.collect()
+            self.assertEqual(m.inventory.call_count, 1)
+
+    def test_selection_context(self):
+        self.retry()
+        with patch.dict(m.os.environ, {"IMPOSSIBLE_METRICS": self.target.stem}):
+            with self.subTest("catalogue"), patch.object(m, "inventory", side_effect=FileNotFoundError("private")), \
+                    self.assertRaisesRegex(ValueError, "inventory"):
+                m.selected("nickel-mono")
+            with self.subTest("busy"), m.locked(self.out), self.assertRaisesRegex(ValueError, "busy"):
+                m.selected("nickel-mono")
+            with self.subTest("directory"), patch.object(m, "directory", side_effect=OSError("private")), \
+                    self.assertRaisesRegex(ValueError, "configuration"):
+                m.selected("nickel-mono")
+
     def test_installed_reference_boundary(self):
         alias = self.font.with_name("alias.ttf")
         alias.hardlink_to(self.font)
@@ -519,9 +581,8 @@ class Command(unittest.TestCase):
             self.assertEqual(m.encode(m.collect()), self.expected)
             with self.assertRaises(ValueError):
                 m.regular_input(self.font)
-            m.inventory.return_value["nickel-mono"]["NickelMono-Regular"]["face"] = 1
             with self.assertRaises(ValueError):
-                m.collect()
+                m.read(self.font, face=1, expected="Consolas")
         self.assertEqual(alias.read_bytes(), self.font.read_bytes())
 
     def test_private_snapshot_links(self):
@@ -799,7 +860,7 @@ class CommitCheck(unittest.TestCase):
             git("add", ".")
             self.assertEqual(hook().returncode, 0)
             git("commit", "-qm", "open bitmap")
-            for kind in ("bitmap", "partial", "Ink Free", "Lucida Sans Unicode", "Arial", "Candara", "Corbel", "Constantia", "collection", "snapshot", "legacy"):
+            for kind in ("bitmap", "partial", "Agency FB", "Algerian", "Book Antiqua", "Ink Free", "Lucida Sans Unicode", "Arial", "Candara", "Corbel", "Constantia", "collection", "snapshot", "legacy"):
                 with self.subTest(kind=kind):
                     base = git("rev-parse", "HEAD")
                     if kind == "bitmap":

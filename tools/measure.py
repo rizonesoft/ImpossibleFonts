@@ -9,6 +9,7 @@ import os
 import stat
 import sys
 from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 
 from fontTools.misc.fixedTools import otRound
@@ -129,10 +130,16 @@ def vary(font, location):
                 setattr(font[tag], attr, getattr(font[tag], attr) + otRound(store[record.VarIdx]))
 
 
+_collection = ContextVar("validated_inventory", default=None)
+
+
 def installed_reference(path, face, location, expected):
     if path.parent != INSTALLED_FONTS or not expected:
         return False
-    for slug, styles in inventory().items():
+    records = _collection.get()
+    if records is None:
+        records = inventory()
+    for slug, styles in records.items():
         for name, record in styles.items():
             if (record and record["file"] == path.name and record.get("face", 0) == face
                     and record.get("location") == location
@@ -154,7 +161,10 @@ def regular_input(path, *, reference=None):
         raise ValueError("unsafe input file")
     # Windows manages shared links for installed fonts. Only the restricted,
     # read-only reference reader consumes those files. Public inputs never share.
-    if info.st_nlink != 1 and not (reference and installed_reference(path, *reference)):
+    if reference is not None and path.parent == INSTALLED_FONTS:
+        if not installed_reference(path, *reference):
+            raise ValueError("unapproved installed reference")
+    elif info.st_nlink != 1:
         raise ValueError("shared input file")
     return path
 
@@ -447,7 +457,11 @@ def inventory():
             or {f["slug"] for f in source} != records.keys() | EXCLUDED):
         raise ValueError("incomplete reference inventory")
     for slug, styles in records.items():
-        expected = {p.stem for p in (ROOT / "families" / slug / "fonts").rglob("*.ttf")}
+        folder = ROOT / "families" / slug / "fonts"
+        for parent in (folder.parent.parent, folder.parent, folder):
+            if not stat.S_ISDIR(parent.lstat().st_mode):
+                raise ValueError("unsafe desktop font directory")
+        expected = {regular_input(p).stem for p in folder.rglob("*.ttf")}
         if not isinstance(styles, dict) or set(styles) != expected or not any(styles.values()):
             raise ValueError(f"{slug}: incorrect reference styles")
         for name, record in styles.items():
@@ -473,6 +487,14 @@ def inventory():
 
 def collect():
     records = inventory()
+    token = _collection.set(records)
+    try:
+        return measure_records(records)
+    finally:
+        _collection.reset(token)
+
+
+def measure_records(records):
     result = {}
     for slug, styles in records.items():
         result[slug] = {}
@@ -489,29 +511,51 @@ def collect():
     return {"private_metrics": 1, "inventory": list(hashlib.sha256(encode(records)).digest()), "families": result}
 
 
+class MissingSnapshot(FileNotFoundError):
+    """A missing selected file, distinct from an unavailable input or directory."""
+
+
 def select(path, slug):
-    folder = directory()
-    with locked(folder):
-        data = collect()
-        raw = encode(data)
-        if Path(path) != folder / filename(raw):
-            raise ValueError("stale snapshot or wrong inventory")
-        verify(Path(path), raw)
-        if isinstance(slug, tuple):
-            return {style: record for name in slug for style, record in data["families"][name].items()}
-        return data["families"][slug]
+    if path is None:
+        digest = os.environ.get("IMPOSSIBLE_METRICS", "")
+        if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            raise ValueError("set IMPOSSIBLE_METRICS to the digest printed by tools/measure.py")
+    try:
+        folder = directory()
+    except (ValueError, OSError):
+        raise ValueError("check private measurement configuration") from None
+    if path is None:
+        path = folder / (digest + ".json")
+    try:
+        with locked(folder):
+            try:
+                data = collect()
+            except InvalidReference:
+                raise
+            except (OSError, ValueError, TypeError, KeyError, csv.Error, OverflowError):
+                raise ValueError("check reference inventory and public slot maps") from None
+            raw = encode(data)
+            if Path(path) != folder / filename(raw):
+                raise ValueError("stale snapshot or wrong inventory")
+            try:
+                verify(Path(path), raw)
+            except FileNotFoundError:
+                raise MissingSnapshot("private snapshot unavailable, repeat measurement") from None
+            except OSError:
+                raise ValueError("cannot access private snapshot, check storage and retry") from None
+            if isinstance(slug, tuple):
+                return {style: record for name in slug for style, record in data["families"][name].items()}
+            return data["families"][slug]
+    except MissingSnapshot:
+        raise
+    except BlockingIOError:
+        raise ValueError("private directory busy, retry later") from None
+    except OSError:
+        raise ValueError("check private directory and permissions") from None
 
 
 def selected(slug):
-    digest = os.environ.get("IMPOSSIBLE_METRICS", "")
-    if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
-        raise ValueError("set IMPOSSIBLE_METRICS to the digest printed by tools/measure.py")
-    try:
-        return select(directory() / (digest + ".json"), slug)
-    except FileNotFoundError:
-        raise FileNotFoundError("private snapshot unavailable, repeat measurement") from None
-    except OSError:
-        raise ValueError("cannot access private snapshot, check storage and retry") from None
+    return select(None, slug)
 
 
 def main():

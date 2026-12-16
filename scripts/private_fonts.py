@@ -5,27 +5,49 @@ import struct
 import subprocess
 import sys
 
-# Family labels from https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list
-# plus collection aliases and the pack's Office references. Match complete family prefixes.
-WINDOWS_NAMES = (
-    "Aharoni|Aldhabi|Andalus|Angsana New|AngsanaUPC|Aparajita|Arabic Typesetting|Arial|BIZ UDGothic|"
-    "BIZ UDMincho|BIZ UDPGothic|BIZ UDPMincho|Bahnschrift|Batang|BatangChe|Bookman Old Style|"
-    "Browallia New|BrowalliaUPC|Calibri|Cambria|Candara|Cascadia Code|Cascadia Mono|Century Gothic|"
-    "Century Schoolbook|Comic Sans MS|Consolas|Constantia|Corbel|Cordia New|CordiaUPC|Courier New|"
-    "DFKai-SB|DaunPenh|David|DengXian|DilleniaUPC|DokChampa|Dotum|DotumChe|Ebrima|Estrangelo Edessa|"
-    "EucrosiaUPC|Euphemia|FangSong|FrankRuehl|Franklin Gothic|FreesiaUPC|Gabriola|Gadugi|"
-    "Garamond|Gautami|Georgia|Gill Sans Nova|Gisha|Gulim|GulimChe|Gungsuh|GungsuhChe|HoloLens MDL2 Assets|"
-    "Impact|Ink Free|IrisUPC|Iskoola Pota|JasmineUPC|Javanese Text|KaiTi|Kalinga|Kartika|"
-    "Khmer UI|KodchiangUPC|Kokila|Lao UI|Latha|Leelawadee|Levenim MT|LilyUPC|Lucida Console|"
-    "Lucida Sans Unicode|MS Gothic|MS Mincho|MS PGothic|MS PMincho|MS UI Gothic|MV Boli|"
-    "Malgun Gothic|Mangal|Marlett|Meiryo|Microsoft|MingLiU|MingLiU_HKSCS|Miriam|Mongolian Baiti|"
-    "MoolBoran|Myanmar Text|NSimSun|Narkisim|Neue Haas Grotesk Text Pro|Nirmala UI|Nyala|"
-    "PMingLiU|Palatino Linotype|Plantagenet Cherokee|Raavi|Rockwell Nova|Rod|Sakkal Majalla|"
-    "Sanskrit Text|Segoe|Shonar Bangla|Shruti|SimHei|SimSun|Simplified Arabic|Sitka|Sylfaen|"
-    "Symbol|Tahoma|Terminal|Times New Roman|Traditional Arabic|Trebuchet MS|Tunga|UD Digi Kyokasho|"
-    "Urdu Typesetting|Utsaah|Vani|Verdana|Vijaya|Vrinda|Webdings|Wingdings|Yu Gothic|Yu Mincho"
-).split("|")
-FAMILIES = re.compile(r"^(?:" + "|".join(map(re.escape, WINDOWS_NAMES)) + r")(?:[ _-]|$)", re.I)
+# Only the reviewed family labels of the pack and its licensed open sources.
+# A list of Windows names cannot cover additional fonts installed by applications.
+OPEN_FAMILIES = frozenset((
+    "Anton|Argon|Argon Medium|Argon Narrow|Argon Rounded|Argon Rounded Bold|"
+    "Argon Rounded Medium|Argon Rounded SemiBold|Argon SemiBold|Barium|Barium Condensed|"
+    "Barium Light|Barium Light Condensed|Barium Light SemiCondensed|Barium SemiBold|"
+    "Barium SemiBold Condensed|Barium SemiBold SemiCondensed|Barium SemiCondensed|"
+    "Barium SemiLight|Barium SemiLight Condensed|Barium SemiLight SemiCondensed|Barlow|"
+    "Barlow Condensed|Barlow Condensed ExtraBold|Barlow Condensed Medium|"
+    "Barlow Condensed SemiBold|Barlow ExtraBold|Barlow Medium|Barlow Semi Condensed|"
+    "Barlow Semi Condensed ExtraBold|Barlow Semi Condensed Medium|"
+    "Barlow Semi Condensed SemiBold|Barlow SemiBold|Bismuth 10x18|Bismuth 12x16|Bismuth 16x12|"
+    "Bismuth 16x8|Bismuth 4x6|Bismuth 5x12|Bismuth 6x8|Bismuth 7x12|Bismuth 8x12|Bismuth 8x8|"
+    "Boron|Calcium|Carbon|Cerium|Cesium|Cobalt Mono|Comic Neue|Comic Neue Light|Copper|"
+    "Copper Light|DejaVu Sans|DejaVu Sans Condensed|DejaVu Sans Mono|EB Garamond|Fira Sans|"
+    "Fira Sans Black|Fira Sans ExtraBold|Fira Sans ExtraLight|Fira Sans Light|Fira Sans Medium|"
+    "Fira Sans SemiBold|Fira Sans Thin|Francium|Francium Demi|Francium Demi Cond|Francium Heavy|"
+    "Francium Medium|Francium Medium Cond|Francium Variable|Francium Variable Thin|Germanium|"
+    "Germanium Medium|Germanium SemiBold|Gold|Gold ExtraBold|Gold Medium|Gold SemiBold|"
+    "Inconsolata|Indium|Indium Black|Indium Display|Indium Display Black|"
+    "Indium Display ExtraBold|Indium Display ExtraLight|Indium Display Light|"
+    "Indium Display Medium|Indium Display SemiBold|Indium Display Thin|Indium ExtraBold|"
+    "Indium ExtraLight|Indium Light|Indium Medium|Indium SemiBold|Indium Thin|Indium Variable|"
+    "Iodine|Iridium|Libre Franklin|Libre Franklin Thin|Lutetium Mono|Manganese Math|Molybdenum|"
+    "Neodymium HK|Neodymium HK Light|Neodymium JP|Neodymium JP Light|Neodymium KR|"
+    "Neodymium KR Light|Neodymium Mono HK|Neodymium Mono JP|Neodymium Mono KR|Neodymium Mono SC|"
+    "Neodymium Mono TC|Neodymium SC|Neodymium SC Light|Neodymium TC|Neodymium TC Light|"
+    "Neodymium UI HK|Neodymium UI HK Light|Neodymium UI JP|Neodymium UI JP Light|"
+    "Neodymium UI KR|Neodymium UI KR Light|Neodymium UI SC|Neodymium UI SC Light|"
+    "Neodymium UI TC|Neodymium UI TC Light|Neon|Nickel Mono|Nickel Mono Black|"
+    "Nickel Mono ExtraBold|Nickel Mono ExtraLight|Nickel Mono Light|Nickel Mono Medium|"
+    "Nickel Mono SemiBold|Nickel Mono Variable|Platinum|Rhodium Web|Selenium UI|"
+    "Selenium UI Light|Selenium UI Semibold|Selenium UI Semilight|Selenium UI Variable|Silicon|"
+    "Silicon Banner|Silicon Banner Semibold|Silicon Display|Silicon Display Semibold|"
+    "Silicon Heading|Silicon Heading Semibold|Silicon Small|Silicon Small Semibold|"
+    "Silicon Subheading|Silicon Subheading Semibold|Silicon Text|Silicon Text Semibold|"
+    "Source Serif 4|Sulfur Symbol|TeX Gyre Adventor|TeX Gyre Bonum|TeX Gyre Pagella|"
+    "TeX Gyre Schola|TeXGyreSchola|Tellurium Mono|Tellurium Mono ExtraLight|"
+    "Tellurium Mono Light|Tellurium Mono SemiBold|Terbium|Terbium Black|Terbium ExtraBold|"
+    "Terbium ExtraLight|Terbium Light|Terbium Medium|Terbium SemiBold|Terbium Thin|Thallium|"
+    "Titanium|Tungsten Dings|Tungsten Dings 2|Tungsten Dings 3|Vanadium|Vanadium Condensed|"
+    "Vanadium ExtraLight"
+).split("|"))
 
 
 def measurements(obj):
@@ -78,6 +100,7 @@ def reference(data):
     else:
         return False
     for base in offsets:
+        identified = False
         for i in range(u16(base + 4)):
             entry = base + 12 + 16 * i
             if data[entry:entry + 4] != b"name":
@@ -89,8 +112,11 @@ def reference(data):
                 if key in (1, 16, 21):
                     raw = data[start + offset:start + offset + size]
                     text = raw.decode("mac_roman" if platform == 1 else "utf-16-be", "replace")
-                    if FAMILIES.match(text.strip()):
+                    if text.strip() not in OPEN_FAMILIES:
                         return True
+                    identified = True
+        if not identified:
+            return True
     return False
 
 
