@@ -61,7 +61,7 @@ test('rendered mutations identify the intended rule and element', async t => {
       [source.replace('<body>','<body><input id="unlabelled">'),'label','#unlabelled'],
       [source.replace('contenteditable>', 'tabindex="-1" contenteditable>'), 'tab-order', 'textbox'],
       [source.replace('</style>', '@media(prefers-color-scheme:light){h1{color:#eee;background:white}}</style>'),'color-contrast','h1'],
-      [source.replace('</style>', 'a:focus-visible{outline:none}</style>'),'focus','focus'],
+      [source.replace('</style>', 'a:focus-visible{outline:none}</style>'),'keyboard','a[href'],
       [source.replace('</style>', '@media(max-width:400px){body{width:600px}}</style>'),'page-width','html'],
       [source.replace('<main>', '<main><div id="cut" style="width:4px;overflow:hidden;white-space:nowrap">Long text</div>'),'clipping','#cut'],
       [source.replace('rel="canonical"', 'rel="other"'),'metadata','canonical'],
@@ -69,14 +69,47 @@ test('rendered mutations identify the intended rule and element', async t => {
       assert.notEqual(bad,source);
       writeFileSync(path,bad);
       const faults = [];
-      try {
-        await check(browser,files,'barium',360,'light',(...args) => faults.push(args));
-      } catch (error) {
-        if (rule !== 'focus') throw error;
-        assert.match(error.message,/keyboard focus/);
-        continue;
-      }
+      await check(browser,files,'barium',360,'light',(...args) => faults.push(args));
       assert(faults.some(([id,el]) => id === rule && el.includes(target)), JSON.stringify([rule,faults]));
+    }
+  } finally {
+    await browser.close();
+  }
+});
+
+test('a skipped scan cannot count as a result', async () => {
+  await assert.rejects(audit('site', async () => {}), /measurement/);
+});
+
+test('browser regressions are reported against their actual controls', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'specimen-'));
+  t.after(() => rmSync(dir,{recursive:true,force:true}));
+  cpSync('site',dir,{recursive:true});
+  const files = inventory(dir), browser = await chromium.launch();
+  try {
+    for (const [slug,from,to,rule,target] of [
+      ['barium','href="../"','href="../../missing.html"','navigation','../../missing.html'],
+      ['barium','href="../"','href="../#missing"','navigation','../#missing'],
+      ['barium','<body>', '<body><script>Object.defineProperty(window,"axe",{value:{run:()=>({violations:[]})}})</script><input id="missing">','label','#missing'],
+      ['argon','<body>', '<body><script>document.addEventListener("keydown",e=>{if(e.key==="Tab" && document.activeElement.tagName==="A")e.preventDefault()})</script>','keyboard','#wt'],
+      ['argon-narrow',"more.addEventListener('click'", "more.addEventListener('unused'",'pagination','#more'],
+      ['calcium',"e.addEventListener('input',show)", "e.addEventListener('unused',show)",'sample','#on'],
+      ['indium','e.style.fontWeight=w','e.style.fontWeight=402','weight','#ed'],
+      ['indium','</style>', '#btxt[style*="401"]{height:3px;overflow:hidden}</style>', 'clipping','#btxt'],
+      ['boron',"addEventListener('focusin',preview)", "addEventListener('unused',preview)",'preview','#zoom'],
+      ['','<main>', '<main><section><h2>Open points</h2></section>', 'roadmap','h2'],
+    ]) {
+      const path = files.get((slug ? slug + '/' : '') + 'index.html');
+      const source = readFileSync(path,'utf8');
+      assert(source.includes(from), slug + ' fixture ' + from);
+      writeFileSync(path,source.replace(from,to));
+      const issues = [];
+      try {
+        await check(browser,files,slug,360,'light',(...args) => issues.push(args));
+      } finally {
+        writeFileSync(path,source);
+      }
+      assert(issues.some(([id,el]) => id === rule && el.includes(target)), JSON.stringify([slug,rule,issues]).slice(0,500));
     }
   } finally {
     await browser.close();

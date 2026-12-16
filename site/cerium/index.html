@@ -58,9 +58,9 @@ textarea{width:100%;min-height:72px;font-family:"Cerium",serif}
 .tabs button{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:2px;font-family:"Cerium",serif}
-.grid span{display:flex;align-items:center;justify-content:center;height:56px;font-size:28px;background:var(--bg);border-radius:4px;cursor:default}
-.grid span:hover{background:var(--acc);color:var(--bg)}
-#zoom{font-family:"Cerium",serif;font-size:120px;line-height:1.1;min-height:140px;display:flex;align-items:center;gap:24px}
+.grid button{font:inherit;color:inherit;border:0;padding:0;display:flex;align-items:center;justify-content:center;min-height:56px;font-size:28px;background:var(--bg);border-radius:4px;cursor:pointer}
+.grid button:hover{background:var(--acc);color:var(--bg)}
+#zoom{font-family:"Cerium",serif;font-size:120px;line-height:1.1;min-height:140px;display:flex;flex-wrap:wrap;overflow-wrap:anywhere;align-items:center;gap:12px}
 #zoom span{font:14px/1.4 "Hanken Grotesk",sans-serif;color:var(--mute)}
 ul.rough li{margin-bottom:8px;max-width:72ch}
 pre,.scroll{overflow-x:auto}
@@ -111,8 +111,8 @@ footer{font-size:14px;color:var(--mute)}
 <section class="band" id="sizes"><div class="wrap"><h2>Sizes</h2><p class="size" style="font-size:9px"><span class="lab">9 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:10px"><span class="lab">10 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:11px"><span class="lab">11 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:12px"><span class="lab">12 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:13px"><span class="lab">13 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:14px"><span class="lab">14 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:16px"><span class="lab">16 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:20px"><span class="lab">20 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:28px"><span class="lab">28 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:40px"><span class="lab">40 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p></div></section>
 <section class="band alt" id="glyphs"><div class="wrap"><h2>Characters</h2>
 <div class="tabs"><button id="t-all" aria-pressed="true">All 1,233 characters</button><button id="t-sc" aria-pressed="false">201 small caps</button></div>
-<div id="zoom" aria-live="polite">A<span>Point at a character to enlarge it.</span></div>
-<div class="grid" id="grid"></div></div></section>
+<div id="zoom" aria-live="polite">A<span>Focus a character and use the arrow keys to enlarge another.</span></div>
+<div class="grid" id="grid" role="group" aria-label="Inspect characters with the arrow keys"></div></div></section>
 <section class="band" id="notes"><div class="wrap"><h2>Compatibility and rough edges</h2>
 <p class="note" style="color:var(--ink)">Cerium follows Century Schoolbook’s line spacing and keeps the original kerning gaps.</p>
 <h3>Rough edges</h3><ul class="rough"><li>Some Greek letters keep Schola’s own width, because Century Schoolbook’s would make them run into their neighbours: α ά ξ τ in Regular, and more in the italics (up to 16 in Bold Italic).</li><li>¡ ¿, comma-below and cedilla letters, ą ę and some tall stacked capitals reach past Century Schoolbook’s line limits and can be clipped in older Windows apps. Browsers, macOS and Linux do not clip.</li><li>No Cyrillic: use Titanium or Gold as the fallback. The Greek accents were placed by rule and have not been reviewed by a native reader.</li><li>The box drawing and symbol glyphs are plain geometric shapes, not drawn in Schola’s own hand.</li><li>Hinting is ttfautohint’s, not hand-tuned.</li></ul>
@@ -143,19 +143,36 @@ feats.forEach(x=>x.addEventListener('change',render));
 document.fonts.ready.then(render); render();
 function grid(sc){
   const list=sc?LOW:CPS;
-  $('grid').innerHTML=list.map(c=>'<span data-c="'+c+'"'+(sc?' style="font-feature-settings:\'smcp\'"':'')+'>&#'+c+';</span>').join('');
+  $('grid').innerHTML=list.map((c,i)=>'<button type="button" aria-label="U+'+c.toString(16).toUpperCase().padStart(4,'0')+'" tabindex="'+(i?-1:0)+'" data-c="'+c+'"'+(sc?' style="font-feature-settings:\'smcp\'"':'')+'>&#'+c+';</button>').join('');
   $('t-all').setAttribute('aria-pressed',!sc); $('t-sc').setAttribute('aria-pressed',sc);
   $('grid').dataset.sc=sc?1:0;
 }
 $('t-all').addEventListener('click',()=>grid(false)); $('t-sc').addEventListener('click',()=>grid(true));
-$('grid').addEventListener('pointerover',e=>{
+const glyphs=document.getElementById('grid');
+glyphs.addEventListener('keydown',e=>{
+  const columns=getComputedStyle(glyphs).gridTemplateColumns.split(' ').length;
+  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}[e.key];
+  if(!step)return;
+  e.preventDefault();
+  const buttons=glyphs.children, index=Array.prototype.indexOf.call(buttons,e.target);
+  buttons[index+step]?.focus();
+});
+glyphs.addEventListener('focusin',e=>{
+  const previous=glyphs.querySelector('[tabindex="0"]');
+  if(previous)previous.tabIndex=-1;
+  e.target.tabIndex=0;
+});
+const preview=e=>{
   const c=e.target.dataset&&e.target.dataset.c; if(!c) return;
   const ch=String.fromCodePoint(+c), z=$('zoom');
   z.innerHTML=''; const g=document.createElement('b'); g.style.fontWeight='400'; g.textContent=ch;
   if($('grid').dataset.sc==='1') g.style.fontFeatureSettings='"smcp"';
   const i=document.createElement('span'); i.textContent='U+'+(+c).toString(16).toUpperCase().padStart(4,'0');
   z.append(g,i);
-});
+};
+glyphs.addEventListener('focusin',preview);
+glyphs.addEventListener('click',preview);
+glyphs.addEventListener('pointerover',preview);
 grid(false);
 }
 </script></body></html>

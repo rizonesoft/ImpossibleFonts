@@ -23,13 +23,16 @@ Use Node 22 with the same Chromium revision as the Python check. From the reposi
 npm ci --prefix tools/site --ignore-scripts --no-audit --no-fund
 node --test tools/site/audit.test.mjs
 node tools/site/audit.mjs site
+python3 tests/site_label.py
 ```
 
-Each run renders the index and all 35 specimens in fresh offline Chromium contexts at 360 and 1280 CSS pixels in both colour schemes. A successful audit prints 144 distinct results. A diagnostic identifies the page, width, scheme, rule and element. Fix the family specimen and its generator or template together, rebuild and run the checks again. The audit only reads the site. Pack runs the fault tests and the audit. Pages independently checks and audits the exact files before upload.
+Each run renders the index and all 35 specimens in fresh offline Chromium contexts at 360 and 1280 CSS pixels in both colour schemes. A successful audit prints 144 distinct results. A diagnostic identifies the page, width, scheme, rule and element. Fix the family specimen and its generator or template together, rebuild and run the checks again. The audit only reads the site. Pack runs the fault tests and the audit. The separate label job removes the index sample label in a temporary copy and expects the CLI to exit 1 with findings for that control in all four combinations. Pages independently checks and audits the exact files before upload.
 
 The original axe scan found insufficient contrast on 18 pages, scrollable regions without keyboard access on 13, missing main landmarks on 26, content outside landmarks on all 35 published specimens and a skipped heading level in Selenium UI. The family styles now wrap long text or provide local scrolling for code, long single-line samples, formulas and bitmap grids. The three dark-only specimens gained light palettes. Tab reaches editable text, copy controls and the roadmap. The character browser moves focus into new results and symbol searches clear the previous selection when nothing matches.
 
-The audit runs automated axe rules for WCAG A and AA through 2.2 and best practices. It also measures the layout and tests representative keyboard sequences, including pagination, comparison settings and empty searches. The copy tests simulate granted and denied clipboard writes inside the page. These checks cannot certify WCAG conformance, speech output, individual glyph ink bounds or rendering in other browsers. Inspect the rendered fonts as part of each design change.
+The browser runs page scripts and measurements in separate JavaScript worlds sharing the rendered DOM. The audit checks local navigation, including fragments on other pages. Each matrix entry requires an axe result with the observed location, viewport and theme. Use Tab to reach a glyph preview and the arrow keys to move within the group in Boron, Cerium, Germanium, Gold, Platinum, Silicon, Titanium, Neon and Neodymium.
+
+The audit runs automated axe rules for WCAG A and AA through 2.2 and best practices. It also measures the layout and tests keyboard sequences on every page, including pagination, comparison settings and empty searches. The copy tests simulate granted and denied clipboard writes inside the page. These checks cannot certify WCAG conformance, speech output, individual glyph ink bounds or rendering in other browsers. Inspect the rendered fonts as part of each design change.
 
 ## Inventory on 2026-12-16
 

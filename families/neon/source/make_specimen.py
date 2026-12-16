@@ -81,9 +81,9 @@ textarea{width:100%;min-height:72px;background:var(--bg);color:var(--ink);border
 .tabs button{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:2px}
-.grid span{display:flex;align-items:center;justify-content:center;height:56px;font-size:32px;background:var(--bg);border-radius:4px;cursor:default}
-.grid span:hover{background:var(--acc)}
-#zoom{font-size:120px;line-height:1.1;min-height:140px;display:flex;align-items:center;gap:24px}
+.grid button{font:inherit;color:inherit;border:0;padding:0;display:flex;align-items:center;justify-content:center;min-height:56px;font-size:32px;background:var(--bg);border-radius:4px;cursor:pointer}
+.grid button:hover{background:var(--acc)}
+#zoom{font-size:120px;line-height:1.1;min-height:140px;display:flex;flex-wrap:wrap;overflow-wrap:anywhere;align-items:center;gap:12px}
 #zoom span{font:14px/1.4 "Hanken Grotesk",sans-serif;color:var(--mute)}
 ul.rough li{margin-bottom:8px;max-width:72ch}
 code{overflow-wrap:anywhere}
@@ -132,11 +132,11 @@ footer{font-size:14px;color:var(--mute)}
 </div></section>
 <section class="band alt" id="glyphs"><div class="wrap">
 <h2>Every emoji</h2>
-<p class="note">All 3,963 fully-qualified sequences, drawn by your browser in Neon. Hover or tap one to see it large. Switch to "Outline" to see the fallback a non-colour app gets; blanks are emoji too new to have an outline design.</p>
+<p class="note">All 3,963 fully-qualified sequences, drawn by your browser in Neon. Hover, tap or use the arrow keys to inspect a character. Switch to "Outline" to see the fallback a non-colour app gets; blanks are emoji too new to have an outline design.</p>
 <div class="tabs" role="group" aria-label="Group" id="gt"></div>
 <div class="tabs" role="group" aria-label="Rendering"><button id="r-c" aria-pressed="true">Colour</button><button id="r-o" aria-pressed="false">Outline</button></div>
-<div id="zoom"><b id="zg" style="font-family:'Neon';font-weight:400">😀</b><span id="zi"></span></div>
-<div class="grid" id="grid"></div>
+<div id="zoom" aria-live="polite"><b id="zg" style="font-family:'Neon';font-weight:400">😀</b><span id="zi"></span></div>
+<div class="grid" id="grid" role="group" aria-label="Inspect characters with the arrow keys"></div>
 </div></section>
 <section class="band" id="notes"><div class="wrap">
 <h2>Compatibility and rough edges</h2>
@@ -167,13 +167,27 @@ const gt=document.getElementById('gt'),grid=document.getElementById('grid'),zg=d
 let cur=Object.keys(DATA)[0],fam='Neon';
 gt.innerHTML=Object.keys(DATA).map(k=>`<button data-k="${k}" aria-pressed="${k===cur}">${k} (${DATA[k].split('\n').length})</button>`).join('');
 const cp=s=>[...s].map(c=>'U+'+c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')).join(' ');
-const draw=()=>{grid.style.fontFamily=`'${fam}'`;zg.style.fontFamily=`'${fam}'`;grid.innerHTML=DATA[cur].split('\n').map(s=>`<span>${s}</span>`).join('');for(const b of gt.children)b.setAttribute('aria-pressed',b.dataset.k===cur)};
+const draw=()=>{grid.style.fontFamily=`'${fam}'`;zg.style.fontFamily=`'${fam}'`;grid.innerHTML=DATA[cur].split('\n').map((s,i)=>`<button type="button" tabindex="${i?-1:0}">${s}</button>`).join('');for(const b of gt.children)b.setAttribute('aria-pressed',b.dataset.k===cur)};
 gt.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;draw()}});
 const rc=document.getElementById('r-c'),ro=document.getElementById('r-o');
 rc.addEventListener('click',()=>{fam='Neon';rc.setAttribute('aria-pressed',true);ro.setAttribute('aria-pressed',false);draw()});
 ro.addEventListener('click',()=>{fam='Neon Outline';ro.setAttribute('aria-pressed',true);rc.setAttribute('aria-pressed',false);draw()});
-const show=e=>{const s=e.target.closest('#grid span');if(s){zg.textContent=s.textContent;zi.textContent=cp(s.textContent)}};
-grid.addEventListener('mouseover',show);grid.addEventListener('click',show);
+const show=e=>{const s=e.target.closest('#grid button');if(s){zg.textContent=s.textContent;zi.textContent=cp(s.textContent)}};
+const glyphs=document.getElementById('grid');
+glyphs.addEventListener('keydown',e=>{
+  const columns=getComputedStyle(glyphs).gridTemplateColumns.split(' ').length;
+  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}[e.key];
+  if(!step)return;
+  e.preventDefault();
+  const buttons=glyphs.children, index=Array.prototype.indexOf.call(buttons,e.target);
+  buttons[index+step]?.focus();
+});
+glyphs.addEventListener('focusin',e=>{
+  const previous=glyphs.querySelector('[tabindex="0"]');
+  if(previous)previous.tabIndex=-1;
+  e.target.tabIndex=0;
+});
+grid.addEventListener('focusin',show);grid.addEventListener('mouseover',show);grid.addEventListener('click',show);
 draw();zi.textContent=cp('😀');
 }
 </script>

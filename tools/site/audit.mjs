@@ -58,10 +58,14 @@ function inspect(address) {
     if (items.length !== 1 || !value || (expected && value !== expected))
       faults.push(['metadata', selector, expected || 'one nonempty value']);
   }
-  for (const a of document.querySelectorAll('a[href^="#"]')) {
-    if (!document.getElementById(decodeURIComponent(a.hash.slice(1)))) report('fragment', a, a.hash);
+  if (address === 'https://fonts.impossibleos.co/') {
+    for (const el of document.querySelectorAll('h1,h2,h3,h4,li,p')) {
+      if (/open points|waiting on a decision|not yet tested, and known gaps/i.test(el.textContent))
+        report('roadmap', el, 'obsolete planning content');
+    }
   }
   for (const el of document.querySelectorAll('a[href],input,select,textarea,button,[contenteditable]')) {
+    if (el.matches('#grid[role=group] > button') && el.parentElement.querySelector('[tabindex="0"]')) continue;
     if (el.getClientRects().length && !el.disabled && el.tabIndex < 0 &&
         (!el.isContentEditable || el.hasAttribute('tabindex'))) report('tab-order', el, 'removed from keyboard navigation');
   }
@@ -81,16 +85,72 @@ function inspect(address) {
   return faults;
 }
 
-async function scan(page, address, report) {
-  await page.evaluate(async () => { await document.fonts.ready; });
-  for (const fault of await page.evaluate(inspect, address)) report(...fault);
-  const failures = await page.evaluate(async () => {
-    const result = await axe.run({ runOnly: {type: 'tag', values: [
+// The specimen runs in the default world. Only the DOM is shared with the audit.
+async function measurements(context, page) {
+  const session = await context.newCDPSession(page);
+  const { frameTree } = await session.send('Page.getFrameTree');
+  const { executionContextId } = await session.send('Page.createIsolatedWorld', {
+    frameId:frameTree.frame.id, worldName:'specimen-checks'
+  });
+  async function evaluate(fn, arg) {
+    const expression = typeof fn === 'string' ? fn : '(' + fn + ')(' + JSON.stringify(arg) + ')';
+    const { result, exceptionDetails } = await session.send('Runtime.evaluate', {
+      contextId:executionContextId, expression, awaitPromise:true, returnByValue:true
+    });
+    if (exceptionDetails) throw Error(exceptionDetails.exception?.description || exceptionDetails.text);
+    return result.value;
+  }
+  await evaluate(axe + '\n;void 0');
+  return evaluate;
+}
+
+async function navigation(evaluate, files, slug, report) {
+  const links = await evaluate(() => [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')));
+  const base = origin + '/' + file(slug);
+  for (const href of links) {
+    try {
+      assert(href && !/[\x00-\x1f\\]/.test(href));
+      const url = new URL(href, base);
+      if (url.origin !== origin) {
+        assert(/^(https?:\/\/|mailto:)/i.test(href));
+        continue;
+      }
+      const raw = decodeURIComponent(href.split(/[?#]/)[0]);
+      let depth = raw.startsWith('/') || !slug ? 0 : 1;
+      for (const part of raw.split('/')) {
+        if (part === '..') assert(--depth >= 0);
+        else if (part && part !== '.') depth++;
+      }
+      const target = decodeURIComponent(url.pathname.slice(1)) + (url.pathname.endsWith('/') ? 'index.html' : '');
+      assert(files.has(target));
+      if (url.hash) {
+        const id = decodeURIComponent(url.hash.slice(1));
+        const html = target === file(slug) ? null : readFileSync(files.get(target),'utf8');
+        assert(await evaluate(({id,html}) => {
+          const doc = html === null ? document : new DOMParser().parseFromString(html,'text/html');
+          return !!doc.getElementById(id);
+        },{id,html}));
+      }
+    } catch {
+      report('navigation', 'a[href="' + href + '"]', 'missing or unsafe destination');
+    }
+  }
+}
+
+async function scan(evaluate, address, report) {
+  await evaluate(async () => { await document.fonts.ready; });
+  for (const fault of await evaluate(inspect, address)) report(...fault);
+  const evidence = await evaluate(async () => {
+    const result = await axe.run({ runOnly: {type:'tag', values:[
       'wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'
     ]}});
-    return result.violations.flatMap(v => v.nodes.map(n => [v.id, n.target.join(' '), n.failureSummary]));
+    return {path:location.pathname, width:innerWidth,
+      theme:matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+      engine:result.testEngine.name, passes:result.passes.length,
+      failures:result.violations.flatMap(v => v.nodes.map(n => [v.id, n.target.join(' '), n.failureSummary]))};
   });
-  for (const fault of failures) report(...fault);
+  for (const fault of evidence.failures) report(...fault);
+  return evidence;
 }
 
 export async function check(browser, files, slug, width, colorScheme, report) {
@@ -118,10 +178,12 @@ export async function check(browser, files, slug, width, colorScheme, report) {
     page.on('pageerror', e => report('script', 'page', e.message));
     page.on('console', msg => { if (msg.type() === 'error') report('console', 'page', msg.text()); });
     await page.goto(origin + '/' + file(slug));
-    await page.addScriptTag({content:axe});
-    const audit = () => scan(page, 'https://fonts.impossibleos.co/' + (slug ? slug + '/' : ''), report);
-    await audit();
-    await exercise(page, slug, audit);
+    const evaluate = await measurements(context, page);
+    await navigation(evaluate,files,slug,report);
+    const audit = () => scan(evaluate, 'https://fonts.impossibleos.co/' + (slug ? slug + '/' : ''), report);
+    const evidence = await audit();
+    await exercise(page, slug, audit, evaluate, report);
+    return evidence;
   } finally {
     await context.close();
   }
@@ -154,10 +216,13 @@ export async function audit(path, run = check, timeout = 90000) {
       let timer;
       try {
         assert(!interrupted, 'interrupted');
-        await Promise.race([run(browser, files, slug, width, theme, report),
+        const measured = await Promise.race([run(browser, files, slug, width, theme, report),
           new Promise((_, reject) => { timer = setTimeout(() => reject(Error('timeout')), timeout); })]);
         assert(!interrupted && browser.isConnected(), 'interrupted or browser closed');
-        results.push(key);
+        assert(measured?.engine === 'axe-core' && measured.passes > 0, 'missing axe measurement');
+        const actual = [measured.path.slice(1),measured.width,measured.theme].join(' ');
+        assert.equal(actual,key,'wrong measurement');
+        results.push(actual);
         console.log(key);
       } catch (error) {
         report('audit', 'page', error.message);

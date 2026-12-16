@@ -86,9 +86,9 @@ textarea{width:100%;min-height:96px}
 .tabs button{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:2px}
-.grid span{display:flex;align-items:center;justify-content:center;height:56px;font-size:28px;background:var(--bg);border-radius:4px;cursor:default}
-.grid span:hover{background:var(--acc);color:var(--bg)}
-#zoom{font-size:120px;line-height:1.1;min-height:140px;display:flex;align-items:center;gap:24px}
+.grid button{font:inherit;color:inherit;border:0;padding:0;display:flex;align-items:center;justify-content:center;min-height:56px;font-size:28px;background:var(--bg);border-radius:4px;cursor:pointer}
+.grid button:hover{background:var(--acc);color:var(--bg)}
+#zoom{font-size:120px;line-height:1.1;min-height:140px;display:flex;flex-wrap:wrap;overflow-wrap:anywhere;align-items:center;gap:12px}
 #zoom span{font:14px/1.4 "Hanken Grotesk",sans-serif;color:var(--mute)}
 ul.rough li{margin-bottom:8px;max-width:72ch}
 code{overflow-wrap:anywhere}
@@ -135,11 +135,11 @@ __FORMS__
 </div></section>
 <section class="band alt" id="glyphs"><div class="wrap">
 <h2>Characters</h2>
-<p class="note">A sample from each block, in the region you pick. Hover or tap one to see it large.</p>
+<p class="note">A sample from each block, in the region you pick. Hover, tap or use the arrow keys to inspect a character.</p>
 <div class="tabs" role="group" aria-label="Block" id="gt"></div>
 <div class="tabs" role="group" aria-label="Region" id="gr"></div>
-<div id="zoom"><b id="zg" style="font-weight:400">永</b><span id="zi"></span></div>
-<div class="grid" id="grid"></div>
+<div id="zoom" aria-live="polite"><b id="zg" style="font-weight:400">永</b><span id="zi"></span></div>
+<div class="grid" id="grid" role="group" aria-label="Inspect characters with the arrow keys"></div>
 </div></section>
 <section class="band" id="notes"><div class="wrap">
 <h2>Compatibility and rough edges</h2>
@@ -170,12 +170,26 @@ $('wf').innerHTML=[10,12,14,16,20,28,40,64].map(s=>`<p class="size" lang="ja" st
 const gt=$('gt'),gr=$('gr'),grid=$('grid'),zg=$('zg'),zi=$('zi');let cb=Object.keys(CH)[0],cr='SC';
 gt.innerHTML=Object.keys(CH).map(k=>`<button data-k="${k}">${k}</button>`).join('');
 gr.innerHTML=R.map(r=>`<button data-r="${r}">${r}</button>`).join('');
-const draw=()=>{const f=`'Neodymium ${cr}'`;grid.style.fontFamily=f;zg.style.fontFamily=f;grid.lang=LANG[cr];zg.lang=LANG[cr];grid.innerHTML=[...CH[cb]].map(c=>`<span>${c}</span>`).join('');
+const draw=()=>{const f=`'Neodymium ${cr}'`;grid.style.fontFamily=f;zg.style.fontFamily=f;grid.lang=LANG[cr];zg.lang=LANG[cr];grid.innerHTML=[...CH[cb]].map((c,i)=>`<button type="button" tabindex="${i?-1:0}">${c}</button>`).join('');
 for(const b of gt.children)b.setAttribute('aria-pressed',b.dataset.k===cb);for(const b of gr.children)b.setAttribute('aria-pressed',b.dataset.r===cr)};
 gt.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cb=b.dataset.k;draw()}});
 gr.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cr=b.dataset.r;draw()}});
-const show=e=>{const s=e.target.closest('#grid span');if(s){zg.textContent=s.textContent;zi.textContent='U+'+s.textContent.codePointAt(0).toString(16).toUpperCase()}};
-grid.addEventListener('mouseover',show);grid.addEventListener('click',show);draw();zi.textContent='U+6C38';
+const show=e=>{const s=e.target.closest('#grid button');if(s){zg.textContent=s.textContent;zi.textContent='U+'+s.textContent.codePointAt(0).toString(16).toUpperCase()}};
+const glyphs=document.getElementById('grid');
+glyphs.addEventListener('keydown',e=>{
+  const columns=getComputedStyle(glyphs).gridTemplateColumns.split(' ').length;
+  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}[e.key];
+  if(!step)return;
+  e.preventDefault();
+  const buttons=glyphs.children, index=Array.prototype.indexOf.call(buttons,e.target);
+  buttons[index+step]?.focus();
+});
+glyphs.addEventListener('focusin',e=>{
+  const previous=glyphs.querySelector('[tabindex="0"]');
+  if(previous)previous.tabIndex=-1;
+  e.target.tabIndex=0;
+});
+grid.addEventListener('focusin',show);grid.addEventListener('mouseover',show);grid.addEventListener('click',show);draw();zi.textContent='U+6C38';
 }
 </script>
 </body></html>'''

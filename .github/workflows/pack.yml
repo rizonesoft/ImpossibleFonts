@@ -45,6 +45,21 @@ jobs:
       - if: github.event_name != 'pull_request'
         run: python3 tools/os_sync.py status
 
+  site-label:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - run: npm ci --prefix tools/site --ignore-scripts --no-audit --no-fund
+      - run: tools/site/node_modules/.bin/playwright-core install --only-shell chromium
+      - run: python3 tests/site_label.py
+
   measured:
     runs-on: ubuntu-26.04
     timeout-minutes: 45

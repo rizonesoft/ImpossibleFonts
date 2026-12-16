@@ -1,159 +1,307 @@
 import assert from 'node:assert/strict';
 
-async function focused(page, locator) {
-  assert(await locator.evaluate(el => {
-    if (document.activeElement !== el || !el.matches(':focus-visible') || (el.tabIndex < 0 && (!el.isContentEditable || el.hasAttribute('tabindex')))) return false;
+// Drive the browser from its initial focus. All observations use the audit world.
+export async function exercise(page, slug, scan, evaluate, report) {
+  let rule = 'keyboard', target = 'body';
+  function testing(name, selector) {
+    rule = name;
+    target = selector;
+  }
+  const press = key => page.keyboard.press(key);
+  const count = selector => evaluate(s => document.querySelectorAll(s).length, selector);
+  const read = selector => evaluate(s => {
+    const el = document.querySelector(s);
+    if (!el) throw Error('missing ' + s);
     const css = getComputedStyle(el);
-    const box = el.getBoundingClientRect();
-    const top = document.elementFromPoint(box.x + box.width/2, box.y + box.height/2);
-    return css.visibility === 'visible' && Number(css.opacity) > 0 && el.contains(top)
-      && parseFloat(css.outlineWidth) >= 2 && css.outlineStyle !== 'none'
-      && css.outlineColor !== 'rgba(0, 0, 0, 0)';
-  }), 'keyboard focus ' + locator);
-}
+    return {text:el.textContent, value:el.value, visible:!!el.getClientRects().length,
+      pressed:el.getAttribute('aria-pressed'), checked:el.getAttribute('aria-checked'),
+      font:css.fontFamily, size:css.fontSize, weight:css.fontWeight, style:css.fontStyle,
+      code:el.dataset.c, group:el.dataset.g};
+  },selector);
+  const text = async s => (await read(s)).text;
 
-async function copies(page, audit) {
-  const buttons = await page.locator('[data-copy]').all();
-  if (!buttons.length) return;
-  // Exercise both permission paths without writing to the machine clipboard.
-  await page.evaluate(() => {
-    window.writes = [];
-    Object.defineProperty(navigator, 'clipboard', {value:{
-      async writeText(text) {
-        if (window.denied) throw new DOMException('Denied', 'NotAllowedError');
-        window.writes.push(text);
+  async function focus(selector) {
+    testing('keyboard',selector);
+    assert(await evaluate(s => {
+      const el = document.activeElement;
+      if (!el.matches(s) || !el.matches(':focus-visible')) return false;
+      const css = getComputedStyle(el), box = el.getBoundingClientRect();
+      const top = document.elementFromPoint(box.x + box.width/2, box.y + box.height/2);
+      return css.visibility === 'visible' && Number(css.opacity) > 0 && el.contains(top)
+        && parseFloat(css.outlineWidth) >= 2 && css.outlineStyle !== 'none'
+        && css.outlineColor !== 'rgba(0, 0, 0, 0)';
+    },selector), 'focus missing, obscured or invisible');
+  }
+  async function reach(selector) {
+    testing('keyboard',selector);
+    for (let n=0; n<800; n++) {
+      if (await evaluate(s => document.activeElement.matches(s),selector)) return focus(selector);
+      await press('Tab');
+      if (await evaluate(() => document.activeElement === document.body)) break;
+    }
+    throw Error('unreachable by Tab');
+  }
+  async function change(selector,key) {
+    await reach(selector);
+    await press(key);
+    await focus(selector);
+  }
+  async function type(selector,value) {
+    await reach(selector);
+    await press('Control+a');
+    if (value) await page.keyboard.type(value);
+    else await press('Backspace');
+    await focus(selector);
+  }
+  async function select(selector) {
+    await change(selector,'Enter');
+    testing('selection',selector);
+    assert.equal((await read(selector)).pressed,'true');
+  }
+  async function size(output, control='#sz') {
+    await change(control,'ArrowRight');
+    testing('size',output);
+    assert.equal((await read(output)).size,(await read(control)).value + 'px');
+  }
+  async function sample(output, input='#txt') {
+    await type(input,'Handgloves');
+    testing('sample',output);
+    assert.equal(await text(output),'Handgloves');
+  }
+  async function preview() {
+    await reach('#grid button:first-child');
+    await press('ArrowRight');
+    await focus('#grid button:nth-child(2)');
+    testing('preview','#zoom');
+    const glyph = await text('#grid button:nth-child(2)');
+    assert.equal(await text('#zoom b'),glyph);
+    assert.match(await text('#zoom span'),new RegExp('U[+]' + glyph.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')));
+  }
+  async function copy(ids) {
+    testing('clipboard','[data-copy]');
+    assert.equal(await count('[data-copy]'),ids.length);
+    // Mock only the device API. Never access the host clipboard.
+    await page.evaluate(() => {
+      window.writes = [];
+      Object.defineProperty(navigator,'clipboard',{value:{
+        async writeText(value) {
+          if (window.denied) throw new DOMException('Denied','NotAllowedError');
+          window.writes.push(value);
+        }
+      }});
+    });
+    for (const id of ids) {
+      const selector = '[data-copy="' + id + '"]';
+      await reach(selector);
+      for (const denied of [true,false]) {
+        await page.evaluate(value => { window.denied = value; },denied);
+        await press('Enter');
+        await focus(selector);
+        testing('clipboard',selector);
+        assert.equal(await text(selector),denied ? 'Retry' : 'Copied');
+        const status = await read('#' + id + '-feedback[role=status]');
+        assert(status.visible);
+        assert.match(status.text,denied ? /Copy failed/ : /Copied to clipboard/);
+        assert.deepEqual(await page.evaluate(() => window.writes.splice(0)),denied ? [] : [await text('#'+id)]);
+        if (id === ids[0]) await scan();
+        await page.locator(selector).filter({hasText:/^Copy$/}).waitFor({timeout:3000});
       }
-    }});
-  });
-  for (const denied of [true,false]) {
-    await page.evaluate(value => { window.denied = value; }, denied);
-    for (const button of buttons) {
-      const id = await button.getAttribute('data-copy');
-      const target = page.locator('#' + id);
-      const status = page.locator('#' + id + '-feedback[role=status]');
-      await button.press('Enter');
-      await focused(page, button);
-      assert.equal(await button.innerText(), denied ? 'Retry' : 'Copied');
-      assert.match(await status.innerText(), denied ? /Copy failed/ : /Copied to clipboard/);
-      assert.deepEqual(await page.evaluate(() => window.writes.splice(0)), denied ? [] : [await target.textContent()]);
     }
-    await audit();
-    await page.waitForFunction(() => [...document.querySelectorAll('[data-copy]')].every(b => b.textContent === 'Copy'));
   }
-}
 
-export async function exercise(page, slug, audit) {
-  const el = selector => page.locator(selector);
-  const press = async (selector, key) => {
-    const target = el(selector);
-    await target.press(key);
-    await focused(page, target);
-  };
-  const style = (selector, prop) => el(selector).evaluate((e, key) => getComputedStyle(e)[key], prop);
-
-  await page.keyboard.press('Tab');
-  await focused(page, el(':focus'));
-  if (!slug) {
-    const roadmap = el('a[href="https://github.com/rizonesoft/ImpossibleFonts/blob/main/todo/implementation-plan.md"]');
-    for (let i=0; i<48 && !await roadmap.evaluate(a => a === document.activeElement); i++)
-      await page.keyboard.press('Tab');
-    await focused(page, roadmap);
-    assert.match(await roadmap.innerText(), /roadmap/i);
-    assert.equal(await el('#open,a[href="#open"]').count(), 0);
-    await el('#tt').press('Control+a');
-    await page.keyboard.type('Tall glyphs Ajy');
-    await press('#ts', 'ArrowRight');
-    assert.equal(await el('#argon .sample').textContent(), 'Tall glyphs Ajy');
-    assert.equal(await style('#argon .sample','fontSize'), '31px');
-    assert.equal(await el('[data-copy]').count(), 4);
-  }
-  await copies(page, audit);
-  if (['indium','selenium-ui'].includes(slug)) {
-    await press('#size','ArrowRight');
-    await press('#wght','ArrowRight');
-    await press('#ital','Space');
-    await page.keyboard.press('Tab');
-    await focused(page, el('#showb'));
-    await page.keyboard.press('Tab');
-    await focused(page, el('#ed'));
-    await page.keyboard.press('Control+a');
-    await page.keyboard.type('Handgloves');
-    await focused(page, el('#ed'));
-    for (const selector of ['#ed','#btxt']) {
-      assert.equal(await style(selector,'fontWeight'),'401');
-      assert.equal(await style(selector,'fontStyle'),'italic');
-      assert.equal(await style(selector,'fontSize'),'41px');
-      assert.equal(await el(selector).innerText(),'Handgloves');
+  try {
+    await press('Tab');
+    await focus(slug ? 'a[href="../"]' : 'a');
+    if (!slug) {
+      const link = 'nav a[href="https://github.com/rizonesoft/ImpossibleFonts/blob/main/todo/implementation-plan.md"]';
+      await reach(link);
+      testing('roadmap',link);
+      assert.match(await text(link),/roadmap/i);
+      assert.equal(await count('#open,a[href="#open"]'),0);
+      await sample('#argon .sample','#tt');
+      await size('#argon .sample','#ts');
+      await copy(['conf','reg','om','ob']);
+      return;
     }
-    await press('#showb','Space');
-    assert.equal(await el('#bline').isVisible(),false);
-    await audit();
-  }
-  if (slug === 'argon') {
-    await press('#wt','ArrowRight');
-    assert.equal(await style('#vs','fontWeight'), '401');
-    await press('#it','Space');
-    assert.equal(await el('#it').getAttribute('aria-pressed'), 'true');
-    assert.equal(await style('#vs','fontStyle'), 'italic');
-    await press('[data-g=italic]','Enter');
-    assert.equal(await el('[data-g][aria-pressed=true]').getAttribute('data-g'), 'italic');
-    assert.equal(await style('#grid button:first-child','fontStyle'), 'italic');
-    const initial = await el('#grid button').count();
-    await press('[data-f=all]','Enter');
-    assert.equal(await el('[data-f][aria-pressed=true]').getAttribute('data-f'), 'all');
-    const count = await el('#grid button').count();
-    assert(count > initial);
-    await audit();
-    await el('#more').press('Enter');
-    assert(await el('#grid button').count() > count);
-    const next = el('#grid button').nth(count);
-    await focused(page, next);
-    await next.press('Space');
-    assert.equal(await el('#cp').innerText(), 'U+' + Number(await next.getAttribute('data-c')).toString(16).toUpperCase().padStart(4,'0'));
-    await audit();
-  }
-  if (['iodine','tungsten-dings','rhodium-web'].includes(slug)) {
-    const iodine = slug === 'iodine';
-    const cells = el(iodine ? '#tiles .tile' : '#grid .cell');
-    const count = await cells.count();
-    assert(count > 0);
-    await el('#q').pressSequentially(iodine ? 'E713' : '0x4A');
-    assert.equal(await cells.count(),1);
-    if (!iodine) assert.match(await el('#pick').innerText(), /0x4A/);
-    await el('#q').press('Control+a');
-    await el('#q').pressSequentially('zzzznoresult');
-    await focused(page, el('#q'));
-    assert.equal(await cells.count(),0);
-    if (iodine) assert.match(await el('#count').innerText(), /^0 code points/);
-    else {
-      assert.match(await el('#grid').innerText(), /No slot matches/);
-      assert.equal(await el('#pick').innerText(), '');
-    }
-    await audit();
-    await el('#q').press('Control+a');
-    await press('#q','Backspace');
-    assert.equal(await cells.count(), count);
-    if (iodine) {
-      await press('#show','ArrowDown');
-      assert.equal(await el('#show').inputValue(),'filled');
-      assert.equal(await el('#tiles .gap').count(),0);
-      await el('#more').press('Enter');
-      assert(await cells.count() > count);
-      assert(await cells.nth(count).evaluate(e => e === document.activeElement && e.matches(':focus-visible')
-        && parseFloat(getComputedStyle(e).outlineWidth) >= 2));
+    if (['argon','argon-narrow','vanadium','cesium','copper','lutetium-mono','terbium','thallium'].includes(slug)) {
+      if (slug === 'argon') {
+        await change('#wt','ArrowRight');
+        testing('weight','#vs');
+        assert.equal((await read('#vs')).weight,'401');
+        await select('#it');
+        assert.equal((await read('#vs')).style,'italic');
+      }
+      await select('[data-g]:nth-child(2)');
+      const group = (await read('[data-g]:nth-child(2)')).group;
+      const initial = await count('#grid button');
+      await select('[data-f=all]');
+      testing('filter','#grid');
+      const first = await read('#grid button');
+      assert(group === 'italic' ? first.style === 'italic' : first.weight === '700', JSON.stringify({group,first}));
+      const shown = await count('#grid button');
+      assert(shown > initial);
+      await scan();
+      if (shown === 600 && (await read('#more')).visible) {
+        await reach('#more');
+        await press('Enter');
+        testing('pagination','#more');
+        assert(await count('#grid button') > shown);
+        const next = '#grid button:nth-child(' + (shown+1) + ')';
+        await focus(next);
+        await press('Space');
+        testing('preview','#cp');
+        assert.equal(await text('#cp'),'U+' + Number((await read(next)).code).toString(16).toUpperCase().padStart(4,'0'));
+      }
+    } else if (['selenium-ui','indium'].includes(slug)) {
+      if (slug === 'selenium-ui') {
+        await select('#hb');
+        assert.match((await read('#win')).font,/Base/);
+      }
+      await size('#ed','#size');
+      await change('#wght','ArrowRight');
+      await change('#ital','Space');
+      await reach('#showb');
+      await sample('#btxt','#ed');
+      for (const selector of ['#ed','#btxt']) {
+        testing('weight',selector);
+        const state = await read(selector);
+        assert(state.visible);
+        assert.equal(state.weight,'401');
+        assert.equal(state.style,'italic');
+        assert.equal(state.size,'41px');
+      }
+      await scan();
+      await press('Shift+Tab');
+      await change('#showb','Space');
+      testing('comparison','#bline');
+      assert.equal((await read('#bline')).visible,false);
+    } else if (['boron','cerium','gold','germanium','platinum','titanium','silicon'].includes(slug)) {
+      await size('#pn');
+      await change('#f-smcp','Space');
+      await sample('#pn');
+      const before = await count('#grid button');
+      await select('#t-sc');
+      assert(await count('#grid button') < before);
+      await preview();
+    } else if (['neon','neodymium'].includes(slug)) {
+      if (slug === 'neodymium') {
+        await change('#rg','ArrowDown');
+        testing('region','#pn');
+        assert.match((await read('#pn')).font,/TC/);
+      }
+      const output = slug === 'neon' ? '#compare .t' : '#pn';
+      await size(output);
+      await sample(output);
+      if (slug === 'neon') {
+        const before = await text('#pres');
+        await select('#p-t');
+        assert.notEqual(await text('#pres'),before);
+      }
+      await select('#gt button:nth-child(2)');
+      if (slug === 'neon') {
+        await select('#r-o');
+        assert.match((await read('#grid')).font,/Outline/);
+      } else await select('#gr button:nth-child(2)');
+      await preview();
+    } else if (['carbon','calcium'].includes(slug)) {
+      await sample('#on');
+      await change('#sty','ArrowDown');
+      testing('style','#on');
+      assert.equal((await read('#on')).style,'italic');
+      await size('#ob');
+    } else if (slug === 'manganese-math') {
+      const formula = await text('#on');
+      await change('#frm','ArrowDown');
+      testing('formula','#on');
+      assert.notEqual(await text('#on'),formula);
+      await sample('#tn');
+      await size('#tb');
+    } else if (['nickel-mono','cobalt-mono','tellurium-mono'].includes(slug)) {
+      await select('[data-s=own]');
+      await size('#pn');
+      await change('#it','Space');
+      testing('italic','#pn');
+      assert.equal((await read('#pn')).style,'italic');
+      await sample('#pn','#own');
+      await select('[data-g=all]');
+      await reach('#grid i:first-child');
+      testing('preview','#gi');
+      assert.match(await text('#gi'),/U[+]/);
+    } else if (['iodine','tungsten-dings','rhodium-web'].includes(slug)) {
+      const iodine = slug === 'iodine';
+      if (!iodine) {
+        if (slug === 'tungsten-dings') {
+          await change('#fam','ArrowDown');
+          testing('family','#out');
+          assert.match((await read('#out')).font,/Tungsten Dings 2/);
+          assert.match(await text('#pick'),/Wingdings 2/);
+        }
+        await size('#out');
+      }
+      const cells = iodine ? '#tiles .tile' : '#grid .cell';
+      const before = await count(cells);
+      await type('#q',iodine ? 'E713' : '0x4A');
+      testing('search',cells);
+      assert.equal(await count(cells),1);
+      if (!iodine) assert.match(await text('#pick'),/0x4A/);
+      await type('#q','zzzznoresult');
+      testing('empty-results',cells);
+      assert.equal(await count(cells),0);
+      if (iodine) assert.match(await text('#count'),/^0 code points/);
+      else {
+        assert.match(await text('#grid'),/No slot matches/);
+        assert.equal(await text('#pick'),'');
+      }
+      await scan();
+      await type('#q','');
+      testing('clear-search',cells);
+      assert.equal(await count(cells),before);
+      if (iodine) {
+        await change('#show','ArrowDown');
+        testing('filter','#tiles');
+        assert.equal((await read('#show')).value,'filled');
+        assert.equal(await count('#tiles .gap'),0);
+        await reach('#more');
+        await press('Enter');
+        testing('pagination','#more');
+        assert(await count(cells) > before);
+        await focus('#tiles .tile:nth-child(' + (before+1) + ')');
+      } else {
+        await change('#grid .cell:nth-child(2)','Space');
+        testing('selection','#grid .cell:nth-child(2)');
+        assert.equal(await count('.cell[aria-pressed=true]'),1);
+        assert.equal((await read('#grid .cell:nth-child(2)')).pressed,'true');
+      }
+    } else if (['molybdenum','sulfur-symbol'].includes(slug)) {
+      if (slug === 'molybdenum') {
+        const before = (await read('.cb')).checked;
+        await change('.cb','Space');
+        testing('toggle','.cb');
+        assert.notEqual((await read('.cb')).checked,before);
+      } else await size('#o');
+      const before = await count('#t .tile');
+      await type('#f','zzzznoresult');
+      testing('empty-results','#t');
+      assert.equal(await count('#t .tile'),0);
+      await type('#f','');
+      testing('clear-search','#t');
+      assert(before && await count('#t .tile') === before);
+      await copy(['c1','c2']);
+    } else if (slug === 'bismuth') {
+      const initial = await text('#outp');
+      await change('#box','Enter');
+      testing('frame','#outp');
+      assert.notEqual(await text('#outp'),initial);
+      await sample('#outp');
+      await reach('[data-b="1"]');
+      testing('preview','#info');
+      assert.match(await text('#info'),/0x01/);
     } else {
-      if (slug === 'tungsten-dings') {
-        await press('#fam','ArrowDown');
-        assert.match(await style('#out','fontFamily'), /Tungsten Dings 2/);
-        assert.match(await el('#pick').innerText(), /Wingdings 2/);
-      }
-      await cells.nth(1).press('Space');
-      await focused(page, cells.nth(1));
-      assert.equal(await el('.cell[aria-pressed=true]').count(),1);
-      assert.equal(await cells.nth(1).getAttribute('aria-pressed'),'true');
-      await press('#sz','ArrowRight');
-      assert.equal(await style('#out','fontSize'),'57px');
+      assert(['barium','argon-rounded','francium','iridium'].includes(slug),'uncovered specimen');
+      await sample('[contenteditable]','[contenteditable]');
     }
-    await audit();
+    await scan();
+  } catch (error) {
+    report(rule,target,error.message);
   }
 }

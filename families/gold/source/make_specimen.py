@@ -164,9 +164,9 @@ textarea{{width:100%;min-height:72px;font-family:"{N}",serif}}
 .tabs button{{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer}}
 .tabs button[aria-pressed=true]{{background:var(--acc);border-color:var(--acc);color:var(--bg)}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:2px;font-family:"{N}",serif}}
-.grid span{{display:flex;align-items:center;justify-content:center;height:56px;font-size:28px;background:var(--bg);border-radius:4px;cursor:default}}
-.grid span:hover{{background:var(--acc);color:var(--bg)}}
-#zoom{{font-family:"{N}",serif;font-size:120px;line-height:1.1;min-height:140px;display:flex;align-items:center;gap:24px}}
+.grid button{{font:inherit;color:inherit;border:0;padding:0;display:flex;align-items:center;justify-content:center;min-height:56px;font-size:28px;background:var(--bg);border-radius:4px;cursor:pointer}}
+.grid button:hover{{background:var(--acc);color:var(--bg)}}
+#zoom{{font-family:"{N}",serif;font-size:120px;line-height:1.1;min-height:140px;display:flex;flex-wrap:wrap;overflow-wrap:anywhere;align-items:center;gap:12px}}
 #zoom span{{font:14px/1.4 "Hanken Grotesk",sans-serif;color:var(--mute)}}
 ul.rough li{{margin-bottom:8px;max-width:72ch}}
 pre,.scroll{{overflow-x:auto}}
@@ -198,8 +198,8 @@ footer{{font-size:14px;color:var(--mute)}}
 <section class="band" id="sizes"><div class="wrap"><h2>Sizes</h2>{sizes}</div></section>
 <section class="band alt" id="glyphs"><div class="wrap"><h2>Characters</h2>
 <div class="tabs"><button id="t-all" aria-pressed="true">All {len(cps):,} characters</button><button id="t-sc" aria-pressed="false">{len(lower):,} small caps</button></div>
-<div id="zoom" aria-live="polite">A<span>Point at a character to enlarge it.</span></div>
-<div class="grid" id="grid"></div></div></section>
+<div id="zoom" aria-live="polite">A<span>Focus a character and use the arrow keys to enlarge another.</span></div>
+<div class="grid" id="grid" role="group" aria-label="Inspect characters with the arrow keys"></div></div></section>
 <section class="band" id="notes"><div class="wrap"><h2>Compatibility and rough edges</h2>
 <p class="note" style="color:var(--ink)">{esc(C['compat'])}</p>
 <h3>Rough edges</h3><ul class="rough">{rough_html}</ul>
@@ -228,19 +228,36 @@ feats.forEach(x=>x.addEventListener('change',render));
 document.fonts.ready.then(render); render();
 function grid(sc){{
   const list=sc?LOW:CPS;
-  $('grid').innerHTML=list.map(c=>'<span data-c="'+c+'"'+(sc?' style="font-feature-settings:\\'smcp\\'"':'')+'>&#'+c+';</span>').join('');
+  $('grid').innerHTML=list.map((c,i)=>'<button type="button" aria-label="U+'+c.toString(16).toUpperCase().padStart(4,'0')+'" tabindex="'+(i?-1:0)+'" data-c="'+c+'"'+(sc?' style="font-feature-settings:\\'smcp\\'"':'')+'>&#'+c+';</button>').join('');
   $('t-all').setAttribute('aria-pressed',!sc); $('t-sc').setAttribute('aria-pressed',sc);
   $('grid').dataset.sc=sc?1:0;
 }}
 $('t-all').addEventListener('click',()=>grid(false)); $('t-sc').addEventListener('click',()=>grid(true));
-$('grid').addEventListener('pointerover',e=>{{
+const glyphs=document.getElementById('grid');
+glyphs.addEventListener('keydown',e=>{{
+  const columns=getComputedStyle(glyphs).gridTemplateColumns.split(' ').length;
+  const step={{ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}}[e.key];
+  if(!step)return;
+  e.preventDefault();
+  const buttons=glyphs.children, index=Array.prototype.indexOf.call(buttons,e.target);
+  buttons[index+step]?.focus();
+}});
+glyphs.addEventListener('focusin',e=>{{
+  const previous=glyphs.querySelector('[tabindex="0"]');
+  if(previous)previous.tabIndex=-1;
+  e.target.tabIndex=0;
+}});
+const preview=e=>{{
   const c=e.target.dataset&&e.target.dataset.c; if(!c) return;
   const ch=String.fromCodePoint(+c), z=$('zoom');
   z.innerHTML=''; const g=document.createElement('b'); g.style.fontWeight='400'; g.textContent=ch;
   if($('grid').dataset.sc==='1') g.style.fontFeatureSettings='"smcp"';
   const i=document.createElement('span'); i.textContent='U+'+(+c).toString(16).toUpperCase().padStart(4,'0');
   z.append(g,i);
-}});
+}};
+glyphs.addEventListener('focusin',preview);
+glyphs.addEventListener('click',preview);
+glyphs.addEventListener('pointerover',preview);
 grid(false);
 }}
 </script></body></html>'''
