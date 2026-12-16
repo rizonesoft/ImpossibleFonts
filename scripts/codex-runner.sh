@@ -107,9 +107,13 @@ for proc in Path("/proc").glob("[0-9]*"):
 PY
 }
 
+# A run's logbook is saved only now and then: one left behind by a run that stopped is not unfinished work, and the next
+# runner commits it (2026-12-16: the SDK's would have refused every start). Everything else in the checkout counts.
+WORK=(-- . ':(exclude)docs/phase-runs')
+
 prepare_main() {
   local dirty
-  dirty=$(git -C "$ROOT" status --porcelain --untracked-files=normal) || return 1
+  dirty=$(git -C "$ROOT" status --porcelain --untracked-files=normal "${WORK[@]}") || return 1
   # A run that ended inside a row leaves unsaved work. Its marker tells the runner to resume it.
   if [ -n "$dirty" ] && [ ! -s "$ROOT/.git/codex-runner-row" ]; then
     echo "Refusing a dirty main checkout without a runner row. Local work left in place at $ROOT" >&2
@@ -118,7 +122,7 @@ prepare_main() {
   git -C "$ROOT" fetch -q origin main || return 1
   # An on-call start resumes nothing: that is the operator's start.
   if [ -n "${CODEX_RUNNER_ON_CALL:-}" ] && { [ -s "$ROOT/.git/codex-runner-row" ] \
-       || [ -n "$(git -C "$ROOT" status --porcelain || echo unreadable)" ] \
+       || [ -n "$(git -C "$ROOT" status --porcelain "${WORK[@]}" || echo unreadable)" ] \
        || [ -n "$(git -C "$ROOT" rev-list -1 HEAD --not origin/main || echo unreadable)" ]; }; then
     echo "unfinished work in $ROOT: not started on call" >&2; return 1
   fi
