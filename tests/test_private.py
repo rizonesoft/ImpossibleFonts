@@ -457,6 +457,42 @@ class Private(unittest.TestCase):
                      ROOT / "site/gold/index.html"):
             self.assertNotRegex(path.read_text(), r"Consolas Windows limits \(\d|hhea and typo \d|Garamond sets its lines")
 
+    def test_calcium_selection_flag(self):
+        calcium = ROOT / "families/calcium"
+        records = {}
+        for file in (calcium / "fonts/ttf").glob("*.ttf"):
+            with TTFont(file) as font:
+                h, o = font["hhea"], font["OS/2"]
+                records[file.stem] = dict(widths={}, hhea=[h.ascent, h.descent, h.lineGap],
+                    typo=[o.sTypoAscender, o.sTypoDescender, o.sTypoLineGap],
+                    win=[o.usWinAscent, o.usWinDescent], useTypoMetrics=not bool(o.fsSelection & 128))
+        with patch.object(m, "selected", return_value=records):
+            report = self.execute(calcium / "source/check_1100.py", calcium / "fonts/ttf")
+        self.assertEqual(report.count("line spacing DIFFERENT"), 4)
+
+    def test_calcium_public_summary(self):
+        diagnostic = {"key": [None, "os2_metrics_match_hhea"], "result": "FAIL",
+                      "logs": [{"status": "FAIL", "message": "sTypoAscender (123456)"}]}
+        path = self.root / "bakery.json"
+        path.write_text(json.dumps({"result": {"FAIL": 1}, "sections": [{"checks": [diagnostic]}]}))
+        output = self.execute(ROOT / "families/calcium/source/fbsummary.py", path, path)
+        self.assertIn("os2_metrics_match_hhea", output)
+        self.assertIn("FAIL", output)
+        self.assertNotIn("123456", output)
+
+    def test_gold_selected_gap(self):
+        gold = ROOT / "families/gold"
+        verify = runpy.run_path(str(gold / "source/verify_gold.py"))["matches_lines"]
+        with TTFont(gold / "fonts/ttf/Gold-Regular.ttf") as font:
+            h = font["hhea"]
+            h.lineGap = 13
+            record = dict(upm=font["head"].unitsPerEm * 2,
+                          hhea=[h.ascent * 2, h.descent * 2, 26])
+            self.assertTrue(verify(font, record))
+            h.lineGap = 0
+            self.assertFalse(verify(font, record))
+        self.assertNotIn("prints the line metrics", (gold / "docs/README.md").read_text())
+
     def test_gold_verification(self):
         gold = ROOT / "families/gold"
         self.assertFalse((gold / "source/msmetrics.py").exists())

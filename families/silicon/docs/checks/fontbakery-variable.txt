@@ -275,59 +275,13 @@ Start ... running 242 individual check executions.
     Checking OS/2 usWinAscent & usWinDescent.
     with Silicon-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinDescent value should be equal or greater than 324, but got   
-         298 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Silicon.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinDescent value should be equal or greater than 324, but got   
-         298 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> file_size
     Ensure files are not too large.
@@ -550,49 +504,13 @@ Start ... running 242 individual check executions.
     Checking Vertical Metric Linegaps.
     with Silicon-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    The LineGap value is a space added to the line height created by the union  
-    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
-    differently according to the environment.                                   
-                                                                                
-    This leading value will be added above the text line in most desktop apps.  
-    It will be shared above and under in web browsers, and ignored in Windows   
-    if Use_Typo_Metrics is disabled.                                            
-                                                                                
-    For better linespacing consistency across platforms, (typo/hhea)LineGap     
-    values must be 0.                                                           
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4133
-               https://googlefonts.github.io/gf-guide/metrics.html
-
-    WARN hhea lineGap is not equal to 0. [code: hhea]                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> linegaps
     Checking Vertical Metric Linegaps.
     with Silicon.ttf
 
-    Rationale:                                                                
-                                                                                
-    The LineGap value is a space added to the line height created by the union  
-    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
-    differently according to the environment.                                   
-                                                                                
-    This leading value will be added above the text line in most desktop apps.  
-    It will be shared above and under in web browsers, and ignored in Windows   
-    if Use_Typo_Metrics is disabled.                                            
-                                                                                
-    For better linespacing consistency across platforms, (typo/hhea)LineGap     
-    values must be 0.                                                           
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4133
-               https://googlefonts.github.io/gf-guide/metrics.html
-
-    WARN hhea lineGap is not equal to 0. [code: hhea]                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> nested_components
     Ensure glyphs do not have components which are themselves components.
@@ -822,65 +740,20 @@ https://github.com/google/fonts/issues/7594#issuecomment-2401909084
     Checking that the typoAscender exceeds the yMax of the /Agrave.
     with Silicon-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
-    height of a font. If the sTypoAscender value is smaller than the maximum    
-    height of the uppercase /Agrave, the font’s sTypoAscender value is          
-    ignored, and a very tall line height is used instead.                       
-                                                                                
-    This happens on a per-font, per-style basis, so it’s possible for a font    
-    to have a good sTypoAscender value in one style but not in another. This    
-    can lead to inconsistent line heights across a typeface family.             
-                                                                                
-    So, it is important to ensure that the sTypoAscender value is greater than  
-    the maximum height of the uppercase /Agrave in all styles of a type         
-    family.                                                                     
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3170
-
-    WARN OS/2.sTypoAscender value should be greater than 877, but got 757       
-         instead [code: typoAscender]                                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> typoascender_exceeds_Agrave
     Checking that the typoAscender exceeds the yMax of the /Agrave.
     with Silicon.ttf
 
-    Rationale:                                                                
-                                                                                
-    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
-    height of a font. If the sTypoAscender value is smaller than the maximum    
-    height of the uppercase /Agrave, the font’s sTypoAscender value is          
-    ignored, and a very tall line height is used instead.                       
-                                                                                
-    This happens on a per-font, per-style basis, so it’s possible for a font    
-    to have a good sTypoAscender value in one style but not in another. This    
-    can lead to inconsistent line heights across a typeface family.             
-                                                                                
-    So, it is important to ensure that the sTypoAscender value is greater than  
-    the maximum height of the uppercase /Agrave in all styles of a type         
-    family.                                                                     
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3170
-
-    WARN OS/2.sTypoAscender value should be greater than 878, but got 757       
-         instead [code: typoAscender]                                           
-
-    Result: WARN
-
-
-Total:
-    ERROR: 2
-    FATAL: 0
-    FAIL: 6
-    WARN: 21
-    INFO: 6
-    SKIP: 36
-    PASS: 171
-
-
+    WARN (measurement details private)
+    ERROR (measurement details private)
+    FATAL (measurement details private)
+    FAIL (measurement details private)
+    WARN (measurement details private)
+    INFO (measurement details private)
+    SKIP (measurement details private)
+    PASS (measurement details private)
 
     Meaning of check results:
 

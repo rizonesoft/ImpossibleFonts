@@ -100,9 +100,7 @@ kerning and mark positioning from EB Garamond.
 
 ## How it was checked
 
-- `source/verify_gold.py`: every one of EB Garamond's glyphs keeps its advance width and outline in all ten
-  static fonts (0 changes); lists the added glyphs and characters; prints the line metrics next to
-  Garamond's.
+- `source/verify_gold.py` checks the advances and outlines of EB Garamond glyphs in all ten static fonts and lists additions. For Gold Regular it reports whether ascent, descent and line gap match the selected reference without printing either set of measurements.
 - The added glyphs were drawn at 110 to 120 px at weights 400 and 800, upright and italic, from both the
   static and the variable fonts (the variable ‛ follows the weight).
 - Text at 9 to 16 px with the Windows hinting: `docs/checks/waterfall-*.png`.

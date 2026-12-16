@@ -21,7 +21,7 @@ for s in ('Regular', 'Bold', 'Italic', 'BoldItalic'):
         if G.yMax > o.usWinAscent or -G.yMin > o.usWinDescent: over.append(g)
     print(f"  tallest outline {ymax}, deepest {ymin}; outlines outside the Windows line box: {' '.join(over) or 'none'}")
     ref = v = records["Calcium-" + s]
-    same_v = [hh.ascent, hh.descent, hh.lineGap] == v['hhea'] and [o.sTypoAscender, o.sTypoDescender, o.sTypoLineGap] == v['typo'] and [o.usWinAscent, o.usWinDescent] == v['win']
+    same_v = [hh.ascent, hh.descent, hh.lineGap] == v['hhea'] and [o.sTypoAscender, o.sTypoDescender, o.sTypoLineGap] == v['typo'] and [o.usWinAscent, o.usWinDescent] == v['win'] and bool(o.fsSelection & 128) == v['useTypoMetrics']
     marks = {g for g, c in f['GDEF'].table.GlyphClassDef.classDefs.items() if c == 3}
     sh = [int(c) for c in ref['widths'] if int(c) in cm]
     eq = [c for c in sh if hm[cm[c]][0] == ref['widths'][str(c)]]

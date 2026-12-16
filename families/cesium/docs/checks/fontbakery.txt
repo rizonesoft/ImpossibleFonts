@@ -543,147 +543,37 @@ Start ... running 472 individual check executions.
 
  >> family/vertical_metrics
     Each font in a family must have the same set of vertical metrics values.
-    
 
-    Rationale:                                                                
-                                                                                
-    We want all fonts within a family to have the same vertical metrics so      
-    their line spacing is consistent across the family.                         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/1487
-
-    FAIL usWinAscent is not the same across the family: Cesium Bold: 2030       
-         Cesium Bold Italic: 2058 Cesium Italic: 1977 Cesium: 1977 [code:       
-         usWinAscent-mismatch]                                                  
-    FAIL usWinDescent is not the same across the family: Cesium Bold: 453       
-         Cesium Bold Italic: 453 Cesium Italic: 463 Cesium: 463 [code:          
-         usWinDescent-mismatch]                                                 
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Cesium-Bold.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 2585, but got   
-         2030 instead [code: ascent]                                            
-    FAIL OS/2.usWinDescent value should be equal or greater than 1034, but got  
-         453 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Cesium-BoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 2585, but got   
-         2058 instead [code: ascent]                                            
-    FAIL OS/2.usWinDescent value should be equal or greater than 1034, but got  
-         453 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Cesium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 2585, but got   
-         1977 instead [code: ascent]                                            
-    FAIL OS/2.usWinDescent value should be equal or greater than 1034, but got  
-         463 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Cesium-Regular.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 2585, but got   
-         1977 instead [code: ascent]                                            
-    FAIL OS/2.usWinDescent value should be equal or greater than 1034, but got  
-         463 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> fontdata_namecheck
     Familyname must be unique according to namecheck.fontdata.com
@@ -813,485 +703,73 @@ Start ... running 472 individual check executions.
     Checking Vertical Metric Linegaps.
     with Cesium-Bold.ttf
 
-    Rationale:                                                                
-                                                                                
-    The LineGap value is a space added to the line height created by the union  
-    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
-    differently according to the environment.                                   
-                                                                                
-    This leading value will be added above the text line in most desktop apps.  
-    It will be shared above and under in web browsers, and ignored in Windows   
-    if Use_Typo_Metrics is disabled.                                            
-                                                                                
-    For better linespacing consistency across platforms, (typo/hhea)LineGap     
-    values must be 0.                                                           
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4133
-               https://googlefonts.github.io/gf-guide/metrics.html
-
-    WARN OS/2 sTypoLineGap is not equal to 0. [code: OS/2]                      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> linegaps
     Checking Vertical Metric Linegaps.
     with Cesium-BoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    The LineGap value is a space added to the line height created by the union  
-    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
-    differently according to the environment.                                   
-                                                                                
-    This leading value will be added above the text line in most desktop apps.  
-    It will be shared above and under in web browsers, and ignored in Windows   
-    if Use_Typo_Metrics is disabled.                                            
-                                                                                
-    For better linespacing consistency across platforms, (typo/hhea)LineGap     
-    values must be 0.                                                           
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4133
-               https://googlefonts.github.io/gf-guide/metrics.html
-
-    WARN OS/2 sTypoLineGap is not equal to 0. [code: OS/2]                      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> linegaps
     Checking Vertical Metric Linegaps.
     with Cesium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    The LineGap value is a space added to the line height created by the union  
-    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
-    differently according to the environment.                                   
-                                                                                
-    This leading value will be added above the text line in most desktop apps.  
-    It will be shared above and under in web browsers, and ignored in Windows   
-    if Use_Typo_Metrics is disabled.                                            
-                                                                                
-    For better linespacing consistency across platforms, (typo/hhea)LineGap     
-    values must be 0.                                                           
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4133
-               https://googlefonts.github.io/gf-guide/metrics.html
-
-    WARN OS/2 sTypoLineGap is not equal to 0. [code: OS/2]                      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> linegaps
     Checking Vertical Metric Linegaps.
     with Cesium-Regular.ttf
 
-    Rationale:                                                                
-                                                                                
-    The LineGap value is a space added to the line height created by the union  
-    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
-    differently according to the environment.                                   
-                                                                                
-    This leading value will be added above the text line in most desktop apps.  
-    It will be shared above and under in web browsers, and ignored in Windows   
-    if Use_Typo_Metrics is disabled.                                            
-                                                                                
-    For better linespacing consistency across platforms, (typo/hhea)LineGap     
-    values must be 0.                                                           
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4133
-               https://googlefonts.github.io/gf-guide/metrics.html
-
-    WARN OS/2 sTypoLineGap is not equal to 0. [code: OS/2]                      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> math_signs_width
     Check math signs have the same width.
     with Cesium-Bold.ttf
 
-    Rationale:                                                                
-                                                                                
-    It is a common practice to have math signs sharing the same width           
-    (preferably the same width as tabular figures accross the entire font       
-    family).                                                                    
-                                                                                
-    This probably comes from the will to avoid additional tabular math signs    
-    knowing that their design can easily share the same width.                  
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3832
-
-    WARN The most common width is 1475 among a set of 39 math glyphs. The       
-         following math glyphs have a different width, though:                  
-                                                                                
-         Width = 1229: multiply, greater, equivalence, minus, plus, equal,      
-         logicalnot, less                                                       
-                                                                                
-         Width = 1124: greaterequal, lessequal, approxequal, divide,            
-         plusminus, notequal                                                    
-                                                                                
-         Width = 1511: uni2284, uni22D0, uni228A, uni22D1, propersubset,        
-         uni220C, uni2209, uni2285, reflexsuperset, uni2288, uni228B,           
-         suchthat, propersuperset, uni2289, element, reflexsubset               
-                                                                                
-         Width = 1733: proportional                                             
-                                                                                
-         Width = 2005: uni221F                                                  
-                                                                                
-         Width = 1632: uni2221, angle                                           
-                                                                                
-         Width = 1487: uni2222                                                  
-                                                                                
-         Width = 1128: proportion                                               
-                                                                                
-         Width = 1622: uni2239                                                  
-                                                                                
-         Width = 1538: uni2275, uni2274, uni223B, uni2244, similar, uni2241,    
-         uni2242, uni227F, uni227E, uni22E9, uni22E8, uni224B, uni22E6,         
-         uni2246, uni2273, uni224A, uni224C, uni223D, uni2249, uni22CD,         
-         uni2272, uni2247, similar_equal, uni22E7, uni2245                      
-                                                                                
-         Width = 1606: uni223E                                                  
-                                                                                
-         Width = 1954: uni225D                                                  
-                                                                                
-         Width = 1497: uni22DA, uni2267, uni2266, uni2A89, uni2A87, uni22DB,    
-         uni2A85, uni2A86, uni2A8B, uni2269, uni2268, uni2A8A, uni2A8C,         
-         uni2A88                                                                
-                                                                                
-         Width = 1505: uni22D6, uni2A7D, uni226E, uni2A96, uni2A95, uni22D7,    
-         uni226F, uni2A7E                                                       
-                                                                                
-         Width = 1499: uni22DC, uni22DD, uni2270, uni2271                       
-                                                                                
-         Width = 1518: uni2279, uni2278, uni2276, uni2277                       
-                                                                                
-         Width = 1602: uni227C, uni227B, uni22DE, uni2280, uni227D, uni227A,    
-         uni2AAF, uni2281, uni22DF, uni2AB0                                     
-                                                                                
-         Width = 1665: uni22B3, uni22B2                                         
-                                                                                
-         Width = 1655: uni22B4, uni22B5                                         
-                                                                                
-         Width = 1751: uni22BE                                                  
-                                                                                
-         Width = 1530: uni22C7                                                  
-                                                                                
-         Width = 1642: uni22E1, uni22E0 [code: width-outliers]                  
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> math_signs_width
     Check math signs have the same width.
     with Cesium-BoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    It is a common practice to have math signs sharing the same width           
-    (preferably the same width as tabular figures accross the entire font       
-    family).                                                                    
-                                                                                
-    This probably comes from the will to avoid additional tabular math signs    
-    knowing that their design can easily share the same width.                  
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3832
-
-    WARN The most common width is 1475 among a set of 39 math glyphs. The       
-         following math glyphs have a different width, though:                  
-                                                                                
-         Width = 1229: multiply, greater, equivalence, minus, plus, equal,      
-         logicalnot, less                                                       
-                                                                                
-         Width = 1124: greaterequal, lessequal, approxequal, divide,            
-         plusminus, notequal                                                    
-                                                                                
-         Width = 1511: uni2284, uni22D0, uni228A, uni22D1, propersubset,        
-         uni220C, uni2209, uni2285, reflexsuperset, uni2288, uni228B,           
-         suchthat, propersuperset, uni2289, element, reflexsubset               
-                                                                                
-         Width = 1733: proportional                                             
-                                                                                
-         Width = 2005: uni221F                                                  
-                                                                                
-         Width = 1632: uni2221, angle                                           
-                                                                                
-         Width = 1487: uni2222                                                  
-                                                                                
-         Width = 1128: proportion                                               
-                                                                                
-         Width = 1622: uni2239                                                  
-                                                                                
-         Width = 1538: uni2275, uni2274, uni223B, uni2244, similar, uni2241,    
-         uni2242, uni227F, uni227E, uni22E9, uni22E8, uni224B, uni22E6,         
-         uni2246, uni2273, uni224A, uni224C, uni223D, uni2249, uni22CD,         
-         uni2272, uni2247, similar_equal, uni22E7, uni2245                      
-                                                                                
-         Width = 1606: uni223E                                                  
-                                                                                
-         Width = 1954: uni225D                                                  
-                                                                                
-         Width = 1497: uni22DA, uni2267, uni2266, uni2A89, uni2A87, uni22DB,    
-         uni2A85, uni2A86, uni2A8B, uni2269, uni2268, uni2A8A, uni2A8C,         
-         uni2A88                                                                
-                                                                                
-         Width = 1505: uni22D6, uni2A7D, uni226E, uni2A96, uni2A95, uni22D7,    
-         uni226F, uni2A7E                                                       
-                                                                                
-         Width = 1499: uni22DC, uni22DD, uni2270, uni2271                       
-                                                                                
-         Width = 1518: uni2279, uni2278, uni2276, uni2277                       
-                                                                                
-         Width = 1602: uni227C, uni227B, uni22DE, uni2280, uni227D, uni227A,    
-         uni2AAF, uni2281, uni22DF, uni2AB0                                     
-                                                                                
-         Width = 1665: uni22B3, uni22B2                                         
-                                                                                
-         Width = 1655: uni22B4, uni22B5                                         
-                                                                                
-         Width = 1751: uni22BE                                                  
-                                                                                
-         Width = 1530: uni22C7                                                  
-                                                                                
-         Width = 1642: uni22E1, uni22E0 [code: width-outliers]                  
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> math_signs_width
     Check math signs have the same width.
     with Cesium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    It is a common practice to have math signs sharing the same width           
-    (preferably the same width as tabular figures accross the entire font       
-    family).                                                                    
-                                                                                
-    This probably comes from the will to avoid additional tabular math signs    
-    knowing that their design can easily share the same width.                  
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3832
-
-    WARN The most common width is 1475 among a set of 39 math glyphs. The       
-         following math glyphs have a different width, though:                  
-                                                                                
-         Width = 1241: multiply, greater, equivalence, minus, plus, equal,      
-         logicalnot, less                                                       
-                                                                                
-         Width = 1124: greaterequal, lessequal, approxequal, divide,            
-         plusminus, notequal                                                    
-                                                                                
-         Width = 1511: uni2284, uni22D0, uni228A, uni22D1, propersubset,        
-         uni220C, uni2209, uni2285, reflexsuperset, uni2288, uni228B,           
-         suchthat, propersuperset, uni2289, element, reflexsubset               
-                                                                                
-         Width = 1677: proportional                                             
-                                                                                
-         Width = 2005: uni221F                                                  
-                                                                                
-         Width = 1567: uni2221, uni223E, angle                                  
-                                                                                
-         Width = 1446: uni2222                                                  
-                                                                                
-         Width = 1081: proportion                                               
-                                                                                
-         Width = 1589: uni2239                                                  
-                                                                                
-         Width = 1538: uni2275, uni2274, uni223B, uni2244, similar, uni2241,    
-         uni2242, uni227F, uni227E, uni22E9, uni22E8, uni224B, uni22E6,         
-         uni2246, uni2273, uni224A, uni224C, uni223D, uni2249, uni22CD,         
-         uni2272, uni2247, similar_equal, uni22E7, uni2245                      
-                                                                                
-         Width = 1985: uni225D                                                  
-                                                                                
-         Width = 1491: uni22DA, uni2267, uni2266, uni2A87, uni22DB, uni2269,    
-         uni2268, uni2A8B, uni2A8C, uni2A88                                     
-                                                                                
-         Width = 1495: uni22D6, uni2A7D, uni226E, uni2A96, uni2A95, uni22D7,    
-         uni226F, uni2A7E                                                       
-                                                                                
-         Width = 1493: uni22DC, uni22DD, uni2270, uni2271                       
-                                                                                
-         Width = 1507: uni2279, uni2278, uni2276, uni2277                       
-                                                                                
-         Width = 1548: uni227C, uni227B, uni22DE, uni2280, uni227D, uni227A,    
-         uni2AAF, uni2281, uni22DF, uni22E1, uni2AB0, uni22E0                   
-                                                                                
-         Width = 1587: uni22B3, uni22B2                                         
-                                                                                
-         Width = 1583: uni22B4, uni22B5                                         
-                                                                                
-         Width = 1735: uni22BE                                                  
-                                                                                
-         Width = 1505: uni22C7                                                  
-                                                                                
-         Width = 1518: uni2A86, uni2A8A, uni2A89, uni2A85 [code:                
-         width-outliers]                                                        
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> math_signs_width
     Check math signs have the same width.
     with Cesium-Regular.ttf
 
-    Rationale:                                                                
-                                                                                
-    It is a common practice to have math signs sharing the same width           
-    (preferably the same width as tabular figures accross the entire font       
-    family).                                                                    
-                                                                                
-    This probably comes from the will to avoid additional tabular math signs    
-    knowing that their design can easily share the same width.                  
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3832
-
-    WARN The most common width is 1475 among a set of 39 math glyphs. The       
-         following math glyphs have a different width, though:                  
-                                                                                
-         Width = 1241: multiply, greater, equivalence, minus, plus, equal,      
-         logicalnot, less                                                       
-                                                                                
-         Width = 1124: greaterequal, lessequal, approxequal, divide,            
-         plusminus, notequal                                                    
-                                                                                
-         Width = 1511: uni2284, uni22D0, uni228A, uni22D1, propersubset,        
-         uni220C, uni2209, uni2285, reflexsuperset, uni2288, uni228B,           
-         suchthat, propersuperset, uni2289, element, reflexsubset               
-                                                                                
-         Width = 1677: proportional                                             
-                                                                                
-         Width = 2005: uni221F                                                  
-                                                                                
-         Width = 1567: uni2221, uni223E, angle                                  
-                                                                                
-         Width = 1446: uni2222                                                  
-                                                                                
-         Width = 1081: proportion                                               
-                                                                                
-         Width = 1589: uni2239                                                  
-                                                                                
-         Width = 1538: uni2275, uni2274, uni223B, uni2244, similar, uni2241,    
-         uni2242, uni227F, uni227E, uni22E9, uni22E8, uni224B, uni22E6,         
-         uni2246, uni2273, uni224A, uni224C, uni223D, uni2249, uni22CD,         
-         uni2272, uni2247, similar_equal, uni22E7, uni2245                      
-                                                                                
-         Width = 1985: uni225D                                                  
-                                                                                
-         Width = 1491: uni22DA, uni2267, uni2266, uni2A87, uni22DB, uni2269,    
-         uni2268, uni2A8B, uni2A8C, uni2A88                                     
-                                                                                
-         Width = 1495: uni22D6, uni2A7D, uni226E, uni2A96, uni2A95, uni22D7,    
-         uni226F, uni2A7E                                                       
-                                                                                
-         Width = 1493: uni22DC, uni22DD, uni2270, uni2271                       
-                                                                                
-         Width = 1507: uni2279, uni2278, uni2276, uni2277                       
-                                                                                
-         Width = 1548: uni227C, uni227B, uni22DE, uni2280, uni227D, uni227A,    
-         uni2AAF, uni2281, uni22DF, uni22E1, uni2AB0, uni22E0                   
-                                                                                
-         Width = 1587: uni22B3, uni22B2                                         
-                                                                                
-         Width = 1583: uni22B4, uni22B5                                         
-                                                                                
-         Width = 1735: uni22BE                                                  
-                                                                                
-         Width = 1505: uni22C7                                                  
-                                                                                
-         Width = 1518: uni2A86, uni2A8A, uni2A89, uni2A85 [code:                
-         width-outliers]                                                        
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> os2_metrics_match_hhea
     Checking OS/2 Metrics match hhea Metrics.
     with Cesium-Bold.ttf
 
-    Rationale:                                                                
-                                                                                
-    OS/2 and hhea vertical metric values should match. This will produce the    
-    same linespacing on Mac, GNU+Linux and Windows.                             
-                                                                                
-    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
-    the OS or fsSelection bit value.                                            
-                                                                                
-    When OS/2 and hhea vertical metrics match, the same linespacing results on  
-    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
-    released font may cause reflow in user documents and unhappy users.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2 sTypoAscender (1536) and hhea ascent (2060) must be equal.        
-         [code: ascender]                                                       
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> os2_metrics_match_hhea
     Checking OS/2 Metrics match hhea Metrics.
     with Cesium-BoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    OS/2 and hhea vertical metric values should match. This will produce the    
-    same linespacing on Mac, GNU+Linux and Windows.                             
-                                                                                
-    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
-    the OS or fsSelection bit value.                                            
-                                                                                
-    When OS/2 and hhea vertical metrics match, the same linespacing results on  
-    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
-    released font may cause reflow in user documents and unhappy users.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2 sTypoAscender (1536) and hhea ascent (2060) must be equal.        
-         [code: ascender]                                                       
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> os2_metrics_match_hhea
     Checking OS/2 Metrics match hhea Metrics.
     with Cesium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    OS/2 and hhea vertical metric values should match. This will produce the    
-    same linespacing on Mac, GNU+Linux and Windows.                             
-                                                                                
-    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
-    the OS or fsSelection bit value.                                            
-                                                                                
-    When OS/2 and hhea vertical metrics match, the same linespacing results on  
-    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
-    released font may cause reflow in user documents and unhappy users.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2 sTypoAscender (1536) and hhea ascent (2060) must be equal.        
-         [code: ascender]                                                       
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> os2_metrics_match_hhea
     Checking OS/2 Metrics match hhea Metrics.
     with Cesium-Regular.ttf
 
-    Rationale:                                                                
-                                                                                
-    OS/2 and hhea vertical metric values should match. This will produce the    
-    same linespacing on Mac, GNU+Linux and Windows.                             
-                                                                                
-    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
-    the OS or fsSelection bit value.                                            
-                                                                                
-    When OS/2 and hhea vertical metrics match, the same linespacing results on  
-    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
-    released font may cause reflow in user documents and unhappy users.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2 sTypoAscender (1536) and hhea ascent (2060) must be equal.        
-         [code: ascender]                                                       
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> soft_hyphen
     Does the font contain a soft hyphen?
@@ -1517,105 +995,25 @@ Start ... running 472 individual check executions.
     Checking that the typoAscender exceeds the yMax of the /Agrave.
     with Cesium-Bold.ttf
 
-    Rationale:                                                                
-                                                                                
-    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
-    height of a font. If the sTypoAscender value is smaller than the maximum    
-    height of the uppercase /Agrave, the font’s sTypoAscender value is          
-    ignored, and a very tall line height is used instead.                       
-                                                                                
-    This happens on a per-font, per-style basis, so it’s possible for a font    
-    to have a good sTypoAscender value in one style but not in another. This    
-    can lead to inconsistent line heights across a typeface family.             
-                                                                                
-    So, it is important to ensure that the sTypoAscender value is greater than  
-    the maximum height of the uppercase /Agrave in all styles of a type         
-    family.                                                                     
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3170
-
-    WARN OS/2.sTypoAscender value should be greater than 2030, but got 1536     
-         instead [code: typoAscender]                                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> typoascender_exceeds_Agrave
     Checking that the typoAscender exceeds the yMax of the /Agrave.
     with Cesium-BoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
-    height of a font. If the sTypoAscender value is smaller than the maximum    
-    height of the uppercase /Agrave, the font’s sTypoAscender value is          
-    ignored, and a very tall line height is used instead.                       
-                                                                                
-    This happens on a per-font, per-style basis, so it’s possible for a font    
-    to have a good sTypoAscender value in one style but not in another. This    
-    can lead to inconsistent line heights across a typeface family.             
-                                                                                
-    So, it is important to ensure that the sTypoAscender value is greater than  
-    the maximum height of the uppercase /Agrave in all styles of a type         
-    family.                                                                     
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3170
-
-    WARN OS/2.sTypoAscender value should be greater than 2034, but got 1536     
-         instead [code: typoAscender]                                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> typoascender_exceeds_Agrave
     Checking that the typoAscender exceeds the yMax of the /Agrave.
     with Cesium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
-    height of a font. If the sTypoAscender value is smaller than the maximum    
-    height of the uppercase /Agrave, the font’s sTypoAscender value is          
-    ignored, and a very tall line height is used instead.                       
-                                                                                
-    This happens on a per-font, per-style basis, so it’s possible for a font    
-    to have a good sTypoAscender value in one style but not in another. This    
-    can lead to inconsistent line heights across a typeface family.             
-                                                                                
-    So, it is important to ensure that the sTypoAscender value is greater than  
-    the maximum height of the uppercase /Agrave in all styles of a type         
-    family.                                                                     
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3170
-
-    WARN OS/2.sTypoAscender value should be greater than 1942, but got 1536     
-         instead [code: typoAscender]                                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> typoascender_exceeds_Agrave
     Checking that the typoAscender exceeds the yMax of the /Agrave.
     with Cesium-Regular.ttf
 
-    Rationale:                                                                
-                                                                                
-    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
-    height of a font. If the sTypoAscender value is smaller than the maximum    
-    height of the uppercase /Agrave, the font’s sTypoAscender value is          
-    ignored, and a very tall line height is used instead.                       
-                                                                                
-    This happens on a per-font, per-style basis, so it’s possible for a font    
-    to have a good sTypoAscender value in one style but not in another. This    
-    can lead to inconsistent line heights across a typeface family.             
-                                                                                
-    So, it is important to ensure that the sTypoAscender value is greater than  
-    the maximum height of the uppercase /Agrave in all styles of a type         
-    family.                                                                     
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3170
-
-    WARN OS/2.sTypoAscender value should be greater than 1942, but got 1536     
-         instead [code: typoAscender]                                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> unreachable_glyphs
     Check font contains no unreachable glyphs
@@ -1817,77 +1215,20 @@ Start ... running 472 individual check executions.
     Space and non-breaking space have the same width?
     with Cesium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    If the space and nbspace glyphs have different widths, then Google          
-    Workspace has problems with the font.                                       
-                                                                                
-    The nbspace is used to replace the space character in multiple situations   
-    in documents; such as the space before punctuation in languages that do     
-    that. It avoids the punctuation to be separated from the last word and go   
-    to next line.                                                               
-                                                                                
-    This is automatic substitution by the text editors, not by fonts. It's      
-    also used by designers in text composition practice to create nicely        
-    shaped paragraphs. If the space and the nbspace are not the same width, it  
-    breaks the text composition of documents.                                   
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3843
-               https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL Space and non-breaking space have differing width: The space glyph     
-         named space is 567 font units wide, non-breaking space named           
-         (uni00A0) is 573 font units wide, and both should be positive and the  
-         same. GlyphsApp has "Sidebearing arithmetic"                           
-         (https://glyphsapp.com/tutorials/spacing) which allows you to set the  
-         non-breaking space width to always equal the space width. [code:       
-         different-widths]                                                      
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> whitespace_widths
     Space and non-breaking space have the same width?
     with Cesium-Regular.ttf
 
-    Rationale:                                                                
-                                                                                
-    If the space and nbspace glyphs have different widths, then Google          
-    Workspace has problems with the font.                                       
-                                                                                
-    The nbspace is used to replace the space character in multiple situations   
-    in documents; such as the space before punctuation in languages that do     
-    that. It avoids the punctuation to be separated from the last word and go   
-    to next line.                                                               
-                                                                                
-    This is automatic substitution by the text editors, not by fonts. It's      
-    also used by designers in text composition practice to create nicely        
-    shaped paragraphs. If the space and the nbspace are not the same width, it  
-    breaks the text composition of documents.                                   
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3843
-               https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL Space and non-breaking space have differing width: The space glyph     
-         named space is 567 font units wide, non-breaking space named           
-         (uni00A0) is 573 font units wide, and both should be positive and the  
-         same. GlyphsApp has "Sidebearing arithmetic"                           
-         (https://glyphsapp.com/tutorials/spacing) which allows you to set the  
-         non-breaking space width to always equal the space width. [code:       
-         different-widths]                                                      
-
-    Result: FAIL
-
-
-Total:
-    ERROR: 4
-    FATAL: 0
-    FAIL: 16
-    WARN: 36
-    INFO: 12
-    SKIP: 136
-    PASS: 268
-
-
+    FAIL (measurement details private)
+    ERROR (measurement details private)
+    FATAL (measurement details private)
+    FAIL (measurement details private)
+    WARN (measurement details private)
+    INFO (measurement details private)
+    SKIP (measurement details private)
+    PASS (measurement details private)
 
     Meaning of check results:
 

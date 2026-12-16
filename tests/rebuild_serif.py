@@ -3,7 +3,6 @@
 import json
 import os
 from pathlib import Path
-import shutil
 import sys
 import tempfile
 import unittest
@@ -113,11 +112,37 @@ def check_variable(path, slug, records, work):
                             assert instance["hmtx"][glyph][0] == width, (path.name, glyph)
 
 
-def exercise(root, slug, delta):
+def copy_inputs(source, name, root):
+    folder = rb.child(source, name)
+    for item in rb.tree(folder):
+        target = root / item.relative_to(source)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        rb.stage(item, target, "fixture")
+
+
+def check_web(desktop, web):
+    with TTFont(desktop, lazy=True) as face, TTFont(web, lazy=True) as compressed:
+        assert compressed.flavor == "woff2", web.name
+        for tag in ("hhea", "OS/2", "fvar", "avar", "MVAR", "HVAR", "gvar"):
+            if tag in face or tag in compressed:
+                assert tag in face and tag in compressed, (web.name, tag)
+                assert face.getTableData(tag) == compressed.getTableData(tag), (web.name, tag)
+        assert face.getBestCmap() == compressed.getBestCmap(), web.name
+        assert face["hmtx"].metrics == compressed["hmtx"].metrics, web.name
+
+
+def batch(root, delta):
     private = root / "fixtures"
     private.mkdir(mode=0o700, exist_ok=True)
     data = sample(delta)
     path = m.publish(private, m.encode(data))
+    for slug in FAMILIES:
+        print("starting", slug, delta, flush=True)
+        exercise(root, slug, delta, data, path)
+
+
+def exercise(root, slug, delta, data, path):
+    private = path.parent
     records = data["families"][slug]
     recipes, bases = rb.catalogue(ROOT)
     with (
@@ -146,6 +171,10 @@ def exercise(root, slug, delta):
         p.relative_to(ROOT / "families" / slug) for p in rb.tree(ROOT / "families" / slug / "fonts")
     }
     for p in sorted(paths):
+        if p.parent.name == "woff2":
+            continue
+        stem = p.stem.replace("[opsz,wght]", "-VF") if slug == "silicon" else p.stem
+        check_web(p, work / "fonts/woff2" / (stem + ".woff2"))
         if p.parent.name == "ttf":
             with TTFont(p) as font:
                 check_widths(font, slug, p.stem, records, work)
@@ -158,21 +187,19 @@ class OpenSerif(unittest.TestCase):
     def test_recipes(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            shutil.copytree(ROOT / "tools", root / "tools")
-            if (ROOT / "build/bases").is_dir():
-                shutil.copytree(ROOT / "build/bases", root / "build/bases")
+            copy_inputs(ROOT, "tools", root)
+            if rb.child(ROOT, "build/bases").exists():
+                copy_inputs(ROOT, "build/bases", root)
             for slug in FAMILIES:
-                shutil.copytree(ROOT / "families" / slug, root / "families" / slug)
+                copy_inputs(ROOT, "families/" + slug, root)
             deltas = (11, 42)
             if "OPEN_LAYOUT_DELTA" in os.environ:
                 value = int(os.environ["OPEN_LAYOUT_DELTA"])
                 self.assertIn(value, deltas)
                 deltas = (value,)
             for delta in deltas:
-                for slug in FAMILIES:
-                    with self.subTest(slug=slug, delta=delta):
-                        print("starting", slug, delta, flush=True)
-                        exercise(root, slug, delta)
+                with self.subTest(delta=delta):
+                    batch(root, delta)
 
 
 if __name__ == "__main__":

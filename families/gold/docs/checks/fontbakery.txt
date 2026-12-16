@@ -1280,311 +1280,71 @@ Start ... running 1162 individual check executions.
     Checking OS/2 usWinAscent & usWinDescent.
     with Gold-Bold.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 1050, but got   
-         890 instead [code: ascent]                                             
-    FAIL OS/2.usWinDescent value should be equal or greater than 390, but got   
-         320 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Gold-BoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 1050, but got   
-         890 instead [code: ascent]                                             
-    FAIL OS/2.usWinDescent value should be equal or greater than 390, but got   
-         320 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Gold-ExtraBold.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 1050, but got   
-         890 instead [code: ascent]                                             
-    FAIL OS/2.usWinDescent value should be equal or greater than 390, but got   
-         320 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Gold-ExtraBoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 1050, but got   
-         890 instead [code: ascent]                                             
-    FAIL OS/2.usWinDescent value should be equal or greater than 390, but got   
-         320 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Gold-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 1050, but got   
-         890 instead [code: ascent]                                             
-    FAIL OS/2.usWinDescent value should be equal or greater than 390, but got   
-         320 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Gold-Medium.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 1050, but got   
-         890 instead [code: ascent]                                             
-    FAIL OS/2.usWinDescent value should be equal or greater than 390, but got   
-         320 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Gold-MediumItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 1050, but got   
-         890 instead [code: ascent]                                             
-    FAIL OS/2.usWinDescent value should be equal or greater than 390, but got   
-         320 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Gold-Regular.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 1050, but got   
-         890 instead [code: ascent]                                             
-    FAIL OS/2.usWinDescent value should be equal or greater than 390, but got   
-         320 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Gold-SemiBold.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 1050, but got   
-         890 instead [code: ascent]                                             
-    FAIL OS/2.usWinDescent value should be equal or greater than 390, but got   
-         320 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Gold-SemiBoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 1050, but got   
-         890 instead [code: ascent]                                             
-    FAIL OS/2.usWinDescent value should be equal or greater than 390, but got   
-         320 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> fontdata_namecheck
     Familyname must be unique according to namecheck.fontdata.com
@@ -2110,347 +1870,61 @@ Start ... running 1162 individual check executions.
     Check math signs have the same width.
     with Gold-Bold.ttf
 
-    Rationale:                                                                
-                                                                                
-    It is a common practice to have math signs sharing the same width           
-    (preferably the same width as tabular figures accross the entire font       
-    family).                                                                    
-                                                                                
-    This probably comes from the will to avoid additional tabular math signs    
-    knowing that their design can easily share the same width.                  
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3832
-
-    WARN The most common width is 541 among a set of 4 math glyphs. The         
-         following math glyphs have a different width, though:                  
-                                                                                
-         Width = 601: plus                                                      
-                                                                                
-         Width = 629: notequal, equal                                           
-                                                                                
-         Width = 621: logicalnot                                                
-                                                                                
-         Width = 600: plusminus, uni2213, divide                                
-                                                                                
-         Width = 539: multiply                                                  
-                                                                                
-         Width = 612: minus                                                     
-                                                                                
-         Width = 545: similar, approxequal, uni2241                             
-                                                                                
-         Width = 598: greaterequal, lessequal [code: width-outliers]            
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> math_signs_width
     Check math signs have the same width.
     with Gold-BoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    It is a common practice to have math signs sharing the same width           
-    (preferably the same width as tabular figures accross the entire font       
-    family).                                                                    
-                                                                                
-    This probably comes from the will to avoid additional tabular math signs    
-    knowing that their design can easily share the same width.                  
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3832
-
-    WARN The most common width is 598 among a set of 8 math glyphs. The         
-         following math glyphs have a different width, though:                  
-                                                                                
-         Width = 597: plus                                                      
-                                                                                
-         Width = 633: equal                                                     
-                                                                                
-         Width = 600: logicalnot                                                
-                                                                                
-         Width = 574: multiply                                                  
-                                                                                
-         Width = 595: divide                                                    
-                                                                                
-         Width = 606: minus                                                     
-                                                                                
-         Width = 545: similar, approxequal                                      
-                                                                                
-         Width = 582: uni2241                                                   
-                                                                                
-         Width = 497: lessequal [code: width-outliers]                          
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> math_signs_width
     Check math signs have the same width.
     with Gold-ExtraBold.ttf
 
-    Rationale:                                                                
-                                                                                
-    It is a common practice to have math signs sharing the same width           
-    (preferably the same width as tabular figures accross the entire font       
-    family).                                                                    
-                                                                                
-    This probably comes from the will to avoid additional tabular math signs    
-    knowing that their design can easily share the same width.                  
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3832
-
-    WARN The most common width is 537 among a set of 4 math glyphs. The         
-         following math glyphs have a different width, though:                  
-                                                                                
-         Width = 604: plus                                                      
-                                                                                
-         Width = 643: notequal, equal                                           
-                                                                                
-         Width = 626: logicalnot                                                
-                                                                                
-         Width = 602: plusminus, uni2213, divide                                
-                                                                                
-         Width = 526: multiply                                                  
-                                                                                
-         Width = 615: minus                                                     
-                                                                                
-         Width = 555: similar, approxequal, uni2241                             
-                                                                                
-         Width = 600: greaterequal, lessequal [code: width-outliers]            
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> math_signs_width
     Check math signs have the same width.
     with Gold-ExtraBoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    It is a common practice to have math signs sharing the same width           
-    (preferably the same width as tabular figures accross the entire font       
-    family).                                                                    
-                                                                                
-    This probably comes from the will to avoid additional tabular math signs    
-    knowing that their design can easily share the same width.                  
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3832
-
-    WARN The most common width is 600 among a set of 10 math glyphs. The        
-         following math glyphs have a different width, though:                  
-                                                                                
-         Width = 599: plus                                                      
-                                                                                
-         Width = 643: equal                                                     
-                                                                                
-         Width = 568: multiply                                                  
-                                                                                
-         Width = 597: divide                                                    
-                                                                                
-         Width = 609: minus                                                     
-                                                                                
-         Width = 555: similar, approxequal                                      
-                                                                                
-         Width = 500: lessequal [code: width-outliers]                          
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> math_signs_width
     Check math signs have the same width.
     with Gold-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    It is a common practice to have math signs sharing the same width           
-    (preferably the same width as tabular figures accross the entire font       
-    family).                                                                    
-                                                                                
-    This probably comes from the will to avoid additional tabular math signs    
-    knowing that their design can easily share the same width.                  
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3832
-
-    WARN The most common width is 590 among a set of 9 math glyphs. The         
-         following math glyphs have a different width, though:                  
-                                                                                
-         Width = 600: multiply, logicalnot                                      
-                                                                                
-         Width = 586: divide                                                    
-                                                                                
-         Width = 595: minus                                                     
-                                                                                
-         Width = 589: uni2213                                                   
-                                                                                
-         Width = 500: similar, approxequal, uni2241                             
-                                                                                
-         Width = 484: lessequal [code: width-outliers]                          
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> math_signs_width
     Check math signs have the same width.
     with Gold-Medium.ttf
 
-    Rationale:                                                                
-                                                                                
-    It is a common practice to have math signs sharing the same width           
-    (preferably the same width as tabular figures accross the entire font       
-    family).                                                                    
-                                                                                
-    This probably comes from the will to avoid additional tabular math signs    
-    knowing that their design can easily share the same width.                  
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3832
-
-    WARN The most common width is 593 among a set of 5 math glyphs. The         
-         following math glyphs have a different width, though:                  
-                                                                                
-         Width = 594: plus                                                      
-                                                                                
-         Width = 553: uni226E, less, uni226F, greater                           
-                                                                                
-         Width = 588: notequal, equal                                           
-                                                                                
-         Width = 608: logicalnot                                                
-                                                                                
-         Width = 579: multiply                                                  
-                                                                                
-         Width = 604: minus                                                     
-                                                                                
-         Width = 516: similar, approxequal, uni2241 [code: width-outliers]      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> math_signs_width
     Check math signs have the same width.
     with Gold-MediumItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    It is a common practice to have math signs sharing the same width           
-    (preferably the same width as tabular figures accross the entire font       
-    family).                                                                    
-                                                                                
-    This probably comes from the will to avoid additional tabular math signs    
-    knowing that their design can easily share the same width.                  
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3832
-
-    WARN The most common width is 593 among a set of 8 math glyphs. The         
-         following math glyphs have a different width, though:                  
-                                                                                
-         Width = 605: equal                                                     
-                                                                                
-         Width = 600: logicalnot                                                
-                                                                                
-         Width = 591: multiply                                                  
-                                                                                
-         Width = 589: divide                                                    
-                                                                                
-         Width = 599: minus                                                     
-                                                                                
-         Width = 592: uni2213                                                   
-                                                                                
-         Width = 516: similar, approxequal                                      
-                                                                                
-         Width = 529: uni2241                                                   
-                                                                                
-         Width = 489: lessequal [code: width-outliers]                          
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> math_signs_width
     Check math signs have the same width.
     with Gold-Regular.ttf
 
-    Rationale:                                                                
-                                                                                
-    It is a common practice to have math signs sharing the same width           
-    (preferably the same width as tabular figures accross the entire font       
-    family).                                                                    
-                                                                                
-    This probably comes from the will to avoid additional tabular math signs    
-    knowing that their design can easily share the same width.                  
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3832
-
-    WARN The most common width is 590 among a set of 6 math glyphs. The         
-         following math glyphs have a different width, though:                  
-                                                                                
-         Width = 560: uni226E, less, uni226F, greater                           
-                                                                                
-         Width = 566: notequal, equal                                           
-                                                                                
-         Width = 600: multiply, logicalnot, minus                               
-                                                                                
-         Width = 500: similar, approxequal, uni2241 [code: width-outliers]      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> math_signs_width
     Check math signs have the same width.
     with Gold-SemiBold.ttf
 
-    Rationale:                                                                
-                                                                                
-    It is a common practice to have math signs sharing the same width           
-    (preferably the same width as tabular figures accross the entire font       
-    family).                                                                    
-                                                                                
-    This probably comes from the will to avoid additional tabular math signs    
-    knowing that their design can easily share the same width.                  
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3832
-
-    WARN The most common width is 547 among a set of 4 math glyphs. The         
-         following math glyphs have a different width, though:                  
-                                                                                
-         Width = 598: plus                                                      
-                                                                                
-         Width = 608: notequal, equal, minus                                    
-                                                                                
-         Width = 614: logicalnot                                                
-                                                                                
-         Width = 597: plusminus, uni2213, divide                                
-                                                                                
-         Width = 559: multiply                                                  
-                                                                                
-         Width = 530: similar, approxequal, uni2241                             
-                                                                                
-         Width = 595: greaterequal, lessequal [code: width-outliers]            
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> math_signs_width
     Check math signs have the same width.
     with Gold-SemiBoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    It is a common practice to have math signs sharing the same width           
-    (preferably the same width as tabular figures accross the entire font       
-    family).                                                                    
-                                                                                
-    This probably comes from the will to avoid additional tabular math signs    
-    knowing that their design can easily share the same width.                  
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3832
-
-    WARN The most common width is 595 among a set of 9 math glyphs. The         
-         following math glyphs have a different width, though:                  
-                                                                                
-         Width = 619: equal                                                     
-                                                                                
-         Width = 600: logicalnot                                                
-                                                                                
-         Width = 582: multiply                                                  
-                                                                                
-         Width = 592: divide                                                    
-                                                                                
-         Width = 603: minus                                                     
-                                                                                
-         Width = 530: similar, approxequal                                      
-                                                                                
-         Width = 555: uni2241                                                   
-                                                                                
-         Width = 493: lessequal [code: width-outliers]                          
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> soft_hyphen
     Does the font contain a soft hyphen?
@@ -3697,63 +3171,15 @@ Start ... running 242 individual check executions.
     Checking OS/2 usWinAscent & usWinDescent.
     with Gold-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 986, but got    
-         890 instead [code: ascent]                                             
-    FAIL OS/2.usWinDescent value should be equal or greater than 337, but got   
-         320 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Gold.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 986, but got    
-         890 instead [code: ascent]                                             
-    FAIL OS/2.usWinDescent value should be equal or greater than 337, but got   
-         320 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> fontdata_namecheck
     Familyname must be unique according to namecheck.fontdata.com
@@ -3968,61 +3394,13 @@ Start ... running 242 individual check executions.
     Check math signs have the same width.
     with Gold-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    It is a common practice to have math signs sharing the same width           
-    (preferably the same width as tabular figures accross the entire font       
-    family).                                                                    
-                                                                                
-    This probably comes from the will to avoid additional tabular math signs    
-    knowing that their design can easily share the same width.                  
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3832
-
-    WARN The most common width is 590 among a set of 9 math glyphs. The         
-         following math glyphs have a different width, though:                  
-                                                                                
-         Width = 600: logicalnot, multiply                                      
-                                                                                
-         Width = 586: divide                                                    
-                                                                                
-         Width = 595: minus                                                     
-                                                                                
-         Width = 589: uni2213                                                   
-                                                                                
-         Width = 500: similar, uni2241, approxequal                             
-                                                                                
-         Width = 484: lessequal [code: width-outliers]                          
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> math_signs_width
     Check math signs have the same width.
     with Gold.ttf
 
-    Rationale:                                                                
-                                                                                
-    It is a common practice to have math signs sharing the same width           
-    (preferably the same width as tabular figures accross the entire font       
-    family).                                                                    
-                                                                                
-    This probably comes from the will to avoid additional tabular math signs    
-    knowing that their design can easily share the same width.                  
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3832
-
-    WARN The most common width is 590 among a set of 6 math glyphs. The         
-         following math glyphs have a different width, though:                  
-                                                                                
-         Width = 560: greater, less, uni226E, uni226F                           
-                                                                                
-         Width = 566: notequal, equal                                           
-                                                                                
-         Width = 600: logicalnot, minus, multiply                               
-                                                                                
-         Width = 500: similar, uni2241, approxequal [code: width-outliers]      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> soft_hyphen
     Does the font contain a soft hyphen?

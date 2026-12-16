@@ -143,6 +143,39 @@ class Rebuild(unittest.TestCase):
                 self.assertEqual(changes["newadv"]["dotlessi"], target)
                 self.assertEqual(changes["dx"]["i"], changes["dx"]["dotlessi"])
 
+    def test_serif_fixture_staging(self):
+        import rebuild_serif as fixture
+
+        source = self.root / "cache"
+        source.mkdir()
+        dest = self.root / "copy"
+        (source / "base").symlink_to(ROOT / "tools")
+        with self.assertRaisesRegex(ValueError, "unsafe entry"):
+            fixture.copy_inputs(self.root, "cache", dest)
+        self.assertFalse((dest / "cache/base/rebuild.py").exists())
+
+    def test_serif_web_response(self):
+        import rebuild_serif as fixture
+
+        fonts = ROOT / "families/germanium/fonts"
+        desktop = fonts / "variable/Germanium[wght].ttf"
+        web = fonts / "woff2/Germanium[wght].woff2"
+        fixture.check_web(desktop, web)
+        with TTFont(desktop) as font:
+            font["hhea"].lineGap += 1
+            font.save(self.root / "changed.ttf")
+        with self.assertRaisesRegex(AssertionError, "hhea"):
+            fixture.check_web(self.root / "changed.ttf", web)
+
+    def test_serif_fixture_batches(self):
+        import rebuild_serif as fixture
+
+        with patch.object(fixture, "sample", return_value={"families": {}}) as make, \
+                patch.object(fixture, "exercise") as exercise:
+            fixture.batch(self.root, 11)
+            make.assert_called_once_with(11)
+            self.assertEqual(exercise.call_count, len(SERIF))
+
     def test_serif_disclosures(self):
         for slug in SERIF:
             home = ROOT / "families" / slug
@@ -159,7 +192,12 @@ class Rebuild(unittest.TestCase):
                             r"\bSitka sets its lines \d|Palatino Linotype: \{pal|\bmsmetrics\.py)", content)
                         self.assertIsNone(unsafe and unsafe.start() + 1, str(path))
                         if path.name == "index.html":
-                            self.assertNotIn(".zip", content)
+                            self.assertFalse(".zip" in content, str(path))
+                        if path.name.startswith("fontbakery"):
+                            self.assertFalse(bool(re.search(
+                                r"(?i)(?:typo(?:ascender|descender|linegap)|uswin(?:ascent|descent)|"
+                                r"hhea (?:ascent|descent)|xAvgCharWidth|most common width)"
+                                r"[^\n]{0,90}\d+", content)), str(path))
 
     def test_serif_manifest(self):
         # Sorted paths from git ls-tree -r --name-only v2.005 for these nine font trees.

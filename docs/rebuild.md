@@ -94,3 +94,7 @@ uv run --no-project --python 3.13 --with-requirements tools/requirements-build.t
 The release check reported equal for all nine families in the checkout and from a relocated directory with Python 3.13 and 3.14 callers. Each caller ran the pinned Python 3.13 generator. The grouped run took about seven minutes with cached inputs. Moving the first point of Germanium A separately in the Regular TTF, upright variable TTF and Regular WOFF2 made each comparison identify the file, glyf and glyph A. Comparison left the staged files intact and passed again after each restoration.
 
 All 172 files passed OpenType Sanitizer and kept the v2.005 shaping results for a sample with accents, ligatures, digits and currency. Both open measurement sets passed for all nine families. The publication rehearsal restored all 1,448 original paths after interruption and simulated disk exhaustion, removed the eight newly introduced paths and verified the retry.
+
+For public FontBakery reports keep check identifiers and outcomes. Keep raw measurement diagnostics in private scratch only. Calcium’s fbsummary.py reads the two local JSON results and prints status comparisons without diagnostic text. The archived reports retain the results of their original runs.
+
+Each open batch publishes one synthetic input for the nine recipes. The web checks compare every desktop and web pair for advances, character mapping, line metrics and variation data, including the two Silicon VF names.

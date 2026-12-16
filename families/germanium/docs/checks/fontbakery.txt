@@ -5,267 +5,73 @@ Start ... running 932 individual check executions.
     Check if OS/2 xAvgCharWidth is correct.
     with Germanium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    The OS/2.xAvgCharWidth field is used to calculate the width of a string of  
-    characters. It is the average width of all non-zero width glyphs in the     
-    font.                                                                       
-                                                                                
-    This check ensures that the value is correct. A failure here may indicate   
-    a bug in the font compiler, rather than something that the designer can do  
-    anything about.                                                             
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    WARN OS/2 xAvgCharWidth is 1212 but it should be 1201 which corresponds to  
-         the average of the widths of all glyphs in the font. [code:            
-         xAvgCharWidth-wrong]                                                   
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> opentype/xavgcharwidth
     Check if OS/2 xAvgCharWidth is correct.
     with Germanium-Medium.ttf
 
-    Rationale:                                                                
-                                                                                
-    The OS/2.xAvgCharWidth field is used to calculate the width of a string of  
-    characters. It is the average width of all non-zero width glyphs in the     
-    font.                                                                       
-                                                                                
-    This check ensures that the value is correct. A failure here may indicate   
-    a bug in the font compiler, rather than something that the designer can do  
-    anything about.                                                             
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    WARN OS/2 xAvgCharWidth is 1229 but it should be 1218 which corresponds to  
-         the average of the widths of all glyphs in the font. [code:            
-         xAvgCharWidth-wrong]                                                   
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> opentype/xavgcharwidth
     Check if OS/2 xAvgCharWidth is correct.
     with Germanium-MediumItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    The OS/2.xAvgCharWidth field is used to calculate the width of a string of  
-    characters. It is the average width of all non-zero width glyphs in the     
-    font.                                                                       
-                                                                                
-    This check ensures that the value is correct. A failure here may indicate   
-    a bug in the font compiler, rather than something that the designer can do  
-    anything about.                                                             
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    WARN OS/2 xAvgCharWidth is 1241 but it should be 1231 which corresponds to  
-         the average of the widths of all glyphs in the font. [code:            
-         xAvgCharWidth-wrong]                                                   
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> opentype/xavgcharwidth
     Check if OS/2 xAvgCharWidth is correct.
     with Germanium-Regular.ttf
 
-    Rationale:                                                                
-                                                                                
-    The OS/2.xAvgCharWidth field is used to calculate the width of a string of  
-    characters. It is the average width of all non-zero width glyphs in the     
-    font.                                                                       
-                                                                                
-    This check ensures that the value is correct. A failure here may indicate   
-    a bug in the font compiler, rather than something that the designer can do  
-    anything about.                                                             
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    WARN OS/2 xAvgCharWidth is 1203 but it should be 1191 which corresponds to  
-         the average of the widths of all glyphs in the font. [code:            
-         xAvgCharWidth-wrong]                                                   
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> base_has_width
     Check base characters have non-zero advance width.
     with Germanium-Bold.ttf
 
-    Rationale:                                                                
-                                                                                
-    Base characters should have non-zero advance width.                         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4906
-
-    FAIL The following glyphs had zero advance width: - uni02CB (U+02CB)        
-                                                                                
-                                                                                
-          - uni02BB (U+02BB)                                                    
-                                                                                
-          - uni02BF (U+02BF)                                                    
-                                                                                
-          - uni02BE (U+02BE) [code: zero-width-bases]                           
-                                                                                
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> base_has_width
     Check base characters have non-zero advance width.
     with Germanium-BoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    Base characters should have non-zero advance width.                         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4906
-
-    FAIL The following glyphs had zero advance width: - uni02CA (U+02CA)        
-                                                                                
-                                                                                
-          - uni02CB (U+02CB)                                                    
-                                                                                
-          - uni02BB (U+02BB)                                                    
-                                                                                
-          - uni02BF (U+02BF)                                                    
-                                                                                
-          - uni02BE (U+02BE) [code: zero-width-bases]                           
-                                                                                
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> base_has_width
     Check base characters have non-zero advance width.
     with Germanium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    Base characters should have non-zero advance width.                         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4906
-
-    FAIL The following glyphs had zero advance width: - uni02CA (U+02CA)        
-                                                                                
-                                                                                
-          - uni02CB (U+02CB)                                                    
-                                                                                
-          - uni02BB (U+02BB)                                                    
-                                                                                
-          - uni02BF (U+02BF)                                                    
-                                                                                
-          - uni02BE (U+02BE) [code: zero-width-bases]                           
-                                                                                
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> base_has_width
     Check base characters have non-zero advance width.
     with Germanium-Medium.ttf
 
-    Rationale:                                                                
-                                                                                
-    Base characters should have non-zero advance width.                         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4906
-
-    FAIL The following glyphs had zero advance width: - uni02BB (U+02BB)        
-                                                                                
-                                                                                
-          - uni02BF (U+02BF)                                                    
-                                                                                
-          - uni02BE (U+02BE) [code: zero-width-bases]                           
-                                                                                
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> base_has_width
     Check base characters have non-zero advance width.
     with Germanium-MediumItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    Base characters should have non-zero advance width.                         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4906
-
-    FAIL The following glyphs had zero advance width: - uni02CA (U+02CA)        
-                                                                                
-                                                                                
-          - uni02CB (U+02CB)                                                    
-                                                                                
-          - uni02BB (U+02BB)                                                    
-                                                                                
-          - uni02BF (U+02BF)                                                    
-                                                                                
-          - uni02BE (U+02BE) [code: zero-width-bases]                           
-                                                                                
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> base_has_width
     Check base characters have non-zero advance width.
     with Germanium-Regular.ttf
 
-    Rationale:                                                                
-                                                                                
-    Base characters should have non-zero advance width.                         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4906
-
-    FAIL The following glyphs had zero advance width: - uni02BB (U+02BB)        
-                                                                                
-                                                                                
-          - uni02BF (U+02BF)                                                    
-                                                                                
-          - uni02BE (U+02BE) [code: zero-width-bases]                           
-                                                                                
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> base_has_width
     Check base characters have non-zero advance width.
     with Germanium-SemiBold.ttf
 
-    Rationale:                                                                
-                                                                                
-    Base characters should have non-zero advance width.                         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4906
-
-    FAIL The following glyphs had zero advance width: - uni02BB (U+02BB)        
-                                                                                
-                                                                                
-          - uni02BF (U+02BF)                                                    
-                                                                                
-          - uni02BE (U+02BE) [code: zero-width-bases]                           
-                                                                                
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> base_has_width
     Check base characters have non-zero advance width.
     with Germanium-SemiBoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    Base characters should have non-zero advance width.                         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4906
-
-    FAIL The following glyphs had zero advance width: - uni02CA (U+02CA)        
-                                                                                
-                                                                                
-          - uni02CB (U+02CB)                                                    
-                                                                                
-          - uni02BB (U+02BB)                                                    
-                                                                                
-          - uni02BF (U+02BF)                                                    
-                                                                                
-          - uni02BE (U+02BE) [code: zero-width-bases]                           
-                                                                                
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> case_mapping
     Ensure the font supports case swapping for all its glyphs.
@@ -1183,249 +989,57 @@ Start ... running 932 individual check executions.
     Checking OS/2 usWinAscent & usWinDescent.
     with Germanium-Bold.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 2593, but got   
-         1878 instead [code: ascent]                                            
-    FAIL OS/2.usWinDescent value should be equal or greater than 659, but got   
-         449 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Germanium-BoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 2593, but got   
-         1878 instead [code: ascent]                                            
-    FAIL OS/2.usWinDescent value should be equal or greater than 659, but got   
-         449 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Germanium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 2593, but got   
-         1878 instead [code: ascent]                                            
-    FAIL OS/2.usWinDescent value should be equal or greater than 659, but got   
-         449 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Germanium-Medium.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 2593, but got   
-         1878 instead [code: ascent]                                            
-    FAIL OS/2.usWinDescent value should be equal or greater than 659, but got   
-         449 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Germanium-MediumItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 2593, but got   
-         1878 instead [code: ascent]                                            
-    FAIL OS/2.usWinDescent value should be equal or greater than 659, but got   
-         449 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Germanium-Regular.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 2593, but got   
-         1878 instead [code: ascent]                                            
-    FAIL OS/2.usWinDescent value should be equal or greater than 659, but got   
-         449 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Germanium-SemiBold.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 2593, but got   
-         1878 instead [code: ascent]                                            
-    FAIL OS/2.usWinDescent value should be equal or greater than 659, but got   
-         449 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Germanium-SemiBoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 2593, but got   
-         1878 instead [code: ascent]                                            
-    FAIL OS/2.usWinDescent value should be equal or greater than 659, but got   
-         449 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> fontdata_namecheck
     Familyname must be unique according to namecheck.fontdata.com
@@ -1679,377 +1293,97 @@ Start ... running 932 individual check executions.
     Checking Vertical Metric Linegaps.
     with Germanium-Bold.ttf
 
-    Rationale:                                                                
-                                                                                
-    The LineGap value is a space added to the line height created by the union  
-    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
-    differently according to the environment.                                   
-                                                                                
-    This leading value will be added above the text line in most desktop apps.  
-    It will be shared above and under in web browsers, and ignored in Windows   
-    if Use_Typo_Metrics is disabled.                                            
-                                                                                
-    For better linespacing consistency across platforms, (typo/hhea)LineGap     
-    values must be 0.                                                           
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4133
-               https://googlefonts.github.io/gf-guide/metrics.html
-
-    WARN OS/2 sTypoLineGap is not equal to 0. [code: OS/2]                      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> linegaps
     Checking Vertical Metric Linegaps.
     with Germanium-BoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    The LineGap value is a space added to the line height created by the union  
-    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
-    differently according to the environment.                                   
-                                                                                
-    This leading value will be added above the text line in most desktop apps.  
-    It will be shared above and under in web browsers, and ignored in Windows   
-    if Use_Typo_Metrics is disabled.                                            
-                                                                                
-    For better linespacing consistency across platforms, (typo/hhea)LineGap     
-    values must be 0.                                                           
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4133
-               https://googlefonts.github.io/gf-guide/metrics.html
-
-    WARN OS/2 sTypoLineGap is not equal to 0. [code: OS/2]                      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> linegaps
     Checking Vertical Metric Linegaps.
     with Germanium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    The LineGap value is a space added to the line height created by the union  
-    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
-    differently according to the environment.                                   
-                                                                                
-    This leading value will be added above the text line in most desktop apps.  
-    It will be shared above and under in web browsers, and ignored in Windows   
-    if Use_Typo_Metrics is disabled.                                            
-                                                                                
-    For better linespacing consistency across platforms, (typo/hhea)LineGap     
-    values must be 0.                                                           
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4133
-               https://googlefonts.github.io/gf-guide/metrics.html
-
-    WARN OS/2 sTypoLineGap is not equal to 0. [code: OS/2]                      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> linegaps
     Checking Vertical Metric Linegaps.
     with Germanium-Medium.ttf
 
-    Rationale:                                                                
-                                                                                
-    The LineGap value is a space added to the line height created by the union  
-    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
-    differently according to the environment.                                   
-                                                                                
-    This leading value will be added above the text line in most desktop apps.  
-    It will be shared above and under in web browsers, and ignored in Windows   
-    if Use_Typo_Metrics is disabled.                                            
-                                                                                
-    For better linespacing consistency across platforms, (typo/hhea)LineGap     
-    values must be 0.                                                           
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4133
-               https://googlefonts.github.io/gf-guide/metrics.html
-
-    WARN OS/2 sTypoLineGap is not equal to 0. [code: OS/2]                      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> linegaps
     Checking Vertical Metric Linegaps.
     with Germanium-MediumItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    The LineGap value is a space added to the line height created by the union  
-    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
-    differently according to the environment.                                   
-                                                                                
-    This leading value will be added above the text line in most desktop apps.  
-    It will be shared above and under in web browsers, and ignored in Windows   
-    if Use_Typo_Metrics is disabled.                                            
-                                                                                
-    For better linespacing consistency across platforms, (typo/hhea)LineGap     
-    values must be 0.                                                           
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4133
-               https://googlefonts.github.io/gf-guide/metrics.html
-
-    WARN OS/2 sTypoLineGap is not equal to 0. [code: OS/2]                      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> linegaps
     Checking Vertical Metric Linegaps.
     with Germanium-Regular.ttf
 
-    Rationale:                                                                
-                                                                                
-    The LineGap value is a space added to the line height created by the union  
-    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
-    differently according to the environment.                                   
-                                                                                
-    This leading value will be added above the text line in most desktop apps.  
-    It will be shared above and under in web browsers, and ignored in Windows   
-    if Use_Typo_Metrics is disabled.                                            
-                                                                                
-    For better linespacing consistency across platforms, (typo/hhea)LineGap     
-    values must be 0.                                                           
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4133
-               https://googlefonts.github.io/gf-guide/metrics.html
-
-    WARN OS/2 sTypoLineGap is not equal to 0. [code: OS/2]                      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> linegaps
     Checking Vertical Metric Linegaps.
     with Germanium-SemiBold.ttf
 
-    Rationale:                                                                
-                                                                                
-    The LineGap value is a space added to the line height created by the union  
-    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
-    differently according to the environment.                                   
-                                                                                
-    This leading value will be added above the text line in most desktop apps.  
-    It will be shared above and under in web browsers, and ignored in Windows   
-    if Use_Typo_Metrics is disabled.                                            
-                                                                                
-    For better linespacing consistency across platforms, (typo/hhea)LineGap     
-    values must be 0.                                                           
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4133
-               https://googlefonts.github.io/gf-guide/metrics.html
-
-    WARN OS/2 sTypoLineGap is not equal to 0. [code: OS/2]                      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> linegaps
     Checking Vertical Metric Linegaps.
     with Germanium-SemiBoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    The LineGap value is a space added to the line height created by the union  
-    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
-    differently according to the environment.                                   
-                                                                                
-    This leading value will be added above the text line in most desktop apps.  
-    It will be shared above and under in web browsers, and ignored in Windows   
-    if Use_Typo_Metrics is disabled.                                            
-                                                                                
-    For better linespacing consistency across platforms, (typo/hhea)LineGap     
-    values must be 0.                                                           
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4133
-               https://googlefonts.github.io/gf-guide/metrics.html
-
-    WARN OS/2 sTypoLineGap is not equal to 0. [code: OS/2]                      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> os2_metrics_match_hhea
     Checking OS/2 Metrics match hhea Metrics.
     with Germanium-Bold.ttf
 
-    Rationale:                                                                
-                                                                                
-    OS/2 and hhea vertical metric values should match. This will produce the    
-    same linespacing on Mac, GNU+Linux and Windows.                             
-                                                                                
-    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
-    the OS or fsSelection bit value.                                            
-                                                                                
-    When OS/2 and hhea vertical metrics match, the same linespacing results on  
-    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
-    released font may cause reflow in user documents and unhappy users.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2 sTypoAscender (1549) and hhea ascent (1878) must be equal.        
-         [code: ascender]                                                       
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> os2_metrics_match_hhea
     Checking OS/2 Metrics match hhea Metrics.
     with Germanium-BoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    OS/2 and hhea vertical metric values should match. This will produce the    
-    same linespacing on Mac, GNU+Linux and Windows.                             
-                                                                                
-    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
-    the OS or fsSelection bit value.                                            
-                                                                                
-    When OS/2 and hhea vertical metrics match, the same linespacing results on  
-    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
-    released font may cause reflow in user documents and unhappy users.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2 sTypoAscender (1549) and hhea ascent (1878) must be equal.        
-         [code: ascender]                                                       
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> os2_metrics_match_hhea
     Checking OS/2 Metrics match hhea Metrics.
     with Germanium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    OS/2 and hhea vertical metric values should match. This will produce the    
-    same linespacing on Mac, GNU+Linux and Windows.                             
-                                                                                
-    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
-    the OS or fsSelection bit value.                                            
-                                                                                
-    When OS/2 and hhea vertical metrics match, the same linespacing results on  
-    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
-    released font may cause reflow in user documents and unhappy users.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2 sTypoAscender (1549) and hhea ascent (1878) must be equal.        
-         [code: ascender]                                                       
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> os2_metrics_match_hhea
     Checking OS/2 Metrics match hhea Metrics.
     with Germanium-Medium.ttf
 
-    Rationale:                                                                
-                                                                                
-    OS/2 and hhea vertical metric values should match. This will produce the    
-    same linespacing on Mac, GNU+Linux and Windows.                             
-                                                                                
-    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
-    the OS or fsSelection bit value.                                            
-                                                                                
-    When OS/2 and hhea vertical metrics match, the same linespacing results on  
-    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
-    released font may cause reflow in user documents and unhappy users.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2 sTypoAscender (1549) and hhea ascent (1878) must be equal.        
-         [code: ascender]                                                       
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> os2_metrics_match_hhea
     Checking OS/2 Metrics match hhea Metrics.
     with Germanium-MediumItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    OS/2 and hhea vertical metric values should match. This will produce the    
-    same linespacing on Mac, GNU+Linux and Windows.                             
-                                                                                
-    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
-    the OS or fsSelection bit value.                                            
-                                                                                
-    When OS/2 and hhea vertical metrics match, the same linespacing results on  
-    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
-    released font may cause reflow in user documents and unhappy users.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2 sTypoAscender (1549) and hhea ascent (1878) must be equal.        
-         [code: ascender]                                                       
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> os2_metrics_match_hhea
     Checking OS/2 Metrics match hhea Metrics.
     with Germanium-Regular.ttf
 
-    Rationale:                                                                
-                                                                                
-    OS/2 and hhea vertical metric values should match. This will produce the    
-    same linespacing on Mac, GNU+Linux and Windows.                             
-                                                                                
-    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
-    the OS or fsSelection bit value.                                            
-                                                                                
-    When OS/2 and hhea vertical metrics match, the same linespacing results on  
-    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
-    released font may cause reflow in user documents and unhappy users.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2 sTypoAscender (1549) and hhea ascent (1878) must be equal.        
-         [code: ascender]                                                       
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> os2_metrics_match_hhea
     Checking OS/2 Metrics match hhea Metrics.
     with Germanium-SemiBold.ttf
 
-    Rationale:                                                                
-                                                                                
-    OS/2 and hhea vertical metric values should match. This will produce the    
-    same linespacing on Mac, GNU+Linux and Windows.                             
-                                                                                
-    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
-    the OS or fsSelection bit value.                                            
-                                                                                
-    When OS/2 and hhea vertical metrics match, the same linespacing results on  
-    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
-    released font may cause reflow in user documents and unhappy users.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2 sTypoAscender (1549) and hhea ascent (1878) must be equal.        
-         [code: ascender]                                                       
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> os2_metrics_match_hhea
     Checking OS/2 Metrics match hhea Metrics.
     with Germanium-SemiBoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    OS/2 and hhea vertical metric values should match. This will produce the    
-    same linespacing on Mac, GNU+Linux and Windows.                             
-                                                                                
-    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
-    the OS or fsSelection bit value.                                            
-                                                                                
-    When OS/2 and hhea vertical metrics match, the same linespacing results on  
-    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
-    released font may cause reflow in user documents and unhappy users.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2 sTypoAscender (1549) and hhea ascent (1878) must be equal.        
-         [code: ascender]                                                       
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> soft_hyphen
     Does the font contain a soft hyphen?
@@ -2295,209 +1629,49 @@ Start ... running 932 individual check executions.
     Checking that the typoAscender exceeds the yMax of the /Agrave.
     with Germanium-Bold.ttf
 
-    Rationale:                                                                
-                                                                                
-    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
-    height of a font. If the sTypoAscender value is smaller than the maximum    
-    height of the uppercase /Agrave, the font’s sTypoAscender value is          
-    ignored, and a very tall line height is used instead.                       
-                                                                                
-    This happens on a per-font, per-style basis, so it’s possible for a font    
-    to have a good sTypoAscender value in one style but not in another. This    
-    can lead to inconsistent line heights across a typeface family.             
-                                                                                
-    So, it is important to ensure that the sTypoAscender value is greater than  
-    the maximum height of the uppercase /Agrave in all styles of a type         
-    family.                                                                     
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3170
-
-    WARN OS/2.sTypoAscender value should be greater than 2012, but got 1549     
-         instead [code: typoAscender]                                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> typoascender_exceeds_Agrave
     Checking that the typoAscender exceeds the yMax of the /Agrave.
     with Germanium-BoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
-    height of a font. If the sTypoAscender value is smaller than the maximum    
-    height of the uppercase /Agrave, the font’s sTypoAscender value is          
-    ignored, and a very tall line height is used instead.                       
-                                                                                
-    This happens on a per-font, per-style basis, so it’s possible for a font    
-    to have a good sTypoAscender value in one style but not in another. This    
-    can lead to inconsistent line heights across a typeface family.             
-                                                                                
-    So, it is important to ensure that the sTypoAscender value is greater than  
-    the maximum height of the uppercase /Agrave in all styles of a type         
-    family.                                                                     
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3170
-
-    WARN OS/2.sTypoAscender value should be greater than 2012, but got 1549     
-         instead [code: typoAscender]                                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> typoascender_exceeds_Agrave
     Checking that the typoAscender exceeds the yMax of the /Agrave.
     with Germanium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
-    height of a font. If the sTypoAscender value is smaller than the maximum    
-    height of the uppercase /Agrave, the font’s sTypoAscender value is          
-    ignored, and a very tall line height is used instead.                       
-                                                                                
-    This happens on a per-font, per-style basis, so it’s possible for a font    
-    to have a good sTypoAscender value in one style but not in another. This    
-    can lead to inconsistent line heights across a typeface family.             
-                                                                                
-    So, it is important to ensure that the sTypoAscender value is greater than  
-    the maximum height of the uppercase /Agrave in all styles of a type         
-    family.                                                                     
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3170
-
-    WARN OS/2.sTypoAscender value should be greater than 1992, but got 1549     
-         instead [code: typoAscender]                                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> typoascender_exceeds_Agrave
     Checking that the typoAscender exceeds the yMax of the /Agrave.
     with Germanium-Medium.ttf
 
-    Rationale:                                                                
-                                                                                
-    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
-    height of a font. If the sTypoAscender value is smaller than the maximum    
-    height of the uppercase /Agrave, the font’s sTypoAscender value is          
-    ignored, and a very tall line height is used instead.                       
-                                                                                
-    This happens on a per-font, per-style basis, so it’s possible for a font    
-    to have a good sTypoAscender value in one style but not in another. This    
-    can lead to inconsistent line heights across a typeface family.             
-                                                                                
-    So, it is important to ensure that the sTypoAscender value is greater than  
-    the maximum height of the uppercase /Agrave in all styles of a type         
-    family.                                                                     
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3170
-
-    WARN OS/2.sTypoAscender value should be greater than 1996, but got 1549     
-         instead [code: typoAscender]                                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> typoascender_exceeds_Agrave
     Checking that the typoAscender exceeds the yMax of the /Agrave.
     with Germanium-MediumItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
-    height of a font. If the sTypoAscender value is smaller than the maximum    
-    height of the uppercase /Agrave, the font’s sTypoAscender value is          
-    ignored, and a very tall line height is used instead.                       
-                                                                                
-    This happens on a per-font, per-style basis, so it’s possible for a font    
-    to have a good sTypoAscender value in one style but not in another. This    
-    can lead to inconsistent line heights across a typeface family.             
-                                                                                
-    So, it is important to ensure that the sTypoAscender value is greater than  
-    the maximum height of the uppercase /Agrave in all styles of a type         
-    family.                                                                     
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3170
-
-    WARN OS/2.sTypoAscender value should be greater than 1996, but got 1549     
-         instead [code: typoAscender]                                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> typoascender_exceeds_Agrave
     Checking that the typoAscender exceeds the yMax of the /Agrave.
     with Germanium-Regular.ttf
 
-    Rationale:                                                                
-                                                                                
-    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
-    height of a font. If the sTypoAscender value is smaller than the maximum    
-    height of the uppercase /Agrave, the font’s sTypoAscender value is          
-    ignored, and a very tall line height is used instead.                       
-                                                                                
-    This happens on a per-font, per-style basis, so it’s possible for a font    
-    to have a good sTypoAscender value in one style but not in another. This    
-    can lead to inconsistent line heights across a typeface family.             
-                                                                                
-    So, it is important to ensure that the sTypoAscender value is greater than  
-    the maximum height of the uppercase /Agrave in all styles of a type         
-    family.                                                                     
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3170
-
-    WARN OS/2.sTypoAscender value should be greater than 1992, but got 1549     
-         instead [code: typoAscender]                                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> typoascender_exceeds_Agrave
     Checking that the typoAscender exceeds the yMax of the /Agrave.
     with Germanium-SemiBold.ttf
 
-    Rationale:                                                                
-                                                                                
-    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
-    height of a font. If the sTypoAscender value is smaller than the maximum    
-    height of the uppercase /Agrave, the font’s sTypoAscender value is          
-    ignored, and a very tall line height is used instead.                       
-                                                                                
-    This happens on a per-font, per-style basis, so it’s possible for a font    
-    to have a good sTypoAscender value in one style but not in another. This    
-    can lead to inconsistent line heights across a typeface family.             
-                                                                                
-    So, it is important to ensure that the sTypoAscender value is greater than  
-    the maximum height of the uppercase /Agrave in all styles of a type         
-    family.                                                                     
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3170
-
-    WARN OS/2.sTypoAscender value should be greater than 2006, but got 1549     
-         instead [code: typoAscender]                                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> typoascender_exceeds_Agrave
     Checking that the typoAscender exceeds the yMax of the /Agrave.
     with Germanium-SemiBoldItalic.ttf
 
-    Rationale:                                                                
-                                                                                
-    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
-    height of a font. If the sTypoAscender value is smaller than the maximum    
-    height of the uppercase /Agrave, the font’s sTypoAscender value is          
-    ignored, and a very tall line height is used instead.                       
-                                                                                
-    This happens on a per-font, per-style basis, so it’s possible for a font    
-    to have a good sTypoAscender value in one style but not in another. This    
-    can lead to inconsistent line heights across a typeface family.             
-                                                                                
-    So, it is important to ensure that the sTypoAscender value is greater than  
-    the maximum height of the uppercase /Agrave in all styles of a type         
-    family.                                                                     
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3170
-
-    WARN OS/2.sTypoAscender value should be greater than 2006, but got 1549     
-         instead [code: typoAscender]                                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> unreachable_glyphs
     Check font contains no unreachable glyphs
@@ -2839,89 +2013,25 @@ Start ... running 242 individual check executions.
     Check if OS/2 xAvgCharWidth is correct.
     with Germanium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    The OS/2.xAvgCharWidth field is used to calculate the width of a string of  
-    characters. It is the average width of all non-zero width glyphs in the     
-    font.                                                                       
-                                                                                
-    This check ensures that the value is correct. A failure here may indicate   
-    a bug in the font compiler, rather than something that the designer can do  
-    anything about.                                                             
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    WARN OS/2 xAvgCharWidth is 1212 but it should be 1201 which corresponds to  
-         the average of the widths of all glyphs in the font. [code:            
-         xAvgCharWidth-wrong]                                                   
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> opentype/xavgcharwidth
     Check if OS/2 xAvgCharWidth is correct.
     with Germanium.ttf
 
-    Rationale:                                                                
-                                                                                
-    The OS/2.xAvgCharWidth field is used to calculate the width of a string of  
-    characters. It is the average width of all non-zero width glyphs in the     
-    font.                                                                       
-                                                                                
-    This check ensures that the value is correct. A failure here may indicate   
-    a bug in the font compiler, rather than something that the designer can do  
-    anything about.                                                             
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    WARN OS/2 xAvgCharWidth is 1203 but it should be 1191 which corresponds to  
-         the average of the widths of all glyphs in the font. [code:            
-         xAvgCharWidth-wrong]                                                   
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> base_has_width
     Check base characters have non-zero advance width.
     with Germanium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    Base characters should have non-zero advance width.                         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4906
-
-    FAIL The following glyphs had zero advance width: - uni02CA (U+02CA)        
-                                                                                
-                                                                                
-          - uni02CB (U+02CB)                                                    
-                                                                                
-          - uni02BB (U+02BB)                                                    
-                                                                                
-          - uni02BF (U+02BF)                                                    
-                                                                                
-          - uni02BE (U+02BE) [code: zero-width-bases]                           
-                                                                                
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> base_has_width
     Check base characters have non-zero advance width.
     with Germanium.ttf
 
-    Rationale:                                                                
-                                                                                
-    Base characters should have non-zero advance width.                         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4906
-
-    FAIL The following glyphs had zero advance width: - uni02BB (U+02BB)        
-                                                                                
-                                                                                
-          - uni02BF (U+02BF)                                                    
-                                                                                
-          - uni02BE (U+02BE) [code: zero-width-bases]                           
-                                                                                
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> case_mapping
     Ensure the font supports case swapping for all its glyphs.
@@ -3029,63 +2139,15 @@ Start ... running 242 individual check executions.
     Checking OS/2 usWinAscent & usWinDescent.
     with Germanium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 2593, but got   
-         1878 instead [code: ascent]                                            
-    FAIL OS/2.usWinDescent value should be equal or greater than 635, but got   
-         449 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> family/win_ascent_and_descent
     Checking OS/2 usWinAscent & usWinDescent.
     with Germanium.ttf
 
-    Rationale:                                                                
-                                                                                
-    A font's winAscent and winDescent values should be greater than or equal    
-    to the head table's yMax, abs(yMin) values. If they are less than these     
-    values, clipping can occur on Windows platforms                             
-    (https://github.com/RedHatBrand/Overpass/issues/33).                        
-                                                                                
-    If the font includes tall/deep writing systems such as Arabic or            
-    Devanagari, the winAscent and winDescent can be greater than the yMax and   
-    absolute yMin values to accommodate vowel marks.                            
-                                                                                
-    When the 'win' Metrics are significantly greater than the UPM, the          
-    linespacing can appear too loose. To counteract this, enabling the OS/2     
-    fsSelection bit 7 (Use_Typo_Metrics), will force Windows to use the OS/2    
-    'typo' values instead. This means the font developer can control the        
-    linespacing with the 'typo' values, whilst avoiding clipping by setting     
-    the 'win' values to values greater than the yMax and absolute yMin.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2.usWinAscent value should be equal or greater than 2593, but got   
-         1878 instead [code: ascent]                                            
-    FAIL OS/2.usWinDescent value should be equal or greater than 635, but got   
-         449 instead [code: descent]                                            
-
-    Result: FAIL
+    FAIL (measurement details private)
+    FAIL (measurement details private)
 
  >> fontdata_namecheck
     Familyname must be unique according to namecheck.fontdata.com
@@ -3153,95 +2215,25 @@ Start ... running 242 individual check executions.
     Checking Vertical Metric Linegaps.
     with Germanium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    The LineGap value is a space added to the line height created by the union  
-    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
-    differently according to the environment.                                   
-                                                                                
-    This leading value will be added above the text line in most desktop apps.  
-    It will be shared above and under in web browsers, and ignored in Windows   
-    if Use_Typo_Metrics is disabled.                                            
-                                                                                
-    For better linespacing consistency across platforms, (typo/hhea)LineGap     
-    values must be 0.                                                           
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4133
-               https://googlefonts.github.io/gf-guide/metrics.html
-
-    WARN OS/2 sTypoLineGap is not equal to 0. [code: OS/2]                      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> linegaps
     Checking Vertical Metric Linegaps.
     with Germanium.ttf
 
-    Rationale:                                                                
-                                                                                
-    The LineGap value is a space added to the line height created by the union  
-    of the (typo/hhea)Ascender and (typo/hhea)Descender. It is handled          
-    differently according to the environment.                                   
-                                                                                
-    This leading value will be added above the text line in most desktop apps.  
-    It will be shared above and under in web browsers, and ignored in Windows   
-    if Use_Typo_Metrics is disabled.                                            
-                                                                                
-    For better linespacing consistency across platforms, (typo/hhea)LineGap     
-    values must be 0.                                                           
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4133
-               https://googlefonts.github.io/gf-guide/metrics.html
-
-    WARN OS/2 sTypoLineGap is not equal to 0. [code: OS/2]                      
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> os2_metrics_match_hhea
     Checking OS/2 Metrics match hhea Metrics.
     with Germanium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    OS/2 and hhea vertical metric values should match. This will produce the    
-    same linespacing on Mac, GNU+Linux and Windows.                             
-                                                                                
-    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
-    the OS or fsSelection bit value.                                            
-                                                                                
-    When OS/2 and hhea vertical metrics match, the same linespacing results on  
-    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
-    released font may cause reflow in user documents and unhappy users.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2 sTypoAscender (1549) and hhea ascent (1878) must be equal.        
-         [code: ascender]                                                       
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> os2_metrics_match_hhea
     Checking OS/2 Metrics match hhea Metrics.
     with Germanium.ttf
 
-    Rationale:                                                                
-                                                                                
-    OS/2 and hhea vertical metric values should match. This will produce the    
-    same linespacing on Mac, GNU+Linux and Windows.                             
-                                                                                
-    - Mac OS X uses the hhea values. - Windows uses OS/2 or Win, depending on   
-    the OS or fsSelection bit value.                                            
-                                                                                
-    When OS/2 and hhea vertical metrics match, the same linespacing results on  
-    macOS, GNU+Linux and Windows. Note that fixing this issue in a previously   
-    released font may cause reflow in user documents and unhappy users.         
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/4829
-
-    FAIL OS/2 sTypoAscender (1549) and hhea ascent (1878) must be equal.        
-         [code: ascender]                                                       
-
-    Result: FAIL
+    FAIL (measurement details private)
 
  >> soft_hyphen
     Does the font contain a soft hyphen?
@@ -3307,53 +2299,13 @@ Start ... running 242 individual check executions.
     Checking that the typoAscender exceeds the yMax of the /Agrave.
     with Germanium-Italic.ttf
 
-    Rationale:                                                                
-                                                                                
-    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
-    height of a font. If the sTypoAscender value is smaller than the maximum    
-    height of the uppercase /Agrave, the font’s sTypoAscender value is          
-    ignored, and a very tall line height is used instead.                       
-                                                                                
-    This happens on a per-font, per-style basis, so it’s possible for a font    
-    to have a good sTypoAscender value in one style but not in another. This    
-    can lead to inconsistent line heights across a typeface family.             
-                                                                                
-    So, it is important to ensure that the sTypoAscender value is greater than  
-    the maximum height of the uppercase /Agrave in all styles of a type         
-    family.                                                                     
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3170
-
-    WARN OS/2.sTypoAscender value should be greater than 1992, but got 1549     
-         instead [code: typoAscender]                                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> typoascender_exceeds_Agrave
     Checking that the typoAscender exceeds the yMax of the /Agrave.
     with Germanium.ttf
 
-    Rationale:                                                                
-                                                                                
-    MacOS uses OS/2.sTypoAscender/Descender values to determine the line        
-    height of a font. If the sTypoAscender value is smaller than the maximum    
-    height of the uppercase /Agrave, the font’s sTypoAscender value is          
-    ignored, and a very tall line height is used instead.                       
-                                                                                
-    This happens on a per-font, per-style basis, so it’s possible for a font    
-    to have a good sTypoAscender value in one style but not in another. This    
-    can lead to inconsistent line heights across a typeface family.             
-                                                                                
-    So, it is important to ensure that the sTypoAscender value is greater than  
-    the maximum height of the uppercase /Agrave in all styles of a type         
-    family.                                                                     
-                                                                                
-    More info: https://github.com/fonttools/fontbakery/issues/3170
-
-    WARN OS/2.sTypoAscender value should be greater than 1992, but got 1549     
-         instead [code: typoAscender]                                           
-
-    Result: WARN
+    WARN (measurement details private)
 
  >> unreachable_glyphs
     Check font contains no unreachable glyphs
