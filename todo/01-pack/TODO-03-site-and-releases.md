@@ -32,8 +32,9 @@ title: "TODO-03 -- Site and Releases"
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | One source for the specimens | -- | [x] |
 | 2 | §2 | Website for every reader and screen | §1 | [x] |
-| 3 | §3 | Downloads on the release page | T02 §7 | [ ] |
-| 4 | §4 | Guide for people who want to help | -- | [ ] |
+| 3 | §5 | Checked release publisher | T02 §7 | [ ] |
+| 4 | §3 | Downloads on the release page | §5 | [ ] |
+| 5 | §4 | Guide for people who want to help | -- | [ ] |
 
 ## 1. One source for the specimens
 
@@ -120,7 +121,7 @@ The pages were made quickly and never checked with a keyboard, a screen reader's
 
 > **Started:** 2026-12-16T23:05Z
 
-`docs/collection/README.md` promises a zip for each family, and v2.001 has a tag but no release.
+The archive description in `docs/collection/README.md` records the 2.000 delivery. Publish a current release and make individual downloads discoverable.
 
 **Phase:** 1
 **Needs:** none
@@ -138,16 +139,30 @@ The tag job in `.github/workflows/pre-commit-commits.yml` fails on new tags. In 
 
 **Verification:** Build with `python3 tools/release_assets.py` and verify with `--check` in a clean checkout. Store only under ignored `build/release/`. Check existing outputs read-only, and use a temporary build on a fresh checkout with none. Serialize writers and checks with the repository lock. Reject bad input or failed writes with exit 1 and an actionable path. Exercise contention, failed staging, interrupted publication and retry. Compare the entire tag payload against the private-input policy. Run tests in `tests/test_release_assets.py`, the pack and site gates, tag workflow and hosted download checks. Confirm the public 37 files at the same commit by SHA256, no change to an existing version tag and no test release left.
 
+**Corrected 2026-12-17 after plan review:**
+
+1. Ship the reviewed publisher first in §5. GitHub cannot run a new tag workflow on the trusted main history until its code lands. Keep the site and README unchanged through this step. Then exercise the live tags in §3 before committing the links. Failure leaves the existing pages intact.
+2. Require successful Pack and pre-commit jobs on the exact tagged commit before publishing. Reject pending, stale, missing, failed and cancelled evidence.
+3. Use stable asset names. State clearly that links fetch the latest released family, which can differ from a newer preview. Publish the version inventory with the release and identify it inside each ZIP using the corresponding family documentation. Reject outdated promotion and test the preview transition.
+4. Stage privately in a draft tied to the exact tag and commit. Resume only verified owned drafts. Reject conflicting data and prove recovery during upload and after public visibility. Accept completed retries only after complete readback.
+5. Accept only newly created annotated version tags matching v2.010's numeric format or dedicated release-test- tags with unique hexadecimal suffixes. Resolve and verify the tagged main commit. Reject off-main, moved, replaced, deleted, malformed and unrelated events without publishing.
+6. Match each expected slug to exactly one visible download on its specimen and one in the README. Verify actual public destinations and SHA256 against the source assets, including the collection. Test duplicate, missing and swapped links.
+7. Coordinate with the checkout directory lock and the actual build/pack.lock used by tools/pack.py. Test contention with the pack writer.
+8. Validate a complete staged set before replacement. Preserve the prior verified set on failure. Refuse partial, unrelated or mixed outputs, and test interruption and retry.
+9. Require exactly 35 family archives, one system archive and 36 unique checksum entries. Compare every member with the independent committed source inventory. Reject missing, extra and altered entries even with rewritten checksums.
+10. Test both config and substitution directories with their original names.
+11. Treat the 2.000 delivery notes as historical. The maintained README defines the current archive and link contract.
+
 **Build order:**
 
-1. Write `tools/release_assets.py`. Done when: it packs one family.
-2. Publish them with a tag. Done when: the release page has them all.
+1. Verify the publisher shipped by §5 on the release commit. Done when: all 37 assets pass independent readback twice.
+2. Publish the test and production tags before adding links. Done when: the release page has every asset, all links resolve and the test tag and release are gone.
 
-- [ ] Pack one zip per family, with its fonts, licence, docs and substitution files, in `tools/release_assets.py`. Done when: the same commit gives the same bytes twice. Cheaper substitute: zipping the folder.
+- [ ] Pack one zip per family, with its fonts, licences, docs and substitution or config files, in `tools/release_assets.py`. Done when: the same commit gives the same bytes twice. Cheaper substitute: zipping the folder.
 - [ ] Pack the whole collection once, as `system/` is. Done when: its content equals `system/` file for file. Cheaper substitute: a second layout.
 - [ ] Write `SHA256SUMS` beside them. Done when: each line matches its file. Cheaper substitute: no sums.
 - [ ] Publish the files for a pushed tag from `.github/workflows/release.yml`. Done when: the release of a test tag has 37 files, and the test tag is removed again. Cheaper substitute: uploading by hand.
-- [ ] Link the zip from each family's page and from `README.md`. Done when: each link answers 200 after the release. Cheaper substitute: the release page only.
+- [ ] Link the zip from each family's page and from `README.md`. Done when: each link returns 200 and the SHA256 of the expected published ZIP after the release. Cheaper substitute: the release page only.
 - [ ] Commit: `releases: one download per family`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/release_assets.py --check` exits 0, and exits 1 when a licence is missing from a zip.
@@ -172,6 +187,36 @@ The repository is public, and a reader cannot tell how to report a wrong letter 
 - [ ] Commit: `docs: how to help`
 
 **Test checkpoint:** `gh api repos/rizonesoft/ImpossibleFonts/community/profile --jq .health_percentage` prints 100 after the push.
+
+## 5. Checked release publisher
+
+The tag gate rejected the v2.009 push and there is no hosted publisher. Deliver the tooling without public links first. Section 3 owns the first live run, production release and site activation.
+
+**Phase:** 1
+**Needs:** none
+**Surface:** no
+
+**Threat model:** Trusted operator, repository scripts and tagged commits on main. GitHub Actions hosted Linux, local WSL, Python 3.13/3.14. Treat paths, names, CLI inputs, files, tag events and archives as untrusted. Refuse escaping or duplicate names, links, special files, incomplete and stale inputs and mixed versions. Read tracked files at the selected commit and reject uncommitted differences in release inputs. The Git database and runner are trusted. Validate portable extraction names and reject hard links and special files before access. No concurrent malicious path changes. Keep private material out, never overwrite a release or destroy unrelated data. Use the workflow's scoped token, no new credentials. Verify exact tag commit and tree, handle publication failures and retries. Only remove the dedicated test release and test tag after verifying ownership.
+
+Include each catalogue family's fonts, declared licences, docs and either substitution or config, with the family slug as the archive root. Retain every path of system underneath system. Store a deterministic member order, permissions, ZIP timestamps, regular files and UTF-8 names. Verify member bytes, membership and SHA256SUMS against the actual source inventory. Test missing licence, changed archive and checksum, normalized duplicates, unsafe inputs and interruption. Ensure pack and Markdown links, publisher metadata, workflow assertions and publication inventory agree. Run site and pack checks and rendered audit.
+
+The tag job in `.github/workflows/pre-commit-commits.yml` fails on new tags. In run 49889655288 a zero push base selected all reachable commits, so a new tag on already checked main was charged for a historical private-reference refusal on 16c002c. Verify the original reference is absent in today's inputs and the tag tree is safe to publish. Resolve the trusted main tip from checkout, ensure the trusted checker validates the tag tip even if the introduced range is empty, and check every introduced commit outside that history. Keep all branch and PR range checking and rejection of unsafe files. Test a normal main tag, orphan introduced commits, missing refs and blocked files. Include pre-commit-commits.yml in this section's scope as a failed release gate.
+
+**Build order:**
+
+1. Check local ZIPs independently from the tracked sources. Done when: removing a licensed member fails even with a matching checksum.
+2. Prepare the tag gate and hosted workflow. Done when: tests prove safe publication, refusal and recovery without changing public links.
+
+- [ ] Build `tools/release_assets.py` for 35 families and the exact system tree. Done when: sorted portable members have fixed timestamps and modes and the same bytes on repeat builds. Cheaper substitute: recursive folder copies.
+- [ ] Verify `build/release/` independently against the tagged inputs. Done when: all root licences, fonts, docs, config or substitution directories and every system byte match, with 36 unique hashes in SHA256SUMS. Cheaper substitute: trust ZIP CRCs.
+- [ ] Protect output replacement in `tools/release_assets.py`. Done when: contention with the pack and site locks, unsafe paths, staging failure, interruption and retry leave unrelated files and the previous valid result intact. Cheaper substitute: overwrite in place.
+- [ ] Repair `.github/workflows/pre-commit-commits.yml` for new tags. Done when: the trusted checker verifies the tip, private input policy and introduced commits, and branch and PR checks remain intact. Cheaper substitute: skip tags.
+- [ ] Gate `.github/workflows/release.yml` on annotated tag creation, main history and successful Pack and pre-commit results for the exact candidate. Done when: wrong events and missing, pending, stale, cancelled and failed checks cannot publish. Cheaper substitute: assume separate workflows finish in order.
+- [ ] Publish only verified drafts from `.github/workflows/release.yml`. Done when: tests cover interruption, conflict, idempotent retry, stale promotion, private readback, test prerelease isolation and final public readback of 37 assets. Cheaper substitute: create a visible release before uploads finish.
+- [ ] Add `tests/test_release_assets.py` and Pack CI checks. Done when: mutated archives, licences, unsafe paths and publication failures are rejected and a fresh checkout passes. Cheaper substitute: exercise only the happy path.
+- [ ] Commit: `releases: verify assets before publishing tags`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/release_assets.py --check` exits 0 with 37 verified files and 1 when an archive licence is removed and the sums rewritten. A clean checkout without outputs verifies in temporary storage.
 
 ## Verification
 
