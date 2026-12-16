@@ -14,6 +14,19 @@ The command reports an operation on failure and exits 1. Check the local setting
 
 Repository inputs must be regular files with one link. The restricted reader accepts Windows-managed hard links only for installed references directly in `/mnt/c/Windows/Fonts`. It never writes to that directory. A symbolic link or a non-directory parent is invalid for both input types. Private snapshot files also require exactly one link.
 
-Each consumer compares the selected snapshot with a fresh measurement of the current inventory. After a reference update, run the command again and select the new digest. If a lock is busy, retry when the other process finishes. If a file is missing or damaged, use a new private directory or restore the licensed input. The tool never replaces an existing snapshot. Keep snapshots private through the dependent builds and final width checks. Section 7 owns retirement.
+Each consumer compares the selected snapshot with a fresh measurement of the current inventory. After a reference update, run the command again and select the new digest. If a lock is busy, retry when the other process finishes. If a file is missing or damaged, use a new private directory or restore the licensed input. The tool never replaces an existing snapshot. Keep snapshots private through the dependent builds and final width checks. Use the retirement command below after verification.
 
 The Git hook inspects changed blobs in staged, commit and commit-range modes for private JSON formats and Windows reference family labels in desktop fonts. Tests use open fixtures only. This protects against accidental inclusion, including renamed files. It does not inspect archives or deliberately disguised data.
+
+## Final verification and retirement
+
+Run the standalone audit with the selected snapshot before the final build. Each line of [the ledger](widths.md) reports only aggregate differences and agreement indicators. The public layout digest covers the open fonts, including unpaired variants. It cannot select a private snapshot.
+
+```sh
+uv run --no-project --with-requirements tools/requirements.txt python tools/widths.py
+command -p python3 -I tools/rebuild.py --all --retire
+```
+
+Use the second command only after all other consumers finish. It holds the rebuild lock, checks the explicit selection, runs all 35 builds and checks the same private file again under the private lock. A successful audit permits removal of that file alone. A failed build or audit leaves it available. Ordinary rebuilds and standalone audits retain it.
+
+After an interruption or storage failure, repair the storage issue and retry with the same selection. If removal already took place, the retry verifies the requested identity against fresh measurements, synchronizes the directory and reports absence without running a build. For another build, repeat measurement and select its result as above. Keep both the filename and the selection private.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.009 (16 December 2026)
+
+- The [width report](docs/widths.md) compares desktop and web layouts for 145 direct styles and identifies unpaired and borrowed styles. Eleven families match all shared advances across directly compared styles.
+- Corrected the substitution guidance, family guides and specimens. Only the registry comments change in the installed pack. Font files and substitution mappings are unchanged.
+
 ## 2.008 (16 December 2026)
 
 - Argon Narrow and Bismuth 1.001 use isolated FontForge builds. Every family now has a rebuild command.

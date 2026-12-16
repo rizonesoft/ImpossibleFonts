@@ -40,7 +40,7 @@ FAM = {
 
 INFO = {
  'iridium': dict(intro='A heavy, tightly spaced condensed display sans for headlines and posters. It stands in for Impact: every character the two share has Impact\'s width, and lines are spaced like Impact\'s.',
-   improve=['Impact\'s advance widths for all 513 characters the two fonts share, and Impact\'s line spacing, so headlines break in the same places.',
+   improve=['Impact\'s advance widths for all 513 characters the two fonts share, and Impact\'s line spacing, with kerning specific to Iridium.',
             'Capitals and lower case set to Impact\'s proportions: Anton\'s outlines were made shorter (capitals 1619 units, from 1760) with horizontal strokes thickened to keep the weight.',
             '88 new characters: the box drawing and block elements DOS and terminal text use, arrows, card suits, smileys and other WGL4 symbols, and ‼ ‛ ‗ ‾ ⁿ ℅ ﬀ ﬃ ﬄ.',
             'Hinted for Windows, vendor ID RZNT, embedding allowed.']),
@@ -49,14 +49,14 @@ INFO = {
             'Condensed styles made from Libre Franklin by narrowing with the stems kept at weight, so they read as true condensed cuts rather than squeezed text.',
             'New characters in every style: ſ, ‼ ‛ ‗ ‾ ⁿ ℅, ﬀ ﬃ ﬄ, a soft hyphen, 39 arrows and WGL4 symbols, and the box drawing and block elements.',
             'A variable font pair (Francium Variable, wght 100-900) for the web and design apps.']),
- 'barium': dict(intro='A DIN-style sans for interfaces, signs and tables. It stands in for Bahnschrift: each of the fifteen styles has the widths of the Bahnschrift style of the same name, and Bahnschrift\'s line spacing.',
+ 'barium': dict(intro='A DIN-style sans for interfaces, signs and tables. It stands in for Bahnschrift: each of the fifteen styles has the widths of the Bahnschrift style of the same name, but the useTypoMetrics flag differs.',
    improve=['Fifteen styles in three widths (normal, SemiCondensed, Condensed) and five weights, named like Bahnschrift\'s, each with that style\'s advance widths.',
             'Stroke weights tuned from the nearest Barlow weight so each style matches the colour of the Bahnschrift style it replaces.',
             '38 new characters: 28 currency signs (₹ ₦ ₵ ₿ and more), №, ⁰, ―, ∶, Ṣ ṣ, Ɔ ɔ Ǝ ǝ.',
             'Hinted for Windows, vendor ID RZNT, embedding allowed.']),
- 'argon-rounded': dict(intro='A friendly rounded sans for signs, labels and children\'s material. Its Bold stands in for Arial Rounded MT Bold, with the same widths and line spacing; Regular, Medium and SemiBold complete the family.',
+ 'argon-rounded': dict(intro='A friendly rounded sans for signs, labels and children\'s material. Its Bold stands in for Arial Rounded MT Bold, matching 240 of 241 shared advances. Regular, Medium and SemiBold have no direct comparison.',
    improve=['Every corner of Argon rounded off: outer corners get a radius of half the stem, inner corners a small one, so the letters keep Argon\'s shapes and spacing.',
-            'Argon Rounded Bold has Arial Rounded MT Bold\'s advance widths for all 240 characters the two share (π aside) and its line spacing.',
+            'Argon Rounded Bold has Arial Rounded MT Bold\'s advance widths for 240 of 241 shared characters (π differs) and its line spacing.',
             'Four weights instead of one, and Argon\'s full character set: Latin, Greek, Cyrillic, WGL4 symbols and box drawing, about 3,170 characters.',
             'Hinted for Windows, vendor ID RZNT, embedding allowed.']),
 }
@@ -83,7 +83,7 @@ def main(slug, d):
     main_key = (main_key or styles)[0][0]
     t = TTFont(f"{d}/fonts/ttf/{woffs[-1].replace('.woff2', '.ttf')}") if False else None
     cm = TTFont(glob.glob(f'{d}/fonts/ttf/*.ttf')[0]).getBestCmap()
-    chars = ''.join((html.escape(chr(c)) if c != 0xFFFD else "&#xFFFD;") for c in sorted(cm) if c > 0x20 and not 0x7f <= c < 0xa0 and c != 0xad
+    chars = '<wbr>'.join((html.escape(chr(c)) if c != 0xFFFD else "&#xFFFD;") for c in sorted(cm) if c > 0x20 and not 0x7f <= c < 0xa0 and c != 0xad
                     and not 0x300 <= c < 0x370)
     rows = '\n'.join(f"<div class=row><span class=lab>{html.escape(n)}</span><span class=s style=\"font-family:'{k}'\" contenteditable>{html.escape(cfg['sample'])}</span></div>" for k, n, *_ in styles)
     sizes = '\n'.join(f"<div class=sz><span class=lab>{px}px</span><span style=\"font-family:'{main_key}';font-size:{px}px\">The quick brown fox jumps over the lazy dog 0123456789</span></div>" for px in (9, 10, 11, 12, 13, 14, 16, 20, 28, 40, 64))
@@ -108,7 +108,7 @@ h2{{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut
 .row{{display:flex;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}}
 .lab{{flex:0 0 220px;color:var(--mute);font-size:13px}} .s{{font-size:34px;line-height:1.2;outline:none;overflow-wrap:anywhere}}
 .sz{{display:flex;gap:16px;align-items:baseline;padding:4px 0;white-space:nowrap;overflow:hidden}} .sz .lab{{flex:0 0 60px}}
-.glyphs{{font-family:'{main_key}';font-size:30px;line-height:1.5;word-break:break-all;letter-spacing:.12em}}
+.glyphs{{font-family:'{main_key}';font-size:30px;line-height:1.5;letter-spacing:.12em}}
 li{{margin:6px 0}} code{{font-size:13px}}
 @media (max-width:640px){{.row{{flex-direction:column;gap:2px}} .lab{{flex:none}} h1{{font-size:48px}}}}
 </style></head><body><main>

@@ -26,7 +26,7 @@ h3{font:600 19px/1.3 Outfit,Inter,sans-serif;margin:0 0 .3em}
 .facts b{display:block;font:600 26px/1.1 Outfit,Inter,sans-serif}.facts span{font-size:14px}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .scroll{display:flex;gap:20px;max-width:1240px;margin:0 auto;padding:12px max(4vw,16px)}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;padding:8px 0}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;padding:8px 0}
 nav a:hover,nav a:focus-visible{color:var(--acc)}.scroll{overflow-x:auto}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static}}
 .ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px}

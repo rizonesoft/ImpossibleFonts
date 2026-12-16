@@ -1,11 +1,10 @@
 # Barium 1.001
 
+[Measured widths](../../../docs/widths.md). 482 of 482 shared characters match in width across 15 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
+
 Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).
 
-Barium is the Impossible OS DIN-style sans: a plain, technical face for interfaces, signs, tables and
-dashboards. It stands in for **Bahnschrift** on systems where Bahnschrift is not installed: each of Barium's
-fifteen styles takes the widths of the Bahnschrift style of the same name, and lines are spaced like
-Bahnschrift's, so a layout set in Bahnschrift keeps its line breaks.
+Barium is a DIN-style sans for interfaces, signs and tables that ask for **Bahnschrift**. The audit covers fifteen named styles.
 
 - Version: 1.001 (16 December 2026).
 - Base: **Barlow** 1.408 by Jeremy Tribby (Google Fonts), in its three widths: Barlow, Barlow Semi Condensed and
@@ -55,7 +54,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
 
 ![](images/barium-1-base-and-new.png)
 
-1. **Bahnschrift's widths and line spacing, style by style** (see Metric compatibility).
+1. **Bahnschrift advances.** Each of the fifteen static styles is compared with the corresponding named instance.
 2. **Bahnschrift's weights.** Barlow's weights do not line up with Bahnschrift's, so each Barium style starts
    from the nearest Barlow weight and width and its strokes were made slightly thinner or thicker, chosen by
    rendering the two side by side, until the text has the same darkness as the Bahnschrift style it replaces.
@@ -75,8 +74,7 @@ Checked by script against the fifteen named Bahnschrift styles. Results are in
 - **Advance widths.** All 482 characters that Barium and Bahnschrift share take the exact width of the matching
   Bahnschrift style, in every one of the fifteen styles. Bahnschrift has 414 more characters that Barium does
   not (Greek, Cyrillic and some African Latin letters, see Coverage).
-- **Line spacing.** The hhea, typo and win values match Bahnschrift's, so lines are the same distance apart in
-  every app.
+- **Line spacing.** The eight numeric fields agree with Bahnschrift. The useTypoMetrics flag differs, so applications may choose different metrics.
 - **How.** Each outline moved sideways, with the width change shared between its side bearings. Where a style
   was on the whole narrower than its Barlow width, the letters were first narrowed with their stems kept at
   weight. Where a single character's width was too narrow (34 to 59 glyphs per style, mostly J T W Y, %,

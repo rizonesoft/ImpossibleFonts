@@ -93,7 +93,7 @@ h1{{font-size:clamp(40px,6vw,52px)}} h2{{font-size:clamp(28px,4vw,40px)}} h3{{fo
 .big i{{font-style:italic;color:var(--acc)}}
 .big small{{display:block;font-size:.28em;font-feature-settings:"smcp","onum";color:var(--mute)}}
 nav.scroll{{display:flex;gap:20px;padding:12px max(5vw,16px);border-block:1px solid var(--soft);white-space:nowrap}}
-nav a{{color:var(--ink);text-decoration:none;font-weight:600}} nav a:hover{{color:var(--acc)}}
+nav a{{flex:none;color:var(--ink);text-decoration:none;font-weight:600}} nav a:hover{{color:var(--acc)}}
 .facts{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:28px}}
 .fact b{{display:block;font-family:"{N}",serif;font-size:44px;font-weight:400;color:var(--acc);line-height:1}}
 .fact span{{font-size:14px;color:var(--mute)}}

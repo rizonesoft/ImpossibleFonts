@@ -1,15 +1,14 @@
 # Titanium 1.001
 
+[Measured widths](../../../docs/widths.md). 2360 to 2366 of 2788 shared characters match in width across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
+
 Version 1.001 removes replacement font names from the name table. The drawings, advances and layout tables match version 1.000.
 
-Titanium is the Impossible OS serif for documents, books and reports. It stands in for
-**Times New Roman** on systems where Times New Roman is not installed: every character takes
-exactly the same width as in Times New Roman, so a document laid out in Times New Roman keeps
-its line breaks and page breaks.
+Titanium is the Impossible OS serif for documents, books and reports that ask for **Times New Roman**. It keeps the advances of Tinos.
 
 - Version: 1.001 (16 December 2026).
 - Base: **Tinos** 1.340, from the official Google Fonts repository (github.com/google/fonts, `ofl/tinos`).
-  Tinos is metric compatible with Times New Roman.
+  Tinos was designed as a substitute for Times New Roman.
 - Licence: SIL Open Font License 1.1 (see `OFL.txt`). Tinos has no Reserved Font Name. The Tinos
   copyright line is kept, with "Modifications (c) 2026 Rizonetech / Impossible OS" added. The Tinos
   trademark notice was removed from the name table because this family is not called Tinos.
@@ -33,7 +32,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
 
 ## What was improved
 
-Tinos copies Times New Roman's widths faithfully, but as a typesetting font it is thin: no small caps,
+Tinos was designed for Times New Roman documents, but as a typesetting font it is thin: no small caps,
 no old-style or tabular figure choices that work, no fraction or superior features. Titanium adds them,
 each built from the font's own drawings (capitals, figures and superiors) so they match the style.
 None of these changes any existing glyph's width or shape; they only appear when an app turns the
@@ -70,8 +69,7 @@ Checked by script (`source/verify_metrics.py`) for every style against Tinos 1.3
 - Outlines: 0 changed, apart from the five invisible characters above.
 - Shaping: 564 test lines (English, European languages, Greek, Cyrillic, numbers, punctuation,
   kerning pairs) shaped with HarfBuzz with default features: 0 differences in glyphs or positions.
-- Vertical metrics (ascent, descent, line gap, Windows metrics) are identical to Tinos, so line
-  spacing is the same as Times New Roman.
+- The vertical metrics match Tinos. The four direct comparisons also agree on all nine line indicators with Times New Roman.
 
 ## Coverage
 

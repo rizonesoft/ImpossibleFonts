@@ -107,6 +107,7 @@ MEASURED = SANS.union(
     "calcium germanium platinum boron cerium cesium copper gold silicon".split(),
     "manganese-math sulfur-symbol nickel-mono lutetium-mono tungsten-dings rhodium-web".split(),
 )
+WIDTH_FAMILIES = MEASURED | {"carbon", "cobalt-mono", "titanium"}
 ISOLATED = MEASURED | {"indium", "bismuth"}
 DONORS = {
     "argon-rounded": ("Regular", "Medium", "SemiBold", "Bold"),
@@ -640,6 +641,11 @@ def compare_family(home, work, slug):
     errors = compare(home / "fonts", work / "fonts", work=work)
     if errors:
         raise ValueError("\n".join(errors))
+    if slug in WIDTH_FAMILIES:
+        root = home.parents[1]
+        widths = runpy.run_path(str(child(root, "tools/widths.py")))
+        family = widths["catalogue"](root)[slug]
+        widths["check_public"](work / "fonts", family)
     print(f"{slug}: equal")
 
 
@@ -744,6 +750,9 @@ def cancellable(stage):
 
 
 def run(root, args):
+    retiring = args == ["--all", "--retire"]
+    if retiring:
+        args = ["--all"]
     recipes, bases = catalogue(root)
     if not args or len(args) != len(set(args)):
         raise ValueError("supply distinct family slugs or --all")
@@ -771,20 +780,38 @@ def run(root, args):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise ValueError("another rebuild holds build/rebuild.lock") from None
-        for slug in selected:
-            try:
-                if checking:
-                    with cancellable("comparison"):
-                        compare_family(
-                            child(root, "families/" + slug),
-                            child(root, "build/rebuild/" + slug),
-                            slug,
-                        )
-                else:
-                    with cancellable("staging"):
-                        rebuild(root, slug, recipes[slug], bases[slug])
-            except Exception as e:
-                raise ValueError(f"{slug}: {e}") from e
+        def batch():
+            for slug in selected:
+                try:
+                    if checking:
+                        with cancellable("comparison"):
+                            compare_family(
+                                child(root, "families/" + slug),
+                                child(root, "build/rebuild/" + slug),
+                                slug,
+                            )
+                    else:
+                        with cancellable("staging"):
+                            rebuild(root, slug, recipes[slug], bases[slug])
+                except Exception as e:
+                    raise ValueError(f"{slug}: {e}") from e
+
+        if not retiring:
+            return batch()
+        widths = runpy.run_path(str(child(root, "tools/widths.py")))
+        reader = widths["measure"]
+        if set(selected) != reader.REFERENCE_FAMILIES.keys() | reader.EXCLUDED:
+            raise ValueError("retirement requires the complete inventory")
+        try:
+            retired = reader.retire_after(batch, lambda records: widths["audit"](root, records))
+        except KeyboardInterrupt:
+            print("retirement interrupted, retry with the same selection to confirm removal", file=sys.stderr)
+            raise
+        except reader.RetirementError as exc:
+            raise ValueError(str(exc)) from None
+        except Exception:
+            raise ValueError("retirement incomplete, check the full build, width ledger and private storage, then retry") from None
+        print("verified selection retired" if retired else "selection already absent, synced directory, no rebuild")
 
 
 def main(args):

@@ -532,6 +532,14 @@ class MissingSnapshot(FileNotFoundError):
 
 
 def select(path, slug):
+    def records(data, *_):
+        if isinstance(slug, tuple):
+            return {style: record for name in slug for style, record in data["families"][name].items()}
+        return data["families"][slug]
+    return with_selection(path, records)
+
+
+def with_selection(path, action, *, allow_absent=False):
     if path is None:
         digest = os.environ.get("IMPOSSIBLE_METRICS", "")
         if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
@@ -543,7 +551,7 @@ def select(path, slug):
     if path is None:
         path = folder / (digest + ".json")
     try:
-        with locked(folder):
+        with locked(folder) as fd:
             try:
                 data = collect()
             except InvalidReference:
@@ -556,18 +564,54 @@ def select(path, slug):
             try:
                 verify(Path(path), raw)
             except FileNotFoundError:
+                if allow_absent:
+                    sync_retirement(fd)
+                    return None
                 raise MissingSnapshot("private snapshot unavailable, repeat measurement") from None
             except OSError:
                 raise ValueError("cannot access private snapshot, check storage and retry") from None
-            if isinstance(slug, tuple):
-                return {style: record for name in slug for style, record in data["families"][name].items()}
-            return data["families"][slug]
+            return action(data, Path(path), fd)
     except MissingSnapshot:
         raise
     except BlockingIOError:
         raise ValueError("private directory busy, retry later") from None
     except OSError:
         raise ValueError("check private directory and permissions") from None
+
+
+class RetirementError(ValueError):
+    """Public storage status for the full rebuild command."""
+
+
+def sync_retirement(fd):
+    try:
+        os.fsync(fd)
+    except OSError:
+        raise RetirementError("snapshot absent, directory sync uncertain, retry retirement") from None
+
+
+def retire_after(build, audit):
+    """Called under the full rebuild lock. Keep the original file open across worker selections."""
+    original = with_selection(None, lambda data, path, fd: path.open("rb"), allow_absent=True)
+    if original is None:
+        return False
+    with original:
+        build()
+
+        def finish(data, path, fd):
+            if original.name != str(path) or not os.path.samestat(os.fstat(original.fileno()), path.lstat()):
+                raise ValueError("selection changed during build")
+            audit(unique((name, record) for styles in data["families"].values()
+                         for name, record in styles.items()))
+            verify(path, encode(data))
+            try:
+                os.unlink(path.name, dir_fd=fd)
+            except OSError:
+                raise RetirementError("cannot retire selection, check private storage and retry") from None
+            sync_retirement(fd)
+            return True
+
+        return with_selection(None, finish)
 
 
 def selected(slug):

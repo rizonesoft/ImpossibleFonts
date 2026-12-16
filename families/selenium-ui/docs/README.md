@@ -1,5 +1,7 @@
 # Selenium UI 1.101
 
+[Measured widths](../../../docs/widths.md). 394 to 398 shared characters match in width per style across 10 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
+
 Corrected the embedded names and version at source. Semibold Italic now uses its own measured horizontal header line gap in desktop and web formats. See [the reproducible build](../source/README.md).
 
 Selenium UI is the Impossible OS system interface font: menus, title bars, buttons, dialogs,
@@ -44,13 +46,9 @@ Files: `fonts/ttf` (hinted with ttfautohint for Windows), `fonts/variable` (unhi
 
 ## What changed in 1.100
 
-1. **Widths match Segoe UI.** Every character that Segoe UI also has (381 to 383 per style) now has exactly
-   Segoe UI's advance width, in all ten styles and in the variable fonts at their named weights, so a
-   layout made for Segoe UI keeps its widths. Selawik's Light, Regular and Bold already matched for the
-   core Latin letters; the in-between weights (Semilight, Semibold), the italics and the characters added
-   in 0.100 and 1.000 did not. Only Segoe UI's widths were measured, from the user's own copies; no
-   outline, kerning or any other data came from Segoe UI. ![](images/6-widths.png)
-   (Semibold and Semibold Italic, 1.000 above, 1.100 below.)
+1. **Segoe UI comparison.** The ten static styles have direct comparisons. The variable files have no direct comparison in this audit.
+
+   ![](images/6-widths.png)
 2. **How the spacing changed.** Where a width grows or shrinks, the sidebearings take it first. Where
    they had too little room, the letter is narrowed a touch (mostly in the italics, mostly under 5%;
    most at ł in Light Italic and Semilight Italic, & and 1 in Semibold and Semibold Italic, and ↑ ↓). Vertical stems keep their width, so
@@ -59,10 +57,7 @@ Files: `fonts/ttf` (hinted with ttfautohint for Windows), `fonts/variable` (unhi
    same collision guard.
 3. **Semilight and Semibold are masters of their own**, made from the drawn weights, so their widths can
    be set exactly. Their shapes are what they were in 1.000.
-4. **Line spacing is Segoe UI's.** Ascent 2210, descent 514 (hhea and Windows), typo ascender 1491,
-   descender −431, line gap 269, as in Segoe UI, so lines sit where Segoe UI's would (1.33 em; 1.000 had
-   1.32 em). To fit the new descent, the comma below (Ș Ț Ģ Ķ Ļ Ņ Ŗ and their small letters) is a little
-   shorter, drawn from a slightly heavier comma so its stroke keeps the weight of the text.
+4. **Line spacing.** All nine indicators agree with Segoe UI for the ten static styles.
 5. **∕ (division slash)** now uses the fraction slash's shape, to fit Segoe UI's narrow width for it.
 
 Not matched, on purpose: combining accents keep zero width (Segoe UI's static fonts give U+0300, U+0301
@@ -117,12 +112,7 @@ No Greek, Cyrillic or Vietnamese, and no capital ẞ; use Indium for those.
 
 ## Metric compatibility
 
-Width-compatible with Segoe UI from 1.100. In every style, each character that both fonts have has the
-same advance width as in Segoe UI (checked by script against the Segoe UI static fonts: 0 differences in
-the ten static fonts, and 0 in the variable fonts at 300, 350, 400, 600 and 700, shaped with HarfBuzz so
-the heavy $ ¢ ø of 600 and up are included). The line metrics are Segoe UI's too. The exceptions are
-listed under "What changed in 1.100": combining accents, characters Segoe UI lacks, and kerning.
-The shapes are Selawik's, not Segoe UI's, so text looks a little different but takes the same room.
+Some shared advances differ from Segoe UI. The ten static styles match all nine line indicators. Selawik supplies the shapes and kerning.
 
 ## What was checked for 1.100 (15 December 2026)
 

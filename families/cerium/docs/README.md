@@ -1,8 +1,8 @@
 # Cerium 1.001
 
-Cerium is the Impossible OS stand-in for **Century Schoolbook**: a clear, sturdy text serif with generous proportions, made for easy reading: schoolbooks, children's books, forms and signs. Every character Cerium shares with Century Schoolbook takes
-Century Schoolbook's width (apart from a few Greek and rare letters listed below), and lines are spaced like Century Schoolbook's, so a
-document laid out in Century Schoolbook keeps its line and page breaks.
+[Measured widths](../../../docs/widths.md). 542 to 554 of 558 shared characters match in width across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
+
+Cerium is a text serif with generous proportions for schoolbooks and long reading. It substitutes for **Century Schoolbook**.
 
 - Version: 1.001 (16 December 2026).
 - Base: **TeX Gyre Schola** 2.005 by the GUST e-foundry (B. Jackowski, J.M. Nowacki and others), itself based on
@@ -41,7 +41,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
 
 ## What was improved
 
-1. **Century Schoolbook's widths and line spacing** (see Metric compatibility). TeX Gyre Schola's letters and figures already had
+1. **Spacing adjustments** (see Metric compatibility). TeX Gyre Schola's letters and figures already had
    Century Schoolbook's widths, so ordinary text ran to the same length. Its arrows, math signs, Greek, № and a few rare
    letters did not: 62 to 64 of the 429 characters the two fonts shared differed per style
    (48 to 57 of them by more than 2% of an em), and the 129 characters TeX Gyre Schola lacked fell back to other fonts.

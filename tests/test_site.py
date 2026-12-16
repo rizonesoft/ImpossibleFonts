@@ -22,6 +22,25 @@ CHECKER = ".codex/skills/font-family-builder/scripts/check_site.py"
 
 
 class Publication(unittest.TestCase):
+    def test_mobile_specimen_links_fit(self):
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as api:
+            browser = api.chromium.launch()
+            try:
+                page = browser.new_page(viewport={"width": 360, "height": 800}, java_script_enabled=False,
+                                        offline=True, service_workers="block")
+                page.route("**/*", lambda route: route.abort())
+                for f in FAMILIES:
+                    slug = f["slug"]
+                    with self.subTest(slug=slug):
+                        page.set_content((ROOT / "families" / slug / "specimen/index.html").read_text())
+                        self.assertEqual(page.locator("nav a").evaluate_all("""links => links.filter(
+                            a => a.scrollWidth > a.offsetWidth + 1).map(a => a.innerText)"""), [])
+                        if slug == "argon-rounded":
+                            self.assertLessEqual(page.locator(".glyphs").evaluate("e => e.scrollWidth - e.clientWidth"), 1)
+            finally:
+                browser.close()
+
     def test_navigation_and_version_labels(self):
         index = (ROOT / "site/index.html").read_text()
         for f in FAMILIES:

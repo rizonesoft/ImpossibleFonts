@@ -84,7 +84,7 @@ F = {
     search=("A type specimen for Cobalt Mono, the Impossible OS monospaced font that replaces Courier New. "
             "Two terminal panes compare it with Cousine, its base, on the same text, with controls for size, "
             "style and features, then a glyph map, styles, sizes and install notes. Font specimen, type tester."),
-    lede="The Impossible OS monospaced font. Same widths as Courier New, now with complete box drawing, "
+    lede="The Impossible OS monospaced font. It shares 2,054 of 2,256 advances with Courier New and adds complete box drawing, "
          "blocks, Braille, Powerline and prompt symbols.",
     newfiles=[("CobaltMono-Regular", 400, "normal"), ("CobaltMono-Italic", 400, "italic"),
               ("CobaltMono-Bold", 700, "normal"), ("CobaltMono-BoldItalic", 700, "italic")],

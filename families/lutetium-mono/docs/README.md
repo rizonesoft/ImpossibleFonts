@@ -1,8 +1,8 @@
 # Lutetium Mono 1.001
 
-Lutetium Mono is the Impossible OS monospaced font for terminals, code and documents that ask for **Lucida Console**.
-It is a modified version of **DejaVu Sans Mono 2.37**, set to Lucida Console's character width and line height, so
-columns, line breaks and console windows keep their size.
+[Measured widths](../../../docs/widths.md). 643 of 644 shared characters match in width across 1 directly compared style. Some line fields differ. Shaping and fallback can change line breaks.
+
+Lutetium Mono is a monospaced face for terminals and code that ask for **Lucida Console**. It builds on DejaVu Sans Mono.
 
 - Styles: Regular, Bold, Oblique and Bold Oblique, linked as one family "Lutetium Mono" so the B and I buttons work.
   Lucida Console itself has only a Regular; Windows makes up bold and italic. Lutetium Mono has real files for both,
@@ -36,16 +36,16 @@ data was taken, and no Lucida Console file or number read from it is part of thi
 
 | | Result (checked by script, `checks/metric-check.txt`) |
 |---|---|
-| Cell width | Every glyph in all four styles has Lucida Console's cell width, a hair wider than DejaVu Sans Mono's own. All 644 Lucida Console characters are in Lutetium Mono, and 643 of them have exactly Lucida Console's width. |
+| Cell width | Regular matches 643 of 644 shared advances. The euro keeps the common cell width. |
 | Kept different on purpose | The euro sign: Lucida Console's is very slightly wider than its other characters, which would break the strict monospace grid, so Lutetium Mono keeps it on the common cell. |
-| Line spacing | Lucida Console's hhea and typo values, and Lucida Console's Windows line height (USE_TYPO_METRICS off), so lines are exactly as far apart as in Lucida Console. Lucida Console is a compact font and DejaVu Sans Mono's letters are taller and deeper, so to stop Windows (GDI) apps cutting off the bottoms of g, j, p, q and y, the Windows ascent and descent were moved down together, keeping their total; the underscore (and the line glyphs built from it: ‗ ‾ and the combining low line and overline) was raised slightly so it keeps its full thickness. |
+| Line spacing | Regular matches the hhea and typo fields. Windows limits differ. Tall accents can clip. |
 | How | Only the space around each glyph changed: each outline moved sideways to stay centred in the wider cell; combining accents take the same cell with their outlines and anchors unmoved. DejaVu's hand hinting is kept. |
 
 ## What improved compared with DejaVu Sans Mono
 
 | Area | DejaVu Sans Mono | Lutetium Mono |
 |---|---|---|
-| Cell and line spacing | Its own | Lucida Console's, so consoles, editors and documents made for Lucida Console keep their grid |
+| Cell and line spacing | Its own | A fixed grid and compact line spacing |
 | Lucida Console characters | Ǻ ǻ (A and a with ring and acute) and the fraction slash ⁄ missing | Added, so every Lucida Console character is present |
 | Fractions (`frac`) | None | Type 1/2 or 3/8 and get a fraction that still fits the cell |
 | Superscript and subscript (`sups`, `subs`, `sinf`, `numr`, `dnom`, `ordn`) | None | x², H₂O, 1st, nº, each on the cell |
@@ -102,7 +102,7 @@ Kept from DejaVu: `ccmp`, `mark`, `mkmk`, `liga`, `dlig`, `locl`, `case`, `rtbd`
 fontconfig (`config/45-lutetium-mono.conf`):
 
 ```xml
-<!-- Lutetium Mono: same cell width and line spacing as Lucida Console -->
+<!-- See the width ledger for the measured styles. -->
 <alias binding="same"><family>Lucida Console</family><accept><family>Lutetium Mono</family></accept></alias>
 ```
 

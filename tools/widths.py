@@ -1,0 +1,218 @@
+"""Check the public width ledger against the selected, freshly verified private measurements."""
+
+from datetime import date
+from fractions import Fraction
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+
+from fontTools.ttLib import TTFont
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import measure
+
+WEB_NAMES = {
+    "Silicon[opsz,wght]": "Silicon-VF",
+    "Silicon-Italic[opsz,wght]": "Silicon-Italic-VF",
+    "NickelMono[wght]": "NickelMono-Variable",
+    "NickelMono-Italic[wght]": "NickelMono-VariableItalic",
+}
+
+
+class Discrepancy(ValueError):
+    """Only messages constructed from approved public labels belong here."""
+
+
+def layout(font, slots=None):
+    if slots is None:
+        cmap = font.getBestCmap()
+    else:
+        table = font["cmap"].getcmap(3, 0)
+        if not table or any(0xF000 + slot not in table.cmap for slot in slots):
+            raise ValueError("missing symbol slot")
+        cmap = {slot: table.cmap[0xF000 + slot] for slot in slots}
+    if not cmap:
+        raise ValueError("empty character map")
+    os2, hh, metrics = font["OS/2"], font["hhea"], font["hmtx"]
+    return dict(upm=font["head"].unitsPerEm,
+                widths={str(cp): metrics[name][0] for cp, name in cmap.items()},
+                hhea=[hh.ascent, hh.descent, hh.lineGap],
+                typo=[os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap],
+                win=[os2.usWinAscent, os2.usWinDescent], fsSel=os2.fsSelection)
+
+
+def compare(face, ref):
+    shared = face["widths"].keys() & ref["widths"].keys()
+    if not shared:
+        raise ValueError("no shared characters")
+    a, b = face["upm"], ref["upm"]
+    deltas = [abs(face["widths"][cp] * b - ref["widths"][cp] * a) for cp in shared]
+    equal = deltas.count(0)
+    fields = [x * b == y * a for key in ("hhea", "typo", "win")
+              for x, y in zip(face[key], ref[key], strict=True)]
+    fields.append(face["fsSel"] & 128 == ref["fsSel"] & 128)
+    return equal, len(shared) - equal, str(Fraction(max(deltas), a*b)), "".join("=" if v else "!" for v in fields)
+
+
+def files(folder):
+    found = {".ttf": {}, ".woff2": {}}
+    for root, dirs, names in os.walk(folder, onerror=fail):
+        if any((Path(root) / d).is_symlink() for d in dirs):
+            raise ValueError("linked directory")
+        for name in names:
+            path = measure.regular_input(Path(root) / name)
+            if path.suffix in found:
+                group = found[path.suffix]
+                if path.stem in group:
+                    raise ValueError("duplicate style")
+                group[path.stem] = path
+    return found[".ttf"], found[".woff2"]
+
+
+def fail(error):
+    raise error
+
+
+def layouts(folder, slug, styles, errors=None):
+    desktop, web = files(folder)
+    if desktop.keys() != styles.keys() or web.keys() != {WEB_NAMES.get(s, s) for s in styles}:
+        raise Discrepancy(f"{slug}: style inventory differs")
+    result = {}
+    for style in sorted(styles):
+        slots = measure.slots_for(slug, style)
+        with TTFont(desktop[style], lazy=True) as ttf, TTFont(web[WEB_NAMES.get(style, style)], lazy=True) as woff:
+            if ttf.flavor or woff.flavor != "woff2":
+                raise Discrepancy(f"{style}: wrong container")
+            face = layout(ttf, slots)
+            if face != layout(woff, slots):
+                message = f"{style}: desktop and web layout differ"
+                if errors is None:
+                    raise Discrepancy(message)
+                errors.append(message)
+            result[style] = face
+    return result
+
+
+def fingerprint(faces):
+    # Only public font data enters this digest.
+    return hashlib.sha256(measure.encode(faces)).hexdigest()
+
+
+def catalogue(root):
+    path = measure.regular_input(root / "pack/families.json")
+    return measure.unique((f["slug"], f) for f in json.loads(
+        path.read_text(encoding="utf-8"), object_pairs_hook=measure.unique)["families"])
+
+
+def check_public(folder, family):
+    slug = family["slug"]
+    faces = layouts(folder, slug, family["measured_from"])
+    if fingerprint(faces) != family["layout_sha256"]:
+        raise Discrepancy(f"{slug}: public layout changed")
+
+
+def rows(family, faces, records):
+    entries = []
+    direct = []
+    for style, ref in family["measured_from"].items():
+        if ref is None:
+            entries.append(f"| {style} | unpaired | null | null | null | null |")
+            continue
+        record = records[style]
+        equal, different, largest, line = compare(faces[style], record)
+        kind = "borrowed" if record.get("borrowed") else "direct"
+        if kind == "direct":
+            direct.append((equal, different, largest, line))
+        entries.append(f"| {style} | {kind} | {equal} | {different} | {largest} | {line} |")
+    if not direct:
+        raise ValueError("missing direct measurements")
+    return ("partial" if any(row[1] for row in direct) else "exact"), entries, summary(family["slug"], direct)
+
+
+def summary(slug, direct):
+    """Describe per-style results without counting borrowed or unpaired faces."""
+    def span(seq):
+        return str(min(seq)) if min(seq) == max(seq) else f"{min(seq)} to {max(seq)}"
+
+    n = len(direct)
+    equal = [item[0] for item in direct]
+    totals = [item[0] + item[1] for item in direct]
+    chars = "slots" if slug in ("sulfur-symbol", "rhodium-web", "tungsten-dings") else "characters"
+    if len(set(totals)) == 1:
+        text = f"{span(equal)} of {totals[0]} shared {chars} match in width"
+    else:
+        text = f"{span(equal)} shared {chars} match in width per style"
+    text += f" across {n} directly compared style" + ("s" if n > 1 else "") + "."
+    text += " All line fields match." if all(row[3] == "=========" for row in direct) else " Some line fields differ."
+    return text + {
+        "vanadium": " ExtraLight borrows Regular.",
+        "argon-rounded": " Only Bold has a direct counterpart.",
+        "sulfur-symbol": " The added Euro has no counterpart.",
+        "copper": " Light has no direct counterpart.",
+        "thallium": " Only Regular and Bold have counterparts.",
+    }.get(slug, "")
+
+
+def report(root, records, day):
+    sections = []
+    errors = []
+    count = 0
+    for slug, family in catalogue(root).items():
+        if slug not in measure.REFERENCE_FAMILIES:
+            if family["width_claim"] != "none":
+                raise Discrepancy("unexpected claim for an unmeasured family")
+            continue
+        faces = layouts(root / "families" / slug / "fonts", slug, family["measured_from"], errors)
+        claim, entries, text = rows(family, faces, records)
+        count += claim == "exact"
+        digest = fingerprint(faces)
+        if family["width_claim"] != claim or family["widths"] != text or family["layout_sha256"] != digest:
+            errors.append(slug)
+        sections.extend([f"## {family['name']} {family['version']} ({claim})", "",
+                         f"Public layout SHA-256 \x60{digest}\x60", "",
+                         "| Style | Source | Equal | Different | Max em | Lines |",
+                         "| --- | --- | ---: | ---: | ---: | --- |", *entries, ""])
+    header = ["# Widths and line metrics", "", f"Measured on {date.fromisoformat(day).isoformat()}.",
+              "", f"{count} families match every shared advance across directly compared styles. "
+              "The counts cover the listed desktop and web pairs. Variable files use the default instance. "
+              "A match does not guarantee the same line breaks. Kerning, shaping and fallback also affect layout.",
+              "", "Exact means every shared advance matches. Partial means at least one differs. "
+              "Unpaired styles have no counterpart. Borrowed styles use another style's measurements. "
+              "Neither contributes to the family verdict. For symbol faces the comparison uses public Windows slots.",
+              "", "Max em is the largest absolute advance difference as a fraction of an em. "
+              "The nine line indicators use = for agreement and ! for a difference. "
+              "Read them as hhea ascent, descent and gap, then typographic ascent, descent and gap, "
+              "Windows ascent and descent, then the useTypoMetrics flag.", ""]
+    return "\n".join(header + sections), errors
+
+
+def audit(root, records, *, emit=True):
+    saved = measure.regular_input(root / "docs/widths.md").read_text(encoding="utf-8")
+    day = saved.splitlines()[2].removeprefix("Measured on ").removesuffix(".")
+    current, errors = report(root, records, day)
+    if emit:
+        print(current, end="")
+    if current != saved or errors:
+        raise Discrepancy("width ledger or public layout differs" + (" for " + ", ".join(errors) if errors else ""))
+
+
+def main(argv):
+    try:
+        if argv:
+            raise Discrepancy("usage: python tools/widths.py")
+        audit(ROOT, measure.selected(tuple(measure.REFERENCE_FAMILIES)))
+        return 0
+    except KeyboardInterrupt:
+        return 130
+    except Discrepancy as exc:
+        print(f"widths: {exc}", file=sys.stderr)
+    except Exception:
+        print("widths: check selection, reference inventory, fonts and ledger", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

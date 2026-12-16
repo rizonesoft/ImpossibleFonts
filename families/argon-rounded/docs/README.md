@@ -1,12 +1,10 @@
 # Argon Rounded 1.001
 
+[Measured widths](../../../docs/widths.md). 240 of 241 shared characters match in width across 1 directly compared style. All line fields match. Only Bold has a direct counterpart. Shaping and fallback can change line breaks.
+
 Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).
 
-Argon Rounded is the Impossible OS rounded sans: a friendly face for signs, labels, buttons, posters and
-children's material. Its Bold stands in for **Arial Rounded MT Bold** on systems where that font is not
-installed: every character the two share takes Arial Rounded MT Bold's width (π aside, see below), and lines
-are spaced like Arial Rounded MT Bold's, so a layout set in it keeps its line breaks. Regular, Medium and
-SemiBold complete the family.
+Argon Rounded is a rounded sans for signs, labels and buttons. Bold substitutes for **Arial Rounded MT Bold**. Regular, Medium and SemiBold complete the family.
 
 - Version: 1.001 (16 December 2026).
 - Base: **Argon** 1.101, the collection's own Arial stand-in, which is a modified version of **Arimo** by
@@ -61,9 +59,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
 
 Checked by script. Results are in `docs/checks/metric-check-1.000.txt`.
 
-- **Advance widths (Bold).** 240 of the 241 characters that Argon Rounded Bold and Arial Rounded MT Bold
-  share take Arial Rounded MT Bold's exact width. Every character Arial Rounded MT Bold has is in Argon
-  Rounded.
+- **Bold advances.** The exception among 241 shared characters is the Greek letter pi.
 - **The one exception, π (U+03C0).** Arial Rounded MT Bold gives π a width about a quarter narrower than
   Argon's π. Squeezing Argon's π into it would have made it look cramped next to the other letters, so it
   keeps Argon's width. A line with π in it runs slightly longer.

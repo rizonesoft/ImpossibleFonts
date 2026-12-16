@@ -10,7 +10,7 @@ C = {
    bg='#ffffff', bgd='#121417', ink='#111315', inkd='#eef0f2', soft='#e9ecef', softd='#1f2328', acc='#1d4ed8', accd='#7aa2ff',
    faces=[('Regular',400,'normal'),('Italic',400,'italic'),('Bold',700,'normal'),('BoldItalic',700,'italic')],
    vf=False,
-   lede='A serif for documents, books and reports. Every character is exactly as wide as in Times New Roman, so documents keep their line and page breaks. Built on Tinos, with small caps, old-style and tabular figures, fractions and superiors added.',
+   lede='A serif for documents, books and reports. Between 2,360 and 2,366 of 2,788 shared advances match Times New Roman per style. Check pagination in long documents. Built on Tinos, with small caps, old-style and tabular figures, fractions and superiors added.',
    facts=[('0','advance widths changed, of 3,285 glyphs per style'),('0','shaping differences in 564 test lines'),('740','new small caps per style'),('3,011','characters: Latin, Greek, Cyrillic, Hebrew')],
    improvements=[
      ('Small caps for Latin, Greek and Cyrillic','smcp,c2sc','The Report of the UNESCO Board, 1984. Ελληνικά, Кириллица, Straße','Scaled from the capitals, then thickened so stems match the lowercase. ß becomes SS. Own kerning and accent positions. Tinos had none.'),
@@ -29,7 +29,7 @@ C = {
  'ge': dict(name='Germanium', base='Gelasio', repl='Georgia', title='Germanium type specimen',
    bg='#1c1e21', bgd='#1c1e21', ink='#efece6', inkd='#efece6', soft='#2a2d31', softd='#2a2d31', acc='#6fd3c4', accd='#6fd3c4',
    faces=[], vf=True,
-   lede='A serif for reading on screen: articles, web pages and e-books. Every character Georgia and Gelasio share keeps exactly the same width, at every weight from 400 to 700. Built on Gelasio, with real small caps and the characters Gelasio lacked.',
+   lede='A serif for reading on screen: articles, web pages and e-books. Four static styles match 445 of 453 shared advances with Georgia. Built on Gelasio, with real small caps and the characters Gelasio lacked.',
    facts=[('0','advance widths changed, at 400, 500, 600 and 700'),('0','shaping differences in 458 test lines'),('312','new small caps per style, varying with weight'),('927','characters: Latin and Vietnamese')],
    improvements=[
      ('Small caps that follow the weight','smcp,c2sc','The Report of the UNESCO Board, Ærø and Đà Nẵng. Straße','Built from the capitals at both ends of the weight range, so they get heavier smoothly from 400 to 700. Italic small caps are slanted to match. Gelasio had none.'),
@@ -88,7 +88,7 @@ sizes = ''.join(f'<p class="size" style="font-size:{s}px"><span class="lab">{s} 
 page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{C['title']}</title>
-<meta name="claude:search" content="A type specimen for the {N} serif font, a metric-compatible stand-in for {C['repl']} built on {B}. Compare {B} and {N} side by side with OpenType features switched on, see the styles, a size waterfall and the full character set. Looks like a foundry specimen sheet.">
+<meta name="claude:search" content="A type specimen for the {N} serif font, a substitute for {C['repl']} built on {B}. Compare {B} and {N} side by side with OpenType features switched on, see the styles, a size waterfall and the full character set. Looks like a foundry specimen sheet.">
 <link rel="stylesheet" href="f/ui-fonts.css">
 <style>
 {faces_css}
@@ -107,7 +107,7 @@ h1{{font-size:clamp(40px,6vw,52px)}} h2{{font-size:clamp(28px,4vw,40px)}} h3{{fo
 .big .sc{{font-feature-settings:"smcp";color:var(--acc)}}
 .big small{{display:block;font-size:.28em;font-feature-settings:"smcp","onum";color:var(--mute)}}
 nav.scroll{{display:flex;gap:20px;padding:12px max(5vw,16px);border-block:1px solid var(--soft);white-space:nowrap}}
-nav a{{color:var(--ink);text-decoration:none;font-weight:600}} nav a:hover{{color:var(--acc)}}
+nav a{{flex:none;color:var(--ink);text-decoration:none;font-weight:600}} nav a:hover{{color:var(--acc)}}
 .facts{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:28px}}
 .fact b{{display:block;font-family:"{N}",serif;font-size:44px;font-weight:400;color:var(--acc);line-height:1}}
 .fact span{{font-size:14px;color:var(--mute)}}
@@ -174,7 +174,7 @@ footer{{font-size:14px;color:var(--mute)}}
 <div id="zoom" aria-live="polite">A<span>Point at a character to enlarge it.</span></div>
 <div class="grid" id="grid"></div></div></section>
 <section class="band" id="notes"><div class="wrap"><h2>Compatibility and rough edges</h2>
-<p class="note" style="color:var(--ink)">Widths were checked by script for every glyph and style against {B}; the numbers above are the results. Vertical metrics are identical to {B}, so line spacing matches {C['repl']}.</p>
+<p class="note" style="color:var(--ink)">Widths were checked by script for every glyph and style against {B}; the numbers above are the results. These results describe the comparison with {B}.</p>
 <h3>Rough edges</h3><ul class="rough">{rough_html}</ul>
 <footer><p>Fonts, docs and build scripts are in the impossible-fonts/{'titanium' if fam=='ti' else 'germanium'} folder. {N} is based on {B}, licensed under the SIL Open Font License 1.1. Modifications © 2026 Rizonetech / Impossible OS.</p></footer>
 </div></section>

@@ -26,7 +26,7 @@ h3{font:600 19px/1.3 Outfit,Inter,sans-serif;margin:0 0 .3em}
 .facts b{display:block;font:600 26px/1.1 Outfit,Inter,sans-serif}.facts span{font-size:14px}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .scroll{display:flex;gap:20px;max-width:1240px;margin:0 auto;padding:12px max(4vw,16px)}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;padding:8px 0}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;padding:8px 0}
 nav a:hover,nav a:focus-visible{color:var(--acc)}.scroll{overflow-x:auto}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static}}
 .ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px}
@@ -76,8 +76,8 @@ if which == 'sulfur':
     pieces = ''.join(f'<span class="s stack">{"<br>".join(PUA(c) for c in col)}</span>' for col in ('æçççè', 'éêêêë', 'ìïíïî', 'óôôôõ', 'ö÷÷÷ø', 'ùúúúû', 'üïýïþ'))
     body = f"""<header class="band hero"><div class="wrap">
 <div><p class="tag">Impossible OS symbol font · stands in for Symbol</p>
-<h1>Sulfur Symbol</h1><p class="lede">Documents written with the Symbol font type plain letters and let the font draw Greek letters and math signs in their place: a becomes α, p becomes π, ³ becomes ≥. Sulfur Symbol puts the same symbol in every one of those slots, at the same width and line height, so old formulas and reports read correctly. Its drawings come from the open STIX Two Math font.</p>
-<div class="facts"><div><b>189</b><span>Symbol slots, all filled</span></div><div><b>Same</b><span>widths and line height as Symbol</span></div><div><b>OFL</b><span>free to use and embed</span></div></div></div>
+<h1>Sulfur Symbol</h1><p class="lede">Documents written with the Symbol font type plain letters and let the font draw Greek letters and math signs in their place: a becomes α, p becomes π, ³ becomes ≥. Sulfur Symbol puts the same symbol in every one of those slots, with all 188 shared advances matching. The typographic line metrics differ. Its drawings come from the open STIX Two Math font.</p>
+<div class="facts"><div><b>189</b><span>Symbol slots, all filled</span></div><div><b>Same</b><span>advances in all 188 shared slots</span></div><div><b>OFL</b><span>free to use and embed</span></div></div></div>
 <div class="big s" aria-label="Sample symbols">{hero}</div>
 </div></header>
 <nav><div class="scroll"><a href="#try">Type in it</a><a href="#slots">Every slot</a><a href="#pieces">Tall brackets</a><a href="#use">How to use it</a></div></nav>

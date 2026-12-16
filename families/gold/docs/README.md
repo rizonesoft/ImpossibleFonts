@@ -1,11 +1,8 @@
 # Gold 1.001
 
-Gold is the Impossible OS Garamond: a classic Renaissance old-style serif for books, invitations,
-certificates and formal documents. It stands in for **Garamond** (the Monotype Garamond that comes with
-Microsoft Office) on systems where Garamond is not installed. Lines are spaced like Garamond's, and Gold
-has a true Bold Italic, which Garamond lacks. Unlike most families in this collection, Gold does **not**
-take Garamond's character widths (see Metric compatibility for why), so text set in Garamond reflows a
-little.
+[Measured widths](../../../docs/widths.md). 0 to 6 of 576 shared characters match in width across 3 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
+
+Gold is a Renaissance old-style serif for books, invitations and certificates that ask for **Garamond**. It keeps EB Garamond’s advances.
 
 - Version: 1.001 (16 December 2026).
 - Base: **EB Garamond** 1.003 (variable, weight 400 to 800, upright and italic) by Georg Duffner and
@@ -52,7 +49,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
 
 ## What was improved
 
-1. **Garamond's line spacing.** Gold uses the reference spacing in applications that honor typographic metrics. The older Windows behavior is described below.
+1. **Line spacing.** Gold adapts Garamond’s measurements to its own grid and accommodates the longer descenders of EB Garamond.
 2. **Ten static fonts with Windows hinting** from the variable fonts, including a true Bold Italic (above), with
    proper style names and linking, so Gold installs and behaves like a normal four-style family in Office.
 3. **Characters EB Garamond lacked**:
@@ -75,7 +72,7 @@ ordinals, historical ligatures, swashes and its seven stylistic sets.
 
 Gold uses the selected Garamond measurements for Regular, Italic and Bold.
 
-- **Line spacing.** Gold uses the reference line height in modern applications. Older Windows applications use a taller line box to accommodate EB Garamond’s descenders.
+- **Line spacing.** The normalized ascent and descent differ from Garamond. Check line height in the application.
 - **Advance widths: not matched, on purpose.** Monotype Garamond and EB Garamond are different drawings of
   Garamond's type, with different proportions (Monotype's italic in particular is much narrower). Measured on
   the 73 basic letters, figures and punctuation, fitting EB Garamond into Garamond's widths would have

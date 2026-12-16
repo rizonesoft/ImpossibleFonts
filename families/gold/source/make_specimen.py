@@ -28,7 +28,7 @@ C = {
    scheme='light dark', vf=False, wmin=400, wmax=700,
    faces=[('Regular',400,'normal'),('Italic',400,'italic'),('Bold',700,'normal'),('BoldItalic',700,'italic')],
    basefiles={'Regular':'texgyrepagella-regular.otf','Italic':'texgyrepagella-italic.otf','Bold':'texgyrepagella-bold.otf','BoldItalic':'texgyrepagella-bolditalic.otf'},
-   lede='A calligraphic book serif for documents, reports and letters. Every character it shares with Palatino Linotype takes exactly Palatino Linotype’s width, and lines are spaced the same, so documents keep their line and page breaks. Built on TeX Gyre Pagella, with modern Greek accents, superscripts, subscripts and fractions added.',
+   lede='A calligraphic book serif for documents, reports and letters. All four styles match Palatino Linotype on the shared advances and measured line fields. Built on TeX Gyre Pagella, with modern Greek accents, superscripts, subscripts and fractions added.',
    facts=[('663','characters with Palatino Linotype’s exact width, in all 4 styles'),('0','mark placement differences after respacing'),('88','new glyphs per style'),('1,291','characters: Latin, Vietnamese, modern Greek, math')],
    improvements=[
      ('Palatino Linotype’s widths','', '“Quoted,” (bracketed) and [boxed]: 2 + 2 = 4, 7 × 8 ≠ 54; § 3.1 — page 12/45', 'Letters and figures were already close. Punctuation, brackets, math signs, Greek and the Vietnamese horn letters were not, so lines with quotes or numbers ran to a different length. The math signs were scaled down to fit Palatino Linotype’s half-em widths.', ''),
@@ -52,10 +52,10 @@ C = {
    folder='gold', lic='SIL Open Font License 1.1',
    bg='#17140f', bgd='#17140f', ink='#f2ebdc', inkd='#f2ebdc', soft='#272117', softd='#272117', acc='#d8ad45', accd='#d8ad45',
    scheme='dark', vf=True, wmin=400, wmax=800, faces=[], basefiles={},
-   lede='A Renaissance old-style serif for books, invitations, certificates and formal documents. Gold matches Garamond’s typographic line spacing and adds a true Bold Italic. Built on EB Garamond, with every outline and width kept, and the characters its italic lacked added.',
-   facts=[('0','outlines or widths changed, at all 5 weights'),('Matched','Garamond line spacing'),('34','characters added to the italic'),('10','static styles plus 2 variable fonts')],
+   lede='A Renaissance old-style serif for books, invitations, certificates and formal documents. Gold has its own line metrics and adds a true Bold Italic. Built on EB Garamond, with every outline and width kept, and the characters its italic lacked added.',
+   facts=[('0','outlines or widths changed, at all 5 weights'),('Adjusted','line spacing'),('34','characters added to the italic'),('10','static styles plus 2 variable fonts')],
    improvements=[
-     ('Garamond’s line spacing','', 'EB Garamond spaces lines more widely than Garamond. Gold uses Garamond’s tighter spacing. Different letter widths can still change where lines break.', 'Both paragraphs use the font’s own line spacing. Gold’s is tighter, as in Garamond. Widths are EB Garamond’s, not Garamond’s: matching those would have spoiled the design, so text set in Garamond rewraps.', 'line-height:normal;font-size:20px'),
+     ('Gold’s line spacing','', 'EB Garamond spaces lines more widely than Garamond. Gold uses tighter spacing than EB Garamond. Different letter widths can still change where lines break.', 'Both paragraphs use the font’s own line spacing. Gold’s is tighter, as in Garamond. Widths are EB Garamond’s, not Garamond’s: matching those would have spoiled the design, so text set in Garamond rewraps.', 'line-height:normal;font-size:20px'),
      ('A true Bold Italic','', 'Garamond has no Bold Italic, so Windows slants the Bold. Here it is real: <i>affluent</i>, <i>&amp;</i>, 1984', 'Gold’s Bold Italic is EB Garamond’s italic at weight 700, with proper style linking so the B and I buttons give it.', 'font-weight:700;font-style:italic'),
      ('Italic superscripts and small capital letters','', 'x² + y³ = z⁴ · ᴀʙᴄᴅᴇ ɢʜɪᴊᴋʟᴍɴᴏᴘʀᴛᴜᴠᴡʏᴢ · hy‧phen', 'EB Garamond’s italic lacked these 33 characters, so they fell back to the upright. They now map to the italic’s own superiors and small caps.', 'font-style:italic'),
      ('Reversed quote and double low line','', '‛Tis the season ‗‗‗ <i>‛Tis the season</i>', 'U+201B is drawn as its own outline, slanted in the italic and following the weight. U+2017 is Garamond’s double low line.', ''),
@@ -67,7 +67,7 @@ C = {
           'The italic still lacks some IPA and archaic Greek characters that EB Garamond never drew in italic.',
           'Static fonts are hinted with ttfautohint, not by hand. The variable fonts are unhinted, as EB Garamond ships them.'],
    cmpnote='Type anything and switch features on. Both lines use the same settings; the widths underneath show that Gold keeps EB Garamond’s widths exactly.',
-   compat='Gold keeps EB Garamond’s advances across its weight range. Line spacing follows Garamond in modern applications. Older Windows applications use extra room for descenders.',
+   compat='Gold keeps EB Garamond’s advances across its weight range. The normalized line metrics differ from Garamond. Older Windows applications use extra room for descenders.',
    featlist=['smcp','c2sc','pcap','onum','lnum','pnum','tnum','frac','sups','subs','ordn','swsh','dlig','hlig','liga'],
    sample='Hamburgefonstiv — The quick brown fox jumps over the lazy dog. 0123456789',
    big='Aa', bigsc='Qq', bigsmall='Small capitals 1984',
@@ -135,7 +135,7 @@ h1{{font-size:clamp(40px,6vw,52px)}} h2{{font-size:clamp(28px,4vw,40px)}} h3{{fo
 .big i{{font-style:italic;color:var(--acc)}}
 .big small{{display:block;font-size:.28em;font-feature-settings:"smcp","onum";color:var(--mute)}}
 nav.scroll{{display:flex;gap:20px;padding:12px max(5vw,16px);border-block:1px solid var(--soft);white-space:nowrap}}
-nav a{{color:var(--ink);text-decoration:none;font-weight:600}} nav a:hover{{color:var(--acc)}}
+nav a{{flex:none;color:var(--ink);text-decoration:none;font-weight:600}} nav a:hover{{color:var(--acc)}}
 .facts{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:28px}}
 .fact b{{display:block;font-family:"{N}",serif;font-size:44px;font-weight:400;color:var(--acc);line-height:1}}
 .fact span{{font-size:14px;color:var(--mute)}}

@@ -1,5 +1,7 @@
 # Vanadium 1.101
 
+[Measured widths](../../../docs/widths.md). 886 of 893 shared characters match in width across 4 directly compared styles. All line fields match. ExtraLight borrows Regular. Shaping and fallback can change line breaks.
+
 Corrected the embedded names and version at source. Preserved licence and copyright records while removing reserved names from descriptive and vendor fields. See [the reproducible build](../source/README.md).
 
 Vanadium is the Impossible OS sans serif for documents and web pages that ask for **Verdana**. It is a modified
@@ -10,12 +12,9 @@ on screens at small sizes.
 
 ## Metric compatibility with Verdana (new in 1.100)
 
-From version 1.100 Vanadium is metric-compatible with Verdana: text set in Verdana breaks its lines in the same places.
+The comparison covers Regular, Bold, Oblique and Bold Oblique. Combining marks can have different advances.
 
-- **Advance widths.** Every character that Vanadium shares with Verdana has Verdana's advance width in Regular, Bold,
-  Oblique and Bold Oblique (886 characters per style). Seven Verdana characters are not in Vanadium (U+058F, U+20BB,
-  U+20BE, U+20F0, U+A788, U+FFE5, U+FFE6). Combining accents (U+0300 and similar) stay zero-width: Verdana gives them
-  a width, but every modern text engine zeroes the width of a mark, and a wide mark would break accent placement.
+- **Advances.** Seven of the 893 shared characters differ in each direct style. Combining marks keep zero advances for accent placement.
 - **Line spacing.** The matched styles use the private Verdana line metrics.
 - **How.** Only the space around each glyph changed. Each outline was moved sideways, the width change shared between
   its two side bearings in proportion to them; accented letters follow their base letter; composites, mark anchors,
@@ -29,7 +28,7 @@ From version 1.100 Vanadium is metric-compatible with Verdana: text set in Verda
 - **Condensed** is unchanged apart from the version number; it stands in for Tahoma, which was not measured.
 - Only advance widths and line-spacing values were read from Verdana. No outline, kerning or other data was copied,
   and no Microsoft file is part of Vanadium or its source.
-- Checked by script (`metric-check-1.100.txt`): widths match exactly, every outline is identical or moved sideways
+- Checked by script (`metric-check-1.100.txt`): every outline is identical or moved sideways
   only (apart from the scaled symbols), mark placement by anchor is unchanged, and all kerned pairs keep their spacing exactly.
 
 ## Base and licence
@@ -172,8 +171,7 @@ A private specimen page (side by side with the base, features, styles, sizes and
 
 ## Substitution rule
 
-Vanadium stands in for Verdana **only when Verdana is not installed**. From 1.100 it matches Verdana's widths, so
-documents keep their layout.
+Vanadium stands in for Verdana **only when Verdana is not installed**. Seven shared advances differ in each of four direct styles.
 
 fontconfig (`/etc/fonts/conf.d/30-impossible-vanadium.conf`):
 

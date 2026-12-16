@@ -1,10 +1,8 @@
 # Argon Narrow 1.001
 
-Argon Narrow is the Impossible OS font for text set in **Arial Narrow**: forms, tables, labels and
-documents that ask for Arial Narrow. It has Arial Narrow's advance width for every character the two
-fonts share and Arial Narrow's line spacing, so lines, columns and page counts stay put. It adds
-superior and inferior figures, fractions, a slashed zero, a clearer I and l and Romanian comma-below
-letters.
+[Measured widths](../../../docs/widths.md). 656 of 656 shared characters match in width across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
+
+Argon Narrow is a condensed sans serif for forms, tables and labels that ask for **Arial Narrow**. It adds superior and inferior figures, fractions, a slashed zero, a clearer I and l and Romanian comma-below letters.
 
 - Styles: Regular, Italic, Bold and Bold Italic, linked as one family "Argon Narrow".
 - Files: `fonts/ttf/` (4 files for desktop install) and `fonts/woff2/` (4 files for the web).

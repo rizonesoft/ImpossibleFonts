@@ -12,7 +12,7 @@ FAM = {
   basettf=OUT / "f/Caladea-Regular.woff2",
   hero="Việt H₂O ☑",
   sample="Tiếng Việt có dấu · H₂O · x⁵ · ☑ Approved · ₫ 50 000",
-  lede="Calcium is the Impossible OS document serif. It stands in for Cambria: all four styles have Cambria's exact letter widths and line spacing, so Word, Excel and PowerPoint files keep their line and page breaks. It is Caladea, respaced to Cambria, with Vietnamese, real superscripts, subscripts and fractions, capital-height punctuation and the symbols documents use.",
+  lede="Calcium is the Impossible OS document serif. All four styles match Cambria’s advances for shared characters and the measured line metrics. Kerning can still change breaks. It is Caladea, respaced to Cambria, with Vietnamese, real superscripts, subscripts and fractions, capital-height punctuation and the symbols documents use.",
   facts=[("4","styles with Bold and Italic linking"),("624","characters, 189 to 194 more than Caladea"),("All","shared characters at Cambria's width, in every style"),("Latin","Western, Central and Eastern European, Vietnamese, Pinyin")],
   pangram="Sphinx of black quartz, judge my vow. 0123456789",
   metric="The quarterly report is attached. Revenue rose 12% on the prior year, driven by new contracts in the Western Cape and Gauteng, while costs held steady at R4.2 million.",
@@ -20,7 +20,7 @@ FAM = {
   wtext="Caladea in orange with Calcium printed on top. Caladea was sold as matching Cambria, but measured against Cambria 6.99 it differs in 296 of the 434 characters they share, so Calcium was respaced: every character Calcium shares with Cambria now has Cambria's exact width (611 in Regular, 601 in each of Bold, Italic and Bold Italic), and lines are spaced like Cambria's. The letter shapes are Caladea's; only the space around them moved, apart from a few symbols narrowed to fit.",
   charsnote="The rest are Caladea's letters, respaced to Cambria's widths in all four styles.",
   improvements=[
-   ("Cambria's widths and line spacing", "Text runs the same length as Cambria in every style, and lines are spaced the same, so a page of Cambria holds the same number of lines.", "The quarterly report is attached. Revenue rose 12%.", ""),
+   ("Cambria's widths and line spacing", "All four styles match the shared advances and line fields. Layout can still depend on shaping.", "The quarterly report is attached. Revenue rose 12%.", ""),
    ("Figures line up by default", "Like Cambria, the normal figures are all one width, so columns of numbers line up without any setting. The proportional figures are still there with the pnum feature.", "1 191.90<br>4 999.99<br>2 184.15<br>9 919.09", ""),
    ("Vietnamese", "Caladea had 58 of the 146 letters Vietnamese needs. Calcium adds the other 88, with the horn, dot below, hook above and stacked tone marks, and handles accents typed separately.", "Tiếng Việt có dấu: Ở đây những người ấy đã học. ỨNG DỤNG", ""),
    ("More European and Pinyin letters", "Pinyin tones on ǎ ǐ ǒ ǔ ǖ, T with cedilla, schwa, and Romanian ș ț and Latvian ļ in the italics.", "nǚ lǜ ǎ ǐ ǒ ǔ  Ţ ţ  Ə ə  <i>ș ț Ș ļ</i>", ""),
@@ -56,7 +56,7 @@ def groups(new, base):
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 TPL = open(os.path.join(HERE, "template.html")).read()
-DEF = dict(wtitle="Same widths as %REPL%", wtext="%BASE% in orange with %NAME% printed on top. You see a single line of text because every existing letter has the same width, outline and spacing, so documents break lines and pages exactly as before. A script checked all four styles: 0 width changes.", charsnote="The rest come from %BASE% unchanged.", zip="%NAME%-1.000.zip")
+DEF = dict(wtitle="%NAME% and %BASE%", wtext="%BASE% in orange with %NAME% printed on top. You see a single line of text because every existing letter has the same width, outline and spacing, so the base letters align in this sample. Calibri documents can reflow. A script checked all four styles: 0 width changes.", charsnote="The rest come from %BASE% unchanged.", zip="%NAME%-1.000.zip")
 for key, d in FAM.items():
     d = {**DEF, **d}
     new, base = charset(d["ttf"]), charset(d["basettf"])

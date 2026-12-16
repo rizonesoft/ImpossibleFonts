@@ -1,10 +1,10 @@
 # Argon 1.101
 
+[Measured widths](../../../docs/widths.md). 2571 of 2571 shared characters match in width across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
+
 Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).
 
-Argon is the Impossible OS sans serif for documents and web pages that ask for **Arial**. It is a modified version of
-**Arimo 1.341**. Every character Argon shares with Arial has exactly Arial's width, and lines are spaced like Arial's,
-so text set in Arial keeps its line breaks and page length when Argon stands in for it.
+Argon is a sans serif for documents and web pages that ask for **Arial**. It builds on **Arimo 1.341**.
 
 - Version: 1.101 (16 December 2026).
 
@@ -26,7 +26,7 @@ so text set in Arial keeps its line breaks and page length when Argon stands in 
 |---|---|
 | Arial, Arial Bold, Arial Italic, Arial Bold Italic | Argon Regular, Bold, Italic, Bold Italic |
 | Arial (any weight 400–700 in CSS) | Argon variable fonts |
-| Helvetica, Helvetica Neue (optional, same metrics as Arial) | Argon |
+| Helvetica, Helvetica Neue (optional, unmeasured) | Argon |
 
 ## What improved compared with Arimo
 
@@ -71,15 +71,10 @@ Arimo. Results are in `metric-check-1.100.txt`; the build log, with every change
   in Hebrew (about 80 per style, including ₪ and ℵ ℶ ℷ ℸ), rare Latin letters and modifier letters (about 160 per
   style, mostly Latin Extended-D/E and phonetic letters), about 25 Greek and Cyrillic letters (for example Ͱ ͱ ͷ and
   Ԕ to ԯ), and a few signs: ƒ (much wider in Arial), ‖, ⁿ, ₾, and in Bold µ and the currency signs ₶ ₷ ₸ ₺ ₻ ₼.
-- **Weights 500 and 600.** Arial has only Regular and Bold. The variable fonts match Arial at 400 and 700; in between,
-  widths move smoothly between the two, and the Medium and SemiBold statics follow them (checked: every width lies
-  between Arial Regular's and Arial Bold's).
+- **Intermediate weights.** Medium and SemiBold interpolate between the endpoints. The variable fonts and intermediate weights have no direct comparison in this audit.
 - **Combining accents** stay zero-width, as before. Arial gives some of them a width, but text engines zero the width
   of a mark, and a wide mark would break accent placement.
-- **Line spacing.** The hhea, typo and win values are now Arial's: hhea 1854 / -434 / 67, typo 1491 / -431 / 307
-  (Italic -425), win 1854 / 434, with USE_TYPO_METRICS off as in Arial. 1.000 kept Arimo's values (typo 1854 / -434
-  / 67 with USE_TYPO_METRICS on, win 2136 / 797), so lines in Windows GDI apps were about 28% taller than Arial's. The
-  1.000 notes said Arial's real values could not be confirmed; they were read from Arial itself for 1.100.
+- **Line spacing.** The four direct styles match Arial on all nine line indicators.
 - **How.** Only the space around each glyph changed. Each outline moved sideways, the width change shared between its
   side bearings in proportion to them, in both the Regular and Bold masters, with the variation data corrected so
   every weight in between is also a pure sideways move. Accented letters follow their base letter; mark anchors,

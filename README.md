@@ -20,7 +20,7 @@ The 35 system font families of [Impossible OS](https://github.com/rizonesoft/imp
 
 ## Why another font collection?
 
-- **Documents keep their line breaks.** 20 families have the advance widths of the font they replace, measured and checked.
+- **How closely do the widths match?** [11 families match every shared advance across directly compared styles](docs/widths.md). Kerning, shaping and fallback can still change line breaks.
 - **One complete set.** Interface, documents, code, maths, symbols, icons, emoji, Chinese, Japanese and Korean.
 - **Open all the way down.** Every family carries its licence and its build scripts.
 - **One pack, one identity.** Impossible OS pins one folder by commit, so a changed byte is noticed.
@@ -120,6 +120,8 @@ To check Molybdenum against its released TTF and WOFF2 on Linux or WSL, run `uv 
 See [rebuilding measured families](docs/rebuild.md) for the 25 measured recipes, Indium and Bismuth, their inputs and comparisons against v2.004 through v2.007. The Linux integration tests require bubblewrap and uv. Tests use open fixtures and need no Windows fonts.
 
 The runner accepts several family slugs or `--all`. All 35 families have build commands. Argon Narrow and Bismuth also need the verified FontForge runtime described in the rebuild guide. Input hashes live in `pack/bases.json`. If a cached input fails verification, move the named file out of `build/bases/` and retry. A concurrent rebuild must finish before another can take the lock.
+
+Verify the [width ledger](docs/widths.md) with `uv run --no-project --with-requirements tools/requirements.txt python tools/widths.py` on the licensed host. Follow the [private measurement instructions](docs/private-metrics.md) to select a snapshot and retire it after the last dependent build.
 
 In Claude Code, Codex or Antigravity the `font-family-builder` skill carries the whole method: licences, metrics, names, specimens and checks.
 

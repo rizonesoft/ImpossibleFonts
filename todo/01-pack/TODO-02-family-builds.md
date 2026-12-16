@@ -374,13 +374,13 @@ The website and the README say that 20 families keep the exact widths of the fon
 1. Write `tools/widths.py`. Done when: it prints one line per style.
 2. Correct the words. Done when: no page claims more than was measured.
 
-- [ ] Compare every shared character of every style with the private measurements in `tools/widths.py`. Done when: it prints how many are equal, how many differ and the largest difference, and no number of the original. Cheaper substitute: a sample of letters.
-- [ ] Compare ascent, descent and line gap the same way. Done when: a family whose lines would move is named. Cheaper substitute: widths alone.
-- [ ] Write the counts into `docs/widths.md` with the date and family versions. Done when: every family that claims a match has a row. Cheaper substitute: the old report.
-- [ ] Correct each claim that is not true in `README.md`, `pack/families.json`, `site/index.html` and the family docs. Done when: a test compares the claim in `pack/families.json` with the row and both specimen copies are current. Cheaper substitute: rounding up.
-- [ ] Run the public checks from `tools/rebuild.py` after a family is built. Done when: a changed width in a matched family fails the rebuild. Cheaper substitute: remembering to.
-- [ ] Retire owned private measurements in `tools/measure.py` after the dependent checks per section 2. Done when: retirement under the same lock validates ownership, schema and digest, preserves unrelated files and recovers from deletion failure. Cheaper substitute: leaving the files behind.
-- [ ] Commit: `fonts: the width claims are measured`
+- [x] Compare every shared character of every style with the private measurements in `tools/widths.py`. Done when: it prints how many are equal, how many differ and the largest difference, and no number of the original. Cheaper substitute: a sample of letters.
+- [x] Compare ascent, descent and line gap the same way. Done when: a family whose lines would move is named. Cheaper substitute: widths alone.
+- [x] Write the counts into `docs/widths.md` with the date and family versions. Done when: every family that claims a match has a row. Cheaper substitute: the old report.
+- [x] Correct each claim that is not true in `README.md`, `pack/families.json`, `site/index.html` and the family docs. Done when: a test compares the claim in `pack/families.json` with the row and both specimen copies are current. Cheaper substitute: rounding up.
+- [x] Run the public checks from `tools/rebuild.py` after a family is built. Done when: a changed width in a matched family fails the rebuild. Cheaper substitute: remembering to.
+- [x] Retire owned private measurements in `tools/measure.py` after the dependent checks per section 2. Done when: retirement under the same lock validates ownership, schema and digest, preserves unrelated files and recovers from deletion failure. Cheaper substitute: leaving the files behind.
+- [x] Commit: `fonts: the width claims are measured`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/widths.py` exits 0, and exits 1 when one advance width of Argon is changed by one unit.
 

@@ -1,5 +1,7 @@
 # Tungsten Dings 1.001
 
+[Measured widths](../../../docs/widths.md). 208 to 223 shared slots match in width per style across 3 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
+
 Tungsten Dings is the Impossible OS stand-in for Microsoft's **Wingdings**, **Wingdings 2** and **Wingdings 3**.
 Those are symbol fonts: a document types an ordinary letter, such as J, and the font shows a picture in its place
 (in Wingdings, J is a smiling face). Old letters, forms, bullet lists and check boxes depend on that. Tungsten Dings
@@ -33,11 +35,11 @@ fontconfig and Windows' FontSubstitutes map one family name to another, so each 
 substituted. Made into Regular, Bold and Italic of one family, the B and I buttons in a word processor would swap
 check boxes for arrows.
 
-## Metric compatibility: matches
+## Width and line measurements
 
 - **Every slot has the original's advance width** (223 of 223 in Tungsten Dings, 217 of 217 in Tungsten Dings 2,
   208 of 208 in Tungsten Dings 3), so lines of symbols, bullets and table columns keep their length.
-- The line metrics follow the originals. The rebuild uses open drawing bounds to center each symbol inside its cell.
+- The hhea and Windows fields agree, but all three typographic fields differ. Open drawing bounds determine how each symbol sits in its cell.
 
 ## Coverage
 

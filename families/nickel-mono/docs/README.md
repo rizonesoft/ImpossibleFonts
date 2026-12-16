@@ -1,5 +1,7 @@
 # Nickel Mono 1.001
 
+[Measured widths](../../../docs/widths.md). 709 to 797 shared characters match in width per style across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
+
 Nickel Mono is the Impossible OS monospaced font for editors, terminals and documents that request Consolas.
 It is built on **Inconsolata** and adds the terminal and text-interface characters Inconsolata lacks.
 

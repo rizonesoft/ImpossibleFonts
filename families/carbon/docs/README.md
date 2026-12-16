@@ -1,12 +1,12 @@
 # Carbon 1.000
 
-Carbon is the Impossible OS document sans serif. It stands in for **Calibri**, so Word, Excel and
-PowerPoint files written in Calibri open with the same line breaks and page breaks on a system that
-doesn't have Calibri.
+[Measured widths](../../../docs/widths.md). 2112 to 2114 of 2120 shared characters match in width across 4 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
+
+Carbon is a document sans serif for files that ask for **Calibri**. Its base is Carlito.
 
 - Version: 1.000 (15 December 2026).
 - Base: **Carlito 1.104** by Łukasz Dziedzic (tyPoland), from the official Google Fonts repository
-  (github.com/google/fonts, `ofl/carlito`). Carlito is metric-compatible with Calibri.
+  (github.com/google/fonts, `ofl/carlito`). Carlito was designed as a substitute for Calibri.
 - Licence: SIL Open Font License 1.1 (see `../OFL.txt`). **"Carlito" is a Reserved Font Name**, so it
   appears nowhere in Carbon's family, style, full or PostScript names or in any file name. Carlito's
   copyright line is kept, with "Modifications (c) 2026 Rizonetech / Impossible OS" added
@@ -36,7 +36,7 @@ Checked with `source/verify.py` against Carlito, all four styles (reports in `ch
 - every Carlito character maps to the same glyph as before (0 cmap changes);
 - 26 new characters were added, all after Carlito's last glyph.
 
-So a document set in Calibri lays out in Carbon exactly as it does in Carlito.
+The hhea ascent, descent and line gap differ from Calibri. Check pagination before printing.
 
 The only layout change is deliberate: Greek kerning (improvement 1 below). Shaping 3.1 million test
 strings with default features (every pair of Carlito's characters below U+2000, plus sample text)

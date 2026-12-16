@@ -40,7 +40,7 @@ FAM = {
 
 INFO = {
  'iridium': dict(intro='A heavy, tightly spaced condensed display sans for headlines and posters. It stands in for Impact: every character the two share has Impact\'s width, and lines are spaced like Impact\'s.',
-   improve=['Impact\'s advance widths for all 513 characters the two fonts share, and Impact\'s line spacing, so headlines break in the same places.',
+   improve=['Impact\'s advance widths for all 513 characters the two fonts share, and Impact\'s line spacing, with kerning specific to Iridium.',
             'Capitals and lower case set to Impact\'s proportions: Anton\'s outlines were made shorter (capitals 1619 units, from 1760) with horizontal strokes thickened to keep the weight.',
             '88 new characters: the box drawing and block elements DOS and terminal text use, arrows, card suits, smileys and other WGL4 symbols, and ‼ ‛ ‗ ‾ ⁿ ℅ ﬀ ﬃ ﬄ.',
             'Hinted for Windows, vendor ID RZNT, embedding allowed.']),
@@ -49,14 +49,14 @@ INFO = {
             'Condensed styles made from Libre Franklin by narrowing with the stems kept at weight, so they read as true condensed cuts rather than squeezed text.',
             'New characters in every style: ſ, ‼ ‛ ‗ ‾ ⁿ ℅, ﬀ ﬃ ﬄ, a soft hyphen, 39 arrows and WGL4 symbols, and the box drawing and block elements.',
             'A variable font pair (Francium Variable, wght 100-900) for the web and design apps.']),
- 'barium': dict(intro='A DIN-style sans for interfaces, signs and tables. It stands in for Bahnschrift: each of the fifteen styles has the widths of the Bahnschrift style of the same name, and Bahnschrift\'s line spacing.',
+ 'barium': dict(intro='A DIN-style sans for interfaces, signs and tables. It stands in for Bahnschrift: each of the fifteen styles has the widths of the Bahnschrift style of the same name, but the useTypoMetrics flag differs.',
    improve=['Fifteen styles in three widths (normal, SemiCondensed, Condensed) and five weights, named like Bahnschrift\'s, each with that style\'s advance widths.',
             'Stroke weights tuned from the nearest Barlow weight so each style matches the colour of the Bahnschrift style it replaces.',
             '38 new characters: 28 currency signs (₹ ₦ ₵ ₿ and more), №, ⁰, ―, ∶, Ṣ ṣ, Ɔ ɔ Ǝ ǝ.',
             'Hinted for Windows, vendor ID RZNT, embedding allowed.']),
- 'argon-rounded': dict(intro='A friendly rounded sans for signs, labels and children\'s material. Its Bold stands in for Arial Rounded MT Bold, with the same widths and line spacing; Regular, Medium and SemiBold complete the family.',
+ 'argon-rounded': dict(intro='A friendly rounded sans for signs, labels and children\'s material. Its Bold stands in for Arial Rounded MT Bold, matching 240 of 241 shared advances. Regular, Medium and SemiBold have no direct comparison.',
    improve=['Every corner of Argon rounded off: outer corners get a radius of half the stem, inner corners a small one, so the letters keep Argon\'s shapes and spacing.',
-            'Argon Rounded Bold has Arial Rounded MT Bold\'s advance widths for all 240 characters the two share (π aside) and its line spacing.',
+            'Argon Rounded Bold has Arial Rounded MT Bold\'s advance widths for 240 of 241 shared characters (π differs) and its line spacing.',
             'Four weights instead of one, and Argon\'s full character set: Latin, Greek, Cyrillic, WGL4 symbols and box drawing, about 3,170 characters.',
             'Hinted for Windows, vendor ID RZNT, embedding allowed.']),
 }

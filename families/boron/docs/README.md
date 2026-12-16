@@ -1,8 +1,8 @@
 # Boron 1.001
 
-Boron is the Impossible OS stand-in for **Bookman Old Style**: a sturdy, wide old-style serif with a large x-height, for headings, notices, posters, school documents and friendly letters. Every character Boron shares with Bookman Old Style takes
-Bookman Old Style's width (apart from a few Greek and rare letters listed below), and lines are spaced like Bookman Old Style's, so a
-document laid out in Bookman Old Style keeps its line and page breaks.
+[Measured widths](../../../docs/widths.md). 552 to 555 of 558 shared characters match in width across 4 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
+
+Boron is a sturdy old-style serif for headings, school documents and posters that ask for **Bookman Old Style**.
 
 - Version: 1.001 (16 December 2026).
 - Base: **TeX Gyre Bonum** 2.004 by the GUST e-foundry (B. Jackowski, J.M. Nowacki and others), itself based on
@@ -41,7 +41,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
 
 ## What was improved
 
-1. **Bookman Old Style's widths and line spacing** (see Metric compatibility). TeX Gyre Bonum's letters and figures already had
+1. **Spacing adjustments** (see Metric compatibility). TeX Gyre Bonum's letters and figures already had
    Bookman Old Style's widths, so ordinary text ran to the same length. Its arrows, math signs, Greek, № and a few rare
    letters did not: 39 to 68 of the 429 characters the two fonts shared differed per style
    (31 to 59 of them by more than 2% of an em), and the 129 characters TeX Gyre Bonum lacked fell back to other fonts.

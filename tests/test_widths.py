@@ -1,0 +1,321 @@
+"""Open layout fixtures only. The catalogue and published fonts are public inputs."""
+
+import contextlib
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from fontTools.ttLib import TTFont
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import widths as w
+
+
+def example(scale=1):
+    return dict(upm=1000*scale, widths={"32": 250*scale, "65": 500*scale},
+                hhea=[800*scale, -200*scale, 0], typo=[800*scale, -200*scale, 20*scale],
+                win=[800*scale, 200*scale], fsSel=128)
+
+
+class Widths(unittest.TestCase):
+    def test_units(self):
+        face, reference = example(2), example()
+        self.assertEqual(w.compare(face, reference), (2, 0, "0", "========="))
+        face["widths"]["65"] += 1
+        face["widths"]["70"] = 333
+        self.assertEqual(w.compare(face, reference), (1, 1, "1/2000", "========="))
+        reference["widths"] = {"77": 987654}
+        with self.assertRaises(ValueError):
+            w.compare(face, reference)
+
+    def test_partial_change_with_same_counts_and_maximum(self):
+        face = example()
+        face["widths"].update({"65": 550, "32": 255})
+        before = w.compare(face, example())
+        digest = w.fingerprint({"Sample": face})
+        face["widths"]["32"] += 1
+        self.assertEqual(before, w.compare(face, example()))
+        self.assertNotEqual(digest, w.fingerprint({"Sample": face}))
+
+    def test_lines(self):
+        for pos, (field, index) in enumerate([(k, i) for k in ("hhea", "typo", "win")
+                                              for i in range(len(example()[k]))] + [("fsSel", None)]):
+            face = example()
+            if index is None:
+                face[field] ^= 128
+            else:
+                face[field][index] += 1
+            self.assertEqual(w.compare(face, example())[3], "=" * pos + "!" + "=" * (8-pos))
+
+    def test_symbol(self):
+        path = next((ROOT / "families/sulfur-symbol/fonts/ttf").glob("*.ttf"))
+        with TTFont(path) as font:
+            table = font["cmap"].getcmap(3, 0)
+            self.assertEqual(w.layout(font, {32})["widths"], {"32": font["hmtx"][table.cmap[0xF020]][0]})
+            del table.cmap[0xF020]
+            with self.assertRaises(ValueError):
+                w.layout(font, {32})
+
+    def test_private_error(self):
+        output = io.StringIO()
+        with patch.object(w.measure, "selected", side_effect=ValueError("private-marker-987654")), \
+                contextlib.redirect_stderr(output), contextlib.redirect_stdout(output):
+            self.assertEqual(w.main([]), 1)
+        self.assertNotIn("987654", output.getvalue())
+
+
+class Retirement(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.folder = Path(self.tmp.name)
+        self.data = {"private_metrics": 1, "families": {"demo": {"Sample": example()}}}
+        m = w.measure
+        self.snapshot = m.publish(self.folder, m.encode(self.data))
+        self.other = m.publish(self.folder, m.encode({"unrelated": 1}))
+        self.other_bytes = self.other.read_bytes()
+        for context in (patch.object(m, "collect", return_value=self.data),
+                        patch.object(m, "directory", return_value=self.folder),
+                        patch.dict(m.os.environ, IMPOSSIBLE_METRICS=self.snapshot.stem)):
+            context.start()
+            self.addCleanup(context.stop)
+
+    def retire(self, build=lambda: None, audit=lambda records: None):
+        return w.measure.retire_after(build, audit)
+
+    def tearDown(self):
+        self.assertEqual(self.other.read_bytes(), self.other_bytes)
+
+    def test_retirement_order(self):
+        events = []
+        def audit(data):
+            self.assertEqual(data, self.data["families"]["demo"])
+            self.assertTrue(self.snapshot.exists())
+            events.append("audit")
+        self.assertTrue(self.retire(lambda: events.append("build"), audit))
+        self.assertEqual(events, ["build", "audit"])
+        self.assertFalse(self.snapshot.exists())
+        self.assertFalse(self.retire(self.fail, self.fail))
+
+    def test_failed_checks(self):
+        def fail(*args):
+            raise ValueError("check failed")
+        for step in ("build", "audit"):
+            with self.assertRaises(ValueError):
+                self.retire(**{step: fail})
+            self.assertTrue(self.snapshot.exists())
+        with patch.object(w.measure.os, "unlink", side_effect=OSError(28, "disk full")), self.assertRaises(ValueError):
+            self.retire()
+        self.assertTrue(self.snapshot.exists())
+        with w.measure.locked(self.folder), self.assertRaisesRegex(ValueError, "busy"):
+            self.retire(self.fail)
+        self.assertTrue(self.snapshot.exists())
+        self.assertTrue(self.retire())
+
+    def test_uncertain_sync(self):
+        with patch.object(w.measure.os, "fsync", side_effect=OSError(5, "storage")), self.assertRaisesRegex(ValueError, "sync"):
+            self.retire()
+        self.assertFalse(self.snapshot.exists())
+        with patch.object(w.measure.os, "fsync") as sync:
+            self.assertFalse(self.retire(self.fail))
+            sync.assert_called_once()
+
+    def test_interrupt(self):
+        def interrupt(*args):
+            raise KeyboardInterrupt
+        with self.assertRaises(KeyboardInterrupt):
+            self.retire(interrupt)
+        self.assertTrue(self.snapshot.exists())
+        with patch.object(w.measure.os, "fsync", interrupt), self.assertRaises(KeyboardInterrupt):
+            self.retire()
+        self.assertFalse(self.retire(self.fail))
+
+    def test_wrong_snapshot(self):
+        with patch.dict(w.measure.os.environ, IMPOSSIBLE_METRICS=self.other.stem), self.assertRaises(ValueError):
+            self.retire(self.fail)
+        self.snapshot.chmod(0o644)
+        with self.assertRaises(ValueError):
+            self.retire(self.fail)
+        self.snapshot.chmod(0o600)
+        self.snapshot.write_bytes(b"damaged")
+        with self.assertRaises(ValueError):
+            self.retire(self.fail)
+        self.assertTrue(self.snapshot.exists())
+
+
+class PublicLayout(unittest.TestCase):
+    def test_missing_desktop_in_both_trees(self):
+        import rebuild
+        import shutil
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for sub in ("tools", "pack"):
+                shutil.copytree(ROOT / sub, root / sub)
+            home = root / "families/argon"
+            staged = root / "build/rebuild/argon"
+            web = next((ROOT / "families/argon/fonts/woff2").glob("*.woff2"))
+            for target in (home, staged):
+                (target / "fonts").mkdir(parents=True)
+                shutil.copyfile(web, target / "fonts" / web.name)
+            with self.assertRaisesRegex(ValueError, "style inventory"):
+                rebuild.compare_family(home, staged, "argon")
+
+    def test_same_mutation_in_both_trees(self):
+        import rebuild
+        import shutil
+        for slug in ("argon", "carbon"):
+            family = w.catalogue(ROOT)[slug]
+            with tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                home = root / "families" / slug
+                staged = root / "build/rebuild" / slug
+                shutil.copytree(ROOT / "families" / slug / "fonts", home / "fonts")
+                shutil.copytree(ROOT / "tools", root / "tools")
+                shutil.copytree(ROOT / "pack", root / "pack")
+                shutil.copytree(home, staged)
+                rebuild.compare_family(home, staged, slug)
+                style = next(iter(family["measured_from"]))
+                for kind in ("woff2", "ttf"):
+                    path = home / "fonts" / kind / (style + "." + kind)
+                    with TTFont(path) as font:
+                        key = font.getBestCmap()[65]
+                        advance, left = font["hmtx"][key]
+                        font["hmtx"][key] = advance + 1, left
+                        font.save(path)
+                    shutil.copyfile(path, staged / path.relative_to(home))
+                    message = "desktop and web" if kind == "woff2" else "public layout changed"
+                    with self.subTest(slug=slug, kind=kind), self.assertRaisesRegex(ValueError, message):
+                        rebuild.compare_family(home, staged, slug)
+
+
+class Claims(unittest.TestCase):
+    def test_public_ledger(self):
+        ledger = (ROOT / "docs/widths.md").read_text()
+        families = w.catalogue(ROOT)
+        index = (ROOT / "site/index.html").read_text()
+        conf = (ROOT / "substitution/45-impossible-os-fonts.conf").read_text()
+        registry = (ROOT / "substitution/impossible-os-font-substitutes.reg").read_text()
+        import html
+        for name, text in (("conf", conf), ("reg", registry)):
+            self.assertEqual(html.unescape(index.split(f'<pre id="{name}">')[1].split("</pre>")[0]), text)
+        self.assertEqual(registry, (ROOT / "system/impossible-os-font-substitutes.reg").read_text())
+        count = 0
+        import rebuild
+        inventory = w.measure.inventory()
+        self.assertEqual(rebuild.WIDTH_FAMILIES, inventory.keys())
+        for slug, family in families.items():
+            if slug not in inventory:
+                self.assertEqual(family["width_claim"], "none")
+                continue
+            with self.subTest(slug=slug):
+                home = ROOT / "families" / slug
+                w.check_public(home / "fonts", family)
+                section = ledger.split(f"## {family['name']} {family['version']} ({family['width_claim']})\n")
+                self.assertEqual(len(section), 2)
+                body = section[1].split("\n## ")[0]
+                self.assertIn(family["layout_sha256"], body)
+                lines = [line.strip("| ").split(" | ") for line in body.splitlines() if line.startswith("| ")]
+                self.assertEqual([l[0] for l in lines[2:]], list(inventory[slug]))
+                direct = []
+                for style, source, equal, different, maximum, line in lines[2:]:
+                    ref = inventory[slug][style]
+                    if not ref:
+                        self.assertEqual((source, equal, different, maximum, line), ("unpaired",) + ("null",)*4)
+                        continue
+                    self.assertRegex(line, r"^[=!]{9}$")
+                    self.assertEqual(source, "borrowed" if ref.get("borrowed_from") else "direct")
+                    if source == "direct":
+                        direct.append((int(equal), int(different), maximum, line))
+                exact = all(row[1] == 0 for row in direct)
+                count += exact
+                self.assertEqual(family["width_claim"], "exact" if exact else "partial")
+                text = w.summary(slug, direct)
+                self.assertEqual(family["widths"], text)
+                self.assertIn(text, (home / "docs/README.md").read_text())
+                self.assertIn(text, conf)
+                card = index.split(f'id="{slug}"')[1].split("</article>")[0]
+                badge = '<span class="b ok">Width match</span>' if exact else '<span class="b pt">Partial</span>'
+                self.assertIn(badge + " " + text, card)
+                name = family["name"] if slug != "tungsten-dings" else "Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3"
+                self.assertIn(f">{name}</td><td>{badge}</td>", index)
+        for text in (index, registry, ledger, (ROOT / "README.md").read_text()):
+            self.assertIn(f"{count} families match every shared advance across directly compared styles", text)
+
+    def test_visible_claims(self):
+        import html
+        import re
+        stale = re.compile(
+            r"spaced to (?:Georgia|Verdana|Tahoma|Trebuchet MS).s (?:exact )?widths|set to Lucida Console.s cell width|"
+            r"20 (?:families |keep the )|(?:keep|keeps|preserve|preserves) (?:their |its |the )?"
+            r"(?:line (?:and page )?breaks|document layout)|(?:break|breaks) in the same places|"
+            r"every character is exactly as wide as in Times New Roman|same widths as (?:Courier New|Calibri|Segoe UI)|"
+            r"same widths and line spacing as (?:Georgia|Times New Roman|Courier New|Calibri)|"
+            r"width matches \(the same line breaks\)|all 445 shared characters|"
+            r"every character it shares with Georgia takes Georgia.s exact width", re.I)
+        paths = [ROOT / path for path in (
+            "README.md", "site/index.html", "system/impossible-os-font-substitutes.reg",
+            "substitution/45-impossible-os-fonts.conf", "substitution/impossible-os-font-substitutes.reg")]
+        for slug in w.measure.REFERENCE_FAMILIES:
+            home = ROOT / "families" / slug
+            paths.extend([home / "docs/README.md", home / "specimen/index.html", ROOT / "site" / slug / "index.html"])
+            for pattern in ("source/**/*spec*.py", "source/**/*.html", "source/gen.py",
+                            "config/*.conf", "substitution/*.conf"):
+                paths.extend(home.glob(pattern))
+
+        def check(text):
+            self.assertIsNone(stale.search(" ".join(html.unescape(text).split())))
+
+        for path in paths:
+            with self.subTest(path=path.relative_to(ROOT)):
+                check(path.read_text())
+        for path in ("README.md", "families/argon/docs/README.md", "families/argon/source/specimen.html",
+                     "families/argon/specimen/index.html", "site/argon/index.html", "site/index.html",
+                     "substitution/45-impossible-os-fonts.conf", "substitution/impossible-os-font-substitutes.reg"):
+            text = (ROOT / path).read_text()
+            with self.subTest(path=path), self.assertRaises(AssertionError):
+                check(text + "\nDocuments keep their line breaks.")
+
+
+class RetirementCommand(unittest.TestCase):
+    def test_batch_lock_and_failure(self):
+        import rebuild
+        from types import SimpleNamespace
+        import fcntl
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            recipes = rebuild.Recipes()
+            recipes["demo"] = [["python3", "-I", "build.py"]]
+            recipes.after["demo"] = []
+            events = []
+
+            def retire_after(build, audit):
+                with (root / "build/rebuild.lock").open("a") as lock, self.assertRaises(BlockingIOError):
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                build()
+                audit({})
+                events.append("retired")
+
+            reader = SimpleNamespace(REFERENCE_FAMILIES={"demo": "open"}, EXCLUDED=set(), RetirementError=w.measure.RetirementError,
+                                     retire_after=retire_after)
+            module = {"measure": reader, "audit": lambda *args: events.append("audit")}
+            with patch.object(rebuild, "catalogue", return_value=(recipes, {"demo": []})), \
+                    patch.object(rebuild.runpy, "run_path", return_value=module), \
+                    patch.object(rebuild, "rebuild") as build:
+                build.side_effect = ValueError("failed")
+                with self.assertRaises(ValueError):
+                    rebuild.run(root, ["--all", "--retire"])
+                self.assertEqual(events, [])
+                build.side_effect = lambda *args: events.append("build")
+                rebuild.run(root, ["--all"])
+                self.assertEqual(events, ["build"])
+                rebuild.run(root, ["--all", "--retire"])
+                self.assertEqual(events, ["build", "build", "audit", "retired"])
+                reader.retire_after = unittest.mock.Mock(side_effect=w.measure.RetirementError("sync uncertain"))
+                with self.assertRaisesRegex(ValueError, "sync uncertain"):
+                    rebuild.run(root, ["--all", "--retire"])

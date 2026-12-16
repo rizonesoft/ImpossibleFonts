@@ -1,11 +1,10 @@
 # Francium 1.001
 
+[Measured widths](../../../docs/widths.md). 583 to 588 shared characters match in width per style across 8 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
+
 Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).
 
-Francium is the Impossible OS American gothic: a sturdy sans for headings, reports, signs and forms. It stands
-in for the **Franklin Gothic** styles that come with Microsoft Office on systems where they are not installed:
-each Francium style takes the widths of the Franklin Gothic style of the same name, and lines are spaced like
-Franklin Gothic's, so a document set in Franklin Gothic keeps its line and page breaks.
+Francium is an American gothic for headings, reports, signs and forms. Eight static styles correspond to **Franklin Gothic** styles.
 
 - Version: 1.001 (16 December 2026).
 - Base: **Libre Franklin** 3.000 by Pablo Impallari, Rodrigo Fuenzalida and Nhung Nguyen (Impallari Type,

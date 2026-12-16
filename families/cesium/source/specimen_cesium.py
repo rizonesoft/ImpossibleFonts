@@ -15,7 +15,7 @@ CES = dict(
          ('Cesium','f/Cesium-Bold.woff2','700','normal'),('Cesium','f/Cesium-BoldItalic.woff2','700','italic'),
          (BASE,'f/texgyreadventor-regular.otf','400','normal'),(BASE,'f/texgyreadventor-italic.otf','400','italic'),
          (BASE,'f/texgyreadventor-bold.otf','700','normal'),(BASE,'f/texgyreadventor-bolditalic.otf','700','italic')],
-  lede='The Impossible OS stand-in for Century Gothic: round, geometric and wide open. Same letters as TeX Gyre Adventor, but spaced to Century Gothic’s widths and line height, with a new Cyrillic alphabet drawn in its style, modern Greek accents, Venda letters, box drawing, and fraction and figure features Adventor never had.',
+  lede='The Impossible OS stand-in for Century Gothic: round, geometric and wide open. Same letters as TeX Gyre Adventor, with 644 to 650 of 652 shared advances matching Century Gothic per style, with a new Cyrillic alphabet drawn in its style, modern Greek accents, Venda letters, box drawing, and fraction and figure features Adventor never had.',
   figs=[('98.8 to 99.7 %','of the characters it shares with Century Gothic at the same width'),('+240','characters in every style, 94 of them Cyrillic'),('6','new OpenType features; ligatures made optional')],
   sameh='Same letters, Century Gothic’s spacing',
   samep='TeX Gyre Adventor is drawn in colour and Cesium on top of it in ink. The outlines are the same; only the space around them changed, and lines sit much further apart, as Century Gothic’s do. Adventor’s default ligatures are optional in Cesium, as Century Gothic has none.',

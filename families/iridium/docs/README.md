@@ -1,11 +1,10 @@
 # Iridium 1.001
 
+[Measured widths](../../../docs/widths.md). 513 of 513 shared characters match in width across 1 directly compared style. All line fields match. Shaping and fallback can change line breaks.
+
 Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).
 
-Iridium is the Impossible OS poster face: a heavy, tightly spaced condensed sans for headlines, posters,
-memes and banners. It stands in for **Impact** on systems where Impact is not installed: every character
-Iridium shares with Impact takes exactly Impact's width, and lines are spaced like Impact's, so a headline
-set in Impact keeps its line breaks.
+Iridium is a heavy condensed face for headlines, posters and banners that ask for **Impact**.
 
 - Version: 1.001 (16 December 2026).
 - Base: **Anton** 2.116 by Vernon Adams and the Anton Project Authors (Google Fonts). The unmodified file is in

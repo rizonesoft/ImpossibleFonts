@@ -1,9 +1,8 @@
 # Cesium 2.001
 
-Cesium is the Impossible OS geometric sans for documents and web pages that ask for **Century Gothic**. Every
-character Cesium shares with Century Gothic takes Century Gothic's width (apart from a few Greek letters and rare
-characters listed below), and lines are spaced like Century Gothic's, so a document laid out in Century Gothic keeps
-its line and page breaks.
+[Measured widths](../../../docs/widths.md). 644 to 650 of 652 shared characters match in width across 4 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
+
+Cesium is a geometric sans for documents and web pages that ask for **Century Gothic**. It keeps some Adventor advances to avoid collisions.
 
 - Version: 2.001 (16 December 2026). Version 1.000 was built on URW Gothic under the AGPL; 2.000 is rebuilt on
   **TeX Gyre Adventor** so its licence matches the other TeX Gyre families in the collection (Platinum, Boron, Cerium).
@@ -54,7 +53,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
 
 ## What was improved
 
-1. **Century Gothic's widths and line spacing** (see Metric compatibility). Of the 473 characters TeX Gyre Adventor
+1. **Spacing adjustments** (see Metric compatibility). Of the 473 characters TeX Gyre Adventor
    shares with Century Gothic, only 342 to 346 per style had Century Gothic's width, and 109 to 119 differed by more
    than 2 % of an em; Adventor's lines were also much closer together (0.93 em against Century Gothic's 1.23 em). Now
    644 to 650 of the 652 shared characters match in each style, Cyrillic included.
@@ -118,7 +117,7 @@ The private comparison checks shared advances and vertical spacing. The referenc
   - The space and no-break space keep Century Gothic's widths, which differ from each other in Regular and Italic.
 - **Kerning:** Century Gothic has no kerning. Cesium keeps Adventor's kerning, so apps that kern (browsers,
   LibreOffice, Word with kerning on) set pairs like AV or To slightly tighter than Century Gothic. This can move a
-  line break in rare cases; apps that do not kern give exactly Century Gothic's line lengths.
+  line break. Some advances differ even when kerning is off.
 - The build uses private layout measurements only. All drawings come from open sources.
 
 ## Coverage

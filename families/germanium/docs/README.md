@@ -1,9 +1,8 @@
 # Germanium 1.101
 
-Germanium is the Impossible OS serif for reading on screen: articles, web pages, long emails and
-e-books. It stands in for **Georgia** on systems where Georgia is not installed: every character
-Germanium shares with Georgia takes exactly Georgia's width, and lines are spaced like Georgia's, so text
-laid out in Georgia keeps its line breaks and its page length.
+[Measured widths](../../../docs/widths.md). 445 of 453 shared characters match in width across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
+
+Germanium is a serif for articles, web pages, email and e-books that ask for **Georgia**. It builds on Gelasio.
 
 - Version: 1.101 (16 December 2026). See Version history at the end.
 - Base: **Gelasio** 1.008 (variable, weight 400 to 700) by Eben Sorkin / Sorkin Type, from the official
@@ -62,13 +61,8 @@ ordinals, so those were kept as they are.
 
 The private comparison checks shared advances and vertical spacing. The reference fonts and their measurements remain on the licensed host.
 
-- **Advance widths.** All 445 characters Germanium shares with Georgia now have Georgia's exact width in
-  each of the four styles. Gelasio differed in 14 characters in Regular, 18 in Bold, 23 in Italic and 27
-  in Bold Italic: for example Ŋ, Ŀ, Σ, µ, ŉ, Ĳ, ĳ, ¸ (spacing cedilla), ˛ (spacing ogonek), ∕ (division
-  slash), ℅ and ∆, plus in the italics Ó, Ö, Ø, Ǿ, ₧ and the fractions ½ ¼ ¾ ⅛ ⅜ ⅝ ⅞. These now take
-  Georgia's widths. Ordinary text in Latin letters, figures and punctuation was already the same width.
-- **Weights 500 and 600.** Georgia has only Regular and Bold. The variable font matches Georgia at 400 and
-  700; in between, widths move smoothly between the two, and the Medium and SemiBold statics follow them.
+- **Advances.** Each of the four directly compared styles has eight differences among 453 shared characters.
+- **Intermediate weights.** Medium and SemiBold interpolate between the endpoints. Georgia has no direct counterpart for these styles.
 - **Combining accents** (U+0300 and similar) stay zero-width. Georgia gives them a width, but every modern
   text engine zeroes the width of a mark, and a wide mark would break accent placement.
 - **Line spacing.** The upright and italic variable fonts use their respective default measurements. Derived weights share the same line grid.
@@ -80,10 +74,7 @@ The private comparison checks shared advances and vertical spacing. The referenc
   kerned letter that moved (Ŀ, 8 pairs) was adjusted so the pairs keep their spacing.
 - Only advance widths and line-spacing values were read from Georgia. No outline, kerning or other data
   was copied, and no Microsoft file is part of Germanium or its source.
-- Checked by script at weights 400, 500, 600 and 700, upright and italic: widths match Georgia at 400 and
-  700, every outline apart from ℅ is identical or moved sideways only, mark placement by anchor is
-  unchanged (about 2,250 base and mark pairs per style), and the kerned pairs keep their spacing. The
-  eight static fonts were checked against Georgia's widths too.
+- The original checks covered outlines, mark placement and kerning. The current width comparison includes combining accents.
 - The 1.000 check against Gelasio (0 width changes, 0 outline changes, 0 shaping differences in 458 test
   lines) still describes 1.000; from 1.100 Germanium differs from Gelasio exactly where Gelasio differed
   from Georgia.

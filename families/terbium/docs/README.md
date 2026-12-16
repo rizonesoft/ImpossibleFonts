@@ -1,10 +1,10 @@
 # Terbium 1.001
 
+[Measured widths](../../../docs/widths.md). 603 of 603 shared characters match in width across 4 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
+
 Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).
 
-Terbium is the Impossible OS humanist sans for interfaces, web pages and documents that ask for **Trebuchet MS**.
-It is a modified version of **Fira Sans** (Mozilla's typeface by Erik Spiekermann and Carrois), set to Trebuchet MS's
-character widths and line spacing in its four main styles so text reflows the same way.
+Terbium is a humanist sans for interfaces and documents that ask for **Trebuchet MS**. It builds on Fira Sans.
 
 - Styles: 18, Thin to Black, each with an italic. Regular, Italic, Bold and Bold Italic are linked as one family
   "Terbium" so the B and I buttons work; the other weights are grouped under the same typographic family name.
@@ -48,7 +48,7 @@ data was taken, and no Trebuchet MS file or number read from it is part of this 
 
 | Area | Fira Sans | Terbium |
 |---|---|---|
-| Widths and line spacing | Its own | Trebuchet MS's, so pages and dialogs made for Trebuchet MS keep their line breaks |
+| Widths and line spacing | Its own | Four measured styles match advances. Windows limits differ. |
 | Trebuchet MS characters | 23 missing | Added: ˉ ‐ ‗ ‛ ′ ″ ‼ ‾ ₣ ₤ ₧ ₸ ₼ ℅ ﬀ ﬃ ﬄ ﬆ □ ▪ ▫ ● ◦ |
 | Keyboard keys | Some missing | ⎋ ⌘ ⌥ ↵ ⇤ ⇥ added, to match the rest of the collection |
 | Currency and shapes | No bitcoin sign | ₿ added, and ■ ○ to complete the shape set |
@@ -105,7 +105,7 @@ and the shapes above.
 fontconfig (`config/45-terbium.conf`):
 
 ```xml
-<!-- Terbium: same widths and line spacing as Trebuchet MS -->
+<!-- See the width ledger for the measured styles. -->
 <alias binding="same"><family>Trebuchet MS</family><accept><family>Terbium</family></accept></alias>
 ```
 

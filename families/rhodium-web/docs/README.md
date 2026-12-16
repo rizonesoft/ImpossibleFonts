@@ -1,5 +1,7 @@
 # Rhodium Web 1.001
 
+[Measured widths](../../../docs/widths.md). 223 of 223 shared slots match in width across 1 directly compared style. All line fields match. Shaping and fallback can change line breaks.
+
 Rhodium Web is the Impossible OS stand-in for Microsoft's **Webdings**, the picture font made for web pages in
 1997. A page or document types an ordinary letter and the font shows a picture in its place (in Webdings, ~ is a
 lightning bolt and a is a check mark). Rhodium Web puts a matching picture in the same slot, so those pages and

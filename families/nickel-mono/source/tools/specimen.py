@@ -101,7 +101,7 @@ F = {
     features=[("ss02", "Plain zero (ss02)"), ("ss01", "Raised * ~ ^ (ss01)"), ("ss03", "Slanted quotes (ss03)")],
     stats=[("413", "characters added"), ("1", "cell per spacing glyph"), ("1,295", "characters per style"), ("16", "styles plus 2 variable fonts")],
     improve=[
-        ("Consolas width and line spacing", "The shared spacing characters follow the terminal grid. Check combining accents separately when moving text between editors."),
+        ("Consolas spacing comparison", "The shared spacing characters follow the terminal grid. Check combining accents separately when moving text between editors."),
         ("Box drawing on the Consolas cell", "All 128 box characters and 32 blocks redrawn to fill the full line, so frames and bars join between rows."),
         ("Braille and legacy symbols", "All 256 Braille patterns for terminal graphs, plus 118 sextants, fills and diagonals that Inconsolata lacked."),
         ("Powerline and prompts", "All 20 Powerline pieces and the prompt symbols shell themes use, at every weight."),
@@ -116,7 +116,7 @@ F = {
     search=("A type specimen for Cobalt Mono, the Impossible OS monospaced font that replaces Courier New. "
             "Two terminal panes compare it with Cousine, its base, on the same text, with controls for size, "
             "style and features, then a glyph map, styles, sizes and install notes. Font specimen, type tester."),
-    lede="The Impossible OS monospaced font. Same widths as Courier New, now with complete box drawing, "
+    lede="The Impossible OS monospaced font. It shares 2,054 of 2,256 advances with Courier New and adds complete box drawing, "
          "blocks, Braille, Powerline and prompt symbols.",
     newfiles=[("CobaltMono-Regular", 400, "normal"), ("CobaltMono-Italic", 400, "italic"),
               ("CobaltMono-Bold", 700, "normal"), ("CobaltMono-BoldItalic", 700, "italic")],

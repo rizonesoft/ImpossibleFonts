@@ -1,10 +1,10 @@
 # Thallium 1.001
 
+[Measured widths](../../../docs/widths.md). 2978 to 2980 of 2989 shared characters match in width across 2 directly compared styles. Some line fields differ. Only Regular and Bold have counterparts. Shaping and fallback can change line breaks.
+
 Corrected the embedded names and version at source. Preserved licence and copyright records while removing reserved names from descriptive and vendor fields. See [the reproducible build](../source/README.md).
 
-Thallium is the Impossible OS condensed sans for documents, dialogs and web pages that ask for **Tahoma**. It is a
-modified version of **DejaVu Sans Condensed 2.37**, spaced to Tahoma's character widths and line spacing, so text set
-in Tahoma breaks its lines in the same places and dialogs keep their size.
+Thallium is a condensed sans for dialogs and web pages that ask for **Tahoma**. It builds on DejaVu Sans Condensed.
 
 - Styles: Regular, Bold, Oblique and Bold Oblique, linked as one family "Thallium" so the B and I buttons work.
   Tahoma itself has only Regular and Bold; Windows makes a slanted copy when italic is asked for. Thallium has real
@@ -42,7 +42,7 @@ source.
 
 | | Result (checked by script, `checks/metric-check.txt`) |
 |---|---|
-| Advance widths | Every character Thallium shares with Tahoma has Tahoma's width: 2,978 characters in Regular and 2,980 in Bold. The obliques take Regular's and Bold's widths (Tahoma has no italic files), 2,567 characters each. |
+| Advance widths | Regular and Bold have direct comparisons. The obliques have no direct counterpart. |
 | Kept different on purpose | Combining accents stay zero-width so they sit on the letter before them, and 7 invisible format characters (line and paragraph separators U+2028 and U+2029, U+2061 to U+2064, the object replacement U+FFFC) stay zero-width as in every modern font; Tahoma gives them a width. One Arabic mark (U+065A) likewise. |
 | Line spacing | Tahoma's hhea and typo values, and Tahoma's Windows line height, in all four styles (USE_TYPO_METRICS off), so the line height is Tahoma's everywhere. DejaVu's descenders reach lower than Tahoma's, and Windows (GDI) apps cut off anything below the Windows descent, so the bottoms of g, j, p, q and y would have been clipped. The Windows ascent and descent were therefore moved down together, keeping their total: every Latin-1 and Latin Extended-A character now fits, and the line height is unchanged. Text sits a hair lower in its line than Tahoma's does in GDI apps. |
 | How | Only the space around each glyph changed. Each outline moved sideways, the change shared between its two side bearings; accented letters follow their base letter; anchors and composites moved with them. Kerning was adjusted so every kerned pair keeps its ink-to-ink spacing (all 1,217 pairs in Regular, 721 in Bold, 473 and 788 in the obliques, exact). DejaVu's hand hinting is kept. |
@@ -52,7 +52,7 @@ source.
 
 | Area | DejaVu Sans Condensed | Thallium |
 |---|---|---|
-| Widths and line spacing | Its own | Tahoma's, so documents and dialogs made for Tahoma keep their layout |
+| Widths and line spacing | Its own | Most advances match Tahoma. The Windows limits differ. |
 | Fractions (`frac`) | None | Type 1/2 or 21/32 and get a real fraction |
 | Superscript and subscript (`sups`, `subs`, `sinf`, `numr`, `dnom`, `ordn`) | None | Digits, signs and letters for x², H₂O, 1st, nº |
 | Slashed zero (`zero`) | None | 0 with a slash, for codes and serial numbers |
@@ -115,7 +115,7 @@ Kept from DejaVu: `kern`, `mark`, `mkmk`, `ccmp`, `liga`, `dlig`, `hlig`, `locl`
 fontconfig (`config/45-thallium.conf`):
 
 ```xml
-<!-- Thallium: same widths and line spacing as Tahoma -->
+<!-- See the width ledger for the measured styles. -->
 <alias binding="same"><family>Tahoma</family><accept><family>Thallium</family></accept></alias>
 ```
 

@@ -16,7 +16,7 @@ CU = dict(
   search='A type specimen for Copper, the Impossible OS stand-in for Comic Sans MS built on Comic Neue. Compare Comic Neue and Copper side by side, see the new fractions, tabular figures and symbols, the six styles, a size waterfall and every character with the new ones marked. Looks like a periodic-table tile on a foundry specimen sheet.',
   pal=dict(bg='light-dark(#fff8f3,#150c08)', ink='light-dark(#24130b,#f8e9df)', soft='light-dark(#f8e6da,#24140c)', acc='light-dark(#a2491b,#f09a62)', tile='#2a140a', glow='#f09a62', glow2='#b8562a'),
   faces=faces,
-  lede='The Impossible OS stand-in for Comic Sans MS: friendly, hand-lettered and easy to read. Comic Neue’s letters, set on Comic Sans MS’s widths and line height, with complete Latin, Venda, real fractions, tabular figures and 57 new symbols drawn in the same pen.',
+  lede='The Impossible OS stand-in for Comic Sans MS: friendly, hand-lettered and easy to read. Comic Neue’s letters, with 421 to 427 of 433 shared advances matching Comic Sans MS in four direct styles, with complete Latin, Venda, real fractions, tabular figures and 57 new symbols drawn in the same pen.',
   figs=[('97.7 %','of Comic Sans MS’s characters at the same width (Regular)'),('+158','characters in every upright style'),('6','styles, from Light to Bold Italic')],
   sameh='Same letters, Comic Sans MS’s spacing',
   samep='Comic Neue is drawn in colour and Copper on top of it in ink. Copper is Comic Neue scaled up 12 % to Comic Sans MS’s size and spaced to its widths; the letter shapes are untouched. Line spacing is Comic Sans MS’s too.',

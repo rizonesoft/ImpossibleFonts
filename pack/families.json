@@ -3,6 +3,8 @@
   "families": [
     {
       "slug": "argon",
+      "width_claim": "exact",
+      "layout_sha256": "e2bfb6dd72e0b31f91708199824f23b9ebbcf2e982b8b05d6a73e42f103610a9",
       "build": [["python3", "-I", "/recipe.py", "argon"]],
       "measured_from": {
         "Argon-Bold": {"file": "arialbd.ttf"},
@@ -21,7 +23,7 @@
       "role": "document",
       "replaces": "Arial, Helvetica",
       "base": "Arimo",
-      "widths": "Width match",
+      "widths": "2571 of 2571 shared characters match in width across 4 directly compared styles. All line fields match.",
       "version": "1.101",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -30,6 +32,8 @@
     },
     {
       "slug": "titanium",
+      "width_claim": "partial",
+      "layout_sha256": "80fdd7d6e48bce91811e295078eaf48b4daf20ef0327a8972c5668762908cb9e",
       "measured_from": {
         "Titanium-Bold": {"file": "timesbd.ttf"},
         "Titanium-BoldItalic": {"file": "timesbi.ttf"},
@@ -48,7 +52,7 @@
       "role": "document",
       "replaces": "Times New Roman, Times",
       "base": "Tinos",
-      "widths": "Width match",
+      "widths": "2360 to 2366 of 2788 shared characters match in width across 4 directly compared styles. All line fields match.",
       "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -57,6 +61,8 @@
     },
     {
       "slug": "cobalt-mono",
+      "width_claim": "partial",
+      "layout_sha256": "c1d24d8bbce509a65c579928c48500e5868bede24ba1ee0fb25efda834e05718",
       "measured_from": {
         "CobaltMono-Bold": {"file": "courbd.ttf"},
         "CobaltMono-BoldItalic": {"file": "courbi.ttf"},
@@ -75,7 +81,7 @@
       "role": "document",
       "replaces": "Courier New, Courier",
       "base": "Cousine",
-      "widths": "Width match",
+      "widths": "2054 of 2256 shared characters match in width across 4 directly compared styles. Some line fields differ.",
       "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -84,6 +90,7 @@
     },
     {
       "slug": "tellurium-mono",
+      "width_claim": "none",
       "build": [
         ["python3", "-I", "source/tools/build_tellurium.py", "base", "fonts", "build/report.json"],
         ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/TelluriumMono-Bold.ttf", "-o", "fonts/woff2/TelluriumMono-Bold.woff2"],
@@ -113,6 +120,8 @@
     },
     {
       "slug": "carbon",
+      "width_claim": "partial",
+      "layout_sha256": "9a2aaa1b3bed35c554b23113dcfc087f91c177de251066b13c9558b4f9a93543",
       "measured_from": {
         "Carbon-Bold": {"file": "calibrib.ttf"},
         "Carbon-BoldItalic": {"file": "calibriz.ttf"},
@@ -139,7 +148,7 @@
       "role": "document",
       "replaces": "Calibri",
       "base": "Carlito",
-      "widths": "Width match",
+      "widths": "2112 to 2114 of 2120 shared characters match in width across 4 directly compared styles. Some line fields differ.",
       "version": "1.000",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -148,6 +157,8 @@
     },
     {
       "slug": "calcium",
+      "width_claim": "exact",
+      "layout_sha256": "1ccf4911636940a1220321ceb99d1308f8df181e70fd0c1856f89ea5cc2857d9",
       "build": [["python3", "-I", "/recipe.py", "calcium"]],
       "measured_from": {
         "Calcium-Bold": {"file": "cambriab.ttf"},
@@ -160,7 +171,7 @@
       "role": "document",
       "replaces": "Cambria",
       "base": "Caladea",
-      "widths": "Width match",
+      "widths": "601 to 611 shared characters match in width per style across 4 directly compared styles. All line fields match.",
       "version": "1.100",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -169,6 +180,8 @@
     },
     {
       "slug": "germanium",
+      "width_claim": "partial",
+      "layout_sha256": "5151831b77dcb2d129e6e820fea21b79890ac843b0590a485717b3a93d5eafa6",
       "build": [["python3", "-I", "/recipe.py", "germanium"]],
       "measured_from": {
         "Germanium-Bold": {"file": "georgiab.ttf"},
@@ -187,7 +200,7 @@
       "role": "document",
       "replaces": "Georgia",
       "base": "Gelasio",
-      "widths": "Width match",
+      "widths": "445 of 453 shared characters match in width across 4 directly compared styles. All line fields match.",
       "version": "1.101",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -196,6 +209,8 @@
     },
     {
       "slug": "vanadium",
+      "width_claim": "partial",
+      "layout_sha256": "e36b4962713fcf7bf0eec3d32853e3dda8980d3d76d78b78ee9ad2e622eb98b0",
       "build": [["python3", "-I", "/recipe.py", "vanadium"]],
       "measured_from": {
         "Vanadium-Bold": {"file": "verdanab.ttf"},
@@ -213,7 +228,7 @@
       "role": "document",
       "replaces": "Verdana",
       "base": "DejaVu Sans",
-      "widths": "Verdana: width and line-spacing match (4 styles). Tahoma now goes to Thallium",
+      "widths": "886 of 893 shared characters match in width across 4 directly compared styles. All line fields match. ExtraLight borrows Regular.",
       "version": "1.101",
       "licence": "Bitstream-Vera",
       "licence_files": [
@@ -222,6 +237,8 @@
     },
     {
       "slug": "selenium-ui",
+      "width_claim": "partial",
+      "layout_sha256": "49e375da8cc9b0f95413286f65dbb4d77cd2cf50b90064776edab9f942da49e6",
       "build": [["python3", "-I", "/recipe.py", "selenium-ui"]],
       "measured_from": {
         "SeleniumUI-Bold": {"file": "segoeuib.ttf"},
@@ -242,7 +259,7 @@
       "role": "ui",
       "replaces": "Segoe UI",
       "base": "Selawik",
-      "widths": "Width match",
+      "widths": "394 to 398 shared characters match in width per style across 10 directly compared styles. All line fields match.",
       "version": "1.101",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -251,6 +268,7 @@
     },
     {
       "slug": "indium",
+      "width_claim": "none",
       "build": [["python3", "-I", "/recipe.py", "indium"]],
       "protected": false,
       "name": "Indium",
@@ -266,6 +284,8 @@
     },
     {
       "slug": "nickel-mono",
+      "width_claim": "partial",
+      "layout_sha256": "af9b9e5be7afde8ca2499838e5132808d69e97da46471d6f64226bf3a12a1f28",
       "build": [["python3", "-I", "/recipe.py", "nickel-mono"]],
       "measured_from": {
         "NickelMono-Black": null,
@@ -292,7 +312,7 @@
       "role": "document",
       "replaces": "Consolas",
       "base": "Inconsolata",
-      "widths": "Spacing characters match. The 25 combining marks differ.",
+      "widths": "709 to 797 shared characters match in width per style across 4 directly compared styles. All line fields match.",
       "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -301,6 +321,8 @@
     },
     {
       "slug": "argon-narrow",
+      "width_claim": "exact",
+      "layout_sha256": "823d8f18680393e09bb577d02d5eacc924aeadedd395b27cd3e927c5ed06075e",
       "build": [["python3", "-I", "/recipe.py", "argon-narrow"]],
       "measured_from": {
         "ArgonNarrow-Bold": {"file": "ARIALNB.TTF"},
@@ -313,7 +335,7 @@
       "role": "document",
       "replaces": "Arial Narrow",
       "base": "Liberation Sans Narrow",
-      "widths": "Width match",
+      "widths": "656 of 656 shared characters match in width across 4 directly compared styles. All line fields match.",
       "version": "1.001",
       "licence": "GPL-2.0-with-font-exception",
       "licence_files": [
@@ -324,6 +346,8 @@
     },
     {
       "slug": "platinum",
+      "width_claim": "exact",
+      "layout_sha256": "7f177d3be0bede3e47c6b6c56a1c3ceb449b62cc945f33a0592eb8f5e9a92898",
       "build": [["python3", "-I", "/recipe.py", "platinum"]],
       "measured_from": {
         "Platinum-Bold": {"file": "palab.ttf"},
@@ -336,7 +360,7 @@
       "role": "document",
       "replaces": "Palatino Linotype, Palatino, Book Antiqua",
       "base": "TeX Gyre Pagella",
-      "widths": "Width match",
+      "widths": "663 of 663 shared characters match in width across 4 directly compared styles. All line fields match.",
       "version": "1.001",
       "licence": "LPPL-1.3c",
       "licence_files": [
@@ -347,6 +371,8 @@
     },
     {
       "slug": "gold",
+      "width_claim": "partial",
+      "layout_sha256": "299603e50487b76d812cdab67743062f9b75ff24792ada4f8ded5132bed70530",
       "build": [["python3", "-I", "/recipe.py", "gold"]],
       "measured_from": {
         "Gold-Bold": {"file": "GARABD.TTF"},
@@ -367,7 +393,7 @@
       "role": "document",
       "replaces": "Garamond",
       "base": "EB Garamond",
-      "widths": "Line spacing only; EB Garamond widths (text set in Garamond rewraps)",
+      "widths": "0 to 6 of 576 shared characters match in width across 3 directly compared styles. Some line fields differ.",
       "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -376,6 +402,8 @@
     },
     {
       "slug": "cesium",
+      "width_claim": "partial",
+      "layout_sha256": "40c977a030f359310d31e21fefe56ee2b0b1938766cd0fd42d18b1fc93eee42f",
       "build": [["python3", "-I", "/recipe.py", "cesium"]],
       "measured_from": {
         "Cesium-Bold": {"file": "GOTHICB.TTF"},
@@ -388,7 +416,7 @@
       "role": "document",
       "replaces": "Century Gothic",
       "base": "TeX Gyre Adventor",
-      "widths": "Line spacing, and widths for 98.8 to 99.7% of shared characters, Cyrillic included",
+      "widths": "644 to 650 of 652 shared characters match in width across 4 directly compared styles. Some line fields differ.",
       "version": "2.001",
       "licence": "LPPL-1.3c",
       "licence_files": [
@@ -399,6 +427,8 @@
     },
     {
       "slug": "copper",
+      "width_claim": "partial",
+      "layout_sha256": "4d2648da07c1cc633c63f5d96014723ac6869b17f07e6c747f1649756d9303af",
       "build": [["python3", "-I", "/recipe.py", "copper"]],
       "measured_from": {
         "Copper-Bold": {"file": "comicbd.ttf"},
@@ -413,7 +443,7 @@
       "role": "document",
       "replaces": "Comic Sans MS, Comic Sans",
       "base": "Comic Neue",
-      "widths": "Line spacing, and widths for about 97 to 98% of shared characters",
+      "widths": "421 to 427 of 433 shared characters match in width across 4 directly compared styles. All line fields match. Light has no direct counterpart.",
       "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -422,6 +452,8 @@
     },
     {
       "slug": "manganese-math",
+      "width_claim": "partial",
+      "layout_sha256": "f6feb63d3f9da9327ec7ea7c69005f588ac136c934265d94fc6b4be77f930080",
       "build": [["python3", "-I", "/recipe.py", "manganese-math"]],
       "measured_from": {
         "ManganeseMath-Regular": {"file": "cambria.ttc", "face": 1}
@@ -431,7 +463,7 @@
       "role": "math",
       "replaces": "Cambria Math",
       "base": "STIX Two Math",
-      "widths": "Line spacing and 40 of 56 math constants; STIX widths",
+      "widths": "90 of 3569 shared characters match in width across 1 directly compared style. Some line fields differ.",
       "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -440,6 +472,7 @@
     },
     {
       "slug": "iodine",
+      "width_claim": "none",
       "build": [
         ["python3", "-I", "source/build_iodine.py", "source/data/auto_map.json", "fonts/ttf/Iodine-Regular.ttf", "base", "docs/iodine-map.json"],
         ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/Iodine-Regular.ttf", "-o", "fonts/woff2/Iodine-Regular.woff2"]
@@ -458,6 +491,7 @@
     },
     {
       "slug": "neon",
+      "width_claim": "none",
       "build": [
         ["python3", "-I", "source/build_neon.py", "base/Noto-COLRv1.ttf", "base/NotoColorEmoji.ttf", "base/NotoEmoji[wght].ttf", "build", "fonts"],
         ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/Neon-Regular.ttf", "-o", "fonts/woff2/Neon-Regular.woff2"]
@@ -476,6 +510,7 @@
     },
     {
       "slug": "neodymium",
+      "width_claim": "none",
       "build": [
         ["python3", "-I", "source/build_neodymium.py", "otc", "base/NotoSansCJK-Light.ttc", "fonts/otc/Neodymium-Light.ttc"],
         ["python3", "-I", "source/build_neodymium.py", "otc", "base/NotoSansCJK-Regular.ttc", "fonts/otc/Neodymium-Regular.ttc"],
@@ -501,6 +536,8 @@
     },
     {
       "slug": "tungsten-dings",
+      "width_claim": "exact",
+      "layout_sha256": "930671dbf22c4e7e3ad6a1586df07e8ab12ce822a35023688ab95677c14a34fa",
       "build": [["python3", "-I", "/recipe.py", "tungsten-dings"]],
       "measured_from": {
         "TungstenDings-Regular": {"file": "wingding.ttf"},
@@ -512,7 +549,7 @@
       "role": "symbols",
       "replaces": "Wingdings, Wingdings 2, Wingdings 3",
       "base": "Noto Sans Symbols 2 and other Noto fonts",
-      "widths": "Width match",
+      "widths": "208 to 223 shared slots match in width per style across 3 directly compared styles. Some line fields differ.",
       "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -521,6 +558,8 @@
     },
     {
       "slug": "rhodium-web",
+      "width_claim": "exact",
+      "layout_sha256": "34ba99f5e40a5ce9064fbccce7405ad354fe9458a895e3f72057097ed900e37f",
       "build": [["python3", "-I", "/recipe.py", "rhodium-web"]],
       "measured_from": {
         "RhodiumWeb-Regular": {"file": "webdings.ttf"}
@@ -530,7 +569,7 @@
       "role": "symbols",
       "replaces": "Webdings",
       "base": "Noto Sans Symbols 2 and other Noto fonts",
-      "widths": "Width match",
+      "widths": "223 of 223 shared slots match in width across 1 directly compared style. All line fields match.",
       "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -539,6 +578,8 @@
     },
     {
       "slug": "sulfur-symbol",
+      "width_claim": "exact",
+      "layout_sha256": "1e3776329dbcf9b07f0946ac836e6754b04f25cafaf052528b11ebe15869da55",
       "build": [["python3", "-I", "/recipe.py", "sulfur-symbol"]],
       "measured_from": {
         "SulfurSymbol-Regular": {"file": "symbol.ttf"}
@@ -548,7 +589,7 @@
       "role": "symbols",
       "replaces": "Symbol",
       "base": "STIX Two Math",
-      "widths": "Width match",
+      "widths": "188 of 188 shared slots match in width across 1 directly compared style. Some line fields differ. The added Euro has no counterpart.",
       "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -557,6 +598,7 @@
     },
     {
       "slug": "molybdenum",
+      "width_claim": "none",
       "protected": false,
       "build": [
         ["python3", "-I", "source/build_molybdenum.py", "build/raw.ttf", "docs/molybdenum-mapping.csv"],
@@ -576,6 +618,8 @@
     },
     {
       "slug": "thallium",
+      "width_claim": "partial",
+      "layout_sha256": "d55d1361941188f30d3253a38057a6dc438aac1568709320467901b35d96e67e",
       "build": [["python3", "-I", "/recipe.py", "thallium"]],
       "measured_from": {
         "Thallium-Bold": {"file": "tahomabd.ttf"},
@@ -588,7 +632,7 @@
       "role": "document",
       "replaces": "Tahoma",
       "base": "DejaVu Sans Condensed",
-      "widths": "Width match",
+      "widths": "2978 to 2980 of 2989 shared characters match in width across 2 directly compared styles. Some line fields differ. Only Regular and Bold have counterparts.",
       "version": "1.001",
       "licence": "Bitstream-Vera",
       "licence_files": [
@@ -597,6 +641,8 @@
     },
     {
       "slug": "terbium",
+      "width_claim": "exact",
+      "layout_sha256": "55014fea07c45f01b510a7247d8946cad31c3d45d9e2484e23710558285006ff",
       "build": [["python3", "-I", "/recipe.py", "terbium"]],
       "measured_from": {
         "Terbium-Black": null,
@@ -623,7 +669,7 @@
       "role": "document",
       "replaces": "Trebuchet MS",
       "base": "Fira Sans",
-      "widths": "Width match",
+      "widths": "603 of 603 shared characters match in width across 4 directly compared styles. Some line fields differ.",
       "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -632,6 +678,8 @@
     },
     {
       "slug": "lutetium-mono",
+      "width_claim": "partial",
+      "layout_sha256": "5357a8470f2c344c06d2ee19c4265a66800d763163b5d579e0a5af862a27c57c",
       "build": [["python3", "-I", "/recipe.py", "lutetium-mono"]],
       "measured_from": {
         "LutetiumMono-Bold": null,
@@ -644,7 +692,7 @@
       "role": "document",
       "replaces": "Lucida Console",
       "base": "DejaVu Sans Mono",
-      "widths": "Width match",
+      "widths": "643 of 644 shared characters match in width across 1 directly compared style. Some line fields differ.",
       "version": "1.001",
       "licence": "Bitstream-Vera",
       "licence_files": [
@@ -653,6 +701,8 @@
     },
     {
       "slug": "iridium",
+      "width_claim": "exact",
+      "layout_sha256": "56da33db4c3e156e0e6c768dfd85d084bf4cea57effd501bda55040d2e8bfbe8",
       "after": ["argon"],
       "build": [["python3", "-I", "/recipe.py", "iridium"]],
       "measured_from": {
@@ -663,7 +713,7 @@
       "role": "document",
       "replaces": "Impact",
       "base": "Anton",
-      "widths": "Width match",
+      "widths": "513 of 513 shared characters match in width across 1 directly compared style. All line fields match.",
       "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -673,6 +723,8 @@
     },
     {
       "slug": "francium",
+      "width_claim": "exact",
+      "layout_sha256": "529debc1ba21d03f4febcf7b3fe32b7d0bd6bc08499f9b6e77a5f285235e3f7f",
       "after": ["argon"],
       "build": [["python3", "-I", "/recipe.py", "francium"]],
       "measured_from": {
@@ -692,7 +744,7 @@
       "role": "document",
       "replaces": "Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond",
       "base": "Libre Franklin",
-      "widths": "Width match per static style; variable keeps Libre Franklin widths",
+      "widths": "583 to 588 shared characters match in width per style across 8 directly compared styles. All line fields match.",
       "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -702,6 +754,8 @@
     },
     {
       "slug": "barium",
+      "width_claim": "exact",
+      "layout_sha256": "7fe99f156c9ecaaec0ead0c5e8a6ebc059890ef52e23b8e38832cd73490e77f4",
       "after": ["argon"],
       "build": [["python3", "-I", "/recipe.py", "barium"]],
       "measured_from": {
@@ -726,7 +780,7 @@
       "role": "document",
       "replaces": "Bahnschrift",
       "base": "Barlow",
-      "widths": "Width match",
+      "widths": "482 of 482 shared characters match in width across 15 directly compared styles. Some line fields differ.",
       "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -736,6 +790,8 @@
     },
     {
       "slug": "argon-rounded",
+      "width_claim": "partial",
+      "layout_sha256": "55e03d3ef0ac4d34887af41cbf9ad7f3d1bed8896f2090b0cd3607885a63ccdf",
       "after": ["argon"],
       "build": [["python3", "-I", "/recipe.py", "argon-rounded"]],
       "measured_from": {
@@ -749,7 +805,7 @@
       "role": "document",
       "replaces": "Arial Rounded MT Bold",
       "base": "Argon 1.101",
-      "widths": "Bold: width match (240 of 241); other weights keep Argon widths",
+      "widths": "240 of 241 shared characters match in width across 1 directly compared style. All line fields match. Only Bold has a direct counterpart.",
       "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -759,6 +815,8 @@
     },
     {
       "slug": "boron",
+      "width_claim": "partial",
+      "layout_sha256": "80a2d14e8af766173396641755fd00dba497f4720707485fde11baab808166b8",
       "build": [["python3", "-I", "/recipe.py", "boron"]],
       "measured_from": {
         "Boron-Bold": {"file": "BOOKOSB.TTF"},
@@ -771,7 +829,7 @@
       "role": "document",
       "replaces": "Bookman Old Style",
       "base": "TeX Gyre Bonum",
-      "widths": "Width match",
+      "widths": "552 to 555 of 558 shared characters match in width across 4 directly compared styles. Some line fields differ.",
       "version": "1.001",
       "licence": "LPPL-1.3c",
       "licence_files": [
@@ -782,6 +840,8 @@
     },
     {
       "slug": "cerium",
+      "width_claim": "partial",
+      "layout_sha256": "356630b68903a675f4d1f9f9336c2d98fa5a97b53ae5fde06c8ed6af49d0c495",
       "build": [["python3", "-I", "/recipe.py", "cerium"]],
       "measured_from": {
         "Cerium-Bold": {"file": "SCHLBKB.TTF"},
@@ -794,7 +854,7 @@
       "role": "document",
       "replaces": "Century Schoolbook",
       "base": "TeX Gyre Schola",
-      "widths": "Width match",
+      "widths": "542 to 554 of 558 shared characters match in width across 4 directly compared styles. All line fields match.",
       "version": "1.001",
       "licence": "LPPL-1.3c",
       "licence_files": [
@@ -805,6 +865,8 @@
     },
     {
       "slug": "silicon",
+      "width_claim": "partial",
+      "layout_sha256": "48f9cbe12dc1cc9aed1b8c4fa0b8454ff48675b03bff0eb380513127b4a40ff0",
       "build": [["python3", "-I", "/recipe.py", "silicon"]],
       "measured_from": {
         "SiliconBanner-Bold": {"file": "SitkaVF.ttf", "location": "Banner-Bold"},
@@ -851,7 +913,7 @@
       "role": "document",
       "replaces": "Sitka (Small, Text, Subheading, Heading, Display, Banner)",
       "base": "Source Serif 4",
-      "widths": "Line spacing only; Source Serif 4 widths (text rewraps 1 to 15%)",
+      "widths": "14 to 22 of 708 shared characters match in width across 38 directly compared styles. Some line fields differ.",
       "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
@@ -860,6 +922,7 @@
     },
     {
       "slug": "bismuth",
+      "width_claim": "none",
       "build": [["python3", "-I", "/recipe.py", "bismuth"]],
       "protected": true,
       "name": "Bismuth",

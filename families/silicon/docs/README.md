@@ -1,10 +1,8 @@
 # Silicon 1.001
 
-Silicon is the Impossible OS stand-in for **Sitka**, Microsoft's optical-size serif family (Sitka Small, Text, Subheading,
-Heading, Display and Banner): a sturdy, open reading serif for e-books, long documents, reports and screen reading.
-Lines are spaced like Sitka's, so a page laid out in Sitka keeps its number of lines, and each Sitka size has a Silicon
-family drawn for the same optical size. Silicon keeps Source Serif 4's own letter widths, so text set in Sitka rewraps
-(see Metric compatibility).
+[Measured widths](../../../docs/widths.md). 14 to 22 of 708 shared characters match in width across 38 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
+
+Silicon is a serif for long documents and e-books that ask for **Sitka**. The six optical sizes retain Source Serif 4’s advances.
 
 - Version: 1.001 (16 December 2026).
 - Base: **Source Serif 4** 4.004 by Frank Grießhammer for Adobe, the variable fonts with weight (200 to 900) and optical
@@ -50,7 +48,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
 
 ## What was improved
 
-1. **Sitka's line spacing.** Silicon uses verified line measurements for each size, weight and slope. The width of each original character still comes from Source Serif 4.
+1. **Optical sizes.** Silicon uses verified line measurements for each size, weight and slope. The width of each original character still comes from Source Serif 4.
    ![](images/silicon-1-line-spacing.png)
 2. **Static families at Sitka's six optical sizes** (table above), cut from the variable fonts at each size and weight, so
    a document that asks for "Sitka Heading" gets type drawn for headings.
@@ -72,7 +70,7 @@ ordinals, slashed zero, case-sensitive forms, ligatures and two stylistic sets.
 
 The comparison uses the mapped Sitka records for the two variable fonts and all six optical sizes. The reference contributes no outlines.
 
-- **Line spacing: matched exactly** (see above). Sitka uses the same values at all six sizes, and so does Silicon.
+- **Line spacing.** The normalized hhea, typographic and Windows values differ from Sitka at each compared size.
 - **Advance widths: not matched, on purpose.** Source Serif 4 and Sitka are different designs with different
   proportions. Giving Source Serif 4's letters Sitka's widths would mean squeezing or stretching the space around nearly
   every letter by large and uneven amounts, which would spoil the spacing that makes it read well. In plain prose

@@ -26,9 +26,9 @@ AN = dict(
          ('Argon Narrow','f/ArgonNarrow-Italic.woff2','400','italic'),('Argon Narrow','f/ArgonNarrow-BoldItalic.woff2','700','italic'),
          ('Original','f/OriginalNarrow-Regular.woff2','400','normal'),('Original','f/OriginalNarrow-Bold.woff2','700','normal'),
          ('Original','f/OriginalNarrow-Italic.woff2','400','italic'),('Original','f/OriginalNarrow-BoldItalic.woff2','700','italic')],
-  lede='The Impossible OS stand-in for Arial Narrow. Every character the two share has Arial Narrow’s width, and lines are spaced exactly as Arial Narrow spaces them, so forms and tables lay out the same. It adds superior and inferior figures, fractions, a slashed zero and a clearer I and l.',
+  lede='The Impossible OS stand-in for Arial Narrow. All four styles match Arial Narrow on shared advances and measured line fields. It adds superior and inferior figures, fractions, a slashed zero and a clearer I and l.',
   figs=[('656','characters checked: 0 width differences from Arial Narrow'),('+27','new characters, 10 OpenType features'),('4','styles, re-hinted for screens')],
-  sameh='Lines break where Arial Narrow breaks them',
+  sameh='How the four styles compare',
   samep='The base font is drawn in colour and Argon Narrow on top of it in ink. The base was already close to Arial Narrow; Argon Narrow fixes the 5 to 9 characters per style that had drifted (µ, Ω, ←, ∙, й and a few more), so ordinary text overlays exactly.',
   note='',
   rows=[

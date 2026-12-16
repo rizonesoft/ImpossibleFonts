@@ -1,10 +1,12 @@
 # Sulfur Symbol 1.001
 
+[Measured widths](../../../docs/widths.md). 188 of 188 shared slots match in width across 1 directly compared style. Some line fields differ. The added Euro has no counterpart. Shaping and fallback can change line breaks.
+
 Sulfur Symbol is the Impossible OS stand-in for Microsoft's **Symbol** font. Symbol is a symbol font: a document
 types an ordinary letter, such as a, and the font shows a Greek letter or math sign in its place (in Symbol, a is α
 and p is π). Older Word and Excel files, formulas in reports, PowerPoint slides and many web pages from the 1990s and
 2000s use it for Greek letters, ±, ≤, ∞, ∑, arrows and brackets. Sulfur Symbol puts the same symbol in every slot,
-at the same width, so those documents show the right characters and keep their line breaks.
+with the same advance in all 188 shared slots. Vertical placement can differ.
 
 | Style | File |
 |-------|------|
@@ -28,7 +30,7 @@ Symbol has one style, and so does Sulfur Symbol.
 
 - **Widths:** every slot has Adobe's Symbol width (scaled to 2048 units per em), so a line typed in Symbol is
   exactly as long in Sulfur Symbol. The glyph is centred in its slot when STIX's own drawing is narrower or wider.
-- **Line spacing** matches the Windows Symbol reference. The private measurement snapshot supplies the line height.
+- **Line spacing.** The hhea and Windows fields agree with Symbol. The three typographic fields and the useTypoMetrics flag differ.
 - **Character map:** built like Windows' symbol fonts: a Windows symbol map at U+F020 to U+F0FE and a Mac map at
   0x20 to 0xFE, with the symbol character set flag. Programs that ask for Symbol by letter, by Alt code or by its
   private-use code points (U+F0xx) all get the right symbol.

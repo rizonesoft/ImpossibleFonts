@@ -26,7 +26,7 @@ h3{font:600 19px/1.3 Outfit,Inter,sans-serif;margin:0 0 .3em}
 .facts b{display:block;font:600 26px/1.1 Outfit,Inter,sans-serif}.facts span{font-size:14px}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .scroll{display:flex;gap:20px;max-width:1240px;margin:0 auto;padding:12px max(4vw,16px)}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;padding:8px 0}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;padding:8px 0}
 nav a:hover,nav a:focus-visible{color:var(--acc)}
 .scroll{overflow-x:auto}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static}}
@@ -99,7 +99,7 @@ table.c{border-collapse:collapse;width:100%;font-size:15px}table.c th,table.c td
 <h2>Spaced like Cambria Math</h2>
 <div class="cols"><div>
 <p>Math layout depends on about 56 spacing values in the font's MATH table: how far a superscript rises, how much room a fraction bar gets, where limits sit. Manganese Math now uses Cambria Math's values for 40 of them, read from the font's published metrics only. Its letters and symbols are still STIX Two Math's own drawings.</p>
-<p>The line spacing follows Cambria Math so a line containing an equation keeps its height.</p>
+<p>The line metrics differ from Cambria Math. Check inline equations in the target application.</p>
 <p>The math axis and rule thickness follow the STIX drawings. This keeps fraction bars consistent with minus signs and places operators on the same axis.</p>
 </div><div>
 <table class="c"><thead><tr><th>Layout feature</th><th>Source</th></tr></thead><tbody>

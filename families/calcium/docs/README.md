@@ -1,7 +1,8 @@
 # Calcium 1.100
 
-Calcium is the Impossible OS document serif. It stands in for **Cambria**, so Word, Excel and PowerPoint
-files written in Cambria open with the same line breaks and page breaks on a system that doesn't have Cambria.
+[Measured widths](../../../docs/widths.md). 601 to 611 shared characters match in width per style across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
+
+Calcium is a document serif for files that ask for **Cambria**. The direct comparisons cover Regular, Italic, Bold and Bold Italic.
 
 - Version: 1.100 (15 December 2026). See Version history at the end.
 - Base: **Caladea 1.001** by Andrés Torresi and Carolina Giovagnoli (Huerta Tipográfica), from the official

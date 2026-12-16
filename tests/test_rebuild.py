@@ -426,7 +426,14 @@ class Rebuild(unittest.TestCase):
                     self.assertIn(family["version"], font["name"].getDebugName(5))
                     self.assertIn(family["version"], font["name"].getDebugName(3))
 
+    def donor_layout(self):
+        import widths
+        with TTFont(ROOT / "families/argon/fonts/ttf/Argon-Bold.ttf") as font:
+            digest = widths.fingerprint({"Argon-Bold": widths.layout(font)})
+        return dict(measured_from={"Argon-Bold": None}, layout_sha256=digest)
+
     def test_interrupted_donor_and_retry(self):
+        import json
         import shutil
         recipes = rb.Recipes()
         recipes.update({slug: [["python3", "-I", "/recipe.py", slug]] for slug in ("argon", "iridium")})
@@ -434,12 +441,20 @@ class Rebuild(unittest.TestCase):
         families = self.root / "families"
         font = Path("fonts/ttf/Argon-Bold.ttf")
         original = (ROOT / "families/argon" / font).read_bytes()
+        web = Path("fonts/woff2/Argon-Bold.woff2")
+        compressed = (ROOT / "families/argon" / web).read_bytes()
+        shutil.copytree(ROOT / "tools", self.root / "tools")
+        (self.root / "pack").mkdir()
+        manifest = [dict(slug=s, **self.donor_layout()) for s in recipes]
+        (self.root / "pack/families.json").write_text(json.dumps({"families": manifest}))
         for slug in recipes:
             home = families / slug
             (home / "source").mkdir(parents=True)
             (home / "source/recipe.py").write_text("# recipe")
             (home / font).parent.mkdir(parents=True)
             (home / font).write_bytes(original)
+            (home / web).parent.mkdir()
+            (home / web).write_bytes(compressed)
         calls = []
 
         def build(root, slug, work, step):
@@ -447,6 +462,7 @@ class Rebuild(unittest.TestCase):
             if slug == "iridium":
                 self.assertTrue((work / "base/Argon-Bold.ttf").read_bytes() == original)
             (work / font).write_bytes(original)
+            (work / web).write_bytes(compressed)
 
         copying = shutil.copyfile
         with (patch.object(rb, "catalogue", return_value=(recipes, {"argon": [], "iridium": []})),
@@ -576,7 +592,7 @@ class Rebuild(unittest.TestCase):
 
         tools = self.root / "tools"
         tools.mkdir()
-        for name in ["rebuild.py", "requirements-build.txt"]:
+        for name in ["rebuild.py", "widths.py", "requirements-build.txt"]:
             shutil.copyfile(ROOT / "tools" / name, tools / name)
         import measure
 
@@ -606,8 +622,16 @@ def collect():
         (home / "fonts/item.psf").write_bytes(b"verified")
         (home / "source/base.ttf").write_bytes(self.data)
         base = dict(self.item, address="families/argon/source/base.ttf")
-        (self.root / "pack/bases.json").write_text(json.dumps({"argon": [base]}))
-        recipe = {"slug": "argon", "build": [["python3", "-I", "/recipe.py", "argon"]]}
+        paired = []
+        for kind in ("ttf", "woff2"):
+            name = "Argon-Bold." + kind
+            path = ROOT / "families/argon/fonts" / kind / name
+            shutil.copyfile(path, home / "source" / name)
+            shutil.copyfile(path, home / "fonts" / name)
+            paired.append(dict(base, name=name, address="families/argon/source/" + name,
+                               sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+        (self.root / "pack/bases.json").write_text(json.dumps({"argon": [base, *paired]}))
+        recipe = {"slug": "argon", "build": [["python3", "-I", "/recipe.py", "argon"]], **self.donor_layout()}
         (self.root / "pack/families.json").write_text(json.dumps({"families": [recipe]}))
         for name in ["snapshot.json", "licensed.ttf", "unrelated", "old"]:
             (self.root / name).write_text("private fixture")
@@ -626,6 +650,8 @@ assert not Path('/proc/1/root{self.root}').exists()
 assert not any(n != 'lo' for _, n in socket.if_nameindex())
 record = json.load(sys.stdin)["fixture"]
 assert record["upm"] == 1234 * 1000 + 567
+for name in ("Argon-Bold.ttf", "Argon-Bold.woff2"):
+    (Path("fonts") / name).write_bytes((Path("base") / name).read_bytes())
 Path('fonts/item.psf').write_bytes(Path('base/base.ttf').read_bytes() + record["advance"].to_bytes(2))
 """
         source = tools / "sans.py"
@@ -768,6 +794,9 @@ Path('fonts/item.psf').write_bytes(Path('base/base.ttf').read_bytes() + record["
         # generator uses a released open font instead of running a full build.
         shutil.copyfile(ROOT / "tools/sans.py", tools / "sans.py")
         dependent = {"slug": "iridium", "after": ["argon"], "build": [["python3", "-I", "/recipe.py", "iridium"]]}
+        dependent.update(self.donor_layout())
+        for item in paired:
+            (home / "fonts" / item["name"]).unlink()
         (self.root / "pack/families.json").write_text(json.dumps({"families": [dependent, recipe]}))
         reference.unlink()
         font = ROOT / "families/argon/fonts/ttf/Argon-Bold.ttf"

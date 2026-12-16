@@ -1,11 +1,10 @@
 # Cobalt Mono 1.001
 
+[Measured widths](../../../docs/widths.md). 2054 of 2256 shared characters match in width across 4 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
+
 Version 1.001 removes replacement font names from the name table. The drawings, advances and layout tables match version 1.000.
 
-Cobalt Mono is the Impossible OS monospaced font. It stands in for **Courier New**, and every
-character it shares with Courier New has exactly the same width, so documents, forms and code
-listings keep their layout. It is built on **Cousine** and adds the terminal and text-interface
-characters Cousine was missing.
+Cobalt Mono is a monospaced substitute for **Courier New**. It builds on **Cousine** and adds terminal and text-interface characters.
 
 - Styles: Regular, Italic, Bold, Bold Italic (standard style linking, so the B and I buttons work).
 - Files: `fonts/ttf/` (desktop install), `fonts/woff2/` (web).
@@ -72,11 +71,10 @@ In CSS: `font-feature-settings: "zero" 1;` or `"ss01" 1;`. In a terminal that su
 with the matching Cousine style:
 
 - 0 advance widths changed among Cousine's existing glyphs, in all 4 styles.
-- Every new glyph uses the same advance, 1229 of 2048 units, which is Courier New's width.
-- Units per em, hhea, typo and win vertical metrics are byte for byte the same as Cousine, so the
-  line height in Word, LibreOffice and browsers is unchanged.
+- Every new glyph uses the same Cousine cell.
+- Units per em and the hhea, typo and Windows fields are unchanged from Cousine.
 
-Cousine is itself metric-compatible with Courier New, so Cobalt Mono is too.
+The typographic ascent and descent and the useTypoMetrics flag differ from Courier New. Check line height in the target application.
 
 ## How it was checked
 

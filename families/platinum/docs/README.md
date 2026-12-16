@@ -1,10 +1,8 @@
 # Platinum 1.001
 
-Platinum is the Impossible OS book serif: a calligraphic old-style face for documents, reports, letters
-and books. It stands in for **Palatino Linotype** on systems where Palatino Linotype is not installed:
-every character Platinum shares with Palatino Linotype takes exactly Palatino Linotype's width, and lines
-are spaced like Palatino Linotype's, so a document laid out in Palatino Linotype keeps its line and page
-breaks.
+[Measured widths](../../../docs/widths.md). 663 of 663 shared characters match in width across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
+
+Platinum is a calligraphic book serif for reports, letters and books that ask for **Palatino Linotype**.
 
 - Version: 1.001 (16 December 2026).
 - Base: **TeX Gyre Pagella** 2.501 by the GUST e-foundry (B. Jackowski, J.M. Nowacki and others), itself

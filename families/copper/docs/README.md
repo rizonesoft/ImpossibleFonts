@@ -1,10 +1,11 @@
 # Copper 1.001
 
+[Measured widths](../../../docs/widths.md). 421 to 427 of 433 shared characters match in width across 4 directly compared styles. All line fields match. Light has no direct counterpart. Shaping and fallback can change line breaks.
+
 Copper is the Impossible OS casual handwriting face for documents and web pages that ask for **Comic Sans MS**. It is a
 modified version of **Comic Neue** by Craig Rozynski, an open-source face drawn as a tidier take on the same
 comic-lettering style. It has six styles (Light, Light Italic, Regular, Italic, Bold, Bold Italic), covers Latin
-(Western, Central and Eastern European, Turkish, Baltic, Welsh, Maltese and the South African languages), and takes
-Comic Sans MS's advance widths and line spacing, so most documents set in Comic Sans MS keep their line breaks.
+(Western, Central and Eastern European, Turkish, Baltic, Welsh, Maltese and the South African languages), and uses Comic Sans MS line metrics in the four directly measured styles.
 
 ![Comic Neue and Copper compared](images/before-after.png)
 

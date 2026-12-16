@@ -1,5 +1,7 @@
 # Manganese Math 1.001
 
+[Measured widths](../../../docs/widths.md). 90 of 3569 shared characters match in width across 1 directly compared style. Some line fields differ. Shaping and fallback can change line breaks.
+
 Manganese Math is the Impossible OS math font. It stands in for **Cambria Math**, the font Word, PowerPoint
 and OneNote use for equations, so documents with equations open with working stretchy brackets, fractions,
 roots and limits on a system that doesn't have Cambria Math.
@@ -30,7 +32,7 @@ Math's own drawings with their own widths. What it does match is the layout: Cam
 read from Derick's licensed copy (metrics only, nothing else), and STIX's own values were tuned to them.
 
 - Forty of 56 layout values match. These cover script sizes and shifts, limits, stacks, fractions, bars and roots. See `checks/cambria-math-match.txt`.
-- Line spacing matches Cambria Math. The math axis, accent heights and rule thickness follow the STIX drawings. The Windows clipping heights accommodate large delimiters.
+- The normalized line fields differ from Cambria Math. The math axis, accent heights and rule thickness follow the STIX drawings. The Windows clipping heights accommodate large delimiters.
   - Advance widths of letters and symbols are STIX's. An equation is about as wide as in Cambria Math but
     not exactly; this doesn't move text around it the way a body font would, because equations sit on
     their own line or inline as a block.
