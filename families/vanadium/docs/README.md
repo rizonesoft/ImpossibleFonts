@@ -24,7 +24,7 @@ The comparison covers Regular, Bold, Oblique and Bold Oblique. Combining marks c
 - **Scaled symbols.** Where Verdana is much narrower and both side bearings would go deeply negative, the symbol was
   scaled down about its centre instead (□ ▪ ▫ ● and the replacement character �, plus ▣ in Bold and the obliques; in
   ExtraLight □ ▪ ▫ �). Their hinting instructions were removed.
-- **ExtraLight** has no Verdana counterpart, so it takes Regular's widths (787 shared characters) and line spacing.
+- **ExtraLight** has no direct counterpart. It borrows Verdana Regular for spacing. In that comparison, 787 of 793 shared advances match Regular.
 - **Condensed** is unchanged apart from the version number; it stands in for Tahoma, which was not measured.
 - Only advance widths and line-spacing values were read from Verdana. No outline, kerning or other data was copied,
   and no Microsoft file is part of Vanadium or its source.
@@ -190,8 +190,7 @@ fontconfig (`/etc/fonts/conf.d/30-impossible-vanadium.conf`):
 </fontconfig>
 ```
 
-`accept` only adds Vanadium after any installed Verdana, so a real Verdana still wins. Keep `binding="same"`: the
-widths now match, but a document should still use the real Verdana when it is there.
+Keep `binding="same"`. The `accept` rule places Vanadium after any installed Verdana. A document can still reflow when it falls back to Vanadium.
 
 Windows (`HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes`), for systems without Verdana:
 
@@ -221,7 +220,7 @@ The collection index is `README.md` in the parent `impossible-fonts` folder.
 ## Version history
 
 - **1.100 (15 December 2026):** spaced to Verdana's advance widths and line spacing (see Metric compatibility), with
-  kerning adjusted to keep every pair's spacing. ExtraLight takes Regular's widths; Condensed is unchanged apart from
+  kerning adjusted to keep every pair's spacing. ExtraLight uses Regular as its spacing reference; Condensed is unchanged apart from
   the version. The description record no longer calls Vanadium a modified version of itself (it now names DejaVu Sans
   2.37). OTS passes for all nine fonts; fontbakery reports the same findings as 1.000 (`fontbakery.txt`).
 - **1.000 (15 December 2026):** first release.

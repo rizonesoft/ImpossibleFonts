@@ -264,6 +264,70 @@ class PublicLayout(unittest.TestCase):
 
 
 class Claims(unittest.TestCase):
+    def check_occurrences(self, prose, phrase, expected=1):
+        import re
+        pattern = re.compile(r"(?<![\w,.])" + re.escape(phrase) + r"(?!\w)")
+        matches = list(pattern.finditer(prose))
+        self.assertEqual(len(matches), expected, phrase)
+        numbers = re.compile(r"\d[\d,]*|\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|fifteen)\b", re.I)
+        for match in matches:
+            for token in numbers.finditer(match.group()):
+                start = match.start() + token.start()
+                changed = prose[:start] + "9" + prose[start:]
+                self.assertEqual(len(pattern.findall(changed)), expected - 1, phrase)
+
+    def check_guide(self, slug, guide, rows, summary):
+        prose = " ".join(guide.split())
+        self.check_occurrences(prose, summary)
+        direct = {style: (int(eq), int(diff)) for style, kind, eq, diff, *_ in rows if kind == "direct"}
+        low, high = min(n for n, _ in direct.values()), max(n for n, _ in direct.values())
+        total = max(n + d for n, d in direct.values())
+        words = "zero one two three four five six seven eight nine".split()
+        if slug in ("boron", "cerium", "cesium", "copper"):
+            for style, (equal, different) in direct.items():
+                suffix = style.split("-")[-1].replace("BoldItalic", "Bold Italic")
+                pct = f" ({100 * equal / (equal + different):.1f} %)"
+                if slug == "copper":
+                    comparison = "Comic Sans MS" + ("" if suffix == "Regular" else " " + suffix)
+                    cell = f"| {suffix} | {comparison} | {equal}{pct} |"
+                else:
+                    cell = f"| {suffix} | {equal} of {equal+different}" + (pct if slug == "cesium" else "") + " |"
+                self.check_occurrences(prose, cell)
+            if slug == "copper":
+                self.check_occurrences(prose, f"Same width (of {total} shared characters)")
+                self.check_occurrences(prose, f"{total-high} to {total-low} shared characters per directly compared style")
+            else:
+                self.check_occurrences(prose, f"{low} to {high} of the {total} shared characters")
+                self.check_occurrences(prose, f"Of the {total} characters")
+        if slug == "vanadium":
+            borrowed, = [(int(a), int(b)) for _, kind, a, b, *_ in rows if kind == "borrowed"]
+            equal, different = borrowed
+            count = words[total-low].title()
+            self.check_occurrences(prose, f"{count} of the {total} shared characters differ")
+            self.check_occurrences(prose, f"{count} shared advances differ")
+            self.check_occurrences(prose, f"{equal} of {equal+different} shared advances match Regular")
+        if slug in ("tungsten-dings", "rhodium-web"):
+            for equal, different in direct.values():
+                self.check_occurrences(prose, f"{equal} of {equal+different} in Tungsten Dings" if slug == "tungsten-dings"
+                                       else f"advance width** ({equal} of {equal+different})")
+        if slug == "germanium":
+            self.check_occurrences(prose, f"{words[total-low]} differences among {total} shared characters")
+        phrases = {
+            "argon": [f"All {total:,} characters Argon shares"],
+            "argon-rounded": [f"exception among {total} shared characters"],
+            "argon-narrow": [f"{total} in each style", f"All {total} shared characters match", f"{total-low} differences"],
+            "barium": [f"All {total} characters that Barium"],
+            "calcium": [f"{low} shared characters each"],
+            "iridium": [f"All {total} characters Iridium", f"All {total} characters that Iridium"],
+            "lutetium-mono": [f"Regular matches {low} of {total} shared advances"],
+            "platinum": [f"all {total} shared characters", f"All {total} characters that Platinum",
+                         f"{low} of {total} in every style", f"{low} of {total} widths match"],
+            "sulfur-symbol": [f"all {total} shared slots.", f"All {total} shared slots match", f"all {total} shared slots:"],
+        }
+        for phrase in phrases.get(slug, []):
+            self.check_occurrences(prose, phrase)
+
+
     def test_public_ledger(self):
         ledger = (ROOT / "docs/widths.md").read_text()
         families = w.catalogue(ROOT)
@@ -306,7 +370,7 @@ class Claims(unittest.TestCase):
                 self.assertEqual(family["width_claim"], "exact" if exact else "partial")
                 text = w.summary(slug, direct)
                 self.assertEqual(family["widths"], text)
-                self.assertIn(text, (home / "docs/README.md").read_text())
+                self.check_guide(slug, (home / "docs/README.md").read_text(), lines[2:], text)
                 self.assertIn(text, conf)
                 card = index.split(f'id="{slug}"')[1].split("</article>")[0]
                 badge = '<span class="b ok">Width match</span>' if exact else '<span class="b pt">Partial</span>'
@@ -388,20 +452,27 @@ class Claims(unittest.TestCase):
             if source:
                 paths.append(home / "source" / source)
 
-            patterns = [(re.compile(r"(?<![\w,.])" + re.escape(phrase) + r"(?!\w)"),
-                         3 if slug == "thallium" and phrase == f"{hi} in Bold" else 1)
-                        for phrase in claims]
+            shared_sources = {
+                "cobalt-mono": ["nickel-mono", "tellurium-mono"],
+                "platinum": ["gold"],
+                "iridium": ["argon-rounded", "francium", "barium"],
+                "argon-rounded": ["iridium", "francium", "barium"],
+            }
+            for other in shared_sources.get(slug, []):
+                paths.append(ROOT / "families" / other / "source" / source)
+            if slug in ("boron", "cerium"):
+                paths.extend(ROOT / "families" / other / "source/specimen_config.py"
+                             for other in ("boron", "cerium", "silicon") if other != slug)
+                if slug == "boron":
+                    claims.append(f"up to {words[max(differences)]} letters")
+                if slug == "cerium":
+                    claims.append(f"up to {max(differences)} in Bold Italic")
             for path in paths:
                 with self.subTest(path=path.relative_to(ROOT)):
                     prose = " ".join(re.sub(r"</?b>|<span>|['\"] *, *['\"]", " ", path.read_text()).split())
-                    for pattern, expected in patterns:
-                        matches = list(pattern.finditer(prose))
-                        self.assertEqual(len(matches), expected, pattern.pattern)
-                        for match in matches:
-                            # Change one occurrence while leaving every other figure intact.
-                            start = match.start() + (len("Between ") if slug == "carbon" else 0)
-                            altered = prose[:start] + "9" + prose[start:]
-                            self.assertEqual(len(pattern.findall(altered)), expected - 1, pattern.pattern)
+                    for phrase in claims:
+                        expected = 3 if slug == "thallium" and phrase == f"{hi} in Bold" else 1
+                        self.check_occurrences(prose, phrase, expected)
 
     def test_wrong_visible_count_despite_correct_metadata(self):
         read = Path.read_text
@@ -416,6 +487,8 @@ class Claims(unittest.TestCase):
     def test_individual_counts(self):
         read = Path.read_text
         for slug, original, wrong in [
+            ("boron", "up to six letters", "up to two letters"),
+            ("cerium", "up to 16 in Bold Italic", "up to 10 in Bold Italic"),
             ("carbon", "six and eight", "sixty and eighty"),
             ("vanadium", "Seven shared advances", "Zero shared advances"),
             ("germanium", "445 of 453", "1445 of 453"),
@@ -425,6 +498,16 @@ class Claims(unittest.TestCase):
                 return text.replace(original, wrong) if slug in path.parts else text
             with self.subTest(slug=slug), patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
                 Claims("test_specimen_counts").test_specimen_counts()
+
+    def test_guide_table_mutation(self):
+        read = Path.read_text
+        def change(path, *args, **kwargs):
+            text = read(path, *args, **kwargs)
+            if path == ROOT / "families/boron/docs/README.md":
+                return text.replace("| Regular | 555 of 558 |", "| Regular | 558 of 558 |")
+            return text
+        with patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
+            Claims("test_public_ledger").test_public_ledger()
 
     def test_sulfur_guidance(self):
         home = ROOT / "families/sulfur-symbol"
