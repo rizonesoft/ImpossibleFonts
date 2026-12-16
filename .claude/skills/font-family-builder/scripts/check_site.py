@@ -17,6 +17,34 @@ IMPORT = re.compile(r'@import\s+["\']([^"\']+)["\']', re.I)
 A = re.compile(r'<a\b[^>]*?\bhref\s*=\s*["\']([^"\']+)["\']', re.I)
 
 
+def candidates(value):
+    """Only srcset attributes contain descriptor lists. Commas can belong to a URL."""
+    while value:
+        value = value.lstrip(" ,\t\r\n\f")
+        if not value:
+            return
+        fields = value.split(None, 1)
+        url = fields[0]
+        value = fields[1] if len(fields) > 1 else ""
+        yield url.rstrip(",")
+        if not url.endswith(","):
+            value = value.partition(",")[2]
+
+
+def references(text):
+    scan = re.sub(r'<(pre|code)\b.*?</\1>', '', text, flags=re.S | re.I)
+    for match in ATTR.finditer(scan):
+        if match.group(2).lower() == "srcset":
+            yield from candidates(match.group(3))
+        else:
+            yield match.group(3)
+    yield from URL.findall(scan)
+    yield from IMPORT.findall(scan)
+    for href in A.findall(scan):
+        if not urlsplit(href).scheme and not href.startswith(('#', 'mailto:', '//')):
+            yield href
+
+
 def check(root):
     errs, refs, pages = [], 0, 0
     files = glob.glob(os.path.join(root, '**', '*.html'), recursive=True) + glob.glob(os.path.join(root, '**', '*.css'), recursive=True)
@@ -24,24 +52,19 @@ def check(root):
         pages += 1
         with open(p, encoding='utf-8', errors='replace') as source:
             t = source.read()
-        # strip <code>/<pre> blocks so code examples are not flagged
-        t_scan = re.sub(r'<(pre|code)\b.*?</\1>', '', t, flags=re.S | re.I)
-        found = [m.group(3) for m in ATTR.finditer(t_scan)] + URL.findall(t_scan) + IMPORT.findall(t_scan)
-        local_a = [h for h in A.findall(t_scan) if not urlsplit(h).scheme and not h.startswith(('#', 'mailto:', '//'))]
-        for u in found + local_a:
-            for part in ([s.strip().split(' ')[0] for s in u.split(',')] if ',' in u and ' ' in u else [u]):
-                refs += 1
-                pu = urlsplit(part)
-                if part.startswith('data:') or part.startswith('#'):
-                    continue
-                if pu.scheme in ('http', 'https') or part.startswith('//'):
-                    errs.append(f"{os.path.relpath(p, root)}: loads from another host: {part}")
-                    continue
-                q = os.path.normpath(os.path.join(os.path.dirname(p), unquote(pu.path)))
-                if pu.path.endswith('/'):
-                    q = os.path.join(q, 'index.html')
-                if not os.path.exists(q):
-                    errs.append(f"{os.path.relpath(p, root)}: missing local file: {part}")
+        for part in references(t):
+            refs += 1
+            pu = urlsplit(part)
+            if part.startswith('data:') or part.startswith('#'):
+                continue
+            if pu.scheme in ('http', 'https') or part.startswith('//'):
+                errs.append(f"{os.path.relpath(p, root)}: loads from another host: {part}")
+                continue
+            q = os.path.normpath(os.path.join(os.path.dirname(p), unquote(pu.path)))
+            if pu.path.endswith('/'):
+                q = os.path.join(q, 'index.html')
+            if not os.path.exists(q):
+                errs.append(f"{os.path.relpath(p, root)}: missing local file: {part}")
     return pages, refs, errs
 
 

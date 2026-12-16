@@ -290,8 +290,38 @@ runpy.run_path('tools/site.py', run_name='__main__')
         for attr in ["hidden", "inert", 'style="display:none"', 'class="invisible"']:
             with self.subTest(attr=attr):
                 value = version[:-1] + f"<b {attr}>" + version[-1] + "</b>"
-                self.index.write_text(text.replace("Version " + version, "Version " + value))
+                self.index.write_text('<style>.invisible{visibility:hidden}</style>' +
+                                      text.replace("Version " + version, "Version " + value))
                 self.run_site("check", "site/index.html")
+
+    def test_formatted_version_labels(self):
+        self.fixture()
+        text = self.index.read_text()
+        version = FAMILIES[0]["version"]
+        for markup in ["<strong>" + version + "</strong>", version + "<!-- release -->",
+                       version[:2] + "<em>" + version[2:] + "</em>",
+                       version[:2] + "<b hidden>9</b>" + version[2:],
+                       version[:2] + '<b style="display:none">9</b>' + version[2:],
+                       version + '<b class="invisible">9</b>']:
+            with self.subTest(markup=markup):
+                self.index.write_text('<style>.invisible{visibility:hidden}</style>' +
+                                      text.replace("Version " + version, "Version " + markup))
+                self.run_site("check")
+
+    def test_single_resource_with_commas(self):
+        self.fixture()
+        text = self.index.read_text()
+        name = "index.html, second.svg"
+        second = self.index.parent / "second.svg"
+        second.write_text("<svg/>")
+        for ref in [f'<style>body{{background:image-set("{name}" 1x)}}</style>',
+                    f'<img src="{name}">', f'<style>body{{background:url("{name}")}}</style>']:
+            with self.subTest(ref=ref):
+                self.index.write_text(text + ref)
+                self.run_site("check", "site/index.html")
+        second.unlink()
+        (self.index.parent / name).write_text("<svg/>")
+        self.run_site("check")
 
     def test_publication_references(self):
         self.fixture()

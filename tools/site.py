@@ -13,6 +13,7 @@ import sys
 import tempfile
 from urllib.parse import unquote, urlsplit
 
+import cssselect2
 import html5lib
 import tinycss2
 from fontTools import subset
@@ -138,23 +139,61 @@ def document(text):
     return html5lib.parse(text, namespaceHTMLElements=False)
 
 
-def visible(node):
-    if not isinstance(node.tag, str) or node.tag in ("template", "style", "script", "noscript"):
-        return
-    if "hidden" in node.attrib or "inert" in node.attrib:
-        return
-    yield node
-    for child in node:
-        yield from visible(child)
+def display_rules(tokens):
+    for rule in tinycss2.parse_declaration_list(tokens):
+        if rule.type == "declaration" and rule.lower_name in {"display", "visibility", "content-visibility", "opacity"}:
+            yield rule.lower_name, tinycss2.serialize(rule.value).strip().lower(), rule.important
 
 
-def validate_card(index, text, tree, slug, name, version):
-    cards = [el for el in visible(tree) if el.get("id") == slug and el.tag == "article"]
+def displayed(tree):
+    """Resolve the index's static style rules once, then walk only displayed subtrees."""
+    matcher = cssselect2.Matcher()
+    for sheet in tree.iter("style"):
+        for rule in tinycss2.parse_stylesheet(sheet.text or ""):
+            if rule.type == "qualified-rule":
+                values = list(display_rules(rule.content))
+                if values:
+                    for selector in cssselect2.compile_selector_list(rule.prelude):
+                        if selector.pseudo_element is None:
+                            matcher.add_selector(selector, values)
+
+    def walk(wrapper):
+        node = wrapper.etree_element
+        if node.tag in ("template", "style", "script", "noscript") or "hidden" in node.attrib or "inert" in node.attrib:
+            return
+        properties = {}
+        declarations = [values for _, _, _, values in matcher.match(wrapper)]
+        declarations.append(display_rules(node.get("style", "")))
+        for group in declarations:
+            for prop, value, important in group:
+                if important or not properties.get(prop, (False,))[0]:
+                    properties[prop] = (important, value)
+        if any((prop, val) in {("display", "none"), ("visibility", "hidden"), ("visibility", "collapse"),
+                              ("content-visibility", "hidden"), ("opacity", "0")}
+               for prop, (_, val) in properties.items()):
+            return
+        yield node
+        for child in wrapper.iter_children():
+            yield from walk(child)
+
+    return set(walk(cssselect2.ElementWrapper.from_html_root(tree)))
+
+
+def label_text(node, shown):
+    if node in shown:
+        yield node.text or ""
+        for child in node:
+            yield from label_text(child, shown)
+            # The tail belongs to the parent even when the child is hidden or a comment.
+            yield child.tail or ""
+
+
+def validate_card(index, text, shown, slug, name, version):
+    cards = [el for el in shown if el.get("id") == slug and el.tag == "article"]
     require(len(cards) == 1, index, f"missing or duplicate card for {slug}")
-    labels = [el for el in visible(cards[0]) if "file" in el.get("class", "").split()]
-    # A release label is one plain text node. Nested markup can hide part of a version.
-    require(len(labels) == 1 and len(labels[0]) == 0 and labels[0].text == f"Version {version}",
-            index, f"expected {slug} version {version} as plain text")
+    labels = [el for el in cards[0].iter() if el in shown and "file" in el.get("class", "").split()]
+    require(len(labels) == 1 and "".join(label_text(labels[0], shown)) == f"Version {version}",
+            index, f"expected {slug} version {version}")
     if slug != "tellurium-mono":
         label = name if slug != "tungsten-dings" else "Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3"
         versions = re.findall(r"&lt;!-- " + re.escape(label) + r" \(([^)]+)\)", text)
@@ -179,7 +218,7 @@ def sources():
     index = site / "index.html"
     text = decode(index, read(index))
     require(".zip" not in text.lower(), index, "unpublished archive reference")
-    tree = document(text)
+    shown = displayed(document(text))
     slugs = [f["slug"] for f in families]
     require(slugs and all(re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", s) and s != "assets" for s in slugs)
             and len(set(slugs)) == len(slugs), catalogue, "invalid or duplicate slug")
@@ -196,7 +235,7 @@ def sources():
         name = f["name"]
         prefix = name.replace(" ", "")
         require(re.fullmatch("[A-Za-z0-9]+", prefix), catalogue, "unsafe family name")
-        validate_card(index, text, tree, slug, name, f["version"])
+        validate_card(index, text, shown, slug, name, f["version"])
         root = ROOT / "families" / slug
         spec = root / "specimen"
         fonts = root / "fonts/woff2"
@@ -260,7 +299,7 @@ def css_urls(tokens):
             yield from css_urls(getattr(token, attr, None) or [])
 
 
-def resources(page, text):
+def resources(page, text, candidates):
     if page.suffix == ".css":
         yield from css_urls(tinycss2.parse_stylesheet(text))
         return
@@ -275,9 +314,7 @@ def resources(page, text):
             if key == "style":
                 yield from css_urls(tinycss2.parse_component_value_list(value))
             elif key in ("srcset", "imagesrcset"):
-                for item in value.split(","):
-                    if item.strip():
-                        yield item.split()[0]
+                yield from candidates(value)
             elif key in ("src", "href", "poster") or (el.tag == "object" and key == "data"):
                 if el.tag == "a" and urlsplit(value).scheme in ("https", "http", "mailto"):
                     continue
@@ -286,30 +323,26 @@ def resources(page, text):
 
 def check_links(page, data, paths, checker):
     """Preflight the offline checker's references without probing targets."""
-    text = re.sub(r'<(pre|code)\b.*?</\1>', '', decode(page, data), flags=re.S | re.I)
-    refs = [m.group(3) for m in checker["ATTR"].finditer(text)]
-    refs += checker["URL"].findall(text) + checker["IMPORT"].findall(text)
-    refs += [h for h in checker["A"].findall(text) if not urlsplit(h).scheme and not h.startswith("//")]
-    refs.extend(resources(page, decode(page, data)))
-    for ref in refs:
-        parts = [s.strip().split(" ")[0] for s in ref.split(",")] if "," in ref and " " in ref else [ref]
-        for part in parts:
-            if part.startswith(("#", "data:")):
-                continue
-            url = urlsplit(part)
-            path = unquote(url.path)
-            require(not url.scheme and not url.netloc and "\\" not in path and not path.startswith("/"),
-                    page, f"unsafe reference {part}")
-            target = page.parent
-            for component in Path(path).parts:
-                if component == "..":
-                    require(target != ROOT / "site", page, f"reference leaves site {part}")
-                    target = target.parent
-                else:
-                    target /= component
-            if path.endswith("/"):
-                target /= "index.html"
-            require(target in paths, page, f"invalid local reference {part}")
+    text = decode(page, data)
+    refs = list(checker["references"](text))
+    refs.extend(resources(page, text, checker["candidates"]))
+    for part in refs:
+        if part.startswith(("#", "data:")):
+            continue
+        url = urlsplit(part)
+        path = unquote(url.path)
+        require(not url.scheme and not url.netloc and "\\" not in path and not path.startswith("/"),
+                page, f"unsafe reference {part}")
+        target = page.parent
+        for component in Path(path).parts:
+            if component == "..":
+                require(target != ROOT / "site", page, f"reference leaves site {part}")
+                target = target.parent
+            else:
+                target /= component
+        if path.endswith("/"):
+            target /= "index.html"
+        require(target in paths, page, f"invalid local reference {part}")
 
 
 def publish(path, data):
