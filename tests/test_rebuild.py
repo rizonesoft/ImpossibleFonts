@@ -180,7 +180,7 @@ class Rebuild(unittest.TestCase):
     def test_interrupted_donor_and_retry(self):
         import shutil
         recipes = rb.Recipes()
-        recipes.update(argon=[["build"]], iridium=[["build"]])
+        recipes.update({slug: [["python3", "-I", "/recipe.py", slug]] for slug in ("argon", "iridium")})
         recipes.after = {"argon": [], "iridium": ["argon"]}
         families = self.root / "families"
         font = Path("fonts/ttf/Argon-Bold.ttf")
@@ -239,6 +239,50 @@ class Rebuild(unittest.TestCase):
             rb.run(self.root, ["barium"])
             self.assertEqual([c.args[1] for c in build.call_args_list], ["argon", "barium"])
 
+    def test_invalid_command_before_donor(self):
+        import json
+        import shutil
+        shutil.copytree(ROOT / "pack", self.root / "pack")
+        path = self.root / "pack/families.json"
+        families = json.loads(path.read_text())
+        barium = next(f for f in families["families"] if f["slug"] == "barium")
+        with patch.object(rb, "rebuild") as recipe:
+            for bad in [[None], [[]], [[False]], [["python3", "-I"]], [["python3", "-I", "/recipe.py", "iridium"]]]:
+                barium["build"] = bad
+                path.write_text(json.dumps(families))
+                with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "barium: invalid"):
+                    rb.run(self.root, ["barium"])
+                recipe.assert_not_called()
+
+    def test_truncated_container(self):
+        for name in ["variable/Argon-Italic[wght].ttf", "woff2/Argon-Italic[wght].woff2"]:
+            p = ROOT / "families/argon/fonts" / name
+            from fontTools.ttLib import TTLibError
+            with self.subTest(path=name), self.assertRaisesRegex((ValueError, TTLibError), "truncated|length"):
+                with TTFont(p) as f, TTFont(io.BytesIO(p.read_bytes()[:-1])) as g:
+                    list(rb.differences(f, g))
+
+    def test_runtime_overlap(self):
+        with self.assertRaisesRegex(ValueError, "runtime"):
+            rb.check_mounts([Path("/usr")], Path("/usr/local/share/fixtures"))
+        rb.check_mounts([Path("/usr")], Path("/usr-local/fixtures"))
+
+    def test_comparison_interrupt(self):
+        import signal
+        self.fixture()
+        def interrupt(*args, **kwargs):
+            os.kill(os.getpid(), signal.SIGINT)
+        work = self.root / "build/rebuild/molybdenum/fonts"
+        work.mkdir(parents=True)
+        (work / "a.psf").write_bytes(b"a")
+        with patch.object(rb, "compare", interrupt):
+            try:
+                with self.assertRaisesRegex(ValueError, "molybdenum: .*compar.*cancel"):
+                    rb.run(self.root, ["--compare-only", "molybdenum"])
+            except KeyboardInterrupt:
+                self.fail("lost comparison cancellation")
+        rb.run(self.root, ["--compare-only", "molybdenum"])
+
     def test_invalid_graph(self):
         import json
         pack = self.root / "pack"
@@ -261,6 +305,17 @@ class Rebuild(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "donor"):
                 rb.run(self.root, ["barium"])
             recipe.assert_not_called()
+
+    def test_open_ci(self):
+        workflow = (ROOT / ".github/workflows/pack.yml").read_text()
+        self.assertIn("python tests/rebuild_sans.py", workflow)
+        self.assertRegex(workflow, r"bubblewrap=[0-9]")
+
+    def test_distinct_style_fixtures(self):
+        from rebuild_sans import fixture, expected_changes
+        items = fixture(11)["families"]["selenium-ui"]
+        self.assertEqual(len({row["hhea"][2] for row in items.values()}), len(items))
+        self.assertFalse(expected_changes("argon", "ttf/test.ttf: hhea\nttf/test.ttf: name"))
 
     def test_measured_launcher(self):
         import json
@@ -287,7 +342,7 @@ def collect():
         (tools / "measure.py").write_text(script)
 
         def publish(width):
-            raw = measure.encode({"families": {"argon": {"fixture": {"upm": 1234567, "advance": width}}}})
+            raw = measure.encode({"families": {slug: {"fixture": {"upm": 1234567, "advance": width}} for slug in ["argon", "iridium"]}})
             (self.root / "fixture").write_bytes(raw)
             return measure.publish(snapshots, raw).stem
 
@@ -300,7 +355,7 @@ def collect():
         (home / "source/base.ttf").write_bytes(self.data)
         base = dict(self.item, address="families/argon/source/base.ttf")
         (self.root / "pack/bases.json").write_text(json.dumps({"argon": [base]}))
-        recipe = {"slug": "argon", "build": [["python3", "-I", "source/probe.py"]]}
+        recipe = {"slug": "argon", "build": [["python3", "-I", "/recipe.py", "argon"]]}
         (self.root / "pack/families.json").write_text(json.dumps({"families": [recipe]}))
         for name in ["snapshot.json", "licensed.ttf", "unrelated", "old"]:
             (self.root / name).write_text("private fixture")
@@ -318,10 +373,11 @@ assert not Path({str(snapshots)!r}).exists()
 assert not Path('/proc/1/root{self.root}').exists()
 assert not any(n != 'lo' for _, n in socket.if_nameindex())
 record = json.load(sys.stdin)["fixture"]
-assert record["upm"] == 1234567
+assert record["upm"] == 1234 * 1000 + 567
 Path('fonts/item.psf').write_bytes(Path('base/base.ttf').read_bytes() + record["advance"].to_bytes(2))
 """
-        source = home / "source/probe.py"
+        source = tools / "sans.py"
+        (home / "source/probe.py").write_text("# open source")
         source.write_text(probe)
         fake = self.root / "uv"
         fake.write_text("#!/bin/sh\nexit 41\n")
@@ -337,8 +393,8 @@ Path('fonts/item.psf').write_bytes(Path('base/base.ttf').read_bytes() + record["
                                     env=env, capture_output=True)
             self.assertEqual(result.returncode, code, result.stderr[:500])
             self.assertIn(expected, result.stdout + result.stderr)
-            for content in [result.stdout, result.stderr] + [p.read_bytes() for p in staged.rglob("*")
-                                                            if p.is_file() and p.name != "probe.py" and p.stat().st_mode & 0o444]:
+            for content in [result.stdout, result.stderr] + [p.read_bytes() for p in staged.parent.rglob("*")
+                                                            if p.is_file() and p.stat().st_mode & 0o444]:
                 self.assertNotIn(b"1234567", content)
                 self.assertNotIn(env["IMPOSSIBLE_METRICS"].encode(), content)
         reference = home / "fonts/item.psf"
@@ -377,6 +433,50 @@ Path('fonts/item.psf').write_bytes(Path('base/base.ttf').read_bytes() + record["
         invoke(["argon"], 0, b"argon: equal")
         invoke(["--compare-only", "argon"], 0, b"argon: equal")
 
+        # Exercise the final-copy path in the real isolated driver. The fixture
+        # generator uses a released open font instead of running a full build.
+        shutil.copyfile(ROOT / "tools/sans.py", tools / "sans.py")
+        dependent = {"slug": "iridium", "after": ["argon"], "build": [["python3", "-I", "/recipe.py", "iridium"]]}
+        (self.root / "pack/families.json").write_text(json.dumps({"families": [dependent, recipe]}))
+        reference.unlink()
+        font = ROOT / "families/argon/fonts/ttf/Argon-Bold.ttf"
+        for folder, suffix in (("ttf", ".ttf"), ("woff2", ".woff2")):
+            target = home / "fonts" / folder / (font.stem + suffix)
+            target.parent.mkdir()
+            shutil.copyfile(font.parent.parent / folder / target.name, target)
+        shutil.copyfile(font, home / "source/base.ttf")
+        base["sha256"] = hashlib.sha256(font.read_bytes()).hexdigest()
+        (self.root / "pack/bases.json").write_text(json.dumps({"argon": [base], "iridium": [dict(base, address="families/iridium/source/base.ttf")]}))
+        other = self.root / "families/iridium"
+        shutil.copytree(home / "fonts", other / "fonts")
+        (other / "source").mkdir()
+        shutil.copyfile(font, other / "source/base.ttf")
+        (other / "source/build_iridium.py").write_text("""from pathlib import Path
+import shutil
+Path("build/ttf").mkdir()
+shutil.copyfile("base/Argon-Bold.ttf", "build/ttf/Argon-Bold.ttf")
+""")
+        (home / "source/build_argon.py").write_text("pass")
+        finish = home / "source/build_argon_1100.py"
+        prepare = """from pathlib import Path
+import os, shutil, signal
+Path('build/ttf').mkdir()
+shutil.copyfile('base/base.ttf', 'build/ttf/Argon-Bold.ttf')
+"""
+        for fault in ["raise OSError('full')", "os.kill(os.getpid(), signal.SIGTERM)", "return dst"]:
+            finish.write_text(prepare + f"""
+def fail(src, dst):
+    Path(dst).write_bytes(b'partial')
+    {fault}
+shutil.copyfile = fail
+""")
+            invoke(["iridium"], 1, b"argon: desktop transfer")
+            self.assertTrue((home / "fonts/ttf" / font.name).read_bytes() == font.read_bytes())
+            self.assertEqual((staged / "fonts/ttf" / font.name).read_bytes(), b"partial")
+            finish.write_text(prepare)
+            invoke(["iridium"], 0, b"argon: equal\niridium: equal")
+            self.assertTrue((staged.parent / "iridium/base/Argon-Bold.ttf").read_bytes() == font.read_bytes())
+
     def test_compare_only(self):
         import fcntl
         self.fixture()
@@ -394,6 +494,10 @@ Path('fonts/item.psf').write_bytes(Path('base/base.ttf').read_bytes() + record["
         refuse("bytes differ")
         self.assertEqual(output.read_bytes(), b"")
         output.write_bytes(b"a")
+        outside_fonts = work.parent / "base"
+        outside_fonts.symlink_to(self.root)
+        refuse("unsafe")
+        outside_fonts.unlink()
         other = work / "extra"
         other.touch()
         refuse("unexpected")
@@ -723,7 +827,9 @@ time.sleep(8)"""
             "-c",
             "from pathlib import Path;Path('fonts/a.psf').write_bytes(b'a')",
         ]
-        recipes = {"molybdenum": [script], "second": [script]}
+        recipes = rb.Recipes()
+        recipes.update(molybdenum=[script], second=[script])
+        recipes.after = {slug: [] for slug in recipes}
         entries = {"molybdenum": [], "second": [self.item]}
         patcher = patch.object(rb, "catalogue", return_value=(recipes, entries))
         patcher.start()
@@ -756,10 +862,10 @@ time.sleep(8)"""
         for operation in ("base", "compare"):
             original = getattr(rb, operation)
 
-            def contend(*args, original=original):
+            def contend(*args, original=original, **kwargs):
                 with self.assertRaisesRegex(ValueError, "lock"):
                     rb.run(self.root, ["second"])
-                return original(*args)
+                return original(*args, **kwargs)
 
             with (
                 patch.object(rb, operation, side_effect=contend) as called,

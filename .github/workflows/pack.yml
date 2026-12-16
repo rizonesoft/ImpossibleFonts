@@ -14,8 +14,8 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
         with:
@@ -26,13 +26,14 @@ jobs:
       - name: Install the isolated recipe launcher
         run: |
           sudo apt-get update
-          sudo apt-get install -y bubblewrap
+          sudo apt-get install -y bubblewrap=0.11.1-1ubuntu0.3
           python3 -m pip install uv==0.11.31
       - run: python3 -m pip install --quiet -r tools/requirements.txt
       - run: python3 -m playwright install --only-shell chromium
       - run: python3 tools/site.py check
       - run: python3 tools/pack.py check
       - run: python3 -m unittest discover -s tests
+      - run: uv run --no-project --python 3.13 --with-requirements tools/requirements-build.txt python tests/rebuild_sans.py
       - run: python3 .claude/skills/font-family-builder/scripts/check_site.py site
       - if: github.event_name != 'pull_request'
         run: python3 tools/os_sync.py status

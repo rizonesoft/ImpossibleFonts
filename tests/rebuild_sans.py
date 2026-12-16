@@ -41,7 +41,11 @@ def fixture(change):
                 widths["65"] += change
                 records[slug][name] = dict(
                     widths=widths,
-                    hhea=[h.ascent, h.descent, change + 7],
+                    hhea=[
+                        h.ascent,
+                        h.descent,
+                        change + 7 + sorted(f["measured_from"]).index(source),
+                    ],
                     win=[o.usWinAscent, o.usWinDescent],
                     typo=[o.sTypoAscender, o.sTypoDescender, o.sTypoLineGap],
                     cap=getattr(o, "sCapHeight", 0),
@@ -49,6 +53,34 @@ def fixture(change):
                     fixture=921567832,
                 )
     return dict(private_metrics=1, families=records)
+
+
+# Tables affected by the paired width and line changes, including rehinting
+# and the recompiled variable masters. Every other diagnostic is unexpected.
+AFFECTED = {
+    "argon": "GDEF GPOS HVAR OS/2 cvt glyf gvar hhea hmtx loca",
+    "argon-rounded": "GPOS OS/2 cvt glyf hhea hmtx loca",
+    "barium": "GPOS OS/2 glyf head hhea hmtx loca maxp",
+    "francium": "GDEF GPOS OS/2 glyf head hhea hmtx loca maxp",
+    "iridium": "GPOS OS/2 cvt glyf head hhea hmtx loca maxp",
+    "selenium-ui": "GDEF GPOS GSUB HVAR OS/2 cmap cvt glyf gvar head hhea hmtx loca maxp post",
+    "terbium": "GPOS OS/2 glyf head hhea hmtx loca",
+    "thallium": "GPOS OS/2 glyf head hhea hmtx kern loca",
+    "vanadium": "GPOS OS/2 glyf hhea hmtx kern loca",
+}
+
+
+def expected_changes(slug, diagnostics):
+    allowed = AFFECTED[slug].split()
+    found = set()
+    for line in diagnostics.splitlines():
+        _, _, detail = line.partition(": ")
+        if detail.startswith("glyph ") and "glyf" in allowed:
+            continue
+        if detail.strip() not in allowed:
+            return False
+        found.add(detail.strip())
+    return {"hhea", "hmtx"} <= found
 
 
 def check_styles(root, private, delta):
@@ -72,12 +104,16 @@ def check_styles(root, private, delta):
             patch.object(m, "directory", return_value=private),
             patch.object(m, "collect", return_value=data),
             patch.dict(os.environ, IMPOSSIBLE_METRICS=path.stem),
-            patch.object(rb.runpy, "run_path", return_value={"selected": m.selected}),
+            patch.object(
+                rb.runpy,
+                "run_path",
+                return_value={"selected": m.selected, "directory": m.directory},
+            ),
         ):
             try:
                 rb.rebuild(root, slug, recipes[slug], bases[slug])
             except ValueError as e:
-                if not any(": " + k in str(e) for k in ["hhea", "glyf", "hmtx"]):
+                if not expected_changes(slug, str(e)):
                     raise
             else:
                 raise AssertionError("test measurements did not change the output")
@@ -95,9 +131,19 @@ def check_styles(root, private, delta):
         rec = data["families"][slug]
         for style, r in rec.items():
             with TTFont(target / "fonts/ttf" / (style + ".ttf")) as f:
-                assert f["hhea"].lineGap == delta + 7, style
+                assert f["hhea"].lineGap == r["hhea"][2], style
                 assert f["hmtx"][f.getBestCmap()[65]][0] == r["widths"]["65"], style
                 assert f["hmtx"][f.getBestCmap()[66]][0] == r["widths"]["66"], style
+        for p in (target / "fonts/variable").glob("*.ttf"):
+            style = {
+                "francium": "Francium-Medium",
+                "argon": "Argon-",
+                "selenium-ui": "SeleniumUI-",
+            }[slug]
+            if slug != "francium":
+                style += "Italic" if "Italic" in p.name else "Regular"
+            with TTFont(p) as vf:
+                assert vf["hhea"].lineGap == rec[style]["hhea"][2], p
         print("verified", slug, len(rec), flush=True)
         shutil.copytree(target / "fonts", root / str(delta) / slug / "fonts")
         if slug == "terbium":
@@ -126,8 +172,9 @@ def check_styles(root, private, delta):
             "Thallium-" + ("Oblique" if weight == "Regular" else "BoldOblique"),
         ) == read("thallium", "Thallium-" + weight)
     for weight in ["Regular", "Medium", "SemiBold"]:
-        assert read("argon-rounded", "ArgonRounded-" + weight) == read(
-            "argon", "Argon-" + weight
+        assert read("argon-rounded", "ArgonRounded-" + weight) == (
+            read("argon", "Argon-" + weight)[0],
+            data["families"]["argon-rounded"]["ArgonRounded-Bold"]["hhea"][2],
         )
     for weight, t in [("Medium", 1 / 3), ("SemiBold", 2 / 3)]:
         ratio = lambda style: (
@@ -139,7 +186,11 @@ def check_styles(root, private, delta):
             read("terbium", n, True)[0]
             * ((1 - t) * ratio("Regular") + t * ratio("Bold"))
         )
-        assert read("terbium", n) == (expected, delta + 7), n
+        source = "Terbium-Regular" if weight == "Medium" else "Terbium-Bold"
+        assert read("terbium", n) == (
+            expected,
+            data["families"]["terbium"][source]["hhea"][2],
+        ), n
     print(delta, "unmatched, borrowed, inherited, interpolated passed")
 
 

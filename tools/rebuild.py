@@ -16,7 +16,7 @@ import tarfile
 import tempfile
 import time
 import zipfile
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urljoin, urlsplit
@@ -101,7 +101,9 @@ def validate(item):
             raise ValueError(f"invalid address {address}")
 
 
-SANS = frozenset("argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui".split())
+SANS = frozenset(
+    "argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui".split()
+)
 DONORS = {
     "argon-rounded": ("Regular", "Medium", "SemiBold", "Bold"),
     "barium": ("Regular", "Medium", "SemiBold", "Bold"),
@@ -173,7 +175,11 @@ def catalogue(root):
         slugs = [v for k, v in fields if k == "slug"]
         if len(slugs) > 1:
             raise ValueError(f"{where}: {slugs!r}: duplicate slug")
-        if not slugs or not isinstance(slugs[0], str) or not re.fullmatch("[a-z0-9-]+", slugs[0]):
+        if (
+            not slugs
+            or not isinstance(slugs[0], str)
+            or not re.fullmatch("[a-z0-9-]+", slugs[0])
+        ):
             raise ValueError(f"{where}: invalid slug {slugs!r}")
         slug = slugs[0]
         if slug in recipes:
@@ -181,8 +187,12 @@ def catalogue(root):
         record = decode(fields, slug)
         recipes[slug] = record.get("build")
         after = record.get("after", [])
-        if (not isinstance(after, list) or not all(isinstance(key, str) for key in after)
-                or len(set(after)) != len(after) or (slug in DONORS and after != ["argon"])):
+        if (
+            not isinstance(after, list)
+            or not all(isinstance(key, str) for key in after)
+            or len(set(after)) != len(after)
+            or (slug in DONORS and after != ["argon"])
+        ):
             raise ValueError(f"{slug}: invalid after list")
         recipes.after[slug] = after
     ordered(recipes, recipes.after)
@@ -201,7 +211,9 @@ def catalogue(root):
         try:
             for item in items:
                 validate(item)
-                if slug in DONORS and (item["name"].startswith("Argon-") or "/argon/" in item["address"]):
+                if slug in DONORS and (
+                    item["name"].startswith("Argon-") or "/argon/" in item["address"]
+                ):
                     raise ValueError("stale Argon donor record")
             unique((i["name"], i) for i in items)
         except ValueError as error:
@@ -366,7 +378,19 @@ def command(argv, work, seconds=900, *, label=None, **options):
         raise InterruptedError(f"{label or argv}: cancelled")
 
 
+def complete(font):
+    # FontTools decodes tables even when the final SFNT alignment bytes are missing.
+    if font.flavor is None:
+        stream = font.reader.file
+        size = stream.seek(0, os.SEEK_END)
+        for entry in font.reader.tables.values():
+            if entry.offset + ((entry.length + 3) & ~3) > size:
+                raise ValueError("truncated SFNT table or padding")
+
+
 def differences(a, b):
+    complete(a)
+    complete(b)
     if (a.flavor, a.sfntVersion) != (b.flavor, b.sfntVersion):
         yield "container differs"
     for tag in sorted(set(a.reader.keys()) | set(b.reader.keys())):
@@ -389,11 +413,22 @@ def differences(a, b):
                         yield f"glyph {name}"
 
 
-def compare(expected, actual):
+def inventory(folder, paths):
+    result = set()
+    for path in paths:
+        if path.is_relative_to(folder):
+            if not path.stat().st_mode & 0o444:
+                raise ValueError(f"unreadable {path}")
+            result.add(path.relative_to(folder))
+    return result
+
+
+def compare(expected, actual, *, work=None):
     errors = []
-    left, right = (
-        {p.relative_to(folder) for p in tree(folder)} for folder in (expected, actual)
-    )
+    left = inventory(expected, tree(expected))
+    right = inventory(actual, tree(work or actual))
+    if not actual.is_dir():
+        raise ValueError(f"missing directory {actual}")
     if not left and not right:
         raise ValueError(f"no reference fonts in {expected}")
     for name in sorted(left | right):
@@ -420,45 +455,98 @@ def compare(expected, actual):
     return errors
 
 
+def check_mounts(runtime, private):
+    private = private.resolve()
+    for folder in runtime:
+        mount = Path(folder).resolve()
+        if mount.is_relative_to(private) or private.is_relative_to(mount):
+            raise ValueError("private measurements overlap a runtime mount")
+
+
 def measured(root, slug, work, step):
     """Give the recipe one family of numbers on stdin and only its own open inputs."""
     launcher = shutil.which("bwrap", path=os.defpath)
     if not launcher:
         raise ValueError("install bubblewrap to isolate the recipe")
-    if step[:2] != ["python3", "-I"] or sys.version_info[:2] != (3, 13):
+    if sys.version_info[:2] != (3, 13):
         raise ValueError("expected an isolated Python 3.13 recipe")
     reader = runpy.run_path(str(child(root, "tools/measure.py")))
     records = reader["selected"](slug)
-    args = [launcher, "--unshare-all", "--die-with-parent", "--clearenv", "--dev", "/dev",
-            "--proc", "/proc", "--tmpfs", "/tmp", "--bind", str(work), "/work", "--chdir", "/work",
-            "--setenv", "HOME", "/tmp", "--setenv", "PATH", str(Path(sys.executable).parent) + ":/usr/bin",
-            "--setenv", "LANG", "C.UTF-8"]
+    args = [
+        launcher,
+        "--unshare-all",
+        "--die-with-parent",
+        "--clearenv",
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--tmpfs",
+        "/tmp",
+        "--bind",
+        str(work),
+        "/work",
+        "--chdir",
+        "/work",
+        "--setenv",
+        "HOME",
+        "/tmp",
+        "--setenv",
+        "PATH",
+        str(Path(sys.executable).parent) + ":/usr/bin",
+        "--setenv",
+        "LANG",
+        "C.UTF-8",
+    ]
     python = Path(sys.executable)
     runtime = ["/usr", "/lib", "/lib64", sys.base_prefix, sys.prefix]
     if python.is_symlink() and python.readlink().is_absolute():
         runtime.append(str(python.readlink().parent.parent))
-    runtime.extend(p for p in sys.path if Path(p).name == "site-packages" and not Path(p).is_relative_to(sys.prefix))
+    runtime.extend(
+        p
+        for p in sys.path
+        if Path(p).name == "site-packages" and not Path(p).is_relative_to(sys.prefix)
+    )
+    check_mounts(runtime, reader["directory"]())
     for folder in dict.fromkeys(runtime):
         if Path(folder).is_dir():
             args.extend(["--ro-bind", folder, folder])
-    if step[2:] == ["/recipe.py", slug]:
-        args.extend(["--ro-bind", str(child(root, "tools/sans.py")), "/recipe.py"])
+    args.extend(["--ro-bind", str(child(root, "tools/sans.py")), "/recipe.py"])
     with os.fdopen(os.memfd_create("layout"), "w+b") as stream:
         payload = json.dumps(records).encode()
         if stream.write(payload) != len(payload):
             raise ValueError("incomplete layout input")
         stream.seek(0)
         # Third-party tools can echo the input on exceptions. Keep their streams private.
-        command([*args, sys.executable, *step[1:]], work, stdin=stream, env={},
-                label="isolated recipe", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            command(
+                [*args, sys.executable, *step[1:]],
+                work,
+                stdin=stream,
+                env={},
+                label="isolated recipe",
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        except (ValueError, OSError) as exc:
+            phase = "launch"
+            marker = child(work, "build/phase")
+            if marker.is_file():
+                with marker.open("rb") as handle:
+                    status = handle.read(32)
+                if status in (
+                    b"intermediate",
+                    b"generation",
+                    b"desktop transfer",
+                    b"web transfer",
+                    b"compression",
+                ):
+                    phase = status.decode()
+            raise ValueError(f"{phase}: {exc}") from exc
 
 
 def compare_family(home, work, slug):
-    for folder in (home / "fonts", work / "fonts"):
-        for path in tree(folder):
-            if not path.stat().st_mode & 0o444:
-                raise ValueError(f"unreadable {path}")
-    errors = compare(home / "fonts", work / "fonts")
+    errors = compare(home / "fonts", work / "fonts", work=work)
     if errors:
         raise ValueError("\n".join(errors))
     print(f"{slug}: equal")
@@ -504,29 +592,57 @@ def rebuild(root, slug, steps, items):
     with Archives() as archives:
         for item in items:
             try:
-                stage(base(cache, item, root, archives), work / "base" / item["name"],
-                      "base", item["sha256"])
+                stage(
+                    base(cache, item, root, archives),
+                    work / "base" / item["name"],
+                    "base",
+                    item["sha256"],
+                )
             except Exception as e:
                 raise ValueError(f"{item['name']}: {e}") from e
     for style in DONORS.get(slug, ()):
         filename = f"Argon-{style}.ttf"
         src = child(root, "build/rebuild/argon/fonts/ttf/" + filename)
         stage(src, work / "base" / filename, "donor")
-    if not isinstance(steps, list) or not steps:
-        raise TypeError("invalid recipe")
     for step in steps:
-        if (
-            not isinstance(step, list)
-            or not step
-            or not all(isinstance(arg, str) for arg in step)
-        ):
-            raise ValueError("invalid command")
         if slug in SANS:
             measured(root, slug, work, step)
         else:
             command([sys.executable, *step[1:]] if step[0] == "python3" else step, work)
-    list(tree(work))
-    compare_family(home, work, slug)
+    with cancellable("comparison"):
+        compare_family(home, work, slug)
+
+
+def validate_recipe(slug, steps):
+    if not isinstance(steps, list) or not steps:
+        raise ValueError(f"{slug}: invalid recipe")
+    if slug in SANS and steps != [["python3", "-I", "/recipe.py", slug]]:
+        raise ValueError(f"{slug}: invalid measured command")
+    for step in steps:
+        if (
+            not isinstance(step, list)
+            or not step
+            or not all(
+                isinstance(arg, str) and arg and "\x00" not in arg for arg in step
+            )
+        ):
+            raise ValueError(f"{slug}: invalid command")
+
+
+@contextmanager
+def cancellable(stage):
+    def cancel(*_):
+        raise InterruptedError(f"{stage} cancelled")
+
+    handlers = {
+        sig: signal.signal(sig, cancel)
+        for sig in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT)
+    }
+    try:
+        yield
+    finally:
+        for sig, handler in handlers.items():
+            signal.signal(sig, handler)
 
 
 def run(root, args):
@@ -544,11 +660,12 @@ def run(root, args):
         raise ValueError(
             "unknown family or missing build command: " + ", ".join(missing)
         )
-    if not checking and isinstance(recipes, Recipes):
+    if not checking:
         selected = ordered(selected, recipes.after)
         for slug in selected:
             if not recipes[slug]:
                 raise ValueError(f"{slug}: missing dependency recipe")
+            validate_recipe(slug, recipes[slug])
     build = safe(root / "build")
     build.mkdir(exist_ok=True)
     with safe(build / "rebuild.lock").open("a") as lock:
@@ -559,9 +676,15 @@ def run(root, args):
         for slug in selected:
             try:
                 if checking:
-                    compare_family(child(root, "families/" + slug), child(root, "build/rebuild/" + slug), slug)
+                    with cancellable("comparison"):
+                        compare_family(
+                            child(root, "families/" + slug),
+                            child(root, "build/rebuild/" + slug),
+                            slug,
+                        )
                 else:
-                    rebuild(root, slug, recipes[slug], bases[slug])
+                    with cancellable("staging"):
+                        rebuild(root, slug, recipes[slug], bases[slug])
             except Exception as e:
                 raise ValueError(f"{slug}: {e}") from e
 
@@ -580,8 +703,14 @@ if __name__ == "__main__":
     try:
         requirements = child(ROOT, "tools/requirements-build.txt")
         home = Path(pwd.getpwuid(os.getuid()).pw_dir)
-        trusted = os.pathsep.join([str(home / ".local/bin"), str(Path(sys.base_prefix) / "bin"),
-                                   "/usr/local/bin", os.defpath])
+        trusted = os.pathsep.join(
+            [
+                str(home / ".local/bin"),
+                str(Path(sys.base_prefix) / "bin"),
+                "/usr/local/bin",
+                os.defpath,
+            ]
+        )
         uv = shutil.which("uv", path=trusted)
         if not uv:
             raise ValueError(
@@ -607,7 +736,8 @@ if __name__ == "__main__":
                 "import runpy,sys; sys.exit(runpy.run_path(sys.argv[1])['main'](sys.argv[2:]))",
                 __file__,
                 *sys.argv[1:],
-            ], env,
+            ],
+            env,
         )
     except (OSError, ValueError) as e:
         sys.exit(f"rebuild: {e}")
