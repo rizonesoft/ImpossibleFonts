@@ -133,3 +133,28 @@ class SymbolAssets(unittest.TestCase):
             self.assertEqual(sorted(p.name for p in root.iterdir()), ["a", "b", "c"])
             for target in (a, b, c):
                 self.assertEqual(target.read_bytes(), b"retry")
+
+    def test_retirement_failure_restores_all_files(self):
+        publish = runpy.run_path(str(SOURCE / "publication.py"))["publication"]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("a", "b"):
+                (root / name).write_bytes(b"previous")
+            rename = Path.rename
+            attempts = []
+
+            def full(source, destination):
+                if source.name == ".symbol-publication" and not attempts:
+                    attempts.append(source)
+                    raise OSError(28, "retirement failed")
+                return rename(source, destination)
+
+            with patch.object(Path, "rename", full), self.assertRaises(OSError), publish(root) as output:
+                for name in ("a", "b", "c"):
+                    (output / name).write_bytes(b"replacement")
+            for name in ("a", "b"):
+                self.assertEqual((root / name).read_bytes(), b"previous")
+            self.assertFalse((root / "c").exists())
+            with publish(root) as output:
+                (output / "a").write_bytes(b"retry")
+            self.assertEqual((root / "a").read_bytes(), b"retry")

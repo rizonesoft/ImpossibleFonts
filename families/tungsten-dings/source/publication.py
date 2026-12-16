@@ -38,13 +38,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def retire(pending):
-    # A rename is the commit point. Never remove recovery data from a live journal.
-    with tempfile.TemporaryDirectory(dir=pending.parent) as temp:
-        pending.rename(Path(temp) / "finished")
-
-
-def recover(root, pending):
+def recover(root, pending, retired):
     if not os.path.lexists(pending):
         return
     directory(pending)
@@ -78,7 +72,7 @@ def recover(root, pending):
             failures.append(error)
     if failures:
         raise OSError("publication recovery incomplete, preserve journal and retry") from failures[0]
-    retire(pending)
+    pending.rename(retired)
 
 
 @contextmanager
@@ -89,8 +83,12 @@ def publication(destination):
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         pending = root / ".symbol-publication"
-        recover(root, pending)
-        with tempfile.TemporaryDirectory(dir=root) as temp:
+        if os.path.lexists(pending):
+            with tempfile.TemporaryDirectory(dir=root) as temp:
+                recover(root, pending, Path(temp) / "retired")
+        # Reuse the original staging name for retirement so no directory allocation
+        # is required between installing the new files and committing the batch.
+        with tempfile.TemporaryDirectory(dir=root, ignore_cleanup_errors=True) as temp:
             staging = Path(temp)
             output = staging / "new"
             output.mkdir()
@@ -121,9 +119,10 @@ def publication(destination):
                     os.replace(pending / f"ready-{index}", target)
                     if digest(target) != after:
                         raise OSError("publication readback failed")
+                # This rename commits the batch. A failed rename still owes full rollback.
+                pending.rename(staging)
             except BaseException:
-                recover(root, pending)
+                recover(root, pending, staging)
                 raise
-            retire(pending)
     finally:
         os.close(lock)
