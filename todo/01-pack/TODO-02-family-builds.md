@@ -35,7 +35,7 @@ title: "TODO-02 -- Family Builds"
 | 1 | §1 | Families that need no measurements | T01 §1 | [x] |
 | 2 | §2 | Private measurements of the replaced fonts | T01 §1 | [x] |
 | 3 | §3 | Sans families that match a replaced font | §1, §2 | [x] |
-| 4 | §4 | Serif and handwriting families that match a replaced font | §1, §2 | [ ] |
+| 4 | §4 | Serif and handwriting families that match a replaced font | §1, §2 | [x] |
 | 5 | §5 | Remaining families that match a replaced font | §1, §2 | [ ] |
 | 6 | §6 | Argon Narrow and the bitmap containers | §2 | [ ] |
 | 7 | §7 | Width claims proved against the originals | §2 | [ ] |
@@ -232,9 +232,12 @@ Silicon and Gold keep the widths of their base and match only the line height, w
 - [x] Repair and version affected fonts from `families/<slug>/source` under the reference contract above. Done when: desktop and web names pass, every table difference is justified, both specimens and the pack match, and rendered glyphs pass inspection. Cheaper substitute: changing metadata in the binary.
 - [x] Write or correct `source/README.md` of each under docs/rebuild.md. Done when: each lists its verified bases, measured runtime and standalone command that reproduces the release. Cheaper substitute: the script as its own explanation.
 - [x] Record the comparison against v2.005 in `docs/rebuild.md`. Done when: all 172 outputs are accounted for and all nine families report equal after repairs. Cheaper substitute: accepting a documented difference.
-- [ ] Commit: `fonts: serif and handwriting families that match a replaced font`
+- [x] Commit: `fonts: serif and handwriting families that match a replaced font`
 
 **Test checkpoint:** With the private selection, `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py calcium germanium platinum boron cerium cesium copper gold silicon` exits 0 with nine equal results and 172 paths. Move a glyph separately in one staged static TTF, variable TTF and WOFF2. For each, `command -p python3 -I tools/rebuild.py --compare-only <slug>` exits 1 naming the family, file, glyf table and glyph, leaves the staged tree unchanged and exits 0 after restoration.
+
+> **Verified:** 2026-12-16 | §4 | a7dcb60a9b33da1508c1199b6b16c767504ca09f
+> **Review:** `docs/reviews/d01-t02-s4.json`
 
 ## 5. Remaining families that match a replaced font
 
