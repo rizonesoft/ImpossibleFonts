@@ -11,8 +11,8 @@ SAMPLE=[
 "╔══════════════════════════════╗",
 "║ C:\\IMPOSSIBLE> dir /w        ║",
 "╟──────────────────────────────╢",
-"║ ░▒▓█ Bismuth 1.000 █▓▒░      ║",
-"║ ┌─────┬─────┐  ♠♣♥♦ ☺☻ ►◄▲▼ ║",
+"║ ░▒▓█ Bismuth 1.001 █▓▒░      ║",
+"║ ┌─────┬─────┐  ♠♣♥♦ ☺☻ ►◄▲▼  ║",
 "║ │ ½ ¼ │ « » │  Ç ü é â å ñ ß ║",
 "║ └─────┴─────┘  α Γ π Σ ∞ ≈ √ ║",
 "╚══════════════════════════════╝",
@@ -58,11 +58,11 @@ def main(out):
     im.save(os.path.join(img,'bismuth-sizes.png'))
     # code page 437 table
     with open(os.path.join(docs,'bismuth-cp437-mapping.csv'),'w',newline='',encoding='utf-8') as f:
-        w=csv.writer(f); w.writerow(['byte','unicode','character','name'])
+        w=csv.writer(f,lineterminator='\n'); w.writerow(['byte','unicode','character','name'])
         for b,u in enumerate(CP437):
             w.writerow(['0x%02X'%b,'U+%04X'%u,'' if u<0x20 else chr(u),unicodedata.name(chr(u),'NULL' if u==0 else '')])
     L=['# Bismuth: byte to Unicode table (IBM code page 437, graphic form)','',
-       'The .fon and console (.psfu) files hold these 256 characters in this order. The BDF, PCF, OTB and TTF files hold them at the Unicode code points shown, plus the rest of the base font\'s characters.','',
+       'The FON and PSF files use the 256 slots below. The BDF, PCF and OTB files use Unicode and include additional characters from the open bases. The TTF and WOFF2 files omit the null control.','',
        '| | '+' | '.join('_%X'%c for c in range(16))+' |','|---|'+'---|'*16]
     for r in range(16):
         cells=[]

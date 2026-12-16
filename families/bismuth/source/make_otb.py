@@ -7,7 +7,9 @@ for bdf in sorted(glob.glob(os.path.join(src,'Bismuth-*.bdf'))):
     f=fontforge.font(); f.encoding='UnicodeFull'
     f.importBitmaps(bdf)
     f.familyname='Bismuth %s'%tag; f.fontname='Bismuth%s-Regular'%tag; f.fullname='Bismuth %s Regular'%tag
-    f.version='1.000'; f.os2_vendor='RZNT'
+    f.version='1.001'; f.os2_vendor='RZNT'
     f.copyright=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'COPYRIGHT.txt')).read().strip()
+    f.sfnt_names = tuple(record for record in f.sfnt_names if record[1] != 'UniqueID')
+    f.appendSFNTName('English (US)', 'UniqueID', '1.001;RZNT;' + f.fontname)
     f.generate(os.path.join(dst,'Bismuth%s-Regular.otb'%tag),'otb')
     f.close()

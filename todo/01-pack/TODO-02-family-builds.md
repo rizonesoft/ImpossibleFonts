@@ -321,15 +321,15 @@ Silicon and Gold keep the widths of their base and match only the line height, w
 1. Provision and verify the tools, stage non-Python inputs, wire both isolated workers and pass the selected record in memory. Done when: each family has a single callable command.
 2. Exercise the first builds, repair the sources and adopt verified changes. Done when: both families rebuild equal.
 
-- [ ] Replace fixed folders with arguments in the build sources of `argon-narrow` and `bismuth`. Done when: both build in isolation from staged inputs and none of their files names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
-- [ ] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for both. Cheaper substitute: a note in the README.
-- [ ] Write or correct `source/README.md` of each, with the bases, the command and the time it takes. Done when: someone who follows only that file gets the same fonts. Cheaper substitute: the script as its own explanation.
-- [ ] Fetch a pinned FontForge AppImage into `build/tools/` from `tools/rebuild.py`. Done when: it runs without an administrator and a changed byte is refused. Cheaper substitute: asking for a system package.
-- [ ] Build the OTB files of Bismuth with it. Done when: all ten equal the committed ones. Cheaper substitute: leaving them out.
-- [ ] Exercise both isolated recipes in Linux CI with verified public inputs. Done when: the Argon Narrow measurements affect the intended fields, Bismuth runs without a selection, all ten OTB strikes agree with the fresh cells and a corrupt tool is refused. Cheaper substitute: counting files.
-- [ ] Repair replacement names and deterministic metadata at source. Done when: every table and container difference against v2.007 is accounted for in docs/rebuild.md, affected releases are versioned and regenerated, both specimen copies and the pack pass inspection, and failed adoption is recoverable. Cheaper substitute: accepting previous metadata.
-- [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal` with the complete 69 paths. Cheaper substitute: accepting a difference unread.
-- [ ] Commit: `fonts: argon Narrow and the bitmap containers`
+- [x] Replace fixed folders with arguments in the build sources of `argon-narrow` and `bismuth`. Done when: both build in isolation from staged inputs and none of their files names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
+- [x] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for both. Cheaper substitute: a note in the README.
+- [x] Write or correct `source/README.md` of each, with the bases, the command and the time it takes. Done when: someone who follows only that file gets the same fonts. Cheaper substitute: the script as its own explanation.
+- [x] Fetch a pinned FontForge AppImage into `build/tools/` from `tools/rebuild.py`. Done when: it runs without an administrator and a changed byte is refused. Cheaper substitute: asking for a system package.
+- [x] Build the OTB files of Bismuth with it. Done when: all ten equal the committed ones. Cheaper substitute: leaving them out.
+- [x] Exercise both isolated recipes in Linux CI with verified public inputs. Done when: the Argon Narrow measurements affect the intended fields, Bismuth runs without a selection, all ten OTB strikes agree with the fresh cells and a corrupt tool is refused. Cheaper substitute: counting files.
+- [x] Repair replacement names and deterministic metadata at source. Done when: every table and container difference against v2.007 is accounted for in docs/rebuild.md, affected releases are versioned and regenerated, both specimen copies and the pack pass inspection, and failed adoption is recoverable. Cheaper substitute: accepting previous metadata.
+- [x] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal` with the complete 69 paths. Cheaper substitute: accepting a difference unread.
+- [x] Commit: `fonts: argon Narrow and the bitmap containers`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py argon-narrow bismuth` exits 0 with two equal results. Move one glyph separately in an Argon Narrow TTF and WOFF2 and one Bismuth OTB. Separately change a byte in each of BDF, PCF, PSF and FON. Run `command -p python3 -I tools/rebuild.py --compare-only <slug>` each time. Require exit 1 identifying the file and table or byte difference, unchanged staged files and exit 0 after restoration.
 

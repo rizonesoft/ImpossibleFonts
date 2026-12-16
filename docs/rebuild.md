@@ -184,3 +184,33 @@ The paired suite also compares the decoded web outlines, hints, math constants, 
 The symbol generators use a recovery journal for each invocation. After an interrupted replacement, the next invocation restores and verifies every original before generating new assets. If storage is unavailable during rollback, the other originals are still recovered and the journal stays in place for the next attempt. This protects local generation on the supported Linux filesystem. A reader looking between individual replacements can still see a partial set before recovery.
 
 Both open sets check terminal joins for the static faces and all supported Nickel variable weights in TTF and WOFF2. They compare upright and italic drawings across the box, block, braille, Powerline and legacy computing ranges at each weight.
+
+## Argon Narrow and Bismuth
+
+Use Linux x86-64, bubblewrap and the Python setup above. Install xfonts-utils for Bismuth and check that /usr/bin/bdftopcf reports 1.1. Only Argon Narrow needs the selected private snapshot. To run independently, give either slug alone.
+
+~~~sh
+command -p python3 -I tools/rebuild.py argon-narrow bismuth
+~~~
+
+The launcher downloads the [FontForge 20251009 Linux AppImage](https://github.com/fontforge/fontforge/releases/tag/20251009) to build/tools. Its SHA-256 is bf72ec45305c663da7d2288822b7d2cfc37846716322bdca4075273c0cef8294. Each run verifies the cached bytes and the staged copy, extracts into a fresh directory without FUSE in a separate network namespace and checks the extracted tree including link text and executable bits. The recipe sees the verified runtime read-only. A previous extraction is never used.
+
+For a cache mismatch, move the affected digest file out of build/tools for inspection and retry with access to the official release. For an incomplete conversion, recover free space or the missing dependency and repeat the command. The launcher rebuilds its staging area and releases its lock even after a failed worker. No recipe writes the published folders. The open checks in tests/rebuild_fontforge.py use synthetic changes to public advances and metrics, including the useTypo flag, and exercise both recipes without licensed files.
+
+### Comparison against v2.007
+
+The sorted inventory of 69 font paths is pinned in tests/test_rebuild.py. The four Liberation Sans Narrow SFDs, small_figures.pe, five bitmap bases and the Terminus, X11 and Liberation attribution and licence files remain unchanged. Two successive builds gave identical bytes across all outputs.
+
+- Argon Narrow 1.001 has four TTFs and four WOFF2s. Bismuth 1.001 has ten TTFs and ten WOFF2s. For all 28 files the name changes are limited to the unique ID, version and design description (3, 5 and 10). Both generators now describe their own typefaces. The head revision and checksum adjustment changed, as did the modified date in the four Narrow TTFs and all 14 web fonts. All other tables match, including drawings, components, hinting, positioning, mappings and style links.
+- Each of the ten Bismuth OTBs comes from the newly generated BDF. The embedded BDF version and name IDs 3 and 5 changed. The unique ID now uses the version, vendor and PostScript name. The generator removes the variable FFTM timestamp table and sets both head dates to 16 December 2026. The revision and checksum changed. EBLC, EBDT and all remaining tables match.
+- The ten BDFs, ten decompressed PCFs and one FON differ only in the version string. The ten compressed PSFs are byte-identical. The CP437 mapping CSV uses LF throughout, with no changed mapping.
+
+### Readback and rendered checks
+
+OpenType Sanitizer accepted the 28 outline files. HarfBuzz returned the same glyphs, advances and offsets as v2.007 for Argon Narrow in both formats and all styles with fractions, superior figures, ss01, Romanian local forms, kerning and slashed zero switched on and off separately. All 656 shared advances per style matched the selection. The angle follows each open SFD.
+
+The [Bismuth readback](../families/bismuth/docs/checks/verify.txt) covers ten sizes. It checks all 256 OEM slots in each FON strike and the PSF pixels and Unicode aliases. It compares BDF bounds and rows and uses FreeType to compare PCF, OTB and outline mappings, advances and pixels with the source cells. The two outline formats omit the blank null control and were checked with and without hinting.
+
+Chromium loaded both family specimens and both site copies at 1100 by 720. The condensed Ar and the adjacent text stayed separate on both Narrow pages. A separate 34 px rendering of all four styles showed clear accents and comma marks, with no collisions in AVATAR. Both Bismuth pages showed a blue console preview with intact rules and readable symbols. The ten standalone samples exposed a short line beside the card suits. The sample generator now gives all eight box rows 32 cells. The regenerated images show continuous right borders from 4x6 through 10x18.
+
+The publication drill compared contents and modes for 1,026 paths. It restored every original after a simulated interruption halfway through and a disk-full error near the end, then verified a clean retry and 157 replacements. In disposable staged copies, moving A in each Narrow format and shifting a Bismuth OTB drawing identified glyf and EBDT respectively. Separate single-byte changes in BDF, PCF, PSF and FON identified each file. Compare-only preserved every mutation and returned equality after each restoration. Both relocated callers, Python 3.13 and 3.14, reproduced both families.

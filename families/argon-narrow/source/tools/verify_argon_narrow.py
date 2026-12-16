@@ -4,12 +4,17 @@ import sys
 from fontTools.ttLib import TTFont
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools"))
 from measure import selected
-r = selected("argon-narrow")["ArgonNarrow-" + sys.argv[2]]
+style = sys.argv[2]
+if style not in ("Regular", "Bold", "Italic", "BoldItalic"):
+    sys.exit("invalid style")
+r = selected("argon-narrow")["ArgonNarrow-" + style]
+source = Path(__file__).resolve().parents[1] / "src" / (style + ".sfd")
+angle = next(float(line.split()[1]) for line in source.read_text().splitlines() if line.startswith("ItalicAngle:"))
 f = TTFont(sys.argv[1])
 cm = f.getBestCmap(); hm = f["hmtx"]; o = f["OS/2"]; hh = f["hhea"]; p = f["post"]
 w = {int(k): v for k, v in r["widths"].items()}
 shared = [c for c in cm if c in w]
-diff = [(hex(c), hm[cm[c]][0], w[c]) for c in shared if hm[cm[c]][0] != w[c]]
+diff = [c for c in shared if hm[cm[c]][0] != w[c]]
 print(f"{sys.argv[1]}: {len(cm)} chars, shared {len(shared)}, width differences {len(diff)}")
 print("Arial Narrow chars missing:", len([c for c in w if c not in cm]), " extra in Argon Narrow:", len([c for c in cm if c not in w]))
 chk = {"hhea": ([hh.ascent, hh.descent, hh.lineGap], r["hhea"]),
@@ -19,7 +24,10 @@ chk = {"hhea": ([hh.ascent, hh.descent, hh.lineGap], r["hhea"]),
        "avg": (o.xAvgCharWidth, r["avg"]),
        "underline": ([p.underlinePosition, p.underlineThickness], r["underline"]),
        "strike": ([o.yStrikeoutPosition, o.yStrikeoutSize], r["strike"]),
-       "italicAngle": (p.italicAngle, r["italicAngle"])}
+       "italicAngle": (p.italicAngle, angle)}
+failed = bool(diff)
 for k, (a, b) in chk.items():
     same = (list(a) == list(b)) if isinstance(a, list) else (a == b)
+    failed |= not same
     print(f"  {k:12s} {'same' if same else 'DIFF'}")
+sys.exit(int(failed))

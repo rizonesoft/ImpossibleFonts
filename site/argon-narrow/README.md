@@ -3,7 +3,7 @@
 `index.html` is a self-contained type specimen: open it in a browser, or publish this folder with
 GitHub Pages. It needs no internet connection. Fonts are self-hosted in `f/`:
 
-- `ArgonNarrow-*.woff2`: Argon Narrow 1.000, the four styles.
+- `ArgonNarrow-*.woff2`: Argon Narrow 1.001, the four styles.
 - `OriginalNarrow-*.woff2`: the unmodified base font, renamed, used only for the side-by-side comparison
   (same GPL licence with font exceptions, see `../License.txt`).
 

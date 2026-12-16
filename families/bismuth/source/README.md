@@ -1,24 +1,17 @@
-# Bismuth source
+# Building Bismuth 1.001
 
-Everything needed to rebuild Bismuth 1.000 from scratch. Python 3 with Pillow, fontTools (with brotli),
-freetype-py and opentype-sanitizer; `bdftopcf`, `pcf2bdf` and FontForge (for the OTB files).
+Use Linux x86-64 with bubblewrap, uv in ~/.local/bin, Python 3.13 available to uv and bdftopcf 1.1 from xfonts-utils in /usr/bin. Check with `bdftopcf -version`. No private selection is required. From the repository root run the following.
 
-| File | What it does |
-|---|---|
-| `inputs/ter-u12n.bdf`, `ter-u16n.bdf`, `ter-u18n.bdf` | Terminus Font 4.49.1, normal weight, Unicode (OFL 1.1, see `inputs/licences/Terminus-OFL.txt`) |
-| `inputs/4x6.bdf`, `5x8.bdf` | X11 misc-fixed, public domain (see `inputs/licences/xfonts-base-copyright.txt`) |
-| `cp437.py` | IBM code page 437 byte to Unicode table (graphic form, 0x01-0x1F symbols, 0x7F house) |
-| `bdflib.py` | Small BDF reader |
-| `cells.py` | The per-size recipe: places each base glyph in its cell, emboldens or squeezes where needed, draws box lines, blocks and shades, and holds the few hand-drawn glyphs |
-| `writers.py` | Writes BDF, PSF2 (Linux console), Windows FNT 2.0 inside a 16-bit .FON, and pixel-outline TTF |
-| `build_bismuth.py` | Runs it all: `python3 build_bismuth.py <out>` writes `<out>/fonts/{bdf,pcf,psf,fon,ttf,woff2}` and `build-report.json` |
-| `make_otb.py` | FontForge script: `fontforge -lang=py -script make_otb.py <out>/fonts/bdf <out>/fonts/otb` |
-| `verify_bismuth.py` | Reads every output back and compares it pixel by pixel with the recipe: `python3 verify_bismuth.py <out>` |
-| `make_docs.py` | Glyph sheets, sample pictures, the before/after picture and the code page table: `python3 make_docs.py <out>` |
-| `sheets.py` | Draws glyph sheets |
-| `COPYRIGHT.txt` | The copyright line written into every format |
+~~~sh
+command -p python3 -I tools/rebuild.py bismuth
+uv run --no-project --with-requirements tools/requirements-build.txt python -I families/bismuth/source/verify_bismuth.py build/rebuild/bismuth
+~~~
 
-Build order: `build_bismuth.py`, then `make_otb.py`, then `verify_bismuth.py`, then `make_docs.py`.
+Expect `bismuth: equal` followed by zero verification failures. A warm build takes about six seconds. The first run downloads the 59 MB FontForge 20251009 AppImage. The [launcher](../../../docs/rebuild.md) verifies and extracts it without FUSE and uses it for all ten OpenType bitmap files.
+
+The verified [inputs](../../../pack/bases.json) are Terminus 4.49.1 (ter-u12n, ter-u16n, ter-u18n) and X11 misc-fixed (4x6 and 5x8). See [Terminus licence](inputs/licences/Terminus-OFL.txt) and [X11 attribution](inputs/licences/xfonts-base-copyright.txt). The recipe in cells.py places the drawings in ten cells and draws joins, blocks and shades. The build produces BDF, PCF, PSF, Windows FON, TTF and WOFF2, then FontForge converts the fresh BDFs to OTB and finish_otb.py sets stable dates. FreeType reads PCF directly. The verifier also decodes the BDF, console and Windows files and checks both outline formats and the OTB strikes.
+
+To regenerate the sheets, code page table and samples, run `uv run --no-project --with-requirements tools/requirements-build.txt python -I families/bismuth/source/make_docs.py OUTPUT` with a fresh output directory. The specimen in specimen/index.html uses the ten web fonts and before-after.png in specimen/f.
 
 No Microsoft font data is used or needed. Terminal's cell sizes are the ones Windows lists publicly
 for its console raster font (4x6, 6x8, 8x8, 16x8, 5x12, 7x12, 8x12, 16x12, 12x16, 10x18), and the

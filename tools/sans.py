@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import runpy
 import shutil
+import subprocess
 import sys
 
 from fontTools.ttLib.woff2 import compress
@@ -31,6 +32,23 @@ def transfer(source, destination):
 
 def build(slug, records):
     phase("generation")
+    if slug in ("argon-narrow", "bismuth"):
+        forge = "/fontforge/AppRun"
+        home = Path.cwd()
+        if slug == "argon-narrow":
+            script("tools/build_argon_narrow", str(home / "base"), str(home / "build"), forge, METRICS=records)
+        else:
+            script("build_bismuth", "build", "base", "/usr/bin/bdftopcf")
+            phase("bitmap conversion")
+            output = home / "build/fonts"
+            subprocess.run([forge, "-lang=py", "-script", str(home / "source/make_otb.py"),
+                            str(output / "bdf"), str(output / "otb")], check=True)
+            script("finish_otb", str(output / "otb"))
+        phase("desktop transfer")
+        for folder in Path("build/fonts").iterdir():
+            for path in folder.iterdir():
+                transfer(path, Path("fonts", folder.name, path.name))
+        return
     if slug == "indium":
         for folder in ("ttf", "variable"):
             Path("build", folder).mkdir()

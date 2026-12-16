@@ -301,6 +301,7 @@
     },
     {
       "slug": "argon-narrow",
+      "build": [["python3", "-I", "/recipe.py", "argon-narrow"]],
       "measured_from": {
         "ArgonNarrow-Bold": {"file": "ARIALNB.TTF"},
         "ArgonNarrow-BoldItalic": {"file": "ARIALNBI.TTF"},
@@ -313,7 +314,7 @@
       "replaces": "Arial Narrow",
       "base": "Liberation Sans Narrow",
       "widths": "Width match",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "GPL-2.0-with-font-exception",
       "licence_files": [
         "AUTHORS",
@@ -859,13 +860,14 @@
     },
     {
       "slug": "bismuth",
+      "build": [["python3", "-I", "/recipe.py", "bismuth"]],
       "protected": true,
       "name": "Bismuth",
       "role": "console",
       "replaces": "Terminal (bitmap)",
       "base": "Terminus and X11 misc-fixed",
       "widths": "Bitmap in Terminal's ten pixel cells, all 256 code page 437 characters",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"

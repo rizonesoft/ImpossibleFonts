@@ -78,9 +78,26 @@ jobs:
           python3 -m pip install --user uv==0.11.31
       - run: $HOME/.local/bin/uv run --no-project --python 3.13 --with-requirements tools/requirements-build.txt python tests/rebuild_remaining.py
 
+  fontforge:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install the isolated recipe launcher
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap=0.11.1-1ubuntu0.3 xfonts-utils libfreetype6 libharfbuzz0b libfontconfig1 libfribidi0 libx11-6 libwayland-client0
+          python3 -m pip install --user uv==0.11.31
+      - run: $HOME/.local/bin/uv run --no-project --python 3.13 --with-requirements tools/requirements-build.txt python tests/rebuild_fontforge.py
+
   registry:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [check, measured, remaining]
+    needs: [check, measured, remaining, fontforge]
     runs-on: windows-latest
     timeout-minutes: 10
     steps:

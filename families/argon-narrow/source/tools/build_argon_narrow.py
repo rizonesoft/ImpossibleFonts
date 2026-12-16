@@ -1,7 +1,7 @@
 """Build Argon Narrow (Impossible OS's Arial Narrow slot) from Liberation Sans Narrow 1.07.x
 (GPL v2 with font exceptions, see License.txt).
 
-usage: python3 build_argon_narrow.py SFD_DIR OUT_DIR
+Run command -p python3 -I tools/rebuild.py argon-narrow from the repository root.
   SFD_DIR: the four upstream .sfd sources (source/src in the package)
   needs: fontforge (command line), fontTools, ttfautohint-py
   The whole font is hinted again with ttfautohint at the end, so old and new glyphs get the same hinting.
@@ -25,16 +25,15 @@ from fontTools.ttLib.tables._g_l_y_f import Glyph
 from fontTools.ttLib.tables import ttProgram
 from fontTools.otlLib.builder import buildStatTable
 
-SRC, OUT = sys.argv[1], sys.argv[2]
+SRC, OUT, FONTFORGE = sys.argv[1:]
 HERE = os.path.dirname(os.path.abspath(__file__))
-FAMILY, PS, VERSION = "Argon Narrow", "ArgonNarrow", "1.000"
+FAMILY, PS, VERSION = "Argon Narrow", "ArgonNarrow", "1.001"
 STYLES = ["Regular", "Bold", "Italic", "BoldItalic"]
 COPY = "Copyright 2010 Oracle and/or its affiliates. Modifications (c) 2026 Rizonetech / Impossible OS."
 LIC = ("Licensed under the GNU General Public License version 2 with the font exceptions of the original "
        "license agreement (see License.txt): documents that embed this font are not covered by the GPL.")
-DESC = ("Argon Narrow is the Impossible OS condensed sans serif for documents that ask for Arial Narrow. "
-        "Same advance widths and line spacing as Arial Narrow, with extra superior and inferior figures, "
-        "fractions, a slashed zero and a clearer I and l (ss01).")
+DESC = ("Argon Narrow is the Impossible OS condensed sans serif for documents, with extra superior and "
+        "inferior figures, fractions, a slashed zero and a clearer I and l (ss01).")
 
 # --- small figures (FontForge pass 1): scale %, stem thickening in units, superior baseline -----------
 # scale and thickening are solved so the new figures have the height and stem width of the font's own
@@ -42,11 +41,7 @@ DESC = ("Argon Narrow is the Impossible OS condensed sans serif for documents th
 SMALL = {"Regular": (58.65, 19.6, 563), "Bold": (48.43, 37.6, 694),
          "Italic": (58.56, 21.0, 563), "BoldItalic": (48.50, 36.6, 693)}
 
-from pathlib import Path
-import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools"))
-from measure import selected
-references = selected("argon-narrow")
+references = METRICS
 VMET = {style: references["ArgonNarrow-" + style] for style in STYLES}
 WIDTHS = {style: {int(cp): width for cp, width in ref["widths"].items()} for style, ref in VMET.items()}
 SUP_NATIVE = {0x2074: "glyph653", 0x2075: "glyph654", 0x2077: "glyph655", 0x2078: "glyph656"}
@@ -54,7 +49,7 @@ INF_DROP = -930        # inferior figures sit 930 units below the superiors (as 
 
 
 def ff(script, *args):
-    r = subprocess.run(["fontforge", "-lang=ff", "-script", os.path.join(HERE, script), *args],
+    r = subprocess.run([FONTFORGE, "-lang=ff", "-script", os.path.join(HERE, script), *args],
                        capture_output=True, text=True)
     if r.returncode: raise SystemExit(r.stderr)
 
@@ -229,7 +224,7 @@ def tables(f, style, sups, signs):
     o.yStrikeoutPosition, o.yStrikeoutSize = m["strike"]
     o.xAvgCharWidth = m["avg"]
     bold, italic = "Bold" in style, "Italic" in style
-    o.fsSelection = (1 if italic else 0) | (32 if bold else 0) | (64 if not (bold or italic) else 0)   # no USE_TYPO_METRICS, as Arial Narrow
+    o.fsSelection = (1 if italic else 0) | (32 if bold else 0) | (64 if not (bold or italic) else 0) | (m["fsSel"] & 128)
     o.usWeightClass = 700 if bold else 400
     o.usWidthClass = 3                     # condensed
     head.macStyle = (1 if bold else 0) | (2 if italic else 0)
@@ -308,7 +303,9 @@ if __name__ == "__main__":
         import ttfautohint
         ttfautohint.ttfautohint(in_file=bpath, out_file=out, windows_compatibility=True, no_info=True,
                                 default_script="latn", fallback_script="none", hinting_range_max=50)
-        f = TTFont(out); f["head"].flags |= 1 << 3; f.save(out)
-        f = TTFont(out); f.flavor = "woff2"; f.save(f"{OUT}/fonts/woff2/{PS}-{st}.woff2")
+        f = TTFont(out, recalcTimestamp=False); f["head"].flags |= 1 << 3
+        f["head"].modified = 3880224000
+        f.save(out)
+        f = TTFont(out, recalcTimestamp=False); f.flavor = "woff2"; f.save(f"{OUT}/fonts/woff2/{PS}-{st}.woff2")
         print("built", out)
     import shutil; shutil.rmtree(tmp)

@@ -41,6 +41,46 @@ def remaining_manifest(paths):
 
 
 class Rebuild(unittest.TestCase):
+    def test_fontforge_inputs(self):
+        recipes, _ = rb.catalogue(ROOT)
+        for slug in ("argon-narrow", "bismuth"):
+            with self.subTest(slug=slug):
+                self.assertEqual(recipes[slug], [["python3", "-I", "/recipe.py", slug]])
+                self.assertIn(slug, rb.ISOLATED)
+                self.assertEqual(slug in rb.MEASURED, slug == "argon-narrow")
+
+    def test_fontforge_inventory(self):
+        paths = sorted(str(p.relative_to(ROOT)) for slug in ("argon-narrow", "bismuth")
+                       for p in rb.tree(ROOT / "families" / slug / "fonts"))
+
+        def matches(names):
+            return hashlib.sha256("".join(f"{name}\n" for name in sorted(names)).encode()).hexdigest() == (
+                "01d81a74ac3c3f6e07cc31de0bbc17db01bf325dee6cc43898eade7059b1cda5"
+            )
+
+        self.assertTrue(matches(paths))
+        for wrong in (paths[1:], paths + ["extra"], paths[1:] + ["renamed"]):
+            self.assertFalse(matches(wrong))
+
+    def test_bismuth_sample_border(self):
+        sample = ROOT / "families/bismuth/samples/bismuth-sample.txt"
+        lines = sample.read_text(encoding="utf-8").splitlines()
+        box = lines[:8]
+        self.assertEqual([len(line) for line in box], [32] * 8)
+        self.assertEqual("".join(line[-1] for line in box), "╗║╢║║║║╝")
+
+    def test_fontforge_names(self):
+        for slug in ("argon-narrow", "bismuth"):
+            for path in rb.tree(ROOT / "families" / slug / "fonts"):
+                if path.suffix not in (".ttf", ".woff2", ".otb"):
+                    continue
+                with self.subTest(path=path.name), TTFont(path, lazy=True) as font:
+                    for record in font["name"].names:
+                        self.assertNotRegex(record.toUnicode(), r"Arial Narrow|Windows Terminal")
+                    self.assertNotIn("FFTM", font)
+                    self.assertEqual(font["name"].getDebugName(5), "Version 1.001")
+                    self.assertAlmostEqual(font["head"].fontRevision, 1.001, places=4)
+
     def test_remaining_inputs(self):
         recipes, _ = rb.catalogue(ROOT)
         for slug in REMAINING:

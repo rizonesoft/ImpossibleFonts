@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.008 (16 December 2026)
+
+- Argon Narrow and Bismuth 1.001 use isolated FontForge builds. Every family now has a rebuild command.
+- Both families identify their designs without replacement names. Bismuth uses reproducible OTB metadata. The open drawings, advances and bitmap cells are unchanged.
+
 ## 2.007 (16 December 2026)
 
 - Seven more families rebuild from verified open inputs. Indium reproduces unchanged.

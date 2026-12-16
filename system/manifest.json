@@ -938,7 +938,7 @@
    "name": "Argon Narrow",
    "role": "document",
    "replaces": "Arial Narrow",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "GPL-2.0-with-font-exception",
    "protected": false
   },
@@ -965,7 +965,7 @@
    "name": "Bismuth",
    "role": "console",
    "replaces": "Terminal (bitmap)",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "OFL-1.1",
    "protected": true
   },
@@ -2748,8 +2748,8 @@
   {
    "file": "ArgonNarrow-Bold.ttf",
    "slug": "argon-narrow",
-   "bytes": 102820,
-   "sha256": "8c48f874c36406f1152d13abe3597598f1dc48e504be05896b7caa0a17e8a183",
+   "bytes": 102660,
+   "sha256": "c1756845c7551118ba0d17892eb10f5f9ccb637a7f058ae77e2d2499e7956e8b",
    "faces": [
     {
      "family": "Argon Narrow",
@@ -2826,8 +2826,8 @@
   {
    "file": "ArgonNarrow-BoldItalic.ttf",
    "slug": "argon-narrow",
-   "bytes": 106056,
-   "sha256": "1205c8e995a231412bd5222768891e89717142f14b6af02038b227cae4a45b1e",
+   "bytes": 105896,
+   "sha256": "4bdd8a615bba9a5e23012eb4548a374e6149d724ff0fae731ae3ac7a4056aeaf",
    "faces": [
     {
      "family": "Argon Narrow",
@@ -2904,8 +2904,8 @@
   {
    "file": "ArgonNarrow-Italic.ttf",
    "slug": "argon-narrow",
-   "bytes": 103920,
-   "sha256": "f99bad0ad09c07a943e52c99dc4bf7e57f332c976fa169bcd904270fa84e6579",
+   "bytes": 103760,
+   "sha256": "ba4f9045cdb0bd8dce7a1505ba0a7f2662bdb5c0da8e5687086e6150ef79a61d",
    "faces": [
     {
      "family": "Argon Narrow",
@@ -2982,8 +2982,8 @@
   {
    "file": "ArgonNarrow-Regular.ttf",
    "slug": "argon-narrow",
-   "bytes": 102024,
-   "sha256": "80def70a12695711ad98323223e8cb544b3d1a8abc8a53bd0a6d01ddc5961663",
+   "bytes": 101864,
+   "sha256": "0d0c8e472612b93380c35d0823d2bb57f1f1b2ff6710ee059fbeecc44455b56d",
    "faces": [
     {
      "family": "Argon Narrow",
@@ -4668,7 +4668,7 @@
    "file": "Bismuth.fon",
    "slug": "bismuth",
    "bytes": 55872,
-   "sha256": "67707b9ac4b9a4bf87f74c45cee19b9ea554d1c4cd3cfc3a9e4f40acdf87f41f",
+   "sha256": "f7a3666ee7bc8544974c279443abb7785e2981e714e24f2dc4102084868b01e1",
    "faces": [
     {
      "encoding": "cp437",
@@ -5016,8 +5016,8 @@
   {
    "file": "Bismuth10x18-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 119616,
-   "sha256": "56896e491d348777de73f293169d0537365e7351e5ca740577fbe84da75dd13f",
+   "bytes": 119536,
+   "sha256": "9f3fb2660509bd52e99ebee139962af42b662729e6e3c05010cf1fa077d5f9fc",
    "faces": [
     {
      "family": "Bismuth 10x18",
@@ -5091,8 +5091,8 @@
   {
    "file": "Bismuth12x16-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 113500,
-   "sha256": "5c2ff71a7b5bac7c88e07d560882d5ffa5b9c8bcd4911fca61b601c901951dfe",
+   "bytes": 113420,
+   "sha256": "80a592f1bd92b619808ae761af64c7b4747fc26216bdc3d1240b4196a34aa59e",
    "faces": [
     {
      "family": "Bismuth 12x16",
@@ -5166,8 +5166,8 @@
   {
    "file": "Bismuth16x12-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 103420,
-   "sha256": "6056792eec8d3c51f48099ae022db04b00e79847cdb1c035b40d7e830ee82e97",
+   "bytes": 103340,
+   "sha256": "6ffd0f12eeb6a738f99b62bc27e54aec2db94da6117a28b85c73506c27141667",
    "faces": [
     {
      "family": "Bismuth 16x12",
@@ -5241,8 +5241,8 @@
   {
    "file": "Bismuth16x8-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 101300,
-   "sha256": "08e98e79f97ce83b819cff18a49296966cd3bfd36aaea8097dccca5fee7ea92e",
+   "bytes": 101224,
+   "sha256": "e2abe5edfd7bc3fb4c1c48062c1c6a0b57ec7fe0e3ea73f1088a2850c7ba84bc",
    "faces": [
     {
      "family": "Bismuth 16x8",
@@ -5307,8 +5307,8 @@
   {
    "file": "Bismuth4x6-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 58552,
-   "sha256": "5a65375f4968429c78da7088b6eecb8a8683eaf1e76c88c4cc300b3419ae7ce3",
+   "bytes": 58476,
+   "sha256": "90c30ba63bd65eccbf83912f46ab2683c1f6b26a86a495f7cefea36f338e7b0e",
    "faces": [
     {
      "family": "Bismuth 4x6",
@@ -5372,8 +5372,8 @@
   {
    "file": "Bismuth5x12-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 104260,
-   "sha256": "b7b51b38242d3fcb30c39ebe721072204743b9e42bf808f924f659d4ad4a499e",
+   "bytes": 104184,
+   "sha256": "beddb45754b27a60da84abf275c1237573d6908b7ab4f742b74e1b36284b02a3",
    "faces": [
     {
      "family": "Bismuth 5x12",
@@ -5447,8 +5447,8 @@
   {
    "file": "Bismuth6x8-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 96752,
-   "sha256": "17f5727de75455cf6588740a5c4821aa360bd5aa1d852fcbf7dd82e65bccdaad",
+   "bytes": 96676,
+   "sha256": "2efd5d0441b2d6285e90684fbd3c58055bd64278e3fa442e00179f5c71aa4312",
    "faces": [
     {
      "family": "Bismuth 6x8",
@@ -5513,8 +5513,8 @@
   {
    "file": "Bismuth7x12-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 106328,
-   "sha256": "743df5746c7ec06325e704330df3ffef6808384d1819e7891d89d8229816bd88",
+   "bytes": 106252,
+   "sha256": "02533c9d3802bc15e53094b0f40994fdfefd23de6cc1bf6706bc31ef5f5b924b",
    "faces": [
     {
      "family": "Bismuth 7x12",
@@ -5588,8 +5588,8 @@
   {
    "file": "Bismuth8x12-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 99428,
-   "sha256": "f7fb2099bd6cf6c0fa7ff4696ddc541682f74d3744a9a1ebec40eaffe5fc458b",
+   "bytes": 99352,
+   "sha256": "232d336651a3174dbb134ada2323d778ef50f182eeeb8ebb7cf55f9c2755f37f",
    "faces": [
     {
      "family": "Bismuth 8x12",
@@ -5663,8 +5663,8 @@
   {
    "file": "Bismuth8x8-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 98376,
-   "sha256": "75848af2de91c02fc4fc4905bb8bb3b908d88895599f6647c014ba3983081976",
+   "bytes": 98300,
+   "sha256": "3c8928edd91611bfaeccc51a96eb793ce3b33ca11ab17dbdebb046874d54c07c",
    "faces": [
     {
      "family": "Bismuth 8x8",

@@ -8,28 +8,20 @@ its affiliates), taken from the upstream `liberation-sans-narrow` repository at 
 only to say where the design comes from, and not in the modified font's names or file names. The
 licence is the GNU GPL v2 with the font exceptions in `../License.txt`; the full GPL text is `../COPYING`.
 
-## Files
-
-| File | What it is |
-|---|---|
-| `src/Regular.sfd`, `Bold.sfd`, `Italic.sfd`, `BoldItalic.sfd` | The unmodified upstream FontForge sources, renamed. These are the preferred form for editing. |
-| `tools/build_argon_narrow.py` | The whole build: new figures, width fixes, new glyphs, metrics, names, features, hinting, WOFF2 |
-| `tools/small_figures.pe` | FontForge script that draws ⁰ ⁶ ⁹ and the superior signs from the regular figures |
-| `tools/fontlib.py` | Small outline helpers shared with Argon (written for this project) |
-| `tools/verify_argon_narrow.py` | Compares a built font with a JSON of reference widths and metrics |
-| `tools/glyphsheet.py`, `small_sizes.py`, `tile.py`, `doc_images.py` | The check sheets and the pictures in `docs/` |
-
 ## Build
 
-Needs FontForge (command line, with Python or native scripting), Python 3 with fontTools,
-ttfautohint-py and brotli.
+Use Linux x86-64 in WSL with bubblewrap, uv in ~/.local/bin and Python 3.13 available to uv. Run the following from the repository root after selecting the private snapshot. The [launcher](../../../docs/rebuild.md) checks the four SFDs against pack/bases.json, stages small_figures.pe and runs the verified FontForge 20251009 AppImage without FUSE. The first run downloads about 59 MB. A warm standalone build takes about four seconds.
 
-```
-python3 tools/build_argon_narrow.py src out
-```
+~~~sh
+command -p python3 -I tools/rebuild.py argon-narrow
+~~~
 
-writes `out/fonts/ttf/ArgonNarrow-*.ttf` and `out/fonts/woff2/ArgonNarrow-*.woff2`.
+Expect `argon-narrow: equal` and exit 0. Each style in build/rebuild/argon-narrow/fonts is checked against its desktop and web publication. The generator receives a single family record in memory. It adjusts advances and composite positions, draws superior and inferior figures and adds layout features before hinting.
 
-## Checking against Arial Narrow
+To check the Regular style against the selection, run the following from the same directory. The other style arguments are Bold, Italic and BoldItalic. Use the matching filename. The command exits 1 for mismatches. The angle is checked against the open SFD.
 
-Run `python3 tools/verify_argon_narrow.py out/fonts/ttf/ArgonNarrow-Regular.ttf Regular` for the regular style. Supply the corresponding style for each of the other three files.
+~~~sh
+uv run --no-project --with-requirements tools/requirements.txt python -I families/argon-narrow/source/tools/verify_argon_narrow.py build/rebuild/argon-narrow/fonts/ttf/ArgonNarrow-Regular.ttf Regular
+~~~
+
+To regenerate the specimen from families/argon-narrow, copy the four published WOFF2 files into specimen/f and run `uv run --no-project --with-requirements ../../tools/requirements-build.txt python -I source/tools/specimen_gen.py fonts/ttf specimen/index.html`. Preserve the four OriginalNarrow comparison fonts.

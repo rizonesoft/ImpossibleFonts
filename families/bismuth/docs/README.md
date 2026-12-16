@@ -1,4 +1,4 @@
-# Bismuth 1.000
+# Bismuth 1.001
 
 Bismuth is the Impossible OS bitmap stand-in for the Windows **Terminal** raster font: the
 blocky console and DOS font with the IBM PC character set (box lines, shades, smiley faces,
@@ -46,7 +46,7 @@ exact cell, so they always meet their neighbours.
 | Main base | Terminus Font 4.49.1 by Dimitar Toshkov Zhekov, SIL OFL 1.1, "Copyright (C) 2020 Dimitar Toshkov Zhekov, with Reserved Font Name "Terminus Font"." |
 | Small sizes | X11 misc-fixed 4x6 and 5x8 (Markus Kuhn and others), from Debian's `xfonts-base`: "Public domain font. Share and enjoy." |
 | What the licence requires | A Modified Version of Terminus may not use the name "Terminus Font". Bismuth doesn't: every family, face, file and PostScript name says Bismuth. "Terminus Font" appears only in the copyright notice (which the licence requires) and the designer credit. Terminus's own build tools are GPL and were not used; Bismuth's build scripts are new. |
-| This font | OFL 1.1, the Terminus copyright and Reserved Font Name statement kept, "Modifications (c) 2026 Rizonetech / Impossible OS" added in every format and in `OFL.txt`. Vendor `RZNT`, version 1.000. |
+| This font | Bismuth 1.001, vendor RZNT. OFL.txt retains the Terminus copyright, reserved name and change credit. |
 | Microsoft's Terminal | Not used. Bismuth's pixels come from Terminus and misc-fixed only. The cell sizes are the ones Windows lists publicly for its console raster font, and the character order is standard code page 437. No Microsoft font file is in the source or the release. |
 
 ## What improved compared with the bases
@@ -91,11 +91,10 @@ exact cell, so they always meet their neighbours.
 `checks/verify.txt` is the full output of `source/verify_bismuth.py`. It reads every file back with
 an independent reader and compares it with the build recipe, pixel by pixel. Result: 0 failures.
 
-- `.fon`: all 10 fonts read back, face name Bismuth, OEM character set, 256 characters each, every bitmap matches. FontForge also opens it and sees 10 strikes.
+- `.fon`: all 10 fonts read back, face name Bismuth, OEM character set, 256 characters each, every bitmap matches. The decoder checks each FNT advance.
 - Linux console: PSF2 header, 256 glyphs and the Unicode table all match.
-- X11: every PCF file converted back with `pcf2bdf` matches.
-- TrueType: FreeType draws all characters at the cell height, with and without hinting, and every
-  pixel and advance width matches the bitmap. The OpenType Sanitizer (the check browsers use) passes every file.
+- X11: the BDF reader and FreeType PCF decoder independently match all characters and cells.
+- FreeType matches every mapped pixel and advance in TTF and WOFF2 at the cell height with and without hinting. OpenType Sanitizer accepted all 20 files.
 - OTB: FreeType reads each strike and every glyph matches.
 - fontconfig: with the snippet installed, `fc-match Terminal` gives Bismuth 8x12.
 - By eye: the code page sheets and sample text for all ten sizes (`checks/` and `../samples/`).

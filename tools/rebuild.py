@@ -103,10 +103,11 @@ SANS = frozenset(
     "argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui".split()
 )
 MEASURED = SANS.union(
+    {"argon-narrow"},
     "calcium germanium platinum boron cerium cesium copper gold silicon".split(),
     "manganese-math sulfur-symbol nickel-mono lutetium-mono tungsten-dings rhodium-web".split(),
 )
-ISOLATED = MEASURED | {"indium"}
+ISOLATED = MEASURED | {"indium", "bismuth"}
 DONORS = {
     "argon-rounded": ("Regular", "Medium", "SemiBold", "Bold"),
     "barium": ("Regular", "Medium", "SemiBold", "Bold"),
@@ -469,6 +470,59 @@ def check_mounts(runtime, private):
             raise ValueError("private measurements overlap a runtime mount")
 
 
+FONTFORGE = {
+    "name": "FontForge-2025-10-09-Linux-x86_64.AppImage",
+    "address": "https://github.com/fontforge/fontforge/releases/download/20251009/FontForge-2025-10-09-Linux-x86_64.AppImage",
+    "version": "20251009",
+    "sha256": "bf72ec45305c663da7d2288822b7d2cfc37846716322bdca4075273c0cef8294",
+}
+
+
+def runtime_digest(folder):
+    # AppImages contain intentional links. Hash the links themselves, never their targets.
+    def entries(path):
+        for entry in sorted(path.iterdir()):
+            info = entry.lstat()
+            name = str(entry.relative_to(folder))
+            if stat.S_ISDIR(info.st_mode):
+                yield name, "directory"
+                yield from entries(entry)
+            elif stat.S_ISLNK(info.st_mode):
+                yield name, "link", os.readlink(entry)
+            elif stat.S_ISREG(info.st_mode) and info.st_nlink == 1:
+                with entry.open("rb") as stream:
+                    yield name, "file", bool(info.st_mode & 0o111), hashlib.file_digest(stream, "sha256").hexdigest()
+            else:
+                raise ValueError("invalid FontForge runtime")
+
+    return hashlib.sha256(json.dumps(list(entries(safe(folder)))).encode()).hexdigest()
+
+
+@contextmanager
+def fontforge(root, launcher):
+    if os.uname().machine != "x86_64":
+        raise ValueError("FontForge requires Linux x86-64")
+    cache = child(root, "build/tools")
+    cache.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=cache) as temp:
+        folder = Path(temp)
+        image = folder / "image"
+        stage(base(cache, FONTFORGE, root), image, "FontForge", FONTFORGE["sha256"])
+        image.chmod(0o500)
+        output = folder / "extracted"
+        output.mkdir()
+        command(
+            [launcher, "--unshare-all", "--die-with-parent", "--clearenv", "--dev", "/dev",
+             "--proc", "/proc", "--bind", str(output), "/extract", "--chdir", "/extract",
+             "--ro-bind", str(image), "/image", "/image", "--appimage-extract"],
+            folder, env={}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, label="FontForge extraction",
+        )
+        runtime = child(output, "squashfs-root")
+        if runtime_digest(runtime) != "f770b65be7049593f78991d436439ae74c3efe5213de7279dd83d4d57f51331f":
+            raise ValueError("incomplete FontForge extraction")
+        yield runtime
+
+
 def measured(root, slug, work, step):
     """Give the recipe one family of numbers on stdin and only its own open inputs."""
     launcher = shutil.which("bwrap", path=os.defpath)
@@ -521,7 +575,16 @@ def measured(root, slug, work, step):
         if Path(folder).is_dir():
             args.extend(["--ro-bind", folder, folder])
     args.extend(["--ro-bind", str(child(root, "tools/sans.py")), "/recipe.py"])
-    with os.fdopen(os.memfd_create("layout"), "w+b") as stream:
+    with ExitStack() as resources:
+        if slug in ("argon-narrow", "bismuth"):
+            if slug == "bismuth" and not shutil.which("bdftopcf", path="/usr/bin"):
+                raise ValueError("install bdftopcf from xfonts-utils")
+            tool = resources.enter_context(fontforge(root, launcher))
+            args.extend(["--symlink", "usr/bin", "/bin", "--ro-bind", str(tool), "/fontforge"])
+            for folder in ("/usr/share/fonts", "/usr/local/share/fonts"):
+                if Path(folder).is_dir():
+                    args.extend(["--tmpfs", folder])
+        stream = resources.enter_context(os.fdopen(os.memfd_create("layout"), "w+b"))
         payload = json.dumps(records).encode()
         if stream.write(payload) != len(payload):
             raise ValueError("incomplete layout input")
@@ -549,6 +612,7 @@ def measured(root, slug, work, step):
                     b"desktop transfer",
                     b"web transfer",
                     b"compression",
+                    b"bitmap conversion",
                 ):
                     phase = status.decode()
             raise ValueError(f"{phase}: {exc}") from exc
@@ -594,7 +658,9 @@ def rebuild(root, slug, steps, items):
         # Only verified bases and fresh predecessor outputs belong in the input set.
         for path in tree(src):
             if path.suffix != ".py" and not (
-                slug == "sulfur-symbol" and path == src / "symbol-slots.csv"
+                slug == "argon-narrow" and path == src / "tools/small_figures.pe"
+                or slug == "bismuth" and path == src / "COPYRIGHT.txt"
+                or slug == "sulfur-symbol" and path == src / "symbol-slots.csv"
                 or slug in ("tungsten-dings", "rhodium-web") and path.parent == src / "data"
                 and path.suffix in (".txt", ".json")
             ):

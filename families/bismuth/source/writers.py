@@ -2,7 +2,7 @@
 import struct, datetime
 from cp437 import CP437
 
-VERSION='1.000'
+VERSION='1.001'
 COPYRIGHT=('Copyright (C) 2020 Dimitar Toshkov Zhekov, with Reserved Font Name "Terminus Font" (12, 16 and 18 pixel cells). '
            'X11 misc-fixed 4x6 and 5x8 by Markus Kuhn and others, public domain (6 and 8 pixel cells). '
            'Modifications (c) 2026 Rizonetech / Impossible OS.')
@@ -58,7 +58,7 @@ def psf2(path, W, H, glyphs):
     hdr=struct.pack('<IIIIIIII',0x864ab572,0,32,1,256,cs,H,W)
     open(path,'wb').write(hdr+data+table)
 
-def fnt(W,H,asc,glyphs,face='Bismuth',weight=400,copyright='Bismuth 1.000 (c) 2026 Rizonetech. OFL 1.1'):
+def fnt(W,H,asc,glyphs,face='Bismuth',weight=400,copyright='Bismuth 1.001 (c) 2026 Rizonetech. OFL 1.1'):
     """Windows raster font resource, FNT version 2.0, OEM character set, CP437 order 0x00-0xFF."""
     first,last=0,255; n=last-first+1
     cols=(W+7)//8
@@ -209,7 +209,7 @@ def ttf(path, W, H, asc, glyphs, family, unit=125):
         'uniqueFontIdentifier':'%s;RZNT;%s'%(VERSION,ps),'fullName':family+' Regular','psName':ps,
         'version':'Version %s'%VERSION,'manufacturer':'Rizonetech / Impossible OS',
         'designer':'Dimitar Toshkov Zhekov (Terminus Font); Markus Kuhn and X11 contributors (misc-fixed); Rizonetech',
-        'description':'Bitmap stand-in for the Windows Terminal raster font, drawn as pixel outlines. %dx%d pixel cell.'%(W,H),
+        'description':'Fixed-cell console typeface drawn as pixel outlines. %dx%d pixel cell.'%(W,H),
         'licenseDescription':'This Font Software is licensed under the SIL Open Font License, Version 1.1.',
         'licenseInfoURL':'https://openfontlicense.org'})
     fb.setupOS2(version=4,sTypoAscender=asc*unit,sTypoDescender=-(H-asc)*unit,sTypoLineGap=0,usWinAscent=asc*unit,usWinDescent=(H-asc)*unit,
@@ -228,4 +228,5 @@ def ttf(path, W, H, asc, glyphs, family, unit=125):
     fb.font['prep']=prep
     fb.font['head'].fontRevision=float(VERSION)
     fb.font['head'].created=fb.font['head'].modified=int((datetime.datetime(2026,12,15)-datetime.datetime(1904,1,1)).total_seconds())
+    fb.font.recalcTimestamp = False
     fb.save(path)

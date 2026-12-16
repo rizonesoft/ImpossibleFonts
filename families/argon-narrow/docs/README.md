@@ -1,4 +1,4 @@
-# Argon Narrow 1.000
+# Argon Narrow 1.001
 
 Argon Narrow is the Impossible OS font for text set in **Arial Narrow**: forms, tables, labels and
 documents that ask for Arial Narrow. It has Arial Narrow's advance width for every character the two
@@ -22,7 +22,7 @@ letters.
 | This font | A modified version under the same licence. The embedding exception (a) is **extended to Argon Narrow**, as the licence allows, so documents that embed Argon Narrow are not covered by the GPL. The Oracle copyright line is kept and "Modifications (c) 2026 Rizonetech / Impossible OS" is added. Because it is GPL, the editable sources and build scripts ship in `../source/`. |
 | Trademark | LIBERATION is a trademark of Red Hat, Inc. The licence does not let a modified version use it, so it is not in Argon Narrow's family name, file names, name table or specimen. It appears only here and in `../source/README.md` to say where the design comes from, and in the upstream `License.txt` and `AUTHORS`, which ship with the font. Argon Narrow is not made or endorsed by Red Hat or Oracle. |
 | Not mixed with Argon | Argon (built on Arimo) is under the OFL. No glyphs were copied between Argon and Argon Narrow, so the two licences never mix in one font. |
-| Name table | Family "Argon Narrow", vendor `RZNT`, version 1.000, usWidthClass 3 (condensed). Upstream's trademark line (name ID 7) was removed. |
+| Name table | Argon Narrow 1.001, vendor RZNT, width class 3 (condensed). No upstream trademark ID 7. |
 | Name check | No font family called "Argon Narrow" was found. "Argon" is used by several unrelated commercial fonts, by Monaspace Argon (GitHub) and by a display font sold as "ARGON Unique Narrow Display". The name was kept, as agreed for the collection, and is noted here. |
 
 ## Matching Arial Narrow: what now matches

@@ -1,6 +1,6 @@
 # Bismuth: byte to Unicode table (IBM code page 437, graphic form)
 
-The .fon and console (.psfu) files hold these 256 characters in this order. The BDF, PCF, OTB and TTF files hold them at the Unicode code points shown, plus the rest of the base font's characters.
+The FON and PSF files use the 256 slots below. The BDF, PCF and OTB files use Unicode and include additional characters from the open bases. The TTF and WOFF2 files omit the null control.
 
 | | _0 | _1 | _2 | _3 | _4 | _5 | _6 | _7 | _8 | _9 | _A | _B | _C | _D | _E | _F |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
