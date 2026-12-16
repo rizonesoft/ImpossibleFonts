@@ -42,6 +42,40 @@ class Widths(unittest.TestCase):
         self.assertEqual(before, w.compare(face, example()))
         self.assertNotEqual(digest, w.fingerprint({"Sample": face}))
 
+    def test_shared_membership(self):
+        family = dict(slug="sample", name="Sample", version="1.000", measured_from={"Sample": {}},
+                      layout_sha256="", width_claim="exact", widths="")
+        def display(code):
+            reference = example()
+            reference["widths"].pop(code)
+            with patch.object(w.measure, "REFERENCE_FAMILIES", {"sample": {}}), \
+                    patch.object(w, "catalogue", return_value={"sample": family}), \
+                    patch.object(w, "layouts", return_value={"Sample": example()}):
+                return w.report(ROOT, {"Sample": reference}, "2026-12-16")[0]
+        left, right = display("32"), display("65")
+        self.assertEqual(left.split("## Sample")[1], right.split("## Sample")[1])
+        self.assertNotEqual(left, right)
+
+    def test_stale_version(self):
+        family = w.catalogue(ROOT)["germanium"]
+        with self.assertRaisesRegex(ValueError, "version"):
+            w.check_public(ROOT / "families/germanium/fonts", dict(family, version="9.999"))
+
+    def test_version_fields_independently(self):
+        for kind in ("ttf", "woff2"):
+            path = ROOT / "families/argon/fonts" / kind / ("Argon-Regular." + kind)
+            with TTFont(path) as font:
+                w.check_version(font, "1.101", "Argon-Regular")
+                font["head"].fontRevision = 9.999
+                with self.assertRaisesRegex(ValueError, "version"):
+                    w.check_version(font, "1.101", "Argon-Regular")
+                font["head"].fontRevision = 1.101
+                for record in font["name"].names:
+                    if record.nameID == 5:
+                        record.string = "Version 1.1019".encode(record.getEncoding())
+                with self.assertRaisesRegex(ValueError, "version"):
+                    w.check_version(font, "1.101", "Argon-Regular")
+
     def test_lines(self):
         for pos, (field, index) in enumerate([(k, i) for k in ("hhea", "typo", "win")
                                               for i in range(len(example()[k]))] + [("fsSel", None)]):
@@ -298,19 +332,48 @@ class Claims(unittest.TestCase):
             pairs = [(int(a), int(b)) for a, b in re.findall(r"\| direct \| (\d+) \| (\d+) ", body)]
             low, high = min(a for a, b in pairs), max(a for a, b in pairs)
             totals = {a + b for a, b in pairs}
-            expected = {low, high}
-            if len(totals) == 1:
-                expected.update(totals)
+            lo, hi = f"{low:,}", f"{high:,}"
+            total = f"{next(iter(totals)):,}" if len(totals) == 1 else None
+            # Check the context of each occurrence, including repeated figures.
+            claims = {
+                "argon": [f"{lo} shared advances and", f"{lo} shared advances matched"],
+                "titanium": [f"{lo} and {hi} of {total} shared advances"],
+                "cobalt-mono": [f"{lo} of {total} advances"],
+                "calcium": [f"{hi} in Regular, {lo} in each"],
+                "germanium": [f"{lo} of {total} {suffix}" for suffix in
+                              ("shared advances matching", "advances match Georgia", "shared advances matched")],
+                "vanadium": [f"{lo} of {total} shared advances {suffix}" for suffix in
+                             ("in each", "match Verdana", "each")] + [f"{lo} characters at Verdana"],
+                "selenium-ui": [f"{lo} to {hi} shared advances"],
+                "argon-narrow": [f"{lo} characters checked: 0 width differences"],
+                "platinum": [f"{lo} characters with Palatino"],
+                "cesium": [f"{lo} to {hi} of {total} shared advances"],
+                "copper": [f"{lo} to {hi} of {total} shared advances",
+                           f"{int(total)-high} to {int(total)-low} of the {total} shared advances"] if slug == "copper" else [],
+                "sulfur-symbol": [f"{lo} shared advances", f"{lo} shared slots"],
+                "thallium": [f"{lo} matching advances in Regular and {hi} in Bold",
+                             f"{lo} characters at Tahoma", f"{hi} in Bold",
+                             f"{total} shared advances, {lo} match in Regular and {hi} in Bold"],
+                "terbium": [f"{lo} shared advances per", f"{lo} Trebuchet MS characters",
+                            f"{lo} shared advances.", f"{lo} characters per style"],
+                "lutetium-mono": [f"{lo} of {total} shared advances.", f"{lo} of {total} shared advances with"],
+                "iridium": [f"{lo} characters the two fonts share"],
+                "argon-rounded": [f"{lo} of {total} shared advances", f"{lo} of {total} shared characters"],
+                "boron": [f"{lo} to {hi} of {total} shared advances", f"{hi} of {total} shared characters",
+                          f"{lo} to {hi} per style"],
+                "cerium": [f"{lo} to {hi} of {total} shared advances", f"{hi} of {total} shared characters",
+                           f"{lo} to {hi} per style"],
+            }[slug]
             paths = [home / "specimen/index.html", ROOT / "site" / slug / "index.html"]
             if source:
                 paths.append(home / "source" / source)
 
             def check(text):
-                for count in expected:
-                    self.assertIn(f"{count:,}", text)
-                if slug == "argon":
-                    self.assertIn(f"on all {low:,} shared advances", text)
-                    self.assertIn(f"<b>{low:,}</b><span>shared advances", text)
+                prose = " ".join(re.sub(r"</?b>|<span>|['\"] *, *['\"]", " ", text).split())
+                for phrase in claims:
+                    self.assertTrue(phrase in prose, phrase)
+                if slug == "thallium":
+                    self.assertEqual(prose.count(f"{hi} in Bold"), 3)
                 if slug == "copper":
                     equal, different = re.search(r"Copper-Regular \| direct \| (\d+) \| (\d+)", body).groups()
                     percent = 100 * int(equal) / (int(equal) + int(different))
@@ -322,6 +385,16 @@ class Claims(unittest.TestCase):
                     check(text)
                     with self.assertRaises(AssertionError):
                         check(text.replace(f"{low:,}", "9,999"))
+
+    def test_wrong_visible_count_despite_correct_metadata(self):
+        read = Path.read_text
+        def change(path, *args, **kwargs):
+            text = read(path, *args, **kwargs)
+            if "germanium" in path.parts and path.suffix == ".html":
+                return text.replace("445 of 453 advances match Georgia", "453 of 453 advances match Georgia")
+            return text
+        with patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
+            Claims("test_specimen_counts").test_specimen_counts()
 
     def test_visible_claims(self):
         import html

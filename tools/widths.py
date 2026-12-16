@@ -5,6 +5,7 @@ from fractions import Fraction
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import sys
 
@@ -77,7 +78,14 @@ def fail(error):
     raise error
 
 
-def layouts(folder, slug, styles, errors=None):
+def check_version(font, expected, style):
+    name = font["name"].getDebugName(5) or ""
+    if (f"{font['head'].fontRevision:.3f}" != expected or
+            not re.match(r"Version " + re.escape(expected) + r"(?:$|[; ])", name)):
+        raise Discrepancy(f"{style}: font version differs")
+
+
+def layouts(folder, slug, styles, version, errors=None):
     desktop, web = files(folder)
     if desktop.keys() != styles.keys() or web.keys() != {WEB_NAMES.get(s, s) for s in styles}:
         raise Discrepancy(f"{slug}: style inventory differs")
@@ -87,6 +95,8 @@ def layouts(folder, slug, styles, errors=None):
         with TTFont(desktop[style], lazy=True) as ttf, TTFont(web[WEB_NAMES.get(style, style)], lazy=True) as woff:
             if ttf.flavor or woff.flavor != "woff2":
                 raise Discrepancy(f"{style}: wrong container")
+            check_version(ttf, version, style)
+            check_version(woff, version, style)
             face = layout(ttf, slots)
             if face != layout(woff, slots):
                 message = f"{style}: desktop and web layout differ"
@@ -110,7 +120,7 @@ def catalogue(root):
 
 def check_public(folder, family):
     slug = family["slug"]
-    faces = layouts(folder, slug, family["measured_from"])
+    faces = layouts(folder, slug, family["measured_from"], family["version"])
     if fingerprint(faces) != family["layout_sha256"]:
         raise Discrepancy(f"{slug}: public layout changed")
 
@@ -159,6 +169,7 @@ def summary(slug, direct):
 
 def report(root, records, day):
     sections = []
+    coverage = {}
     errors = []
     count = 0
     for slug, family in catalogue(root).items():
@@ -166,7 +177,12 @@ def report(root, records, day):
             if family["width_claim"] != "none":
                 raise Discrepancy("unexpected claim for an unmeasured family")
             continue
-        faces = layouts(root / "families" / slug / "fonts", slug, family["measured_from"], errors)
+        faces = layouts(root / "families" / slug / "fonts", slug, family["measured_from"], family["version"], errors)
+        # One aggregate over shared public characters only. No widths, private
+        # identifiers, or characters absent from the public fonts enter it.
+        for style, face in faces.items():
+            if family["measured_from"][style] is not None:
+                coverage[style] = sorted(face["widths"].keys() & records[style]["widths"].keys())
         claim, entries, text = rows(family, faces, records)
         count += claim == "exact"
         digest = fingerprint(faces)
@@ -187,6 +203,8 @@ def report(root, records, day):
               "The nine line indicators use = for agreement and ! for a difference. "
               "Read them as hhea ascent, descent and gap, then typographic ascent, descent and gap, "
               "Windows ascent and descent, then the useTypoMetrics flag.", ""]
+    membership = hashlib.sha256(measure.encode(coverage)).hexdigest()
+    header.extend([f"Shared character coverage SHA-256 `{membership}`", ""])
     return "\n".join(header + sections), errors
 
 

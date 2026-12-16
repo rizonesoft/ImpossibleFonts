@@ -417,6 +417,16 @@ def directory():
                 if p.is_file():
                     shutil.copyfile(p, fonts / p.relative_to(staged))
 
+            # Matching staged and published files still fail against the released layout.
+            invoke(1, "public layout changed")
+            import widths
+            catalogue = root / "pack/families.json"
+            manifest = json.loads(catalogue.read_text())
+            family = next(row for row in manifest["families"] if row["slug"] == slug)
+            layouts = widths.layouts(fonts, slug, family["measured_from"], family["version"])
+            family["layout_sha256"] = widths.fingerprint(layouts)
+            catalogue.write_text(json.dumps(manifest))
+
             def snapshot():
                 return {
                     p: hashlib.sha256(p.read_bytes()).digest()

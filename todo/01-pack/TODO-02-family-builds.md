@@ -384,9 +384,9 @@ The website and the README say that 20 families keep the exact widths of the fon
 - [x] Compare ascent, descent and line gap the same way. Done when: a family whose lines would move is named. Cheaper substitute: widths alone.
 - [x] Write the counts into `docs/widths.md` with the date and family versions. Done when: every family that claims a match has a row. Cheaper substitute: the old report.
 - [x] Correct each claim that is not true in `README.md`, `pack/families.json`, `site/index.html` and the family docs. Done when: a test compares the claim in `pack/families.json` with the row and both specimen copies are current. Cheaper substitute: rounding up.
-- [ ] Run the public checks from `tools/rebuild.py` after a family is built. Done when: a changed width in a matched family fails the rebuild and the Rhodium Web recovery fixture rejects a stale digest and recovers with the verified pair and its own digest. Cheaper substitute: remembering to.
+- [x] Run the public checks from `tools/rebuild.py` after a family is built. Done when: a changed width in a matched family fails the rebuild and the Rhodium Web recovery fixture rejects a stale digest and recovers with the verified pair and its own digest. Cheaper substitute: remembering to.
 - [x] Retire owned private measurements in `tools/measure.py` after the dependent checks per section 2. Done when: retirement under the same lock validates ownership, schema and digest, preserves unrelated files and recovers from deletion failure. Cheaper substitute: leaving the files behind.
-- [ ] Commit: `fonts: the width claims are measured`
+- [x] Commit: `fonts: the width claims are measured`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/widths.py` exits 0, and exits 1 when one advance width of Argon is changed by one unit.
 

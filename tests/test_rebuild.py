@@ -430,7 +430,7 @@ class Rebuild(unittest.TestCase):
         import widths
         with TTFont(ROOT / "families/argon/fonts/ttf/Argon-Bold.ttf") as font:
             digest = widths.fingerprint({"Argon-Bold": widths.layout(font)})
-        return dict(measured_from={"Argon-Bold": None}, layout_sha256=digest)
+        return dict(measured_from={"Argon-Bold": None}, layout_sha256=digest, version="1.101")
 
     def test_interrupted_donor_and_retry(self):
         import json

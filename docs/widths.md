@@ -8,6 +8,8 @@ Exact means every shared advance matches. Partial means at least one differs. Un
 
 Max em is the largest absolute advance difference as a fraction of an em. The nine line indicators use = for agreement and ! for a difference. Read them as hhea ascent, descent and gap, then typographic ascent, descent and gap, Windows ascent and descent, then the useTypoMetrics flag.
 
+Shared character coverage SHA-256 `849774c130c669c08250c4903fd558f7b0b9a917083b6a4b5c465d90e2f49079`
+
 ## Argon 1.101 (exact)
 
 Public layout SHA-256 `4f4fff8bc823fdef50a0d8b42f624aacadc2472a6edc9bdcf7d04740c8c0061a`
