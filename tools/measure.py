@@ -2,6 +2,7 @@
 import csv
 import fcntl
 import hashlib
+import io
 import importlib.util
 import json
 import os
@@ -284,6 +285,37 @@ MATH_FIELDS = (
 )
 
 
+# Public drawing assignments and Adobe widths must survive even a syntactically valid truncation.
+PUBLIC_MAPS = {
+    "symbol-slots.csv": "3d42a6f4e269feb15784d64f189e1eba721a0062a136205d83c5d14a98d9b2bd",
+    "overrides.json": "0259cd378f6e20ed9d69b9c54a45f001edb59f0db03daaae30542dd6f5ccaadb",
+    "webdings.txt": "a339d07319d6fd91906f9f772ce3845fc6ce6d8d361a7d5d37026a2fcaaed3cc",
+    "wingdings.txt": "a57aea9f40c2907140357572773c31fb25163b1939d320c159c637b12c051497",
+    "wingdings2.txt": "8e4feb4ef5516ba31a07f5cbeaea336effd14876845261b6c6cf3dec3d78bc09",
+    "wingdings3.txt": "67b9284298b8ec1ac7e6f9fe174cffbb26b12ec507dc40ecabd9d4c46493b6cb",
+}
+
+
+def public_map(path, name):
+    text = path.read_text(encoding="utf-8")
+    if hashlib.sha256(text.encode()).hexdigest() != PUBLIC_MAPS[name]:
+        raise ValueError(f"unexpected public symbol map {name}")
+    return text
+
+
+def dings_map(path, stem):
+    text = public_map(path, stem + ".txt")
+    mapping = {}
+    for pair in text.replace("\n", "|").split("|"):
+        if pair.strip():
+            code, point = pair.split()
+            slot, uni = int(code, 16), int(point, 16)
+            if slot in mapping or not chr(uni).isprintable():
+                raise ValueError("invalid symbol assignment")
+            mapping[slot] = uni
+    return mapping
+
+
 def checked_slots(codes, expected):
     if len(codes) != len(expected) or set(codes) != expected:
         raise ValueError("incomplete or duplicate public slots")
@@ -294,7 +326,7 @@ def adobe_slots(path):
     """Read the same complete Adobe Symbol records for the builder and measurement."""
     slots = []
     names, points = set(), set()
-    with path.open(encoding="utf-8", newline="") as stream:
+    with io.StringIO(public_map(path, "symbol-slots.csv")) as stream:
         rows = csv.reader(stream, strict=True)
         if next(rows, None) != ["code", "symbol_pua", "adobe_glyph_name", "unicode",
                                 "character", "adobe_width_per_1000"]:
@@ -324,16 +356,11 @@ def slots_for(slug, name):
     if slug in {"tungsten-dings", "rhodium-web"}:
         stem = {"TungstenDings": "wingdings", "TungstenDings2": "wingdings2",
                 "TungstenDings3": "wingdings3", "RhodiumWeb": "webdings"}[name.split("-")[0]]
-        text = (ROOT / "families/tungsten-dings/source/data" / (stem + ".txt")).read_text()
-        overrides = json.loads((ROOT / "families/tungsten-dings/source/data/overrides.json").read_text())
-        if not isinstance(overrides, dict) or not isinstance(overrides.get(stem, {}), dict):
-            raise ValueError("invalid slot overrides")
-        codes = []
-        for pair in text.replace("\n", "|").split("|"):
-            if pair.strip():
-                code, point = pair.split()
-                chr(int(point, 16))
-                codes.append(int(code, 16))
+        for family in ("tungsten-dings", "rhodium-web"):
+            folder = ROOT / "families" / family / "source/data"
+            mapping = dings_map(folder / (stem + ".txt"), stem)
+            overrides = json.loads(public_map(folder / "overrides.json", "overrides.json"))
+        codes = list(mapping)
         for key, item in overrides.get(stem, {}).items():
             if not isinstance(item, dict):
                 raise ValueError("invalid override entry")

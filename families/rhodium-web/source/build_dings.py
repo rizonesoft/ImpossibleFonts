@@ -35,14 +35,6 @@ BASES = [  # priority order
 ]
 VENDOR = 'RZNT'
 
-def load_map(path):
-    m = {}
-    for tok in Path(path).read_text().replace('\n', '|').split('|'):
-        tok = tok.strip()
-        if tok:
-            a, b = tok.split(); m[int(a, 16)] = int(b, 16)
-    return m
-
 def uname(u):
     return ('uni%04X' % u) if u <= 0xFFFF else ('u%05X' % u)
 
@@ -110,7 +102,8 @@ def fit(rec, adv, asc, desc):
 
 def build(fam, args, bases, metrics, overrides, version):
     F = FAMILIES[fam]; M = metrics[fam]; upm = M['upm']
-    slotmap = load_map(os.path.join(args.data, F['map'] + '.txt'))
+    from measure import dings_map
+    slotmap = dings_map(Path(args.data) / (F['map'] + '.txt'), F['map'])
     ov = overrides.get(fam, {})
     order = ['.notdef', 'space']; glyphs = {}; adv = {}; cmap = {}; rows = []; used = set()
     g, w = notdef(upm, M['hhea'][0]); glyphs['.notdef'] = g; adv['.notdef'] = w
@@ -202,10 +195,10 @@ def main():
     bases = Bases(a.bases)
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-    from measure import selected
+    from measure import public_map, selected
     records = selected(("tungsten-dings", "rhodium-web"))
     metrics = {fam: records[info["ps"]] for fam, info in FAMILIES.items()}
-    overrides = json.loads((Path(a.data) / 'overrides.json').read_text())
+    overrides = json.loads(public_map(Path(a.data) / 'overrides.json', 'overrides.json'))
     os.makedirs(a.out, exist_ok=True)
     report = {}
     for fam in (a.only or FAMILIES):

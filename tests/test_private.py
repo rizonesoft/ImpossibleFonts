@@ -515,7 +515,7 @@ class Command(unittest.TestCase):
             with self.subTest(case=case):
                 path.write_text("".join(body))
                 self.failure("check the reference inventory and public slot maps")
-        for field, value in ((5, ""), (5, "4"), (5, "bad"), (5, "-1"), (4, ""), (3, "U+0000"),
+        for field, value in ((5, ""), (5, "4"), (5, "495"), (5, "bad"), (5, "-1"), (4, ""), (3, "U+0000"),
                              (2, ""), (2, "space"), (1, "U+F001"), (0, "FE")):
             with self.subTest(field=field, value=value):
                 last = rows[-1].strip().split(",")
@@ -529,7 +529,11 @@ class Command(unittest.TestCase):
         rel = Path("families/tungsten-dings/source/data")
         dest = m.ROOT / rel
         dest.mkdir(parents=True)
-        (dest / "overrides.json").write_bytes((ROOT / rel / "overrides.json").read_bytes())
+        mirror = m.ROOT / "families/rhodium-web/source/data"
+        mirror.mkdir(parents=True)
+        for source in (ROOT / rel).iterdir():
+            (dest / source.name).write_bytes(source.read_bytes())
+            (mirror / source.name).write_bytes(source.read_bytes())
         for stem, name in (("wingdings", "TungstenDings"), ("wingdings2", "TungstenDings2"),
                            ("wingdings3", "TungstenDings3"), ("webdings", "RhodiumWeb")):
             slug = "rhodium-web" if stem == "webdings" else "tungsten-dings"
@@ -538,7 +542,15 @@ class Command(unittest.TestCase):
             path.write_text("20 0020")
             with self.subTest(stem=stem), self.assertRaises(ValueError):
                 m.slots_for(slug, key)
-            path.write_bytes((ROOT / rel / path.name).read_bytes())
+            original = (ROOT / rel / path.name).read_bytes()
+            path.write_bytes(original)
+            for location in (dest, mirror):
+                candidate = location / path.name
+                for last in (b"1", b"1F54", b"0041", b"D800"):
+                    candidate.write_bytes(original.rstrip().rsplit(b" ", 1)[0] + b" " + last)
+                    with self.subTest(stem=stem, last=last, location=location), self.assertRaises(ValueError):
+                        m.slots_for(slug, key)
+                candidate.write_bytes(original)
             self.assertIn(32, m.slots_for(slug, key))
 
     def test_inventory(self):
