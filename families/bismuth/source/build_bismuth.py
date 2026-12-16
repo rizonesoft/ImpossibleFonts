@@ -10,6 +10,8 @@ def ascent(W,H):
     return src(RECIPE[(W,H)][0])[0]['FONT_ASCENT']
 
 def main(out, inputs, converter):
+    if subprocess.check_output([converter, "-version"]).strip() != b"bdftopcf 1.1":
+        raise ValueError("expected bdftopcf 1.1 from xfonts-utils")
     import cells
     cells.INP = inputs
     d={k:os.path.join(out,'fonts',k) for k in ('bdf','pcf','psf','fon','ttf','woff2')}

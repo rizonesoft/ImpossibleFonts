@@ -193,6 +193,8 @@ Use Linux x86-64, bubblewrap and the Python setup above. Install xfonts-utils fo
 command -p python3 -I tools/rebuild.py argon-narrow bismuth
 ~~~
 
+Bismuth verifies the converter version inside the worker before generating any PCF. Open workers also check for overlap between the configured private directory and runtime mounts.
+
 The launcher downloads the [FontForge 20251009 Linux AppImage](https://github.com/fontforge/fontforge/releases/tag/20251009) to build/tools. Its SHA-256 is bf72ec45305c663da7d2288822b7d2cfc37846716322bdca4075273c0cef8294. Each run verifies the cached bytes and the staged copy, extracts into a fresh directory without FUSE in a separate network namespace and checks the extracted tree including link text and executable bits. The recipe sees the verified runtime read-only. A previous extraction is never used.
 
 For a cache mismatch, move the affected digest file out of build/tools for inspection and retry with access to the official release. For an incomplete conversion, recover free space or the missing dependency and repeat the command. The launcher rebuilds its staging area and releases its lock even after a failed worker. No recipe writes the published folders. The open checks in tests/rebuild_fontforge.py use synthetic changes to public advances and metrics, including the useTypo flag, and exercise both recipes without licensed files.
@@ -207,7 +209,7 @@ The sorted inventory of 69 font paths is pinned in tests/test_rebuild.py. The fo
 
 ### Readback and rendered checks
 
-OpenType Sanitizer accepted the 28 outline files. HarfBuzz returned the same glyphs, advances and offsets as v2.007 for Argon Narrow in both formats and all styles with fractions, superior figures, ss01, Romanian local forms, kerning and slashed zero switched on and off separately. The verifier pins the 695 mapped characters in v2.007 independently of the selected widths. All 656 shared advances per style matched the selection. The angle follows each open SFD.
+OpenType Sanitizer accepted the 28 outline files. HarfBuzz returned the same glyphs, advances and offsets as v2.007 for Argon Narrow in both formats and all styles with fractions, superior figures, ss01, Romanian local forms, kerning and slashed zero switched on and off separately. The verifier checks each Unicode cmap and pins all 695 character-to-glyph assignments in v2.007 independently of the selected widths. All 656 shared advances per style matched the selection. The angle follows each open SFD.
 
 The [Bismuth readback](../families/bismuth/docs/checks/verify.txt) covers ten sizes. It pins the ordered Unicode table of the v2.007 8x8 PSF to catch changes to the mapping source itself. It checks all 256 OEM slots in each FON strike and the PSF pixels and Unicode aliases. It compares BDF bounds and rows and uses FreeType to compare PCF, OTB and outline mappings, advances and pixels with the source cells. The two outline formats omit the blank null control and were checked with and without hinting.
 

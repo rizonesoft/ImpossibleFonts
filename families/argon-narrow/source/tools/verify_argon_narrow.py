@@ -27,8 +27,9 @@ chk = {"hhea": ([hh.ascent, hh.descent, hh.lineGap], r["hhea"]),
        "strike": ([o.yStrikeoutPosition, o.yStrikeoutSize], r["strike"]),
        "italicAngle": (p.italicAngle, angle)}
 # All four styles in v2.007 share this repertoire, including the open-only characters.
-coverage = hashlib.sha256(" ".join(map(str, sorted(cm))).encode("ascii")).hexdigest()
-complete = coverage == "c5cf414b9544d401288f39f0b50135e5439c7086ba8d351cdc76de58e1a2bd64"
+coverage = hashlib.sha256(repr(sorted(cm.items())).encode()).hexdigest()
+complete = (coverage == "8c7df1a4757324fdf2c0602d7934f59d472150b2ab71f1b0cbb55ff4b5d0ed9b"
+            and all(t.cmap == cm for t in f["cmap"].tables if t.isUnicode()))
 print("v2.007 coverage", "same" if complete else "DIFF")
 failed = bool(diff) or not complete
 for k, (a, b) in chk.items():

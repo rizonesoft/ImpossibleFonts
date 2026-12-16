@@ -1,5 +1,6 @@
 """End-to-end Linux checks of both isolated FontForge recipes using only open inputs."""
 
+import fcntl
 import gzip
 import hashlib
 import io
@@ -46,6 +47,7 @@ def check_argon(root, records):
         for path in (desktop, web):
             with TTFont(path) as font:
                 cm = font.getBestCmap()
+                assert cm[0x00B7] == "periodcentered" and cm[0x2219] == "uni2219"
                 widths = {str(code): font["hmtx"][glyph][0] for code, glyph in cm.items()}
                 assert widths == record["widths"], (path.name, [k for k in widths if widths[k] != record["widths"].get(k)])
                 o, h, post = font["OS/2"], font["hhea"], font["post"]
@@ -63,12 +65,18 @@ def checkout(root):
     for item in ("tools", "pack", "families/argon-narrow", "families/bismuth"):
         copy_inputs(ROOT, item, root)
     cache = ROOT / "build/tools" / rb.FONTFORGE["sha256"]
-    if cache.is_file():
-        (root / "build/tools").mkdir(parents=True)
-        rb.stage(cache, root / "build/tools" / cache.name, "tool", cache.name)
+    (root / "build/tools").mkdir(parents=True)
+    rb.stage(cache, root / "build/tools" / cache.name, "tool", cache.name)
 
 
 class FontForgeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Share a single verified cold download across disposable test roots.
+        cache = rb.child(ROOT, "build/tools")
+        cache.mkdir(parents=True, exist_ok=True)
+        rb.base(cache, rb.FONTFORGE, ROOT)
+
     def test_mapping_source(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -150,10 +158,9 @@ class FontForgeTests(unittest.TestCase):
             execute.assert_not_called()
             path.unlink()
             source = ROOT / "build/tools" / path.name
-            if source.is_file():
-                rb.stage(source, path, "tool", path.name)
-            else:
-                rb.base(cache, item, root)
+            rb.stage(source, path, "tool", path.name)
+            abandoned = cache / ".rebuild-interrupted"
+            abandoned.write_bytes(b"partial")
 
             def partial(argv, folder, **kwargs):
                 (folder / "extracted/squashfs-root").mkdir()
@@ -166,6 +173,7 @@ class FontForgeTests(unittest.TestCase):
             with rb.fontforge(root, "bwrap") as extracted:
                 self.assertNotEqual(extracted, stale)
                 self.assertTrue((extracted / "AppRun").is_file())
+            self.assertFalse(abandoned.exists())
             self.assertFalse(extracted.exists())
             self.assertEqual((stale / "AppRun").read_text(), "stale")
 
@@ -228,6 +236,16 @@ def directory():
             run(argon, 1, "stale", "0" * 64)
             selection.write_bytes(b"broken")
             run(argon, 1, "damaged", selection.stem)
+            settings = root / ".conclave"
+            settings.mkdir()
+            config = settings / "local.toml"
+            config.touch()
+            saved = reader.read_text()
+            reader.write_text(saved + "\ndef directory():\n    return Path(sys.prefix) / 'private-fixture'\n")
+            with self.subTest("overlapping runtime"):
+                run(bitmap, 1, "overlap a runtime mount")
+            reader.write_text(saved)
+            config.unlink()
             run(bitmap, 0, "bismuth: equal")
             self.assertTrue((staged(root, bitmap).parent / "build/probe-passed").is_file())
             selection.write_bytes(m.encode(data))
@@ -254,20 +272,60 @@ def directory():
                     changed = root / ("missing." + kind)
                     font.save(changed)
                     verify_style(1, "coverage", changed)
+                with self.subTest(kind=kind, mapping="equal width"), TTFont(path) as font:
+                    cmap = font.getBestCmap()
+                    self.assertEqual(font["hmtx"][cmap[33]][0], font["hmtx"][cmap[32]][0])
+                    for table in font["cmap"].tables:
+                        if table.isUnicode():
+                            table.cmap[33] = table.cmap[32]
+                    changed = root / ("wrong." + kind)
+                    font.save(changed)
+                    verify_style(1, "coverage", changed)
             with TTFont(regular) as font:
                 width, left = font["hmtx"]["A"]
                 font["hmtx"]["A"] = (width + 1, left)
                 font.save(regular)
             verify_style(1, "width differences 1")
+            converter = root / "families/bismuth/source/make_otb.py"
+            clean = converter.read_text()
+            # Interrupt the AppImage after it has written a strike. Its child holds
+            # a lock inherited across fork until the worker namespace is torn down.
+            probe = """
+    import fcntl, time, signal
+    lease = open('/work/build/converter-lock', 'w')
+    fcntl.flock(lease, fcntl.LOCK_EX)
+    if not os.fork():
+        time.sleep(30)
+        os._exit(0)
+"""
             for failure, label in [
                 ("raise OSError(28, 'disk full')", "bitmap conversion"),
-                ("raise SystemExit(12)", "bitmap conversion"),
-                ("import signal; os.kill(os.getpid(), signal.SIGTERM)", "bitmap conversion"),
-                ("return", "missing"),
+                ("os._exit(12)", "bitmap conversion"),
+                ("os.kill(os.getpid(), signal.SIGTERM)", "bitmap conversion"),
+                ("os._exit(0)", "missing"),
             ]:
-                marker = '            phase("bitmap conversion")'
-                driver.write_text(source.replace(marker, marker + "\n            " + failure))
+                converter.write_text(clean.replace("    f.close()", "    f.close()" + probe + "    " + failure))
+                before = snapshot()
                 run(bitmap, 1, label)
+                work = staged(root, bitmap).parent / "build"
+                self.assertEqual(len(list((work / "fonts/otb").glob("*.otb"))), 1)
+                with (work / "converter-lock").open() as lease:
+                    fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            converter.write_text(clean)
+            fake = root / "families/bismuth/source/build_bismuth.py"
+            original_builder = fake.read_text()
+            fake.write_text(original_builder.replace("def main(out, inputs, converter):", """
+def main(out, inputs, converter):
+    shim = os.path.abspath("build/other-pcf")
+    with open(shim, "w") as output:
+        output.write('#!/bin/sh\\nif [ "$1" = -version ]; then echo "bdftopcf 0.9"; exit; fi\\nexec /usr/bin/bdftopcf "$@"\\n')
+    os.chmod(shim, 0o700)
+    converter = shim"""))
+            before = snapshot()
+            with self.subTest("unsupported converter"):
+                run(bitmap, 1, "generation")
+            fake.write_text(original_builder)
+            before = snapshot()
             driver.write_text(source.replace("    shutil.copyfile(source, destination)", '    destination.write_bytes(b"short")'))
             run(bitmap, 1, "desktop transfer")
             driver.write_text(source)

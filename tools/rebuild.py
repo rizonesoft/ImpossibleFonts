@@ -498,12 +498,19 @@ def runtime_digest(folder):
     return hashlib.sha256(json.dumps(list(entries(safe(folder)))).encode()).hexdigest()
 
 
+def download_cache(root, folder):
+    cache = child(root, folder)
+    cache.mkdir(parents=True, exist_ok=True)
+    for partial in cache.glob(".rebuild-*"):
+        safe(partial).unlink()
+    return cache
+
+
 @contextmanager
 def fontforge(root, launcher):
     if os.uname().machine != "x86_64":
         raise ValueError("FontForge requires Linux x86-64")
-    cache = child(root, "build/tools")
-    cache.mkdir(parents=True, exist_ok=True)
+    cache = download_cache(root, "build/tools")
     with tempfile.TemporaryDirectory(dir=cache) as temp:
         folder = Path(temp)
         image = folder / "image"
@@ -571,6 +578,17 @@ def measured(root, slug, work, step):
     )
     if slug in MEASURED:
         check_mounts(runtime, reader["directory"]())
+    elif any((root / folder / "local.toml").exists() for folder in (".conclave", ".private")):
+        # Open recipes need no selection, but their runtime must never include a configured snapshot.
+        reader = runpy.run_path(str(child(root, "tools/measure.py")))
+        try:
+            private = reader["directory"]()
+        except reader["MissingDirectory"]:
+            pass
+        except (OSError, ValueError, RuntimeError):
+            raise ValueError("check private measurement configuration") from None
+        else:
+            check_mounts(runtime, private)
     for folder in dict.fromkeys(runtime):
         if Path(folder).is_dir():
             args.extend(["--ro-bind", folder, folder])
@@ -642,10 +660,7 @@ def rebuild(root, slug, steps, items):
     src = child(root, "families/tungsten-dings/source") if slug == "rhodium-web" else child(home, "source")
     list(tree(src))
     outputs = list(tree(home / "fonts"))
-    cache = child(root, "build/bases")
-    cache.mkdir(parents=True, exist_ok=True)
-    for partial in cache.glob(".rebuild-*"):
-        safe(partial).unlink()
+    cache = download_cache(root, "build/bases")
     work = child(root, "build/rebuild/" + slug)
     if work.exists():
         list(tree(work))

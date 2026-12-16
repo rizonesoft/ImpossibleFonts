@@ -101,6 +101,10 @@ def outlines(f, style):
     sp = Glyph(); sp.numberOfContours = 0
     add_glyph(f, "uni00A0", sp, hmtx[cm[0x20]][0], 0x00A0)
     cm = f.getBestCmap()
+    # Split the bullet operator before applying widths so the middle dot always
+    # keeps periodcentered, regardless of which advance changes first.
+    dot = cm[0x2219]
+    add_glyph(f, "uni2219", copy.deepcopy(glyf[dot]), hmtx[dot][0], 0x2219)
     # 2c  remaining advance widths: change the advance and keep the drawing centred in it
     for cp, w in WIDTHS[style].items():
         if cp == 0x00AF or cp not in cm: continue
