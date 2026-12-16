@@ -98,3 +98,21 @@ All 172 files passed OpenType Sanitizer and kept the v2.005 shaping results for 
 For public FontBakery reports keep check identifiers and outcomes. Keep raw measurement diagnostics in private scratch only. Calcium’s fbsummary.py reads the two local JSON results and prints status comparisons without diagnostic text. The archived reports retain the results of their original runs.
 
 Each open batch publishes one synthetic input for the nine recipes. The web checks compare every desktop and web pair for advances, character mapping, line metrics and variation data, including the two Silicon VF names.
+
+### Rendered inspection of 15b8c97
+
+On 16 December 2026 I opened both families/<slug>/specimen/index.html and site/<slug>/index.html for all nine families in Chromium at 1100 by 720 CSS pixels. I waited for document.fonts.ready, checked the loaded faces and visible versions, captured the initial viewport of each page and inspected the 18 captures in pairs. The site navigation shifts the samples down. The drawings, spacing and line breaks within the samples agreed in both copies. I saw no missing glyphs, clipped marks or unintended collisions in the samples below.
+
+| Family | What passed in both specimens |
+| --- | --- |
+| Calcium | The circumflex and dot in Việt are distinct. The lowered 2 and checked box remain clear. |
+| Germanium | The two sizes of R keep separate legs. The small capitals and 1984 have clear line spacing. |
+| Platinum | The thin joins in Aa and the open space between the two blue R forms remain visible. |
+| Boron | The heavier serifs in Aa stay separate. Both brown R counters remain open. |
+| Cerium | Both green G forms retain an open aperture and a distinct crossbar. |
+| Cesium | The glowing Cs remains legible and clear of its frame, caption and number. |
+| Copper | The rounded C and handwritten u stay distinct, with clear space above the caption. |
+| Gold | The descending tails of both Q forms clear the small capitals below them. |
+| Silicon | Both blue R legs clear the single line of small capitals and numerals. |
+
+This inspection covers the displayed samples. The inventory, shaping and table comparisons above cover the full file set.
