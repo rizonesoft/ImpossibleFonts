@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Germanium type specimen</title>
+<meta name="claude:search" content="A type specimen for the Germanium serif font, a metric-compatible stand-in for Georgia built on Gelasio, spaced to Georgia's exact widths and line spacing from version 1.100. Compare Gelasio and Germanium side by side with OpenType features switched on, see the styles, a size waterfall and the full character set. Looks like a foundry specimen sheet.">
+<link rel="stylesheet" href="f/ui-fonts.css">
+<style>
+@font-face{font-family:"Germanium";src:url(f/Germanium-VF.woff2) format("woff2");font-weight:400 700;font-style:normal}
+@font-face{font-family:"Germanium";src:url(f/Germanium-Italic-VF.woff2) format("woff2");font-weight:400 700;font-style:italic}
+@font-face{font-family:"Gelasio";src:url(f/Gelasio-VF.woff2) format("woff2");font-weight:400 700;font-style:normal}
+@font-face{font-family:"Gelasio";src:url(f/Gelasio-Italic-VF.woff2) format("woff2");font-weight:400 700;font-style:italic}
+
+:root{color-scheme:dark;--bg:light-dark(#1c1e21,#1c1e21);--ink:light-dark(#efece6,#efece6);--soft:light-dark(#2a2d31,#2a2d31);--acc:light-dark(#6fd3c4,#6fd3c4);--mute:color-mix(in srgb,var(--ink) 62%,var(--bg))}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Germanium",serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,6vw,52px)} h2{font-size:clamp(28px,4vw,40px)} h3{font-size:24px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center;min-height:60vh}
+.lede{font-size:17px;max-width:60ch}
+.big{font-family:"Germanium",serif;font-size:clamp(120px,20vw,260px);line-height:.95;margin:0;color:var(--ink)}
+.big .sc{font-feature-settings:"smcp";color:var(--acc)}
+.big small{display:block;font-size:.28em;font-feature-settings:"smcp","onum";color:var(--mute)}
+nav.scroll{display:flex;gap:20px;padding:12px max(5vw,16px);border-block:1px solid var(--soft);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600} nav a:hover{color:var(--acc)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:28px}
+.fact b{display:block;font-family:"Germanium",serif;font-size:44px;font-weight:400;color:var(--acc);line-height:1}
+.fact span{font-size:14px;color:var(--mute)}
+.alt{background:var(--soft)}
+.ctls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:16px}
+.chk,.ctl{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+select,textarea,input[type=range]{font:inherit;font-size:16px;accent-color:var(--acc)}
+select,textarea{background:var(--bg);color:var(--ink);border:1px solid var(--mute);border-radius:6px;padding:8px}
+textarea{width:100%;min-height:72px;font-family:"Germanium",serif}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.panel{background:var(--bg);border-radius:8px;padding:16px}
+.alt .panel{background:var(--bg)}
+.panel p{margin:8px 0 0;overflow-wrap:anywhere;line-height:1.35}
+.lab{display:block;font:600 13px/1.4 "Hanken Grotesk",sans-serif;color:var(--mute)}
+.wid{font-size:14px;color:var(--mute);margin-top:6px}
+.wid b{color:var(--acc)}
+.imp{padding-block:22px;border-top:1px solid var(--soft)}
+.alt .imp{border-color:color-mix(in srgb,var(--ink) 15%,transparent)}
+.note{max-width:68ch;margin:0 0 12px;color:var(--mute)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.smp{font-size:26px;line-height:1.3;margin:4px 0 0;overflow-wrap:anywhere}
+.pair>div:last-child .lab{color:var(--acc)}
+.wrow,.size{font-family:"Germanium",serif;margin:0;padding:10px 0;border-top:1px solid var(--soft);font-size:28px;line-height:1.25;overflow-wrap:anywhere}
+.size{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:2px;font-family:"Germanium",serif}
+.grid span{display:flex;align-items:center;justify-content:center;height:56px;font-size:28px;background:var(--soft);border-radius:4px;cursor:default}
+.grid span:hover{background:var(--acc);color:var(--bg)}
+#zoom{font-family:"Germanium",serif;font-size:120px;line-height:1.1;min-height:140px;display:flex;align-items:center;gap:24px}
+#zoom span{font:14px/1.4 "Hanken Grotesk",sans-serif;color:var(--mute)}
+ul.rough li{margin-bottom:8px;max-width:72ch}
+code{overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.hero,.cmp,.pair{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}}
+</style></head><body>
+<header class="band"><div class="wrap hero">
+<div><h1>Germanium</h1><p class="lede">A serif for reading on screen: articles, web pages and e-books. Every character it shares with Georgia takes Georgia's exact width, and lines are spaced like Georgia's. Built on Gelasio, with real small caps and the characters Gelasio lacked.</p>
+<p class="lede" style="color:var(--mute);font-size:15px">Stand-in for Georgia · base Gelasio · SIL Open Font License 1.1 · version %VERSION%</p></div>
+<p class="big" aria-label="Germanium sample">Aa<span class="sc">Rr</span><small>Small capitals 1984</small></p>
+</div></header>
+<nav class="scroll" aria-label="Sections"><a href="#compare">Compare</a><a href="#improved">What improved</a><a href="#styles">Styles</a><a href="#sizes">Sizes</a><a href="#glyphs">Characters</a><a href="#notes">Compatibility and rough edges</a></nav>
+<section class="band alt" id="compare"><div class="wrap">
+<h2>Gelasio and Germanium, side by side</h2>
+<p class="note">Type anything and switch features on. Both lines use the same settings; the widths underneath show that ordinary text stays the same length. Only a few rare characters changed width in 1.100 to match Georgia.</p>
+<div class="ctls"><label class="ctl">Weight <input type="range" id="wt" min="400" max="700" value="400" step="1"><output id="wtv">400</output></label><label class="chk"><input type="checkbox" id="it"><span>Italic</span></label><label class="ctl">Size <input type="range" id="sz" min="12" max="72" value="32"><output id="szv">32</output></label></div>
+<div class="ctls"><label class="chk"><input type="checkbox" id="f-smcp" value="smcp"><span>Small caps</span></label><label class="chk"><input type="checkbox" id="f-c2sc" value="c2sc"><span>Caps to small caps</span></label><label class="chk"><input type="checkbox" id="f-onum" value="onum"><span>Old-style figures</span></label><label class="chk"><input type="checkbox" id="f-pnum" value="pnum"><span>Proportional figures</span></label><label class="chk"><input type="checkbox" id="f-tnum" value="tnum"><span>Tabular figures</span></label><label class="chk"><input type="checkbox" id="f-frac" value="frac"><span>Fractions</span></label><label class="chk"><input type="checkbox" id="f-sups" value="sups"><span>Superiors</span></label><label class="chk"><input type="checkbox" id="f-subs" value="subs"><span>Inferiors</span></label><label class="chk"><input type="checkbox" id="f-ordn" value="ordn"><span>Ordinals</span></label><label class="chk"><input type="checkbox" id="f-zero" value="zero"><span>Slashed zero</span></label><label class="chk"><input type="checkbox" id="f-case" value="case"><span>Case forms</span></label><label class="chk"><input type="checkbox" id="f-liga" value="liga" checked><span>Ligatures</span></label></div>
+<textarea id="txt" aria-label="Sample text">Hamburgefonstiv. The quick brown fox jumps over the lazy dog. 0123456789</textarea>
+<div class="cmp" style="margin-top:16px">
+<div class="panel"><span class="lab">Gelasio</span><p id="pb" style="font-family:'Gelasio'"></p><div class="wid">Plain width: <b id="wb"></b></div></div>
+<div class="panel"><span class="lab" style="color:var(--acc)">Germanium</span><p id="pn" style="font-family:'Germanium'"></p><div class="wid">Plain width: <b id="wn"></b></div></div>
+</div></div></section>
+<section class="band" id="improved"><div class="wrap"><h2>What improved</h2>
+<div class="facts"><div class="fact"><b>445</b><span>characters at Georgia's exact width, in all four styles</span></div><div class="fact"><b>14 to 27</b><span>widths per style that Gelasio had wrong, now fixed</span></div><div class="fact"><b>312</b><span>new small caps per style, varying with weight</span></div><div class="fact"><b>927</b><span>characters: Latin and Vietnamese</span></div></div>
+<article class="imp"><h3>Small caps that follow the weight</h3><p class="note">Built from the capitals at both ends of the weight range, so they get heavier smoothly from 400 to 700. Italic small caps are slanted to match. Gelasio had none.</p>
+<div class="pair"><div><span class="lab">Gelasio, same feature on</span><p class="smp" style="font-family:'Gelasio';font-feature-settings:"smcp","c2sc"">The Report of the UNESCO Board, Ærø and Đà Nẵng. Straße</p></div>
+<div><span class="lab">Germanium</span><p class="smp" style="font-family:'Germanium';font-feature-settings:"smcp","c2sc"">The Report of the UNESCO Board, Ærø and Đà Nẵng. Straße</p></div></div></article>
+<article class="imp"><h3>Small caps beat ligatures</h3><p class="note">With small caps on, fi and ffi become small cap letters instead of lowercase ligatures.</p>
+<div class="pair"><div><span class="lab">Gelasio, same feature on</span><p class="smp" style="font-family:'Gelasio';font-feature-settings:"smcp"">office, fifty, affluent, the first floor</p></div>
+<div><span class="lab">Germanium</span><p class="smp" style="font-family:'Germanium';font-feature-settings:"smcp"">office, fifty, affluent, the first floor</p></div></div></article>
+<article class="imp"><h3>Nine characters Gelasio lacked</h3><p class="note">Georgia has these. Before, they fell back to another font. The soft hyphen lets web pages hyphenate.</p>
+<div class="pair"><div><span class="lab">Gelasio, same feature on</span><p class="smp" style="font-family:'Gelasio';font-feature-settings:normal">ŉ  ‖  ‗  ‾  ≡  ₨  ‧  and the soft hyphen in co­oper­ation</p></div>
+<div><span class="lab">Germanium</span><p class="smp" style="font-family:'Germanium';font-feature-settings:normal">ŉ  ‖  ‗  ‾  ≡  ₨  ‧  and the soft hyphen in co­oper­ation</p></div></div></article>
+<article class="imp"><h3>Figures and fractions, kept</h3><p class="note">Gelasio already had old-style, tabular and proportional figures, fractions and ordinals. They are kept as they were.</p>
+<div class="pair"><div><span class="lab">Gelasio, same feature on</span><p class="smp" style="font-family:'Gelasio';font-feature-settings:"onum","frac"">In 1984, 3/4 of 3,570 people agreed.</p></div>
+<div><span class="lab">Germanium</span><p class="smp" style="font-family:'Germanium';font-feature-settings:"onum","frac"">In 1984, 3/4 of 3,570 people agreed.</p></div></div></article>
+</div></section>
+<section class="band alt" id="styles"><div class="wrap"><h2>Styles</h2><p class="wrow" style="font-weight:400"><span class="lab">400 Regular</span>Quietly flowing rivers, Ærø, 1984 · <span style="font-style:italic">Italic small caps</span> <span style="font-feature-settings:'smcp';font-style:italic">Volume the Second</span></p><p class="wrow" style="font-weight:500"><span class="lab">500 Medium</span>Quietly flowing rivers, Ærø, 1984 · <span style="font-style:italic">Italic small caps</span> <span style="font-feature-settings:'smcp';font-style:italic">Volume the Second</span></p><p class="wrow" style="font-weight:600"><span class="lab">600 SemiBold</span>Quietly flowing rivers, Ærø, 1984 · <span style="font-style:italic">Italic small caps</span> <span style="font-feature-settings:'smcp';font-style:italic">Volume the Second</span></p><p class="wrow" style="font-weight:700"><span class="lab">700 Bold</span>Quietly flowing rivers, Ærø, 1984 · <span style="font-style:italic">Italic small caps</span> <span style="font-feature-settings:'smcp';font-style:italic">Volume the Second</span></p></div></section>
+<section class="band" id="sizes"><div class="wrap"><h2>Sizes</h2><p class="size" style="font-size:9px"><span class="lab">9 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:10px"><span class="lab">10 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:11px"><span class="lab">11 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:12px"><span class="lab">12 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:13px"><span class="lab">13 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:14px"><span class="lab">14 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:16px"><span class="lab">16 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:20px"><span class="lab">20 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:28px"><span class="lab">28 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p><p class="size" style="font-size:40px"><span class="lab">40 px</span>The quick brown fox jumps over the lazy dog, 1234567890</p></div></section>
+<section class="band alt" id="glyphs"><div class="wrap"><h2>Characters</h2>
+<div class="tabs"><button id="t-all" aria-pressed="true">All 885 characters</button><button id="t-sc" aria-pressed="false">326 small caps</button></div>
+<div id="zoom" aria-live="polite">A<span>Point at a character to enlarge it.</span></div>
+<div class="grid" id="grid"></div></div></section>
+<section class="band" id="notes"><div class="wrap"><h2>Compatibility and rough edges</h2>
+<p class="note" style="color:var(--ink)">From version 1.100 the widths were checked by script against Georgia itself, in Regular, Bold, Italic and Bold Italic. Gelasio was 14 to 27 characters off per style (for example Ŋ, Ŀ, Σ, ŉ, ¸, ˛, ∕, ℅ and, in the italics, Ó Ö Ø and the fractions). Those now take Georgia's widths; the outlines only moved sideways, and accent placement and kerning are unchanged. Line spacing is now Georgia's too: Gelasio's lines were about 12% taller. Weights 500 and 600 sit between Regular and Bold, as Georgia has no such weights.</p>
+<h3>Rough edges</h3><ul class="rough"><li>Small caps are derived from the capitals by scaling and weight matching, not drawn by hand. Even at reading sizes; at poster sizes a type designer would likely refine a few.</li><li>In the variable font, small cap kerning and accent positions are the Regular values at every weight. The difference is a few units.</li><li>The nine added characters were built from Gelasio&#x27;s own parts and now take Georgia&#x27;s widths. ≡ is slightly small.</li><li>℅ was scaled down to fit Georgia&#x27;s narrower width. The division slash ∕ is now as narrow as Georgia&#x27;s and overhangs its neighbours, as Georgia&#x27;s does; the spacing cedilla and ogonek sit in Georgia&#x27;s wider spaces.</li><li>Some tall accented capitals (É, Å, Â) and low descenders (ç, Ģ) reach past Georgia&#x27;s line limits, so older Windows apps that clip to them may cut a pixel off. Browsers, macOS and Linux do not clip.</li><li>No Greek or Cyrillic, as in Gelasio. Use Titanium as the fallback for those.</li></ul>
+<footer><p>Fonts, docs and build scripts are in the families/germanium folder. Germanium is based on Gelasio, licensed under the SIL Open Font License 1.1. Modifications © 2026 Rizonetech / Impossible OS.</p></footer>
+</div></section>
+<script>
+{
+const CPS=%CPS%, LOW=%LOW%, VF=true;
+const $=id=>document.getElementById(id);
+const feats=[...document.querySelectorAll('.chk input[value]')];
+function render(){
+  const t=$('txt').value, sz=$('sz').value; $('szv').textContent=sz;
+  const on=feats.filter(x=>x.checked).map(x=>x.value);
+  const fs=['liga','kern'].concat(["smcp", "c2sc", "onum", "pnum", "tnum", "frac", "sups", "subs", "ordn", "zero", "case", "liga"]).map(f=>'"'+f+'" '+(on.includes(f)||(f==='kern')||(f==='liga'&&!feats.some(x=>x.value==='liga'))?1:0)).join(',');
+  let w=400,st='normal';
+  if(VF){w=$('wt').value;$('wtv').textContent=w;st=$('it').checked?'italic':'normal';} else {[w,st]=$('st').value.split(',');}
+  for(const [p,m] of [['pb','wb'],['pn','wn']]){
+    const el=$(p); el.textContent=t; Object.assign(el.style,{fontSize:sz+'px',fontWeight:w,fontStyle:st,fontFeatureSettings:fs,whiteSpace:'pre-wrap'});
+    const s=document.createElement('span'); s.textContent=t; Object.assign(s.style,{font:getComputedStyle(el).font,position:'absolute',visibility:'hidden',whiteSpace:'pre',fontFeatureSettings:'normal'});
+    document.body.appendChild(s); $(m).textContent=s.getBoundingClientRect().width.toFixed(1)+' px'; s.remove();
+  }
+}
+for(const id of ['txt','sz','st','wt','it']) if($(id)) $(id).addEventListener('input',render);
+feats.forEach(x=>x.addEventListener('change',render));
+document.fonts.ready.then(render); render();
+function grid(sc){
+  const list=sc?LOW:CPS;
+  $('grid').innerHTML=list.map(c=>'<span data-c="'+c+'"'+(sc?' style="font-feature-settings:\'smcp\'"':'')+'>&#'+c+';</span>').join('');
+  $('t-all').setAttribute('aria-pressed',!sc); $('t-sc').setAttribute('aria-pressed',sc);
+  $('grid').dataset.sc=sc?1:0;
+}
+$('t-all').addEventListener('click',()=>grid(false)); $('t-sc').addEventListener('click',()=>grid(true));
+$('grid').addEventListener('pointerover',e=>{
+  const c=e.target.dataset&&e.target.dataset.c; if(!c) return;
+  const ch=String.fromCodePoint(+c), z=$('zoom');
+  z.innerHTML=''; const g=document.createElement('b'); g.style.fontWeight='400'; g.textContent=ch;
+  if($('grid').dataset.sc==='1') g.style.fontFeatureSettings='"smcp"';
+  const i=document.createElement('span'); i.textContent='U+'+(+c).toString(16).toUpperCase().padStart(4,'0');
+  z.append(g,i);
+});
+grid(false);
+}
+</script></body></html>

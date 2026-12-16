@@ -1,13 +1,4 @@
-"""Silicon 1.000: Source Serif 4 (SIL Open Font License, Reserved Font Name "Source") renamed for Impossible OS as
-the stand-in for Sitka, with Sitka's line spacing, the characters Sitka has and Source Serif 4 lacks (as composites),
-and static families at Sitka's six optical sizes.
-
-usage: python3 build_silicon.py SOURCE_SERIF_DIR OUT_DIR
-
-SOURCE_SERIF_DIR holds SourceSerif4[opsz,wght].ttf and SourceSerif4-Italic[opsz,wght].ttf (Source Serif 4.004).
-Line spacing is Sitka's, given here as fractions of the em (measured from Sitka Text 2.01: line height 1.25 em,
-Windows ascent/descent 1.147/0.298 em); nothing else comes from Sitka, and no Sitka file is read by this script.
-"""
+"""Rebuild Silicon with open advances and verified line spacing."""
 import sys, os, copy, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fontTools.ttLib import TTFont
@@ -16,7 +7,7 @@ from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from fontTools.varLib.models import VariationModel
 from fontTools.varLib import _add_HVAR
 from fontTools.varLib.instancer import instantiateVariableFont
-from fontTools.misc.timeTools import timestampNow
+
 import ttfautohint
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
@@ -26,14 +17,49 @@ from fontTools.otlLib.builder import buildStatTable
 from tgbuild import flatten_nested
 import silicon_add
 
-VERSION = '1.000'
+# Preserve creation times by release style.
+CREATED = {'Silicon-Italic[opsz,wght]': 3880190900,
+ 'SiliconBanner-Bold': 3880191147,
+ 'SiliconBanner-BoldItalic': 3880191152,
+ 'SiliconBanner-Italic': 3880191125,
+ 'SiliconBanner-Regular': 3880191119,
+ 'SiliconBanner-Semibold': 3880191133,
+ 'SiliconBanner-SemiboldItalic': 3880191138,
+ 'SiliconDisplay-Bold': 3880191106,
+ 'SiliconDisplay-BoldItalic': 3880191111,
+ 'SiliconDisplay-Italic': 3880191083,
+ 'SiliconDisplay-Regular': 3880191079,
+ 'SiliconDisplay-Semibold': 3880191091,
+ 'SiliconDisplay-SemiboldItalic': 3880191097,
+ 'SiliconHeading-Bold': 3880191066,
+ 'SiliconHeading-BoldItalic': 3880191071,
+ 'SiliconHeading-Italic': 3880191045,
+ 'SiliconHeading-Regular': 3880191039,
+ 'SiliconHeading-Semibold': 3880191053,
+ 'SiliconHeading-SemiboldItalic': 3880191058,
+ 'SiliconSmall-Bold': 3880190937,
+ 'SiliconSmall-BoldItalic': 3880190942,
+ 'SiliconSmall-Italic': 3880190914,
+ 'SiliconSmall-Regular': 3880190909,
+ 'SiliconSmall-Semibold': 3880190924,
+ 'SiliconSmall-SemiboldItalic': 3880190929,
+ 'SiliconSubheading-Bold': 3880191025,
+ 'SiliconSubheading-BoldItalic': 3880191031,
+ 'SiliconSubheading-Italic': 3880191001,
+ 'SiliconSubheading-Regular': 3880190995,
+ 'SiliconSubheading-Semibold': 3880191011,
+ 'SiliconSubheading-SemiboldItalic': 3880191017,
+ 'SiliconText-Bold': 3880190980,
+ 'SiliconText-BoldItalic': 3880190986,
+ 'SiliconText-Italic': 3880190956,
+ 'SiliconText-Regular': 3880190950,
+ 'SiliconText-Semibold': 3880190965,
+ 'SiliconText-SemiboldItalic': 3880190972,
+ 'Silicon[opsz,wght]': 3880190854}
+VERSION = '1.001'
 FAM = 'Silicon'
-# Sitka's line spacing in em: ascender, descender, line gap (typo = hhea), Windows ascent and descent
-LINE = (0.757, 0.243, 0.250)
-WIN = (1.147, 0.298)
-# Sitka's optical sizes (points) -> Silicon family names. Source Serif 4 starts at 8 pt, so Small uses 8.
-SIZES = [('Small', 8.0, 6.0), ('Text', 11.0, 11.0), ('Subheading', 16.739, 16.739), ('Heading', 21.043, 21.043),
-         ('Display', 24.63, 24.63), ('Banner', 27.5, 27.5)]
+SIZES = [('Small', 8.0), ('Text', 11.0), ('Subheading', 16.739), ('Heading', 21.043),
+         ('Display', 24.63), ('Banner', 27.5)]
 WEIGHTS = [(400, 'Regular'), (600, 'Semibold'), (700, 'Bold')]
 COPYRIGHT_ADD = ' Modifications (c) 2026 Rizonetech / Impossible OS.'
 
@@ -113,16 +139,17 @@ def add_glyphs(vf, log):
     return names
 
 
-def set_vertical(f):
+def set_vertical(f, record):
     upm = f['head'].unitsPerEm
-    a, d, g = (round(v * upm) for v in LINE)
-    wa, wd = (round(v * upm) for v in WIN)
+
+    def scaled(field):
+        return [round(v * upm / record['upm']) for v in record[field]]
+
     os2, hh = f['OS/2'], f['hhea']
-    os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = a, -d, g
-    hh.ascent, hh.descent, hh.lineGap = a, -d, g
-    os2.usWinAscent, os2.usWinDescent = wa, wd
-    os2.fsSelection |= 1 << 7   # USE_TYPO_METRICS, as in Sitka
-    return (a, d, g), (wa, wd)
+    os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = scaled('typo')
+    hh.ascent, hh.descent, hh.lineGap = scaled('hhea')
+    os2.usWinAscent, os2.usWinDescent = scaled('win')
+    os2.fsSelection = (os2.fsSelection & ~128) | (128 if record['useTypoMetrics'] else 0)
 
 
 def rename(f, style, ps, family=None, typo_family=None, typo_sub=None, full=None):
@@ -140,11 +167,8 @@ def rename(f, style, ps, family=None, typo_family=None, typo_sub=None, full=None
             assert 'Source' not in s, s
             r.string = s
     family = family or FAM
-    desc = ("Silicon is the Impossible OS serif for documents that ask for Sitka. It is a modified version of an "
-            "Adobe serif by Frank Griesshammer (Open Font License), renamed as its licence asks, with Sitka's line spacing, static families at "
-            "Sitka's six optical sizes (Small, Text, Subheading, Heading, Display, Banner) and characters Sitka has "
-            "that the original lacks. Its letters keep the original's own widths, so text set in it runs a little "
-            "longer or shorter than in Sitka.")
+    desc = ("Silicon is the Impossible OS serif derived from an Adobe design by Frank Griesshammer "
+            "(Open Font License). It adds characters and static families at six optical sizes.")
     rec = {0: copyright, 1: family, 2: style, 3: f'{VERSION};RZNT;{ps}', 4: full or f'{family} {style}',
            5: f'Version {VERSION}', 6: ps, 8: 'Rizonetech / Impossible OS (modifications); Adobe (original design)',
            9: 'Frank Griesshammer (original design); Impossible OS modifications', 10: desc,
@@ -162,7 +186,7 @@ def rename(f, style, ps, family=None, typo_family=None, typo_sub=None, full=None
         assert r.nameID == 0 or 'Source' not in r.toUnicode(), r
     os2 = f['OS/2']; os2.achVendID = 'RZNT'; os2.fsType = 0
     f['head'].fontRevision = float(VERSION)
-    f['head'].created = f['head'].modified = timestampNow()
+    f['head'].created = f['head'].modified = CREATED[ps if family != FAM else ('Silicon-Italic[opsz,wght]' if style == 'Italic' else 'Silicon[opsz,wght]')]
 
 
 def fix_instance_ps(vf):
@@ -224,7 +248,8 @@ def main(src, out):
         vf = TTFont(os.path.join(src, fn))
         log.append(f"\nSilicon {'Italic' if it else 'Roman'} (variable)")
         add_glyphs(vf, log)
-        (a, d, g), (wa, wd) = set_vertical(vf)
+        variable = 'Silicon-Italic[opsz,wght]' if it else 'Silicon[opsz,wght]'
+        set_vertical(vf, METRICS[variable])
         log.append("  Applied reference line metrics")
         if 'DSIG' in vf:
             del vf['DSIG']
@@ -236,7 +261,7 @@ def main(src, out):
         p = os.path.join(out, 'variable', 'Silicon-Italic[opsz,wght].ttf' if it else 'Silicon[opsz,wght].ttf')
         vf.save(p)
         vfs[it] = p
-    for size, opsz, sitka in SIZES:
+    for size, opsz in SIZES:
         for wt, wname in WEIGHTS:
             for it in (False, True):
                 vf = TTFont(vfs[it])
@@ -265,7 +290,8 @@ def main(src, out):
                 bd = wt == 700
                 sel = os2.fsSelection & ~(1 | 32 | 64)
                 sel |= (1 if it else 0) | (32 if bd else 0) | (64 if not it and not bd else 0)
-                os2.fsSelection = sel | (1 << 7)
+                os2.fsSelection = sel
+                set_vertical(st, METRICS[ps])
                 st['head'].macStyle = (1 if bd else 0) | (2 if it else 0)
                 wv = dict(value=wt, name={400: 'Regular', 600: 'Semibold', 700: 'Bold'}[wt])
                 if wt == 400: wv.update(flags=0x2, linkedValue=700)
@@ -280,10 +306,6 @@ def main(src, out):
                 h = TTFont(hp); h['head'].flags |= 1 << 3; h.save(hp)
         log.append(f"static {FAM} {size}: scaled or mirrored components drawn out as outlines (list from Bold Italic; the other styles are similar): {', '.join(dec) or 'none'}; "
                    f"nested components flattened: {len(flat)} glyphs")
-        log.append(f"static {FAM} {size}: opsz {opsz} (Sitka {size} is designed for {sitka} pt), "
-                   "Regular, Italic, Semibold, Semibold Italic, Bold, Bold Italic; hinted with ttfautohint")
-    open(os.path.join(out, 'build-log.txt'), 'w').write('\n'.join(log) + '\n')
-    print('\n'.join(log))
 
 
 if __name__ == '__main__':

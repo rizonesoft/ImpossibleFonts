@@ -1,29 +1,20 @@
-"""Boron 1.000, Cerium 1.000 and Cesium 2.000: TeX Gyre Bonum and TeX Gyre Schola made into TrueType families with the widths and
-line spacing of Bookman Old Style and Century Schoolbook.
-
-usage: python3 build_tg.py boron|cerium|cesium BASE_OTF_DIR REF_METRICS_DIR OUT_DIR
-
-BASE_OTF_DIR: texgyrebonum-*.otf (TeX Gyre Bonum 2.004) or texgyreschola-*.otf (TeX Gyre Schola 2.005), GUST Font
-License.
-REF_METRICS_DIR: BOOKOS.json, BOOKOSI.json, BOOKOSB.json, BOOKOSBI.json (Bookman Old Style) or CENSCBK.json,
-SCHLBKI.json, SCHLBKB.json, SCHLBKBI.json (Century Schoolbook), made by msmetrics.py from your own licensed copies.
-They hold advance widths per character and line metrics only; nothing else is read from the Microsoft fonts, and
-neither their files nor the JSON go into the release.
-"""
+"""Build Cesium from pinned open bases and verified measurements."""
 import sys, os, io, json, datetime
 import ttfautohint
 from fontTools.otlLib.builder import buildStatTable
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.scaleUpem import scale_upem
-from fontTools.misc.timeTools import timestampNow
+
 from respace import plan_scaling, load_targets, make_plan, apply_plan, apply_scaling, side_changes, rekern_exact, set_vertical, \
     sidebearing_report
 from tgbuild import otf_to_ttf, scale_symbols, NO_SCALE, ALWAYS_SCALE, repack_greek_caps, flatten_nested, fix_mark_classes
 from additions_tg import TGBuilder
 import wgl4
 
-VERSION = "1.000"   # Cesium sets its own (see FAMILIES)
+# Keep the creation times of the original release.
+CREATED = {'Cesium-Bold': 3880203493, 'Cesium-BoldItalic': 3880203495, 'Cesium-Italic': 3880203491, 'Cesium-Regular': 3880203489}
+VERSION = "1.001"   # Cesium sets its own (see FAMILIES)
 
 FAMILIES = {
     'boron': dict(
@@ -34,7 +25,7 @@ FAMILIES = {
                    "users groups). Vietnamese characters were added by Han The Thanh. Modifications (c) 2026 "
                    "Rizonetech / Impossible OS."),
         designer='B. Jackowski and J.M. Nowacki (TeX Gyre Bonum, after URW Bookman L); Impossible OS modifications',
-        what='the Impossible OS warm, sturdy book serif for documents that ask for Bookman Old Style'),
+        what='the Impossible OS warm, sturdy book serif'),
     'cerium': dict(
         family='Cerium', base='texgyreschola', base_name='TeX Gyre Schola', base_version='2.005', ref_name='Century Schoolbook',
         styles=[("regular", "Regular", "CENSCBK", 400), ("italic", "Italic", "SCHLBKI", 400),
@@ -43,17 +34,17 @@ FAMILIES = {
                    "users groups). Vietnamese characters were added by Han The Thanh. Modifications (c) 2026 "
                    "Rizonetech / Impossible OS."),
         designer='B. Jackowski and J.M. Nowacki (TeX Gyre Schola, after URW Century Schoolbook L); Impossible OS modifications',
-        what='the Impossible OS clear, open school and reading serif for documents that ask for Century Schoolbook'),
+        what='the Impossible OS clear, open school and reading serif'),
     'cesium': dict(
         family='Cesium', base='texgyreadventor', base_name='TeX Gyre Adventor', base_version='2.501', ref_name='Century Gothic',
-        version='2.000',
+        version='2.001',
         styles=[("regular", "Regular", "GOTHIC", 400), ("italic", "Italic", "GOTHICI", 400),
                 ("bold", "Bold", "GOTHICB", 700), ("bolditalic", "Bold Italic", "GOTHICBI", 700)],
         copyright=("Copyright 2007--2018 for TeX Gyre extensions by B. Jackowski, J.M. Nowacki et al. (on behalf of TeX "
                    "Users Groups). Vietnamese characters were added by Han The Thanh. Modifications (c) 2026 "
                    "Rizonetech / Impossible OS."),
         designer='B. Jackowski, J.M. Nowacki et al. (TeX Gyre Adventor, after URW Gothic L); Impossible OS modifications',
-        what='the Impossible OS clean geometric sans for documents that ask for Century Gothic'),
+        what='the Impossible OS clean geometric sans'),
 }
 
 
@@ -194,8 +185,7 @@ def stretch_dash(f, g, sb_ratio):
 def set_names(f, cfg, style, weight):
     fam = cfg['family']
     ps = fam + '-' + style.replace(' ', '')
-    desc = (f"{fam} is {cfg['what']}. Every character it shares with {cfg['ref_name']} has {cfg['ref_name']}'s "
-            f"advance width, and its line spacing matches, so text keeps its line breaks. It is a modified version of "
+    desc = (f"{fam} is {cfg['what']}. It is a modified version of "
             f"{cfg['base_name']} {cfg['base_version']} (GUST Font License), renamed as that licence asks, with monotonic "
             f"Greek, fractions, superscripts, box drawing, block elements, symbols and TrueType hinting added. It is not "
             f"the original {cfg['base_name']} and its authors do not support it.")
@@ -217,7 +207,7 @@ def set_names(f, cfg, style, weight):
     os2.fsSelection = sel
     f['head'].macStyle = (1 if bd else 0) | (2 if it else 0)
     f['head'].fontRevision = float(VERSION)
-    f['head'].created = f['head'].modified = timestampNow()
+    f['head'].created = f['head'].modified = CREATED[ps]
     if os2.version < 4:
         os2.version = 4
 
@@ -237,7 +227,7 @@ def main(key, src, metrics, out):
         cyr = []
         if key == 'cesium':
             import cyrillic
-            cyr = cyrillic.add(b, {int(k): v for k, v in json.load(open(os.path.join(metrics, ref + '.json')))['widths'].items()})
+            cyr = cyrillic.add(b, {int(k): v for k, v in metrics[fam + '-' + style.replace(' ', '')]['widths'].items()})
             added = [g for g in added if g not in cyr]
         log.append(f"\n{fam} {style}")
         log.append(f"  new GDEF table: {nmark} combining marks filed as marks, {nlig} ligatures as ligatures")
@@ -252,7 +242,7 @@ def main(key, src, metrics, out):
         psn = f"{fam}-{style.replace(' ', '')}"
         os.makedirs(os.path.join(out, 'prespace'), exist_ok=True)
         before.save(os.path.join(out, 'prespace', psn + '.ttf'))
-        tg, conf, refdata = load_targets(f, os.path.join(metrics, ref + '.json'))
+        tg, conf, refdata = load_targets(f, metrics[psn])
         plan = make_plan(f, tg)
         keep, sq_scale, stretch = squeeze_policy(f, plan)
         if keep:
@@ -333,7 +323,6 @@ def main(key, src, metrics, out):
                    (', '.join(f'{g} {o}->{n}' for g, o, n, *_ in rep) or 'none'))
         log.append("  " + ', '.join(f"{k}: {v}" for k, v in sorted(stats.items())))
         log.append("  kerning: " + ', '.join(f"{k}: {v}" for k, v in sorted(kst.items())))
-        v = refdata['vert']
         win = [f['OS/2'].usWinAscent, f['OS/2'].usWinDescent]
         log.append("  Applied reference line metrics")
         if rebal:
@@ -354,9 +343,7 @@ def main(key, src, metrics, out):
         h = TTFont(hinted); h['head'].flags |= 1 << 3; h.save(hinted)
         log.append("  .notdef drawn as an empty box (TeX Gyre's is blank)")
         log.append("  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)")
-    open(os.path.join(out, 'build-log.txt'), 'w').write('\n'.join(log) + '\n')
-    print('\n'.join(log))
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])
+    main(sys.argv[1], sys.argv[2], METRICS, sys.argv[3])

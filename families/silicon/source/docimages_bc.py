@@ -28,7 +28,6 @@ def width_picture(text, rows, ref_name, name, out):
         d.text((x0, y), label, font=ui(18), fill=MUTE)
         d.text((x0, y + 26), text, font=f, fill=INK, features=['-kern', '-liga'])
         d.rectangle((x0, y + 100, x0 + w, y + 104), fill=MUTE if label.endswith('(before)') else ACC)
-        d.text((x0 + w + 10, y + 90), f'{w:.0f} px', font=ui(16), fill=MUTE)
         y += 140
     d.text((x0, 296), f'The blue bar is {ref_name}’s width for this line: {name} now takes its width for every character in it.',
            font=ui(16), fill=ACC)
@@ -51,12 +50,12 @@ if fam in ('boron', 'cerium'):
            'cerium': ('texgyreschola', 'TeX Gyre Schola 2.005', 'Century Schoolbook', 'Cerium',
                       '№ 5, ↑ ↓, ± ÷ ≠ ≤ ≥ ≈, ω π λ ρ φ ε, ħ ♪')}[fam]
     base, bname, ref, N, text = cfg
-    width_picture(text, [(f'{bname} (before)', f'{B}/{base}-regular.otf'), (f'{N} 1.000 (after)', f'{P}/ttf/{N}-Regular.ttf')],
+    width_picture(text, [(f'{bname} (before)', f'{B}/{base}-regular.otf'), (f'{N} 1.001 (after)', f'{P}/ttf/{N}-Regular.ttf')],
                   ref, N, f'{OUT}/{fam}-1-widths.png')
-    chars_picture([(f'{bname} (before: characters it lacks are left out)', f'{B}/{base}-regular.otf'), (f'{N} 1.000 (after)', f'{P}/ttf/{N}-Regular.ttf')],
+    chars_picture([(f'{bname} (before: characters it lacks are left out)', f'{B}/{base}-regular.otf'), (f'{N} 1.001 (after)', f'{P}/ttf/{N}-Regular.ttf')],
                   'x⁴ y⁶ H₂O CO₂  ⅓ ⅔ ⅝ ⅞  ℅ ‼ ‛Tis ₨ ₣ Ŧ ŧ ĸ ŉ',
                   f'{OUT}/{fam}-2-added-characters.png')
-    chars_picture([(f'{bname} (before: it has none of these characters, so nothing is drawn)', f'{B}/{base}-regular.otf'), (f'{N} 1.000 (after)', f'{P}/ttf/{N}-Regular.ttf')],
+    chars_picture([(f'{bname} (before: it has none of these characters, so nothing is drawn)', f'{B}/{base}-regular.otf'), (f'{N} 1.001 (after)', f'{P}/ttf/{N}-Regular.ttf')],
                   '┌─┬─┐ ├─┼─┤ ╔═╦═╗ ░▒▓█ ▲►▼◄ ♠♣♥♦ ☺☻☼ ♀♂ ♫ ⌂',
                   f'{OUT}/{fam}-3-box-drawing-and-symbols.png')
 else:
@@ -65,16 +64,16 @@ else:
     ssr, ssi = f'{B}/SourceSerif4[opsz,wght].ttf', f'{B}/SourceSerif4-Italic[opsz,wght].ttf'
     sir = f'{P}/ttf/SiliconText-Regular.ttf'
     # 1. line spacing: the same paragraph with each font's own default line spacing (hhea = typo)
-    para = ['Sitka sets its lines 1.25 em apart. Source', 'Serif 4 sets them further apart, so a page', 'laid out in Sitka would run long. Silicon',
-            'uses Sitka’s spacing: the page keeps its lines.']
+    para = ['Read these lines side by side. A change', 'in line spacing can shift a paragraph', 'to the next page. Silicon follows the',
+            'line spacing used by Sitka.']
     from fontTools.ttLib import TTFont
     img = Image.new('RGB', (1500, 260), BG); d = ImageDraw.Draw(img)
     sz = 30
-    for col, (label, path) in enumerate([('Source Serif 4 (before)', ssr), ('Silicon Text 1.000 (after)', sir)]):
+    for col, (label, path) in enumerate([('Source Serif 4 (before)', ssr), ('Silicon Text 1.001 (after)', sir)]):
         t = TTFont(path); h = t['hhea']; upm = t['head'].unitsPerEm
         lh = (h.ascent - h.descent + h.lineGap) / upm * sz
         x = 40 + col * 740
-        d.text((x, 20), f'{label}: lines {lh / sz:.3f} em apart', font=ui(18), fill=MUTE)
+        d.text((x, 20), label, font=ui(18), fill=MUTE)
         f = ImageFont.truetype(path, sz)
         if path == ssr:
             ss_text(f)
@@ -84,7 +83,7 @@ else:
         d.rectangle((x - 14, 60, x - 10, 60 + lh * 4), fill=ACC if col else MUTE)
     img.save(f'{OUT}/silicon-1-line-spacing.png')
     # 2. added characters
-    rows = [('Source Serif 4 (before: boxes are missing characters)', ssr), ('Silicon Text 1.000 (after)', sir)]
+    rows = [('Source Serif 4 (before: boxes are missing characters)', ssr), ('Silicon Text 1.001 (after)', sir)]
     img = Image.new('RGB', (1500, 310), BG); d = ImageDraw.Draw(img)
     y = 20
     # only characters with no decomposition: the renderer would build Ǻ, Ĭ and the like from parts in the 'before' row

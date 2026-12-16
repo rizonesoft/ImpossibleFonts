@@ -7,6 +7,7 @@ from fontTools.ttLib import TTFont
 
 fam, font_path, out = sys.argv[1], sys.argv[2], sys.argv[3]
 f = TTFont(font_path)
+version = f["name"].getDebugName(5).removeprefix("Version ")
 cmap = f.getBestCmap()
 cps = sorted(c for c in cmap if c > 0x20 and not (0x7f <= c < 0xa0) and c not in (0xad,))
 smcp_glyphs = set()
@@ -132,7 +133,7 @@ footer{{font-size:14px;color:var(--mute)}}
 </style></head><body>
 <header class="band"><div class="wrap hero">
 <div><h1>{N}</h1><p class="lede">{esc(C['lede'])}</p>
-<p class="lede" style="color:var(--mute);font-size:15px">Stand-in for {C['repl']} · base {B} · {C['lic']} · version 1.000</p></div>
+<p class="lede" style="color:var(--mute);font-size:15px">Stand-in for {C['repl']} · base {B} · {C['lic']} · version {version}</p></div>
 <p class="big" aria-label="{N} sample">{C['big']}<span class="sc">{C['bigsc']}</span><small>{C['bigsmall']}</small></p>
 </div></header>
 <nav class="scroll" aria-label="Sections"><a href="#compare">Compare</a><a href="#improved">What improved</a><a href="#styles">Styles</a><a href="#sizes">Sizes</a><a href="#glyphs">Characters</a><a href="#notes">Compatibility and rough edges</a></nav>
@@ -158,7 +159,7 @@ footer{{font-size:14px;color:var(--mute)}}
 <section class="band" id="notes"><div class="wrap"><h2>Compatibility and rough edges</h2>
 <p class="note" style="color:var(--ink)">{esc(C['compat'])}</p>
 <h3>Rough edges</h3><ul class="rough">{rough_html}</ul>
-<footer><p>Fonts, docs and build scripts are in the impossible-fonts/{C['folder']} folder, with the zip {N}-1.000.zip. {N} is based on {B}, licensed under the {C['lic']}. Modifications © 2026 Rizonetech / Impossible OS. The {B} fonts on this page are the unmodified originals, for comparison.</p></footer>
+<footer><p>Fonts, docs and build scripts are in the families/{C['folder']} folder. {N} is based on {B}, licensed under the {C['lic']}. Modifications © 2026 Rizonetech / Impossible OS. The {B} fonts on this page are the unmodified originals, for comparison.</p></footer>
 </div></section>
 <script>
 {{

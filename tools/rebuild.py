@@ -102,6 +102,9 @@ def validate(item):
 SANS = frozenset(
     "argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui".split()
 )
+MEASURED = SANS.union(
+    "calcium germanium platinum boron cerium cesium copper gold silicon".split()
+)
 DONORS = {
     "argon-rounded": ("Regular", "Medium", "SemiBold", "Bold"),
     "barium": ("Regular", "Medium", "SemiBold", "Bold"),
@@ -582,7 +585,7 @@ def rebuild(root, slug, steps, items):
         (work / output.relative_to(home)).parent.mkdir(parents=True, exist_ok=True)
     for folder in ("build", "docs", "base"):
         (work / folder).mkdir(parents=True)
-    if slug in SANS:
+    if slug in MEASURED:
         # Only verified bases and fresh predecessor outputs belong in the input set.
         for path in src.rglob("*.py"):
             target = work / "source" / path.relative_to(src)
@@ -606,7 +609,7 @@ def rebuild(root, slug, steps, items):
         src = child(root, "build/rebuild/argon/fonts/ttf/" + filename)
         stage(src, work / "base" / filename, "donor")
     for step in steps:
-        if slug in SANS:
+        if slug in MEASURED:
             measured(root, slug, work, step)
         else:
             command([sys.executable, *step[1:]] if step[0] == "python3" else step, work)
@@ -617,7 +620,7 @@ def rebuild(root, slug, steps, items):
 def validate_recipe(slug, steps):
     if not isinstance(steps, list) or not steps:
         raise ValueError(f"{slug}: invalid recipe")
-    if slug in SANS and steps != [["python3", "-I", "/recipe.py", slug]]:
+    if slug in MEASURED and steps != [["python3", "-I", "/recipe.py", slug]]:
         raise ValueError(f"{slug}: invalid measured command")
     for step in steps:
         if (

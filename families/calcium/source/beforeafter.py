@@ -1,5 +1,5 @@
 """Before/after comparison images: label column + shaped text rows."""
-import sys; sys.path.insert(0, '/home/user/work/scripts'); import render
+import render
 from PIL import Image, ImageDraw, ImageFont
 def pair(rows, out, width=1500, px=40, label_w=150):
     """rows: list of (label, fontpath, text, features)"""

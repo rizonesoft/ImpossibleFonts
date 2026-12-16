@@ -15,7 +15,7 @@ Boron Regular
   component offsets moved: 32, hmtx changed: 79, outlines moved: 58
   kerning: pairs adjusted: 431
   Applied reference line metrics
-  win limits moved down from [1831, 473] to [1810, 494] (same total, so the same line spacing), so the basic descenders (gjpqy(),;[]{}|) are not cut off in older Windows apps
+  The Windows line box was shifted down without altering its height.
   .notdef drawn as an empty box (TeX Gyre's is blank)
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
@@ -52,7 +52,7 @@ Boron Bold
   component offsets moved: 32, hmtx changed: 109, outlines moved: 65
   kerning: pairs adjusted: 700
   Applied reference line metrics
-  win limits moved down from [1927, 473] to [1892, 508] (same total, so the same line spacing), so the basic descenders (gjpqy(),;[]{}|) are not cut off in older Windows apps
+  The Windows line box was shifted down without altering its height.
   .notdef drawn as an empty box (TeX Gyre's is blank)
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 

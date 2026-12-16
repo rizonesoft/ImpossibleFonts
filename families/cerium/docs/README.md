@@ -1,10 +1,10 @@
-# Cerium 1.000
+# Cerium 1.001
 
 Cerium is the Impossible OS stand-in for **Century Schoolbook**: a clear, sturdy text serif with generous proportions, made for easy reading: schoolbooks, children's books, forms and signs. Every character Cerium shares with Century Schoolbook takes
 Century Schoolbook's width (apart from a few Greek and rare letters listed below), and lines are spaced like Century Schoolbook's, so a
 document laid out in Century Schoolbook keeps its line and page breaks.
 
-- Version: 1.000 (15 December 2026).
+- Version: 1.001 (16 December 2026).
 - Base: **TeX Gyre Schola** 2.005 by the GUST e-foundry (B. Jackowski, J.M. Nowacki and others), itself based on
   URW Century Schoolbook (URW Century Schoolbook L). Taken unmodified from the `fonts-texgyre` 20180621 package, which carries the GUST release; the four
   OpenType files are in `source/base/`.
@@ -68,8 +68,7 @@ figures, fractions, slashed zero, ligatures and its stylistic sets.
 
 ## Metric compatibility with Century Schoolbook
 
-Checked by script against Century Schoolbook 2.35 (Regular, Italic, Bold and Bold Italic). Results are in
-`docs/checks/metric-check-1.000.txt`.
+The private comparison checks shared advances and vertical spacing. The reference fonts and their measurements remain on the licensed host.
 
 - **Advance widths.** Of the 558 characters Cerium and Century Schoolbook share:
 
@@ -81,8 +80,7 @@ Checked by script against Century Schoolbook 2.35 (Regular, Italic, Bold and Bol
   | Bold Italic | 542 of 558 | Δ Σ α ά β γ ζ μ ξ π ρ σ τ ℓ Ω µ |
 
   Century Schoolbook has about 113 more characters that Cerium does not: Cyrillic and a few control and private-use codes (see Coverage).
-- **Line spacing.** hhea 2019 / -443 / 0, typo 1516 / -399 / 276 (Regular; the other styles differ by a few units, as in Century Schoolbook) and win 2019 / 442 (Regular; Italic, Bold and Bold Italic have slightly lower win ascents, as in Century Schoolbook), with USE_TYPO_METRICS off, as in Century Schoolbook. Lines are 2,462 units (1.202 em) apart in browsers, macOS, Linux and (Regular) Windows apps, as with Century Schoolbook. Schola's own values spaced lines 1.467 em apart.
-- **Win limits kept.** Schola's basic letters fit inside Century Schoolbook's win limits, so they were not changed. The inverted marks ¡ and ¿ go about 110 units below the win descent and can be cut off at the bottom in older Windows apps (see Known rough edges).
+- **Line spacing.** All four styles preserve the reference line height. The basic letters fit inside the reference Windows line box.
 - **How.** Only the space around each glyph changed: each outline moved sideways, with the width change shared
   between its side bearings in proportion to them. Accented letters follow their base letter. Component
   offsets moved with the outlines (checked: 0 mark placement differences). Kerning was redone so every kerned
@@ -96,8 +94,7 @@ Checked by script against Century Schoolbook 2.35 (Regular, Italic, Bold and Bol
   - The capital Greek letters with tonos (Ά Έ Ή …) are packed into Century Schoolbook's widths with the tonos close to the
     letter; the tonos still hangs a little to the left of the advance, as in many fonts.
   - The space and no-break space keep Century Schoolbook's widths, which differ from each other in some styles, as in Century Schoolbook.
-- Only advance widths and line-spacing values were read from Century Schoolbook (into JSON, with `source/msmetrics.py`).
-  No outline, kerning or other data was copied, and no Microsoft file or number is part of Cerium's source or zip.
+- The build uses private layout measurements only. All drawings come from open sources.
 
 ## Coverage
 
@@ -168,9 +165,8 @@ Windows registry (`substitution/cerium-font-substitutes.reg`, under
 
 ## Building
 
-`python3 source/build_tg.py cerium source/base REF_METRICS_DIR OUT_DIR` rebuilds the fonts from the unmodified
-originals. REF_METRICS_DIR holds the Century Schoolbook widths and line metrics made with `source/msmetrics.py` from a licensed
-copy of Century Schoolbook; they are not included. Needs fontTools, skia-pathops and ttfautohint-py. `source/verify_respace.py`
-and `source/metric_report.py` make the metric check; `source/waterfall.py`, `source/sheet.py` and
-`source/zoom.py` make the check pictures; `source/docimages_bc.py` makes the pictures in this README.
-`python3 source/make_specimen.py cerium fonts/ttf/Cerium-Regular.ttf specimen source/specimen_config.py` writes `specimen/index.html`.
+See [the source instructions](../source/README.md) for the pinned inputs, private selection and isolated rebuild command.
+
+## Release 1.001
+
+1.001 corrects the embedded description and release identifiers without changing glyph drawings or spacing. The designer credit retains the designers and URW attribution.

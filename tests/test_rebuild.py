@@ -27,6 +27,9 @@ import rebuild as rb
 SANS = "argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui".split()
 
 
+SERIF = "calcium germanium platinum boron cerium cesium copper gold silicon".split()
+
+
 class Rebuild(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -107,7 +110,7 @@ class Rebuild(unittest.TestCase):
 
     def test_sans_recipes(self):
         recipes, _ = rb.catalogue(ROOT)
-        for slug in SANS:
+        for slug in SANS + SERIF:
             with self.subTest(slug=slug):
                 self.assertTrue(recipes[slug])
                 home = ROOT / "families" / slug
@@ -125,6 +128,75 @@ class Rebuild(unittest.TestCase):
         self.assertNotRegex(source.read_text(), r"\bs = [0-9]+ / glyph_bounds\(src_ar")
         iridium = ROOT / "families/iridium/source/build_iridium.py"
         self.assertNotRegex(iridium.read_text(), r"\bCAP = [0-9]+")
+
+    def test_composite_alternate_width_cycle(self):
+        import runpy
+
+        # The dotted i uses the dotless outline, which inherits its advance from i.
+        for slug in SERIF:
+            if slug in ("gold", "silicon"):
+                continue
+            with self.subTest(slug=slug), TTFont(ROOT / "families/calcium/fonts/ttf/Calcium-Regular.ttf") as font:
+                plan = runpy.run_path(str(ROOT / "families" / slug / "source/respace.py"))["make_plan"]
+                target = font["hmtx"]["i"][0] + 20
+                changes = plan(font, {"i": target})
+                self.assertEqual(changes["newadv"]["dotlessi"], target)
+                self.assertEqual(changes["dx"]["i"], changes["dx"]["dotlessi"])
+
+    def test_serif_disclosures(self):
+        for slug in SERIF:
+            home = ROOT / "families" / slug
+            for folder in (home, ROOT / "site" / slug):
+                for path in rb.tree(folder):
+                    if path.suffix not in (".py", ".html", ".md", ".txt"):
+                        continue
+                    with self.subTest(path=str(path)):
+                        content = path.read_text()
+                        unsafe = re.search(
+                            r"(?i)(?:\d+\.\d+ em apart|line pitch \{|\bPALA\.json|"
+                            r"\bhhea(?: and typo)? +\d{3,} /|\bwin[: ]+\d{3,} /|"
+                            r"\bascender \d{3,}, descender|changed: (?:\S+ \d+->\d+ ){2}|"
+                            r"\bSitka sets its lines \d|Palatino Linotype: \{pal|\bmsmetrics\.py)", content)
+                        self.assertIsNone(unsafe and unsafe.start() + 1, str(path))
+                        if path.name == "index.html":
+                            self.assertNotIn(".zip", content)
+
+    def test_serif_manifest(self):
+        # Sorted paths from git ls-tree -r --name-only v2.005 for these nine font trees.
+        paths = {p.relative_to(ROOT).as_posix() for slug in SERIF
+                 for p in rb.tree(ROOT / "families" / slug / "fonts")}
+
+        def matches(items):
+            payload = "".join(p + "\n" for p in sorted(items))
+            return hashlib.sha256(payload.encode()).hexdigest() == (
+                "fca3d68eaa0b2dbf7003ff1ab5c28f02c8d9efa141b8f3589fd3aa40fe23eca5"
+            )
+
+        self.assertTrue(matches(paths))
+        missing = paths - {min(paths)}
+        self.assertFalse(matches(missing))
+        self.assertFalse(matches(paths | {"unexpected.ttf"}))
+        self.assertFalse(matches(missing | {"renamed.ttf"}))
+
+    def test_serif_names(self):
+        replaced = re.compile(r"Cambria|Georgia|Palatino|Book Antiqua|Bookman Old Style|Century Schoolbook|"
+                              r"Century Gothic|Comic Sans|(?<!EB )(?<!EB)Garamond|Sitka", re.I)
+        paths = [p for slug in SERIF for p in rb.tree(ROOT / "families" / slug / "fonts")]
+        self.assertEqual(len(paths), 172)
+        for path in paths:
+            with self.subTest(path=path.name), TTFont(path, lazy=True) as font:
+                self.assertNotRegex(path.name, replaced)
+                self.assertEqual(font["OS/2"].achVendID, "RZNT")
+                for rec in font["name"].names:
+                    self.assertNotEqual(rec.nameID, 7)
+                    self.assertNotRegex(rec.toUnicode(), replaced)
+
+    def test_serif_recipes(self):
+        recipes, _ = rb.catalogue(ROOT)
+        for slug in SERIF:
+            with self.subTest(slug=slug):
+                self.assertEqual(recipes[slug], [["python3", "-I", "/recipe.py", slug]])
+                self.assertIn(slug, rb.MEASURED)
 
     def test_sans_names(self):
         replaced = re.compile(r"Arial|Helvetica|Verdana|Tahoma|Trebuchet|Bahnschrift|Franklin Gothic|Impact|Segoe", re.I)
@@ -309,6 +381,9 @@ class Rebuild(unittest.TestCase):
     def test_open_ci(self):
         workflow = (ROOT / ".github/workflows/pack.yml").read_text()
         self.assertIn("python tests/rebuild_sans.py", workflow)
+        self.assertIn("python tests/rebuild_serif.py", workflow)
+        self.assertIn("delta: [11, 42]", workflow)
+        self.assertIn("OPEN_LAYOUT_DELTA: ${{ matrix.delta }}", workflow)
         self.assertRegex(workflow, r"bubblewrap=[0-9]")
 
     def test_distinct_style_fixtures(self):

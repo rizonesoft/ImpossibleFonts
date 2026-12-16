@@ -1,25 +1,4 @@
-"""Copper: the Impossible OS stand-in for Comic Sans MS, built on Comic Neue 2.003 (SIL OFL 1.1).
-
-Usage:  python3 build_copper.py <reference-json-dir or -> <out-ttf-dir> [style ...]
-
-What it does, per style:
- 1. loads Comic Neue, removes its hinting
- 2. scales the outlines by 1.12 on top of the 1000 -> 2048 units change, so the x-height (about 1117)
-    lands on Comic Sans MS's (1105) and the median letter width is within a few units of Comic Sans
- 3. adds letters and symbols Comic Sans MS has and Comic Neue lacks (Latin Extended-A rest, Venda,
-    superiors and inferiors 0-9, fractions, a few currency signs, math and box-drawing symbols)
- 4. respaces every glyph to the Comic Sans MS advance width by moving side bearings only
-    (respace.py); dashes get a longer or shorter middle; a glyph whose side bearing would go clearly
-    below zero keeps the Comic Neue width
- 5. corrects the kerning so every kerned pair keeps Comic Neue's visual gap; new letters copy their
-    base letter's kerning
- 6. OpenType additions: frac, numr, dnom, sups (0-9), subs, sinf, marks for the new combining marks
- 7. names, Comic Sans MS's line spacing, OS/2, post, STAT, ttfautohint
-
-The reference JSON files hold only advance widths per code point and vertical metrics; they are read
-from Comic Sans MS on the build machine and never shipped. With '-' instead of a directory the build
-keeps Comic Neue's (scaled) widths.
-"""
+"""Build Copper with verified open bases and in-memory measurements."""
 import sys, os, io, json, math, copy, unicodedata
 from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,15 +16,15 @@ import respace
 from fontlib import (load, comp_glyph, contours_of, draw_contours, set_names, contour, arc, stroke_line,
                      xs_at, merge_fea, copy_outline)
 
-VERSION = "1.000"
+VERSION = "1.001"
 SCALE_UPEM = 2294          # 1000 * 2.048 * 1.12; head.unitsPerEm is then set to 2048
 STYLES = [  # base file, style, typographic style, ref, italic, weight
-    ("Light", "Regular", "Light", "COMIC", False, 300),
-    ("LightItalic", "Italic", "Light Italic", "COMICI", True, 300),
-    ("Regular", "Regular", None, "COMIC", False, 400),
-    ("Italic", "Italic", None, "COMICI", True, 400),
-    ("Bold", "Bold", None, "COMICBD", False, 700),
-    ("BoldItalic", "Bold Italic", None, "COMICZ", True, 700),
+    ("Light", "Regular", "Light", "Copper-Regular", False, 300),
+    ("LightItalic", "Italic", "Light Italic", "Copper-Italic", True, 300),
+    ("Regular", "Regular", None, "Copper-Regular", False, 400),
+    ("Italic", "Italic", None, "Copper-Italic", True, 400),
+    ("Bold", "Bold", None, "Copper-Bold", False, 700),
+    ("BoldItalic", "Bold Italic", None, "Copper-BoldItalic", True, 700),
 ]
 CHANGE_LOG = defaultdict(dict)
 COPYRIGHT = ("Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue). "
@@ -53,11 +32,7 @@ COPYRIGHT = ("Copyright 2014 The Comic Neue Project Authors (https://github.com/
 LICENSE_DESC = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
                 "This license is available with a FAQ at: https://openfontlicense.org")
 LICENSE_URL = "https://openfontlicense.org"
-DESCRIPTION = ("Copper is the Impossible OS casual handwriting face for documents that ask for Comic Sans MS. "
-               "Built on Comic Neue; it takes Comic Sans MS's character widths and line spacing where that keeps "
-               "the design intact.")
-
-
+DESCRIPTION = "Copper is a casual handwriting face for Impossible OS, based on Comic Neue."
 # ------------------------------------------------------------------ small helpers
 def empty_program():
     p = ttProgram.Program(); p.fromBytecode(b''); return p
@@ -267,10 +242,10 @@ ACCENTED = (list(range(0x100, 0x180)) + list(range(0x1FA, 0x200)) + [0x218, 0x21
             list(range(0x1E80, 0x1E86)) + [0x1EF2, 0x1EF3] + VENDA)
 
 
-def build(basefile, style, typo_style, refname, italic, weight, refdir, outdir):
+def build(basefile, style, typo_style, refname, italic, weight, base_dir, outdir):
     key = typo_style or style
     log = CHANGE_LOG[key]
-    f = load(os.path.join(HERE, 'base', f'ComicNeue-{basefile}.ttf'))
+    f = load(os.path.join(base_dir, f'ComicNeue-{basefile}.ttf'))
     strip_hinting(f)
     scale_upem(f, SCALE_UPEM)
     f['head'].unitsPerEm = 2048
@@ -295,9 +270,7 @@ def build(basefile, style, typo_style, refname, italic, weight, refdir, outdir):
     r0 = runs(f, 'l', xh * 0.5)[0]
     t = (r0[1] - r0[0]) * math.cos(math.radians(angle))   # stroke weight
     log['stroke'] = round(t)
-    refw = {}
-    if refdir != '-':
-        refw = {int(k): v for k, v in json.load(open(os.path.join(refdir, refname + '.json')))['widths'].items()}
+    refw = {int(k): v for k, v in METRICS[refname]['widths'].items()}
     gdef = f['GDEF'].table.GlyphClassDef.classDefs
     order = list(f.getGlyphOrder())
     f.setGlyphOrder(order)
@@ -531,7 +504,7 @@ def build(basefile, style, typo_style, refname, italic, weight, refdir, outdir):
     unmatched, reshaped = [], []
     ref = None
     if refw:
-        targets, conflicts, ref = respace.load_targets(f, os.path.join(refdir, refname + '.json'))
+        targets, conflicts, ref = respace.load_targets(f, METRICS[refname])
         # dashes and the low line: a longer or shorter middle, side bearings kept
         for g in list(targets):
             cp = rc.get(g)
@@ -953,8 +926,8 @@ feature frac {{
   lookup FRAC_DNOM {{ sub [fraction.frac @dnom] @dig' by @dnom; }} FRAC_DNOM;
 }} frac;
 """
-    os.makedirs(os.path.join(HERE, 'features'), exist_ok=True)
-    with open(os.path.join(HERE, 'features', f'Copper-{key.replace(" ", "")}-added.fea'), 'w') as fh:
+    os.makedirs(os.path.join(outdir, '..', 'features'), exist_ok=True)
+    with open(os.path.join(outdir, '..', 'features', f'Copper-{key.replace(" ", "")}-added.fea'), 'w') as fh:
         fh.write(fea)
     merge_fea(f, fea, 'GSUB')
     # frac: pull the figures in against the slash the way the ready-made fractions have them
@@ -965,7 +938,7 @@ feature frac {{
 @dnom = [{dnl}];
 feature kern {{ lookup FRAC_KERN {{ pos @numr fraction.frac {k_num}; pos fraction.frac @dnom {k_den}; }} FRAC_KERN; }} kern;
 """
-    with open(os.path.join(HERE, 'features', f'Copper-{key.replace(" ", "")}-added.fea'), 'a') as fh:
+    with open(os.path.join(outdir, '..', 'features', f'Copper-{key.replace(" ", "")}-added.fea'), 'a') as fh:
         fh.write('\n# GPOS\n' + gpos_fea)
     merge_fea(f, gpos_fea, 'GPOS')
     log['frac kerning'] = (k_num, k_den)
@@ -1008,7 +981,7 @@ feature kern {{ lookup FRAC_KERN {{ pos @numr fraction.frac {k_num}; pos fractio
     if italic: sel |= 1
     if bold: sel |= 0x20
     if not italic and not bold: sel |= 0x40
-    o.fsSelection = (o.fsSelection & ~0x61 & ~0x80) | sel
+    o.fsSelection = (o.fsSelection & ~0x61) | sel
     if o.version < 4:
         o.version = 4
     o.sxHeight = xh; o.sCapHeight = cap
@@ -1022,7 +995,7 @@ feature kern {{ lookup FRAC_KERN {{ pos @numr fraction.frac {k_num}; pos fractio
     else:
         f['hhea'].caretSlopeRise = 1; f['hhea'].caretSlopeRun = 0
     f['OS/2'].recalcUnicodeRanges(f)
-    regpost = TTFont(os.path.join(HERE, 'base', 'ComicNeue-Regular.ttf'))['post']
+    regpost = TTFont(os.path.join(base_dir, 'ComicNeue-Regular.ttf'))['post']
     f['post'].underlinePosition = round(regpost.underlinePosition * K)
     f['post'].underlineThickness = round(regpost.underlineThickness * K)
     from fontTools.otlLib.builder import buildStatTable
@@ -1064,18 +1037,11 @@ feature kern {{ lookup FRAC_KERN {{ pos @numr fraction.frac {k_num}; pos fractio
     f2['head'].flags |= (1 << 3)
     path = os.path.join(outdir, f'Copper-{ps_style}.ttf')
     f2.save(path)
-    print(key, 'done:', path)
-    for k, v in log.items():
-        print('  ', k, ':', v)
     return f2
 
 
 if __name__ == '__main__':
-    refdir, outdir = sys.argv[1], sys.argv[2]
+    outdir = os.path.join(sys.argv[2], 'ttf')
     os.makedirs(outdir, exist_ok=True)
-    only = sys.argv[3:] or [(s[2] or s[1]) for s in STYLES]
     for st in STYLES:
-        if (st[2] or st[1]) in only:
-            build(*st, refdir, outdir)
-    json.dump({k: {kk: vv for kk, vv in v.items()} for k, v in CHANGE_LOG.items()},
-              open(os.path.join(HERE, 'build-log.json'), 'w'), indent=1, ensure_ascii=False, default=str)
+        build(*st, sys.argv[1], outdir)

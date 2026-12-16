@@ -1,11 +1,4 @@
-"""Germanium 1.100: respace Germanium 1.000 to Georgia's advance widths and line spacing.
-
-usage: python3 -I build_germanium_1100.py GERMANIUM_1000_FONTS_DIR METRICS_DIR OUT_DIR
-GERMANIUM_1000_FONTS_DIR holds variable/ (the two 1.000 variable fonts). METRICS_DIR holds the
-advance widths and vertical metrics read from Georgia by msmetrics.py (GEORGIA.json, GEORGIAB.json,
-GEORGIAI.json, GEORGIAZ.json); no Georgia outline, kerning or other data is used.
-Writes OUT/variable/*.ttf, OUT/unhinted/*.ttf, OUT/ttf/*.ttf (ttfautohint) and OUT/build-log-1.100.txt.
-"""
+"""Build Germanium from first-stage fonts and verified layout measurements."""
 import sys, os, io, json, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fontTools.ttLib import TTFont
@@ -16,14 +9,12 @@ import ttfautohint
 import respace as R
 
 FAMILY = "Germanium"
-VERSION = "1.100"
+VERSION = "1.101"
 VENDOR = "RZNT"
-DESCRIPTION = ("Germanium is a modified version of Gelasio (SIL OFL 1.1) for Impossible OS. From version 1.100 every "
-               "character it shares with Georgia has Georgia's advance width at the Regular and Bold weights, and "
-               "its line spacing matches Georgia's, so it is metric-compatible with Georgia. It adds small capitals "
-               "across the weight range, static hinted instances and a few missing characters.")
-SOURCES = [("Germanium[wght].ttf", False, "GEORGIA", "GEORGIAB"),
-           ("Germanium-Italic[wght].ttf", True, "GEORGIAI", "GEORGIAZ")]
+DESCRIPTION = ("Germanium is a modified version of Gelasio (SIL OFL 1.1) for Impossible OS. "
+               "It adds small capitals across the weight range, hinted static fonts and additional characters.")
+SOURCES = [("Germanium[wght].ttf", False, "Germanium-Regular", "Germanium-Bold"),
+           ("Germanium-Italic[wght].ttf", True, "Germanium-Italic", "Germanium-BoldItalic")]
 WEIGHTS = [(400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold")]
 
 
@@ -56,7 +47,7 @@ def set_version(f, psn):
 
 def build_vf(src, metrics, out_dir, name, ref0n, ref1n, log):
     vf = TTFont(os.path.join(src, 'variable', name))
-    ref0 = os.path.join(metrics, ref0n + '.json'); ref1 = os.path.join(metrics, ref1n + '.json')
+    ref0, ref1 = metrics[ref0n], metrics[ref1n]
     i0, i1 = inst(vf, 400), inst(vf, 700)
     o0, o1 = clone(i0), clone(i1)      # untouched copies for the kerning comparison
     plans = []
@@ -68,15 +59,13 @@ def build_vf(src, metrics, out_dir, name, ref0n, ref1n, log):
         ch = sorted(g for g, nw in p['newadv'].items() if nw != i['hmtx'][g][0])
         log.append(f"  wght {w} vs {ref0n if w == 400 else ref1n}: {len(t)} characters targeted, {len(ch)} widths changed"
                    f", scaled: {', '.join(sc) or 'none'}, decomposed: {', '.join(p.get('decomposed', [])) or 'none'}")
-        log.append("    changed: " + ' '.join(f"{g} {i['hmtx'][g][0]}->{p['newadv'][g]}" for g in ch))
-        log.append("    combining marks kept zero width: " + ' '.join(g for g, *_ in p.get('skipped', [])))
         plans.append(p)
     p0, p1 = plans
     st = R.apply_vf(vf, p0, p1)
     sc = R.scaled_vf_override(vf, o0, o1, p0, p1)
     R.fix_varstore(vf)
     del vf['HVAR']; add_HVAR(vf)
-    R.set_vertical(vf, json.load(open(ref0)))
+    R.set_vertical(vf, ref0)
     n0, n1 = inst(vf, 400), inst(vf, 700)
     dL0, dR0 = R.side_changes(o0, n0); dL1, dR1 = R.side_changes(o1, n1)
     kst = R.rekern_vf(vf, dL0, dR0, dL1, dR1)
@@ -151,9 +140,7 @@ def main(src, metrics, out_dir):
         vfp = build_vf(src, metrics, out_dir, name, r0, r1, log)
         for w, wn in WEIGHTS:
             make_static(vfp, w, wn, italic, out_dir, log, src)
-    open(os.path.join(out_dir, f'build-log-{VERSION}.txt'), 'w').write('\n'.join(log) + '\n')
-    print('\n'.join(log))
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(sys.argv[1], METRICS, sys.argv[2])

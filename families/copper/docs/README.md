@@ -1,4 +1,4 @@
-# Copper 1.000
+# Copper 1.001
 
 Copper is the Impossible OS casual handwriting face for documents and web pages that ask for **Comic Sans MS**. It is a
 modified version of **Comic Neue** by Craig Rozynski, an open-source face drawn as a tidier take on the same
@@ -46,7 +46,7 @@ designer with either installed would see two families of the same name.
 
 ## Metric compatibility with Comic Sans MS
 
-`metric-check-1.000.txt` is the script's result. In short:
+The private comparison checks shared advances and vertical spacing. The reference fonts and their measurements remain on the licensed host.
 
 | Style | Compared with | Same width (of 433 shared characters) |
 |---|---|---|
@@ -59,8 +59,7 @@ designer with either installed would see two families of the same name.
 
 - **Matched:** every basic and accented Latin letter except those listed below, all digits, punctuation, spaces, the
   currency signs Copper has, the maths signs, box drawing and the symbols added in this version.
-- **Line spacing:** identical to Comic Sans MS in all six styles (hhea 2257 / −597 / 0, typo 1638 / −564 / 0, win
-  2257 / 597, USE_TYPO_METRICS off, 2048 units per em).
+- **Line spacing.** Light and Light Italic use the Regular and Italic measurements. Each other style has a direct counterpart.
 - **Not matched, on purpose** (6 to 18 characters per style), because forcing Comic Sans MS's width would have made
   letters touch or collide:
   - **G** and Ĝ Ğ Ġ Ģ in every style (Comic Sans's G is about 15 % wider than Comic Neue's round G can be spread
@@ -132,15 +131,14 @@ GSUB: `aalt ccmp case frac numr dnom sups subs sinf ordn tnum`. GPOS: `kern mark
 
 ## How it was checked
 
-- `source/verify_copper.py` compares every width and the line-spacing values (result in `metric-check-1.000.txt`).
+- Run `source/verify_copper.py fonts/ttf` with the private selection to compare coverage, spacing and advances.
 - Every new and changed glyph of all six styles was rendered on glyph sheets and looked at, and sample text (accented
   letters, Venda, fractions, superscripts and subscripts, tabular figures, symbols and box drawing) was rendered next
   to Comic Neue and checked by eye at text and display sizes.
 - OTS (the browser font sanitiser) passes for all six TTF and all six WOFF2 files.
 - Fontbakery `check-universal` (`fontbakery.txt`): 433 checks pass. The 14 FAILs all come from keeping Comic Sans MS's
   own line spacing and spaces, which is the point of the family:
-  - win ascent and descent (2257 / 597) are smaller than the tallest and deepest glyphs (2672, stacked capitals such as
-    Ǻ; 616), and typo and hhea values differ (Comic Sans MS's values);
+  - some outlines extend beyond the Windows line box and the typographic and horizontal header metrics differ
   - space and no-break space differ in width in two styles (as in Comic Sans MS).
   The 6 ERRORs are fontbakery failing to reach its online name-check service, not a font problem. The WARNs are about
   soft hyphen, a few contour counts that differ from fontbakery's expectations because of the hand-drawn design
@@ -148,9 +146,7 @@ GSUB: `aalt ccmp case frac numr dnom sups subs sinf ordn tnum`. GPOS: `kern mark
 
 ## Known rough edges
 
-- **Clipping in older Windows apps.** Comic Sans MS's win ascent and descent (2257 / 597) are smaller than Copper's
-  tallest and deepest glyphs: Ǻ, Ǽ, Ǿ and a few stacked accents can lose their top pixels, and the lowest descenders
-  their bottom pixel, in GDI apps that clip to those values. DirectWrite, macOS and Linux do not clip.
+- **Clipping in older Windows apps.** In GDI, Ǻ, Ǽ, Ǿ and some stacked accents can lose pixels.
 - **G and a handful of other letters** keep Comic Neue's width (see above).
 - **No Greek or Cyrillic.** Comic Neue has neither; drawing a full Greek and Cyrillic set would be a separate project.
 - **Upright symbols in the italics.** Box drawing stays upright in the italics, as box drawing must.
@@ -176,8 +172,8 @@ GSUB: `aalt ccmp case frac numr dnom sups subs sinf ordn tnum`. GPOS: `kern mark
 
 ## Building
 
-`source/build_copper.py <reference-widths-dir> <output-dir>` rebuilds the six fonts from `source/base/` (run it from
-`source/`). The reference widths are read from a locally installed Comic Sans MS with `source/msmetrics.py` and are not
-part of the source; run with `-` instead of a directory to build with Comic Neue's own widths. The OpenType code added
-to each style is written to `source/features/`, and `source/build-log.json` records what each build changed. Python 3
-with fontTools, skia-pathops and ttfautohint-py is needed. `source/specimen_copper.py` rebuilds the specimen page.
+See [the source instructions](../source/README.md) for the pinned inputs, private selection and isolated rebuild command.
+
+## Release 1.001
+
+1.001 corrects the embedded description and release identifiers without changing glyph drawings or spacing.

@@ -1,4 +1,4 @@
-# Gold 1.000
+# Gold 1.001
 
 Gold is the Impossible OS Garamond: a classic Renaissance old-style serif for books, invitations,
 certificates and formal documents. It stands in for **Garamond** (the Monotype Garamond that comes with
@@ -7,7 +7,7 @@ has a true Bold Italic, which Garamond lacks. Unlike most families in this colle
 take Garamond's character widths (see Metric compatibility for why), so text set in Garamond reflows a
 little.
 
-- Version: 1.000 (15 December 2026).
+- Version: 1.001 (16 December 2026).
 - Base: **EB Garamond** 1.003 (variable, weight 400 to 800, upright and italic) by Georg Duffner and
   Octavio Pardo, from the official Google Fonts repository (github.com/google/fonts, `ofl/ebgaramond`,
   commit 106a4a6d377987459ae5e68673a4570f13b957fb). The two unmodified files are in `source/base/`.
@@ -73,10 +73,9 @@ ordinals, historical ligatures, swashes and its seven stylistic sets.
 
 ## Metric compatibility with Garamond
 
-Checked against Garamond 2.40 (Regular, Italic and Bold). Results in `docs/checks/metric-check-1.000.txt`.
+Gold uses the selected Garamond measurements for Regular, Italic and Bold.
 
-- **Line spacing.** Gold matches Garamond in browsers and applications that use the horizontal header or typographic metrics.
-- **Older Windows applications.** GDI uses a taller line box to accommodate the deeper descenders of EB Garamond. The extra space can affect page breaks.
+- **Line spacing.** Gold uses the reference line height in modern applications. Older Windows applications use a taller line box to accommodate EB Garamond’s descenders.
 - **Advance widths: not matched, on purpose.** Monotype Garamond and EB Garamond are different drawings of
   Garamond's type, with different proportions (Monotype's italic in particular is much narrower). Measured on
   the 73 basic letters, figures and punctuation, fitting EB Garamond into Garamond's widths would have
@@ -122,8 +121,7 @@ kerning and mark positioning from EB Garamond.
   limit of 890 (stacked Vietnamese capitals, Ǻ and similar rare accented capitals), and in ExtraBold one rare
   symbol reaches below -320. No Western or Central European letter does. GDI apps that clip to
   those limits can cut them; browsers, DirectWrite, macOS and Linux do not clip.
-- **Tight lines with stacked accents.** With Garamond's 1.125 em spacing, stacked Vietnamese capital accents
-  can touch the descenders of the line above, as they would in Garamond.
+- **Tight lines with stacked accents.** Vietnamese capitals can touch the descenders above.
 - Widths differ from Garamond's (see Metric compatibility).
 - The italic still lacks some IPA and archaic Greek characters that the upright has, because EB Garamond has
   no italic drawing for them; they fall back to the upright in most apps.
@@ -170,17 +168,10 @@ Windows (only on a system without Garamond): `substitution/gold-font-substitutes
 
 ## Building from source
 
-Follow [the private measurement instructions](../../../docs/private-metrics.md) at the repository root first. Set `IMPOSSIBLE_METRICS` to the verified digest. From this family directory, use the Python environment from `tools/requirements-build.txt` and a scratch output directory.
-
-```
-python3 source/build_gold.py source/base OUT_DIR
-python3 source/verify_gold.py source/base OUT_DIR
-```
-
-The builder writes static and variable fonts and a build log. The verifier compares the open drawings and checks the released line spacing against the selected private reference. `source/sheet.py`, `zoom.py`,
-`waterfall.py` and `docimages.py` draw the check sheets and the pictures in these docs.
-`python3 source/make_specimen.py gd OUT_DIR/variable/Gold[wght].ttf specimen` writes the specimen page (its web fonts go in `specimen/f/`).
+See [the source instructions](../source/README.md) for the pinned inputs, private selection and isolated rebuild command.
 
 ## Version history
+
+- 1.001 corrects the embedded description and release identifiers without changing glyph drawings or spacing.
 
 - **1.000 (15 December 2026):** first release.

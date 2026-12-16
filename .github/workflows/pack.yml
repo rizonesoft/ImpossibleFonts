@@ -38,9 +38,32 @@ jobs:
       - if: github.event_name != 'pull_request'
         run: python3 tools/os_sync.py status
 
+  measured:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        delta: [11, 42]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install the isolated recipe launcher
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap=0.11.1-1ubuntu0.3
+          python3 -m pip install --user uv==0.11.31
+      - run: $HOME/.local/bin/uv run --no-project --python 3.13 --with-requirements tools/requirements-build.txt python tests/rebuild_serif.py
+        env:
+          OPEN_LAYOUT_DELTA: ${{ matrix.delta }}
+
   registry:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: check
+    needs: [check, measured]
     runs-on: windows-latest
     timeout-minutes: 10
     steps:

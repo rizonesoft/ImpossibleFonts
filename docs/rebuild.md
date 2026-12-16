@@ -1,6 +1,6 @@
-# Rebuilding the sans families
+# Rebuilding measured families
 
-## Run the build
+## Run the sans build
 
 Use WSL on a licensed Windows host with uv, Python 3.13 and bubblewrap. Follow [private measurements](private-metrics.md) to set up the private directory, run tools/measure.py and select its digest with IMPOSSIBLE_METRICS. The digest and reference fonts stay on that machine. Run this from the repository root.
 
@@ -54,3 +54,43 @@ Run the open integration test below to exercise two verified fixture snapshots t
 ~~~sh
 uv run --no-project --python 3.13 --with-requirements tools/requirements-build.txt python tests/rebuild_sans.py
 ~~~
+
+## Serif and handwriting builds
+
+Select the private snapshot as described above, then use the same isolated shell entry point.
+
+~~~sh
+command -p python3 -I tools/rebuild.py calcium germanium platinum boron cerium cesium copper gold silicon
+~~~
+
+Each family also builds on its own. The source README lists inputs and a measured runtime. Gold and Silicon keep the advances of their open bases. Gold uses Regular for upright weights other than the directly measured Bold, and Italic for slanted weights. Its modern line box uses the selected horizontal header metrics, with extra room for descenders in GDI. Silicon uses its own mapped record for each size and weight and both variable defaults. The two published variable web files retain the VF suffix.
+
+Calcium builds the original styles from Caladea before fitting and hinting each. Germanium uses Regular and Bold advances for each slope and follows Gelasio’s weight mapping for the intermediate styles. The vertical metrics follow the default master of the same slope. Copper Light and Light Italic take their measurements from Regular and Italic. Platinum, Boron, Cerium and Cesium each use four direct records. The Boron and Cesium Windows line boxes move down where needed to fit basic descenders while keeping the same height.
+
+### Comparison against v2.005
+
+The reference is the sorted list of font paths in the nine family folders at v2.005. The inventory test retains its SHA-256 so shallow checkouts can verify it. All 80 static TTF, six variable TTF and 86 WOFF2 paths are required. The following rules cover every file in the fonts folder of each listed family, including the variable and compressed versions.
+
+| Family | Files | Version | Changed fields |
+| --- | ---: | --- | --- |
+| Calcium | 8 | 1.100 | None |
+| Germanium | 20 | 1.101 | head.fontRevision and names 3, 5, 10 |
+| Platinum | 8 | 1.001 | head.fontRevision and names 3, 5, 10 |
+| Boron | 8 | 1.001 | head.fontRevision and names 3, 5, 10 |
+| Cerium | 8 | 1.001 | head.fontRevision and names 3, 5, 9, 10 |
+| Cesium | 8 | 2.001 | head.fontRevision and names 3, 5, 10 |
+| Copper | 12 | 1.001 | head.fontRevision and names 3, 5, 10 |
+| Gold | 24 | 1.001 | head.fontRevision and names 3, 5, 10 |
+| Silicon | 76 | 1.001 | head.fontRevision and names 3, 5, 10 |
+
+Name 10 describes the open design without naming the software font it replaces. Cerium’s designer credit in name 9 retains the designers, TeX Gyre Schola and URW. The complete upstream title is in CHANGES-Cerium.txt. Gold retains EB Garamond credits and licence links. Names 3 and 5 and the head revision identify the corrected releases. Creation timestamps are preserved. The usual checksum and modification date exclusions apply.
+
+Run both synthetic measurement batches with the command below. Linux CI runs the two inputs separately. The test uses only open fonts. It varies the reference values by style, checks line metrics and inherited advances, instances the variable fonts and compares Gold and Silicon to their pinned bases.
+
+~~~sh
+uv run --no-project --python 3.13 --with-requirements tools/requirements-build.txt python tests/rebuild_serif.py
+~~~
+
+The release check reported equal for all nine families in the checkout and from a relocated directory with Python 3.13 and 3.14 callers. Each caller ran the pinned Python 3.13 generator. The grouped run took about seven minutes with cached inputs. Moving the first point of Germanium A separately in the Regular TTF, upright variable TTF and Regular WOFF2 made each comparison identify the file, glyf and glyph A. Comparison left the staged files intact and passed again after each restoration.
+
+All 172 files passed OpenType Sanitizer and kept the v2.005 shaping results for a sample with accents, ligatures, digits and currency. Both open measurement sets passed for all nine families. The publication rehearsal restored all 1,448 original paths after interruption and simulated disk exhaustion, removed the eight newly introduced paths and verified the retry.

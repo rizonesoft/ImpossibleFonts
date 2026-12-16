@@ -1,10 +1,10 @@
-# Boron 1.000
+# Boron 1.001
 
 Boron is the Impossible OS stand-in for **Bookman Old Style**: a sturdy, wide old-style serif with a large x-height, for headings, notices, posters, school documents and friendly letters. Every character Boron shares with Bookman Old Style takes
 Bookman Old Style's width (apart from a few Greek and rare letters listed below), and lines are spaced like Bookman Old Style's, so a
 document laid out in Bookman Old Style keeps its line and page breaks.
 
-- Version: 1.000 (15 December 2026).
+- Version: 1.001 (16 December 2026).
 - Base: **TeX Gyre Bonum** 2.004 by the GUST e-foundry (B. Jackowski, J.M. Nowacki and others), itself based on
   URW Bookman (URW Bookman L). Taken unmodified from the `fonts-texgyre` 20180621 package, which carries the GUST release; the four
   OpenType files are in `source/base/`.
@@ -68,8 +68,7 @@ figures, fractions, slashed zero, ligatures and its stylistic sets.
 
 ## Metric compatibility with Bookman Old Style
 
-Checked by script against Bookman Old Style 2.35 (Regular, Italic, Bold and Bold Italic). Results are in
-`docs/checks/metric-check-1.000.txt`.
+The private comparison checks shared advances and vertical spacing. The reference fonts and their measurements remain on the licensed host.
 
 - **Advance widths.** Of the 558 characters Boron and Bookman Old Style share:
 
@@ -81,8 +80,7 @@ Checked by script against Bookman Old Style 2.35 (Regular, Italic, Bold and Bold
   | Bold Italic | 552 of 558 | Ĳ Π λ μ ℓ µ |
 
   Bookman Old Style has about 113 more characters that Boron does not: Cyrillic and a few control and private-use codes (see Coverage).
-- **Line spacing.** hhea 1929 / -475 / 0, typo 1467 / -461 / 263 (Regular; the other styles differ by a few units, as in Bookman Old Style) and win 1810 / 494 (Regular), with USE_TYPO_METRICS off, as in Bookman Old Style. Lines are 2,404 units (1.174 em) apart in browsers, macOS and Linux, and 2,304 units (1.125 em) apart in Windows apps, as with Bookman Old Style. Bonum's own values spaced lines 1.337 em apart.
-- **Win limits moved down in Regular and Bold.** Bookman Old Style's win descent is shallower than Bonum's g, j and y, which would have been cut off at the bottom in older Windows apps. In Regular and Bold the win ascent and descent were both moved down by the difference (Regular 1810 / 494, Bold 1892 / 508), keeping their total, so line spacing in Windows apps is unchanged and only the baseline sits a little lower in the line. Italic and Bold Italic did not need it.
+- **Line spacing.** All four styles preserve the reference line height. Regular and Bold shift the Windows line box down to protect descenders.
 - **How.** Only the space around each glyph changed: each outline moved sideways, with the width change shared
   between its side bearings in proportion to them. Accented letters follow their base letter. Component
   offsets moved with the outlines (checked: 0 mark placement differences). Kerning was redone so every kerned
@@ -96,8 +94,7 @@ Checked by script against Bookman Old Style 2.35 (Regular, Italic, Bold and Bold
   - The capital Greek letters with tonos (Ά Έ Ή …) are packed into Bookman Old Style's widths with the tonos close to the
     letter; the tonos still hangs a little to the left of the advance, as in many fonts.
   - The space and no-break space keep Bookman Old Style's widths, which differ from each other in some styles, as in Bookman Old Style.
-- Only advance widths and line-spacing values were read from Bookman Old Style (into JSON, with `source/msmetrics.py`).
-  No outline, kerning or other data was copied, and no Microsoft file or number is part of Boron's source or zip.
+- The build uses private layout measurements only. All drawings come from open sources.
 
 ## Coverage
 
@@ -168,9 +165,8 @@ Windows registry (`substitution/boron-font-substitutes.reg`, under
 
 ## Building
 
-`python3 source/build_tg.py boron source/base REF_METRICS_DIR OUT_DIR` rebuilds the fonts from the unmodified
-originals. REF_METRICS_DIR holds the Bookman Old Style widths and line metrics made with `source/msmetrics.py` from a licensed
-copy of Bookman Old Style; they are not included. Needs fontTools, skia-pathops and ttfautohint-py. `source/verify_respace.py`
-and `source/metric_report.py` make the metric check; `source/waterfall.py`, `source/sheet.py` and
-`source/zoom.py` make the check pictures; `source/docimages_bc.py` makes the pictures in this README.
-`python3 source/make_specimen.py boron fonts/ttf/Boron-Regular.ttf specimen source/specimen_config.py` writes `specimen/index.html`.
+See [the source instructions](../source/README.md) for the pinned inputs, private selection and isolated rebuild command.
+
+## Release 1.001
+
+1.001 corrects the embedded description and release identifiers without changing glyph drawings or spacing.

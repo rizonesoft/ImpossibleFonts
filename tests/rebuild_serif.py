@@ -1,0 +1,179 @@
+"""Exercise measured serif and handwriting builds with two open layout samples."""
+
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from fontTools.misc.roundTools import otRound
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
+
+from rebuild_sans import ROOT, m, rb
+
+FAMILIES = "calcium germanium platinum boron cerium cesium copper gold silicon".split()
+LINE_ONLY = {"gold", "silicon"}
+SIZES = dict(Small=8, Text=11, Subheading=16.739, Heading=21.043, Display=24.63, Banner=27.5)
+
+
+def sample(delta):
+    result = {}
+    for family in json.loads((ROOT / "pack/families.json").read_text())["families"]:
+        slug = family["slug"]
+        if slug not in FAMILIES:
+            continue
+        styles = result[slug] = {}
+        for i, (name, source) in enumerate(family["measured_from"].items()):
+            if source is None:
+                continue
+            folder = "variable" if "[" in name else "ttf"
+            with TTFont(ROOT / "families" / slug / "fonts" / folder / (name + ".ttf")) as font:
+                shift = delta + i
+                widths = {str(c): font["hmtx"][g][0] for c, g in font.getBestCmap().items() if 32 <= c < 127 or slug in ("boron", "cerium", "cesium")}
+                widths["65"] += shift
+                scale = 2 if slug in LINE_ONLY else 1
+                upm = font["head"].unitsPerEm
+                styles[name] = dict(
+                    widths=widths, upm=upm * scale, useTypoMetrics=bool(shift % 2),
+                    hhea=[scale * v for v in (upm + shift, -upm // 4 - shift, shift)],
+                    typo=[scale * v for v in (upm + shift + 1, -upm // 4 - shift - 1, shift + 1)],
+                    win=[scale * v for v in (upm * 2 + shift, upm + shift)],
+                    fixture=921567832,
+                )
+    assert set(result) == set(FAMILIES)
+    return dict(private_metrics=1, families=result)
+
+
+def check_lines(font, slug, record, name):
+    def scaled(key):
+        return tuple(round(v * font["head"].unitsPerEm / record["upm"]) for v in record[key])
+
+    h, o = font["hhea"], font["OS/2"]
+    assert (h.ascent, h.descent, h.lineGap) == scaled("hhea"), name
+    typo, win, flag = scaled("typo"), scaled("win"), record["useTypoMetrics"]
+    if slug == "gold":
+        # Gold uses the same line box for modern applications and extra space for GDI.
+        typo, win, flag = scaled("hhea"), (890, 320), True
+    assert (o.sTypoAscender, o.sTypoDescender, o.sTypoLineGap) == typo, name
+    assert (o.usWinAscent, o.usWinDescent) == win, name
+    assert bool(o.fsSelection & 128) == flag, name
+
+
+def style_record(slug, name, records):
+    italic = "Italic" in name
+    if slug == "germanium" or slug == "gold" and name not in records:
+        return records[slug.title() + ("-Italic" if italic else "-Regular")]
+    if name.startswith("Copper-Light"):
+        return records["Copper-Italic" if italic else "Copper-Regular"]
+    return records[name]
+
+
+def check_widths(font, slug, name, records, work):
+    record = style_record(slug, name, records)
+    check_lines(font, slug, record, name)
+    if slug in LINE_ONLY:
+        return
+    for code in (65, 66):
+        expected = record["widths"][str(code)]
+        if slug == "germanium":
+            bold = records["Germanium-Bold" + ("Italic" if "Italic" in name else "")]
+            suffix = "-Italic" if "Italic" in name else ""
+            with TTFont(work / f"base/Gelasio{suffix}[wght].ttf") as variable:
+                fraction = variable.normalizeLocation({"wght": font["OS/2"].usWeightClass})["wght"]
+            expected += otRound((bold["widths"][str(code)] - expected) * fraction)
+        assert font["hmtx"][font.getBestCmap()[code]][0] == expected, (name, code)
+
+
+def check_variable(path, slug, records, work):
+    italic = "Italic" in path.name
+    folder = work / "fonts/ttf"
+    if slug in LINE_ONLY:
+        prefix = "EBGaramond" if slug == "gold" else "SourceSerif4"
+        base = work / "base" / path.name.replace(slug.title(), prefix)
+    with TTFont(path) as variable:
+        check_widths(variable, slug, path.stem, records, work)
+        for static in sorted(rb.tree(folder)):
+            if ("Italic" in static.name) != italic:
+                continue
+            with TTFont(static) as face:
+                location = {"wght": face["OS/2"].usWeightClass}
+                if slug == "silicon":
+                    location["opsz"] = SIZES[static.stem.split("-")[0].removeprefix("Silicon")]
+                instance = instantiateVariableFont(variable, location)
+                check_widths(instance, slug, path.stem, records, work)
+                if slug in LINE_ONLY:
+                    with TTFont(base) as original:
+                        reference = instantiateVariableFont(original, location, inplace=True)
+                        for glyph, (width, _) in reference["hmtx"].metrics.items():
+                            assert face["hmtx"][glyph][0] == width, (static.name, glyph)
+                            assert instance["hmtx"][glyph][0] == width, (path.name, glyph)
+
+
+def exercise(root, slug, delta):
+    private = root / "fixtures"
+    private.mkdir(mode=0o700, exist_ok=True)
+    data = sample(delta)
+    path = m.publish(private, m.encode(data))
+    records = data["families"][slug]
+    recipes, bases = rb.catalogue(ROOT)
+    with (
+        patch.object(m, "directory", return_value=private),
+        patch.object(m, "collect", return_value=data),
+        patch.dict(os.environ, IMPOSSIBLE_METRICS=path.stem),
+        patch.object(rb.runpy, "run_path", return_value={"selected": m.selected, "directory": m.directory}),
+    ):
+        try:
+            rb.rebuild(root, slug, recipes[slug], bases[slug])
+        except ValueError as error:
+            diagnostics = str(error).splitlines()
+            assert any(line.endswith(": hhea") for line in diagnostics), diagnostics[:3]
+            assert all(line.endswith((": hhea", ": OS/2", ": head", ": name", ": maxp", ": GDEF",
+                                      ": GSUB", ": GPOS", ": HVAR", ": hmtx", ": glyf", ": loca",
+                                      ": gvar", ": post", ": cvt ", ": fpgm", ": prep", ": gasp"))
+                       or ": glyph " in line for line in diagnostics), set(line.split(": ")[-1] for line in diagnostics if ": glyph " not in line)
+        else:
+            raise AssertionError("fixture measurements had no effect")
+    work = root / "build/rebuild" / slug
+    for item in rb.tree(work):
+        contents = item.read_bytes()
+        assert path.stem.encode() not in contents and b"921567832" not in contents, item
+    paths = set(rb.tree(work / "fonts"))
+    assert {p.relative_to(work) for p in paths} == {
+        p.relative_to(ROOT / "families" / slug) for p in rb.tree(ROOT / "families" / slug / "fonts")
+    }
+    for p in sorted(paths):
+        if p.parent.name == "ttf":
+            with TTFont(p) as font:
+                check_widths(font, slug, p.stem, records, work)
+        elif p.parent.name == "variable":
+            check_variable(p, slug, records, work)
+    print("verified", slug, delta, flush=True)
+
+
+class OpenSerif(unittest.TestCase):
+    def test_recipes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(ROOT / "tools", root / "tools")
+            if (ROOT / "build/bases").is_dir():
+                shutil.copytree(ROOT / "build/bases", root / "build/bases")
+            for slug in FAMILIES:
+                shutil.copytree(ROOT / "families" / slug, root / "families" / slug)
+            deltas = (11, 42)
+            if "OPEN_LAYOUT_DELTA" in os.environ:
+                value = int(os.environ["OPEN_LAYOUT_DELTA"])
+                self.assertIn(value, deltas)
+                deltas = (value,)
+            for delta in deltas:
+                for slug in FAMILIES:
+                    with self.subTest(slug=slug, delta=delta):
+                        print("starting", slug, delta, flush=True)
+                        exercise(root, slug, delta)
+
+
+if __name__ == "__main__":
+    unittest.main()

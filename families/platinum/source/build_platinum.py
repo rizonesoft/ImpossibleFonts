@@ -1,12 +1,4 @@
-"""Platinum 1.000: TeX Gyre Pagella 2.501 made into a TrueType family with Palatino Linotype's widths and line spacing.
-
-usage: python3 build_platinum.py PAGELLA_OTF_DIR PALATINO_METRICS_DIR OUT_DIR
-
-PAGELLA_OTF_DIR: texgyrepagella-{regular,bold,italic,bolditalic}.otf (TeX Gyre Pagella 2.501, GUST Font License)
-PALATINO_METRICS_DIR: PALA.json, PALAB.json, PALAI.json, PALABI.json made by msmetrics.py from your own copy of
-Palatino Linotype (advance widths per character and line metrics only; nothing else is read from Palatino
-Linotype, and neither its files nor the JSON go into the release).
-"""
+"""Build Platinum from pinned open bases and verified measurements."""
 import copy, sys, os, io, datetime
 import ttfautohint
 from fontTools.otlLib.builder import buildStatTable
@@ -15,21 +7,21 @@ from fontTools.ttLib import TTFont, newTable
 from fontTools.ttLib.scaleUpem import scale_upem
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
-from fontTools.misc.timeTools import timestampNow
+
 from respace import load_targets, make_plan, plan_scaling, apply_plan, apply_scaling, side_changes, rekern_exact, \
     set_vertical, sidebearing_report
 from additions import Builder
 
-VERSION = "1.000"
+# Keep the creation times of the original release.
+CREATED = {'Platinum-Bold': 3880186811, 'Platinum-BoldItalic': 3880186813, 'Platinum-Italic': 3880186809, 'Platinum-Regular': 3880186807}
+VERSION = "1.001"
 STYLES = [("regular", "Regular", "PALA", 400), ("italic", "Italic", "PALAI", 400),
           ("bold", "Bold", "PALAB", 700), ("bolditalic", "Bold Italic", "PALABI", 700)]
 COPYRIGHT = ("Copyright 2006-2018 for TeX Gyre extensions by B. Jackowski, J.M. Nowacki, et al. (on behalf of TeX "
              "USERS GROUPS). Vietnamese characters were added by Han The Thanh. Modifications (c) 2026 Rizonetech / "
              "Impossible OS.")
-DESC = ("Platinum is the Impossible OS book serif for documents that ask for Palatino Linotype. Every character it "
-        "shares with Palatino Linotype has Palatino Linotype's advance width, and its line spacing matches, so text "
-        "keeps its line breaks. It is a modified version of TeX Gyre Pagella 2.501 (GUST Font License), renamed as "
-        "that licence asks, with monotonic Greek, superscripts, subscripts, more fractions and TrueType hinting added. "
+DESC = ("Platinum is the Impossible OS book serif. It is a modified version of TeX Gyre Pagella 2.501 "
+        "(GUST Font License), renamed as that licence asks, with monotonic Greek, superscripts, subscripts, more fractions and TrueType hinting added. "
         "It is not the original TeX Gyre Pagella and its authors do not support it.")
 LICENSE = ("This font is a modified version of TeX Gyre Pagella and is distributed under the GUST Font License "
            "(LaTeX Project Public License 1.3c with the GUST naming request). The unmodified TeX Gyre Pagella is "
@@ -173,7 +165,7 @@ def set_names(f, style, weight):
     os2.fsSelection = sel
     f['head'].macStyle = (1 if bd else 0) | (2 if it else 0)
     f['head'].fontRevision = float(VERSION)
-    f['head'].created = f['head'].modified = timestampNow()
+    f['head'].created = f['head'].modified = CREATED[ps]
     if os2.version < 4:
         os2.version = 4
 
@@ -194,7 +186,7 @@ def main(src, metrics, out):
         before = TTFont(io.BytesIO(bio.getvalue()))
         os.makedirs(os.path.join(out, 'prespace'), exist_ok=True)
         before.save(os.path.join(out, 'prespace', f"Platinum-{style.replace(' ', '')}.ttf"))
-        tg, conf, refdata = load_targets(f, os.path.join(metrics, ref + '.json'))
+        tg, conf, refdata = load_targets(f, metrics["Platinum-" + style.replace(" ", "")])
         plan = make_plan(f, tg)
         rep = sidebearing_report(f, plan)
         scaled = scale_symbols(f, plan)
@@ -222,7 +214,6 @@ def main(src, metrics, out):
                    (', '.join(f'{g} {o}->{n}' for g, o, n, *_ in rep) or 'none'))
         log.append("  " + ', '.join(f"{k}: {v}" for k, v in sorted(stats.items())))
         log.append("  kerning: " + ', '.join(f"{k}: {v}" for k, v in sorted(kst.items())))
-        v = refdata['vert']
         log.append("  Applied reference line metrics")
         it = 'Italic' in style
         wv = dict(value=wt, name='Bold' if wt == 700 else 'Regular')
@@ -239,9 +230,7 @@ def main(src, metrics, out):
         open(hinted, 'wb').write(data)
         h = TTFont(hinted); h['head'].flags |= 1 << 3; h.save(hinted)
         log.append("  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)")
-    open(os.path.join(out, 'build-log.txt'), 'w').write('\n'.join(log) + '\n')
-    print('\n'.join(log))
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(sys.argv[1], METRICS, sys.argv[2])

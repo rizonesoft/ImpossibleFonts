@@ -1,11 +1,11 @@
 """Check a respaced font against the font it came from and the reference widths.
 
-usage: verify_respace.py OLD.ttf NEW.ttf REF.json [--skip-shaping]
+usage: verify_respace.py OLD.ttf NEW.ttf [--skip-shaping]
 Checks: (1) every reference character's width, (2) every outline is the old one moved sideways
 (apart from listed exceptions), (3) hinting programs unchanged, (4) with HarfBuzz: mark positions
 relative to their base and the ink gap of kerned pairs.
 """
-import sys, json, unicodedata
+import sys, unicodedata
 from collections import Counter
 from fontTools.ttLib import TTFont
 
@@ -16,8 +16,16 @@ def flat(font, g):
     return list(c), list(e)
 
 
-def main(oldp, newp, refp):
-    old, new, ref = TTFont(oldp), TTFont(newp), json.load(open(refp))
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+from measure import selected
+
+
+def main(oldp, newp):
+    records = selected("germanium")
+    if Path(newp).stem not in records:
+        sys.exit("Only the four direct styles have reference advances. Use tests/rebuild_serif.py for interpolation.")
+    old, new, ref = TTFont(oldp), TTFont(newp), records[Path(newp).stem]
     oc, nc = old.getBestCmap(), new.getBestCmap()
     marks = {g for g, c in new['GDEF'].table.GlyphClassDef.classDefs.items() if c == 3}
     res = Counter(); bad = []
@@ -33,7 +41,7 @@ def main(oldp, newp, refp):
         elif g in marks and a == 0:
             res['combining mark kept zero width'] += 1
         else:
-            res['WIDTH MISMATCH'] += 1; bad.append(('width', hex(cp), g, a, w))
+            res['WIDTH MISMATCH'] += 1; bad.append(('width', hex(cp), g, a))
     # 2/3 outlines and hinting
     shifted = Counter(); exceptions = []
     for g in new.getGlyphOrder():
@@ -133,4 +141,4 @@ def main(oldp, newp, refp):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:3])

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.006 (16 December 2026)
+
+- Nine additional families now rebuild from pinned open sources and a private measurement selection. Calcium 1.100 reproduces the previous release.
+- Germanium 1.101, Cesium 2.001 and Platinum, Boron, Cerium, Copper, Gold and Silicon 1.001 correct the embedded names and release identifiers. Drawings, spacing, shaping and coverage are unchanged.
+- Updated the specimens, removed reference measurements from public reports and documented how to reproduce the comparisons.
+
 ## 2.005 (16 December 2026)
 
 - Argon, Vanadium and Selenium UI 1.101 and Argon Rounded, Barium, Francium, Iridium, Terbium and Thallium 1.001 correct embedded names. All nine preserve their glyphs and advances.

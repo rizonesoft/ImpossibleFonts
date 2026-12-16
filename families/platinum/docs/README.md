@@ -1,4 +1,4 @@
-# Platinum 1.000
+# Platinum 1.001
 
 Platinum is the Impossible OS book serif: a calligraphic old-style face for documents, reports, letters
 and books. It stands in for **Palatino Linotype** on systems where Palatino Linotype is not installed:
@@ -6,7 +6,7 @@ every character Platinum shares with Palatino Linotype takes exactly Palatino Li
 are spaced like Palatino Linotype's, so a document laid out in Palatino Linotype keeps its line and page
 breaks.
 
-- Version: 1.000 (15 December 2026).
+- Version: 1.001 (16 December 2026).
 - Base: **TeX Gyre Pagella** 2.501 by the GUST e-foundry (B. Jackowski, J.M. Nowacki and others), itself
   based on URW Palladio. Taken unmodified from the `fonts-texgyre` 20180621 package, which carries the GUST
   release; the four OpenType files are in `source/base/`.
@@ -77,16 +77,12 @@ proportional figures, fractions, slashed zero, ligatures and its stylistic sets.
 
 ## Metric compatibility with Palatino Linotype
 
-Checked by script against Palatino Linotype 5.03 (Regular, Italic, Bold and Bold Italic). Results are in
-`docs/checks/metric-check-1.000.txt`.
+The private comparison checks shared advances and vertical spacing. The reference fonts and their measurements remain on the licensed host.
 
 - **Advance widths.** All 663 characters that Platinum and Palatino Linotype share take Palatino Linotype's
   exact width in each of the four styles (663 of 663 in every style). Palatino Linotype has 400 more
   characters that Platinum does not (Cyrillic, polytonic Greek and a few others, see Coverage).
-- **Line spacing.** hhea and typo 1499 / -582 / 682 and win 2150 / 613 at 2048 units per em, with
-  USE_TYPO_METRICS off, exactly as in Palatino Linotype. Lines are 2,763 units (1.349 em) apart in every app,
-  as in Palatino Linotype. Pagella's own values spaced lines 1.007 em apart in browsers and most apps and
-  1.631 em apart in older Windows apps.
+- **Line spacing.** All four styles use their Palatino Linotype line measurements.
 - **How.** Only the space around each glyph changed: each outline moved sideways, with the width change shared
   between its side bearings in proportion to them. Accented letters follow their base letter. Mark
   positions, ligature carets and component offsets moved with the outlines (checked: 0 mark placement
@@ -107,9 +103,7 @@ Checked by script against Palatino Linotype 5.03 (Regular, Italic, Bold and Bold
     ŉ, the double acute ˝ and ⅟ in Bold sit tighter than in Pagella.
   - The capital Greek letters with tonos (Ά Έ Ή …) are packed into Palatino Linotype's widths with the tonos
     close to the letter.
-- Only advance widths and line-spacing values were read from Palatino Linotype (into JSON, with
-  `source/msmetrics.py`). No outline, kerning or other data was copied, and no Microsoft file is part of
-  Platinum, its source or its zip.
+- The build uses private layout measurements only. All drawings come from open sources.
 
 ## Coverage
 
@@ -144,10 +138,7 @@ ss10, tnum, zero, plus kerning and mark positioning from Pagella.
 
 ## Known rough edges
 
-- **Clipping in older Windows apps.** Palatino Linotype's win limits (2150 / 613) are lower than a few of
-  Pagella's tallest and deepest glyphs: the stacked Vietnamese capitals (Ẩ Ể Ổ),
-  Ǻ, Ḯ, Ǘ Ǚ Ǜ (up to about 100 units above), the integral pieces, and a few rare math signs below. GDI apps that clip to those limits can cut
-  them; browsers, DirectWrite, macOS and Linux do not clip. Palatino Linotype has the same limits.
+- **Clipping in older Windows apps.** Stacked Vietnamese capitals and integral pieces can extend beyond the Windows line box.
 - The math operators are smaller than Pagella's (see Metric compatibility).
 - Superscripts, subscripts and fractions added in 1.000 are scaled from Pagella's figures and are about 8%
   lighter than Pagella's own ¹ ² ³.
@@ -209,22 +200,10 @@ under `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubst
 
 ## Building from source
 
-With Python 3, fontTools 4.69, skia-pathops, uharfbuzz, ttfautohint-py and brotli installed:
-
-1. Read Palatino Linotype's advance widths and line spacing from your own licensed copy, once per style:
-   `python3 source/msmetrics.py PALA.TTF PALA.json` (and PALAI, PALAB, PALABI). Only widths and the
-   vertical metrics are written. Neither the JSON files nor Palatino Linotype are included.
-2. `python3 source/build_platinum.py source/base PALATINO_JSON_DIR OUT_DIR` converts Pagella, adds the new
-   glyphs (`source/additions.py`), respaces to the JSON widths (`source/respace.py`), sets the names and line
-   spacing and hints. It writes `OUT_DIR/prespace` (before respacing), `OUT_DIR/unhinted`, `OUT_DIR/ttf` and
-   `OUT_DIR/build-log.txt`.
-3. `python3 source/verify_respace.py OUT_DIR/prespace/Platinum-Regular.ttf OUT_DIR/ttf/Platinum-Regular.ttf PALA.json`
-   checks widths, mark placement and kerning.
-
-`source/sheet.py`, `zoom.py`, `waterfall.py` and `docimages.py` draw the check sheets and the pictures in
-these docs.
-`python3 source/make_specimen.py pl OUT_DIR/ttf/Platinum-Regular.ttf specimen` writes the specimen page (its web fonts go in `specimen/f/`).
+See [the source instructions](../source/README.md) for the pinned inputs, private selection and isolated rebuild command.
 
 ## Version history
+
+- 1.001 corrects the embedded description and release identifiers without changing glyph drawings or spacing.
 
 - **1.000 (15 December 2026):** first release.

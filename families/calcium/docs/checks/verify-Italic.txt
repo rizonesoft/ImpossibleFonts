@@ -1,4 +1,4 @@
-base /home/user/dl/caladea/Caladea-Italic.ttf
+base base/Caladea-Italic.ttf
 new  calcium/fonts/ttf/Calcium-Italic.ttf
 glyph order: base glyphs keep their ids: True (459 base, 234 added)
 advance widths/lsb changed: 0 []

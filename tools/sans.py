@@ -31,11 +31,20 @@ def transfer(source, destination):
 
 def build(slug, records):
     phase("generation")
-    if slug in ("argon", "vanadium"):
+    if slug in ("boron", "cerium", "cesium"):
+        script("build_tg", slug, "base", "build", METRICS=records)
+    elif slug in ("argon", "vanadium", "germanium", "calcium"):
         phase("intermediate")
         script("build_" + slug, "base", "build/original")
+        inputs = "build/original" if slug == "germanium" else "build/original/fonts"
+        if slug in ("vanadium", "calcium"):
+            inputs += "/ttf"
+        if slug == "calcium":
+            for style in ("Regular", "Italic", "Bold", "BoldItalic"):
+                path = f"{inputs}/Calcium-{style}.ttf"
+                script("finish_new", f"base/Caladea-{style}.ttf", path, "--fit", "1040")
+                script("add_stat", path)
         phase("generation")
-        inputs = "build/original/fonts" + ("/ttf" if slug == "vanadium" else "")
         script("build_" + slug + "_1100", inputs, "build", METRICS=records)
     elif slug in ("thallium", "terbium"):
         script("tools/build_" + slug, "base", "build", METRICS=records)
@@ -48,7 +57,10 @@ def build(slug, records):
             target = Path("fonts", folder, path.name)
             phase("desktop transfer")
             transfer(path, target)
-            web = Path("fonts/woff2", path.stem + ".woff2")
+            stem = path.stem
+            if slug == "silicon" and folder == "variable":
+                stem = stem.removesuffix("[opsz,wght]") + "-VF"
+            web = Path("fonts/woff2", stem + ".woff2")
             original = Path("build/woff2", web.name)
             if original.exists():
                 phase("web transfer")

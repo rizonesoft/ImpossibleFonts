@@ -15,9 +15,8 @@ from fontTools.ttLib.tables import otTables as ot
 
 
 # ------------------------------------------------------------------ targets
-def load_targets(font, refjson):
+def load_targets(font, ref):
     """glyph -> target width; conflicts when one glyph serves code points the reference spaces differently"""
-    ref = json.load(open(refjson))
     cmap = font.getBestCmap()
     per = defaultdict(list)
     for cp, w in ref['widths'].items():
@@ -146,9 +145,14 @@ def make_plan(font, targets, keep=()):
             return int(round(D * L / (L + R)))
         return int(round(D / 2))
 
+    # A composite can be the spacing source of its own component. Only
+    # follow unresolved edges once, then split the bearing change locally.
+    resolving = set()
+
     def get_dx(g):
         if g in dx:
             return dx[g]
+        resolving.add(g)
         gl = glyf[g]
         old = hm[g][0]
         new = newadv.get(g, old)
@@ -156,13 +160,12 @@ def make_plan(font, targets, keep=()):
         ub = ubase.get(g)
         if D == 0 and not reason.get(g, '').startswith('inherit'):
             d = 0
-        elif ub and ub in newadv and hm[ub][0] == old and (new - newadv[ub]) % 2 == 0 or \
-                (ub and ub in newadv and hm[ub][0] == old):
+        elif ub in newadv and hm[ub][0] == old and ub not in resolving:
             # an accented letter: its body stays where the base letter's body goes
             d = get_dx(ub) + int(round((new - newadv[ub]) / 2))
         elif gl.isComposite():
             b = gl.components[0].glyphName
-            if b in newadv and hm[b][0] == old:
+            if b in newadv and hm[b][0] == old and b not in resolving:
                 d = get_dx(b) + int(round((new - newadv[b]) / 2))
             else:
                 d = prop(g, D)
@@ -170,9 +173,10 @@ def make_plan(font, targets, keep=()):
             s = reason[g].split(':', 1)[1]
             bs, bg = xbounds(font, s), xbounds(font, g)
             # an alternate with the same width: shift like its source if it sits in the same place
-            d = get_dx(s) if bs and bg and abs(bs[0] - bg[0]) < 60 and abs(bs[1] - bg[1]) < 60 else prop(g, D)
+            d = get_dx(s) if s not in resolving and bs and bg and abs(bs[0] - bg[0]) < 60 and abs(bs[1] - bg[1]) < 60 else prop(g, D)
         else:
             d = prop(g, D)
+        resolving.remove(g)
         dx[g] = d
         return d
 
@@ -441,12 +445,15 @@ def add_wcorr(font, plan):
 
 # ------------------------------------------------------------------ vertical metrics
 def set_vertical(font, ref):
-    v = ref['vert']
+    v = ref
     hh, os2 = font['hhea'], font['OS/2']
     hh.ascent, hh.descent, hh.lineGap = v['hhea']
     os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = v['typo']
     os2.usWinAscent, os2.usWinDescent = v['win']
-    os2.fsSelection &= ~(1 << 7)   # USE_TYPO_METRICS off, as in the reference
+    if ref['useTypoMetrics']:
+        os2.fsSelection |= 1 << 7
+    else:
+        os2.fsSelection &= ~(1 << 7)
 
 
 # ------------------------------------------------------------------ kerning check

@@ -65,7 +65,7 @@ footer{font-size:14px;color:var(--mute)}
 </style></head><body>
 <header class="band"><div class="wrap hero">
 <div><h1>Silicon</h1><p class="lede">A sturdy, open reading serif for e-books, long documents, reports and screen reading. Lines are spaced like Sitka’s, so a page keeps its number of lines, and Sitka’s six optical sizes, Small to Banner, each have a Silicon family drawn for the same size. Built on Source Serif 4, with its outlines, widths and kerning kept.</p>
-<p class="lede" style="color:var(--mute);font-size:15px">Stand-in for Sitka · base Source Serif 4 · SIL Open Font License 1.1 · version 1.000</p></div>
+<p class="lede" style="color:var(--mute);font-size:15px">Stand-in for Sitka · base Source Serif 4 · SIL Open Font License 1.1 · version 1.001</p></div>
 <p class="big" aria-label="Silicon sample">Aa<span class="sc">Rr</span><small>Small capitals 1984</small></p>
 </div></header>
 <nav class="scroll" aria-label="Sections"><a href="#compare">Compare</a><a href="#improved">What improved</a><a href="#styles">Styles</a><a href="#sizes">Sizes</a><a href="#glyphs">Characters</a><a href="#notes">Compatibility and rough edges</a></nav>
@@ -80,10 +80,10 @@ footer{font-size:14px;color:var(--mute)}
 <div class="panel"><span class="lab" style="color:var(--acc)">Silicon</span><p id="pn" style="font-family:'Silicon'"></p><div class="wid">Plain width: <b id="wn"></b></div></div>
 </div></div></section>
 <section class="band" id="improved"><div class="wrap"><h2>What improved</h2>
-<div class="facts"><div class="fact"><b>1.25 em</b><span>line spacing, as in Sitka, at every size and weight</span></div><div class="fact"><b>6</b><span>optical size families, Small to Banner, in 6 styles each</span></div><div class="fact"><b>19</b><span>characters Sitka has that Source Serif 4 lacked</span></div><div class="fact"><b>937</b><span>characters: Latin, Vietnamese, Cyrillic, modern Greek</span></div></div>
+<div class="facts"><div class="fact"><b>6</b><span>optical sizes with Sitka line spacing</span></div><div class="fact"><b>6</b><span>optical size families, Small to Banner, in 6 styles each</span></div><div class="fact"><b>19</b><span>characters Sitka has that Source Serif 4 lacked</span></div><div class="fact"><b>937</b><span>characters: Latin, Vietnamese, Cyrillic, modern Greek</span></div></div>
 <article class="imp"><h3>Sitka’s line spacing</h3><p class="note">Both paragraphs use the font’s own line spacing. Widths stay Source Serif 4’s, not Sitka’s: matching those would have spoiled the spacing, so text set in Sitka rewraps.</p>
-<div class="pair"><div><span class="lab">Source Serif 4</span><p class="smp" style="font-family:'Source Serif 4';font-feature-settings:normal;line-height:normal;font-size:20px">Sitka sets its lines 1.25 em apart. Source Serif 4 sets them 1.371 em apart, so a page laid out in Sitka would run long. Silicon uses Sitka’s spacing, and the page keeps its number of lines.</p></div>
-<div><span class="lab">Silicon</span><p class="smp" style="font-family:'Silicon';font-feature-settings:normal;line-height:normal;font-size:20px">Sitka sets its lines 1.25 em apart. Source Serif 4 sets them 1.371 em apart, so a page laid out in Sitka would run long. Silicon uses Sitka’s spacing, and the page keeps its number of lines.</p></div></div></article>
+<div class="pair"><div><span class="lab">Source Serif 4</span><p class="smp" style="font-family:'Source Serif 4';font-feature-settings:normal;line-height:normal;font-size:20px">Read these lines side by side. The line height changes how many lines fit on a page. The original letter widths still determine where the words wrap.</p></div>
+<div><span class="lab">Silicon</span><p class="smp" style="font-family:'Silicon';font-feature-settings:normal;line-height:normal;font-size:20px">Read these lines side by side. The line height changes how many lines fit on a page. The original letter widths still determine where the words wrap.</p></div></div></article>
 <article class="imp"><h3>Characters Sitka has</h3><p class="note">Built from Source Serif 4’s own parts in the variable fonts, so they follow the weight and optical size. Some browsers build Ǻ or Ĭ from a letter and an accent when the font lacks it; Windows apps often do not.</p>
 <div class="pair"><div><span class="lab">Source Serif 4</span><p class="smp" style="font-family:'Source Serif 4';font-feature-settings:normal;">Ĳ ĳ Ŧ ŧ ‽ · Ǻ ǻ Ǽ ǽ Ǿ ǿ Ĭ ĭ · x⁺ x⁻ x⁼ · y₊ y₋ y₌</p></div>
 <div><span class="lab">Silicon</span><p class="smp" style="font-family:'Silicon';font-feature-settings:normal;">Ĳ ĳ Ŧ ŧ ‽ · Ǻ ǻ Ǽ ǽ Ǿ ǿ Ĭ ĭ · x⁺ x⁻ x⁼ · y₊ y₋ y₌</p></div></div></article>
@@ -101,9 +101,9 @@ footer{font-size:14px;color:var(--mute)}
 <div id="zoom" aria-live="polite">A<span>Point at a character to enlarge it.</span></div>
 <div class="grid" id="grid"></div></div></section>
 <section class="band" id="notes"><div class="wrap"><h2>Compatibility and rough edges</h2>
-<p class="note" style="color:var(--ink)">Line spacing matches Sitka 2.01 at all six sizes: ascender 757, descender −243, line gap 250 per 1000 units (hhea and typo, USE_TYPO_METRICS on), win 1147 / 298. Widths were compared by script with Sitka at weights 400, 600 and 700 and were not changed.</p>
+<p class="note" style="color:var(--ink)">Silicon follows Sitka’s line spacing at all six sizes and keeps the advances of Source Serif 4. Documents can rewrap.</p>
 <h3>Rough edges</h3><ul class="rough"><li>Widths are Source Serif 4’s, not Sitka’s. In plain prose Silicon runs about 1 to 3% shorter than Sitka Small, 2 to 4% longer than Sitka Text and up to 15% longer than Sitka Banner, so text set in Sitka rewraps.</li><li>Silicon Small is drawn for 8 pt, Source Serif 4’s smallest optical size; Sitka Small is drawn for 6 pt.</li><li>The circled and dingbat numbers Sitka has (① to ⑳, ⓫ to ⓴, ❶ to ❿) are not included and fall back to another font.</li><li>The new superscript and subscript signs are scaled from the full-size signs and are a little lighter than the superior figures.</li><li>The static fonts are hinted with ttfautohint, not by hand. The variable fonts are unhinted, as Source Serif 4 ships them.</li></ul>
-<footer><p>Fonts, docs and build scripts are in the impossible-fonts/silicon folder, with the zip Silicon-1.000.zip. Silicon is based on Source Serif 4, licensed under the SIL Open Font License 1.1. Modifications © 2026 Rizonetech / Impossible OS. The Source Serif 4 fonts on this page are the unmodified originals, for comparison.</p></footer>
+<footer><p>Fonts, docs and build scripts are in the families/silicon folder. Silicon is based on Source Serif 4, licensed under the SIL Open Font License 1.1. Modifications © 2026 Rizonetech / Impossible OS. The Source Serif 4 fonts on this page are the unmodified originals, for comparison.</p></footer>
 </div></section>
 <script>
 {

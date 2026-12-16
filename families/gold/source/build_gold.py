@@ -1,12 +1,4 @@
-"""Gold 1.000: EB Garamond 1.003 (SIL OFL 1.1) renamed and extended for Impossible OS, with Garamond's line spacing.
-
-usage: python3 build_gold.py EBGARAMOND_DIR OUT_DIR
-
-EBGARAMOND_DIR: EBGaramond[wght].ttf and EBGaramond-Italic[wght].ttf from Google Fonts (version 1.003).
-Widths are EB Garamond's own: matching Monotype Garamond's widths would change the shape of the letters' spacing
-too much (see docs/README.md). Only Garamond's line spacing figures are used, from the selected private snapshot.
-Writes OUT/variable, OUT/unhinted (statics), OUT/ttf (statics hinted with ttfautohint) and OUT/build-log.txt.
-"""
+"""Rebuild Gold with open advances and verified line spacing."""
 import sys, os, io, math, datetime
 import ttfautohint
 from fontTools.ttLib import TTFont
@@ -14,19 +6,30 @@ from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphComponent
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.otlLib.builder import buildStatTable
-from fontTools.misc.timeTools import timestampNow
 
-VERSION = "1.000"
+
+# Preserve creation times by release style.
+CREATED = {'Gold-Bold': 3880186382,
+ 'Gold-BoldItalic': 3880186400,
+ 'Gold-ExtraBold': 3880186382,
+ 'Gold-ExtraBoldItalic': 3880186400,
+ 'Gold-Italic': 3880186400,
+ 'Gold-Italic[wght]': 3880186400,
+ 'Gold-Medium': 3880186382,
+ 'Gold-MediumItalic': 3880186400,
+ 'Gold-Regular': 3880186382,
+ 'Gold-SemiBold': 3880186382,
+ 'Gold-SemiBoldItalic': 3880186400,
+ 'Gold[wght]': 3880186382}
+VERSION = "1.001"
 UPM = 1000
 # Windows clipping box: tall enough for Windows-1252 and Latin Extended-A at every weight (measured: 886 / -317)
 WIN_ASC, WIN_DESC = 890, 320
 WEIGHTS = [(400, 'Regular'), (500, 'Medium'), (600, 'SemiBold'), (700, 'Bold'), (800, 'ExtraBold')]
 COPYRIGHT = ("Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12). "
              "Modifications (c) 2026 Rizonetech / Impossible OS.")
-DESC = ("Gold is the Impossible OS old-style serif for documents that ask for Garamond. It is a modified version of "
-        "EB Garamond 1.003 (SIL OFL 1.1) with Garamond's line spacing, fuller italic character coverage, a few added "
-        "characters, hinted static styles and the classic Regular, Italic, Bold and Bold Italic style links. "
-        "Its character widths are EB Garamond's own, not Garamond's.")
+DESC = ("Gold is the Impossible OS old-style serif based on EB Garamond 1.003 (SIL OFL 1.1). "
+        "It adds italic coverage, additional characters, hinted static styles and classic style links.")
 LIC = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a "
        "FAQ at: https://openfontlicense.org")
 # italic: characters the roman has that the italic lacks, given the italic's own glyph for them
@@ -167,14 +170,14 @@ def rename(f, style_is_italic):
     os2 = f['OS/2']
     os2.achVendID = 'RZNT'; os2.fsType = 0
     f['head'].fontRevision = float(VERSION)
-    f['head'].created = f['head'].modified = timestampNow()
+    f['head'].created = f['head'].modified = CREATED['Gold-Italic[wght]' if style_is_italic else 'Gold[wght]']
 
 
 def set_vertical(f, reference):
-    ascent, descent = (round(v * UPM / reference['upm']) for v in reference['hhea'][:2])
+    ascent, descent, gap = (round(v * UPM / reference['upm']) for v in reference['hhea'])
     hh, os2 = f['hhea'], f['OS/2']
-    hh.ascent, hh.descent, hh.lineGap = ascent, descent, 0
-    os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = ascent, descent, 0
+    hh.ascent, hh.descent, hh.lineGap = ascent, descent, gap
+    os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = ascent, descent, gap
     os2.usWinAscent, os2.usWinDescent = WIN_ASC, WIN_DESC
     os2.fsSelection |= 1 << 7   # USE_TYPO_METRICS stays on
     if 'MVAR' in f:
@@ -214,10 +217,6 @@ def static_names(s, fam_style, italic, weight):
 
 
 def main(src, out):
-    from pathlib import Path
-    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-    from measure import selected
-    reference = selected("gold")["Gold-Regular"]
     log = [f"Gold {VERSION} build, {datetime.date.today()}"]
     for fn, italic in (('EBGaramond[wght].ttf', False), ('EBGaramond-Italic[wght].ttf', True)):
         f = TTFont(os.path.join(src, fn)); f.ensureDecompiled()
@@ -240,6 +239,7 @@ def main(src, out):
             added.append(underscoredbl(f))
         added.append(quotereversed(f, italic))
         log.append(f"{fn}: glyphs added: " + ', '.join(added))
+        reference = METRICS["Gold-Italic" if italic else "Gold-Regular"]
         set_vertical(f, reference)
         rename(f, italic)
         f['maxp'].recalc(f) if hasattr(f['maxp'], 'recalc') else None
@@ -252,6 +252,8 @@ def main(src, out):
             vf = TTFont(vp)
             s = instantiateVariableFont(vf, {'wght': w}, updateFontNames=False)
             ps = static_names(s, wn, italic, w)
+            set_vertical(s, METRICS.get(ps, reference))
+            s['head'].created = CREATED[ps]
             # a static STAT naming this font's own place on the weight and italic axes
             del s['STAT']
             wv = dict(value=w, name=wn)
@@ -269,8 +271,6 @@ def main(src, out):
             h = TTFont(hp); h['head'].flags |= 1 << 3; h.save(hp)
             log.append(f"  static {ps}: instanced at wght {w}, hinted")
     log.append("  Applied reference line metrics")
-    open(os.path.join(out, 'build-log.txt'), 'w').write('\n'.join(log) + '\n')
-    print('\n'.join(log))
 
 
 if __name__ == '__main__':

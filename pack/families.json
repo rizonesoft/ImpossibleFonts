@@ -148,6 +148,7 @@
     },
     {
       "slug": "calcium",
+      "build": [["python3", "-I", "/recipe.py", "calcium"]],
       "measured_from": {
         "Calcium-Bold": {"file": "cambriab.ttf"},
         "Calcium-BoldItalic": {"file": "cambriaz.ttf"},
@@ -168,6 +169,7 @@
     },
     {
       "slug": "germanium",
+      "build": [["python3", "-I", "/recipe.py", "germanium"]],
       "measured_from": {
         "Germanium-Bold": {"file": "georgiab.ttf"},
         "Germanium-BoldItalic": {"file": "georgiaz.ttf"},
@@ -186,7 +188,7 @@
       "replaces": "Georgia",
       "base": "Gelasio",
       "widths": "Width match",
-      "version": "1.100",
+      "version": "1.101",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -319,6 +321,7 @@
     },
     {
       "slug": "platinum",
+      "build": [["python3", "-I", "/recipe.py", "platinum"]],
       "measured_from": {
         "Platinum-Bold": {"file": "palab.ttf"},
         "Platinum-BoldItalic": {"file": "palabi.ttf"},
@@ -331,7 +334,7 @@
       "replaces": "Palatino Linotype, Palatino, Book Antiqua",
       "base": "TeX Gyre Pagella",
       "widths": "Width match",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "LPPL-1.3c",
       "licence_files": [
         "CHANGES-Platinum.txt",
@@ -341,6 +344,7 @@
     },
     {
       "slug": "gold",
+      "build": [["python3", "-I", "/recipe.py", "gold"]],
       "measured_from": {
         "Gold-Bold": {"file": "GARABD.TTF"},
         "Gold-BoldItalic": null,
@@ -361,7 +365,7 @@
       "replaces": "Garamond",
       "base": "EB Garamond",
       "widths": "Line spacing only; EB Garamond widths (text set in Garamond rewraps)",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -369,6 +373,7 @@
     },
     {
       "slug": "cesium",
+      "build": [["python3", "-I", "/recipe.py", "cesium"]],
       "measured_from": {
         "Cesium-Bold": {"file": "GOTHICB.TTF"},
         "Cesium-BoldItalic": {"file": "GOTHICBI.TTF"},
@@ -381,7 +386,7 @@
       "replaces": "Century Gothic",
       "base": "TeX Gyre Adventor",
       "widths": "Line spacing, and widths for 98.8 to 99.7% of shared characters, Cyrillic included",
-      "version": "2.000",
+      "version": "2.001",
       "licence": "LPPL-1.3c",
       "licence_files": [
         "CHANGES-Cesium.txt",
@@ -391,6 +396,7 @@
     },
     {
       "slug": "copper",
+      "build": [["python3", "-I", "/recipe.py", "copper"]],
       "measured_from": {
         "Copper-Bold": {"file": "comicbd.ttf"},
         "Copper-BoldItalic": {"file": "comicz.ttf"},
@@ -405,7 +411,7 @@
       "replaces": "Comic Sans MS, Comic Sans",
       "base": "Comic Neue",
       "widths": "Line spacing, and widths for about 97 to 98% of shared characters",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -745,6 +751,7 @@
     },
     {
       "slug": "boron",
+      "build": [["python3", "-I", "/recipe.py", "boron"]],
       "measured_from": {
         "Boron-Bold": {"file": "BOOKOSB.TTF"},
         "Boron-BoldItalic": {"file": "BOOKOSBI.TTF"},
@@ -757,7 +764,7 @@
       "replaces": "Bookman Old Style",
       "base": "TeX Gyre Bonum",
       "widths": "Width match",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "LPPL-1.3c",
       "licence_files": [
         "CHANGES-Boron.txt",
@@ -767,6 +774,7 @@
     },
     {
       "slug": "cerium",
+      "build": [["python3", "-I", "/recipe.py", "cerium"]],
       "measured_from": {
         "Cerium-Bold": {"file": "SCHLBKB.TTF"},
         "Cerium-BoldItalic": {"file": "SCHLBKBI.TTF"},
@@ -779,7 +787,7 @@
       "replaces": "Century Schoolbook",
       "base": "TeX Gyre Schola",
       "widths": "Width match",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "LPPL-1.3c",
       "licence_files": [
         "CHANGES-Cerium.txt",
@@ -789,6 +797,7 @@
     },
     {
       "slug": "silicon",
+      "build": [["python3", "-I", "/recipe.py", "silicon"]],
       "measured_from": {
         "SiliconBanner-Bold": {"file": "SitkaVF.ttf", "location": "Banner-Bold"},
         "SiliconBanner-BoldItalic": {"file": "SitkaVF-Italic.ttf", "location": "Banner-BoldItalic"},
@@ -835,7 +844,7 @@
       "replaces": "Sitka (Small, Text, Subheading, Heading, Display, Banner)",
       "base": "Source Serif 4",
       "widths": "Line spacing only; Source Serif 4 widths (text rewraps 1 to 15%)",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"

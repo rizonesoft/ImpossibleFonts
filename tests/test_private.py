@@ -448,6 +448,11 @@ class Private(unittest.TestCase):
             self.assertNotRegex(page.decode(), r"\d+% (narrower|wider)")
             self.assertTrue(page == (gold / "specimen/index.html").read_bytes())
             self.assertNotIn(b"Garamond sets its lines", page)
+            platinum = ROOT / "families/platinum"
+            self.execute(script, "pl", platinum / "fonts/ttf/Platinum-Regular.ttf", dest)
+            page = (dest / "index.html").read_bytes()
+            self.assertTrue(page == (platinum / "specimen/index.html").read_bytes())
+            self.assertNotIn(b"Palatino Linotype: {pal", page)
         for path in (gold / "docs/README.md", ROOT / "families/nickel-mono/docs/README.md",
                      ROOT / "site/gold/index.html"):
             self.assertNotRegex(path.read_text(), r"Consolas Windows limits \(\d|hhea and typo \d|Garamond sets its lines")

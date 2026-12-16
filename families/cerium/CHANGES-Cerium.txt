@@ -29,3 +29,5 @@ Changes made by Rizonetech / Impossible OS:
 - New names (Cerium), vendor RZNT, version 1.000, embedding permission set to installable; STAT table added.
 - Hinted with ttfautohint.
 The build scripts in source/ make every change above from the unmodified original; see source/build_tg.py.
+
+1.001 corrects the embedded description and release identifiers without changing glyph drawings or spacing. The designer credit retains the designers and URW attribution.

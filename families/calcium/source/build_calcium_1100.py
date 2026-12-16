@@ -1,17 +1,4 @@
-"""Calcium 1.100: match Calcium 1.000 to Cambria's advance widths and line spacing.
-
-usage: python3 -I build_calcium_1100.py CALCIUM_1000_TTF_DIR METRICS_DIR OUT_DIR [STYLE ...]
-CALCIUM_1000_TTF_DIR holds Calcium-{Regular,Italic,Bold,BoldItalic}.ttf (version 1.000).
-METRICS_DIR holds CAMBRIA.json, CAMBRIAB.json, CAMBRIAI.json, CAMBRIAZ.json made by msmetrics.py from your
-own copy of Cambria (advance widths per character and line-spacing values only; no outline, kerning, hinting
-or other data is read, and neither the Cambria files nor the JSON go into a release). A style whose JSON is
-missing is skipped.
-Steps per style: remove the old hinting, scale to 2048 units per em (Cambria's, so every width can match
-exactly), make the default figures tabular like Cambria's (the old proportional figures stay under pnum),
-respace to Cambria's widths (respace.py, the same code as Argon, Germanium and Vanadium 1.100), keep every
-kerned gap, take Cambria's line spacing, keep stacked capitals inside the new Windows ascent, rehint with
-ttfautohint. Writes OUT/unhinted, OUT/ttf, OUT/check (the pre-respacing font, for verify_respace.py) and a log.
-"""
+"""Build Calcium from first-stage fonts and verified layout measurements."""
 import sys, os, json, datetime, copy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from collections import Counter
@@ -25,7 +12,7 @@ import respace as R
 
 VERSION = "1.100"
 UPM = 2048
-STYLES = {"Regular": "CAMBRIA", "Bold": "CAMBRIAB", "Italic": "CAMBRIAI", "BoldItalic": "CAMBRIAZ"}
+STYLES = ("Regular", "Bold", "Italic", "BoldItalic")
 DIGITS = "zero one two three four five six seven eight nine".split()
 
 
@@ -365,20 +352,10 @@ def condense(f, plan, before, log, minfrac=0.25):
 
 
 def build_style(src, metrics, out, style, log):
-    refn = STYLES[style]
-    refp = os.path.join(metrics, refn + '.json')
-    widths = os.path.exists(refp)
-    if not widths:   # line spacing from Cambria Regular so the family sets on one grid; widths wait for that style's file
-        refp = os.path.join(metrics, STYLES['Regular'] + '.json')
-    ref = json.load(open(refp))
-    assert ref['upm'] == UPM, ref['upm']
     psn = f"Calcium-{style}"
+    ref = metrics[psn]
+    assert ref['upm'] == UPM
     f = TTFont(os.path.join(src, psn + '.ttf'))
-    if widths:
-        log.append(f"\n{psn} (widths and line spacing from {ref['name']} {ref['version']})")
-    else:
-        log.append(f"\n{psn} (no {refn}.json: widths stay Caladea's; line spacing from {ref['name']} {ref['version']}, "
-                   f"so the family keeps one line height)")
     dehint(f)
     scale_upem(f, UPM)
     log.append(f"  hinting removed, scaled from 1000 to {UPM} units per em")
@@ -386,34 +363,32 @@ def build_style(src, metrics, out, style, log):
     os.makedirs(os.path.join(out, 'check'), exist_ok=True)
     pre = os.path.join(out, 'check', psn + '-pre.ttf'); f.save(pre)
     f = TTFont(pre); before = TTFont(pre)
-    if widths:
-        tg, conf, _ = R.load_targets(f, refp)
-        dw = ref['widths'].get(str(ord('0')))
-        for d in DIGITS:   # tnum still gives the same width as the (now tabular) defaults
-            tg[d + '.tf'] = dw
-        plan = R.make_plan(f, tg)
-        scaled = R.plan_scaling(f, plan)
-        tight = R.sidebearing_report(f, plan)
-        ch = sorted(g for g, nw in plan['newadv'].items() if nw != f['hmtx'][g][0])
-        stats = R.apply_plan(f, plan)
-        R.apply_scaling(f, plan)
-        condense(f, plan, before, log)
-        dL, dR = R.side_changes(before, f)
-        kst = R.rekern_exact(f, dL, dR)
-        shared = sum(1 for cp in ref['widths'] if int(cp) in f.getBestCmap())
-        log.append(f"  {shared} characters shared with Cambria; {len(tg)} glyphs targeted; {len(ch)} widths changed; "
-                   f"{sum(1 for r in plan['reason'].values() if r.startswith('inherit'))} glyphs follow their base or source glyph")
-        log.append("  combining marks kept at zero width: " + str(len(plan['skipped'])))
-        log.append("  code points sharing a glyph that Cambria spaces differently (majority width used): " +
-                   (' '.join(f"{g}->{b}" for g, lst, b in conf) or 'none'))
-        log.append("  scaled (symbols that cannot fit otherwise): " + (', '.join(scaled) or 'none'))
-        log.append("  before squeezing, side bearings more than 30 units past the outline: " + (' '.join(t[0] for t in tight) or 'none'))
-        log.append("  outlines: " + ', '.join(f"{k}: {v}" for k, v in sorted(stats.items())))
-        log.append("  kerning: " + ', '.join(f"{k}: {v}" for k, v in sorted(kst.items())))
+    tg, conf, _ = R.load_targets(f, ref)
+    dw = ref['widths'].get(str(ord('0')))
+    for d in DIGITS:   # tnum still gives the same width as the (now tabular) defaults
+        tg[d + '.tf'] = dw
+    plan = R.make_plan(f, tg)
+    scaled = R.plan_scaling(f, plan)
+    tight = R.sidebearing_report(f, plan)
+    ch = sorted(g for g, nw in plan['newadv'].items() if nw != f['hmtx'][g][0])
+    stats = R.apply_plan(f, plan)
+    R.apply_scaling(f, plan)
+    condense(f, plan, before, log)
+    dL, dR = R.side_changes(before, f)
+    kst = R.rekern_exact(f, dL, dR)
+    shared = sum(1 for cp in ref['widths'] if int(cp) in f.getBestCmap())
+    log.append(f"  {shared} characters shared with Cambria; {len(tg)} glyphs targeted; {len(ch)} widths changed; "
+               f"{sum(1 for r in plan['reason'].values() if r.startswith('inherit'))} glyphs follow their base or source glyph")
+    log.append("  combining marks kept at zero width: " + str(len(plan['skipped'])))
+    log.append("  code points sharing a glyph that Cambria spaces differently (majority width used): " +
+               (' '.join(f"{g}->{b}" for g, lst, b in conf) or 'none'))
+    log.append("  scaled (symbols that cannot fit otherwise): " + (', '.join(scaled) or 'none'))
+    log.append("  before squeezing, side bearings more than 30 units past the outline: " + (' '.join(t[0] for t in tight) or 'none'))
+    log.append("  outlines: " + ', '.join(f"{k}: {v}" for k, v in sorted(stats.items())))
+    log.append("  kerning: " + ', '.join(f"{k}: {v}" for k, v in sorted(kst.items())))
     R.set_vertical(f, ref)
-    v = ref['vert']
     log.append("  Applied reference line metrics")
-    fit_tall(f, v['win'][0], log)
+    fit_tall(f, ref['win'][0], log)
     # names and version
     set_name(f, 3, f"{VERSION};RZNT;{psn}")
     set_name(f, 5, f"Version {VERSION}")
@@ -435,9 +410,7 @@ def main(src, metrics, out, *styles):
     log = [f"Calcium {VERSION} build, {datetime.date.today()}"]
     for s in (styles or STYLES):
         build_style(src, metrics, out, s, log)
-    open(os.path.join(out, f'build-log-{VERSION}.txt'), 'w').write('\n'.join(log) + '\n')
-    print('\n'.join(log))
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:])
+    main(sys.argv[1], METRICS, sys.argv[2])

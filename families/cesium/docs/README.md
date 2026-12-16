@@ -1,11 +1,11 @@
-# Cesium 2.000
+# Cesium 2.001
 
 Cesium is the Impossible OS geometric sans for documents and web pages that ask for **Century Gothic**. Every
 character Cesium shares with Century Gothic takes Century Gothic's width (apart from a few Greek letters and rare
 characters listed below), and lines are spaced like Century Gothic's, so a document laid out in Century Gothic keeps
 its line and page breaks.
 
-- Version: 2.000 (15 December 2026). Version 1.000 was built on URW Gothic under the AGPL; 2.000 is rebuilt on
+- Version: 2.001 (16 December 2026). Version 1.000 was built on URW Gothic under the AGPL; 2.000 is rebuilt on
   **TeX Gyre Adventor** so its licence matches the other TeX Gyre families in the collection (Platinum, Boron, Cerium).
   The letters look the same (both come from URW's Gothic). Adventor has no Cyrillic, so 2.000 has a **new Cyrillic
   alphabet drawn from Adventor's own letters** (see Cyrillic below).
@@ -89,8 +89,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
 
 ## Metric compatibility with Century Gothic
 
-Checked by script against Century Gothic (Regular, Italic, Bold and Bold Italic). Results are in
-`docs/checks/metric-check-2.000.txt`.
+The private comparison checks shared advances and vertical spacing. The reference fonts and their measurements remain on the licensed host.
 
 - **Advance widths.** Of the 652 characters Cesium and Century Gothic share (Cyrillic included):
 
@@ -103,10 +102,7 @@ Checked by script against Century Gothic (Regular, Italic, Bold and Bold Italic)
 
   All 94 Cyrillic letters have Century Gothic's width in every style. Cesium 1.000 matched about 93.5 % of the
   characters it shared with Century Gothic. Century Gothic has 16 characters Cesium does not: private-use codes.
-- **Line spacing.** hhea 2060 / −451 / 0 and typo 1536 / −426 / 229 in all four styles, with USE_TYPO_METRICS off, as in
-  Century Gothic, so lines are 2,511 units (1.226 em) apart in browsers, macOS, Linux and Windows apps. The win limits
-  keep Century Gothic's totals but sit 12 units lower in Regular and Italic (1977 / 463) and 2 units lower in Bold
-  (2030 / 453) and Bold Italic (2058 / 453), so g j p q y are not cut off in older Windows apps.
+- **Line spacing.** The Windows line box moves down to accommodate descenders while preserving its height.
 - **How.** Only the space around each glyph changed: each outline moved sideways, with the width change shared
   between its side bearings in proportion to them. Accented letters follow their base letter. Component offsets and
   mark anchors moved with the outlines (checked: 0 mark placement differences). Kerning was redone so every kerned
@@ -123,8 +119,7 @@ Checked by script against Century Gothic (Regular, Italic, Bold and Bold Italic)
 - **Kerning:** Century Gothic has no kerning. Cesium keeps Adventor's kerning, so apps that kern (browsers,
   LibreOffice, Word with kerning on) set pairs like AV or To slightly tighter than Century Gothic. This can move a
   line break in rare cases; apps that do not kern give exactly Century Gothic's line lengths.
-- Only advance widths and line-spacing values were read from Century Gothic (into JSON, with `source/msmetrics.py`).
-  No outline, kerning or other data was copied, and no Microsoft file or number is part of Cesium's source or zip.
+- The build uses private layout measurements only. All drawings come from open sources.
 
 ## Coverage
 
@@ -225,10 +220,8 @@ Windows registry (`substitution/cesium-font-substitutes.reg`, under
 
 ## Building
 
-`python3 source/build_tg.py cesium source/base REF_METRICS_DIR OUT_DIR` rebuilds the fonts from the unmodified
-originals (the same script builds Boron and Cerium; `source/cesium_post.py` holds the Cesium-only steps: ligatures,
-fractions and figure features, Venda; `source/cyrillic.py` and `source/cyrillic_post.py` draw the Cyrillic and add
-its kerning and anchors). REF_METRICS_DIR holds Century Gothic's widths and line metrics, made with
-`source/msmetrics.py` from a licensed copy of Century Gothic; they are not included. Needs fontTools, skia-pathops,
-uharfbuzz and ttfautohint-py. `source/verify_respace.py` and `source/metric_report.py` make the metric check.
-`python3 source/specimen_cesium.py .` (run in the `cesium/` folder) writes `specimen/index.html`.
+See [the source instructions](../source/README.md) for the pinned inputs, private selection and isolated rebuild command.
+
+## Release 2.001
+
+2.001 corrects the embedded description and release identifiers without changing glyph drawings or spacing.

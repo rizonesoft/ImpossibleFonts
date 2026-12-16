@@ -974,7 +974,7 @@
    "name": "Boron",
    "role": "document",
    "replaces": "Bookman Old Style",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "LPPL-1.3c",
    "protected": false
   },
@@ -1001,7 +1001,7 @@
    "name": "Cerium",
    "role": "document",
    "replaces": "Century Schoolbook",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "LPPL-1.3c",
    "protected": false
   },
@@ -1010,7 +1010,7 @@
    "name": "Cesium",
    "role": "document",
    "replaces": "Century Gothic",
-   "version": "2.000",
+   "version": "2.001",
    "licence": "LPPL-1.3c",
    "protected": false
   },
@@ -1028,7 +1028,7 @@
    "name": "Copper",
    "role": "document",
    "replaces": "Comic Sans MS, Comic Sans",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1046,7 +1046,7 @@
    "name": "Germanium",
    "role": "document",
    "replaces": "Georgia",
-   "version": "1.100",
+   "version": "1.101",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1055,7 +1055,7 @@
    "name": "Gold",
    "role": "document",
    "replaces": "Garamond",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1145,7 +1145,7 @@
    "name": "Platinum",
    "role": "document",
    "replaces": "Palatino Linotype, Palatino, Book Antiqua",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "LPPL-1.3c",
    "protected": false
   },
@@ -1172,7 +1172,7 @@
    "name": "Silicon",
    "role": "document",
    "replaces": "Sitka (Small, Text, Subheading, Heading, Display, Banner)",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -5729,8 +5729,8 @@
   {
    "file": "Boron-Bold.ttf",
    "slug": "boron",
-   "bytes": 364792,
-   "sha256": "947db4031cebcb68bb8d454fb17ac045c50304fe95c2a53a37ca3f3139d51e3a",
+   "bytes": 364404,
+   "sha256": "b4fcdcd8658822ab8abd1d9579ae721cfb667505a6c3129260b7b9d73d3d3667",
    "faces": [
     {
      "family": "Boron",
@@ -5796,8 +5796,8 @@
   {
    "file": "Boron-BoldItalic.ttf",
    "slug": "boron",
-   "bytes": 400856,
-   "sha256": "8d01b4f6ed8b8b2558f2130dafef69844023db11d5d8ca80fe722047c6c30983",
+   "bytes": 400468,
+   "sha256": "55222a97b32acd645e36170e3170d811d4f7a4735eb09393fdc2d647b58a199a",
    "faces": [
     {
      "family": "Boron",
@@ -5863,8 +5863,8 @@
   {
    "file": "Boron-Italic.ttf",
    "slug": "boron",
-   "bytes": 370800,
-   "sha256": "18b777cbf46db477459c87e81855384e4d8aee4e33cd61de4ffc69581b0bbddf",
+   "bytes": 370412,
+   "sha256": "6bb3445b103c1aecdfe8a54d86f305b0704a365b0708a9f7b088ddf8a6967c94",
    "faces": [
     {
      "family": "Boron",
@@ -5930,8 +5930,8 @@
   {
    "file": "Boron-Regular.ttf",
    "slug": "boron",
-   "bytes": 354096,
-   "sha256": "a168d0cce27eed6c94e227963f0172b71fdfba19be2749940d83e1f835e61cbb",
+   "bytes": 353708,
+   "sha256": "e144a6de241fca4f08f63d0c8665a6f80d5d87534c723ef7dcef6fdb1f275a49",
    "faces": [
     {
      "family": "Boron",
@@ -6685,8 +6685,8 @@
   {
    "file": "Cerium-Bold.ttf",
    "slug": "cerium",
-   "bytes": 418904,
-   "sha256": "fe43cb90e6f8022e3712c4837cdf2f79796b9a42ceb1eb05105eab3f3edc7518",
+   "bytes": 418492,
+   "sha256": "cacb53fe6285ad54eb9b24d3a1af15b3f102f0a8dd59b2f5d1e673041cbf0c55",
    "faces": [
     {
      "family": "Cerium",
@@ -6752,8 +6752,8 @@
   {
    "file": "Cerium-BoldItalic.ttf",
    "slug": "cerium",
-   "bytes": 433348,
-   "sha256": "eba7b969df457255044218df93ffc8e97baff5bb6aa881238ba3bee9aa05d738",
+   "bytes": 432932,
+   "sha256": "d9bb1646305ec040ae6a9500f132b8a176dd633a351b2d5e139c9f042522bcb2",
    "faces": [
     {
      "family": "Cerium",
@@ -6819,8 +6819,8 @@
   {
    "file": "Cerium-Italic.ttf",
    "slug": "cerium",
-   "bytes": 412016,
-   "sha256": "1cb9455f5e5c982a4559ba49eba86f7ce642b3d659c7c9b900d401902bf4aed7",
+   "bytes": 411604,
+   "sha256": "6cd1c7c7f112bec39bf5df3d488da2a5a74aac46eb9301743e87d32b30d3a356",
    "faces": [
     {
      "family": "Cerium",
@@ -6886,8 +6886,8 @@
   {
    "file": "Cerium-Regular.ttf",
    "slug": "cerium",
-   "bytes": 385564,
-   "sha256": "3a97b1110ac98b4eb34d9f406e613f30e6c3c2529cad5cb98cc85426270ce43c",
+   "bytes": 385152,
+   "sha256": "febcc6dbb9d4a8711bfbef0f4d5d13d0f7e6edf06b0bef4faa2131c4671dfe58",
    "faces": [
     {
      "family": "Cerium",
@@ -6953,8 +6953,8 @@
   {
    "file": "Cesium-Bold.ttf",
    "slug": "cesium",
-   "bytes": 394164,
-   "sha256": "f222914a9796d7499231e9712c498323507d65118f6aba05a5dc3e9e887e894b",
+   "bytes": 393796,
+   "sha256": "dfc33b84269e215b7816bd3abcc968c13de1e5d3283b3a6fce45159540002fed",
    "faces": [
     {
      "family": "Cesium",
@@ -7029,8 +7029,8 @@
   {
    "file": "Cesium-BoldItalic.ttf",
    "slug": "cesium",
-   "bytes": 403708,
-   "sha256": "2810fc2547dd3ec320c870d556b53c8d316d465e2dc64e3d1fb8a716ec7d3064",
+   "bytes": 403336,
+   "sha256": "5b62676f35dc45615d0d71b5b3c61fb10c00e633522261e57535b9a1aebcd7e4",
    "faces": [
     {
      "family": "Cesium",
@@ -7105,8 +7105,8 @@
   {
    "file": "Cesium-Italic.ttf",
    "slug": "cesium",
-   "bytes": 412316,
-   "sha256": "d5d4ca1de9f20ba621d18199dce6b460daf2d4e4d055836c26f6dbcb07d9a74a",
+   "bytes": 411948,
+   "sha256": "4a6bb1ef20d4266e5eb74a5e4a2e3b7a0fc5399a61e4320178f01e0f5def18d9",
    "faces": [
     {
      "family": "Cesium",
@@ -7181,8 +7181,8 @@
   {
    "file": "Cesium-Regular.ttf",
    "slug": "cesium",
-   "bytes": 401260,
-   "sha256": "2fdc25608a13d448b827297d73e0fec44168ba6bc53fd80284e811ccab5f1b6e",
+   "bytes": 400892,
+   "sha256": "7b03bac58e782785037e3cf844de4385881fcc59f0aa6257414b5cbd42c1a61c",
    "faces": [
     {
      "family": "Cesium",
@@ -7869,8 +7869,8 @@
   {
    "file": "Copper-Bold.ttf",
    "slug": "copper",
-   "bytes": 79652,
-   "sha256": "e30d740fa3f60de9e0449df1de835db9c7851ab4d2803dcc3c145ba1646e9ccf",
+   "bytes": 79384,
+   "sha256": "c4fe990e9ab70dd91e8f39fc33b9ae1c058e452fb311ea86ca5a1b6abdff0ff5",
    "faces": [
     {
      "family": "Copper",
@@ -7921,8 +7921,8 @@
   {
    "file": "Copper-BoldItalic.ttf",
    "slug": "copper",
-   "bytes": 79676,
-   "sha256": "83eca0a35cc8b312a4baafa9dc6598ce8467bea5ede9a02f47d450fed596925e",
+   "bytes": 79408,
+   "sha256": "512c0690eca8d6502e6951f3c9fc5ce190dea4ad053484b2b4882170fd8da2e7",
    "faces": [
     {
      "family": "Copper",
@@ -7973,8 +7973,8 @@
   {
    "file": "Copper-Italic.ttf",
    "slug": "copper",
-   "bytes": 78608,
-   "sha256": "bbbbacd40a82178e38dcfbdc769589c181a151fc9bf85c48a05add4d8b6b02e1",
+   "bytes": 78340,
+   "sha256": "9bcdad01675eaa2f144146d60554d2b33dc17bc31931d9342b8ada901e1836dd",
    "faces": [
     {
      "family": "Copper",
@@ -8025,8 +8025,8 @@
   {
    "file": "Copper-Light.ttf",
    "slug": "copper",
-   "bytes": 84288,
-   "sha256": "f21d9e417ff0b5c4498964256a74973d36f17d9d1a305a0c30659869a55e9924",
+   "bytes": 84020,
+   "sha256": "3639a304f58577e66e571f75471569f870d6f1f8296650c7864feba686da1b74",
    "faces": [
     {
      "family": "Copper",
@@ -8077,8 +8077,8 @@
   {
    "file": "Copper-LightItalic.ttf",
    "slug": "copper",
-   "bytes": 77012,
-   "sha256": "bc25083bb9862bcda972b69049c6e58b0664e205ea5af3868af19949f21cc929",
+   "bytes": 76744,
+   "sha256": "6509abffdf6aa651b7e8ff080a6718d920fbbafede1af7ee1bb85decce3db979",
    "faces": [
     {
      "family": "Copper",
@@ -8129,8 +8129,8 @@
   {
    "file": "Copper-Regular.ttf",
    "slug": "copper",
-   "bytes": 82464,
-   "sha256": "f220b900dbb7cbf3cbbd757b66cf63f2722cd1ba08eff72b73604bd4d71674e5",
+   "bytes": 82196,
+   "sha256": "afa5752d8bd7f32a5c7f2e66a84e61af6c4b72a7f33d8674501f86e03de1a9fb",
    "faces": [
     {
      "family": "Copper",
@@ -8733,8 +8733,8 @@
   {
    "file": "Germanium-Bold.ttf",
    "slug": "germanium",
-   "bytes": 279880,
-   "sha256": "4adb9ae5b24128c095aaba4842309157ac30fb31caac911a73d8934e389bda50",
+   "bytes": 279464,
+   "sha256": "7e014d1bb58950ddd710941a2a4610401ae2070cb5f06faf1a807904d4cb7919",
    "faces": [
     {
      "family": "Germanium",
@@ -8800,8 +8800,8 @@
   {
    "file": "Germanium-BoldItalic.ttf",
    "slug": "germanium",
-   "bytes": 297772,
-   "sha256": "9d9b1779290bfbbdab28dc4fa5961c235b57812b19176557fb57caf0b741e307",
+   "bytes": 297360,
+   "sha256": "4b5c5593f9ce483ef1c0d3452476f65d1fc21007d357d4bb6eca449b9c691041",
    "faces": [
     {
      "family": "Germanium",
@@ -8867,8 +8867,8 @@
   {
    "file": "Germanium-Italic.ttf",
    "slug": "germanium",
-   "bytes": 301204,
-   "sha256": "1da52ccf5d37835cf917e09ac15b24b20ea991b8ed130067dc29f34af3ea8266",
+   "bytes": 300788,
+   "sha256": "96eff9f2fadf83fcbdfa6f22d34f6966efd8518b4cbd660e6de9174af805e7fa",
    "faces": [
     {
      "family": "Germanium",
@@ -8934,8 +8934,8 @@
   {
    "file": "Germanium-Medium.ttf",
    "slug": "germanium",
-   "bytes": 282444,
-   "sha256": "9370fd40d6a30c0307de9c55ae666185d6e2b8b1d482d5becd50703936945154",
+   "bytes": 282032,
+   "sha256": "30c08a87565d47ab1fd63b9db9939e452cdf76155dbb20e3069ecad79b7b1b8c",
    "faces": [
     {
      "family": "Germanium",
@@ -9001,8 +9001,8 @@
   {
    "file": "Germanium-MediumItalic.ttf",
    "slug": "germanium",
-   "bytes": 296088,
-   "sha256": "09325957eb2dcb320a88d002074f19886d865cb714fa1fe476a15e4ca8e35a49",
+   "bytes": 295676,
+   "sha256": "78b5aa88b0f6838f4da0adff79ac99fc51718151229f62af30d01b40d00407f1",
    "faces": [
     {
      "family": "Germanium",
@@ -9068,8 +9068,8 @@
   {
    "file": "Germanium-Regular.ttf",
    "slug": "germanium",
-   "bytes": 282308,
-   "sha256": "4f2c0b6bf3180f2c6f3b54a45b343035e3604cf5dbfb7cc8c62d37b2660d0c9a",
+   "bytes": 281892,
+   "sha256": "ae47d327c3491701e636c1b7afdfd1e45c3caa10320a9c7623056a47bc1dcd8f",
    "faces": [
     {
      "family": "Germanium",
@@ -9135,8 +9135,8 @@
   {
    "file": "Germanium-SemiBold.ttf",
    "slug": "germanium",
-   "bytes": 282716,
-   "sha256": "552668300fc142e005c076257b128d24768b2c34ca09ea4825503702d4db9182",
+   "bytes": 282304,
+   "sha256": "09434fa21239e07e4418f31fe49d17b877ee1a78c843d7b928a37155ce0757c1",
    "faces": [
     {
      "family": "Germanium",
@@ -9202,8 +9202,8 @@
   {
    "file": "Germanium-SemiBoldItalic.ttf",
    "slug": "germanium",
-   "bytes": 298912,
-   "sha256": "eb9e8b1f9a597f3c645f1b581987faefc0a6785cf20d14371b1bddf075ba0f2f",
+   "bytes": 298500,
+   "sha256": "27d0001a34cad364d14a5717164309fba08e72f947ae6f2284e67b0732963d3d",
    "faces": [
     {
      "family": "Germanium",
@@ -9269,8 +9269,8 @@
   {
    "file": "Gold-Bold.ttf",
    "slug": "gold",
-   "bytes": 704188,
-   "sha256": "655d7c9c67140b9dc0d180b6a2aeb79725bf29f1cb2b6a6bb4d0b3a21895f038",
+   "bytes": 703792,
+   "sha256": "0c2bf8dd68e59db5902f93b0e69ac39ae7ad8734b47969d74c853d54f2e9e18a",
    "faces": [
     {
      "family": "Gold",
@@ -9374,8 +9374,8 @@
   {
    "file": "Gold-BoldItalic.ttf",
    "slug": "gold",
-   "bytes": 651328,
-   "sha256": "a01716eef1ab062b0496694bbd638f3e3b38df5dc9204147302398ddad57d449",
+   "bytes": 650936,
+   "sha256": "062da0da27a6ad23714729c624ea25f0231dd821439ac1fbe1ca0180da95c1e9",
    "faces": [
     {
      "family": "Gold",
@@ -9474,8 +9474,8 @@
   {
    "file": "Gold-ExtraBold.ttf",
    "slug": "gold",
-   "bytes": 713244,
-   "sha256": "bdcdc61b5afdfc0a7e23a1f8df170258ce760fa247020c60852fb9e63047e153",
+   "bytes": 712852,
+   "sha256": "995641ada6017f56643d7ec80152a17cac9fe266ff7e4b49eae0b472867dbc24",
    "faces": [
     {
      "family": "Gold",
@@ -9579,8 +9579,8 @@
   {
    "file": "Gold-ExtraBoldItalic.ttf",
    "slug": "gold",
-   "bytes": 649872,
-   "sha256": "79ddfdb0bfd9e85e52e412911f2519cc5dba0320768c6ff7a99fe356a4fae0da",
+   "bytes": 649476,
+   "sha256": "be66dd9e760b0ad7d1e6ea1ad3e8c444911646f9266174dde63cad706f1a6afa",
    "faces": [
     {
      "family": "Gold",
@@ -9679,8 +9679,8 @@
   {
    "file": "Gold-Italic.ttf",
    "slug": "gold",
-   "bytes": 645380,
-   "sha256": "77be965ab20b7a35a5a8db8af754fbe29ae2addc1641881876e21aeda988761c",
+   "bytes": 644984,
+   "sha256": "0c60ffc96ca77f2b28605f2c09a6f887f2cad8a3a1a13a7e1ecaf964c4054ea1",
    "faces": [
     {
      "family": "Gold",
@@ -9779,8 +9779,8 @@
   {
    "file": "Gold-Medium.ttf",
    "slug": "gold",
-   "bytes": 690088,
-   "sha256": "84dbd135ebf6f4b02210a397074d56218bb13be5a6544ae1ab0c1a84b0ef1e5a",
+   "bytes": 689692,
+   "sha256": "b085199a4d1c0ebbc6b3f79f0d1c22f1875a9244de6b9d3db43dcf3ec2335120",
    "faces": [
     {
      "family": "Gold",
@@ -9884,8 +9884,8 @@
   {
    "file": "Gold-MediumItalic.ttf",
    "slug": "gold",
-   "bytes": 655996,
-   "sha256": "744b5a7f1ccd240f71a0cfa5e2bb1b65ed33a72e3b113e2e14eb0a8d42b950e2",
+   "bytes": 655600,
+   "sha256": "c5ea8c4ff96aab58623a0da866d29053c29ac82330756b92d8a1f60b941d9b63",
    "faces": [
     {
      "family": "Gold",
@@ -9984,8 +9984,8 @@
   {
    "file": "Gold-Regular.ttf",
    "slug": "gold",
-   "bytes": 697704,
-   "sha256": "4de2f19718d0d07ab6590f2f73a9fae612733d7760c628bf586528f69e2a726a",
+   "bytes": 697308,
+   "sha256": "03dc85d924d2c9a360cfc9e1f233a342439ba6dd25601c07e102e02e54b8918e",
    "faces": [
     {
      "family": "Gold",
@@ -10089,8 +10089,8 @@
   {
    "file": "Gold-SemiBold.ttf",
    "slug": "gold",
-   "bytes": 702992,
-   "sha256": "f9f367aac5896339dc2ded40f4d3932e56f8702b87c01f47c971580466162d00",
+   "bytes": 702596,
+   "sha256": "c4f0aeee0836ea541cbd82a1b143f13bc2472e254076f6d4dd4f0a52af8e4065",
    "faces": [
     {
      "family": "Gold",
@@ -10194,8 +10194,8 @@
   {
    "file": "Gold-SemiBoldItalic.ttf",
    "slug": "gold",
-   "bytes": 646496,
-   "sha256": "11b7c503f90b7fbf8b3df1812054320b0a3869a4138e9c0f13f7b8b62d784008",
+   "bytes": 646100,
+   "sha256": "b0a154af8918e990d97f904a0cb40d0a6cb42f74fdc1d33821dd02feffbb0bc8",
    "faces": [
     {
      "family": "Gold",
@@ -21202,8 +21202,8 @@
   {
    "file": "Platinum-Bold.ttf",
    "slug": "platinum",
-   "bytes": 490908,
-   "sha256": "57ca71c142d16ce7ce4947f58fe1268ec25bb1804ffa8c3c8a76ce348b7dde94",
+   "bytes": 490520,
+   "sha256": "e74446fbcd2fb48f8625870158cdd9969bdc11bfb799945dfd38de9f1e22cc91",
    "faces": [
     {
      "family": "Platinum",
@@ -21277,8 +21277,8 @@
   {
    "file": "Platinum-BoldItalic.ttf",
    "slug": "platinum",
-   "bytes": 525064,
-   "sha256": "eefe8f5e03ce56c79664e7e668ba9a3fb572036203fc32f647f8b6038b3d678c",
+   "bytes": 524676,
+   "sha256": "376d0d241ca4303641c3d474c630a5149ce9322f76f921b44e03a051c8ddd87f",
    "faces": [
     {
      "family": "Platinum",
@@ -21352,8 +21352,8 @@
   {
    "file": "Platinum-Italic.ttf",
    "slug": "platinum",
-   "bytes": 495624,
-   "sha256": "1afd84c72c04a3409a3ad24db449ab1fd2877ba1538cf12297b4e1e0f53222a3",
+   "bytes": 495236,
+   "sha256": "a9666ae2d99cbd81c046224236d8a36d13e7601ad903567c56b6846dabf1eda3",
    "faces": [
     {
      "family": "Platinum",
@@ -21427,8 +21427,8 @@
   {
    "file": "Platinum-Regular.ttf",
    "slug": "platinum",
-   "bytes": 540884,
-   "sha256": "8cd82fdcd707e8192f97c1016fa1e48bd1ed594816c1fb22a14c28545c33b1e5",
+   "bytes": 540496,
+   "sha256": "f893cffdb7dd13a9338831d26672b7808b78520539ee0e4c2fece7b5f94b1771",
    "faces": [
     {
      "family": "Platinum",
@@ -22075,8 +22075,8 @@
   {
    "file": "SiliconBanner-Bold.ttf",
    "slug": "silicon",
-   "bytes": 444420,
-   "sha256": "4ea001b146b2b1a913127b226d8ccbb6895f4dc496c35ea2d7055411ead920ed",
+   "bytes": 443824,
+   "sha256": "1cbe732701849960ecd7b7969623a51da14b46ad3eb320e3115ddc7584582ca0",
    "faces": [
     {
      "family": "Silicon Banner",
@@ -22155,8 +22155,8 @@
   {
    "file": "SiliconBanner-BoldItalic.ttf",
    "slug": "silicon",
-   "bytes": 277604,
-   "sha256": "9f7426ee85979221b3ab6486ca6a5991fe473ebb4e3f5274bcf743f89a4aa6d6",
+   "bytes": 277004,
+   "sha256": "37f4a4c11db718be4300e4949724471f8ea1929cb32600fc288e84afb2c549f9",
    "faces": [
     {
      "family": "Silicon Banner",
@@ -22235,8 +22235,8 @@
   {
    "file": "SiliconBanner-Italic.ttf",
    "slug": "silicon",
-   "bytes": 269048,
-   "sha256": "fa65ec223b4e1ef04c56895e5ead62c66f5a81429b8991521dc2608ddfe13c34",
+   "bytes": 268452,
+   "sha256": "e2946c32d6d74c04d1f1b3cdd19591a1361c1e33e3426b34c1e0e6abe7901944",
    "faces": [
     {
      "family": "Silicon Banner",
@@ -22315,8 +22315,8 @@
   {
    "file": "SiliconBanner-Regular.ttf",
    "slug": "silicon",
-   "bytes": 418284,
-   "sha256": "86e89ecda7c0ffad2d35ae8b83ad6bf6730bc96edffa8d392150521c319b864f",
+   "bytes": 417688,
+   "sha256": "e13ab29ea1f44fc0ce12b554ce070d46298fab8a6d90a337bb06b86c236ea888",
    "faces": [
     {
      "family": "Silicon Banner",
@@ -22395,8 +22395,8 @@
   {
    "file": "SiliconBanner-Semibold.ttf",
    "slug": "silicon",
-   "bytes": 430320,
-   "sha256": "d2069e260d21b7821be105ccdb7cc872778b94f2c88e6b04c51aa34941ac44b9",
+   "bytes": 429724,
+   "sha256": "35f92f6601e459cdee8a455ec22f4d7f8453dec978bcd64dca8ee225bbdc1967",
    "faces": [
     {
      "family": "Silicon Banner",
@@ -22475,8 +22475,8 @@
   {
    "file": "SiliconBanner-SemiboldItalic.ttf",
    "slug": "silicon",
-   "bytes": 274564,
-   "sha256": "8d7324e77006c502f6b644e81d3958e9735dc63dab7fbab8d8e1b82d771e7281",
+   "bytes": 273968,
+   "sha256": "e88a3b59472278be10b4720659d7ccdcc00f67a92c7be1c3a35026ba1ec9b025",
    "faces": [
     {
      "family": "Silicon Banner",
@@ -22555,8 +22555,8 @@
   {
    "file": "SiliconDisplay-Bold.ttf",
    "slug": "silicon",
-   "bytes": 434120,
-   "sha256": "50eaa6df6095bbb989f5473b1f2ca4e8b52b647fff45e0d99d42efd40d562811",
+   "bytes": 433524,
+   "sha256": "4805a6cd6794e68c4da283a80a691463b73a2bb45cb743ec3aef689b682d4601",
    "faces": [
     {
      "family": "Silicon Display",
@@ -22635,8 +22635,8 @@
   {
    "file": "SiliconDisplay-BoldItalic.ttf",
    "slug": "silicon",
-   "bytes": 277112,
-   "sha256": "88ea1fdfb81d0e940cefcd1658ece90a3cf4b66e944a42f319d52342523293b9",
+   "bytes": 276512,
+   "sha256": "9ff36ea6391875121a7affca680e77a390d7a80244807ea8931026f59ba8ffb0",
    "faces": [
     {
      "family": "Silicon Display",
@@ -22715,8 +22715,8 @@
   {
    "file": "SiliconDisplay-Italic.ttf",
    "slug": "silicon",
-   "bytes": 267776,
-   "sha256": "b0939c70257f5a968ce4c76048abdaea293e8dc67239ef677e8b4a2dd63ec8d7",
+   "bytes": 267180,
+   "sha256": "41392563a24fd878c35dce1bf1fcb4d5f2097ea7a3cb0adc4d2da146d5d0ec05",
    "faces": [
     {
      "family": "Silicon Display",
@@ -22795,8 +22795,8 @@
   {
    "file": "SiliconDisplay-Regular.ttf",
    "slug": "silicon",
-   "bytes": 419776,
-   "sha256": "6b45aeb318507f68c753f648cfdad6dc629024bae9b455b837c6d0ea771defec",
+   "bytes": 419180,
+   "sha256": "15b30bc19986cef200566978a0c924cdd8fd23fd7e4a5a79a9ae8b47cb037112",
    "faces": [
     {
      "family": "Silicon Display",
@@ -22875,8 +22875,8 @@
   {
    "file": "SiliconDisplay-Semibold.ttf",
    "slug": "silicon",
-   "bytes": 433424,
-   "sha256": "5f835c49d4ac4e4648642e891d827f96d499bb9551f9160129d8019cb14f6e03",
+   "bytes": 432824,
+   "sha256": "3013393478bf8c960cf32c9231033c043c1fd3f6ba431b5df716cc6d76400f0f",
    "faces": [
     {
      "family": "Silicon Display",
@@ -22955,8 +22955,8 @@
   {
    "file": "SiliconDisplay-SemiboldItalic.ttf",
    "slug": "silicon",
-   "bytes": 274024,
-   "sha256": "b576df6ddf2417adf0544151f01e485d5aec93b4998674467e47863f3bbbe7a9",
+   "bytes": 273424,
+   "sha256": "f49fc017cf55edc6c0e93c8c17516d93ce5c3801734a5c289d83bd1b7229d87d",
    "faces": [
     {
      "family": "Silicon Display",
@@ -23035,8 +23035,8 @@
   {
    "file": "SiliconHeading-Bold.ttf",
    "slug": "silicon",
-   "bytes": 445736,
-   "sha256": "07b79262671e2e9823f120958909bb13ca253d0301f2500852348409eb58adcc",
+   "bytes": 445140,
+   "sha256": "28179fc859b51bb6faaea85bfb20eeeb1703a1fb837d6ba1b46e735927f3bd7f",
    "faces": [
     {
      "family": "Silicon Heading",
@@ -23115,8 +23115,8 @@
   {
    "file": "SiliconHeading-BoldItalic.ttf",
    "slug": "silicon",
-   "bytes": 278836,
-   "sha256": "8331ec76615de112380271441f2557944c70b9bd899ae8a470a9ea40a8214dc6",
+   "bytes": 278236,
+   "sha256": "92a58339a7c68a96a41de212847f187095709ae2768fea6e43d92496307e6add",
    "faces": [
     {
      "family": "Silicon Heading",
@@ -23195,8 +23195,8 @@
   {
    "file": "SiliconHeading-Italic.ttf",
    "slug": "silicon",
-   "bytes": 268716,
-   "sha256": "edf38311a3d619d5b2ab999cf5eae4a2638f17bd6e2a19c98759b04ae6f8fbc0",
+   "bytes": 268120,
+   "sha256": "1bf0a0e90c7c7a33af84bfd24f279ded92915e94c500017d8863b22536b265ca",
    "faces": [
     {
      "family": "Silicon Heading",
@@ -23275,8 +23275,8 @@
   {
    "file": "SiliconHeading-Regular.ttf",
    "slug": "silicon",
-   "bytes": 418828,
-   "sha256": "be008d5f99728c37147581c1251df0d9241a15c81992ed23a36b00268a0525da",
+   "bytes": 418232,
+   "sha256": "c4f0193392b95fadbcbc233df5593d7acc783fdb1864d08b3e9421ae3eb4f35c",
    "faces": [
     {
      "family": "Silicon Heading",
@@ -23355,8 +23355,8 @@
   {
    "file": "SiliconHeading-Semibold.ttf",
    "slug": "silicon",
-   "bytes": 432764,
-   "sha256": "f704cbb09fc341d491428a09ae7a0130517612829c84381e8119470acdff8756",
+   "bytes": 432164,
+   "sha256": "8fdb79ac8904cfc16e04a54fa7e6d10d36cf742a1a36b1d6c889b1f9dddec2d7",
    "faces": [
     {
      "family": "Silicon Heading",
@@ -23435,8 +23435,8 @@
   {
    "file": "SiliconHeading-SemiboldItalic.ttf",
    "slug": "silicon",
-   "bytes": 277404,
-   "sha256": "1dfbf08bcba095aec22372c756647f94f4cc49051c81f3e6873dcf1bd64d5c36",
+   "bytes": 276804,
+   "sha256": "bcfb33c57eec0f3e8bb8c2ec14e649e1bd78263d102e132bf48af40798807ef7",
    "faces": [
     {
      "family": "Silicon Heading",
@@ -23515,8 +23515,8 @@
   {
    "file": "SiliconSmall-Bold.ttf",
    "slug": "silicon",
-   "bytes": 452968,
-   "sha256": "c9236af243a176ad8dbf14e7e30327132df377ac951a1c8f96e3eb63a83cb078",
+   "bytes": 452372,
+   "sha256": "b1a543473cb672c6ce95c64b594e6a6a05d9e0f39aeb5b50a38fc3db592f81bc",
    "faces": [
     {
      "family": "Silicon Small",
@@ -23595,8 +23595,8 @@
   {
    "file": "SiliconSmall-BoldItalic.ttf",
    "slug": "silicon",
-   "bytes": 287604,
-   "sha256": "31980d6f6e2f549ba5d2f61c7aae768d2078dd114a38f4a1ed81970b5605d58d",
+   "bytes": 287004,
+   "sha256": "808036f06a9126071a6ef12dbe403d8a3353cbd8277ef139239b738de0bb1647",
    "faces": [
     {
      "family": "Silicon Small",
@@ -23675,8 +23675,8 @@
   {
    "file": "SiliconSmall-Italic.ttf",
    "slug": "silicon",
-   "bytes": 280688,
-   "sha256": "2761bc9b768fcc3d9530facfa10b39972f59037f7ceed4734a20b83577884e44",
+   "bytes": 280092,
+   "sha256": "62a752663081ba6c59feb6c2d25c8214770e710dc1e8f3147455007b577f71d9",
    "faces": [
     {
      "family": "Silicon Small",
@@ -23755,8 +23755,8 @@
   {
    "file": "SiliconSmall-Regular.ttf",
    "slug": "silicon",
-   "bytes": 429948,
-   "sha256": "6cbfc3c9172cc26fd0c2f47faa51d1999a3e4b4b7c43e9465e91961ef6d4f128",
+   "bytes": 429352,
+   "sha256": "a66263c893b63d078da0b4b13a1eb2079400d107f93afbf6d757963a47df2cbb",
    "faces": [
     {
      "family": "Silicon Small",
@@ -23835,8 +23835,8 @@
   {
    "file": "SiliconSmall-Semibold.ttf",
    "slug": "silicon",
-   "bytes": 437372,
-   "sha256": "885a5069eba9b89f1a7b618e54ef810493694893f91a975d8ec915a6b376d11b",
+   "bytes": 436772,
+   "sha256": "6c65330c61d51d465fd829251d5e1a7f35df5eb164ea3e01f5000784791f9277",
    "faces": [
     {
      "family": "Silicon Small",
@@ -23915,8 +23915,8 @@
   {
    "file": "SiliconSmall-SemiboldItalic.ttf",
    "slug": "silicon",
-   "bytes": 284740,
-   "sha256": "7f95db1c9eca34c16159874d1314967d5f84ba3462a19294c9e9ee498981dee1",
+   "bytes": 284140,
+   "sha256": "0b230e06be75822f2cb3b5b41c7af75921dd5fb0af57e6047e0601b3a673c909",
    "faces": [
     {
      "family": "Silicon Small",
@@ -23995,8 +23995,8 @@
   {
    "file": "SiliconSubheading-Bold.ttf",
    "slug": "silicon",
-   "bytes": 436820,
-   "sha256": "8b70597dcb0bbd3d2e06c865b0dedc66ebf5114415b6d66760949a20d3eb60b6",
+   "bytes": 436224,
+   "sha256": "997f233ad14e1d1b38403692aac1c232787656c252b5fd3bb82e8fb210337132",
    "faces": [
     {
      "family": "Silicon Subheading",
@@ -24075,8 +24075,8 @@
   {
    "file": "SiliconSubheading-BoldItalic.ttf",
    "slug": "silicon",
-   "bytes": 283732,
-   "sha256": "857bbf859006689aa2ff09832bbc45a5345e29bc3ab77e072ec460410a302e9c",
+   "bytes": 283132,
+   "sha256": "1f4d45cf40b39e277b76358b68eb175e1d890fbc7a5f61e702e89bfaddbe24be",
    "faces": [
     {
      "family": "Silicon Subheading",
@@ -24155,8 +24155,8 @@
   {
    "file": "SiliconSubheading-Italic.ttf",
    "slug": "silicon",
-   "bytes": 268988,
-   "sha256": "7df955ae4562b80159bbbd63fa8a63b057311fd244c57b1cd8ad7421d0fcecc4",
+   "bytes": 268392,
+   "sha256": "e6b1dbb387ed4510a04244b4a5d7e5caf2c3a7d665abd21f017dff7dbf917d84",
    "faces": [
     {
      "family": "Silicon Subheading",
@@ -24235,8 +24235,8 @@
   {
    "file": "SiliconSubheading-Regular.ttf",
    "slug": "silicon",
-   "bytes": 422980,
-   "sha256": "1c017d574ea767a3d85c456ba8fcc6cd030452aa50bf60076b7ffc2f36e12da5",
+   "bytes": 422384,
+   "sha256": "68d03cf5dd2905735b6dbe40ae480c443706a78e3331c473de7a75781c4afa95",
    "faces": [
     {
      "family": "Silicon Subheading",
@@ -24315,8 +24315,8 @@
   {
    "file": "SiliconSubheading-Semibold.ttf",
    "slug": "silicon",
-   "bytes": 446216,
-   "sha256": "c7156e31f9410346dcf9b167ae44cfc6f4d44e3c51705f496d8c9304d92ed411",
+   "bytes": 445620,
+   "sha256": "06dc1ecc79c195e2e5a8730a18630a11fd8a189d5ec88589029caf9a0836a3a1",
    "faces": [
     {
      "family": "Silicon Subheading",
@@ -24395,8 +24395,8 @@
   {
    "file": "SiliconSubheading-SemiboldItalic.ttf",
    "slug": "silicon",
-   "bytes": 282788,
-   "sha256": "1a8055d8fcdb7bf52cb70252b031600196afe9da21a8e3db056bc5f0e57da47d",
+   "bytes": 282192,
+   "sha256": "4d2cd78ec7b7db0ee92173d6b54f3551d80e30a7a546004ebe186f41a42e9d16",
    "faces": [
     {
      "family": "Silicon Subheading",
@@ -24475,8 +24475,8 @@
   {
    "file": "SiliconText-Bold.ttf",
    "slug": "silicon",
-   "bytes": 440984,
-   "sha256": "45a729870bc74af62739f68858ba622c15b9cde96d02076f8fb3dc619a0e94d6",
+   "bytes": 440388,
+   "sha256": "16e6fcddaf1cf8976234d7fb9f81dd4c7b861026a9ca16bf4fd0bc38be43ee94",
    "faces": [
     {
      "family": "Silicon Text",
@@ -24555,8 +24555,8 @@
   {
    "file": "SiliconText-BoldItalic.ttf",
    "slug": "silicon",
-   "bytes": 284340,
-   "sha256": "017125570a73b8fe653b85fa26d3c41a9abff810293740a61a3f3f208c936243",
+   "bytes": 283740,
+   "sha256": "d9a0f8a58b7d221f54cb6344d1de4c658b758f73419997dacc56eade3c06d057",
    "faces": [
     {
      "family": "Silicon Text",
@@ -24635,8 +24635,8 @@
   {
    "file": "SiliconText-Italic.ttf",
    "slug": "silicon",
-   "bytes": 277676,
-   "sha256": "60fc8db0ede39e4cd6af624ff4748e1ae88950ddd08ad41fc25df4d2295eef10",
+   "bytes": 277080,
+   "sha256": "55ed2ee4641fd6eacf81f827a460c5847449ba48c5c21440a9df49e92e151206",
    "faces": [
     {
      "family": "Silicon Text",
@@ -24715,8 +24715,8 @@
   {
    "file": "SiliconText-Regular.ttf",
    "slug": "silicon",
-   "bytes": 427540,
-   "sha256": "7da918c0cc94791f7b786fe5baf2ad231d8dfb2382ae8ece7ba94366bf396268",
+   "bytes": 426944,
+   "sha256": "629e37b49871aa4cb628f4b0e94fcc4f32f4baa9837cb30c250651d035f7512a",
    "faces": [
     {
      "family": "Silicon Text",
@@ -24795,8 +24795,8 @@
   {
    "file": "SiliconText-Semibold.ttf",
    "slug": "silicon",
-   "bytes": 435088,
-   "sha256": "bdf5122e61fa6b8690244a637f8d5a3f364bbeecceef8e1cc6d89d438c34118c",
+   "bytes": 434492,
+   "sha256": "6225a7ea4a38f594e630cec38ba112e02de408032f557e9e69aa6dbe4d01f7e6",
    "faces": [
     {
      "family": "Silicon Text",
@@ -24875,8 +24875,8 @@
   {
    "file": "SiliconText-SemiboldItalic.ttf",
    "slug": "silicon",
-   "bytes": 287060,
-   "sha256": "1cab274ae04989209671b120e4194399f9d910bb819b1b3fcc42b7804eaf37e7",
+   "bytes": 286464,
+   "sha256": "63eb51d7f0fd4340c07b481ffdbb46c8ab9db51fb202a9cff685e1ca90dd7b61",
    "faces": [
     {
      "family": "Silicon Text",

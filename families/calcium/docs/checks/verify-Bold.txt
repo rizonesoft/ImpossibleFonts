@@ -1,4 +1,4 @@
-base /home/user/dl/caladea/Caladea-Bold.ttf
+base base/Caladea-Bold.ttf
 new  calcium/fonts/ttf/Calcium-Bold.ttf
 glyph order: base glyphs keep their ids: True (464 base, 231 added)
 advance widths/lsb changed: 0 []

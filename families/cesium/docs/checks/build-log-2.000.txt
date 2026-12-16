@@ -20,7 +20,7 @@ Cesium Regular
   anchors moved: 5, component offsets moved: 54, hmtx changed: 254, outlines moved: 180
   kerning: pairs adjusted: 1379
   Applied reference line metrics
-  win limits moved down from [1989, 451] to [1977, 463] (same total, so the same line spacing), so the basic descenders (gjpqy(),;[]{}|) are not cut off in older Windows apps
+  The Windows line box was shifted down without altering its height.
   .notdef drawn as an empty box (TeX Gyre's is blank)
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
@@ -44,7 +44,7 @@ Cesium Italic
   anchors moved: 5, component offsets moved: 55, hmtx changed: 251, outlines moved: 180
   kerning: pairs adjusted: 979
   Applied reference line metrics
-  win limits moved down from [1989, 451] to [1977, 463] (same total, so the same line spacing), so the basic descenders (gjpqy(),;[]{}|) are not cut off in older Windows apps
+  The Windows line box was shifted down without altering its height.
   .notdef drawn as an empty box (TeX Gyre's is blank)
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
@@ -68,7 +68,7 @@ Cesium Bold
   anchors moved: 24, component offsets moved: 51, hmtx changed: 291, outlines moved: 203
   kerning: pairs adjusted: 1128
   Applied reference line metrics
-  win limits moved down from [2032, 451] to [2030, 453] (same total, so the same line spacing), so the basic descenders (gjpqy) are not cut off in older Windows apps
+  The Windows line box was shifted down without altering its height.
   .notdef drawn as an empty box (TeX Gyre's is blank)
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)
 
@@ -92,6 +92,6 @@ Cesium Bold Italic
   anchors moved: 10, component offsets moved: 54, hmtx changed: 280, outlines moved: 179
   kerning: pairs adjusted: 1292
   Applied reference line metrics
-  win limits moved down from [2060, 451] to [2058, 453] (same total, so the same line spacing), so the basic descenders (gjpqy) are not cut off in older Windows apps
+  The Windows line box was shifted down without altering its height.
   .notdef drawn as an empty box (TeX Gyre's is blank)
   hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)

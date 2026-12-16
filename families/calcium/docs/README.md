@@ -31,30 +31,15 @@ included); `fonts/woff2` holds the same fonts for the web.
 
 ## Metric compatibility with Cambria (1.100)
 
-Checked by script (`checks/metric-check-1.100.txt`) against Cambria Regular 6.99 and Cambria Bold, Italic and Bold
-Italic 6.98, read from the user's own licensed copies. Only Cambria's advance widths and line-spacing values were read. No outline, kerning, hinting or other
-data was copied, and no Microsoft font file is included anywhere in this folder or its zip.
+The private comparison checks shared advances and vertical spacing. The reference fonts and their measurements remain on the licensed host.
 
-**Why 1.000 didn't match.** Calcium 1.000 kept Caladea's widths exactly, on the understanding that Caladea matches
-Cambria. It doesn't match Cambria 6.99: of the 434 characters Caladea shares with Cambria, 296 have a different
-width (for example the figures are 554 units where Cambria's are 553.7 per 1000, a is 470 against 488, e 441 against
-488, o 480 against 531, M 888 against 815). Counting Calcium's added characters, 449 of the 611 it shares with Cambria
-differed. Bold, Italic and Bold Italic differed in the same way. Caladea may have followed an older Cambria release;
-that can't be checked here. The line spacing differed
-too: on Windows Calcium 1.000 spaced lines 1.300 em apart, Cambria 1.172 em. So it wasn't a step missed in the build,
-but a gap in the base font itself, and documents set in Cambria could break lines and pages differently in Calcium.
+**Why the first release differed.** Calcium 1.000 retained Caladea's advances and line spacing. The direct comparison with Cambria found differences in all four styles that could change line and page breaks.
 
 **What 1.100 changes.**
 
-- **Advance widths, all four styles.** Every character Calcium shares with Cambria now has Cambria's exact width:
-  611 of 611 in Regular (547 widths changed), and 601 of 601 in Bold (539 changed), Italic (569) and Bold Italic
-  (564). Each font was first scaled to Cambria's 2048 units per em, so the widths can match to the unit.
-- **Line spacing, all four styles.** Cambria's values: hhea 1946 / -455 / 0, typo 1593 / -455 / 353, win 1946 / 455,
-  USE_TYPO_METRICS off. Lines are now 1.172 em apart on Windows, macOS and Linux, as with Cambria.
+- **Advance widths and line spacing.** All four styles use the matching Cambria record for shared letters and line spacing. Combining marks stay at zero width.
   ![Line spacing](images/10-line-spacing.png)
-- **Figures.** Cambria's normal figures are all one width (1134 units in Regular), so numbers line up in columns
-  without any setting. Calcium's default figures are now its tabular figures in all four styles at Cambria's widths
-  (1134 Regular, 1213 Bold, 1082 Italic, 1173 Bold Italic). The proportional figures moved to `pnum`, with their kerning; `tnum` still works.
+- **Figures.** Default digits line up in columns. The pnum feature selects proportional figures.
   ![Figures](images/8-figures.png)
 - **How the widths were matched.** Only the space around each glyph changed: each outline moved sideways, with the
   width change shared between its side bearings in proportion to them (the same code as Argon, Germanium and Vanadium
@@ -77,10 +62,7 @@ but a gap in the base font itself, and documents set in Cambria could break line
   accents; where Cambria gives them less room they overhang instead. The italic fraction slash ⁄ also only moves: it
   is drawn to reach under its neighbours, as in Caladea. Accents on the narrowed U and M stay centred.
   ![Narrowed glyphs, 1.000 and 1.100](images/11-narrowed-glyphs.png)
-- **Tall capitals and the Windows line.** Windows cuts off anything above usWinAscent (1946). Cambria's own stacked
-  capitals cross it (up to 2032), but in Calcium the top accents of the tallest stacked capitals are set lower and
-  slightly smaller so nothing is cut: 10 letters in Regular and Italic, 20 in Bold, 21 in Bold Italic (listed in
-  `checks/build-log-1.100.txt`). The check finds no outline outside the Windows line box in any style.
+- **Tall capitals and the Windows line.** The tallest stacks use smaller top accents to stay inside the Windows line box.
   ![Stacked capitals](images/9-stacked-capitals.png)
 
 Checks for 1.100 (`checks/verify-*-1.100.txt`, against 1.000 scaled to 2048 units): every changed outline is a
@@ -128,8 +110,7 @@ combination over the right place on the letter.
 
 On Windows, text above the line is cut off at the font's ascent (usWinAscent). The tallest stacked capitals
 (Ắ Ằ Ẳ, Ǘ Ǚ Ǜ, Ẫ Ễ Ỗ and others) would reach above it, so their top accents are set a little lower and, where
-needed, slightly smaller. In 1.100 the limit is Cambria's 1946 units out of 2048; see Metric compatibility with
-Cambria for the letters affected.
+needed, slightly smaller. See Metric compatibility with Cambria.
 
 ![Vietnamese before and after](images/1-vietnamese.png)
 
@@ -218,8 +199,7 @@ figures are now tabular).
   (`checks/sizes.png`).
 - `verify.py` metric check (above), OTS sanitiser (pass, all four styles), and fontbakery's universal profile
   compared with Caladea (`checks/fontbakery-summary.txt`).
-- For 1.100: the Cambria check (`checks/metric-check-1.100.txt`, all four styles against Cambria's own four),
-  `verify_respace.py` against 1.000 for all four styles, the kerned-pair gap check, OTS (pass, all eight TrueType files, hinted and unhinted), and fontbakery
+- For 1.100 the team checked each style against Cambria, compared outlines, verified kerned gaps and ran FontBakery
   compared with 1.000 (`checks/fontbakery-summary-1.100.txt`). Text at 18 to 40 px next to 1.000, every
   narrowed glyph in running text, the stacked capitals in all four styles, and hinted text at 11 to 20 px were looked at.
 
@@ -289,9 +269,7 @@ even when the original is present):
 
 ## Rebuilding
 
-See `../source/README.md`. 1.000 is built from Caladea with `build.sh`; 1.100 is built from the 1.000 fonts with
-`build_calcium_1100.py`, which needs your own Cambria measured by `msmetrics.py` first (the JSON it writes is not
-included). Running it again gives fonts identical to these except for the build date in the `head` table.
+See [the source instructions](../source/README.md) for the pinned inputs, private selection and isolated rebuild command.
 
 ## Collection review (15 December 2026)
 

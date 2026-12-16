@@ -1,12 +1,13 @@
 """Build the type specimen page for Platinum (pl) or Gold (gd).
 Usage: python3 make_specimen.py pl|gd FONT_TTF OUT_DIR
 FONT_TTF is the family's Regular (pl) or upright variable font (gd); it gives the character list.
-Writes OUT_DIR/index.html. The web fonts go in OUT_DIR/f/ (copied separately)."""
+Writes OUT_DIR/index.html. Run tools/site.py build to publish the specimen with its web fonts."""
 import json, sys, html
 from fontTools.ttLib import TTFont
 
 fam, font_path, out = sys.argv[1], sys.argv[2], sys.argv[3]
 f = TTFont(font_path)
+version = f["name"].getDebugName(5).removeprefix("Version ")
 cmap = f.getBestCmap()
 cps = sorted(c for c in cmap if c > 0x20 and not (0x7f <= c < 0xa0) and c not in (0xad,))
 smcp_glyphs = set()
@@ -36,13 +37,13 @@ C = {
      ('Other characters Palatino Linotype has','', '‼ ‥ ‾ ‛Tis ₨ ₣ ĸ ŉ Ŧ ŧ', 'Each built from Pagella’s own parts.', ''),
      ('Small caps and figures, kept','smcp,onum', 'The Report of the UNESCO Board, 1984: 3,570 people', 'Pagella’s small caps, old-style and tabular figures, fractions and slashed zero keep working.', ''),
    ],
-   rough=['Pagella’s math operators are drawn 0.76 em wide; Palatino Linotype gives them half an em, so they were scaled down to about 75% to fit. Small superscript and subscript signs are a little small.',
+   rough=['The math operators were scaled down to fit narrower spaces.',
           'The fraction slash, integral and radical keep Pagella’s size and overhang their neighbours, as they do in Palatino Linotype.',
           'The Greek accents were placed by rule and have not been reviewed by a native reader. No Cyrillic or polytonic Greek: use Gold or Titanium as the fallback.',
           'A few tall stacked capitals (Ẩ Ể Ổ Ǻ) rise above Palatino Linotype’s win limit and can be clipped in older Windows apps, as in Palatino Linotype.',
           'Hinting is ttfautohint’s, not hand-tuned.'],
    cmpnote='Type anything and switch features on. The widths underneath differ on purpose: Platinum takes Palatino Linotype’s widths, Pagella keeps its own.',
-   compat='Widths were checked by script for every character and style against Palatino Linotype 5.03: all 663 shared characters match. Line spacing is Palatino Linotype’s (hhea and typo 1499 / −582 / 682, win 2150 / 613 at 2048 units), so lines are 1.349 em apart in every app.',
+   compat='The four styles match the advance widths and line spacing of Palatino Linotype for shared text.',
    featlist=['smcp','c2sc','onum','lnum','pnum','tnum','frac','zero','liga','dlig','salt'],
    sample='Hamburgefonstiv — “The quick brown fox” (1984) jumps over the lazy dog. 0123456789',
    big='Aa', bigsc='Rr', bigsmall='Small capitals 1984',
@@ -66,7 +67,7 @@ C = {
           'The italic still lacks some IPA and archaic Greek characters that EB Garamond never drew in italic.',
           'Static fonts are hinted with ttfautohint, not by hand. The variable fonts are unhinted, as EB Garamond ships them.'],
    cmpnote='Type anything and switch features on. Both lines use the same settings; the widths underneath show that Gold keeps EB Garamond’s widths exactly.',
-   compat='Checked by script against EB Garamond at weights 400 to 800, upright and italic: 0 widths and 0 outlines changed. Line spacing matches Garamond in applications that use typographic metrics.',
+   compat='Gold keeps EB Garamond’s advances across its weight range. Line spacing follows Garamond in modern applications. Older Windows applications use extra room for descenders.',
    featlist=['smcp','c2sc','pcap','onum','lnum','pnum','tnum','frac','sups','subs','ordn','swsh','dlig','hlig','liga'],
    sample='Hamburgefonstiv — The quick brown fox jumps over the lazy dog. 0123456789',
    big='Aa', bigsc='Qq', bigsmall='Small capitals 1984',
@@ -174,7 +175,7 @@ footer{{font-size:14px;color:var(--mute)}}
 </style></head><body>
 <header class="band"><div class="wrap hero">
 <div><h1>{N}</h1><p class="lede">{esc(C['lede'])}</p>
-<p class="lede" style="color:var(--mute);font-size:15px">Stand-in for {C['repl']} · base {B} · {C['lic']} · version 1.000</p></div>
+<p class="lede" style="color:var(--mute);font-size:15px">Stand-in for {C['repl']} · base {B} · {C['lic']} · version {version}</p></div>
 <p class="big" aria-label="{N} sample">{C['big']}<span class="sc">{C['bigsc']}</span><small>{C['bigsmall']}</small></p>
 </div></header>
 <nav class="scroll" aria-label="Sections"><a href="#compare">Compare</a><a href="#improved">What improved</a><a href="#styles">Styles</a><a href="#sizes">Sizes</a><a href="#glyphs">Characters</a><a href="#notes">Compatibility and rough edges</a></nav>
@@ -200,7 +201,7 @@ footer{{font-size:14px;color:var(--mute)}}
 <section class="band" id="notes"><div class="wrap"><h2>Compatibility and rough edges</h2>
 <p class="note" style="color:var(--ink)">{esc(C['compat'])}</p>
 <h3>Rough edges</h3><ul class="rough">{rough_html}</ul>
-<footer><p>Fonts, docs and build scripts are in the impossible-fonts/{C['folder']} folder, with the zip {N}-1.000.zip. {N} is based on {B}, licensed under the {C['lic']}. Modifications © 2026 Rizonetech / Impossible OS. The {B} fonts on this page are the unmodified originals, for comparison.</p></footer>
+<footer><p>Fonts, docs and build scripts are in the families/{C['folder']} folder. {N} is based on {B}, licensed under the {C['lic']}. Modifications © 2026 Rizonetech / Impossible OS. The {B} fonts on this page are the unmodified originals, for comparison.</p></footer>
 </div></section>
 <script>
 {{

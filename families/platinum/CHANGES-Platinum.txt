@@ -23,3 +23,5 @@ Changes made by Rizonetech / Impossible OS:
 - New names (Platinum), vendor RZNT, version 1.000, embedding permission set to installable; STAT table added.
 - Hinted with ttfautohint.
 The build scripts in source/ make every change above from the unmodified original; see source/build_platinum.py.
+
+1.001 corrects the embedded description and release identifiers without changing glyph drawings or spacing.

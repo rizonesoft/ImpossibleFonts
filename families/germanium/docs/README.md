@@ -1,11 +1,11 @@
-# Germanium 1.100
+# Germanium 1.101
 
 Germanium is the Impossible OS serif for reading on screen: articles, web pages, long emails and
 e-books. It stands in for **Georgia** on systems where Georgia is not installed: every character
 Germanium shares with Georgia takes exactly Georgia's width, and lines are spaced like Georgia's, so text
 laid out in Georgia keeps its line breaks and its page length.
 
-- Version: 1.100 (15 December 2026). See Version history at the end.
+- Version: 1.101 (16 December 2026). See Version history at the end.
 - Base: **Gelasio** 1.008 (variable, weight 400 to 700) by Eben Sorkin / Sorkin Type, from the official
   Google Fonts repository (github.com/google/fonts, `ofl/gelasio`). Gelasio is designed to be metric compatible with Georgia; checked against Georgia itself, it was off in
   a few places, which 1.100 fixes (see Metric compatibility).
@@ -60,8 +60,7 @@ ordinals, so those were kept as they are.
 
 ## Metric compatibility with Georgia
 
-Version 1.100 was checked against Georgia itself (Regular, Bold, Italic and Bold Italic), not only
-against Gelasio. Results are in `docs/checks/metric-check-1.100.txt`.
+The private comparison checks shared advances and vertical spacing. The reference fonts and their measurements remain on the licensed host.
 
 - **Advance widths.** All 445 characters Germanium shares with Georgia now have Georgia's exact width in
   each of the four styles. Gelasio differed in 14 characters in Regular, 18 in Bold, 23 in Italic and 27
@@ -72,10 +71,7 @@ against Gelasio. Results are in `docs/checks/metric-check-1.100.txt`.
   700; in between, widths move smoothly between the two, and the Medium and SemiBold statics follow them.
 - **Combining accents** (U+0300 and similar) stay zero-width. Georgia gives them a width, but every modern
   text engine zeroes the width of a mark, and a wide mark would break accent placement.
-- **Line spacing.** The hhea, typo and win values are now Georgia's (hhea 1878 / -449 / 0, typo
-  1549 / -444 / 198, win 1878 / 449, USE_TYPO_METRICS off), so lines are 2,327 units apart, as in Georgia.
-  Version 1.000 kept Gelasio's values (1900 / -700, win 2600 / 800), so its lines were about 12% taller
-  than Georgia's. The 1.000 notes wrongly said its line spacing matched Georgia.
+- **Line spacing.** The upright and italic variable fonts use their respective default measurements. Derived weights share the same line grid.
 - **How.** Only the space around each glyph changed. Each outline moved sideways, the width change shared
   between its side bearings in proportion to them, in both the Regular and Bold masters, with the
   variation data corrected so every weight in between is also a pure sideways move. Accented letters
@@ -131,10 +127,7 @@ smcp, subs, sups, tnum, zero, plus kerning and mark positioning from Gelasio.
 - **Georgia's widths on Gelasio's shapes.** The division slash ∕ is now as narrow as Georgia's (166 units
   in Regular) and overhangs its neighbours, as Georgia's does. The spacing cedilla ¸ and ogonek ˛ sit in
   Georgia's much wider spaces. ℅ is scaled down slightly.
-- **Clipping in older Windows apps.** Georgia's win limits (1878 / 449) are lower than Gelasio's. Some tall
-  accented capitals (É, Å, Â, up to about 180 units above) and low descenders (ç, Ģ) reach past them, so
-  GDI apps that clip to those limits can cut a pixel off at the edge. Browsers, DirectWrite, macOS and
-  Linux do not clip.
+- **Clipping in older Windows apps.** Accented capitals and low descenders can lose edge pixels in GDI applications.
 - No Greek or Cyrillic small caps, because there is no Greek or Cyrillic. Gelasio's micro sign µ has
   no small cap form on purpose (it is Greek mu).
 
@@ -179,24 +172,7 @@ Windows (only on a system without Georgia), registry key
 
 ## Building from source
 
-With Python 3, fontTools 4.69, ttfautohint-py and brotli installed, and Gelasio's two variable TTFs in a folder:
-
-```
-python3 source/build_germanium.py GELASIO_DIR OUT_DIR
-python3 source/verify_metrics.py "GELASIO_DIR/Gelasio[wght].ttf" "OUT_DIR/variable/Germanium[wght].ttf" wght=700
-```
-
-Version 1.100 is built from the 1.000 fonts. `source/msmetrics.py GEORGIA.TTF OUT.json` (run once per
-Georgia style, on your own licensed copy) reads only the advance widths and line-spacing values into
-JSON. Then:
-
-```
-python3 source/build_germanium_1100.py GERMANIUM_1000_FONTS_DIR GEORGIA_JSON_DIR OUT_DIR
-python3 source/verify_respace.py OLD_INSTANCE.ttf NEW_INSTANCE.ttf GEORGIA.json
-```
-
-`build_germanium_1100.py` uses `source/respace.py`; `verify_respace.py` also needs uharfbuzz. The JSON
-files and Georgia itself are not included.
+See [the source instructions](../source/README.md) for the pinned inputs, private selection and isolated rebuild command.
 
 ## Collection review (15 December 2026)
 
@@ -210,6 +186,8 @@ Changed when the ten families were checked against each other:
 The collection index is `README.md` in the parent `impossible-fonts` folder.
 
 ## Version history
+
+- 1.101 corrects the embedded description and release identifiers without changing glyph drawings or spacing.
 
 - **1.100 (15 December 2026):** spaced to Georgia's advance widths and line spacing, checked against
   Georgia itself (see Metric compatibility). The description record now says so.
