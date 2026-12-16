@@ -21,10 +21,9 @@ def sample(delta):
     for index, path in enumerate(sorted((ROOT / "families/argon-narrow/fonts/ttf").glob("*.ttf"))):
         r = m.read(path)
         change = delta + index
-        for field in ("hhea", "typo", "win", "underline", "strike"):
-            r[field][0] += change
-        for field in ("underline", "strike"):
-            r[field][1] += index + 1
+        for offset, field in enumerate(("hhea", "typo", "win", "underline", "strike")):
+            for pos in range(len(r[field])):
+                r[field][pos] += change + 3 * offset + pos
         for cp in (65, 160, 175, 183):
             r["widths"][str(cp)] += change
         r["avg"] += change
@@ -70,6 +69,22 @@ def checkout(root):
 
 
 class FontForgeTests(unittest.TestCase):
+    def test_mapping_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            checkout(root)
+            source = root / "families/bismuth/source"
+            mapping = source / "cp437.py"
+            mapping.write_text(mapping.read_text() + "\nCP437[1], CP437[2] = CP437[2], CP437[1]\n")
+            out = root / "regenerated"
+            subprocess.run([sys.executable, "-I", source / "build_bismuth.py", out,
+                            source / "inputs", "/usr/bin/bdftopcf"], check=True, capture_output=True)
+            copy_inputs(root / "families/bismuth/fonts", "otb", out / "fonts")
+            result = subprocess.run([sys.executable, "-I", source / "verify_bismuth.py", out],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn("CP437 source", result.stdout)
+
     def test_bismuth_readback(self):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp)
@@ -222,14 +237,23 @@ def directory():
             verify = root / "families/argon-narrow/source/tools/verify_argon_narrow.py"
             regular = staged(root, argon) / "ttf/ArgonNarrow-Regular.ttf"
 
-            def verify_style(status, label):
-                result = subprocess.run([sys.executable, "-I", verify, regular, "Regular"],
+            def verify_style(status, label, path=regular):
+                result = subprocess.run([sys.executable, "-I", verify, path, "Regular"],
                                         env={**os.environ, "IMPOSSIBLE_METRICS": selection.stem},
                                         capture_output=True, text=True)
                 self.assertEqual(result.returncode, status, result.stderr)
                 self.assertIn(label, result.stdout)
 
             verify_style(0, "width differences 0")
+            for kind in ("ttf", "woff2"):
+                path = staged(root, argon) / kind / ("ArgonNarrow-Regular." + kind)
+                with self.subTest(kind=kind), TTFont(path) as font:
+                    for table in font["cmap"].tables:
+                        if table.isUnicode():
+                            table.cmap.pop(65, None)
+                    changed = root / ("missing." + kind)
+                    font.save(changed)
+                    verify_style(1, "coverage", changed)
             with TTFont(regular) as font:
                 width, left = font["hmtx"]["A"]
                 font["hmtx"]["A"] = (width + 1, left)

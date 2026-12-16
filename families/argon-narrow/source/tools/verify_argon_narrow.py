@@ -1,5 +1,6 @@
 """Compare a built font with a selected private style. Usage: verify_argon_narrow.py FONT STYLE."""
 from pathlib import Path
+import hashlib
 import sys
 from fontTools.ttLib import TTFont
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools"))
@@ -25,7 +26,11 @@ chk = {"hhea": ([hh.ascent, hh.descent, hh.lineGap], r["hhea"]),
        "underline": ([p.underlinePosition, p.underlineThickness], r["underline"]),
        "strike": ([o.yStrikeoutPosition, o.yStrikeoutSize], r["strike"]),
        "italicAngle": (p.italicAngle, angle)}
-failed = bool(diff)
+# All four styles in v2.007 share this repertoire, including the open-only characters.
+coverage = hashlib.sha256(" ".join(map(str, sorted(cm))).encode("ascii")).hexdigest()
+complete = coverage == "c5cf414b9544d401288f39f0b50135e5439c7086ba8d351cdc76de58e1a2bd64"
+print("v2.007 coverage", "same" if complete else "DIFF")
+failed = bool(diff) or not complete
 for k, (a, b) in chk.items():
     same = (list(a) == list(b)) if isinstance(a, list) else (a == b)
     failed |= not same

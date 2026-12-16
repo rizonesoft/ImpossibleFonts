@@ -1,5 +1,6 @@
 """Read every Bismuth file back and compare its pixels with the glyphs the build made.
 Usage: python3 verify_bismuth.py <output folder>"""
+import hashlib
 import os, sys, struct, gzip, subprocess
 from pathlib import Path
 from io import BytesIO
@@ -80,6 +81,12 @@ def main(out):
         nonlocal bad
         if not cond: bad+=1
         lines.append(('PASS ' if cond else 'FAIL ')+msg)
+    # Digest of the ordered Unicode table in the v2.007 8x8 PSF, including aliases.
+    aliases = {0x00B5: "μ", 0x00DF: "β", 0x03A9: "Ω"}
+    expected = b"".join((chr(u) + aliases.get(u, "")).encode() + b"\xff" for u in CP437)
+    ok(hashlib.sha256(expected).hexdigest() ==
+       "7bea257b827a2f271e147bf4c2bf0a4d8cbfab6f4ae7363f83af73ac94259b12",
+       "CP437 source and aliases match v2.007")
     fons=fon_fonts(os.path.join(out,'fonts/fon/Bismuth.fon'))
     ok(len(fons)==len(SIZES),'FON holds %d raster fonts'%len(fons))
     fonmap={}
@@ -98,8 +105,6 @@ def main(out):
         for i,u in enumerate(CP437):
             P={(x,r) for r in range(H) for x in range(W) if int.from_bytes(d[hs+i*cs+r*nb:hs+i*cs+r*nb+nb],'big')>>(nb*8-1-x)&1}
             if P!=set(cp.get(u,())): good=False
-        aliases = {0x00B5: "μ", 0x00DF: "β", 0x03A9: "Ω"}
-        expected = b"".join((chr(u) + aliases.get(u, "")).encode() + b"\xff" for u in CP437)
         ok(good and d[hs+n*cs:] == expected, f"{tag} PSF2: header, 256 cells and Unicode table")
         folder = Path(out) / "fonts"
         props, gl = read_bdf(folder / "bdf" / f"Bismuth-{tag}.bdf")

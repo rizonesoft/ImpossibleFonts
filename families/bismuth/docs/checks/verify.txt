@@ -1,3 +1,4 @@
+PASS CP437 source and aliases match v2.007
 PASS FON holds 10 raster fonts
 PASS FON OEM character set
 PASS FON OEM character set
