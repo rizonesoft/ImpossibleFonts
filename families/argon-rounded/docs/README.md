@@ -60,9 +60,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
 Checked by script. Results are in `docs/checks/metric-check-1.000.txt`.
 
 - **Bold advances.** The exception among 241 shared characters is the Greek letter pi.
-- **The one exception, π (U+03C0).** Arial Rounded MT Bold gives π a width about a quarter narrower than
-  Argon's π. Squeezing Argon's π into it would have made it look cramped next to the other letters, so it
-  keeps Argon's width. A line with π in it runs slightly longer.
+- **The one exception, π (U+03C0).** Bold keeps Argon's advance for pi to leave enough room beside the neighbouring letters. Its advance differs from the reference.
 - **Line spacing.** All four weights take Arial Rounded MT Bold's hhea, typo and win values, with
   USE_TYPO_METRICS off as in that font, so every weight spaces lines alike.
 - **Regular, Medium and SemiBold** keep Argon's widths (which are Arial's at Regular), since Arial Rounded has

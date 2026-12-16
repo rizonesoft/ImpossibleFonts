@@ -303,14 +303,20 @@ def publication_paths():
         yield from (ROOT / "families").glob("*/source/" + pattern)
 
 
+def publication_digest(text):
+    # Bind units, denominators, direction and qualifiers to their numbers.
+    # Do not assume that two passages with identical numbers mean the same thing.
+    paragraphs = re.split(r"\n\s*\n", html.unescape(text))
+    statements = [" ".join(block.split()) for block in paragraphs if NUMBERS.search(block)]
+    return hashlib.sha256(w.measure.encode(statements)).hexdigest()
+
+
 def publication_inventory():
     result = {}
     for path in sorted(set(publication_paths())):
         # Read complete sources, including templates, JS data and metadata.
-        # Keep positions relative to other numbers, independent of line wrapping.
-        text = html.unescape(path.read_text(encoding="utf-8"))
-        numbers = [m.group().casefold() for m in NUMBERS.finditer(text)]
-        result[path.relative_to(ROOT).as_posix()] = hashlib.sha256(w.measure.encode(numbers)).hexdigest()
+        text = path.read_text(encoding="utf-8")
+        result[path.relative_to(ROOT).as_posix()] = publication_digest(text)
     return result
 
 
@@ -407,6 +413,21 @@ class Claims(unittest.TestCase):
         self.assertEqual(current.keys(), approved.keys())
         for path, digest in current.items():
             self.assertEqual(digest, approved[path], f"{path}: review changed numbers against docs/widths.md")
+
+    def test_publication_context(self):
+        read = Path.read_text
+        self.assertNotEqual(publication_digest("a quarter narrower"),
+                            publication_digest("a quarter of a percent narrower"))
+        for before, after in (("The one exception", "The one percentage point exception"),
+                              ("241 shared characters", "241 percent of shared characters"),
+                              ("240 of 241", "240 plus 241")):
+            def change(source, *args, **kwargs):
+                text = read(source, *args, **kwargs)
+                if source == ROOT / "families/argon-rounded/docs/README.md":
+                    return text.replace(before, after, 1)
+                return text
+            with self.subTest(before=before), patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
+                self.test_publication_inventory()
 
     def test_publication_changes_outside_known_phrases(self):
         read = Path.read_text
