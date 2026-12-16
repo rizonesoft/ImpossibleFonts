@@ -276,10 +276,32 @@ class Claims(unittest.TestCase):
                 changed = prose[:start] + "9" + prose[start:]
                 self.assertEqual(len(pattern.findall(changed)), expected - 1, phrase)
 
+    def check_difference_counts(self, text, differences):
+        """Check separate exception statements even when the summary is unchanged."""
+        import re
+        names = "zero one two three four five six seven eight nine ten eleven twelve".split()
+        number = r"\d[\d,]*|" + "|".join(names)
+        noun = r"(?:exceptions?|differences?)"
+        pattern = re.compile(rf"\b({number})\s+(?:(?:width|advance)\s+)?{noun}\b", re.I)
+        for paragraph in re.split(r"\n(?:\s*\n|(?=[|*-]))", text):
+            if not re.search(r"\b(?:widths?|advances?|spacing|shared characters?)\b", paragraph, re.I):
+                continue
+            for match in pattern.finditer(paragraph):
+                value = match[1].lower().rstrip(",")
+                count = names.index(value) if value in names else int(value.replace(",", ""))
+                self.assertIn(count, differences, match.group())
+
+    def test_difference_counts(self):
+        for phrase in ("two exceptions", "2 exceptions", "two advance differences", "2 width differences"):
+            with self.subTest(phrase=phrase), self.assertRaises(AssertionError):
+                self.check_difference_counts("Shared advances agree. There are " + phrase + ".", {1})
+        self.check_difference_counts("One exception in the widths.\n\nGPL with two exceptions.", {1})
+
     def check_guide(self, slug, guide, rows, summary):
         prose = " ".join(guide.split())
         self.check_occurrences(prose, summary)
         direct = {style: (int(eq), int(diff)) for style, kind, eq, diff, *_ in rows if kind == "direct"}
+        self.check_difference_counts(guide, {diff for _, diff in direct.values()})
         low, high = min(n for n, _ in direct.values()), max(n for n, _ in direct.values())
         total = max(n + d for n, d in direct.values())
         words = "zero one two three four five six seven eight nine".split()
@@ -314,7 +336,7 @@ class Claims(unittest.TestCase):
             self.check_occurrences(prose, f"{words[total-low]} differences among {total} shared characters")
         phrases = {
             "argon": [f"All {total:,} characters Argon shares"],
-            "argon-rounded": [f"exception among {total} shared characters"],
+            "argon-rounded": [f"exception among {total} shared characters", f"The {words[total-low]} exception,"] if slug == "argon-rounded" else [],
             "argon-narrow": [f"{total} in each style", f"All {total} shared characters match", f"{total-low} differences"],
             "barium": [f"All {total} characters that Barium"],
             "calcium": [f"{low} shared characters each"],
@@ -498,6 +520,16 @@ class Claims(unittest.TestCase):
                 return text.replace(original, wrong) if slug in path.parts else text
             with self.subTest(slug=slug), patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
                 Claims("test_specimen_counts").test_specimen_counts()
+
+    def test_written_exception_mutation(self):
+        read = Path.read_text
+        def change(path, *args, **kwargs):
+            text = read(path, *args, **kwargs)
+            if path == ROOT / "families/argon-rounded/docs/README.md":
+                return text.replace("The one exception", "The two exceptions")
+            return text
+        with patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
+            Claims("test_public_ledger").test_public_ledger()
 
     def test_guide_table_mutation(self):
         read = Path.read_text
