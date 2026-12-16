@@ -101,3 +101,49 @@ OVERALL: needs-attention
 4. Numeric tests derive the comparison counts from ledger rows, check the generators and both specimen destinations and exercise changed counts in each. Argon checks the introductory statement and the fact panel independently.
 
 The final licensed batch rebuilt all 35 families, reproduced the ledger byte for byte and reported `verified selection retired`. The retry reported `selection already absent, synced directory, no rebuild`. The 206 tests, site, pack, design lint and 443 references passed. Two existing open Fluent post table padding diagnostics remain.
+
+## Done-when check:
+
+- Candidate: fd3f8a315dd481a72db44aae7a6b14e3d3bd7b5d
+1. [PASS] Compare every shared character of every style -> tools/widths.py exited 0 with the exact ledger covering 145 direct, one borrowed and 67 unpaired styles. Separate desktop and web mutations failed, restoration passed.
+2. [PASS] Compare ascent, descent and line gap -> nine independent indicators per compared row, with open known answers for each field. Thallium differs in both Windows fields.
+3. [PASS] Write the counts -> docs/widths.md records the date and all 28 family versions. The standalone report matched byte for byte.
+4. [PASS] Correct each claim -> tests/test_widths.py verified the 11 direct matches, 17 partial results, 7 exclusions and public wording. Site and pack checks passed. Chromium verified both specimen copies and the index at both sizes.
+5. [PASS] Run the public checks -> all 35 builds and 35 individual comparisons passed. Matching mutations in the staged and published copies failed for Argon and Carbon.
+6. [PASS] Retire owned private measurements -> open fixture tests exercise selection, lock contention, interrupted operations, failed build and audit, removal failure, uncertain sync and retry while preserving unrelated files. The full licensed batch matched all 35 families and retired the verified selection. Retry confirmed absence without rebuilding.
+
+## Completion review: astra (`gpt-6.3-astra` via `codex`)
+
+- Writer: codex
+- Writer model: gpt-6
+- Run: 2026-12-16T16:27:55Z
+- Candidate: fd3f8a315dd481a72db44aae7a6b14e3d3bd7b5d
+- Effort: low
+- Lenses: plan-delivery, record
+- Lines: 24
+- Digest: 96ca2708c9ad8249
+
+## Part 1. Completeness
+
+1. **present** Direct desktop and web width comparisons, including variable defaults, aliases and symbol slots. `tools/widths.py:28-98`, `tests/test_widths.py:26-91`.
+2. **present** Nine independent line equality indicators and exact fractional advance comparisons. `tools/widths.py:47-57`, `tests/test_widths.py:45-54`.
+3. **present** Dated, versioned ledger. Independent recount confirmed 145 direct, one borrowed and 67 unpaired styles. `docs/widths.md`, `tests/test_widths.py:225-275`.
+4. **present** Catalogue classifications, corrected claims, specimen generators and both published copies. `tests/test_widths.py:225-359`, `docs/reviews/01-pack/D01-T02-s7.md:96-103`.
+5. **present** Public rebuild enforcement, including identical mutations in staged and published files. `tools/rebuild.py:640-649`, `tests/test_widths.py:180-221`.
+6. **present** Verified retirement, lock contention, interruption, storage failure and retry coverage. `tools/measure.py:559-632`, `tests/test_widths.py:122-178,363-399`.
+7. **present** Argon mutation checkpoint, unchanged controls and restoration evidence. `docs/rebuild.md:228`, commit `e4f6c30`.
+8. **present** Substitution preservation and generated pack identity. The comparison against `v2.008` changes registry comments alone. Release remains a post-stamp operation under the established workflow.
+9. **present** Licensed rebuild, audit and retirement evidence. `docs/reviews/01-pack/D01-T02-s7.md:103`. I reviewed the recorded results without rerunning the licensed operation.
+
+## Part 2. Excellence
+
+The comparison baseline is the previous `v2.008` pack and its existing measurement workflow. No additional shortfall was established under the scheduled plan-delivery and record lenses. Competitive performance and accessibility were outside this pass.
+
+## Gap list
+
+None.
+
+LENS plan-delivery: clean  
+LENS record: clean  
+HIGHEST: none  
+COMPLETION: complete

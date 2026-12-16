@@ -344,7 +344,9 @@ Silicon and Gold keep the widths of their base and match only the line height, w
 
 ## 7. Width claims proved against the originals
 
-> **Started:** 2026-12-16T15:20Z
+> **Started:** 2026-12-16T16:44Z
+
+**Corrected 2026-12-16:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-16T15:20Z; its review chain is kept as `docs/reviews/01-pack/D01-T02-s7-chain1.md`.
 
 The website and the README say that 20 families keep the exact widths of the font they replace. That was measured elsewhere and never here, and a change to a font could break it unseen.
 
@@ -369,6 +371,8 @@ The website and the README say that 20 families keep the exact widths of the fon
 5. Synchronize the private directory after unlink. Distinguish failure before removal from uncertain completion. Retrying a verified absent selection synchronizes the directory and reports absence without claiming a new build. Test interruption and storage errors on either side of unlink and preserve unrelated snapshots.
 6. Establish a good baseline, mutate a valid Argon advance by one unit in a disposable copy and require the affected style, changed equality count and maximum difference with unchanged control rows. Restore and recheck. Exercise every line field independently with open known answers.
 
+**Corrected 2026-12-16:** [The first candidate](https://github.com/rizonesoft/ImpossibleFonts/actions/runs/49846086723) passed completion review but the hosted recovery fixture adopted both Rhodium Web files without their public fingerprint. Its clean review cannot certify the repair. Extend the public check to prove that the old fingerprint fails on the matching open pair, then adopt the fingerprint of that pair in the disposable catalogue alone and repeat every existing recovery check. Require the full open remaining suite before the repaired candidate goes to review. Keep the verified licensed build, audit and retirement evidence from chain 1 for unchanged production inputs and code. If these change, remeasure and repeat their dependent verification.
+
 **Build order:**
 
 1. Write `tools/widths.py`. Done when: it prints one line per style.
@@ -378,9 +382,9 @@ The website and the README say that 20 families keep the exact widths of the fon
 - [x] Compare ascent, descent and line gap the same way. Done when: a family whose lines would move is named. Cheaper substitute: widths alone.
 - [x] Write the counts into `docs/widths.md` with the date and family versions. Done when: every family that claims a match has a row. Cheaper substitute: the old report.
 - [x] Correct each claim that is not true in `README.md`, `pack/families.json`, `site/index.html` and the family docs. Done when: a test compares the claim in `pack/families.json` with the row and both specimen copies are current. Cheaper substitute: rounding up.
-- [x] Run the public checks from `tools/rebuild.py` after a family is built. Done when: a changed width in a matched family fails the rebuild. Cheaper substitute: remembering to.
+- [ ] Run the public checks from `tools/rebuild.py` after a family is built. Done when: a changed width in a matched family fails the rebuild and the Rhodium Web recovery fixture rejects a stale digest and recovers with the verified pair and its own digest. Cheaper substitute: remembering to.
 - [x] Retire owned private measurements in `tools/measure.py` after the dependent checks per section 2. Done when: retirement under the same lock validates ownership, schema and digest, preserves unrelated files and recovers from deletion failure. Cheaper substitute: leaving the files behind.
-- [x] Commit: `fonts: the width claims are measured`
+- [ ] Commit: `fonts: the width claims are measured`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/widths.py` exits 0, and exits 1 when one advance width of Argon is changed by one unit.
 
