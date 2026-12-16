@@ -290,7 +290,11 @@ Silicon and Gold keep the widths of their base and match only the line height, w
 
 ## 6. Argon Narrow and the bitmap containers
 
-> **Started:** 2026-12-16T12:45Z
+> **Started:** 2026-12-16T13:12Z
+
+**Corrected 2026-12-16:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-16T12:45Z; its review chain is kept as `docs/reviews/01-pack/D01-T02-s6-chain1.md`.
+
+**Corrected 2026-12-16:** The first plan review required the explicit Python 3.13 and 3.14 caller matrix. Reopen review on the wider threat model and retain all nine obligations and the implementation at bcd6242 for review against v2.007.
 
 **Corrected 2026-12-15:** Bismuth moves here from §1 because its first complete rebuild requires the FontForge OTB step. Check `bdftopcf -version` and provision it from xfonts-utils if absent before building the PCF files.
 
@@ -328,7 +332,7 @@ Silicon and Gold keep the widths of their base and match only the line height, w
 - [x] Build the OTB files of Bismuth with it. Done when: all ten equal the committed ones. Cheaper substitute: leaving them out.
 - [x] Exercise both isolated recipes in Linux CI with verified public inputs. Done when: the Argon Narrow measurements affect the intended fields, Bismuth runs without a selection, all ten OTB strikes agree with the fresh cells and a corrupt tool is refused. Cheaper substitute: counting files.
 - [x] Repair replacement names and deterministic metadata at source. Done when: every table and container difference against v2.007 is accounted for in docs/rebuild.md, affected releases are versioned and regenerated, both specimen copies and the pack pass inspection, and failed adoption is recoverable. Cheaper substitute: accepting previous metadata.
-- [x] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal` with the complete 69 paths. Cheaper substitute: accepting a difference unread.
+- [x] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal` with all 69 paths under both relocated Python 3.13 and 3.14 callers using a Python 3.13 worker. Cheaper substitute: accepting a difference unread.
 - [x] Commit: `fonts: argon Narrow and the bitmap containers`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py argon-narrow bismuth` exits 0 with two equal results. Move one glyph separately in an Argon Narrow TTF and WOFF2 and one Bismuth OTB. Separately change a byte in each of BDF, PCF, PSF and FON. Run `command -p python3 -I tools/rebuild.py --compare-only <slug>` each time. Require exit 1 identifying the file and table or byte difference, unchanged staged files and exit 0 after restoration.
