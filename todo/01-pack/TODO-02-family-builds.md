@@ -130,7 +130,9 @@ Consumers select a snapshot by its explicit digest and verify its schema, invent
 
 ## 3. Sans families that match a replaced font
 
-> **Started:** 2026-12-16T02:51:46Z
+> **Started:** 2026-12-16T02:53Z
+
+**Corrected 2026-12-16:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-16T02:51:46Z; its review chain is kept as `docs/reviews/01-pack/D01-T02-s3-chain1.md`.
 
 Argon comes first, because Argon Rounded is built from it and Barium, Francium and Iridium borrow its symbols.
 
@@ -138,7 +140,7 @@ Argon comes first, because Argon Rounded is built from it and Barium, Francium a
 **Needs:** windows-host
 **Surface:** no
 
-**Threat model:** CPython 3.13 and 3.14 on WSL for builds and Linux CI for open tests. One trusted checkout and trusted pinned recipes, one writer using the rebuild lock. Reject malformed catalogue and dependency records, external links, hard links and special files in recipe paths. No hostile concurrent path swaps. Treat downloaded bases and private inputs as untrusted. Preserve pin verification, private snapshot restrictions and timeouts with full process group teardown.
+**Threat model:** CPython 3.13 and 3.14 callers on WSL, pinned 3.13 recipe interpreter, Linux CI on 3.13 for open tests. One trusted checkout and trusted pinned recipes, one writer using the rebuild lock. Reject malformed catalogue and dependency records, external links, hard links and special files in recipe paths. No hostile concurrent path swaps. Treat downloaded bases and private inputs as untrusted. Preserve pin verification, private snapshot restrictions and timeouts with full process group teardown.
 
 **Corrected 2026-12-16:** Four families import generated Argon faces according to pack/bases.json. Argon Rounded uses them as bases. Barium, Francium and Iridium use them as donors. The old claim that five other families here borrow Argon symbols confuses the three other independent copies of geometric symbol code with generated input dependencies. Validate the closure of after, topologically order the requested subset and rebuild every predecessor once. Reject unknown, cyclic, repeated, malformed and self dependencies by name before running commands. Test reverse order, a standalone dependent and shared predecessors. Pass verified current predecessor outputs directly to the consumers. Never fall back to cached donor copies. Prove propagation with an actual transferred outline in each family in isolation.
 
@@ -147,6 +149,12 @@ Argon comes first, because Argon Rounded is built from it and Barium, Francium a
 **Input contract:** Run tools/measure.py under the licensed Windows host before building, select the verified digest via IMPOSSIBLE_METRICS and have tools/rebuild.py supply the trusted tools path and family selector to staged consumers. Remove legacy per-face metric directory assumptions and hardcoded private measurements including Selenium UI. Reject stale donor records and preserve dependency pinning through the underlying open source. Check source scripts and documentation for /root as well as the three original prefixes. Use stable source creation dates, preserve the existing comparison rules and test graph handling without private data.
 
 **Name repairs:** Inspect every name and vendor ID including feature names and descriptions against the licence rules before adopting references. Remove prohibited names in source, including Argon and Vanadium descriptions, retain all required credits and test every format across all nine. Update versions, licences and catalogue as needed. Check advance, style, shaping, OTS, rendered specimens and both web copies against the release, isolating each approved difference. Regenerate the site and pack and release the new tree.
+
+**Corrected 2026-12-16:** The first plan called both Python versions builders. Exercise the same rebuild from both callers, checking that the recipe interpreter is 3.13. Address all eight findings from the first review. Build all nine in a relocated clean scratch area with the released tree and any prior intermediates inaccessible to recipes. Regenerate intermediates including Argon 1.000 from verified bases. Supply verified numeric inputs in memory. Retain references outside the recipe view, then compare. The private directory, reference fonts and selected snapshot identifiers must remain inaccessible to isolated recipes.
+
+**Refusal evidence:** In open fixtures use distinctive measurements and a snapshot identifier. Check successful and failing stdout, stderr, staged logs, generated documentation and specimen files for disclosure. Verify zero commands on unknown, cyclic, duplicate, malformed, self and missing required edges and stale donor records. A failed predecessor stops its dependents even with stale files available. Verify clean retry and no cached fallback. Mutate isolated generated copies only after success. For desktop, variable and WOFF2 separately require exit 1 from comparison with the family, path, glyf table and moved glyph named. Restore each scratch fixture and prove equality again.
+
+**Release after green stamp:** Run `tools/os_sync.py release` on the clean pushed stamp with the next available version. Verify remote annotated tag, peeled commit, system tree and successful OS notification. Exercise retry after a failed notification using an isolated remote and test lane. Never move an existing tag. Record the real release in the lane announcement.
 
 **Build order:**
 
@@ -159,6 +167,8 @@ Argon comes first, because Argon Rounded is built from it and Barium, Francium a
 - [ ] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for all 9. Cheaper substitute: a note in the README.
 - [ ] Write or correct `source/README.md` of each, with the bases, the command and the time it takes. Done when: someone who follows only that file gets the same fonts. Cheaper substitute: the script as its own explanation.
 - [ ] Build Argon before the families that take glyphs from it, through `after` in `pack/families.json`. Done when: a changed Argon symbol reaches Argon Rounded, Barium, Francium and Iridium. Cheaper substitute: building in alphabetical order.
+- [ ] Create `docs/rebuild.md` from v2.004 and the isolated comparison. Done when: every affected output, difference, reason and final comparison result is accounted for. Cheaper substitute: recording final hashes alone.
+- [ ] Exercise the privacy, graph, interpreter and mutation cases above through `tools/rebuild.py` and open fixtures in `tests/test_rebuild.py`. Done when: each named failure and successful retry has recorded evidence. Cheaper substitute: any exit 1.
 - [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: all nine are `equal` and `docs/rebuild.md` records each resolved difference and reason. Cheaper substitute: accepting a difference unread.
 - [ ] Commit: `fonts: sans families that match a replaced font`
 
