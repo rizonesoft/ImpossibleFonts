@@ -36,7 +36,7 @@ title: "TODO-02 -- Family Builds"
 | 2 | §2 | Private measurements of the replaced fonts | T01 §1 | [x] |
 | 3 | §3 | Sans families that match a replaced font | §1, §2 | [x] |
 | 4 | §4 | Serif and handwriting families that match a replaced font | §1, §2 | [x] |
-| 5 | §5 | Remaining families that match a replaced font | §1, §2 | [ ] |
+| 5 | §5 | Remaining families that match a replaced font | §1, §2 | [x] |
 | 6 | §6 | Argon Narrow and the bitmap containers | §2 | [ ] |
 | 7 | §7 | Width claims proved against the originals | §2 | [ ] |
 
@@ -284,6 +284,9 @@ Silicon and Gold keep the widths of their base and match only the line height, w
 - [x] Commit: `fonts: remaining families that match a replaced font`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py manganese-math sulfur-symbol nickel-mono lutetium-mono indium tungsten-dings rhodium-web` exits 0 with seven equal results and all 132 paths. Move one glyph separately in staged static TTF, variable TTF and WOFF2. For each run `command -p python3 -I tools/rebuild.py --compare-only <slug>` and require exit 1 with the family, path, glyf table and glyph, unchanged staged files and exit 0 after restoration.
+
+> **Verified:** 2026-12-16 | §5 | 7178181509c23a875bb6eb3f5b73658bdc29b083
+> **Review:** `docs/reviews/d01-t02-s5.json`
 
 ## 6. Argon Narrow and the bitmap containers
 
