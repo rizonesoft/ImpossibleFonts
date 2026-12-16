@@ -30,7 +30,7 @@ title: "TODO-03 -- Site and Releases"
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | One source for the specimens | -- | [ ] |
+| 1 | §1 | One source for the specimens | -- | [x] |
 | 2 | §2 | Website for every reader and screen | §1 | [ ] |
 | 3 | §3 | Downloads on the release page | T02 §7 | [ ] |
 | 4 | §4 | Guide for people who want to help | -- | [ ] |
@@ -66,9 +66,12 @@ A font that changes has to be copied into `site/` by hand today, in three places
 - [x] Build `site/<slug>/` from the family's specimen in `tools/site.py`, adding the link to the index. Done when: a second run changes nothing. Cheaper substitute: copying by hand.
 - [x] Take the fonts of `site/assets/fonts/` from `families/` in the same tool. Done when: a changed Argon is in the index page after one command. Cheaper substitute: a separate step.
 - [x] Refuse a stale `site/` with `tools/site.py check` in `.github/workflows/pack.yml`. Done when: a font changed only in `families/` turns the run red. Cheaper substitute: a note in `AGENTS.md`.
-- [ ] Commit: `site: built from the families`
+- [x] Commit: `site: built from the families`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/site.py check` exits 0, and exits 1 when one specimen font is replaced.
+
+> **Verified:** 2026-12-16 | §1 | 68f8fa43fd2bfc122a8601290f12001618efe1fa
+> **Review:** `docs/reviews/d01-t03-s1.json`
 
 ## 2. Website for every reader and screen
 
