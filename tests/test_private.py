@@ -113,6 +113,8 @@ class Inventory(unittest.TestCase):
                 path.touch()
             with patch.object(m, "ROOT", root):
                 self.assertEqual(len(m.inventory()), 28)
+                path = root / "families/argon/fonts/ttf/Argon-Regular.ttf"
+                self.assertTrue(path.is_file())
                 original = root / "fixture"
                 original.touch()
                 for kind in ("symlink", "fifo", "hardlink", "parent"):
@@ -332,6 +334,17 @@ class Private(unittest.TestCase):
         with patch.object(m, "directory", return_value=self.out), m.locked(self.out), patch.object(m, "collect") as collect:
             self.assertEqual(m.main(), 1)
             collect.assert_not_called()
+
+    def test_measurement_name_access(self):
+        from fontTools.ttLib.tables._n_a_m_e import table__n_a_m_e
+        looked_up = []
+        original = table__n_a_m_e.getDebugName
+        def observe(table, key):
+            looked_up.append(key)
+            return original(table, key)
+        with patch.object(table__n_a_m_e, "getDebugName", observe):
+            m.read(self.src, expected="Iodine Regular")
+        self.assertEqual(looked_up, [4])
 
     def test_access(self):
         from fontTools.ttLib.sfnt import SFNTReader

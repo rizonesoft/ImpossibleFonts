@@ -169,6 +169,23 @@ def regular_input(path, *, reference=None):
     return path
 
 
+class LayoutView:
+    """Expose the selected layout tables and only the full name to the skill reader."""
+
+    def __init__(self, font):
+        self._font = font
+        self._identity = {4: font["name"].getDebugName(4)}
+
+    def getBestCmap(self):
+        return self._font.getBestCmap()
+
+    def __getitem__(self, tag):
+        return self if tag == "name" else self._font[tag]
+
+    def getDebugName(self, name_id):
+        return self._identity.get(name_id)
+
+
 def read(path, face=0, slots=None, math_fields=(), location=None, expected=None):
     try:
         path = regular_input(path, reference=(face, location, expected))
@@ -195,7 +212,7 @@ def read(path, face=0, slots=None, math_fields=(), location=None, expected=None)
             # Each call owns a private module instance. Its only font handle
             # is the restricted, face-selected reader above.
             reader = module(SKILL)
-            reader.TTFont = lambda *args, **kwargs: font
+            reader.TTFont = lambda *args, **kwargs: LayoutView(font)
             values = reader.read(path)
             if expected and normal(values["name"] or "") != normal(expected):
                 raise ValueError("reference identity mismatch")
