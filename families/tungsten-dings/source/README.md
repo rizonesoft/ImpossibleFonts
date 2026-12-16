@@ -1,32 +1,19 @@
-# Building Tungsten Dings and Rhodium Web
+# Building Tungsten Dings
 
-Follow [the private measurement procedure](../../../docs/private-metrics.md) before building. Set `IMPOSSIBLE_METRICS` to the verified snapshot digest.
+The open inputs come from Noto Sans Symbols 2, Noto Sans Symbols, Noto Sans Math, Noto Sans and Noto Emoji. Use the three Tungsten records only. The [base catalogue](../../../pack/bases.json) records the URLs, versions and required SHA-256 digests.
 
-One build script makes all four symbol fonts (Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3 and Rhodium Web);
-the same source ships in both folders. Needs Python 3 with fontTools, skia-pathops, brotli and Pillow.
+Use WSL with bubblewrap, uv installed in ~/.local/bin and Python 3.13 available to uv. On the licensed Windows host follow [private measurements](../../../docs/private-metrics.md) from the repository root. Configure the private directory and run `uv run --no-project --with-requirements tools/requirements.txt python tools/measure.py`. Select its private digest with IMPOSSIBLE_METRICS. Remeasure if stale. Never publish the selection or the record.
 
-```
-python3 -I source/get_bases.py bases/                 # downloads the Noto bases from google/fonts, fixes weight 400
-python3 -I source/build_dings.py --bases bases/inst --data source/data --out build/
-python3 -I source/make_woff2.py build/woff2 build/*.ttf
-python3 -I source/make_docs.py build source/data .    # mapping tables, coverage, gaps, review sheets
-python3 -I source/make_samples.py build .             # sample images and text
-python3 -I source/gen_specimen.py build .             # specimen/index.html
-```
+Run `command -p python3 -I tools/rebuild.py tungsten-dings` from the repository root. The isolated build writes build/rebuild/tungsten-dings/fonts and compares every file with the published family. Expect `tungsten-dings: equal` and exit 0. A standalone run took about 10 seconds with local or cached inputs. See [rebuild checks](../../../docs/rebuild.md) for comparison and retry.
 
-The open drawing bounds now determine placement. The installed fonts remain at the prior release until the section 5 rebuild and visual review.
+The shared data directory records Unicode slot assignments and reviewed drawing overrides. Variable bases use weight 400 and default values on other axes. Each picture is scaled uniformly to 96 percent of the limiting dimension and centered within its advance and line box. The Windows symbol map carries both the private-use codes and the low-byte mirror.
 
-## Inputs (source/data)
+To regenerate documentation, review sheets, samples and the specimen for this family alone, run the following from the repository root after the build. Use the verified web fonts in specimen/f.
 
-- `wingdings.txt`, `wingdings2.txt`, `wingdings3.txt`, `webdings.txt`: slot to Unicode character, written as
-  `slot unicode|...` in hex. From Unicode's published Wingdings/Webdings mappings (Unicode 7.0; tables at
-  alanwood.net), with the hand corrections listed in docs/README.md.
-- The private snapshot supplies advances and line metrics. Open drawing bounds determine scale and placement.
-- `overrides.json`: per-slot choices made after review (prefer Noto Emoji for a slot, embolden a slot, or draw it
-  new).
+~~~sh
+for script in make_docs make_samples gen_specimen; do
+    uv run --no-project --with-requirements tools/requirements-build.txt python -I families/tungsten-dings/source/"$script.py" build/rebuild/tungsten-dings/build families tungsten-dings
+done
+~~~
 
-## How the build places a symbol
-
-For each slot it takes the Unicode character's drawing from the first base font that has it (Noto Sans Symbols 2,
-then Noto Sans Symbols, Noto Sans Math, Noto Sans, Noto Emoji). The builder scales the drawing uniformly inside the advance and line height and centers the result.
-The character map is Windows Symbol (3,0) only, U+F020 to U+F0FF plus the 0x20 to 0xFF mirror.
+The files wingdings.txt, wingdings2.txt, wingdings3.txt and webdings.txt use hexadecimal slot and Unicode pairs from the published Unicode 7.0 tables at alanwood.net, with the hand corrections in the family documentation. The overrides.json file selects alternate sources, heavier strokes or custom drawings.

@@ -1,23 +1,12 @@
 # Building Sulfur Symbol
 
-Follow [the private measurement procedure](../../../docs/private-metrics.md) before building. Set `IMPOSSIBLE_METRICS` to the verified snapshot digest.
+The open inputs come from STIX Two Math 2.12 from @expo-google-fonts/stix-two-math 0.4.0. Use the public Adobe slot widths, apply the selected Windows line spacing, build the symbol and Mac character maps, then hint with ttfautohint. The [base catalogue](../../../pack/bases.json) records the URLs, versions and required SHA-256 digests.
 
-Needs Python 3 with fontTools, skia-pathops, Pillow and ttfautohint-py (`python3 -m pip install fonttools skia-pathops pillow ttfautohint-py`).
+Use WSL with bubblewrap, uv installed in ~/.local/bin and Python 3.13 available to uv. On the licensed Windows host follow [private measurements](../../../docs/private-metrics.md) from the repository root. Configure the private directory and run `uv run --no-project --with-requirements tools/requirements.txt python tools/measure.py`. Select its private digest with IMPOSSIBLE_METRICS. Remeasure if stale. Never publish the selection or the record.
 
-1. Get STIX Two Math 2.12: `npm pack @expo-google-fonts/stix-two-math@0.4.0`, unpack it, and use
-   `package/400Regular/STIXTwoMath_400Regular.ttf` (SIL OFL 1.1).
-2. Build, hint, and write the WOFF2:
+Run `command -p python3 -I tools/rebuild.py sulfur-symbol` from the repository root. The isolated build writes build/rebuild/sulfur-symbol/fonts and compares every file with the published family. Expect `sulfur-symbol: equal` and exit 0. A standalone run took about 3 seconds with local or cached inputs. See [rebuild checks](../../../docs/rebuild.md) for comparison and retry.
 
-```
-python3 -I source/build_sulfur.py STIXTwoMath_400Regular.ttf source/symbol-slots.csv build/raw.ttf --log docs/checks/build-log.txt
-python3 -m ttfautohint --symbol --no-info --windows-compatibility build/raw.ttf build/hinted.ttf
-python3 -I source/finish.py build/hinted.ttf fonts/ttf/SulfurSymbol-Regular.ttf fonts/woff2/SulfurSymbol-Regular.woff2
-python3 -I source/make_docs.py sulfur fonts/ttf/SulfurSymbol-Regular.ttf source/symbol-slots.csv .   # mapping tables and samples
-python3 -I source/sheet.py fonts/ttf/SulfurSymbol-Regular.ttf build/review                         # review sheets
-python3 -I source/gen_specimen.py sulfur . specimen/f                                                                 # specimen/index.html
-```
-
-## Inputs
+To regenerate the page from families/sulfur-symbol, run `uv run --no-project --with-requirements ../../tools/requirements-build.txt python -I source/gen_specimen.py sulfur . ../tungsten-dings/specimen/f`. Refresh the specimen web fonts from fonts/woff2 before running tools/site.py build from the repository root.
 
 - `symbol-slots.csv`: Symbol's 189 slots, the Adobe glyph name, the Unicode character each stands for and the
   width in 1/1000 em. Slots, names and widths are from Adobe's Core 14 `Symbol.afm` (as shipped in the pdfkit npm

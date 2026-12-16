@@ -1,9 +1,9 @@
 """Write mapping tables, coverage, gaps and review sheets for the Tungsten Dings / Rhodium Web builds.
-Only our own fonts are rendered. Usage: python3 -I make_docs.py BUILD_DIR DATA_DIR OUT_ROOT"""
+Only our own fonts are rendered. Usage: python3 -I make_docs.py BUILD_DIR OUT_ROOT FAMILY"""
 import sys, os, json, csv, unicodedata
 from PIL import Image, ImageDraw, ImageFont
 
-build, data, root = sys.argv[1:4]
+build, root, family = sys.argv[1:]
 report = json.load(open(os.path.join(build, 'build-report.json')))
 FAM = {
     'wingdings':  ('Tungsten Dings',   'TungstenDings-Regular',  'Wingdings',   'tungsten-dings', 'tungsten-dings'),
@@ -23,6 +23,8 @@ LAB = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 11)
 LABB = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 20)
 
 for key, (fam, ps, orig, folder, slug) in FAM.items():
+    if folder != family:
+        continue
     rows = report[key]
     docs = os.path.join(root, folder, 'docs'); os.makedirs(docs, exist_ok=True)
     review = os.path.join(docs, 'checks', 'review'); os.makedirs(review, exist_ok=True)
@@ -33,12 +35,12 @@ for key, (fam, ps, orig, folder, slug) in FAM.items():
     filled = {int(r['slot'], 16): r for r in rows}
     # mapping CSV
     with open(os.path.join(docs, f'{slug}-mapping.csv'), 'w', newline='') as f:
-        w = csv.writer(f)
-        w.writerow(['slot', 'symbol_code_point', 'unicode', 'unicode_name', 'glyph', 'source_font', 'source_glyph', 'status', 'scale'])
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['slot', 'symbol_code_point', 'unicode', 'unicode_name', 'glyph', 'source_font', 'source_glyph', 'status'])
         for r in rows:
             s = int(r['slot'], 16); u = r['unicode']
             w.writerow([f'0x{s:02X}', f'U+F0{s:02X}', f'U+{u:04X}' if u else '', uname(u), r['glyph'],
-                        SRC.get(r['source'], r['source']), r['source_glyph'], r['status'], r['scale']])
+                        SRC.get(r['source'], r['source']), r['source_glyph'], r['status']])
     # readable mapping
     with open(os.path.join(docs, f'{slug}-mapping.md'), 'w') as f:
         f.write(f'# {fam}: slot map\n\nEach row is one {orig} slot. Type the character in the first column with {fam} selected '
@@ -57,7 +59,7 @@ for key, (fam, ps, orig, folder, slug) in FAM.items():
     # coverage + gaps
     missing = [s for s in origslots if s not in filled and s != 0x20]
     with open(os.path.join(docs, f'{slug}-coverage.txt'), 'w') as f:
-        f.write(f'{fam} 1.000 against {orig}\n')
+        f.write(f'{fam} 1.001 against {orig}\n')
         f.write(f'Slots that hold a glyph in {orig}: {len(origslots)} (including the space)\n')
         f.write(f'Filled in {fam}: {len(filled) + 1} (including the space)\n')
         f.write(f'Gaps: {len(missing)}\n')
@@ -65,17 +67,17 @@ for key, (fam, ps, orig, folder, slug) in FAM.items():
         c = Counter(SRC.get(r["source"], r["source"]) for r in rows)
         f.write('Drawn from: ' + ', '.join(f'{k} {v}' for k, v in c.most_common()) + '\n')
     with open(os.path.join(docs, f'{slug}-gaps.csv'), 'w', newline='') as f:
-        w = csv.writer(f); w.writerow(['slot', 'symbol_code_point', 'note'])
+        w = csv.writer(f, lineterminator='\n'); w.writerow(['slot', 'symbol_code_point', 'note'])
         for s in missing: w.writerow([f'0x{s:02X}', f'U+F0{s:02X}', 'not filled'])
     # review sheets: our glyphs only
-    fnt = ImageFont.truetype(os.path.join(build, ps + '.ttf'), 64, encoding='symb')
+    fnt = ImageFont.truetype(os.path.join(build, 'ttf', ps + '.ttf'), 64, encoding='symb')
     cols, cw, ch_ = 8, 150, 150
     per = 48
     for page in range((len(rows) + per - 1) // per):
         chunk = rows[page * per:(page + 1) * per]
         nrows = (len(chunk) + cols - 1) // cols
         im = Image.new('RGB', (cols * cw, 40 + nrows * ch_), 'white'); d = ImageDraw.Draw(im)
-        d.text((10, 8), f'{fam} 1.000, review sheet {page + 1}', font=LABB, fill='black')
+        d.text((10, 8), f'{fam} 1.001, review sheet {page + 1}', font=LABB, fill='black')
         for i, r in enumerate(chunk):
             s = int(r['slot'], 16); x = (i % cols) * cw; y = 40 + (i // cols) * ch_
             d.rectangle([x, y, x + cw - 1, y + ch_ - 1], outline='#ccc')

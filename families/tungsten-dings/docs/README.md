@@ -1,4 +1,4 @@
-# Tungsten Dings 1.000
+# Tungsten Dings 1.001
 
 Tungsten Dings is the Impossible OS stand-in for Microsoft's **Wingdings**, **Wingdings 2** and **Wingdings 3**.
 Those are symbol fonts: a document types an ordinary letter, such as J, and the font shows a picture in its place
@@ -13,7 +13,7 @@ puts a matching symbol in the same slot as each Wingdings font, so those documen
 
 WOFF2 copies are in `fonts/woff2/`.
 
-- Version: 1.000 (15 December 2026).
+- Version: 1.001 (16 December 2026).
 - Bases: **Noto Sans Symbols 2** 2.008 (most symbols), **Noto Sans Symbols** 2.003, **Noto Sans Math** 3.000,
   **Noto Sans** 2.015 and **Noto Emoji** 3.002 (the monochrome emoji font), from the google/fonts repository.
   Variable bases were fixed at weight 400 with overlaps removed. One symbol is a new drawing (below).
@@ -130,3 +130,7 @@ applies a substitute even when the original is installed, so add them only where
 ## Rebuilding
 
 See `../source/README.md`.
+
+## Release 1.001
+
+The embedded description identifies the open design without naming the replaced font. The shared generator centers every non-space drawing at 96 percent of the limiting cell dimension. All advances and slot assignments are unchanged. The public mapping CSVs give sources and status without scale values.

@@ -1,0 +1,391 @@
+"""Open layout checks for the math, symbol and monospaced recipes."""
+
+import csv
+import fcntl
+import hashlib
+import json
+import os
+import runpy
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import uharfbuzz as hb
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
+from rebuild_sans import ROOT, m, rb
+from rebuild_serif import check_web, copy_inputs
+
+SYMBOLS = {"tungsten-dings", "rhodium-web"}
+MONO = {"nickel-mono", "lutetium-mono"}
+FAMILIES = sorted(SYMBOLS | MONO | {"manganese-math", "sulfur-symbol"})
+
+
+def records_for(slug, delta):
+    family = next(f for f in json.loads((ROOT / "pack/families.json").read_text())["families"]
+                  if f["slug"] == slug)
+    records = {}
+    for i, (name, mapped) in enumerate(family["measured_from"].items()):
+        if not mapped:
+            continue
+        slots = m.slots_for(slug, name)
+        path = ROOT / "families" / slug / "fonts/ttf" / (name + ".ttf")
+        r = m.read(path, slots=slots, math_fields=m.MATH_FIELDS if slug == "manganese-math" else ())
+        shift = delta + i
+        r["hhea"][0] += shift
+        r["typo"][0] += 2 * shift
+        r["win"][0] += 3 * shift
+        if slug in MONO:
+            r["widths"] = {k: v + shift if v else 0 for k, v in r["widths"].items()}
+            r["avg"] += shift
+            r["italicAngle"] = -8 - delta % 7 if "Italic" in name else 0
+            for field in ("underline", "strike"):
+                r[field] = [r[field][0] + shift, (30 if delta == 11 else 65) + i + delta // 2]
+        elif slug in SYMBOLS:
+            r["widths"] = {k: v + shift + int(k) % 17 for k, v in r["widths"].items()}
+        else:
+            r["upm"] *= 2
+            for field in ("hhea", "typo", "win"):
+                r[field] = [2 * v for v in r[field]]
+            for key, value in r.get("math", {}).items():
+                r["math"][key] = value + shift if "Percent" in key else 2 * (value + shift)
+        records[name] = r
+    return records
+
+
+def check_symbol(font, slug, record):
+    table = font["cmap"].getcmap(3, 0).cmap
+    widths = {int(k): v for k, v in record["widths"].items()}
+    if slug == "sulfur-symbol":
+        rows = m.adobe_slots(ROOT / "families/sulfur-symbol/source/symbol-slots.csv")
+        widths = {slot: round(w * font["head"].unitsPerEm / 1000) for slot, _, _, w in rows}
+    assert {k - 0xF000 for k in table if k >= 0xF000} == set(widths)
+    glyphs = font.getGlyphSet()
+    asc, desc = record["hhea"][:2]
+    for slot, width in widths.items():
+        name = table[slot + 0xF000]
+        mirror = font["cmap"].getcmap(1, 0).cmap if slug == "sulfur-symbol" else table
+        assert mirror[slot] == name and font["hmtx"][name][0] == width, (slug, slot)
+        if slug in SYMBOLS:
+            pen = BoundsPen(glyphs)
+            glyphs[name].draw(pen)
+            if slot == 32:
+                assert pen.bounds is None
+                continue
+            x0, y0, x1, y1 = pen.bounds
+            assert 0 <= x0 < x1 <= width and desc <= y0 < y1 <= asc, (slug, slot)
+            assert abs(x1 + x0 - width) <= 3 and abs(y1 + y0 - asc - desc) <= 3, (slug, slot)
+            assert abs(max((x1 - x0) / width, (y1 - y0) / (asc - desc)) - .96) <= .01
+
+
+def check_mono(font, slug, name, records, *, instance=False):
+    r = records[slug.title().replace("-", "") + "-Regular"]
+    width = r["widths"]["32"]
+    for glyph, (advance, _) in font["hmtx"].metrics.items():
+        cells = len(glyph.split("_")) if glyph.endswith(".dlig") else 1
+        if advance:
+            assert advance == width * cells, (name, glyph)
+    cmap = font.getBestCmap()
+    assert font["hmtx"][cmap[0x301]][0] == r["widths"]["769"]
+    if slug == "nickel-mono":
+        # FontTools recalculates the mean advance when it creates a static instance.
+        expected = r["avg"]
+        if instance:
+            advances = [w for w, _ in font["hmtx"].metrics.values() if w]
+            expected = int(sum(advances) / len(advances) + 0.5)
+        assert font["OS/2"].xAvgCharWidth == expected
+        italic = records["NickelMono-Italic"]["italicAngle"]
+        assert font["post"].italicAngle == (italic if "Italic" in name else 0)
+        if "fvar" not in font:
+            weight = font["OS/2"].usWeightClass
+            for field, position, size in (("underline", font["post"].underlinePosition, font["post"].underlineThickness),
+                                          ("strike", font["OS/2"].yStrikeoutPosition, font["OS/2"].yStrikeoutSize)):
+                for index, actual in enumerate((position, size)):
+                    first = r[field][index]
+                    last = records["NickelMono-Bold"][field][index]
+                    # MVAR interpolates between the rounded masters. The minimum applies at each master.
+                    limit = 200 if weight < 400 else 900
+                    outer = round(first + (last - first) * (limit - 400) / 300)
+                    if index:
+                        first, outer = max(40, first), max(40, outer)
+                        assert actual >= 40, (name, field)
+                    expected = first + (outer - first) * (weight - 400) / (limit - 400)
+                    assert abs(actual - expected) <= 0.51, (name, field, index)
+        if "fvar" in font:
+            for weight in range(200, 901, 100):
+                check_mono(instantiateVariableFont(font, {"wght": weight}), slug, name, records, instance=True)
+
+
+def check_layout(font, slug, name, records, base):
+    record = records.get(name) if slug not in MONO else records[slug.title().replace("-", "") + "-Regular"]
+    scale = font["head"].unitsPerEm / record["upm"]
+    h, o = font["hhea"], font["OS/2"]
+    hh, typo, win = [[round(v * scale) for v in record[k]] for k in ("hhea", "typo", "win")]
+    if slug == "manganese-math":
+        with TTFont(base / "STIXTwoMath_400Regular.ttf") as stix:
+            win = [stix["OS/2"].usWinAscent, stix["OS/2"].usWinDescent]
+            for g, (width, _) in stix["hmtx"].metrics.items():
+                assert font["hmtx"][g][0] == width, (name, g)
+        for k, v in record["math"].items():
+            item = getattr(font["MATH"].table.MathConstants, k)
+            assert getattr(item, "Value", item) == (v if "Percent" in k else round(v * scale)), k
+    elif slug in MONO:
+        if slug == "nickel-mono":
+            typo = hh
+        check_mono(font, slug, name, records)
+    else:
+        hh = [win[0], -win[1], 0] if slug == "sulfur-symbol" else [hh[0], hh[1], 0]
+        typo = hh
+        check_symbol(font, slug, record)
+    assert [h.ascent, h.descent, h.lineGap] == hh, name
+    assert [o.sTypoAscender, o.sTypoDescender, o.sTypoLineGap] == typo, name
+    assert [o.usWinAscent, o.usWinDescent] == win, name
+
+
+def check_drawings(work, slug, report):
+    source = ROOT / "families/tungsten-dings/source"
+    recipe = runpy.run_path(str(source / "build_dings.py"))
+    bases = recipe["Bases"](work / "base", slug)
+    overrides = json.loads((source / "data/overrides.json").read_text())
+    for key, rows in report.items():
+        mapping = m.dings_map(source / "data" / (key + ".txt"), key)
+        path = work / "fonts/ttf" / (recipe["FAMILIES"][key]["ps"] + ".ttf")
+        with TTFont(path) as font:
+            cmap = font["cmap"].getcmap(3, 0).cmap
+            assert {int(row["slot"], 16) for row in rows} == {k for k in cmap if 32 < k < 256}
+            for row in rows:
+                slot = int(row["slot"], 16)
+                override = overrides.get(key, {}).get(row["slot"], {})
+                if override.get("draw"):
+                    drawing = recipe["draw_four_pane_window"]()
+                else:
+                    base, name, drawing = bases.record(mapping[slot], override.get("prefer"))
+                    assert (base, name) == (row["source"], row["source_glyph"])
+                    if "embolden" in override:
+                        drawing = recipe["embolden"](drawing, override["embolden"])
+                # Compare point order, curves and proportions independent of placement and scale.
+                pen = TTGlyphPen(None)
+                drawing.replay(pen)
+                expected = pen.glyph()
+                actual = font["glyf"][cmap[slot]]
+                assert actual.endPtsOfContours == expected.endPtsOfContours, (key, slot)
+                assert list(actual.flags) == list(expected.flags), (key, slot)
+                x, y = zip(*expected.coordinates)
+                u, v = zip(*actual.coordinates)
+                ratio = max(max(u) - min(u), max(v) - min(v)) / max(max(x) - min(x), max(y) - min(y))
+                for old, new in ((x, u), (y, v)):
+                    origin = min(new) - ratio * min(old)
+                    assert all(abs(a * ratio + origin - b) <= 3 * (1 + ratio)
+                               for a, b in zip(old, new)), (key, slot)
+
+
+def exercise(root, slug, delta):
+    print("starting", slug, delta, flush=True)
+    private = root / "fixtures"
+    private.mkdir(mode=0o700, exist_ok=True)
+    records = records_for(slug, delta)
+    data = {"private_metrics": 1, "families": {slug: records}}
+    path = m.publish(private, m.encode(data))
+    recipes, bases = rb.catalogue(ROOT)
+    with (
+        patch.object(m, "directory", return_value=private),
+        patch.object(m, "collect", return_value=data),
+        patch.dict(os.environ, IMPOSSIBLE_METRICS=path.stem),
+        patch.object(rb.runpy, "run_path", return_value={"selected": m.selected, "directory": m.directory}),
+    ):
+        try:
+            rb.rebuild(root, slug, recipes[slug], bases[slug])
+        except ValueError as error:
+            if not any(l.endswith(": hhea") for l in str(error).splitlines()):
+                raise
+        else:
+            raise AssertionError("no layout change")
+    work = root / "build/rebuild" / slug
+    paths = {p.relative_to(work) for p in rb.tree(work / "fonts")}
+    assert paths == {p.relative_to(ROOT / "families" / slug)
+                     for p in rb.tree(ROOT / "families" / slug / "fonts")}
+    for p in sorted(paths):
+        if p.suffix != ".ttf":
+            continue
+        stem = p.stem
+        if p.parent.name == "variable":
+            stem = "NickelMono-Variable" + ("Italic" if "Italic" in stem else "")
+        check_web(work / p, work / "fonts/woff2" / (stem + ".woff2"))
+        with TTFont(work / p) as font:
+            check_layout(font, slug, p.stem, records, work / "base")
+    if slug == "nickel-mono":
+        assert "params" not in json.loads((work / "build/stage2/stage2-report.json").read_text())
+    if slug in SYMBOLS:
+        report = json.loads((work / "build/build-report.json").read_text())
+        check_drawings(work, slug, report)
+        assert all("scale" not in row for rows in report.values() for row in rows)
+        with tempfile.TemporaryDirectory() as tmp:
+            for script in ("make_docs", "make_samples", "gen_specimen"):
+                subprocess.run([sys.executable, "-I", ROOT / "families/tungsten-dings/source" / (script + ".py"),
+                                work / "build", tmp, slug], check=True)
+            assert [p.name for p in Path(tmp).iterdir()] == [slug]
+            for path in (Path(tmp) / slug / "docs").glob("*-mapping.csv"):
+                with path.open() as stream:
+                    assert all(len(row) == 8 for row in csv.reader(stream))
+    print("verified", slug, delta, flush=True)
+
+
+
+
+def check_indium(work):
+    def shape(font, text, **features):
+        buffer = hb.Buffer()
+        buffer.add_str(text)
+        buffer.guess_segment_properties()
+        hb.shape(font, buffer, features)
+        return [(info.codepoint, pos.x_advance, pos.x_offset, pos.y_offset)
+                for info, pos in zip(buffer.glyph_infos, buffer.glyph_positions)]
+
+    reverse = {"cv05": "l", "cv08": "I", "ss01": "3469", "cv02": "4",
+               "cv03": "6", "cv04": "9", "cv09": "3"}
+    defaults = {"cv05": True, "cv08": True, "ss01": True}
+    for path in sorted(work.glob("fonts/*/*.ttf")):
+        base = work / "base" / path.name.replace("Indium", "Inter", 1)
+        old, new = [hb.Font(hb.Face(p.read_bytes())) for p in (base, path)]
+        locations = [{}]
+        if path.parent.name == "variable":
+            locations += [{"wght": w, "opsz": size} for w in range(100, 901, 100) for size in (14, 32)]
+        for location in locations:
+            old.set_variations(location)
+            new.set_variations(location)
+            for feature, text in reverse.items():
+                plain = shape(old, text)
+                alternate = shape(old, text, **{feature: True})
+                assert plain != alternate, (path.name, location, feature)
+                assert alternate == shape(new, text), (path.name, location, feature)
+                assert plain == shape(new, text, **{feature: True}), (path.name, location, feature)
+            for text, features in (("Il3469", {}), ("AVATAR", {}), ("AVATAR", {"kern": False}),
+                                   ("1/2 3/4 6/9", {"frac": True}), ("3469", {"tnum": True})):
+                assert shape(old, text, **defaults, **features) == shape(new, text, **features), (
+                    path.name, location, text, features)
+            assert shape(new, "3/4", frac=True) != shape(new, "3/4")
+            assert shape(new, "AVATAR", kern=True) != shape(new, "AVATAR", kern=False)
+
+
+class OpenRemaining(unittest.TestCase):
+    def test_launcher_recovery(self):
+        slug = "rhodium-web"
+        with tempfile.TemporaryDirectory() as tmp:
+            top = Path(tmp)
+            root = top / "copy"
+            priv = top / "selection"
+            priv.mkdir(mode=0o700)
+            for item in ("tools", "pack", "families/rhodium-web", "families/tungsten-dings/source"):
+                copy_inputs(ROOT, item, root)
+            if rb.child(ROOT, "build/bases").exists():
+                copy_inputs(ROOT, "build/bases", root)
+            # Replace only the licensed host input with an open record in this disposable checkout.
+            f = root / "tools/measure.py"
+            f.write_text(
+                f.read_text()
+                + """
+def collect():
+    return json.loads((ROOT / "sample.json").read_text())
+
+def directory():
+    return ROOT.parent / "selection"
+"""
+            )
+            source = root / "families/tungsten-dings/source"
+
+            read = root / "sample.json"
+            read.write_bytes(m.encode({"families": {slug: records_for(slug, 11)}}))
+            pick = m.publish(priv, read.read_bytes())
+            env = {**os.environ, "IMPOSSIBLE_METRICS": pick.stem}
+
+            def invoke(rc, label):
+                p = subprocess.run(
+                    ["/bin/sh", "-c", "command -p python3 -I tools/rebuild.py rhodium-web"],
+                    check=False,
+                    cwd=root,
+                    capture_output=True,
+                    text=True,
+                    env=env,
+                )
+                out = p.stdout + p.stderr
+                assert pick.stem not in out and str(priv) not in out
+                assert p.returncode == rc and label in out, (rc, label, p.returncode)
+
+            invoke(1, "rhodium-web: ttf/")
+            fonts = root / "families/rhodium-web/fonts"
+            staged = root / "build/rebuild/rhodium-web/fonts"
+            for p in staged.rglob("*"):
+                if p.is_file():
+                    shutil.copyfile(p, fonts / p.relative_to(staged))
+
+            def snapshot():
+                return {
+                    p: hashlib.sha256(p.read_bytes()).digest()
+                    for top in [fonts, source, priv, root / "pack"]
+                    for p in top.rglob("*")
+                    if p.is_file()
+                }
+
+            invoke(0, "rhodium-web: equal")
+            old = snapshot()
+            for stale in ("", "0" * 64):
+                env["IMPOSSIBLE_METRICS"] = stale
+                invoke(1, "IMPOSSIBLE_METRICS" if not stale else "stale")
+                env["IMPOSSIBLE_METRICS"] = pick.stem
+                assert old == snapshot()
+            with (root / "build/rebuild.lock").open("a") as handle:
+                fcntl.flock(handle, fcntl.LOCK_EX)
+                invoke(1, "another rebuild")
+            link = source / "unsafe"
+            link.symlink_to(read)
+            invoke(1, "unsafe entry")
+            link.unlink()
+            assert old == snapshot()
+            driver = root / "tools/sans.py"
+            original = driver.read_text()
+            for extra, reason in [
+                ("Path('source/data/webdings.txt').write_text('broken')", "generation"),
+                ("Path('source/data/webdings.txt').open('a').write(' ')", "generation"),
+                ("raise OSError(28, 'no space left')", "generation"),
+                ("import signal,os; os.kill(os.getpid(),signal.SIGTERM)", "generation"),
+            ]:
+                driver.write_text(original.replace('    phase("generation")', '    phase("generation")\n    ' + extra, 1))
+                invoke(1, reason)
+                assert old == snapshot()
+            driver.write_text(original)
+            tool = root / "tools/rebuild.py"
+            saved = tool.read_text()
+            tool.write_text(saved.replace("        shutil.copyfile(src, dest)", '        dest.write_bytes(b"partial")'))
+            invoke(1, "source transfer failed")
+            tool.write_text(saved)
+            assert old == snapshot()
+            invoke(0, "rhodium-web: equal")
+            assert old == snapshot()
+
+    def test_recipes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            copy_inputs(ROOT, "tools", root)
+            if rb.child(ROOT, "build/bases").exists():
+                copy_inputs(ROOT, "build/bases", root)
+            for slug in FAMILIES:
+                copy_inputs(ROOT, "families/" + slug, root)
+            copy_inputs(ROOT, "families/indium", root)
+            recipes, bases = rb.catalogue(ROOT)
+            with patch.dict(os.environ, IMPOSSIBLE_METRICS="unavailable"):
+                rb.rebuild(root, "indium", recipes["indium"], bases["indium"])
+            check_indium(root / "build/rebuild/indium")
+            for delta in (11, 42):
+                for slug in FAMILIES:
+                    with self.subTest(slug=slug, delta=delta):
+                        exercise(root, slug, delta)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -413,10 +413,9 @@ def slots_for(slug, name):
     if slug in {"tungsten-dings", "rhodium-web"}:
         stem = {"TungstenDings": "wingdings", "TungstenDings2": "wingdings2",
                 "TungstenDings3": "wingdings3", "RhodiumWeb": "webdings"}[name.split("-")[0]]
-        for family in ("tungsten-dings", "rhodium-web"):
-            folder = ROOT / "families" / family / "source/data"
-            mapping = dings_map(folder / (stem + ".txt"), stem)
-            overrides = json.loads(public_map(folder / "overrides.json", "overrides.json"))
+        folder = ROOT / "families/tungsten-dings/source/data"
+        mapping = dings_map(folder / (stem + ".txt"), stem)
+        overrides = json.loads(public_map(folder / "overrides.json", "overrides.json"))
         codes = list(mapping)
         for key, item in overrides.get(stem, {}).items():
             if not isinstance(item, dict):

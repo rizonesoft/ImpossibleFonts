@@ -1,4 +1,4 @@
-# Sulfur Symbol 1.000
+# Sulfur Symbol 1.001
 
 Sulfur Symbol is the Impossible OS stand-in for Microsoft's **Symbol** font. Symbol is a symbol font: a document
 types an ordinary letter, such as a, and the font shows a Greek letter or math sign in its place (in Symbol, a is α
@@ -12,7 +12,7 @@ at the same width, so those documents show the right characters and keep their l
 
 Symbol has one style, and so does Sulfur Symbol.
 
-- Version: 1.000 (15 December 2026).
+- Version: 1.001 (16 December 2026).
 - Base: **STIX Two Math 2.12** (build b168a) by The STIX Fonts Project Authors, from the npm package
   `@expo-google-fonts/stix-two-math` 0.4.0 (Google Fonts' build of the official release). It is a math font, so it
   draws every Greek letter, operator, arrow and bracket piece Symbol needs.
@@ -111,3 +111,7 @@ Windows applies a substitute even when the original font is installed, so use it
 ## Rebuilding
 
 See `../source/README.md`.
+
+## Release 1.001
+
+The embedded description identifies the open design without naming the replaced font. The drawings and spacing are unchanged.

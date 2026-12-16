@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Build Sulfur Symbol, the Impossible OS stand-in for the Symbol font.
 
-Usage:
-  python3 -I build_sulfur.py STIXTwoMath-Regular.ttf symbol-slots.csv OUT.ttf [--log LOG]
+Run from the repository root with command -p python3 -I tools/rebuild.py sulfur-symbol.
 
 * Outlines come only from STIX Two Math (SIL OFL 1.1).
 * The slot list and advance widths come from symbol-slots.csv, made from Adobe's public
@@ -38,9 +37,8 @@ assert src['head'].unitsPerEm == 1000
 # ---- line spacing -------------------------------------------------------
 from pathlib import Path
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-from measure import adobe_slots, selected
-references = selected("sulfur-symbol")
+from measure import adobe_slots
+references = METRICS
 reference = references["SulfurSymbol-Regular"]
 ASC, DESC = [round(v * UPM / reference["upm"]) for v in reference["win"]]
 log('Private line spacing applied')
@@ -284,11 +282,11 @@ fb.setupHorizontalHeader(ascent=ASC, descent=-DESC, lineGap=0)
 names = {
     'copyright': 'Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts). Modifications (c) 2026 Rizonetech / Impossible OS.',
     'familyName': 'Sulfur Symbol', 'styleName': 'Regular',
-    'uniqueFontIdentifier': '1.000;RZNT;SulfurSymbol-Regular',
-    'fullName': 'Sulfur Symbol Regular', 'version': 'Version 1.000', 'psName': 'SulfurSymbol-Regular',
+    'uniqueFontIdentifier': '1.001;RZNT;SulfurSymbol-Regular',
+    'fullName': 'Sulfur Symbol Regular', 'version': 'Version 1.001', 'psName': 'SulfurSymbol-Regular',
     'manufacturer': 'Rizonetech / Impossible OS (based on work by Tiro Typeworks Ltd)',
     'designer': 'Ross Mills, John Hudson & Paul Hanslow, Tiro Typeworks Ltd; with prior portions MicroPress Inc., and Coen Hoffman. Modifications: Rizonetech / Impossible OS.',
-    'description': 'Symbol font for Impossible OS, standing in for Symbol: Greek letters and mathematical signs in the same slots. Based on an OFL-licensed math font from the STIX Fonts Project.',
+    'description': 'Symbol font for Impossible OS with Greek letters and mathematical signs in the same slots. Based on an OFL-licensed math font from the STIX Fonts Project.',
     'vendorURL': 'https://rizonetech.com', 'designerURL': 'https://rizonetech.com',
     'licenseDescription': 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',
     'licenseInfoURL': 'https://openfontlicense.org',
@@ -321,7 +319,7 @@ t1.cmap = {i: '.notdef' for i in range(256)}
 for s in slots: t1.cmap[s['code']] = s['name']
 c.tables = [t1, t3]
 f['cmap'] = c
-f['head'].fontRevision = 1.0
+f['head'].fontRevision = 1.001
 f['head'].created = f['head'].modified = 3880180800  # 15 Dec 2026, fixed for reproducible builds
 gasp = newTable('gasp'); gasp.version = 1; gasp.gaspRange = {0xFFFF: 0x000F}; f['gasp'] = gasp
 f.save(a.out)

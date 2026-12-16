@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Generate specimen pages for Selenium UI and Indium. Usage: gen.py"""
-import json, unicodedata, html
+"""Generate the Indium specimen. Usage: gen.py REGULAR_TTF OUTPUT_DIRECTORY"""
+import json, unicodedata, html, sys
+from pathlib import Path
 from fontTools.ttLib import TTFont
 
 BLOCKS = [(0x20,0x7F,'Basic Latin'),(0xA0,0xFF,'Latin-1'),(0x100,0x17F,'Latin Extended-A'),
@@ -26,36 +27,6 @@ def chars(path):
     return [[g, groups[g]] for g in order if g in groups], sum(len(v) for v in groups.values())
 
 FAM = {
- 'selenium': dict(
-  title='Selenium UI specimen', name='Selenium UI', version='1.000',
-  search='Type specimen for Selenium UI, the Impossible OS system interface font, built from Selawik as a Segoe UI stand-in. Shows a sample dialog, a type tester, the fixes in this release next to the earlier build, weights, sizes, features and the full character set.',
-  role='The system font for Impossible OS menus, title bars, buttons and dialogs. It stands in for Segoe UI.',
-  base='Selawik', basenote='Selawik by Microsoft (Aaron Bell), SIL Open Font License 1.1. Selawik is a Reserved Font Name, so the name is not used.',
-  faces=[('New','fonts/SeleniumUI-Variable.woff2','300 700','normal'),('New','fonts/SeleniumUI-VariableItalic.woff2','300 700','italic'),
-         ('Old','fonts/old-0100.woff2','300 700','normal'),('Old','fonts/old-0100-Italic.woff2','300 700','italic'),
-         ('Base','fonts/base-400.woff2','400','normal'),('Base','fonts/base-700.woff2','700','normal')],
-  wmin=300, wmax=700,
-  weights=[(300,'Light'),(350,'Semilight'),(400,'Regular'),(600,'Semibold'),(700,'Bold')],
-  tester='Settings  ·  Wi‑Fi and Bluetooth  ·  Save changes?  Ąžuolas, Łódź, Ţară',
-  beforeLabel='0.100',
-  fixes=[
-   dict(t='Ą ą Ų ų no longer swallow the next letter', d='Selawik marked these four as combining marks, so they got no width and the next letter printed on top.', txt='Ąžuolas  ąžuolas  Ųgi  ųžė', b='Old', size=56),
-   dict(t='Quotes stay apart in Semilight and every in-between weight', d='Light drew the two marks of “ and ” in the opposite order, so blended weights slid them together.', txt='“Restart now?”', b='Old', size=64, w=350),
-   dict(t='Kerning can no longer make letters touch', d='Every kerned pair keeps a minimum gap in every weight. 0.100 had Qj, [j and f\\ colliding.', txt='Qj [j] {j} f\\ TT', b='Old', size=64),
-   dict(t='Italics have a single-storey a', d='The slanted styles now use a cursive a and æ. Icons such as arrows and check marks stay upright.', txt='Save as… data æ → ✓', b='Old', size=56, it=True),
-   dict(t='12 more characters, including the non-breaking hyphen', d='“Wi‑Fi” used to show an empty box. Also № ◦ ✔ ✘, figure dash and others.', txt='Wi‑Fi  № 5  ◦ ✔ ✘  ‒ ―', b='Old', size=56),
-   dict(t='ª and º keep a gap above their line in Bold', d='In 0.100 Bold the letter touched its underline.', txt='1ª 2º Nº', b='Old', size=72, w=700),
-  ],
-  textfixes=['Windows no longer clips the bottom of Ģ Ķ Ļ Ņ Ŗ Ș Ț J Ŋ: the font now uses one set of vertical metrics for every system (line height 1.32 em, close to Segoe UI).',
-             'The missing-character box is drawn, so a character the font lacks is visible instead of blank.',
-             'Font tables cleaned up: style grouping (STAT), italic flags and names in the variable fonts, old Mac names dropped.'],
-  feats=[('tnum','Tabular figures (on by default)','1111 / 8888 / 2026',True),('pnum','Proportional figures','1111 / 8888 / 2026',False),
-         ('sups','Superscripts','x2 m3 10th',False),('subs','Subscripts','H2O CO2',False),('frac','Fractions','1/2 3/4 7/16',False),
-         ('ordn','Ordinals','1a 2o No',False),('zero','Slashed zero','0 O 100',False),('case','Case punctuation','(HELLO) [A-B] @HOME',False)],
-  rough=['The italics are slanted uprights apart from a and æ.','Kerning is generated and collision-checked, not tuned pair by pair.',
-         'Latin only, and no capital ẞ. Use Indium for Greek, Cyrillic and Vietnamese.','Not metric-compatible with Segoe UI: text reflows slightly.'],
-  files='10 static fonts (Light, Semilight, Regular, Semibold, Bold, each with italic), 2 variable fonts (weight 300 to 700), 12 web fonts.',
-  hero='dialog', chars='/mnt/project-files/impossible-fonts/selenium-ui/fonts/ttf/SeleniumUI-Regular.ttf'),
  'indium': dict(
   title='Indium specimen', name='Indium', version='1.000',
   search='Type specimen for Indium, the Impossible OS content font built from Inter 4.1 with clearer I, l and digits by default. Compares Inter and Indium side by side, with a type tester, the improvements, weights from Thin to Black, sizes, OpenType features and the full character set.',
@@ -86,10 +57,10 @@ FAM = {
   rough=['Typed I is wider than Inter’s (it has serifs), so text set in Inter reflows slightly.','Greek capital Iota stays plain, as Inter draws it; Roman numerals and Ĳ keep the plain I.',
          'No outline was redrawn: these are Inter’s own shapes, chosen and fixed up.','Inherited from Inter: a few validator notes on underline thickness and rare case pairs.'],
   files='18 Indium and 18 Indium Display static fonts (Thin to Black, each with italic), 2 variable fonts (weight 100 to 900, optical size 14 to 32), 38 web fonts.',
-  hero='compare', chars='/mnt/project-files/impossible-fonts/indium/fonts/ttf/Indium-Regular.ttf'),
+  hero='compare', chars=sys.argv[1]),
 }
 
-TPL = open('/home/user/spec/template.html').read()
+TPL = Path(__file__).with_name('template.html').read_text()
 for key, c in FAM.items():
     groups, n = chars(c['chars'])
     c['glyphs'] = groups; c['nchars'] = n
@@ -98,5 +69,6 @@ for key, c in FAM.items():
     js = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     out = (TPL.replace('%%TITLE%%', html.escape(c['title'])).replace('%%SEARCH%%', html.escape(c['search']))
               .replace('%%FACES%%', faces).replace('%%DATA%%', js))
-    open(f'/home/user/spec/{key}/index.html', 'w').write(out)
+    Path(sys.argv[2]).mkdir(parents=True, exist_ok=True)
+    (Path(sys.argv[2]) / 'index.html').write_text(out)
     print(key, n, 'chars', len(out), 'bytes')

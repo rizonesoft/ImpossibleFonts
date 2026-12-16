@@ -1091,7 +1091,7 @@
    "name": "Lutetium Mono",
    "role": "document",
    "replaces": "Lucida Console",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "Bitstream-Vera",
    "protected": false
   },
@@ -1100,7 +1100,7 @@
    "name": "Manganese Math",
    "role": "math",
    "replaces": "Cambria Math",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1136,7 +1136,7 @@
    "name": "Nickel Mono",
    "role": "document",
    "replaces": "Consolas",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1154,7 +1154,7 @@
    "name": "Rhodium Web",
    "role": "symbols",
    "replaces": "Webdings",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1181,7 +1181,7 @@
    "name": "Sulfur Symbol",
    "role": "symbols",
    "replaces": "Symbol",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1226,7 +1226,7 @@
    "name": "Tungsten Dings",
    "role": "symbols",
    "replaces": "Wingdings, Wingdings 2, Wingdings 3",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -10295,7 +10295,7 @@
    "file": "Indium-Black.ttf",
    "slug": "indium",
    "bytes": 417756,
-   "sha256": "0c32f07428faca8d6c56151ec6f724630e075a2db7fd5255e065626cc123d7ef",
+   "sha256": "03238d014c3aa7bfbfb00d29af4cddb78ac14c3a051b331c31b4a578c985d032",
    "faces": [
     {
      "family": "Indium",
@@ -10399,7 +10399,7 @@
    "file": "Indium-BlackItalic.ttf",
    "slug": "indium",
    "bytes": 425832,
-   "sha256": "28286fdc76deec0c6d75c29bfbaa2a7dcd0eb9b6df8239c654359276b3039d78",
+   "sha256": "8ec2e1369281ba6247b69fc4a5a9345eae2f333176d6aa0b2126a29e11a38a77",
    "faces": [
     {
      "family": "Indium",
@@ -10503,7 +10503,7 @@
    "file": "Indium-Bold.ttf",
    "slug": "indium",
    "bytes": 418268,
-   "sha256": "db26ff07272c5a400974250b960f1ff03fb136bfbf055a5e53d6f8459abd638d",
+   "sha256": "1532aaf431ca8774258fddafddb54112664730180314ceae5536b0df5f56fcb2",
    "faces": [
     {
      "family": "Indium",
@@ -10607,7 +10607,7 @@
    "file": "Indium-BoldItalic.ttf",
    "slug": "indium",
    "bytes": 423148,
-   "sha256": "e164eaf95fcb97287b35e7b1018babdcc1cc3651cd3437632cc2d5450958cb06",
+   "sha256": "f5806eaf32970a2260bd06019192a9efa537dce50d902340e61889a7ce6fbe44",
    "faces": [
     {
      "family": "Indium",
@@ -10711,7 +10711,7 @@
    "file": "Indium-ExtraBold.ttf",
    "slug": "indium",
    "bytes": 419464,
-   "sha256": "ad3e2aa5e8dc818af469ad5cbf6f7c49c01fc46141fcd826ea4cea5d6d61b867",
+   "sha256": "6c79067d4968221b7547664dbae7b252e4fc23ab00998edba91aa5a12fa1524b",
    "faces": [
     {
      "family": "Indium",
@@ -10815,7 +10815,7 @@
    "file": "Indium-ExtraBoldItalic.ttf",
    "slug": "indium",
    "bytes": 426100,
-   "sha256": "436a0d17d48c22e6530db78e9543317e6af68466ae86bd447a87a9abe19efbac",
+   "sha256": "ea1cf10ac6eb0117f0396a3344d379a41692db159f5ef33e0d8943b79fccaf08",
    "faces": [
     {
      "family": "Indium",
@@ -10919,7 +10919,7 @@
    "file": "Indium-ExtraLight.ttf",
    "slug": "indium",
    "bytes": 412444,
-   "sha256": "db02d877b4740aa42ecc8e0dfed3b88fd1ea73d05d7892f334fc1f127e6dfbae",
+   "sha256": "068ddf50421d6207e6de8e4b0371191d3bc869ce039908635af09674b87fb099",
    "faces": [
     {
      "family": "Indium",
@@ -11023,7 +11023,7 @@
    "file": "Indium-ExtraLightItalic.ttf",
    "slug": "indium",
    "bytes": 418064,
-   "sha256": "8d3ad1bd2457568f2b4e08624dd102a0ce06b509969fdc1e11f3e583d7ccccf5",
+   "sha256": "f318b41e9ec56c18ad70044b3224e1f51d483ddb4ea9d0da085b87ca20559364",
    "faces": [
     {
      "family": "Indium",
@@ -11127,7 +11127,7 @@
    "file": "Indium-Italic.ttf",
    "slug": "indium",
    "bytes": 415248,
-   "sha256": "e5a42d41118720c5745ce9c53ffa5425c11cd7df72727e4d9fb21abbccb2ce20",
+   "sha256": "5967678f1bef7586f66a77a2c56d5715f32ae14283daf322622ffcd0e7c5a4c5",
    "faces": [
     {
      "family": "Indium",
@@ -11231,7 +11231,7 @@
    "file": "Indium-Light.ttf",
    "slug": "indium",
    "bytes": 410628,
-   "sha256": "b459cdfd8075377ee794ef0e11dd75ea3c9d42a35ea1b40d05b42e21d2845de3",
+   "sha256": "9dfeef8dff0d512abb5838561cccc30a8baacde71407696f578e033f64163295",
    "faces": [
     {
      "family": "Indium",
@@ -11335,7 +11335,7 @@
    "file": "Indium-LightItalic.ttf",
    "slug": "indium",
    "bytes": 417296,
-   "sha256": "c4aade4a4c760d2422269757acfb8e685d3bb74520223c10784c1d4d9650b409",
+   "sha256": "45b4d954fa2eb1c05d0783c4b7ef5905f1b529c3cfe344d724b046ec0739cd12",
    "faces": [
     {
      "family": "Indium",
@@ -11439,7 +11439,7 @@
    "file": "Indium-Medium.ttf",
    "slug": "indium",
    "bytes": 415124,
-   "sha256": "12de6b62eea8ac9bbe235623243b27783acc45579ff72d8632456ef427974064",
+   "sha256": "79a17c375f1d007894ab3bb92417be1bcdb74613a55acfd690b1e1f283f63293",
    "faces": [
     {
      "family": "Indium",
@@ -11543,7 +11543,7 @@
    "file": "Indium-MediumItalic.ttf",
    "slug": "indium",
    "bytes": 421292,
-   "sha256": "9328472435d0c708a94b0cd34854f11279c594478ea17e2cb9aeb9fb14760c51",
+   "sha256": "a29773fc70ed28b9c7f90dae0c3b760b405f22097553a7b48debb541e1072efc",
    "faces": [
     {
      "family": "Indium",
@@ -11647,7 +11647,7 @@
    "file": "Indium-Regular.ttf",
    "slug": "indium",
    "bytes": 409464,
-   "sha256": "bec1ca83c6ce68910b4f9106ce7c8f454dffb449f6a2c664e5f7d18f01c288df",
+   "sha256": "d019352eccba98517dd876697d2bcfe5864e01e8a0039008f608a6a4ebba7fd2",
    "faces": [
     {
      "family": "Indium",
@@ -11751,7 +11751,7 @@
    "file": "Indium-SemiBold.ttf",
    "slug": "indium",
    "bytes": 417428,
-   "sha256": "d422cfad2051d5388af5c71ed7dab3a9dcb0afa9f8c586e67f4d6828ed95c8d8",
+   "sha256": "5424ee42d1622111e78e03f5aa179ddd7a259ada88672d97246bc9f35ba0c342",
    "faces": [
     {
      "family": "Indium",
@@ -11855,7 +11855,7 @@
    "file": "Indium-SemiBoldItalic.ttf",
    "slug": "indium",
    "bytes": 421820,
-   "sha256": "8235f4ce06fe8f2ea6baf23deb8fc53d5087374d36e27c08aea1cacc76b7b917",
+   "sha256": "e4e8953acb01b846b4c65fddfcaae614506948747d4a5300d9cbcc1725b957d9",
    "faces": [
     {
      "family": "Indium",
@@ -11959,7 +11959,7 @@
    "file": "Indium-Thin.ttf",
    "slug": "indium",
    "bytes": 404508,
-   "sha256": "f5ade03acf434940e8ffd7ad0b600caa3d7953f12428dc18d446ce9f05dc2aff",
+   "sha256": "897ce23a601a8bcb7d3dc150ab2ca0b62b6f13ffc607086e25cafc8a17eb96c5",
    "faces": [
     {
      "family": "Indium",
@@ -12063,7 +12063,7 @@
    "file": "Indium-ThinItalic.ttf",
    "slug": "indium",
    "bytes": 411308,
-   "sha256": "5ea9dfba9b1377fd50d87aa77972797aaff1488b2e6ea89b2f7beffad3ae9644",
+   "sha256": "5d4591207c6a0ae0116ba0c2b2df2ffbe2ad3d95bc78bcc8aab487d95216a41f",
    "faces": [
     {
      "family": "Indium",
@@ -12167,7 +12167,7 @@
    "file": "IndiumDisplay-Black.ttf",
    "slug": "indium",
    "bytes": 415292,
-   "sha256": "a7c05f6ac58f86bb5187ecd8e90cf573d3e785c94eccbfde933642a0dc20290e",
+   "sha256": "fa2b727a7b57fe474d15f25c8e87e16b52fbc377e497e407dbea5d2dd9231850",
    "faces": [
     {
      "family": "Indium Display",
@@ -12271,7 +12271,7 @@
    "file": "IndiumDisplay-BlackItalic.ttf",
    "slug": "indium",
    "bytes": 422532,
-   "sha256": "0a6da393d5b3d09689ecf476cbd40af6bcba95202e48ff51c108fc8f207e64b8",
+   "sha256": "c26c7389a16c6ca6b84a08041707ebcd541561f1db11c8cf4b48beb7e685bcde",
    "faces": [
     {
      "family": "Indium Display",
@@ -12375,7 +12375,7 @@
    "file": "IndiumDisplay-Bold.ttf",
    "slug": "indium",
    "bytes": 416604,
-   "sha256": "3dcf389170030106dd17c2118a932ea422fcad21aca8a67415aeae04a65e886b",
+   "sha256": "0f6d3a90f7b6c125031e9ce06cf2c2a458dce774366f54c3a1f8845963bf9dde",
    "faces": [
     {
      "family": "Indium Display",
@@ -12479,7 +12479,7 @@
    "file": "IndiumDisplay-BoldItalic.ttf",
    "slug": "indium",
    "bytes": 421900,
-   "sha256": "7e491f10b77000dc915c53027f5208c2145e4bf303c0b72da58ca0e0b243cf7c",
+   "sha256": "e7eef4efe573d32cce906193188bb019e767aa1fc58cdf485a70d8e626aca64e",
    "faces": [
     {
      "family": "Indium Display",
@@ -12583,7 +12583,7 @@
    "file": "IndiumDisplay-ExtraBold.ttf",
    "slug": "indium",
    "bytes": 417392,
-   "sha256": "920676c57bed82ffbf735f74380e4ec933b5f5c0dc492d2a44512e5104c080a5",
+   "sha256": "368decda1081aece32eb46db109aac23291d651415cac26a8e5799dacdc56361",
    "faces": [
     {
      "family": "Indium Display",
@@ -12687,7 +12687,7 @@
    "file": "IndiumDisplay-ExtraBoldItalic.ttf",
    "slug": "indium",
    "bytes": 424556,
-   "sha256": "b83c3f1ebb2225a320ce8e888ac9ac19081e82e0873de031dd763da20424651c",
+   "sha256": "32bf4169adb5186a852416f4a070caecc82d5eee561e42ef6de3afe08e9caccb",
    "faces": [
     {
      "family": "Indium Display",
@@ -12791,7 +12791,7 @@
    "file": "IndiumDisplay-ExtraLight.ttf",
    "slug": "indium",
    "bytes": 404968,
-   "sha256": "18d2f8f41f72dc56928a5cb8989e3a5d468809d2525667c60915505c6bf53a34",
+   "sha256": "87e59c545ecc8c9d626955f1aaf96b9e5474e86c444cad83ea1e661173759de0",
    "faces": [
     {
      "family": "Indium Display",
@@ -12895,7 +12895,7 @@
    "file": "IndiumDisplay-ExtraLightItalic.ttf",
    "slug": "indium",
    "bytes": 411252,
-   "sha256": "bac46bf8b3182f5b2d5821512529b243b43ca5fb9d85a55926774b25a150549c",
+   "sha256": "4982a95a8e470eeb0ba82339fd88104642ef29f1349a923ff9f800c540cbb8ad",
    "faces": [
     {
      "family": "Indium Display",
@@ -12999,7 +12999,7 @@
    "file": "IndiumDisplay-Italic.ttf",
    "slug": "indium",
    "bytes": 412748,
-   "sha256": "b5d00843bea7a3d1e0a8961e89250cf4766828c5a7c41fcc6b490429b98ee3ed",
+   "sha256": "c074f1582bf4c2224042c5178d047746dc19db9e18e02de033c07125a4eedb62",
    "faces": [
     {
      "family": "Indium Display",
@@ -13103,7 +13103,7 @@
    "file": "IndiumDisplay-Light.ttf",
    "slug": "indium",
    "bytes": 410852,
-   "sha256": "beb84b0f67b3712be956eb78659976e69f7ee00a5ebf27bc8fc0b884aba9e69c",
+   "sha256": "d39f39acf16ce7f93f55dca5b8461a95acb3e7c7ab2f6c2bcf26238ab6a2ce4b",
    "faces": [
     {
      "family": "Indium Display",
@@ -13207,7 +13207,7 @@
    "file": "IndiumDisplay-LightItalic.ttf",
    "slug": "indium",
    "bytes": 416372,
-   "sha256": "d961cf24a208c7504b206c920df601f26ef182c1219b1f4692dc5c51ff677cdd",
+   "sha256": "bd8dc57eb98e6e79950f1f0adb22a2f8022f2ff431d53ecacc94cfa8ac5a7852",
    "faces": [
     {
      "family": "Indium Display",
@@ -13311,7 +13311,7 @@
    "file": "IndiumDisplay-Medium.ttf",
    "slug": "indium",
    "bytes": 414396,
-   "sha256": "d38bb96cda60de3aa7d345ffbfaa715f70cf6e7ac2513ca0217774e5c2b0ce8a",
+   "sha256": "0e88e6c96c2ac52d1a027b3fc13a454a7f5bb4e6824814ed9331cd6244769d9f",
    "faces": [
     {
      "family": "Indium Display",
@@ -13415,7 +13415,7 @@
    "file": "IndiumDisplay-MediumItalic.ttf",
    "slug": "indium",
    "bytes": 420048,
-   "sha256": "d5aff9469483bdc12c55547e18b35b8db6ece3c0c2ad4ba85b9b84c60d2836aa",
+   "sha256": "532b50caae97156f2bc71bddc270fc171005c90adebe8adf15c91f9d3e4ee410",
    "faces": [
     {
      "family": "Indium Display",
@@ -13519,7 +13519,7 @@
    "file": "IndiumDisplay-Regular.ttf",
    "slug": "indium",
    "bytes": 406752,
-   "sha256": "3b30f926a2696002219989d3961479d20beed86fcc9118b7fc54209d77bbf8dc",
+   "sha256": "dfc38073c31d31185056b557ea96ea81bc6bb658609c3234eb2946423b156185",
    "faces": [
     {
      "family": "Indium Display",
@@ -13623,7 +13623,7 @@
    "file": "IndiumDisplay-SemiBold.ttf",
    "slug": "indium",
    "bytes": 416220,
-   "sha256": "e534252d6a6d969af40aa408edba0ced4247ba5e457f30008d03461a118403bd",
+   "sha256": "dfd8d217c5d76bcec203ad9baf8b97562c743f4c740e05856378bb157d0fec91",
    "faces": [
     {
      "family": "Indium Display",
@@ -13727,7 +13727,7 @@
    "file": "IndiumDisplay-SemiBoldItalic.ttf",
    "slug": "indium",
    "bytes": 422312,
-   "sha256": "70a8c08890b4ef8b00001eb28ed779b10b16713ab5e13411cfb45dcbbe38da4d",
+   "sha256": "9e23e1900b23b9a23de508cf7a26788a9561f3b41bdc240a076d634dee141a9d",
    "faces": [
     {
      "family": "Indium Display",
@@ -13831,7 +13831,7 @@
    "file": "IndiumDisplay-Thin.ttf",
    "slug": "indium",
    "bytes": 400692,
-   "sha256": "77a2bfa0f87fdfc391cdc443839d54ab7ac9383a4addd963be59fab9e591ae8d",
+   "sha256": "79aa4a3ac02ee1cc9c65d4b3172928cc30c0fe7101cc3bd474d194ce5a7be96b",
    "faces": [
     {
      "family": "Indium Display",
@@ -13935,7 +13935,7 @@
    "file": "IndiumDisplay-ThinItalic.ttf",
    "slug": "indium",
    "bytes": 406448,
-   "sha256": "a28e40fc8e38c9e0de1753a2bee05e8da5c980e7654f6bfd71729536a68fa3a9",
+   "sha256": "ca9e9eae4470e0366341f91dbf3fdfc98eb6b8b7fe9c74fdd31c90beee72544b",
    "faces": [
     {
      "family": "Indium Display",
@@ -14138,8 +14138,8 @@
   {
    "file": "LutetiumMono-Bold.ttf",
    "slug": "lutetium-mono",
-   "bytes": 326548,
-   "sha256": "b4ca397a4a3de7ca0d28d7337847e766dd1bb668b9e8cce156f0fd3361ffff5a",
+   "bytes": 326308,
+   "sha256": "dbc470b07400b36d3501185c46983eaccb0d5c2c463a28e17b51a6f321b7cbd2",
    "faces": [
     {
      "family": "Lutetium Mono",
@@ -14289,8 +14289,8 @@
   {
    "file": "LutetiumMono-BoldOblique.ttf",
    "slug": "lutetium-mono",
-   "bytes": 308376,
-   "sha256": "b73829ca69d9479229ada207cd112cd4817ae291b4243c9e67685e3c820feccc",
+   "bytes": 308136,
+   "sha256": "5470f834e6b4e61c2d7e5971bc6ff8da38d71e8583af9d7f032825acb9832505",
    "faces": [
     {
      "family": "Lutetium Mono",
@@ -14431,8 +14431,8 @@
   {
    "file": "LutetiumMono-Oblique.ttf",
    "slug": "lutetium-mono",
-   "bytes": 312484,
-   "sha256": "526ab2aaca1a02cad4339f218b223606a799f2a676eabd67ca8b1c46be38ad8e",
+   "bytes": 312244,
+   "sha256": "da61eca9063bf52ef3f0f3bb5072fb0f2914a1dc8b41c43b5b9368bf73923651",
    "faces": [
     {
      "family": "Lutetium Mono",
@@ -14573,8 +14573,8 @@
   {
    "file": "LutetiumMono-Regular.ttf",
    "slug": "lutetium-mono",
-   "bytes": 331192,
-   "sha256": "ff83f27ea907f8bfb4cac9c891b46a81dfedd508174da5a9f9e0d09d2b7d458b",
+   "bytes": 330952,
+   "sha256": "359b7d7d13506d402c73c3a41df49a2850c4373bcd334f825d638c6aee587212",
    "faces": [
     {
      "family": "Lutetium Mono",
@@ -14724,8 +14724,8 @@
   {
    "file": "ManganeseMath-Regular.ttf",
    "slug": "manganese-math",
-   "bytes": 1477348,
-   "sha256": "1cbcde7befc6bbd6b033a790ad7f53ae39c3aa527b318152d82f429940dac9be",
+   "bytes": 1477316,
+   "sha256": "a10ab2ed6746cfc4e1fe6e60b190d45ea0a944fd128f7cbfbb53ff2b07e3766b",
    "faces": [
     {
      "family": "Manganese Math",
@@ -20050,8 +20050,8 @@
   {
    "file": "NickelMono-Black.ttf",
    "slug": "nickel-mono",
-   "bytes": 219712,
-   "sha256": "27541ff22f511b30addb28b557f5d5977d30806af08a6801f2f3ade043c38636",
+   "bytes": 219692,
+   "sha256": "803cc80d9dc499c3bb5bb9117f13b52a09371a47b9bb02550978e44eaa226a2e",
    "faces": [
     {
      "family": "Nickel Mono",
@@ -20122,8 +20122,8 @@
   {
    "file": "NickelMono-BlackItalic.ttf",
    "slug": "nickel-mono",
-   "bytes": 223728,
-   "sha256": "135123e6c92c82c68e89a16243fba86474e5f2403ed7e9950d63c612c2150113",
+   "bytes": 223708,
+   "sha256": "c7023954ddd80ac2abe05369282192f4dcb5afcc5cef639f6bedb18c34bd5fbe",
    "faces": [
     {
      "family": "Nickel Mono",
@@ -20194,8 +20194,8 @@
   {
    "file": "NickelMono-Bold.ttf",
    "slug": "nickel-mono",
-   "bytes": 211804,
-   "sha256": "b64c8465e300906d417d1d9653e7bcf9be33cd07808dd5c9ed70c07a9ebcf02f",
+   "bytes": 211788,
+   "sha256": "1b45e99db91e940cd9ae76da3246d6f3908cee9241b9be4aeee3abef16903714",
    "faces": [
     {
      "family": "Nickel Mono",
@@ -20266,8 +20266,8 @@
   {
    "file": "NickelMono-BoldItalic.ttf",
    "slug": "nickel-mono",
-   "bytes": 215948,
-   "sha256": "b1f024dc4510c9c8a1143bb14cfb0f7d255f608dbd14af28bfec048ff82181ec",
+   "bytes": 215928,
+   "sha256": "05379b6b2399971facae34c91299eac78a060a704576013b08e63480d3b34883",
    "faces": [
     {
      "family": "Nickel Mono",
@@ -20338,8 +20338,8 @@
   {
    "file": "NickelMono-ExtraBold.ttf",
    "slug": "nickel-mono",
-   "bytes": 213356,
-   "sha256": "65772b198064f09e70ed288633931c4cd0a6209b4a05f7bd82b09334158875cf",
+   "bytes": 213336,
+   "sha256": "d71aa1bffab9aef752095795e68ba90194ab4d707828a48ce4e62f4e7bfcaf36",
    "faces": [
     {
      "family": "Nickel Mono",
@@ -20410,8 +20410,8 @@
   {
    "file": "NickelMono-ExtraBoldItalic.ttf",
    "slug": "nickel-mono",
-   "bytes": 216732,
-   "sha256": "f4bea14a7c1a174274f6404ced2bacdad3bfd9947068405128a54461ea2d0a17",
+   "bytes": 216712,
+   "sha256": "f595474bc367cd269eaead6d31068eabcf78c8bb0bea29b05e095acdfb51e33d",
    "faces": [
     {
      "family": "Nickel Mono",
@@ -20482,8 +20482,8 @@
   {
    "file": "NickelMono-ExtraLight.ttf",
    "slug": "nickel-mono",
-   "bytes": 207936,
-   "sha256": "207e490922212121fac1c52ae4611918dd2ba176209dd596e713a3c02bf67b1b",
+   "bytes": 207916,
+   "sha256": "405698689c159f4fa64dc636c37d7928cae3a9d0db3de7254c691ac92e703474",
    "faces": [
     {
      "family": "Nickel Mono",
@@ -20554,8 +20554,8 @@
   {
    "file": "NickelMono-ExtraLightItalic.ttf",
    "slug": "nickel-mono",
-   "bytes": 209968,
-   "sha256": "a09e631b2a33a3ba3064fdd838fb140f67aa4494c68006474c33945b12693df4",
+   "bytes": 209948,
+   "sha256": "97295df2c2f57c9962b9650cb5e40412fa5c3f56deeab8cbaedc4d5927209a4d",
    "faces": [
     {
      "family": "Nickel Mono",
@@ -20626,8 +20626,8 @@
   {
    "file": "NickelMono-Italic.ttf",
    "slug": "nickel-mono",
-   "bytes": 226316,
-   "sha256": "060e35ebca0b7782bf2dc186665cc9e238250da4ea96bbf70ed1b945acbf0e61",
+   "bytes": 226300,
+   "sha256": "c15d2ea2b70e0cc90203e7ed021b79b623c17a78bb280cba16bc0abcabbbeced",
    "faces": [
     {
      "family": "Nickel Mono",
@@ -20698,8 +20698,8 @@
   {
    "file": "NickelMono-Light.ttf",
    "slug": "nickel-mono",
-   "bytes": 206804,
-   "sha256": "5f49dafbf09c333bb7a42d3857fa86fe569aa3a8176ac77db2e13c6199323fc0",
+   "bytes": 206784,
+   "sha256": "dd8afae63000ea958115040c7831c228d0a36579f7784feed7bb987ac8ea0b6a",
    "faces": [
     {
      "family": "Nickel Mono",
@@ -20770,8 +20770,8 @@
   {
    "file": "NickelMono-LightItalic.ttf",
    "slug": "nickel-mono",
-   "bytes": 208836,
-   "sha256": "1fcf88f11130e7d00833520cc473d1f36eaa9d999dc0278b0b7954f6814e4ad6",
+   "bytes": 208816,
+   "sha256": "e42933638abbe42dd8ca064ed56db4d439bc1f4e6809f9f2e5a9c1c4f2bce93f",
    "faces": [
     {
      "family": "Nickel Mono",
@@ -20842,8 +20842,8 @@
   {
    "file": "NickelMono-Medium.ttf",
    "slug": "nickel-mono",
-   "bytes": 212760,
-   "sha256": "ca327c1d715366fe3c6b3f054bb4cf594628da9ffab167c6cf3f52bd0ab6e7c6",
+   "bytes": 212740,
+   "sha256": "5a219d93bdd7293572b0dc5cb1cc72c5badb729985e96715999ec34723bb8449",
    "faces": [
     {
      "family": "Nickel Mono",
@@ -20914,8 +20914,8 @@
   {
    "file": "NickelMono-MediumItalic.ttf",
    "slug": "nickel-mono",
-   "bytes": 213772,
-   "sha256": "835a425062f0c347020d581c58f63955d3aa23e20d8b2567211f5f0ea35d74f0",
+   "bytes": 213752,
+   "sha256": "6403579bc6058fddbb8faeb19774feaf6fbd3f1b4488816b8fa3d712b01a9327",
    "faces": [
     {
      "family": "Nickel Mono",
@@ -20986,8 +20986,8 @@
   {
    "file": "NickelMono-Regular.ttf",
    "slug": "nickel-mono",
-   "bytes": 225060,
-   "sha256": "fb65e73f0288c6180dff2a92cfeb2e079035e6094598e534fc255ce4e781b89a",
+   "bytes": 225040,
+   "sha256": "fb1afd13cb6f02c94fe697e055aa6e11c9d20ff74880633a8a654595704c5ff1",
    "faces": [
     {
      "family": "Nickel Mono",
@@ -21058,8 +21058,8 @@
   {
    "file": "NickelMono-SemiBold.ttf",
    "slug": "nickel-mono",
-   "bytes": 212472,
-   "sha256": "461703bc76e1dae1a19ef14b5329411342bb373dc4ceea9801ad88aea0d22d85",
+   "bytes": 212452,
+   "sha256": "6ccddf86afe8b98906734b46e24e184054d9674ff228af99bab2c3d4342fa59a",
    "faces": [
     {
      "family": "Nickel Mono",
@@ -21130,8 +21130,8 @@
   {
    "file": "NickelMono-SemiBoldItalic.ttf",
    "slug": "nickel-mono",
-   "bytes": 213760,
-   "sha256": "edf430d2b6d763b6726f8bf816d80d70c5a634efd194e16250cb523b5574b13b",
+   "bytes": 213740,
+   "sha256": "aa7044a1ca75b026bade116837ba2c981ee1617b998f95d6e4739fa1d45805e5",
    "faces": [
     {
      "family": "Nickel Mono",
@@ -21502,8 +21502,8 @@
   {
    "file": "RhodiumWeb-Regular.ttf",
    "slug": "rhodium-web",
-   "bytes": 100864,
-   "sha256": "432a3d6e52df926d4122c354e0167b43df3fddbc943dbf35e0df07ad0fa61dea",
+   "bytes": 101488,
+   "sha256": "6330455175378a9fda28130f589cce23743bc649cbd4a972ed479f6f3c3d51ab",
    "faces": [
     {
      "family": "Rhodium Web",
@@ -24955,8 +24955,8 @@
   {
    "file": "SulfurSymbol-Regular.ttf",
    "slug": "sulfur-symbol",
-   "bytes": 40180,
-   "sha256": "6698b89ec6b810b107114a13d8d67631b370d4b8d7f65ab6865d2c14b245122e",
+   "bytes": 40140,
+   "sha256": "b85c22cb1a64b1632f5aa9d1cb8576a3605043892ae1dc02db438608d3181f12",
    "faces": [
     {
      "family": "Sulfur Symbol",
@@ -29448,8 +29448,8 @@
   {
    "file": "TungstenDings-Regular.ttf",
    "slug": "tungsten-dings",
-   "bytes": 62092,
-   "sha256": "9fa0ccd2d85c0b0f43a6bc585bcd92fb12090b6c6e2cc7d9d7a1ea35b08c9814",
+   "bytes": 62700,
+   "sha256": "cb84ad15b72917eb6c0a23ac6a3a266b145febfa8048fa8d5c9288f5906e84cb",
    "faces": [
     {
      "family": "Tungsten Dings",
@@ -29481,8 +29481,8 @@
   {
    "file": "TungstenDings2-Regular.ttf",
    "slug": "tungsten-dings",
-   "bytes": 46896,
-   "sha256": "96b43dc4d4bd02e9246cd514f2fb5a585e5372566ca4c213a04a4c0499250db8",
+   "bytes": 47376,
+   "sha256": "27e356326a757a5fbf3615d51b3bc2db1e24bc7a2485f5e132bb1775068cc5b1",
    "faces": [
     {
      "family": "Tungsten Dings 2",
@@ -29514,8 +29514,8 @@
   {
    "file": "TungstenDings3-Regular.ttf",
    "slug": "tungsten-dings",
-   "bytes": 15680,
-   "sha256": "a9ad578569c8d78a988e702d717e128cc79046f36824d580105335367a806757",
+   "bytes": 15772,
+   "sha256": "2715459fac3e906698e33e9359c44679f192915fdb126e93095316da22be3ab8",
    "faces": [
     {
      "family": "Tungsten Dings 3",

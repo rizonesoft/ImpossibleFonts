@@ -1,9 +1,9 @@
 """Before/after image: rows of 'LABEL|FONT|SIZE|features|text', label drawn at left, cropped to content.
-usage: ba.py OUT.png ROW... [--hint]"""
+usage: ba.py LABEL.ttf OUT.png ROW... [--hint]"""
 import sys, uharfbuzz as hb, freetype
 from PIL import Image, ImageDraw, ImageFont
-out = sys.argv[1]; HINT = "--hint" in sys.argv; specs = [s for s in sys.argv[2:] if s != "--hint"]
-lab = ImageFont.truetype("/home/user/src/inter-rel/x/extras/ttf/Inter-Medium.ttf", 15)
+out = sys.argv[2]; HINT = "--hint" in sys.argv; specs = [s for s in sys.argv[3:] if s != "--hint"]
+lab = ImageFont.truetype(sys.argv[1], 15)
 rows = []; LW = 90
 for spec in specs:
     label, fp, size, feats, text = spec.split("|", 4); size = float(size)

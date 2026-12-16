@@ -103,8 +103,10 @@ SANS = frozenset(
     "argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui".split()
 )
 MEASURED = SANS.union(
-    "calcium germanium platinum boron cerium cesium copper gold silicon".split()
+    "calcium germanium platinum boron cerium cesium copper gold silicon".split(),
+    "manganese-math sulfur-symbol nickel-mono lutetium-mono tungsten-dings rhodium-web".split(),
 )
+ISOLATED = MEASURED | {"indium"}
 DONORS = {
     "argon-rounded": ("Regular", "Medium", "SemiBold", "Bold"),
     "barium": ("Regular", "Medium", "SemiBold", "Bold"),
@@ -474,8 +476,10 @@ def measured(root, slug, work, step):
         raise ValueError("install bubblewrap to isolate the recipe")
     if sys.version_info[:2] != (3, 13):
         raise ValueError("expected an isolated Python 3.13 recipe")
-    reader = runpy.run_path(str(child(root, "tools/measure.py")))
-    records = reader["selected"](slug)
+    records = {}
+    if slug in MEASURED:
+        reader = runpy.run_path(str(child(root, "tools/measure.py")))
+        records = reader["selected"](slug)
     args = [
         launcher,
         "--unshare-all",
@@ -511,7 +515,8 @@ def measured(root, slug, work, step):
         for p in sys.path
         if Path(p).name == "site-packages" and not Path(p).is_relative_to(sys.prefix)
     )
-    check_mounts(runtime, reader["directory"]())
+    if slug in MEASURED:
+        check_mounts(runtime, reader["directory"]())
     for folder in dict.fromkeys(runtime):
         if Path(folder).is_dir():
             args.extend(["--ro-bind", folder, folder])
@@ -570,7 +575,7 @@ def stage(src, dest, kind, digest=None):
 
 def rebuild(root, slug, steps, items):
     home = child(root, "families/" + slug)
-    src = child(home, "source")
+    src = child(root, "families/tungsten-dings/source") if slug == "rhodium-web" else child(home, "source")
     list(tree(src))
     outputs = list(tree(home / "fonts"))
     cache = child(root, "build/bases")
@@ -585,12 +590,20 @@ def rebuild(root, slug, steps, items):
         (work / output.relative_to(home)).parent.mkdir(parents=True, exist_ok=True)
     for folder in ("build", "docs", "base"):
         (work / folder).mkdir(parents=True)
-    if slug in MEASURED:
+    if slug in ISOLATED:
         # Only verified bases and fresh predecessor outputs belong in the input set.
-        for path in src.rglob("*.py"):
+        for path in tree(src):
+            if path.suffix != ".py" and not (
+                slug == "sulfur-symbol" and path == src / "symbol-slots.csv"
+                or slug in ("tungsten-dings", "rhodium-web") and path.parent == src / "data"
+                and path.suffix in (".txt", ".json")
+            ):
+                continue
             target = work / "source" / path.relative_to(src)
             target.parent.mkdir(parents=True, exist_ok=True)
             stage(path, target, "source")
+        if slug in ("tungsten-dings", "rhodium-web", "sulfur-symbol"):
+            stage(child(root, "tools/measure.py"), work / "source/measure.py", "map reader")
     else:
         shutil.copytree(src, work / "source")
     with Archives() as archives:
@@ -609,7 +622,7 @@ def rebuild(root, slug, steps, items):
         src = child(root, "build/rebuild/argon/fonts/ttf/" + filename)
         stage(src, work / "base" / filename, "donor")
     for step in steps:
-        if slug in MEASURED:
+        if slug in ISOLATED:
             measured(root, slug, work, step)
         else:
             command([sys.executable, *step[1:]] if step[0] == "python3" else step, work)
@@ -620,7 +633,7 @@ def rebuild(root, slug, steps, items):
 def validate_recipe(slug, steps):
     if not isinstance(steps, list) or not steps:
         raise ValueError(f"{slug}: invalid recipe")
-    if slug in MEASURED and steps != [["python3", "-I", "/recipe.py", slug]]:
+    if slug in ISOLATED and steps != [["python3", "-I", "/recipe.py", slug]]:
         raise ValueError(f"{slug}: invalid measured command")
     for step in steps:
         if (

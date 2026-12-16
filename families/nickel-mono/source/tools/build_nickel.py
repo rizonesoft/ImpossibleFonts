@@ -1,6 +1,6 @@
 """Stage 2: add the terminal set to the three wght masters, set Consolas's vertical metrics, make the
 italic (oblique) masters, and build the roman and italic variable fonts.
-usage: build_nickel.py STAGE1_DIR OUT_DIR"""
+Run from the repository root with command -p python3 -I tools/rebuild.py nickel-mono."""
 import sys, os, math, json, copy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import unicodedata as ud
@@ -15,9 +15,7 @@ os.makedirs(OUT, exist_ok=True)
 WEIGHTS = (200, 400, 900)
 from pathlib import Path
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools"))
-from measure import selected
-references = selected("nickel-mono")
+references = METRICS
 regular = references["NickelMono-Regular"]
 CELL = regular["widths"]["32"]
 ASC, DESC, GAP = regular["hhea"]
@@ -90,7 +88,7 @@ def in_upright(cp):
 masters = {w: TTFont(f"{S1}/master-{w}.ttf") for w in WEIGHTS}
 P = {w: params(masters[w]) for w in WEIGHTS}
 G = {w: generate(masters[w], P[w]) for w in WEIGHTS}
-report = dict(params={w: P[w] for w in WEIGHTS}, weight_invariant=[], varying=0)
+report = dict(weight_invariant=[], varying=0)
 upright_glyphs = set()
 cps = sorted(G[400])
 def regenerate_with_overlaps(cp):

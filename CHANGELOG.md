@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.007 (16 December 2026)
+
+- Seven more families rebuild from verified open inputs. Indium reproduces unchanged.
+- Tungsten Dings and Rhodium Web 1.001 share a single source. Centered drawings fit all 867 non-space slots, correcting 11 cell overflows while retaining advances.
+- Manganese Math 1.001 corrects its typographic ascent. Lutetium Mono 1.001 fits the vertical bar in the Windows line box. Six families correct embedded descriptions and release identifiers, including Sulfur Symbol, Nickel Mono and Lutetium Mono 1.001.
+
 ## 2.006 (16 December 2026)
 
 - Nine additional families now rebuild from pinned open sources and a private measurement selection. Calcium 1.100 reproduces the previous release.

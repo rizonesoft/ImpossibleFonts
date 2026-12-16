@@ -251,6 +251,7 @@
     },
     {
       "slug": "indium",
+      "build": [["python3", "-I", "/recipe.py", "indium"]],
       "protected": false,
       "name": "Indium",
       "role": "document",
@@ -265,6 +266,7 @@
     },
     {
       "slug": "nickel-mono",
+      "build": [["python3", "-I", "/recipe.py", "nickel-mono"]],
       "measured_from": {
         "NickelMono-Black": null,
         "NickelMono-BlackItalic": null,
@@ -291,7 +293,7 @@
       "replaces": "Consolas",
       "base": "Inconsolata",
       "widths": "Spacing characters match. The 25 combining marks differ.",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -419,6 +421,7 @@
     },
     {
       "slug": "manganese-math",
+      "build": [["python3", "-I", "/recipe.py", "manganese-math"]],
       "measured_from": {
         "ManganeseMath-Regular": {"file": "cambria.ttc", "face": 1}
       },
@@ -428,7 +431,7 @@
       "replaces": "Cambria Math",
       "base": "STIX Two Math",
       "widths": "Line spacing and 40 of 56 math constants; STIX widths",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -497,6 +500,7 @@
     },
     {
       "slug": "tungsten-dings",
+      "build": [["python3", "-I", "/recipe.py", "tungsten-dings"]],
       "measured_from": {
         "TungstenDings-Regular": {"file": "wingding.ttf"},
         "TungstenDings2-Regular": {"file": "WINGDNG2.TTF"},
@@ -508,7 +512,7 @@
       "replaces": "Wingdings, Wingdings 2, Wingdings 3",
       "base": "Noto Sans Symbols 2 and other Noto fonts",
       "widths": "Width match",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -516,6 +520,7 @@
     },
     {
       "slug": "rhodium-web",
+      "build": [["python3", "-I", "/recipe.py", "rhodium-web"]],
       "measured_from": {
         "RhodiumWeb-Regular": {"file": "webdings.ttf"}
       },
@@ -525,7 +530,7 @@
       "replaces": "Webdings",
       "base": "Noto Sans Symbols 2 and other Noto fonts",
       "widths": "Width match",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -533,6 +538,7 @@
     },
     {
       "slug": "sulfur-symbol",
+      "build": [["python3", "-I", "/recipe.py", "sulfur-symbol"]],
       "measured_from": {
         "SulfurSymbol-Regular": {"file": "symbol.ttf"}
       },
@@ -542,7 +548,7 @@
       "replaces": "Symbol",
       "base": "STIX Two Math",
       "widths": "Width match",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -625,6 +631,7 @@
     },
     {
       "slug": "lutetium-mono",
+      "build": [["python3", "-I", "/recipe.py", "lutetium-mono"]],
       "measured_from": {
         "LutetiumMono-Bold": null,
         "LutetiumMono-BoldOblique": null,
@@ -637,7 +644,7 @@
       "replaces": "Lucida Console",
       "base": "DejaVu Sans Mono",
       "widths": "Width match",
-      "version": "1.000",
+      "version": "1.001",
       "licence": "Bitstream-Vera",
       "licence_files": [
         "LICENSE"

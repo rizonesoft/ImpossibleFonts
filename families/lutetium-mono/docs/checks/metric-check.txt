@@ -1,7 +1,6 @@
 Metric check against Lucida Console (advance widths and line spacing only)
 
-Made with source/tools/verify_respace.py STAGE1.ttf FINAL.ttf REF.json, where REF.json is read from your own licensed
-copy of Lucida Console by source/tools/msmetrics.py. The reference numbers themselves are not included.
+Run source/tools/verify_respace.py STAGE1.ttf FINAL.ttf with the private measurement selection. The report contains no reference values.
 
 == Regular ==
 LutetiumMono-Regular.ttf

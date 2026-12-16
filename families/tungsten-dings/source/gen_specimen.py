@@ -1,7 +1,7 @@
 """Write specimen/index.html for Tungsten Dings (three families) or Rhodium Web.
-Usage: python3 -I gen_specimen.py BUILD_DIR OUT_ROOT"""
+Usage: python3 -I gen_specimen.py BUILD_DIR OUT_ROOT FAMILY"""
 import sys, os, json, unicodedata, html
-build, root = sys.argv[1:3]
+build, root, family = sys.argv[1:]
 rep = json.load(open(os.path.join(build, 'build-report.json')))
 def nm(u):
     if u is None: return 'four-pane window (new drawing)'
@@ -25,9 +25,16 @@ PAGES = {
     lede='A picture font built from Noto Sans Symbols 2 and its Noto companions, with every picture at the same keyboard slot as Webdings, so pages and documents that ask for Webdings show the right symbols again.'),
 }
 for folder, p in PAGES.items():
+    if family != folder:
+        continue
     fams = p['fams']
     faces = ''.join(f'@font-face{{font-family:"{f}";src:url(f/{ps}.woff2) format("woff2");font-display:block}}\n' for f, ps, o, k in fams)
     first = fams[0][0]
+    example = nm(next(row["unicode"] for row in rep[fams[0][3]] if row["slot"] == "4A")).lower()
+    sources = "Noto Sans Symbols 2, Noto Sans Symbols, Noto Sans Math, "
+    if family == "tungsten-dings":
+        sources += "Noto Sans "
+    sources += "and Noto Emoji (monochrome)"
     D = {k: data(k) for f, ps, o, k in fams}
     famjs = json.dumps([[f, o, k] for f, ps, o, k in fams])
     counts = ''.join(f'<div><b>{len(D[k])+1} of {len(D[k])+1}</b><span>{html.escape(o)} slots filled by {html.escape(f)}</span></div>' for f, ps, o, k in fams)
@@ -100,18 +107,18 @@ footer{{border-top:1px solid var(--line)}}
 <section class="band" id="use" style="background:var(--soft)"><div class="wrap">
 <h2>Use it</h2>
 <div class="cols">
-<article><h3>In documents</h3><p>Pick the font and type, just as with the original: in {html.escape(fams[0][2])}, J is a smiling face. On Impossible OS the substitution rule makes documents that ask for the original use this font automatically.</p></article>
+<article><h3>In documents</h3><p>Pick the font and type, just as with the original: in {html.escape(fams[0][2])}, J shows {example}. On Impossible OS the substitution rule makes documents that ask for the original use this font automatically.</p></article>
 <article><h3>On the web</h3><p>Load the WOFF2 and write each symbol by its code point, which works in every browser:</p>
 <pre>@font-face{{font-family:"{first}";
   src:url({fams[0][1]}.woff2) format("woff2")}}
 .sym{{font-family:"{first}"}}
 
 &lt;span class="sym" aria-hidden="true"&gt;&amp;#xF04A;&lt;/span&gt;</pre></article>
-<article><h3>For accessibility</h3><p>A symbol font's text is still letters underneath, so a screen reader says "J" where a smiling face shows. Add a text label, or use the Unicode character from the slot list with an ordinary symbol font.</p></article>
+<article><h3>For accessibility</h3><p>A symbol font's text is still letters underneath, so a screen reader says "J" where {example} appears. Add a text label, or use the Unicode character from the slot list with an ordinary symbol font.</p></article>
 </div></div></section>
 <footer class="band" id="about"><div class="wrap">
 <h2>About</h2>
-<p>Version 1.000. Drawings from Noto Sans Symbols 2, Noto Sans Symbols, Noto Sans Math, Noto Sans and Noto Emoji (monochrome), all under the SIL Open Font License 1.1, placed and sized for each slot by Rizonetech / Impossible OS. No Microsoft outlines are used. The slot list comes from Unicode's published Wingdings and Webdings mappings.</p>
+<p>Version 1.001. Drawings from {sources}, all under the SIL Open Font License 1.1, placed and sized for each slot by Rizonetech / Impossible OS. No Microsoft outlines are used. The slot list comes from Unicode's published Wingdings and Webdings mappings.</p>
 <p class="note">Licence: SIL Open Font License 1.1. Vendor RZNT.</p>
 </div></footer>
 <script>

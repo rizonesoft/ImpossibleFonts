@@ -106,7 +106,7 @@ if which == 'sulfur':
 <div><h3>Windows substitute</h3><p>Windows applies a substitute even when Symbol is installed, so add this only where it isn't. <button type="button" data-copy="c2">Copy</button></p><pre id="c2">{html.escape(reg)}</pre>
 <h3>What's in it</h3><p>Drawings from STIX Two Math 2.12 (SIL Open Font License 1.1). Slots and widths from Adobe's published Symbol font metrics. No outlines from Symbol. Version 1.000, Rizonetech / Impossible OS.</p></div>
 </div></section>
-<footer class="band"><div class="wrap"><p>Sulfur Symbol 1.000 is part of the Impossible OS font collection by Rizonetech. Licence: SIL Open Font License 1.1; the page text uses Inter and Outfit, also OFL. Everything on this page loads from the page itself.</p></div></footer>"""
+<footer class="band"><div class="wrap"><p>Sulfur Symbol 1.001 is part of the Impossible OS font collection by Rizonetech. Licence: SIL Open Font License 1.1; the page text uses Inter and Outfit, also OFL. Everything on this page loads from the page itself.</p></div></footer>"""
     css_extra = '<style>.pieces{display:flex;flex-wrap:wrap;gap:28px;font-size:56px;line-height:1}.stack{display:inline-block;line-height:1.225}</style>'
     body = body.replace('<nav>', css_extra + '<nav>', 1)
     script = COPY + f"""

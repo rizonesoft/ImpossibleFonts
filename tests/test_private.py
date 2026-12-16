@@ -410,20 +410,24 @@ class Private(unittest.TestCase):
             self.assertNotRegex(report, "12345|13456")
 
     def test_symbol_builders(self):
-        slots = m.slots_for("tungsten-dings", "TungstenDings-Regular")
-        for slug in ("tungsten-dings", "rhodium-web"):
-            src = ROOT / "families" / slug / "source"
-            build = runpy.run_path(str(src / "build_dings.py"))
-            data = src / "data"
-            bases = SimpleNamespace(record=lambda *_: ("notosans", "sample", build["draw_four_pane_window"]()))
-            ref = m.read(ROOT / "system/TungstenDings-Regular.ttf", slots=slots)
-            args = ("wingdings", SimpleNamespace(data=data), bases, {"wingdings": ref},
-                    json.loads((data / "overrides.json").read_text()), "1.000")
+        src = ROOT / "families/tungsten-dings/source"
+        build = runpy.run_path(str(src / "build_dings.py"))
+        data = src / "data"
+        bases = SimpleNamespace(record=lambda *_: ("notosans", "sample", build["draw_four_pane_window"]()))
+        for key, info in build["FAMILIES"].items():
+            slug = "rhodium-web" if key == "webdings" else "tungsten-dings"
+            slots = m.slots_for(slug, info["ps"])
+            ref = m.read(ROOT / "families" / slug / "fonts/ttf" / (info["ps"] + ".ttf"), slots=slots)
+            args = (key, SimpleNamespace(data=data), bases, {key: ref},
+                    json.loads((data / "overrides.json").read_text()), "1.001")
             font, rows = build["build"](*args)
-            self.assertEqual(len(rows) + 1, 223)
-            self.assertEqual(font["cmap"].getcmap(3, 0).cmap[0xf0ff], "window.fourpane")
-            del ref["widths"]["255"]
-            with self.assertRaisesRegex(ValueError, "missing required slot FF"):
+            self.assertEqual(len(rows) + 1, len(slots))
+            self.assertTrue(all("scale" not in row for row in rows))
+            if key == "wingdings":
+                self.assertEqual(len(rows) + 1, 223)
+                self.assertEqual(font["cmap"].getcmap(3, 0).cmap[0xf0ff], "window.fourpane")
+            del ref["widths"][str(max(slots))]
+            with self.assertRaisesRegex(ValueError, f"missing required slot {max(slots):02X}"):
                 build["build"](*args)
 
     def test_regenerated_pages(self):
@@ -515,8 +519,8 @@ class Private(unittest.TestCase):
         for slug in ("tungsten-dings", "rhodium-web"):
             folder = ROOT / "families" / slug / "source"
             self.assertFalse((folder / "data/slot_metrics.json").exists())
-            for script in ("build_dings.py", "make_docs.py"):
-                self.assertNotIn("slot_metrics.json", (folder / script).read_text())
+        for script in ("build_dings.py", "make_docs.py"):
+            self.assertNotIn("slot_metrics.json", (ROOT / "families/tungsten-dings/source" / script).read_text())
 
 
 class Command(unittest.TestCase):
@@ -656,7 +660,7 @@ class Command(unittest.TestCase):
 
     def test_consumer_diagnostics(self):
         import traceback
-        entry = ROOT / "families/nickel-mono/source/tools/prep.py"
+        import rebuild as rb
         original = Path.read_bytes
         for failure in ("missing", "unreadable", "damaged"):
             with self.subTest(failure=failure), patch.dict(m.os.environ, {"IMPOSSIBLE_METRICS": self.target.stem}):
@@ -668,11 +672,17 @@ class Command(unittest.TestCase):
                         raise PermissionError(13, "access denied", str(path))
                     return original(path)
                 out, err = io.StringIO(), io.StringIO()
-                with patch.object(sys, "argv", [str(entry), str(self.font), str(m.ROOT / "out")]), \
-                        patch.object(sys, "path", sys.path.copy()), patch.object(Path, "read_bytes", read), \
-                        contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                # The isolated launcher selects the snapshot before starting a recipe.
+                with (
+                    patch.object(rb, "sys", SimpleNamespace(version_info=(3, 13))),
+                    patch.object(rb.shutil, "which", return_value="bwrap"),
+                    patch.object(rb.runpy, "run_path", return_value=vars(m)),
+                    patch.object(Path, "read_bytes", read),
+                    contextlib.redirect_stdout(out),
+                    contextlib.redirect_stderr(err),
+                ):
                     try:
-                        runpy.run_path(str(entry), run_name="__main__")
+                        rb.measured(ROOT, "nickel-mono", m.ROOT / "out", ["python3", "-I", "/recipe.py", "nickel-mono"])
                     except (OSError, ValueError):
                         traceback.print_exc()
                     else:
@@ -683,7 +693,7 @@ class Command(unittest.TestCase):
 
     def test_public_hard_links(self):
         for source in (ROOT / "families/tungsten-dings/source/data/webdings.txt",
-                       ROOT / "families/rhodium-web/source/data/overrides.json",
+                       ROOT / "families/tungsten-dings/source/data/overrides.json",
                        ROOT / "families/sulfur-symbol/source/symbol-slots.csv",
                        ROOT / "pack/families.json"):
             original = m.ROOT / source.name
@@ -723,26 +733,22 @@ class Command(unittest.TestCase):
                 m.public_map(pipe, name)
 
     def test_bad_slot_map(self):
-        folders = []
-        for slug in ("tungsten-dings", "rhodium-web"):
-            rel = Path("families") / slug / "source/data"
-            folder = m.ROOT / rel
-            folder.mkdir(parents=True)
-            for source in (ROOT / rel).iterdir():
-                (folder / source.name).write_bytes(source.read_bytes())
-            folders.append(folder)
+        rel = Path("families/tungsten-dings/source/data")
+        folder = m.ROOT / rel
+        folder.mkdir(parents=True)
+        for source in (ROOT / rel).iterdir():
+            (folder / source.name).write_bytes(source.read_bytes())
         m.inventory.return_value = {"tungsten-dings": {"TungstenDings-Regular": {"file": self.font.name}}}
-        for folder in folders:
-            override = folder / "overrides.json"
-            original = override.read_bytes()
-            for invalid in ("[]", '{"wingdings":[]}', '{"wingdings":{"FF":false}}'):
-                with self.subTest(folder=folder, invalid=invalid):
-                    override.write_text(invalid)
-                    with patch.object(m, "public_map", wraps=m.public_map) as calls:
-                        self.failure("check the reference inventory and public slot maps")
-                        self.assertEqual(calls.call_args.args[0], override)
-            override.write_bytes(original)
-            self.assertIn(255, m.slots_for("tungsten-dings", "TungstenDings-Regular"))
+        override = folder / "overrides.json"
+        original = override.read_bytes()
+        for invalid in ("[]", '{"wingdings":[]}', '{"wingdings":{"FF":false}}'):
+            with self.subTest(folder=folder, invalid=invalid):
+                override.write_text(invalid)
+                with patch.object(m, "public_map", wraps=m.public_map) as calls:
+                    self.failure("check the reference inventory and public slot maps")
+                    self.assertEqual(calls.call_args.args[0], override)
+        override.write_bytes(original)
+        self.assertIn(255, m.slots_for("tungsten-dings", "TungstenDings-Regular"))
 
     def test_public_slot_coverage(self):
         rel = Path("families/sulfur-symbol/source/symbol-slots.csv")
@@ -769,11 +775,8 @@ class Command(unittest.TestCase):
         rel = Path("families/tungsten-dings/source/data")
         dest = m.ROOT / rel
         dest.mkdir(parents=True)
-        mirror = m.ROOT / "families/rhodium-web/source/data"
-        mirror.mkdir(parents=True)
         for source in (ROOT / rel).iterdir():
             (dest / source.name).write_bytes(source.read_bytes())
-            (mirror / source.name).write_bytes(source.read_bytes())
         for stem, name in (("wingdings", "TungstenDings"), ("wingdings2", "TungstenDings2"),
                            ("wingdings3", "TungstenDings3"), ("webdings", "RhodiumWeb")):
             slug = "rhodium-web" if stem == "webdings" else "tungsten-dings"
@@ -784,13 +787,12 @@ class Command(unittest.TestCase):
                 m.slots_for(slug, key)
             original = (ROOT / rel / path.name).read_bytes()
             path.write_bytes(original)
-            for location in (dest, mirror):
-                candidate = location / path.name
-                for last in (b"1", b"1F54", b"0041", b"D800"):
-                    candidate.write_bytes(original.rstrip().rsplit(b" ", 1)[0] + b" " + last)
-                    with self.subTest(stem=stem, last=last, location=location), self.assertRaises(ValueError):
-                        m.slots_for(slug, key)
-                candidate.write_bytes(original)
+            candidate = dest / path.name
+            for last in (b"1", b"1F54", b"0041", b"D800"):
+                candidate.write_bytes(original.rstrip().rsplit(b" ", 1)[0] + b" " + last)
+                with self.subTest(stem=stem, last=last, location=dest), self.assertRaises(ValueError):
+                    m.slots_for(slug, key)
+            candidate.write_bytes(original)
             self.assertIn(32, m.slots_for(slug, key))
 
     def test_inventory(self):

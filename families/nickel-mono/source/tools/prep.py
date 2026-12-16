@@ -1,5 +1,5 @@
 """Stage 1: Inconsolata VF -> 2048 upm, width pinned to the private cell, hinting dropped,
-then three wght masters (200, 400, 900).  usage: prep.py INCONSOLATA_VF OUTDIR"""
+then three wght masters (200, 400, 900). Run from the repository root with command -p python3 -I tools/rebuild.py nickel-mono."""
 import sys, os
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.scaleUpem import scale_upem
@@ -7,9 +7,7 @@ from fontTools.varLib import instancer
 src, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
 from pathlib import Path
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools"))
-from measure import selected
-references = selected("nickel-mono")
+references = METRICS
 CELL = references["NickelMono-Regular"]["widths"]["32"]
 f = TTFont(src)
 scale_upem(f, 2048)

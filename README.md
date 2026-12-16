@@ -117,7 +117,7 @@ uv run --no-project --with-requirements tools/requirements.txt python -m unittes
 
 To check Molybdenum against its released TTF and WOFF2 on Linux or WSL, run `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py molybdenum`. The runner uses uv to load the pinned Python 3.13 environment, stages a fresh copy under `build/rebuild/molybdenum/` and reports the differing tables or `equal`. The released fonts stay untouched.
 
-See [rebuilding measured families](docs/rebuild.md) for the eighteen measured recipes, their inputs and comparisons against v2.004 and v2.005. The Linux integration tests require bubblewrap and uv. Tests use open fixtures and need no Windows fonts.
+See [rebuilding measured families](docs/rebuild.md) for the 24 measured recipes and Indium, their inputs and comparisons against v2.004, v2.005 and v2.006. The Linux integration tests require bubblewrap and uv. Tests use open fixtures and need no Windows fonts.
 
 The runner accepts several family slugs or `--all`. It lists missing recipes and exits 1 while other families await their build commands. Input hashes live in `pack/bases.json`. If a cached input fails verification, move the named file out of `build/bases/` and retry. A concurrent rebuild must finish before another can take the lock.
 

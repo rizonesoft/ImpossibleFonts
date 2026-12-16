@@ -1,4 +1,4 @@
-# Lutetium Mono 1.000
+# Lutetium Mono 1.001
 
 Lutetium Mono is the Impossible OS monospaced font for terminals, code and documents that ask for **Lucida Console**.
 It is a modified version of **DejaVu Sans Mono 2.37**, set to Lucida Console's character width and line height, so
@@ -26,7 +26,7 @@ columns, line breaks and console windows keep their size.
 | Base | DejaVu Sans Mono 2.37, the four Mono styles from the official `dejavu-fonts-ttf-2.37` release |
 | Base licence | Bitstream Vera Fonts licence (Bitstream outlines), DejaVu changes in the public domain. Full text in `../LICENSE` and in each font. |
 | What the licence asks, and how Lutetium Mono meets it | A modified font must not carry the names "Bitstream" or "Vera" (Lutetium Mono's names don't, and "DejaVu" was removed too); the copyright and licence notice stays with the fonts (kept in every font and in `LICENSE`); the fonts may not be sold by themselves (they ship with Impossible OS and are given away). |
-| This font | Copyright lines kept, "Modifications (c) 2026 Rizonetech / Impossible OS." added. Vendor `RZNT`, version 1.000, unique ID `1.000;RZNT;LutetiumMono-Regular` (and so on per style). Embedding: installable (fsType 0). |
+| This font | Copyright lines kept, "Modifications (c) 2026 Rizonetech / Impossible OS." added. Vendor `RZNT`, version 1.001, unique ID `1.001;RZNT;LutetiumMono-Regular` (and so on per style). Embedding: installable (fsType 0). |
 | Name check | No typeface called "Lutetium" or "Lutetium Mono" was found in a web search. **Lutetia** (Jan van Krimpen, 1925, now also Lutetia Nova) is an existing serif with a similar name; the names differ and the designs are unrelated, so the name was kept as agreed for the collection, and is noted here. |
 
 ## Matching Lucida Console
@@ -80,7 +80,7 @@ Kept from DejaVu: `ccmp`, `mark`, `mkmk`, `liga`, `dlig`, `locl`, `case`, `rtbd`
 ## Checks done
 
 - Widths, outlines, mark placement against Lucida Console by script (`checks/metric-check.txt`). The only outlines
-  that changed are the underscore and the glyphs built from it, raised as described above (and ď, whose parts were
+  that changed are the vertical bar, the underscore and their composites, raised as described above (and ď, whose parts were
   rearranged without moving any point).
 - Every added glyph drawn to sheets in all four styles and looked over (`checks/added-glyphs-*.png`).
 - Sample text and code at 9, 11, 13 and 16 px, hinted (`checks/small-sizes.png`, `checks/code-sample-sizes.png`), and at 40 px.
@@ -120,3 +120,7 @@ because Windows applies a substitute even when the original font is present:
 ## Build
 
 See `../source/README.md`.
+
+## Release 1.001
+
+The embedded description identifies the open design without naming the replaced font. The vertical bar and its two composite derivatives now sit inside the Windows descent. Cell advances and line spacing are unchanged.

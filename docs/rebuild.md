@@ -116,3 +116,63 @@ On 16 December 2026 I opened both families/<slug>/specimen/index.html and site/<
 | Silicon | Both blue R legs clear the single line of small capitals and numerals. |
 
 This inspection covers the displayed samples. The inventory, shaping and table comparisons above cover the full file set.
+
+## Math, symbols, monospace and Indium
+
+With the same private selection, run the seven recipes together or pass a single slug. Indium needs no selection. The individual source guides give the exact commands, prerequisites and measured times.
+
+~~~sh
+command -p python3 -I tools/rebuild.py manganese-math sulfur-symbol nickel-mono lutetium-mono indium tungsten-dings rhodium-web
+~~~
+
+The launcher verifies each open input before use. Manganese Math and Sulfur Symbol use the same STIX Two Math 2.12 file from the Expo package. A different upstream binary carrying the same version includes 149 extra unmapped glyphs. Lutetium also needs DejaVu Sans for keyboard symbol proportions. Indium consumes the flat Inter 4.1 inputs, including both variable fonts. It retains the RZNT vendor and licence links. Only Tungsten uses the additional Noto Sans input. Rhodium reads the shared Tungsten source with just its own four open inputs and one layout record.
+
+### Comparison against v2.006
+
+The published inventory and every staged path were checked against the previous tag. The 132 paths comprise 62 static TTFs, four variable TTFs and 66 WOFF2 files. The table comparison disregards only the head modification time and checksum adjustment. Equal files may have different binary hashes after compression or a new build timestamp.
+
+Six families move to 1.001. In each, head.fontRevision and name IDs 3 and 5 record the release, and ID 10 describes the open design without naming the replaced font. Licence and author entries are unchanged. The table below lists every additional difference across desktop and web.
+
+| Family | Files | Other changes |
+| --- | ---: | --- |
+| Manganese Math | 2 | OS/2.sTypoAscender now uses the selected value scaled to the STIX em. |
+| Sulfur Symbol | 2 | None. Adobe advances, including Euro, and the symbol maps are unchanged. |
+| Nickel Mono | 36 | None. Static weights, variable axes, hints and spacing are unchanged. |
+| Lutetium Mono | 8 | glyf changes only bar, uni2016 and uni2223 to fit the Windows descent. |
+| Indium | 76 | Equal at 1.000, including the 36 static and two variable faces and their web copies. |
+| Tungsten Dings | 6 | Three faces have the placement changes described below. |
+| Rhodium Web | 2 | One face has the same placement changes. |
+
+Manganese retains the STIX advances and Windows box. Dimensional MATH values use the target em and percentages keep their units. The typographic ascent correction was checked independently against the selected record. Sulfur takes its line box from the scaled Windows ascent and descent.
+
+The shared symbol recipe centers each open drawing in its own advance and line box. It takes 96 percent of the smaller of the available width and height ratios, preserving aspect ratio. Eleven drawings exceeded their cells before this change. All 867 non-space slots now fit, with one deliberately blank space per face. The four fonts change glyf, loca, hmtx left bearings, hhea minimum bearings and maximum extent, and head bounds. All advances and assignments are unchanged. The public maps retain drawing provenance without reporting private scale factors.
+
+Nickel uses the Regular cell, line box and average, and the Italic angle for sloped faces. Underline and strike positions and thicknesses interpolate from Regular and Bold at the three masters, with a 40 unit minimum thickness. Lutetium inherits the Regular modal advance and preserves the original distinction between nonspacing and cell-width accents. Its compact line box can still clip the top of the grave accent in all styles and the dotted i and j in the two bold styles in applications that clip to Windows metrics. Keeping those existing ascenders preserves the design and line pitch. The vertical bar and its derivatives now fit at the bottom.
+
+### Verification and visual inspection
+
+Run the open fixture suite on Linux with the isolated launcher prerequisites.
+
+~~~sh
+uv run --no-project --python 3.13 --with-requirements tools/requirements-build.txt python tests/rebuild_remaining.py
+~~~
+
+The two public layout sets exercise the measured recipes, web counterparts, mono instances and public symbol maps. The Indium check shapes the default alternates, reverse switches, kerning and fractions against Inter, including both variable designs. The recovery test uses a disposable Rhodium checkout. It exercises missing and stale selections, a busy lock, an unsafe shared source link, damaged maps, an interrupted worker, storage failure and a short source copy. The published files and inputs survive and the retry succeeds.
+
+Before adoption, the 132 staged files passed OpenType Sanitizer and shaping checks. An interrupted publication and a simulated full disk near the end of a second attempt each recovered the complete original inventory in a disposable copy. A successful retry and the actual publication were checked by file content and mode.
+
+Chromium loaded both the family specimen and site page for every row at 1100 by 720. The observations apply to both copies. The additional site navigation shifts the page down.
+
+| Family | Observations |
+| --- | --- |
+| Manganese Math | The superscript i and pi are distinct. The template now selects Manganese for MathML. |
+| Sulfur Symbol | Greek letters, the sum, integral and radical are legible on two separate lines. |
+| Nickel Mono | The dashboard columns align and the box corners join in both sample panels. |
+| Lutetium Mono | The lit Lu clears the card border, number and caption. |
+| Indium | The serif I and tailed l distinguish the lower sample from Inter above. |
+| Tungsten Dings | The computer, hand, face, tick, telephone and sun fit beside the text. |
+| Rhodium Web | The globe, pin, ship, circle and heart clear the clipboard on the next line. |
+
+FreeType samples at 12, 16 and 24 pixels showed joined terminal lines, adjacent blocks and visible dots on the bold letters. Symbol samples at 16, 24 and 40 pixels showed distinct drawings without visible collisions. The bounds tests cover all slots, including those outside the visible samples.
+
+The grouped rebuild returned seven equal results for all 132 paths in 3 minutes 37 seconds. The relocated batch took 3 minutes 56 seconds from Python 3.13 and 3 minutes 59 seconds from Python 3.14 with conflicting caller settings. Both used pinned Python 3.13 workers. Moving a point in A separately in NickelMono-Regular.ttf, NickelMono[wght].ttf and NickelMono-Regular.woff2 caused three exit 1 results from the compare-only command. Each named the family, path, glyf and A, left the staged files untouched and returned to equality after restoration.

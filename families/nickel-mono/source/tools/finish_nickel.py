@@ -1,5 +1,5 @@
 """Finish Nickel Mono: names, fvar instances, STAT, static instances, hinting, woff2.
-usage: python3 finish_nickel.py STAGE2_DIR OUT_DIR
+Run from the repository root with command -p python3 -I tools/rebuild.py nickel-mono.
 STAGE2_DIR holds vf-roman.ttf and vf-italic.ttf from build_nickel.py.
 OUT_DIR gets fonts/variable, fonts/ttf, fonts/woff2 (and a throwaway fonts/unhinted)."""
 import sys, os, copy, shutil
@@ -13,17 +13,15 @@ import ttfautohint
 
 from pathlib import Path
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools"))
-from measure import selected
-references = selected("nickel-mono")
+references = METRICS
 CELL = references["NickelMono-Regular"]["widths"]["32"]
 SRC, OUT = sys.argv[1], sys.argv[2]
-FAMILY, PS, VERSION = "Nickel Mono", "NickelMono", "1.000"
+FAMILY, PS, VERSION = "Nickel Mono", "NickelMono", "1.001"
 VFAMILY, VPS = "Nickel Mono Variable", "NickelMonoVariable"
 COPY = ("Copyright 2006 The Inconsolata Project Authors (https://github.com/cyrealtype/Inconsolata). "
         "Modifications (c) 2026 Rizonetech / Impossible OS.")
-DESC = ("Nickel Mono is the Impossible OS monospaced font for text that asks for Consolas. It is a modified "
-        "version of Inconsolata (SIL Open Font License 1.1) set on the Consolas cell width and line spacing, "
+DESC = ("Nickel Mono is the Impossible OS monospaced font for code and terminals. It is a modified "
+        "version of Inconsolata (SIL Open Font License 1.1) with fixed cell widths and matched line spacing, "
         "with redrawn box drawing, block, braille, powerline and legacy computing characters and oblique italics.")
 LIC = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available "
        "with a FAQ at: https://openfontlicense.org")

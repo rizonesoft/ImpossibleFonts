@@ -1,6 +1,6 @@
-"""Build Manganese Math 1.000 from STIX Two Math 2.12 (SIL OFL 1.1).
+"""Build Manganese Math 1.001 from STIX Two Math 2.12 (SIL OFL 1.1).
 
-Usage: python3 -I build_manganese.py <stix.ttf> <out.ttf> <changes.txt>
+Run from the repository root with command -p python3 -I tools/rebuild.py manganese-math.
 
 What it does (all numbers are documented in docs/README.md):
   1. Renames the font (no "STIX" and no Reserved Font Name "TM Math" anywhere in the names).
@@ -34,14 +34,14 @@ cmap = f.getBestCmap()
 log = []
 
 # ---------------------------------------------------------------- 1. names
-VERSION = '1.000'
+VERSION = '1.001'
 FAM = 'Manganese Math'; PS = 'ManganeseMath-Regular'
 names = {
     0: 'Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts). Modifications (c) 2026 Rizonetech / Impossible OS.',
     1: FAM, 2: 'Regular', 3: '%s;RZNT;%s' % (VERSION, PS), 4: FAM + ' Regular', 5: 'Version %s' % VERSION, 6: PS,
     8: 'Rizonetech / Impossible OS (based on work by Tiro Typeworks Ltd)',
     9: 'Ross Mills, John Hudson & Paul Hanslow, Tiro Typeworks Ltd; with prior portions MicroPress Inc., and Coen Hoffman. Modifications: Rizonetech / Impossible OS.',
-    10: 'Math font for Impossible OS, standing in for Cambria Math. Based on an OFL-licensed math font from the STIX Fonts Project.',
+    10: 'Mathematical typesetting for Impossible OS. Based on an OFL-licensed math font from the STIX Fonts Project.',
     11: 'https://rizonetech.com', 12: 'https://rizonetech.com',
     13: 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',
     14: 'https://openfontlicense.org',
@@ -60,9 +60,7 @@ f['head'].created = f['head'].modified = timestampFromString('Tue Dec 15 12:00:0
 # ---------------------------------------------------------------- 2. MATH constants
 from pathlib import Path
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-from measure import selected
-references = selected("manganese-math")
+references = METRICS
 reference = references["ManganeseMath-Regular"]
 CAMBRIA = reference["math"]
 MC = f['MATH'].table.MathConstants

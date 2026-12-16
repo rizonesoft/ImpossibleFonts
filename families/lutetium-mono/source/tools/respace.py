@@ -447,12 +447,12 @@ def add_wcorr(font, plan):
 
 # ------------------------------------------------------------------ vertical metrics
 def set_vertical(font, ref):
-    v = ref['vert']
+    v = ref
     hh, os2 = font['hhea'], font['OS/2']
     hh.ascent, hh.descent, hh.lineGap = v['hhea']
     os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = v['typo']
     os2.usWinAscent, os2.usWinDescent = v['win']
-    os2.fsSelection &= ~(1 << 7)   # USE_TYPO_METRICS off, as in the reference
+    os2.fsSelection = (os2.fsSelection & ~128) | (128 if v['useTypoMetrics'] else 0)
 
 
 # ------------------------------------------------------------------ kerning check

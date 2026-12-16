@@ -1,14 +1,4 @@
-"""Build Lutetium Mono 1.000 (Impossible OS's Lucida Console slot) from DejaVu Sans Mono 2.37.
-
-usage: python3 build_lutetium.py DEJAVU_TTF_DIR LUCON_METRICS_DIR OUT_DIR
-
-Stage 1 (dejavu_stage1.py): additions and features on DejaVu's untouched outlines.
-Stage 2: every character cell becomes Lucida Console's width (one unit wider than DejaVu Sans Mono's)
-and the line spacing values become Lucida Console's. LUCON_METRICS_DIR holds LUCON.json made by msmetrics.py
-from your own copy of Lucida Console (advance widths and line metrics only). Nothing else is read from it,
-and neither the font nor the JSON goes into the release. Lucida Console has no bold or italic, so all
-four styles take the same cell, as Windows does when it emboldens or slants it.
-"""
+"""Build the four monospaced styles using the selected family record and verified DejaVu inputs."""
 import sys, os, datetime, json
 from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -27,10 +17,9 @@ def win_split(paths, cps):
                 if gg.numberOfContours: gg.recalcBounds(gl); deep = max(deep, -gg.yMin)
     return deep
 
-SRC, METRICS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
-VERSION = "1.000"
-DESC = ("Lutetium Mono is the Impossible OS monospaced sans for terminals, code and documents that ask for "
-        "Lucida Console. It takes Lucida Console's cell width and line spacing, so columns and line breaks stay put. "
+SRC, OUT = sys.argv[1:]
+VERSION = "1.001"
+DESC = ("Lutetium Mono is the Impossible OS monospaced sans for terminals, code and documents. "
         "It is a modified version of DejaVu Sans Mono 2.37 (Bitstream Vera licence with DejaVu and Arev additions) "
         "with extra symbols, fraction and figure features and fuller obliques.")
 CFG = dict(mono=True, condensed=False, typo_family="Lutetium Mono", desc=DESC,
@@ -45,7 +34,7 @@ STYLES = [
 
 if __name__ == "__main__":
     os.makedirs(f"{OUT}/ttf", exist_ok=True); os.makedirs(f"{OUT}/stage1", exist_ok=True)
-    ref = json.load(open(os.path.join(METRICS, 'LUCON.json')))
+    ref = METRICS["LutetiumMono-Regular"]
     cell = Counter(ref['widths'].values()).most_common(1)[0][0]
     log = [f"Lutetium Mono {VERSION} build, {datetime.date.today()}"]
     DEEP = win_split([os.path.join(SRC, st[0]) for st in STYLES], [c for c in range(0x41, 0x7B) if chr(c).isalpha()])  # y extents are DejaVu's own
@@ -84,16 +73,19 @@ if __name__ == "__main__":
         o2 = f['OS/2']; tot = o2.usWinAscent + o2.usWinDescent
         if DEEP > o2.usWinDescent:
             o2.usWinDescent = DEEP; o2.usWinAscent = tot - DEEP
-            # the underscore is the one ASCII character that would lose half its thickness: raise it to fit
-            gl = f['glyf']; us = gl['underscore']
-            if us.numberOfContours > 0:
-                us.recalcBounds(gl)
-                if -us.yMin > DEEP:
-                    dy = -DEEP - us.yMin
-                    us.coordinates.translate((0, dy)); us.recalcBounds(gl)
-                    log.append(f"  underscore raised to sit inside the Windows descent")
             i = max(k for k, l in enumerate(log) if 'line metrics' in l)
             log[i] = log[i].replace("line metrics (hhea, typo, win): Lucida Console's values", "line metrics: hhea and typo Lucida Console's values; win values with the same total, moved down so descenders are not clipped")
+        # Fit the complete low punctuation strokes inside the final GDI box.
+        for name in ("underscore", "bar"):
+            glyph = f["glyf"][name]
+            glyph.recalcBounds(f["glyf"])
+            dy = -o2.usWinDescent - glyph.yMin
+            if dy > 0:
+                if glyph.yMax + dy > o2.usWinAscent:
+                    raise ValueError(f"{name} cannot fit inside the line box")
+                glyph.coordinates.translate((0, dy))
+                glyph.recalcBounds(f["glyf"])
+                log.append(f"  {name} raised inside the Windows descent")
         f.save(f"{OUT}/ttf/{out}.ttf")
         print('\n'.join(log[-6:]))
     open(f"{OUT}/build-log.txt", "w").write('\n'.join(log) + '\n')

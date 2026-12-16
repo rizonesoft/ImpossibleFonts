@@ -1,4 +1,4 @@
-# Rhodium Web 1.000
+# Rhodium Web 1.001
 
 Rhodium Web is the Impossible OS stand-in for Microsoft's **Webdings**, the picture font made for web pages in
 1997. A page or document types an ordinary letter and the font shows a picture in its place (in Webdings, ~ is a
@@ -9,7 +9,7 @@ documents show the right symbols again.
 |---|---|---|
 | Rhodium Web | Webdings | `fonts/ttf/RhodiumWeb-Regular.ttf` (and `fonts/woff2/RhodiumWeb-Regular.woff2`) |
 
-- Version: 1.000 (15 December 2026).
+- Version: 1.001 (16 December 2026).
 - Bases: **Noto Sans Symbols 2** 2.008 (216 of the 222 pictures), **Noto Sans Symbols** 2.003, **Noto Sans Math**
   3.000 and **Noto Emoji** 3.002 (the monochrome emoji font), from the google/fonts repository. Variable bases were
   fixed at weight 400 with overlaps removed.
@@ -100,3 +100,7 @@ Windows applies a substitute even when the original is installed, so add it only
 ## Rebuilding
 
 See `../source/README.md`.
+
+## Release 1.001
+
+The embedded description identifies the open design without naming the replaced font. The shared generator centers every non-space drawing at 96 percent of the limiting cell dimension. All advances and slot assignments are unchanged. The public mapping CSVs give sources and status without scale values.

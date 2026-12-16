@@ -1,10 +1,10 @@
-# Manganese Math 1.000
+# Manganese Math 1.001
 
 Manganese Math is the Impossible OS math font. It stands in for **Cambria Math**, the font Word, PowerPoint
 and OneNote use for equations, so documents with equations open with working stretchy brackets, fractions,
 roots and limits on a system that doesn't have Cambria Math.
 
-- Version: 1.000 (15 December 2026).
+- Version: 1.001 (16 December 2026).
 - Base: **STIX Two Math 2.12** (build b168a) by The STIX Fonts Project Authors, from the official
   `stix-fonts` npm package (the same files as github.com/stipub/stixfonts).
 - Licence: SIL Open Font License 1.1 (see `../OFL.txt`). STIX Two Math reserves the font name **"TM Math"**,
@@ -12,7 +12,7 @@ roots and limits on a system that doesn't have Cambria Math.
   trademark notice (name ID 7) is dropped from the font because it no longer applies to the name. The STIX
   copyright line is kept, with "Modifications (c) 2026 Rizonetech / Impossible OS" added.
 - Manufacturer Rizonetech / Impossible OS (rizonetech.com), vendor ID `RZNT`, embedding allowed (fsType 0),
-  font revision 1.000.
+  font revision 1.001.
 
 ## Styles
 
@@ -75,7 +75,7 @@ unchanged.
 
 ## Coverage
 
-| | STIX Two Math 2.12 | Manganese Math 1.000 |
+| | STIX Two Math 2.12 | Manganese Math 1.001 |
 |---|---|---|
 | Characters | 4,605 | 4,621 |
 | Glyphs | 6,611 | 6,643 (16 new characters plus 16 stretchy-arrow pieces) |
@@ -157,13 +157,12 @@ even when the original font is installed, so add it only where Cambria Math isn'
 
 ## Rebuilding
 
-```
-python3 -I source/build_manganese.py STIXTwoMath-Regular.ttf fonts/ttf/ManganeseMath-Regular.ttf docs/checks/build-log.txt
-python3 -I source/make_woff2.py fonts/ttf/ManganeseMath-Regular.ttf fonts/woff2/ManganeseMath-Regular.woff2
-```
-
-The build requires fontTools, skia-pathops and a [private measurement snapshot](../../../docs/private-metrics.md).
+Follow the [source instructions](../source/README.md) to select a [private measurement snapshot](../../../docs/private-metrics.md). From the repository root run `command -p python3 -I tools/rebuild.py manganese-math`. This stages the verified STIX input and compares both formats.
 
 ## Cambria and Calcium (collection review)
 
 An earlier comparison found width differences between Calcium and Cambria. The full comparison belongs to the pack width checks. See `checks/calcium-vs-cambria-widths.txt` for the historical counts.
+
+## Release 1.001
+
+The embedded description identifies the open design without naming the replaced font. The typographic ascent now uses the selected reference scaled to the STIX em. The drawings, advances, MATH constants and Windows line box remain unchanged.

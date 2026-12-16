@@ -30,7 +30,106 @@ SANS = "argon argon-rounded vanadium thallium terbium barium francium iridium se
 SERIF = "calcium germanium platinum boron cerium cesium copper gold silicon".split()
 
 
+REMAINING = "manganese-math sulfur-symbol nickel-mono lutetium-mono indium tungsten-dings rhodium-web".split()
+
+
+def remaining_manifest(paths):
+    data = "".join(p + "\n" for p in sorted(paths))
+    return hashlib.sha256(data.encode()).hexdigest() == (
+        "6861a6a4d5b5c6c2685506814e760e19408e8ab63833bee361c5036ecda36de7"
+    )
+
+
 class Rebuild(unittest.TestCase):
+    def test_remaining_inputs(self):
+        recipes, _ = rb.catalogue(ROOT)
+        for slug in REMAINING:
+            with self.subTest(slug=slug):
+                self.assertEqual(recipes[slug], [["python3", "-I", "/recipe.py", slug]])
+                self.assertEqual(slug in rb.MEASURED, slug != "indium")
+        self.assertFalse((ROOT / "families/rhodium-web/source/build_dings.py").exists())
+        self.assertFalse((ROOT / "families/rhodium-web/source/data").exists())
+
+    def test_remaining_publication(self):
+        files = [p for slug in REMAINING for p in rb.tree(ROOT / "families" / slug / "fonts")]
+        paths = {p.relative_to(ROOT).as_posix() for p in files}
+        self.assertTrue(remaining_manifest(paths))
+        missing = paths - {min(paths)}
+        for altered in (missing, paths | {"extra.ttf"}, missing | {"renamed.ttf"}):
+            self.assertFalse(remaining_manifest(altered))
+        for path in files:
+            with self.subTest(path=path.name), TTFont(path, lazy=True) as font:
+                self.assertEqual(font["OS/2"].achVendID, "RZNT")
+                for rec in font["name"].names:
+                    self.assertNotEqual(rec.nameID, 7)
+                    self.assertNotRegex(rec.toUnicode(), re.compile(
+                        r"Cambria|Consolas|Lucida Console|Wingdings|Webdings|standing in for Symbol", re.I))
+
+    def test_manganese_equation(self):
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as api:
+            browser = api.chromium.launch()
+            try:
+                tab = browser.new_page()
+                for base in ("families/manganese-math/specimen", "site/manganese-math"):
+                    tab.goto((ROOT / base / "index.html").as_uri())
+                    tab.evaluate("document.fonts.ready")
+                    pi = tab.locator(".big math mi", has_text="π")
+                    self.assertIn("Manganese Math", pi.evaluate("el => getComputedStyle(el).fontFamily"), base)
+            finally:
+                browser.close()
+
+    def test_shared_symbol_examples(self):
+        for slug, drawing in (("rhodium-web", "desert island"), ("tungsten-dings", "white smiling face")):
+            for page in (ROOT / "families" / slug / "specimen/index.html", ROOT / "site" / slug / "index.html"):
+                self.assertTrue("J shows " + drawing in page.read_text(), str(page))
+
+    def test_terminal_cells(self):
+        for slug in ("nickel-mono", "lutetium-mono"):
+            for path in (ROOT / "families" / slug / "fonts/ttf").glob("*.ttf"):
+                with self.subTest(font=path.name), TTFont(path) as font:
+                    cm, o = font.getBestCmap(), font["OS/2"]
+                    width = font["hmtx"][cm[32]][0]
+                    for cp in (0x2500, 0x2502, 0x253C, 0x2588):
+                        g = font["glyf"][cm[cp]]
+                        g.recalcBounds(font["glyf"])
+                        if cp != 0x2502:
+                            self.assertTrue(g.xMin <= 0 and g.xMax >= width, hex(cp))
+                        if cp != 0x2500:
+                            self.assertTrue(g.yMin <= -o.usWinDescent and g.yMax >= o.usWinAscent, hex(cp))
+                    exceptions = set()
+                    if slug == "lutetium-mono":
+                        exceptions.add(96)
+                        if "Bold" in path.name:
+                            exceptions.update([105, 106])
+                    for cp in range(33, 127):
+                        g = font["glyf"][cm[cp]]
+                        self.assertTrue(g.yMin >= -o.usWinDescent, chr(cp))
+                        self.assertTrue(g.yMax <= o.usWinAscent or cp in exceptions, chr(cp))
+
+    def test_remaining_private_inputs(self):
+        for slug in REMAINING:
+            folder = ROOT / "families" / slug
+            for p in rb.tree(folder):
+                if p.suffix in (".py", ".md", ".txt", ".html"):
+                    with self.subTest(path=p):
+                        text = p.read_text()
+                        self.assertFalse(any(token in text for token in (
+                            "LUCON.json", "msmetrics.py", "dict(params=", "/home/user",
+                            "/mnt/project-files", "/tmp/", "REF.json", "slot_metrics.json")))
+                self.assertNotEqual(p.name, "msmetrics.py")
+
+    def test_remaining_mapping_privacy(self):
+        files = [p for slug in ("tungsten-dings", "rhodium-web")
+                 for p in (ROOT / "families" / slug / "docs").glob("*-mapping.csv")]
+        self.assertEqual(len(files), 4)
+        for path in files:
+            with self.subTest(path=path.name), path.open(encoding="utf-8-sig") as stream:
+                reader = csv.reader(stream)
+                self.assertEqual(next(reader), ["slot", "symbol_code_point", "unicode", "unicode_name",
+                                                "glyph", "source_font", "source_glyph", "status"])
+                self.assertTrue(all(len(row) == 8 for row in reader))
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -802,7 +901,10 @@ shutil.copyfile = fail
                 for s in ("Light", "Regular", "Bold", "VF.otf")
             }
             | {"NotoSans" + r + "-VF.otf" for r in ["HK", "JP", "KR", "SC", "TC"]},
-            "manganese-math": {"STIXTwoMath-Regular.ttf"},
+            "manganese-math": {"STIXTwoMath_400Regular.ttf"},
+            "lutetium-mono": {"DejaVuSans.ttf"} | {
+                "DejaVuSansMono" + style + ".ttf" for style in ("", "-Bold", "-Oblique", "-BoldOblique")
+            },
             "sulfur-symbol": {"STIXTwoMath_400Regular.ttf"},
             "iodine": {"FluentSystemIcons-Regular.ttf", "FluentSystemIcons-Filled.ttf"},
             "indium": {"InterVariable.ttf", "InterVariable-Italic.ttf"}

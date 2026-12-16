@@ -6,7 +6,7 @@ Inputs (all in source/data/):
   overrides.json       hand decisions (new drawings, emboldened duplicates)
 Glyph drawings come only from the open-source base fonts (SIL OFL 1.1) given with --bases.
 
-Usage: build_dings.py --bases DIR --data DIR --out DIR [--version 1.000]
+The isolated recipe supplies the requested family and its selected layout record.
 """
 import argparse, json, os, datetime, unicodedata, csv
 from pathlib import Path
@@ -39,11 +39,29 @@ def uname(u):
     return ('uni%04X' % u) if u <= 0xFFFF else ('u%05X' % u)
 
 class Bases:
-    def __init__(self, d):
+    def __init__(self, folder, family):
+        from fontTools.varLib import instancer
+        import io
+        names = {
+            "notosanssymbols2": "NotoSansSymbols2-Regular.ttf",
+            "notosanssymbols": "NotoSansSymbols[wght].ttf",
+            "notosansmath": "NotoSansMath-Regular.ttf",
+            "notosans": "NotoSans[wdth,wght].ttf",
+            "notoemoji": "NotoEmoji[wght].ttf",
+        }
         self.f = []
         for key, label, cr in BASES:
-            t = TTFont(os.path.join(d, key + '.ttf'))
+            if family == "rhodium-web" and key == "notosans":
+                continue
+            t = TTFont(Path(folder) / names[key])
+            if "fvar" in t:
+                location = {a.axisTag: 400 if a.axisTag == "wght" else a.defaultValue for a in t["fvar"].axes}
+                instancer.instantiateVariableFont(t, location, inplace=True, overlap=instancer.OverlapMode.REMOVE)
+                binary = io.BytesIO()
+                t.save(binary)
+                t = TTFont(binary)
             self.f.append((key, label, cr, t, t.getGlyphSet(), t.getBestCmap()))
+
     def record(self, u, prefer=None):
         fs = sorted(self.f, key=lambda x: x[0] != prefer)
         for key, label, cr, t, gs, cm in fs:
@@ -98,7 +116,7 @@ def fit(rec, adv, asc, desc):
     dy = cy - s * (gy0 + gy1) / 2
     tt = TTGlyphPen(None)
     rec.replay(TransformPen(Cu2QuPen(tt, 1.0, reverse_direction=False), (s, 0, 0, s, dx, dy)))
-    return tt.glyph(), s
+    return tt.glyph()
 
 def build(fam, args, bases, metrics, overrides, version):
     F = FAMILIES[fam]; M = metrics[fam]; upm = M['upm']
@@ -134,11 +152,11 @@ def build(fam, args, bases, metrics, overrides, version):
         if gname in names_used:
             gname = '%s.s%s' % (gname, key)
         names_used[gname] = 1
-        glyph, s = fit(rec, advance, M['hhea'][0], -M['hhea'][1])
+        glyph = fit(rec, advance, M['hhea'][0], -M['hhea'][1])
         glyphs[gname] = glyph; adv[gname] = advance; order.append(gname)
         cmap[code] = cmap[0xF000 + code] = gname
         if src != 'new drawing': used.add(src)
-        rows.append(dict(slot=key, unicode=u, status=status, glyph=gname, source=src, source_glyph=srcg, scale=round(s, 3)))
+        rows.append(dict(slot=key, unicode=u, status=status, glyph=gname, source=src, source_glyph=srcg))
     fb = FontBuilder(upm, isTTF=True)
     fb.setupGlyphOrder(order)
     fb.setupCharacterMap({})
@@ -152,10 +170,10 @@ def build(fam, args, bases, metrics, overrides, version):
     fam_name = F['name']
     names = {
         'copyright': copyright, 'familyName': fam_name, 'styleName': 'Regular',
-        'uniqueFontIdentifier': '%s;%s;%s' % (version, VENDOR, F['ps']), 'fullName': fam_name + ' Regular' if False else fam_name,
+        'uniqueFontIdentifier': '%s;%s;%s' % (version, VENDOR, F['ps']), 'fullName': fam_name,
         'version': 'Version %s' % version, 'psName': F['ps'],
         'manufacturer': 'Rizonetech / Impossible OS', 'designer': 'Rizonetech / Impossible OS, with drawings from the Noto Project',
-        'description': 'Impossible OS symbol font. Puts each symbol at the code point %s uses, so documents that use %s by code show the same symbols. Drawings from %s.' % (F['stands_for'], F['stands_for'], ', '.join(b[1] for b in labels)),
+        'description': 'Impossible OS symbol font with legacy slot mappings. Drawings from %s.' % ', '.join(b[1] for b in labels),
         'vendorURL': 'https://rizonetech.com', 'designerURL': 'https://rizonetech.com',
         'licenseDescription': 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',
         'licenseInfoURL': 'https://openfontlicense.org',
@@ -190,19 +208,19 @@ def build(fam, args, bases, metrics, overrides, version):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--bases', required=True); ap.add_argument('--data', required=True); ap.add_argument('--out', required=True)
-    ap.add_argument('--version', default='1.000'); ap.add_argument('--only', nargs='*')
+    ap.add_argument("family", choices=("tungsten-dings", "rhodium-web"))
     a = ap.parse_args()
-    bases = Bases(a.bases)
-    import sys
-    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-    from measure import public_map, selected
-    records = selected(("tungsten-dings", "rhodium-web"))
-    metrics = {fam: records[info["ps"]] for fam, info in FAMILIES.items()}
+    bases = Bases(a.bases, a.family)
+    from measure import public_map
+    metrics = {key: METRICS[info["ps"]] for key, info in FAMILIES.items()
+               if (key == "webdings") == (a.family == "rhodium-web")}
     overrides = json.loads(public_map(Path(a.data) / 'overrides.json', 'overrides.json'))
     os.makedirs(a.out, exist_ok=True)
     report = {}
-    for fam in (a.only or FAMILIES):
-        font, rows = build(fam, a, bases, metrics, overrides, a.version)
+    for fam in metrics:
+        font, rows = build(fam, a, bases, metrics, overrides, "1.001")
+        if any(row["status"] == "gap" for row in rows):
+            raise ValueError("missing public drawing")
         fn = os.path.join(a.out, FAMILIES[fam]['ps'] + '.ttf'); font.save(fn)
         report[fam] = rows
         print(fn, sum(1 for r in rows if r['status'] != 'gap'), 'filled,', sum(1 for r in rows if r['status'] == 'gap'), 'gaps')

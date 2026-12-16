@@ -673,10 +673,12 @@
   ],
   "manganese-math": [
     {
-      "name": "STIXTwoMath-Regular.ttf",
+      "name": "STIXTwoMath_400Regular.ttf",
       "version": "2.12 b168a",
-      "address": "https://raw.githubusercontent.com/stipub/stixfonts/8365f8a99dc24d7e34542f8d008678a0cd92adff/fonts/static_ttf/STIXTwoMath-Regular.ttf",
-      "sha256": "562551b15b836e6e01d1b7350909baf3c8c8d83260c1190fbf4544333e6936de"
+      "address": "https://registry.npmjs.org/@expo-google-fonts/stix-two-math/-/stix-two-math-0.4.0.tgz",
+      "sha256": "c3377c20641ecee349677e3f6cc71a6405c30cda7171a4cbc4a1c3970cfff0b4",
+      "member": "package/400Regular/STIXTwoMath_400Regular.ttf",
+      "archive_sha256": "7eb88dbfe9fbd26a7ea5a14db71790353a82a74f0a8bb20c57948648ec00e5e4"
     }
   ],
   "iodine": [
@@ -987,6 +989,14 @@
     }
   ],
   "lutetium-mono": [
+    {
+      "name": "DejaVuSans.ttf",
+      "version": "2.37",
+      "address": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip",
+      "sha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+      "member": "dejavu-fonts-ttf-2.37/ttf/DejaVuSans.ttf",
+      "archive_sha256": "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a"
+    },
     {
       "name": "DejaVuSansMono-Bold.ttf",
       "version": "2.37",

@@ -15,7 +15,7 @@ What it does (to each font, static or variable):
   * Accented capital I with serifs (Ï Í Ì ...) get the kerning class of the plain-serif I where Inter had
     left them out; three.numr.ss01 gets three.numr's kerning; capital-spacing (cpsp) covers the alternates.
   * Names: Inter -> Indium in every name record except the copyright notice and licence; trademark record
-    removed; version 1.000; vendor NONE; modification notice added.
+    removed; version 1.000; vendor RZNT; modification notice added.
 """
 import sys, io, re, copy
 from fontTools.ttLib import TTFont
@@ -214,13 +214,16 @@ for r in list(nm.names):
     if r.nameID == 7: nm.removeNames(nameID=7); continue
     if r.nameID in (0, 12, 13, 14): continue
     if r.nameID >= 256 and s in LABELS: r.string = LABELS[s]; continue
-    s2 = s.replace("Inter", "Indium").replace("RSMS", "NONE")
+    s2 = s.replace("Inter", "Indium").replace("RSMS", "RZNT")
     if r.nameID == 3: s2 = re.sub(r"^[0-9.]+;git-[0-9a-f]+;", "1.000;", s2)
     if r.nameID == 5: s2 = "Version 1.000"
     if s2 != s: r.string = s2
 nm.removeNames(platformID=1)
 for r in nm.names:
     if r.nameID == 0: r.string = r.toUnicode().rstrip(".") + ". Modifications (c) 2026 Rizonetech / Impossible OS."
+nm.setName("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
+           "This license is available with a FAQ at: https://openfontlicense.org", 13, 3, 1, 0x409)
+nm.setName("https://openfontlicense.org", 14, 3, 1, 0x409)
 nm.setName("Rizonetech / Impossible OS", 8, 3, 1, 0x409)
 nm.setName("Rasmus Andersson; Indium changes by Rizonetech / Impossible OS", 9, 3, 1, 0x409)
 nm.setName("Indium is a modified version of an open-source typeface by Rasmus Andersson (SIL OFL 1.1), made for Impossible OS. Capital I with "
@@ -229,7 +232,7 @@ nm.setName("Indium is a modified version of an open-source typeface by Rasmus An
 nm.removeNames(nameID=11)
 for r in nm.names:
     assert "Inter" not in r.toUnicode() or r.nameID in (0, 13, 14), (r.nameID, r.toUnicode())
-f["OS/2"].achVendID = "NONE"
+f["OS/2"].achVendID = "RZNT"
 f["head"].fontRevision = 1.0
 f.save(dst)
 print(f"{dst}: {fixed_cov} coverages re-sorted, {len(M)} defaults swapped, {removed} reverse mappings removed, {added} GPOS entries added")

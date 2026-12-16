@@ -1,4 +1,4 @@
-# Nickel Mono 1.000
+# Nickel Mono 1.001
 
 Nickel Mono is the Impossible OS monospaced font for editors, terminals and documents that request Consolas.
 It is built on **Inconsolata** and adds the terminal and text-interface characters Inconsolata lacks.
@@ -21,7 +21,7 @@ It is built on **Inconsolata** and adds the terminal and text-interface characte
 | Base | Inconsolata 3.001 (Raph Levien; Kirill Tkachev and Cyreal), the variable version with width and weight axes, from the Google Fonts repository `ofl/inconsolata` |
 | Base licence | SIL OFL 1.1, "Copyright 2006 The Inconsolata Project Authors". Inconsolata has no Reserved Font Name. |
 | This font | A Modified Version under the same OFL 1.1. Copyright line kept, "Modifications (c) 2026 Rizonetech / Impossible OS" added in the font and in `OFL.txt`. |
-| Name table | Family "Nickel Mono", vendor `RZNT`, version 1.000. "Inconsolata" appears only in the copyright, designer and description credits, never as a family or file name. |
+| Name table | Family "Nickel Mono", vendor `RZNT`, version 1.001. "Inconsolata" appears only in the copyright, designer and description credits, never as a family or file name. |
 | Name check | No font family called "Nickel Mono" was found. Unrelated commercial families "Nickel", "Nickel Gothic" and "Nickel Stencils" (by DJR) exist; the name was kept, as agreed for the collection, and is noted here. |
 
 ## Matching Consolas: what was possible and what was chosen
@@ -36,7 +36,7 @@ Checked by script (`source/tools/verify_nickel.py`) against Consolas 7.01's own 
 | Characters shared with Consolas | 822 in the light-to-regular styles, 734 compared with Consolas Bold (Consolas Bold has fewer extras) |
 | Line spacing | Matches the private reference |
 | xAvgCharWidth | Matches the private reference |
-| Underline and strikeout | Same as Consolas (Regular values for light weights, Bold values for heavy ones, in between for the middle weights) |
+| Underline and strikeout | Regular and Bold determine the three masters, with a minimum thickness of 40. |
 | Italic angle | Matches the private reference |
 
 Consolas's own font files were used only to read these numbers. No outline, glyph or other data from
@@ -127,3 +127,7 @@ because Windows applies a substitute even when the original font is present:
 
 See `../source/README.md`. The build runs from Inconsolata's variable font and needs Python 3 with
 fontTools, ttfautohint-py, skia-pathops and brotli.
+
+## Release 1.001
+
+The embedded description identifies the open design without naming the replaced font. The drawings and spacing are unchanged.

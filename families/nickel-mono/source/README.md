@@ -1,35 +1,9 @@
-# Nickel Mono source
+# Building Nickel Mono
 
-Follow [the private measurement procedure](../../../docs/private-metrics.md) before building. Set `IMPOSSIBLE_METRICS` to the verified snapshot digest.
+The open inputs come from Inconsolata variable, with the width axis pinned to the Regular cell. The eight upright and eight italic styles use the Regular cell and line measurements, the Italic angle for slanted styles and interpolated Regular and Bold underline and strike values. Compute positions and thicknesses at weights 200, 400 and 900 from the line through Regular and Bold. Round each master and keep thickness at least 40. Static and variable instances interpolate between those masters. The seven optional programming ligatures span the cells of their components. The [base catalogue](../../../pack/bases.json) records the URLs, versions and required SHA-256 digests.
 
-Nickel Mono is built by scripts from Inconsolata's variable font. Nothing is drawn by hand in a font
-editor: the terminal characters (box drawing, blocks, Braille, legacy computing, Powerline, prompt
-symbols) are generated from their Unicode descriptions on the Consolas cell, and Inconsolata's own
-letters are kept.
+Use WSL with bubblewrap, uv installed in ~/.local/bin and Python 3.13 available to uv. On the licensed Windows host follow [private measurements](../../../docs/private-metrics.md) from the repository root. Configure the private directory and run `uv run --no-project --with-requirements tools/requirements.txt python tools/measure.py`. Select its private digest with IMPOSSIBLE_METRICS. Remeasure if stale. Never publish the selection or the record.
 
-## Inputs
+Run `command -p python3 -I tools/rebuild.py nickel-mono` from the repository root. The isolated build writes build/rebuild/nickel-mono/fonts and compares every file with the published family. Expect `nickel-mono: equal` and exit 0. A standalone run took about 29 seconds with local or cached inputs. See [rebuild checks](../../../docs/rebuild.md) for comparison and retry.
 
-- `base/Inconsolata[wdth,wght].ttf`: Inconsolata 3.001, unmodified, from the Google Fonts repository
-  (`ofl/inconsolata`), SIL OFL 1.1 (`base/Inconsolata-OFL.txt`).
-
-## Steps
-
-Python 3 with fontTools, ttfautohint-py, skia-pathops and brotli.
-
-```sh
-python3 tools/prep.py base/Inconsolata[wdth,wght].ttf stage1   # 2048 upm, width pinned to the private cell, 3 weight masters
-python3 tools/build_nickel.py stage1 stage2                     # terminal set, Consolas metrics, oblique masters, variable fonts
-python3 tools/finish_nickel.py stage2 out                       # names, STAT, .notdef, 16 hinted statics, WOFF2
-```
-
-`out/fonts/` then holds `ttf/`, `variable/` and `woff2/` as shipped.
-
-## Checks
-
-- `python3 tools/verify_nickel.py out/fonts/ttf/NickelMono-Regular.ttf Regular` checks the regular style and prints counts and match results.
-- `tools/glyphsheet.py`, `tools/cellgrid.py`, `tools/tile.py` and `tools/small_sizes.py` draw the
-  glyph sheets, the exact-cell grid and the small-size samples used for the hand check.
-- `tools/doc_images.py` and `tools/specimen.py nickel OUTDIR` make the pictures in `docs/images/` and
-  the specimen page.
-
-`gen.py`, `kit.py` and `common.py` are the glyph generators shared with Cobalt Mono and Tellurium Mono.
+To regenerate the page from families/nickel-mono, run `uv run --no-project --with-requirements ../../tools/requirements-build.txt python -I source/tools/specimen.py nickel specimen`. Refresh the specimen web fonts from fonts/woff2 before running tools/site.py build from the repository root.

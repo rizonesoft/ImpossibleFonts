@@ -31,7 +31,43 @@ def transfer(source, destination):
 
 def build(slug, records):
     phase("generation")
-    if slug in ("boron", "cerium", "cesium"):
+    if slug == "indium":
+        for folder in ("ttf", "variable"):
+            Path("build", folder).mkdir()
+        for font in sorted(Path("base").glob("Inter*.ttf")):
+            folder = "variable" if font.name.startswith("InterVariable") else "ttf"
+            output = Path("build", folder, font.name.replace("Inter", "Indium", 1))
+            script("freeze", str(font), str(output))
+        script("finish", "build")
+    elif slug in ("tungsten-dings", "rhodium-web"):
+        sys.path.insert(0, str(Path("source").resolve()))
+        script("build_dings", slug, "--bases", "base", "--data", "source/data",
+               "--out", "build/ttf", METRICS=records)
+        Path("build/ttf/build-report.json").rename("build/build-report.json")
+    elif slug == "manganese-math":
+        Path("build/ttf").mkdir()
+        script("build_manganese", "base/STIXTwoMath_400Regular.ttf",
+               "build/ttf/ManganeseMath-Regular.ttf", "build/math.txt", METRICS=records)
+    elif slug == "sulfur-symbol":
+        import ttfautohint
+        sys.path.insert(0, str(Path("source").resolve()))
+        Path("build/ttf").mkdir()
+        Path("build/woff2").mkdir()
+        script("build_sulfur", "base/STIXTwoMath_400Regular.ttf", "source/symbol-slots.csv",
+               "build/raw.ttf", METRICS=records)
+        ttfautohint.ttfautohint(in_file="build/raw.ttf", out_file="build/hinted.ttf",
+                                symbol=True, no_info=True, windows_compatibility=True)
+        script("finish", "build/hinted.ttf", "build/ttf/SulfurSymbol-Regular.ttf",
+               "build/woff2/SulfurSymbol-Regular.woff2")
+    elif slug == "nickel-mono":
+        script("tools/prep", "base/Inconsolata[wdth,wght].ttf", "build/stage1", METRICS=records)
+        script("tools/build_nickel", "build/stage1", "build/stage2", METRICS=records)
+        script("tools/finish_nickel", "build/stage2", "build", METRICS=records)
+        for folder in ("ttf", "variable", "woff2"):
+            Path("build/fonts", folder).rename(Path("build", folder))
+    elif slug == "lutetium-mono":
+        script("tools/build_lutetium", "base", "build", METRICS=records)
+    elif slug in ("boron", "cerium", "cesium"):
         script("build_tg", slug, "base", "build", METRICS=records)
     elif slug in ("argon", "vanadium", "germanium", "calcium"):
         phase("intermediate")
@@ -60,6 +96,8 @@ def build(slug, records):
             stem = path.stem
             if slug == "silicon" and folder == "variable":
                 stem = stem.removesuffix("[opsz,wght]") + "-VF"
+            if slug == "nickel-mono" and folder == "variable":
+                stem = "NickelMono-Variable" + ("Italic" if "Italic" in stem else "")
             web = Path("fonts/woff2", stem + ".woff2")
             original = Path("build/woff2", web.name)
             if original.exists():
