@@ -141,11 +141,29 @@ export async function exercise(page, slug, scan, evaluate, report) {
       const shown = await count('#grid button');
       assert(shown > initial);
       await scan();
-      if (shown === 600 && (await read('#more')).visible) {
+      // Calculate the expected page from the selected style's Unicode ranges.
+      // The button and the displayed count can both be wrong after a render.
+      testing('pagination','#more');
+      const ranges = await evaluate(key => {
+        const script = [...document.scripts].find(s => s.textContent.includes('const D='));
+        const data = script.textContent.split('const D=')[1].split(', G=')[0];
+        return JSON.parse(data)[key].n;
+      },group);
+      const total = ranges.split(',').reduce((sum,range) => {
+        assert.match(range,/^[a-f0-9]+(-[a-f0-9]+)?$/i);
+        const [first,last=first] = range.split('-').map(n => parseInt(n,16));
+        assert(last >= first && last <= 0x10ffff);
+        return sum + last - first + 1;
+      },0);
+      assert.equal(shown,Math.min(total,600));
+      assert.equal((await read('#more')).visible,total > shown);
+      if (total > shown) {
         await reach('#more');
         await press('Enter');
         testing('pagination','#more');
-        assert(await count('#grid button') > shown);
+        const loaded = Math.min(shown+600,total);
+        assert.equal(await count('#grid button'),loaded);
+        assert.equal((await read('#more')).visible,total > loaded);
         const next = '#grid button:nth-child(' + (shown+1) + ')';
         await focus(next);
         await press('Space');
@@ -283,6 +301,7 @@ export async function exercise(page, slug, scan, evaluate, report) {
       await type('#f','zzzznoresult');
       testing('empty-results','#t');
       assert.equal(await count('#t .tile'),0);
+      await scan();
       await type('#f','');
       testing('clear-search','#t');
       assert(before && await count('#t .tile') === before);

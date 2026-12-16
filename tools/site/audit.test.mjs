@@ -35,7 +35,7 @@ test('shutdown after loss, timeout and interruption, then retry', async () => {
       if (error === 'closed') await browser.close();
       if (error === 'timeout') await new Promise(resolve => browser.once('disconnected', resolve));
       if (error === 'interrupted') process.emit('SIGTERM');
-    }, 500), new RegExp(error));
+    }, error === 'timeout' ? 500 : undefined), new RegExp(error));
     assert.equal(instance.isConnected(),false);
   }
   const browser = await chromium.launch();
@@ -110,6 +110,27 @@ test('browser regressions are reported against their actual controls', async t =
         writeFileSync(path,source);
       }
       assert(issues.some(([id,el]) => id === rule && el.includes(target)), JSON.stringify([slug,rule,issues]).slice(0,500));
+    }
+  } finally {
+    await browser.close();
+  }
+});
+
+test('missing pagination and empty-only clipping cannot disappear between scans', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'state-check-'));
+  t.after(() => rmSync(dir,{recursive:true,force:true}));
+  cpSync('site',dir,{recursive:true});
+  const files = inventory(dir), browser = await chromium.launch();
+  try {
+    for (const slug of ['argon-narrow','sulfur-symbol','molybdenum']) {
+      const pagination = slug === 'argon-narrow';
+      const path = files.get(slug + '/index.html'), source = readFileSync(path,'utf8');
+      const fault = pagination ? '#more{display:none}' : 'body:has(#t:empty) #cnt{height:2px;overflow:hidden}';
+      writeFileSync(path,source.replace('</style>',fault + '</style>'));
+      const issues = [];
+      await check(browser,files,slug,360,'light',(...args) => issues.push(args));
+      t.assert.ok(issues.some(([rule,el]) => pagination ? rule === 'pagination' && el === '#more'
+        : rule === 'clipping' && el === '#cnt'),JSON.stringify([slug,issues]));
     }
   } finally {
     await browser.close();
