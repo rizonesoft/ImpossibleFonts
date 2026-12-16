@@ -10,6 +10,7 @@ from pathlib import Path
 import sys
 
 from fontTools.ttLib import TTFont
+from fontTools.unicodedata import category, script
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -126,6 +127,16 @@ def check_public(folder, family):
         raise Discrepancy(f"{slug}: public layout changed")
 
 
+def letter_counts(face, ref, script_code):
+    """Count public letters in a claimed script and compare every one."""
+    codes = [cp for cp in face["widths"] if script(chr(int(cp))) == script_code
+             and category(chr(int(cp))).startswith("L")]
+    if not codes or any(cp not in ref["widths"] for cp in codes):
+        raise ValueError("incomplete shared script")
+    equal = sum(face["widths"][cp] * ref["upm"] == ref["widths"][cp] * face["upm"] for cp in codes)
+    return equal, len(codes)
+
+
 def rows(family, faces, records):
     entries = []
     direct = []
@@ -189,6 +200,13 @@ def report(root, records, day):
         digest = fingerprint(faces)
         if family["width_claim"] != claim or family["widths"] != text or family["layout_sha256"] != digest:
             errors.append(slug)
+        if slug == "cesium":
+            # The guide makes a separate per-style assertion for this alphabet.
+            for style in faces:
+                equal, total = letter_counts(faces[style], records[style], "Cyrl")
+                entries.extend(["", f"{style} matches {equal} of {total} shared Cyrillic letters."])
+                if equal != total:
+                    errors.append(style)
         sections.extend([f"## {family['name']} {family['version']} ({claim})", "",
                          f"Public layout SHA-256 \x60{digest}\x60", "",
                          "| Style | Source | Equal | Different | Max em | Lines |",

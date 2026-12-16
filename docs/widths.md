@@ -200,6 +200,14 @@ Public layout SHA-256 `1be0e22ec3703b6ec273484bb0ca0f53e2f197cd2f6e8898bc914f623
 | Cesium-Italic | direct | 646 | 6 | 39/256 | ======!!= |
 | Cesium-Regular | direct | 650 | 2 | 39/256 | ======!!= |
 
+Cesium-Bold matches 94 of 94 shared Cyrillic letters.
+
+Cesium-BoldItalic matches 94 of 94 shared Cyrillic letters.
+
+Cesium-Italic matches 94 of 94 shared Cyrillic letters.
+
+Cesium-Regular matches 94 of 94 shared Cyrillic letters.
+
 ## Copper 1.001 (partial)
 
 Public layout SHA-256 `a38ce22ffdc8a4aeb80c7021da90987a0af149c331a0d6054279c162bee19f49`

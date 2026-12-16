@@ -2,6 +2,9 @@
 
 import contextlib
 import io
+import hashlib
+import html
+import re
 import json
 from pathlib import Path
 import sys
@@ -68,6 +71,18 @@ class Widths(unittest.TestCase):
                 font["name"].setName("Version 9.999", 5, 3, 1, 0x407)
                 with self.assertRaisesRegex(ValueError, "version"):
                     w.check_version(font, "1.101", "Argon-Regular")
+
+    def test_script_counts(self):
+        face = example()
+        face["widths"].update({"1040": 617, "1041": 486})
+        reference = example(2)
+        reference["widths"].update({"1040": 1234, "1041": 972})
+        self.assertEqual(w.letter_counts(face, reference, "Cyrl"), (2, 2))
+        reference["widths"]["1040"] += 1
+        self.assertEqual(w.letter_counts(face, reference, "Cyrl"), (1, 2))
+        del reference["widths"]["1041"]
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            w.letter_counts(face, reference, "Cyrl")
 
     def test_version_fields_independently(self):
         for kind in ("ttf", "woff2"):
@@ -263,6 +278,42 @@ class PublicLayout(unittest.TestCase):
                         rebuild.compare_family(home, staged, slug)
 
 
+# The ledger checks the meaning of the claims. This separate inventory
+# detects changes outside the sentences those checks already know about.
+NUMBERS = re.compile(
+    r"\d+(?:[.,/]\d+)*(?:\s*%)?|[¼½¾⅐-⅞]|"
+    r"\b(?:no|none|all|every|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+    r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|"
+    r"seventy|eighty|ninety|hundred|thousand|million|half|quarter|third|double|twice)\b", re.I)
+
+
+def publication_paths():
+    yield from (ROOT / name for name in (
+        "README.md", "site/index.html", "substitution/45-impossible-os-fonts.conf",
+        "substitution/impossible-os-font-substitutes.reg", "system/impossible-os-font-substitutes.reg"))
+    for slug in w.measure.REFERENCE_FAMILIES:
+        home = ROOT / "families" / slug
+        yield home / "docs/README.md"
+        yield home / "specimen/index.html"
+        yield ROOT / "site" / slug / "index.html"
+        for pattern in ("config/*.conf", "substitution/*.conf"):
+            yield from home.glob(pattern)
+    # Shared generators can also live under an unmeasured sibling.
+    for pattern in ("**/*spec*.py", "**/*.html", "**/gen.py"):
+        yield from (ROOT / "families").glob("*/source/" + pattern)
+
+
+def publication_inventory():
+    result = {}
+    for path in sorted(set(publication_paths())):
+        # Read complete sources, including templates, JS data and metadata.
+        # Keep positions relative to other numbers, independent of line wrapping.
+        text = html.unescape(path.read_text(encoding="utf-8"))
+        numbers = [m.group().casefold() for m in NUMBERS.finditer(text)]
+        result[path.relative_to(ROOT).as_posix()] = hashlib.sha256(w.measure.encode(numbers)).hexdigest()
+    return result
+
+
 class Claims(unittest.TestCase):
     def check_occurrences(self, prose, phrase, expected=1):
         import re
@@ -350,6 +401,25 @@ class Claims(unittest.TestCase):
             self.check_occurrences(prose, phrase)
 
 
+    def test_publication_inventory(self):
+        approved = json.loads((ROOT / "tests/publication_numbers.json").read_text())
+        current = publication_inventory()
+        self.assertEqual(current.keys(), approved.keys())
+        for path, digest in current.items():
+            self.assertEqual(digest, approved[path], f"{path}: review changed numbers against docs/widths.md")
+
+    def test_publication_changes_outside_known_phrases(self):
+        read = Path.read_text
+        for path, addition in (("families/boron/source/specimen_config.py", "Two glyphs"),
+                               ("families/cesium/docs/README.md", "94 letters"),
+                               ("families/selenium-ui/specimen/index.html", "84.1%"),
+                               ("site/argon/index.html", "1,234")):
+            def change(source, *args, **kwargs):
+                text = read(source, *args, **kwargs)
+                return text + addition if source == ROOT / path else text
+            with self.subTest(path=path), patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
+                self.test_publication_inventory()
+
     def test_public_ledger(self):
         ledger = (ROOT / "docs/widths.md").read_text()
         families = w.catalogue(ROOT)
@@ -375,6 +445,13 @@ class Claims(unittest.TestCase):
                 self.assertEqual(len(section), 2)
                 body = section[1].split("\n## ")[0]
                 self.assertIn(family["layout_sha256"], body)
+                if slug == "cesium":
+                    for style in inventory[slug]:
+                        with TTFont(home / "fonts/ttf" / (style + ".ttf")) as font:
+                            face = w.layout(font)
+                        _, total = w.letter_counts(face, face, "Cyrl")
+                        self.assertIn(f"{style} matches {total} of {total} shared Cyrillic letters.", body)
+                        self.check_occurrences((home / "docs/README.md").read_text(), f"All {total} Cyrillic letters")
                 lines = [line.strip("| ").split(" | ") for line in body.splitlines() if line.startswith("| ")]
                 self.assertEqual([l[0] for l in lines[2:]], list(inventory[slug]))
                 direct = []
@@ -521,6 +598,16 @@ class Claims(unittest.TestCase):
             with self.subTest(slug=slug), patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
                 Claims("test_specimen_counts").test_specimen_counts()
 
+    def test_subgroup_mutation(self):
+        read = Path.read_text
+        def change(path, *args, **kwargs):
+            text = read(path, *args, **kwargs)
+            if path == ROOT / "families/cesium/docs/README.md":
+                return text.replace("All 94 Cyrillic letters", "All 95 Cyrillic letters")
+            return text
+        with patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
+            Claims("test_public_ledger").test_public_ledger()
+
     def test_written_exception_mutation(self):
         read = Path.read_text
         def change(path, *args, **kwargs):
@@ -566,15 +653,7 @@ class Claims(unittest.TestCase):
             r"same widths and line spacing as (?:Georgia|Times New Roman|Courier New|Calibri)|"
             r"width matches \(the same line breaks\)|all 445 shared characters|"
             r"every character it shares with Georgia takes Georgia.s exact width", re.I)
-        paths = [ROOT / path for path in (
-            "README.md", "site/index.html", "system/impossible-os-font-substitutes.reg",
-            "substitution/45-impossible-os-fonts.conf", "substitution/impossible-os-font-substitutes.reg")]
-        for slug in w.measure.REFERENCE_FAMILIES:
-            home = ROOT / "families" / slug
-            paths.extend([home / "docs/README.md", home / "specimen/index.html", ROOT / "site" / slug / "index.html"])
-            for pattern in ("source/**/*spec*.py", "source/**/*.html", "source/gen.py",
-                            "config/*.conf", "substitution/*.conf"):
-                paths.extend(home.glob(pattern))
+        paths = set(publication_paths())
 
         def check(text):
             self.assertIsNone(stale.search(" ".join(html.unescape(text).split())))
