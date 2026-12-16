@@ -28,6 +28,18 @@ def prepare(path, data, mode):
     path.chmod(mode)
 
 
+def outputs(folder):
+    # Globs and path predicates can silently turn an I/O failure into missing output.
+    for source in sorted(folder.iterdir()):
+        entry = source.lstat()
+        if stat.S_ISDIR(entry.st_mode):
+            yield from outputs(source)
+        elif stat.S_ISREG(entry.st_mode) and entry.st_nlink == 1:
+            yield source
+        else:
+            raise ValueError("unsafe staged output")
+
+
 def digest(path):
     try:
         entry = path.lstat()
@@ -39,9 +51,8 @@ def digest(path):
 
 
 def recover(root, pending, retired):
-    if not os.path.lexists(pending):
-        return
-    directory(pending)
+    if not stat.S_ISDIR(os.lstat(pending).st_mode):
+        raise ValueError("unsafe recovery journal")
     manifest = pending / "manifest.json"
     if not digest(manifest):
         raise ValueError("missing recovery manifest")
@@ -83,7 +94,11 @@ def publication(destination):
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         pending = root / ".symbol-publication"
-        if os.path.lexists(pending):
+        try:
+            os.lstat(pending)
+        except FileNotFoundError:
+            pass
+        else:
             with tempfile.TemporaryDirectory(dir=root) as temp:
                 recover(root, pending, Path(temp) / "retired")
         # Reuse the original staging name for retirement so no directory allocation
@@ -94,12 +109,12 @@ def publication(destination):
             output.mkdir()
             yield output
             entries = []
-            for source in sorted(output.rglob("*")):
-                if source.is_dir():
-                    continue
+            for source in outputs(output):
                 target = root / source.relative_to(output)
                 directory(target.parent)
                 before, after = digest(target), digest(source)
+                if after is None:
+                    raise ValueError("missing staged output")
                 if before == after:
                     continue
                 index = len(entries)

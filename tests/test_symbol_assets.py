@@ -158,3 +158,35 @@ class SymbolAssets(unittest.TestCase):
             with publish(root) as output:
                 (output / "a").write_bytes(b"retry")
             self.assertEqual((root / "a").read_bytes(), b"retry")
+
+    def test_storage_errors_before_publication(self):
+        publish = runpy.run_path(str(SOURCE / "publication.py"))["publication"]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "first"
+            target.write_bytes(b"prior")
+            scan = os.scandir
+
+            def fail_scan(path):
+                if not isinstance(path, int) and Path(path).name == "second":
+                    raise OSError(5, "cannot scan output")
+                return scan(path)
+
+            with patch.object(os, "scandir", fail_scan), self.assertRaisesRegex(OSError, "cannot scan"), publish(root) as output:
+                (output / "first").write_bytes(b"new")
+                (output / "second").mkdir()
+                (output / "second/map.csv").write_bytes(b"new")
+            self.assertEqual(target.read_bytes(), b"prior")
+            self.assertFalse((root / "second").exists())
+            original = os.lstat
+
+            def fail_lookup(path, *args, **kwargs):
+                if Path(path).name == ".symbol-publication":
+                    raise OSError(5, "cannot inspect journal")
+                return original(path, *args, **kwargs)
+
+            with patch.object(os, "lstat", fail_lookup), self.assertRaisesRegex(OSError, "inspect journal"), publish(root):
+                self.fail("generator ran despite a storage error")
+            with publish(root) as output:
+                (output / "first").write_bytes(b"retry")
+            self.assertEqual(target.read_bytes(), b"retry")
