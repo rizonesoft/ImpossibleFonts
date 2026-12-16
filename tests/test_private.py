@@ -93,7 +93,7 @@ class Inventory(unittest.TestCase):
         for slug, key in (("barium", "Barium-Bold"), ("silicon", "Silicon[opsz,wght]")):
             record = next(f for f in entries["families"] if f["slug"] == slug)["measured_from"][key]
             original = record.pop("location")
-            for value in (None, "", " "):
+            for value in (None, "", " ", "Regular", "default" if original == "Bold" else "Text-Bold"):
                 if value is not None:
                     record["location"] = value
                 with self.subTest(key=key, value=value), patch.object(Path, "read_text", return_value=json.dumps(entries)):
@@ -372,6 +372,18 @@ class Private(unittest.TestCase):
             if arg == "nickel":
                 self.assertIn(b"--lh:normal", result)
 
+    def test_gold_and_nickel_docs(self):
+        gold = ROOT / "families/gold"
+        for slug in ("gold", "platinum"):
+            script = ROOT / "families" / slug / "source/make_specimen.py"
+            self.execute(script, "gd", gold / "fonts/variable/Gold[wght].ttf", self.root)
+            page = (self.root / "index.html").read_bytes()
+            self.assertTrue(page == (gold / "specimen/index.html").read_bytes())
+            self.assertNotIn(b"Garamond sets its lines", page)
+        for path in (gold / "docs/README.md", ROOT / "families/nickel-mono/docs/README.md",
+                     ROOT / "site/gold/index.html"):
+            self.assertNotRegex(path.read_text(), r"Consolas Windows limits \(\d|hhea and typo \d|Garamond sets its lines")
+
     def test_public_disclosures(self):
         for slug in ("nickel-mono", "manganese-math", "argon-narrow"):
             folder = ROOT / "families" / slug
@@ -516,6 +528,18 @@ class Command(unittest.TestCase):
                 self.failure("check reference sample.ttf face 0")
         self.font.write_bytes(original)
         self.retry()
+
+    def test_borrowed_consumer(self):
+        with TTFont(self.font) as font:
+            font["name"].setName("Verdana", 4, 3, 1, 1033)
+            font.save(self.font)
+        m.inventory.return_value = {"vanadium": {
+            "Vanadium-Regular": {"file": self.font.name},
+            "Vanadium-ExtraLight": {"file": self.font.name, "borrowed_from": "Vanadium-Regular"}}}
+        path = m.publish(self.out, m.encode(m.collect()))
+        with patch.dict(m.os.environ, {"IMPOSSIBLE_METRICS": path.stem}):
+            styles = m.selected("vanadium")
+        self.assertEqual(styles["Vanadium-ExtraLight"], {**styles["Vanadium-Regular"], "borrowed": 1})
 
     def test_before_link(self):
         fdopen = m.os.fdopen

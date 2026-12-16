@@ -21,6 +21,62 @@ SKILL = ROOT / ".codex/skills/font-family-builder/scripts/read_metrics.py"
 EXCLUDED = {"iodine", "neodymium", "neon", "tellurium-mono", "molybdenum", "bismuth", "indium"}
 
 
+REFERENCE_FAMILIES = {
+    "argon": "Arial", "argon-narrow": "Arial Narrow", "argon-rounded": "Arial Rounded MT",
+    "titanium": "Times New Roman", "cobalt-mono": "Courier New", "carbon": "Calibri",
+    "calcium": "Cambria", "manganese-math": "Cambria Math", "germanium": "Georgia",
+    "vanadium": "Verdana", "selenium-ui": "Segoe UI", "nickel-mono": "Consolas",
+    "platinum": "Palatino Linotype", "gold": "Garamond", "cesium": "Century Gothic",
+    "copper": "Comic Sans MS", "rhodium-web": "Webdings", "sulfur-symbol": "Symbol",
+    "thallium": "Tahoma", "terbium": "Trebuchet MS", "lutetium-mono": "Lucida Console",
+    "iridium": "Impact", "boron": "Bookman Old Style", "cerium": "Century Schoolbook",
+    "francium": "Franklin Gothic", "tungsten-dings": "Wingdings", "barium": "Bahnschrift",
+    "silicon": "Sitka Text",
+}
+
+
+def expected_name(slug, name):
+    family = REFERENCE_FAMILIES[slug]
+    stem, _, style = name.partition("-")
+    if slug == "tungsten-dings":
+        return family + stem.removeprefix("TungstenDings")
+    if slug == "barium":
+        return family
+    if slug == "silicon":
+        return family + (" Italic" if "Italic" in name else "")
+    style = style.replace("Oblique", "Italic")
+    return family if style == "Regular" else family + " " + style
+
+
+def expected_location(slug, name):
+    if slug == "barium":
+        return name.removeprefix("Barium-")
+    if slug == "silicon":
+        if "[" in name:
+            return "default"
+        return name.removeprefix("Silicon").removesuffix("-Regular")
+    return None
+
+
+def normal(label):
+    return label.casefold().replace(" ", "")
+
+
+class InvalidReference(ValueError):
+    def __init__(self, filename, face, detail):
+        super().__init__(f"{filename} face {face}: {detail}")
+        self.filename = filename
+        self.face = face
+
+
+class MissingDirectory(ValueError):
+    pass
+
+
+class ReadbackError(ValueError):
+    pass
+
+
 def module(path):
     spec = importlib.util.spec_from_file_location(path.stem, path)
     result = importlib.util.module_from_spec(spec)
@@ -71,7 +127,7 @@ def vary(font, location):
                 setattr(font[tag], attr, getattr(font[tag], attr) + otRound(store[record.VarIdx]))
 
 
-def read(path, face=0, slots=None, math_fields=(), location=None):
+def read(path, face=0, slots=None, math_fields=(), location=None, expected=None):
     try:
         if not path.is_file() or path.is_symlink():
             raise ValueError("missing or unsafe reference")
@@ -100,6 +156,8 @@ def read(path, face=0, slots=None, math_fields=(), location=None):
             reader = module(SKILL)
             reader.TTFont = lambda *args, **kwargs: font
             values = reader.read(path)
+            if expected and normal(values["name"] or "") != normal(expected):
+                raise ValueError("reference identity mismatch")
             if not values["widths"]:
                 raise ValueError("empty required coverage")
             result = {k: v for k, v in values["vert"].items() if v is not None}
@@ -115,8 +173,8 @@ def read(path, face=0, slots=None, math_fields=(), location=None):
             return result
     except Exception as exc:
         reason = str(exc) if isinstance(exc, ValueError) and str(exc).startswith(
-            ("missing ", "empty ", "unapproved ", "variable ")) else "invalid reference"
-        raise ValueError(f"{path.name} face {face}: {reason}") from exc
+            ("missing ", "empty ", "unapproved ", "variable ", "reference identity ")) else "invalid reference"
+        raise InvalidReference(path.name, face, reason) from exc
 
 
 def directory():
@@ -126,7 +184,7 @@ def directory():
         raise ValueError("invalid paths configuration")
     value = paths.get("metrics")
     if not isinstance(value, str) or not value.strip():
-        raise ValueError("configure paths.metrics outside the repository")
+        raise MissingDirectory("configure paths.metrics outside the repository")
     try:
         return Path(value).expanduser()
     except RuntimeError as exc:
@@ -170,12 +228,16 @@ def publish_locked(folder, fd, data):
     if not os.path.lexists(path):
         tmp = os.open(folder, os.O_TMPFILE | os.O_RDWR, 0o600)
         with os.fdopen(tmp, "wb") as stream:
-            stream.write(data)
+            if stream.write(data) != len(data):
+                raise OSError("short snapshot write")
             stream.flush()
             os.fsync(tmp)
             os.link(f"/proc/self/fd/{tmp}", path.name, dst_dir_fd=fd, follow_symlinks=True)
     os.fsync(fd)
-    verify(path, data)
+    try:
+        verify(path, data)
+    except (OSError, ValueError) as exc:
+        raise ReadbackError("unowned, damaged or stale private snapshot") from exc
     return path
 
 
@@ -260,15 +322,18 @@ def inventory():
         if not isinstance(styles, dict) or set(styles) != expected or not any(styles.values()):
             raise ValueError(f"{slug}: incorrect reference styles")
         for name, record in styles.items():
-            if record is None:
+            borrowed = "Vanadium-Regular" if name == "Vanadium-ExtraLight" else None
+            if record is None and not borrowed:
                 continue
-            if (not isinstance(record, dict) or record.keys() - {"file", "face", "location"}
+            if (not isinstance(record, dict) or record.keys() - {"file", "face", "location", "borrowed_from"}
+                    or record.get("borrowed_from") != borrowed
+                    or ("borrowed_from" in record and not borrowed)
+                    or (borrowed and styles[borrowed] != {"file": record.get("file")})
                     or not isinstance(record.get("file"), str) or Path(record["file"]).name != record["file"]
                     or Path(record["file"]).suffix.lower() not in {".ttf", ".ttc"}
                     or type(record.get("face", 0)) is not int or record.get("face", 0) < 0
-                    or ("location" in record) != (slug in {"barium", "silicon"})
-                    or ("location" in record and (not isinstance(record["location"], str)
-                                                   or not record["location"].strip()))):
+                    or record.get("location") != expected_location(slug, name)
+                    or ("location" in record and record["location"] is None)):
                 raise ValueError(f"{slug}/{name}: malformed reference")
     return records
 
@@ -281,12 +346,13 @@ def collect():
         for name, ref in styles.items():
             if ref is None:
                 continue
-            try:
-                result[slug][name] = read(WINDOWS / ref["file"], face=ref.get("face", 0),
-                                          slots=slots_for(slug, name), location=ref.get("location"),
-                                          math_fields=MATH_FIELDS if slug == "manganese-math" else ())
-            except ValueError as exc:
-                raise ValueError(f"{slug}/{name}: {exc}") from exc
+            source = ref.get("borrowed_from", name)
+            result[slug][name] = read(
+                WINDOWS / ref["file"], face=ref.get("face", 0), slots=slots_for(slug, name),
+                location=ref.get("location"), expected=expected_name(slug, source),
+                math_fields=MATH_FIELDS if slug == "manganese-math" else ())
+            if source != name:
+                result[slug][name]["borrowed"] = 1
     return {"private_metrics": 1, "inventory": list(hashlib.sha256(encode(records)).digest()), "families": result}
 
 
@@ -311,17 +377,34 @@ def selected(slug):
 
 
 def main():
+    message = "check local settings and paths.metrics"
     try:
         folder = directory()
+        message = "check private directory location, ownership and permissions"
         with locked(folder) as fd:
+            message = "check the reference inventory and public slot maps"
             data = collect()
+            message = "cannot publish snapshot, check storage and retry"
             path = publish_locked(folder, fd, encode(data))
         count = sum(map(len, data["families"].values()))
         print(f"{len(data['families'])} families, {count} reference styles, private snapshot {path.name}")
-    except (OSError, ValueError, TypeError, KeyError) as exc:
-        print(f"measure: {exc}", file=sys.stderr)
-        return 1
-    return 0
+        return 0
+    except KeyboardInterrupt:
+        print("measure: interrupted, retry measurement", file=sys.stderr)
+        return 130
+    except MissingDirectory:
+        message = "configure paths.metrics outside the repository"
+    except BlockingIOError:
+        message = "private directory busy, retry later"
+    except InvalidReference as exc:
+        message = f"check reference {exc.filename} face {exc.face}"
+    except ReadbackError:
+        message = "cannot verify snapshot, check private storage"
+    except (OSError, ValueError, TypeError, KeyError):
+        # Report the failing operation without an exception's private payload.
+        pass
+    print(f"measure: {message}", file=sys.stderr)
+    return 1
 
 
 if __name__ == "__main__":

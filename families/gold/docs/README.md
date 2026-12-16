@@ -52,10 +52,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
 
 ## What was improved
 
-1. **Garamond's line spacing.** EB Garamond spaces lines 1.305 em apart (1.437 em in older Windows apps);
-   Garamond spaces them 1.125 em apart. Gold uses Garamond's 1.125 em (hhea and typo 862 / -263 / 0,
-   USE_TYPO_METRICS on), so a page set in Garamond keeps its number of lines. See Metric compatibility for the
-   older Windows apps.
+1. **Garamond's line spacing.** Gold uses the reference spacing in applications that honor typographic metrics. The older Windows behavior is described below.
 2. **Ten static fonts with Windows hinting** from the variable fonts, including a true Bold Italic (above), with
    proper style names and linking, so Gold installs and behaves like a normal four-style family in Office.
 3. **Characters EB Garamond lacked**:
@@ -78,14 +75,8 @@ ordinals, historical ligatures, swashes and its seven stylistic sets.
 
 Checked against Garamond 2.40 (Regular, Italic and Bold). Results in `docs/checks/metric-check-1.000.txt`.
 
-- **Line spacing: matches.** hhea and typo 862 / -263 / 0 at 1000 units per em is Garamond's hhea
-  1765 / -539 / 0 at 2048 units: lines 1.125 em apart in browsers, DirectWrite apps (current Word, for
-  example), macOS and Linux, as with Garamond.
-- **Older Windows (GDI) apps: close, not identical.** GDI apps space lines by the win values. Garamond's are
-  1765 / 539 (1.125 em). EB Garamond's descenders reach lower than Garamond's (g, j, p, q, y go to about
-  -260 to -317), so Garamond's win values would cut the bottoms off ordinary letters in those apps. Gold uses
-  890 / 320 (1.21 em), which covers every Western and Central European letter at every weight. In GDI apps
-  Gold's lines are therefore about 7.5% further apart than Garamond's.
+- **Line spacing.** Gold matches Garamond in browsers and applications that use the horizontal header or typographic metrics.
+- **Older Windows applications.** GDI uses a taller line box to accommodate the deeper descenders of EB Garamond. The extra space can affect page breaks.
 - **Advance widths: not matched, on purpose.** Monotype Garamond and EB Garamond are different drawings of
   Garamond's type, with different proportions (Monotype's italic in particular is much narrower). Measured on
   the 73 basic letters, figures and punctuation, fitting EB Garamond into Garamond's widths would have

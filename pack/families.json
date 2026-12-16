@@ -196,7 +196,7 @@
       "measured_from": {
         "Vanadium-Bold": {"file": "verdanab.ttf"},
         "Vanadium-BoldOblique": {"file": "verdanaz.ttf"},
-        "Vanadium-ExtraLight": {"file": "verdana.ttf"},
+        "Vanadium-ExtraLight": {"file": "verdana.ttf", "borrowed_from": "Vanadium-Regular"},
         "Vanadium-Oblique": {"file": "verdanai.ttf"},
         "Vanadium-Regular": {"file": "verdana.ttf"},
         "VanadiumCondensed-Bold": null,

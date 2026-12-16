@@ -80,7 +80,7 @@ Greek and Cyrillic.
 ## Known rough edges
 
 - Inconsolata's x-height and capitals are slightly smaller than their Consolas counterparts.
-- 42 accented capitals and comma-below letters reach above or below the Consolas Windows limits (1884 / 514), so GDI apps on Windows can clip their very tops or bottoms, as they also can with Consolas. The ExtraBold and Black weights clip a few more.
+- 42 accented capitals and comma-below letters reach above or below the Consolas Windows limits, so GDI apps on Windows can clip their very tops or bottoms, as they also can with Consolas. The ExtraBold and Black weights clip a few more.
 - The 7 `dlig` ligature glyphs are wider than one cell, as in Inconsolata. They only appear if `dlig` is switched on.
 - The italics are an oblique (slanted roman), not a true cursive italic like Consolas Italic.
 - Four symbols (⇐ ⇒ ⇔ ❯) keep one weight across the variable range.

@@ -6,10 +6,12 @@ import subprocess
 import sys
 
 FAMILIES = re.compile(
-    r"^(Arial|Times New Roman|Courier New|Calibri|Cambria|Georgia|Verdana|Segoe|Consolas|"
+    r"^(Candara|Corbel|Constantia|Gabriola|Gadugi|Ebrima|Javanese Text|Leelawadee|Myanmar Text|"
+    r"Nirmala UI|Sylfaen|SimSun|SimHei|Microsoft|Mongolian Baiti|MV Boli|"
+    r"Arial|Times New Roman|Courier New|Calibri|Cambria|Georgia|Verdana|Segoe|Consolas|"
     r"Palatino Linotype|Garamond|Century Gothic|Comic Sans MS|Wingdings|Webdings|Symbol|"
     r"Tahoma|Trebuchet MS|Lucida Console|Impact|Franklin Gothic|Bahnschrift|Bookman Old Style|"
-    r"Century Schoolbook|Sitka|Marlett|Terminal|Microsoft (?:YaHei|JhengHei)|DengXian|"
+    r"Century Schoolbook|Sitka|Marlett|Terminal|DengXian|"
     r"Meiryo|Yu Gothic|Malgun Gothic|MS Gothic|NSimSun|MingLiU|GulimChe)(?:[ _-]|$)", re.I)
 
 
