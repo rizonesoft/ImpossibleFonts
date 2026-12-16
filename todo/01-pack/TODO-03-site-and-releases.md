@@ -75,11 +75,21 @@ A font that changes has to be copied into `site/` by hand today, in three places
 
 ## 2. Website for every reader and screen
 
+> **Started:** 2026-12-16T19:54Z
+
 The pages were made quickly and never checked with a keyboard, a screen reader's rules or a phone.
 
 **Phase:** 1
 **Needs:** none
 **Surface:** no
+
+**Threat model:** One trusted writer on WSL, Linux CI, Node 22, Python 3.13 and 3.14, offline headless Chromium. Use trusted repository scripts, pinned dependencies and an isolated browser context without credentials. Treat the site tree, CLI path, markup, metadata and resource references as untrusted. Reject missing or extra pages, escaping links, malformed input, symlinks, non-regular files and incomplete runs. No hostile concurrent path replacement. Preserve section 1 locking, recovery, licence, comparison and resource checks. The read-only audit must not load the network or expose files outside the site. Report page, viewport, theme, rule and element. Close browser resources on error, timeout or interruption, fail with a nonzero status and support retry.
+
+**Corrected 2026-12-16:** Use the 35 slugs in `pack/site.json` plus the index and check all 144 rendered combinations. Run axe WCAG A and AA through 2.2 and best practices without exclusions. Inspect actual keyboard reachability and focus, page width, letter clipping and rendered states with fonts ready. Retain deliberate local scrolling for long samples and code and keep it keyboard accessible. Verify the visible theme, readable controls and working demos in both schemes. Preserve the existing font identities, drawings and spacing claims. Record the baseline faults by page and element in scratch, document the repairs and their limits in `docs/site.md`.
+
+**Publication:** Correct the family sources, generators and shared templates, including hand-authored specimens. The index owns its own metadata. The builder owns the return link and shared publication metadata. Validate exact page-specific canonical URLs under https://fonts.impossibleos.co/ and the existing social image. Keep both resource checkers strict on actual loads, allowing only a genuine non-fetching canonical link. Remove the Open points navigation and section and point readers to the implementation plan. Update `site/README.md`. Review any changed numerical publication evidence against the ledger. Preserve independent site and pack checks.
+
+**Verification:** Use a local locked npm installation in `tools/site/` and exercise the audit in CI with Chromium. Mutate a real label, contrast, focus indicator, viewport overflow, clipped text and metadata separately. Require exit 1 for the removed label and verify reported targets. Also exercise malformed and unsafe paths, missing pages and recovery. Run the successful checkpoint again on the committed publication. Keep the full audit read-only. The command is `node tools/site/audit.mjs site`.
 
 **Build order:**
 
