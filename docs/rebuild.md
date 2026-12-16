@@ -5,17 +5,17 @@
 Use WSL on a licensed Windows host with uv, Python 3.13 and bubblewrap. Follow [private measurements](private-metrics.md) to set up the private directory, run tools/measure.py and select its digest with IMPOSSIBLE_METRICS. The digest and reference fonts stay on that machine. Run this from the repository root.
 
 ~~~sh
-uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui
+command -p python3 -I tools/rebuild.py argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui
 ~~~
 
-The caller can use Python 3.13 or 3.14. The launcher selects Python 3.13 and tools/requirements-build.txt for recipes. The dependency graph builds Argon once before its consumers. Asking for a dependent on its own also builds Argon. A failed comparison stops the batch. Fix the reported cause and rerun the same command. A rebuild starts by replacing that family's disposable work directory.
+Use the shell builtin command with -p to select system Python on the default search path. Isolated mode ignores caller Python settings. Install uv in ~/.local/bin or a system bin directory. The launcher ignores caller uv settings and searches these locations itself. The caller can use Python 3.13 or 3.14. The launcher selects Python 3.13 and tools/requirements-build.txt for recipes. The dependency graph builds Argon once before its consumers. Asking for a dependent on its own also builds Argon. A failed comparison stops the batch. Fix the reported cause and rerun the same command. A rebuild starts by replacing that family's disposable work directory.
 
 Each measured recipe gets a new filesystem view containing its Python sources, the verified bases, the runtime and the family's staging area. The parent remeasures the references, verifies the selected snapshot and passes only that family's records through an anonymous memory file. Conversion and hinting run without network access. The parent compares the results against the released files outside the recipe view. Do not publish build intermediates.
 
 Use the following command to diagnose an existing output without running a generator. Substitute any one family slug. Both modes use the same lock and font comparison.
 
 ~~~sh
-uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py --compare-only argon
+command -p python3 -I tools/rebuild.py --compare-only argon
 ~~~
 
 ## Changes since v2.004

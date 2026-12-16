@@ -111,7 +111,7 @@ class Rebuild(unittest.TestCase):
             with self.subTest(slug=slug):
                 self.assertTrue(recipes[slug])
                 home = ROOT / "families" / slug
-                self.assertIn("python tools/rebuild.py " + slug, (home / "source/README.md").read_text())
+                self.assertIn("command -p python3 -I tools/rebuild.py " + slug, (home / "source/README.md").read_text())
                 for path in home.rglob("*"):
                     if path.is_file():
                         data = path.read_bytes()
@@ -382,21 +382,58 @@ Path('fonts/item.psf').write_bytes(Path('base/base.ttf').read_bytes() + record["
         fake = self.root / "uv"
         fake.write_text("#!/bin/sh\nexit 41\n")
         fake.chmod(0o755)
-        env = dict(os.environ, IMPOSSIBLE_METRICS=first, UV_PROJECT=str(self.root), UV_PYTHON="3.6",
+        shutil.copy2(fake, self.root / "python3")
+        env = dict(os.environ, PYTHONHOME=str(self.root), PYTHONPATH=str(self.root),
+                   IMPOSSIBLE_METRICS=first, UV_PROJECT=str(self.root), UV_PYTHON="3.6",
                    UV_CONSTRAINT="missing", PATH=str(self.root) + ":" + os.environ["PATH"])
         staged = self.root / "build/rebuild/argon"
         (staged / "build").mkdir(parents=True)
         (staged / "build/old").touch()
 
+        import fcntl
+        import stat
+
+        documented = (ROOT / "docs/rebuild.md").read_text().split("~~~sh\n")[1].splitlines()[0]
+        launcher = documented.split("tools/rebuild.py")[0] + "tools/rebuild.py"
+        retained = {}
+
+        def inspect_tree():
+            result = {}
+            for p in self.root.parent.rglob("*"):
+                info = p.lstat()
+                payload = None
+                if stat.S_ISREG(info.st_mode):
+                    if p in retained:
+                        handle = retained[p]
+                        self.assertTrue(os.path.samestat(info, os.fstat(handle.fileno())))
+                        payload = os.pread(handle.fileno(), info.st_size, 0)
+                    elif not info.st_mode & 0o444:
+                        self.fail(f"cannot inspect surviving file {p.name}")
+                    else:
+                        payload = p.read_bytes()
+                    if p.is_relative_to(staged.parent):
+                        self.assertNotIn(b"1234567", payload)
+                        self.assertNotIn(env["IMPOSSIBLE_METRICS"].encode(), payload)
+                elif stat.S_ISLNK(info.st_mode):
+                    payload = p.readlink()
+                result[p.relative_to(self.root.parent)] = (info.st_mode, info.st_ino, info.st_nlink,
+                                                         info.st_mtime_ns, info.st_ctime_ns, payload)
+            return result
+
         def invoke(args, code, expected):
-            result = subprocess.run([sys.executable, str(tools / "rebuild.py"), *args], cwd=self.root,
-                                    env=env, capture_output=True)
+            checking = args[0] == "--compare-only"
+            if checking:
+                before = inspect_tree()
+            result = subprocess.run(["/bin/sh", "-c", launcher + ' "$@"', "rebuild", *args],
+                                    cwd=self.root, env=env, capture_output=True)
             self.assertEqual(result.returncode, code, result.stderr[:500])
             self.assertIn(expected, result.stdout + result.stderr)
-            for content in [result.stdout, result.stderr] + [p.read_bytes() for p in staged.parent.rglob("*")
-                                                            if p.is_file() and p.stat().st_mode & 0o444]:
+            for content in (result.stdout, result.stderr):
                 self.assertNotIn(b"1234567", content)
                 self.assertNotIn(env["IMPOSSIBLE_METRICS"].encode(), content)
+            after = inspect_tree()
+            if checking:
+                self.assertTrue(before == after, "comparison modified the fixture")
         reference = home / "fonts/item.psf"
         reference.write_bytes(self.data + (711).to_bytes(2))
         invoke(["argon"], 0, b"argon: equal")
@@ -407,26 +444,40 @@ Path('fonts/item.psf').write_bytes(Path('base/base.ttf').read_bytes() + record["
         reference.write_bytes(self.data + (843).to_bytes(2))
         invoke(["argon"], 0, b"argon: equal")
         output = staged / "fonts/item.psf"
-        for name in ("extra", "missing", "unreadable"):
-            if name == "extra":
-                extra = output.with_name("extra.psf")
-                extra.touch()
-            elif name == "missing":
-                output.unlink()
-            else:
-                output.chmod(0)
-            invoke(["--compare-only", "argon"], 1, b"argon")
-            if name == "extra":
-                extra.unlink()
-            else:
-                if output.exists():
-                    output.chmod(0o644)
-                output.write_bytes(reference.read_bytes())
-            invoke(["--compare-only", "argon"], 0, b"argon: equal")
-        invoke(["--compare-only", "unknown"], 1, b"unknown")
+        check = ["--compare-only", "argon"]
+        extra = output.with_name("extra.psf")
+        extra.touch()
+        invoke(check, 1, b"extra.psf: unexpected output")
+        extra.unlink()
+        invoke(check, 0, b"argon: equal")
+        output.unlink()
+        invoke(check, 1, b"item.psf: missing output")
+        output.write_bytes(reference.read_bytes())
+        invoke(check, 0, b"argon: equal")
+        with output.open("rb") as handle:
+            output.chmod(0)
+            with self.assertRaisesRegex(AssertionError, "cannot inspect surviving file item.psf"):
+                inspect_tree()
+            retained[output] = handle
+            invoke(check, 1, b"unreadable")
+            output.chmod(0o644)
+            del retained[output]
+        invoke(check, 0, b"argon: equal")
+        link = staged / "base/link"
+        link.symlink_to(reference)
+        invoke(check, 1, b"unsafe entry")
+        link.unlink()
+        invoke(check, 0, b"argon: equal")
+        with (self.root / "build/rebuild.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            invoke(check, 1, b"another rebuild holds build/rebuild.lock")
+        invoke(check, 0, b"argon: equal")
+        invoke(["--compare-only", "unknown"], 1, b"unknown family")
+        invoke(check, 0, b"argon: equal")
         output.write_bytes(b"broken")
-        invoke(["--compare-only", "argon"], 1, b"item.psf: bytes differ")
-        self.assertEqual(output.read_bytes(), b"broken")
+        invoke(check, 1, b"item.psf: bytes differ")
+        output.write_bytes(reference.read_bytes())
+        invoke(check, 0, b"argon: equal")
         source.write_text("import json,sys\nraise RuntimeError(json.load(sys.stdin))")
         invoke(["argon"], 1, b"argon")
         source.write_text(probe)
@@ -476,6 +527,17 @@ shutil.copyfile = fail
             finish.write_text(prepare)
             invoke(["iridium"], 0, b"argon: equal\niridium: equal")
             self.assertTrue((staged.parent / "iridium/base/Argon-Bold.ttf").read_bytes() == font.read_bytes())
+
+        desktop = staged / "fonts/ttf/Argon-Bold.ttf"
+        full = desktop.read_bytes()
+        desktop.write_bytes(full[:-1])
+        invoke(check, 1, b"Argon-Bold.ttf: invalid font: truncated")
+        desktop.write_bytes(full)
+        invoke(check, 0, b"argon: equal")
+        desktop.write_bytes(b"broken")
+        invoke(check, 1, b"Argon-Bold.ttf: invalid font")
+        desktop.write_bytes(full)
+        invoke(check, 0, b"argon: equal")
 
     def test_compare_only(self):
         import fcntl
@@ -840,6 +902,14 @@ time.sleep(8)"""
             (home / "fonts").mkdir()
             (home / "fonts/a.psf").write_bytes(b"a")
         return recipes
+
+    def test_direct_rebuild_without_cache(self):
+        recipes = self.fixture()
+        self.assertFalse((self.root / "build").exists())
+        with patch.object(rb, "urlopen", return_value=io.BytesIO(self.data)):
+            rb.rebuild(self.root, "second", recipes["second"], [self.item])
+        self.assertEqual((self.root / "build/bases" / self.item["sha256"]).read_bytes(), self.data)
+        self.assertEqual((self.root / "build/rebuild/second/fonts/a.psf").read_bytes(), b"a")
 
     def test_batch_and_retry(self):
         recipes = self.fixture()

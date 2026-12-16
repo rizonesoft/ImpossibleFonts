@@ -22,8 +22,6 @@ from urllib.error import HTTPError
 from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
 
-from fontTools.ttLib import TTCollection, TTFont
-
 ROOT = Path(__file__).resolve().parents[1]
 LIMIT = 512 * 1024 * 1024
 
@@ -424,6 +422,9 @@ def inventory(folder, paths):
 
 
 def compare(expected, actual, *, work=None):
+    # Keep the system Python launcher independent of the pinned build packages.
+    from fontTools.ttLib import TTCollection, TTFont
+
     errors = []
     left = inventory(expected, tree(expected))
     right = inventory(actual, tree(work or actual))
@@ -570,7 +571,7 @@ def rebuild(root, slug, steps, items):
     list(tree(src))
     outputs = list(tree(home / "fonts"))
     cache = child(root, "build/bases")
-    cache.mkdir(exist_ok=True)
+    cache.mkdir(parents=True, exist_ok=True)
     for partial in cache.glob(".rebuild-*"):
         safe(partial).unlink()
     work = child(root, "build/rebuild/" + slug)
