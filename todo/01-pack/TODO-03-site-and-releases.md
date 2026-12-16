@@ -63,9 +63,9 @@ A font that changes has to be copied into `site/` by hand today, in three places
 2. Write `tools/site.py`. Done when: it makes the published specimens and index assets from their sources.
 
 - [x] Record in `docs/site.md` what differs between `families/<slug>/specimen/` and `site/<slug>/` for all 35. Done when: each difference is named as wanted or a fault. Cheaper substitute: assuming they are equal.
-- [ ] Build `site/<slug>/` from the family's specimen in `tools/site.py`, adding the link to the index. Done when: a second run changes nothing. Cheaper substitute: copying by hand.
-- [ ] Take the fonts of `site/assets/fonts/` from `families/` in the same tool. Done when: a changed Argon is in the index page after one command. Cheaper substitute: a separate step.
-- [ ] Refuse a stale `site/` with `tools/site.py check` in `.github/workflows/pack.yml`. Done when: a font changed only in `families/` turns the run red. Cheaper substitute: a note in `AGENTS.md`.
+- [x] Build `site/<slug>/` from the family's specimen in `tools/site.py`, adding the link to the index. Done when: a second run changes nothing. Cheaper substitute: copying by hand.
+- [x] Take the fonts of `site/assets/fonts/` from `families/` in the same tool. Done when: a changed Argon is in the index page after one command. Cheaper substitute: a separate step.
+- [x] Refuse a stale `site/` with `tools/site.py check` in `.github/workflows/pack.yml`. Done when: a font changed only in `families/` turns the run red. Cheaper substitute: a note in `AGENTS.md`.
 - [ ] Commit: `site: built from the families`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/site.py check` exits 0, and exits 1 when one specimen font is replaced.

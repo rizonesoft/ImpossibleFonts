@@ -45,4 +45,4 @@ Run that inside this folder, then open http://localhost:8000/.
 
 - The specimen pages compare each family with its open-source base (Arimo, Tinos, Cousine, Cascadia Code, Carlito, Caladea, Gelasio, DejaVu Sans, Selawik and Inter), so those base fonts are served too, unmodified, under their own licences as each family's docs describe. No Microsoft system font files are included.
 - The Selenium UI page also loads the earlier Selenium UI 1.000 build, to show what changed in 1.100.
-- The pages are copies of the `specimen/` folders in each family folder of the collection, with a link back to this index added at the top. If you rebuild a family's specimen, copy it here again.
+- The pages are copies of the `specimen/` folders in each family folder of the collection, with a link back to this index added at the top. After rebuilding a family, run `uv run --no-project --with-requirements tools/requirements.txt python tools/site.py build` from the repository root. See [the source inventory](../docs/site.md).

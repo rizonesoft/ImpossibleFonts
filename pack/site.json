@@ -1,0 +1,213 @@
+{
+  "argon": [
+    "f/Argon-Italic-VF.woff2",
+    "f/Argon-VF.woff2"
+  ],
+  "titanium": [
+    "f/Titanium-Bold.woff2",
+    "f/Titanium-BoldItalic.woff2",
+    "f/Titanium-Italic.woff2",
+    "f/Titanium-Regular.woff2"
+  ],
+  "cobalt-mono": [
+    "fonts/CobaltMono-Bold.woff2",
+    "fonts/CobaltMono-BoldItalic.woff2",
+    "fonts/CobaltMono-Italic.woff2",
+    "fonts/CobaltMono-Regular.woff2"
+  ],
+  "tellurium-mono": [
+    "fonts/TelluriumMono-Variable.woff2",
+    "fonts/TelluriumMono-VariableItalic.woff2"
+  ],
+  "carbon": [
+    "f/Carbon-Bold.woff2",
+    "f/Carbon-BoldItalic.woff2",
+    "f/Carbon-Italic.woff2",
+    "f/Carbon-Regular.woff2"
+  ],
+  "calcium": [
+    "f/Calcium-Bold.woff2",
+    "f/Calcium-BoldItalic.woff2",
+    "f/Calcium-Italic.woff2",
+    "f/Calcium-Regular.woff2"
+  ],
+  "germanium": [
+    "f/Germanium-Italic-VF.woff2",
+    "f/Germanium-VF.woff2"
+  ],
+  "vanadium": [
+    "f/Vanadium-Bold.woff2",
+    "f/Vanadium-BoldOblique.woff2",
+    "f/Vanadium-ExtraLight.woff2",
+    "f/Vanadium-Oblique.woff2",
+    "f/Vanadium-Regular.woff2",
+    "f/VanadiumCondensed-Bold.woff2",
+    "f/VanadiumCondensed-BoldOblique.woff2",
+    "f/VanadiumCondensed-Oblique.woff2",
+    "f/VanadiumCondensed-Regular.woff2"
+  ],
+  "selenium-ui": [
+    "fonts/SeleniumUI-Variable.woff2",
+    "fonts/SeleniumUI-VariableItalic.woff2"
+  ],
+  "indium": [
+    "fonts/IndiumVariable-Italic.woff2",
+    "fonts/IndiumVariable.woff2"
+  ],
+  "nickel-mono": [
+    "fonts/NickelMono-Variable.woff2",
+    "fonts/NickelMono-VariableItalic.woff2"
+  ],
+  "argon-narrow": [
+    "f/ArgonNarrow-Bold.woff2",
+    "f/ArgonNarrow-BoldItalic.woff2",
+    "f/ArgonNarrow-Italic.woff2",
+    "f/ArgonNarrow-Regular.woff2"
+  ],
+  "platinum": [
+    "f/Platinum-Bold.woff2",
+    "f/Platinum-BoldItalic.woff2",
+    "f/Platinum-Italic.woff2",
+    "f/Platinum-Regular.woff2"
+  ],
+  "gold": [
+    "f/Gold-Italic-VF.woff2",
+    "f/Gold-VF.woff2"
+  ],
+  "cesium": [
+    "f/Cesium-Bold.woff2",
+    "f/Cesium-BoldItalic.woff2",
+    "f/Cesium-Italic.woff2",
+    "f/Cesium-Regular.woff2"
+  ],
+  "copper": [
+    "f/Copper-Bold.woff2",
+    "f/Copper-BoldItalic.woff2",
+    "f/Copper-Italic.woff2",
+    "f/Copper-Light.woff2",
+    "f/Copper-LightItalic.woff2",
+    "f/Copper-Regular.woff2"
+  ],
+  "manganese-math": [
+    "f/ManganeseMath-Regular.woff2"
+  ],
+  "iodine": [
+    "f/Iodine-Regular.woff2"
+  ],
+  "neon": [
+    "f/Neon-Regular.woff2"
+  ],
+  "neodymium": [],
+  "tungsten-dings": [
+    "f/TungstenDings-Regular.woff2",
+    "f/TungstenDings2-Regular.woff2",
+    "f/TungstenDings3-Regular.woff2"
+  ],
+  "rhodium-web": [
+    "f/RhodiumWeb-Regular.woff2"
+  ],
+  "sulfur-symbol": [
+    "f/SulfurSymbol-Regular.woff2"
+  ],
+  "molybdenum": [
+    "f/Molybdenum-Regular.woff2"
+  ],
+  "thallium": [
+    "fonts/Thallium-Bold.woff2",
+    "fonts/Thallium-BoldOblique.woff2",
+    "fonts/Thallium-Oblique.woff2",
+    "fonts/Thallium-Regular.woff2"
+  ],
+  "terbium": [
+    "fonts/Terbium-Black.woff2",
+    "fonts/Terbium-BlackItalic.woff2",
+    "fonts/Terbium-Bold.woff2",
+    "fonts/Terbium-BoldItalic.woff2",
+    "fonts/Terbium-ExtraBold.woff2",
+    "fonts/Terbium-ExtraBoldItalic.woff2",
+    "fonts/Terbium-ExtraLight.woff2",
+    "fonts/Terbium-ExtraLightItalic.woff2",
+    "fonts/Terbium-Italic.woff2",
+    "fonts/Terbium-Light.woff2",
+    "fonts/Terbium-LightItalic.woff2",
+    "fonts/Terbium-Medium.woff2",
+    "fonts/Terbium-MediumItalic.woff2",
+    "fonts/Terbium-Regular.woff2",
+    "fonts/Terbium-SemiBold.woff2",
+    "fonts/Terbium-SemiBoldItalic.woff2",
+    "fonts/Terbium-Thin.woff2",
+    "fonts/Terbium-ThinItalic.woff2"
+  ],
+  "lutetium-mono": [
+    "fonts/LutetiumMono-Bold.woff2",
+    "fonts/LutetiumMono-BoldOblique.woff2",
+    "fonts/LutetiumMono-Oblique.woff2",
+    "fonts/LutetiumMono-Regular.woff2"
+  ],
+  "iridium": [
+    "f/Iridium-Regular.woff2"
+  ],
+  "francium": [
+    "f/Francium-Demi.woff2",
+    "f/Francium-DemiCond.woff2",
+    "f/Francium-DemiItalic.woff2",
+    "f/Francium-Heavy.woff2",
+    "f/Francium-HeavyItalic.woff2",
+    "f/Francium-Medium.woff2",
+    "f/Francium-MediumCond.woff2",
+    "f/Francium-MediumItalic.woff2",
+    "f/FranciumVariable-Italic[wght].woff2",
+    "f/FranciumVariable[wght].woff2"
+  ],
+  "barium": [
+    "f/Barium-Bold.woff2",
+    "f/Barium-BoldCondensed.woff2",
+    "f/Barium-BoldSemiCondensed.woff2",
+    "f/Barium-Condensed.woff2",
+    "f/Barium-Light.woff2",
+    "f/Barium-LightCondensed.woff2",
+    "f/Barium-LightSemiCondensed.woff2",
+    "f/Barium-Regular.woff2",
+    "f/Barium-SemiBold.woff2",
+    "f/Barium-SemiBoldCondensed.woff2",
+    "f/Barium-SemiBoldSemiCondensed.woff2",
+    "f/Barium-SemiCondensed.woff2",
+    "f/Barium-SemiLight.woff2",
+    "f/Barium-SemiLightCondensed.woff2",
+    "f/Barium-SemiLightSemiCondensed.woff2"
+  ],
+  "argon-rounded": [
+    "f/ArgonRounded-Bold.woff2",
+    "f/ArgonRounded-Medium.woff2",
+    "f/ArgonRounded-Regular.woff2",
+    "f/ArgonRounded-SemiBold.woff2"
+  ],
+  "boron": [
+    "f/Boron-Bold.woff2",
+    "f/Boron-BoldItalic.woff2",
+    "f/Boron-Italic.woff2",
+    "f/Boron-Regular.woff2"
+  ],
+  "cerium": [
+    "f/Cerium-Bold.woff2",
+    "f/Cerium-BoldItalic.woff2",
+    "f/Cerium-Italic.woff2",
+    "f/Cerium-Regular.woff2"
+  ],
+  "silicon": [
+    "f/Silicon-Italic-VF.woff2",
+    "f/Silicon-VF.woff2"
+  ],
+  "bismuth": [
+    "f/Bismuth10x18-Regular.woff2",
+    "f/Bismuth12x16-Regular.woff2",
+    "f/Bismuth16x12-Regular.woff2",
+    "f/Bismuth16x8-Regular.woff2",
+    "f/Bismuth4x6-Regular.woff2",
+    "f/Bismuth5x12-Regular.woff2",
+    "f/Bismuth6x8-Regular.woff2",
+    "f/Bismuth7x12-Regular.woff2",
+    "f/Bismuth8x12-Regular.woff2",
+    "f/Bismuth8x8-Regular.woff2"
+  ]
+}

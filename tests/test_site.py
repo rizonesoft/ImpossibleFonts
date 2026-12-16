@@ -41,6 +41,21 @@ class Publication(unittest.TestCase):
             self.assertLess(workflow.index("actions/checkout"), workflow.index(command))
             self.assertLess(workflow.index(command), workflow.index(step))
 
+    def test_code_example_is_not_a_resource(self):
+        spec = importlib.util.spec_from_file_location("publish_site", ROOT / "tools/site.py")
+        tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tool)
+        page = ROOT / "site/rhodium-web/index.html"
+        tool.check_links(page, page.read_bytes(), set(page.parent.rglob("*")) | {ROOT / "site/index.html"},
+                         tool.runpy.run_path(str(ROOT / CHECKER)))
+
+    def test_symbol_only_woff2(self):
+        spec = importlib.util.spec_from_file_location("publish_site", ROOT / "tools/site.py")
+        tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tool)
+        path = ROOT / "families/molybdenum/fonts/woff2/Molybdenum-Regular.woff2"
+        self.assertEqual(tool.webfont(path, path.read_bytes()), path.read_bytes())
+
     def test_asset_inventory(self):
         assets = ROOT / "site/assets/fonts"
         names = {f["name"].replace(" ", "") + "-Regular.woff2" for f in FAMILIES}
@@ -195,6 +210,45 @@ class Publication(unittest.TestCase):
             self.index.write_text(invalid)
             self.run_site("build", "site/index.html")
             self.assertEqual(self.index.read_text(), invalid)
+
+    def test_incomplete_map(self):
+        self.fixture()
+        mapping = self.root / "pack/site.json"
+        mapping.write_text('{"argon":["f/Argon-Italic-VF.woff2"]}')
+        self.run_site("check", "Argon-VF.woff2")
+
+    def test_invalid_markup(self):
+        self.fixture()
+        source = self.family / "specimen/index.html"
+        before = source.read_bytes()
+        previous = (self.web / "index.html").read_bytes()
+        for bad in (before + b"\xff", before.replace(b"<body>", b"<!-- <body> -->"),
+                    before.replace(b"<body>", b"<body><body>")):
+            with self.subTest(sample=bad[-8:]):
+                source.write_bytes(bad)
+                self.run_site("build", "index.html")
+                self.assertEqual((self.web / "index.html").read_bytes(), previous)
+
+    def test_interrupted_publication(self):
+        self.fixture()
+        staging = self.root / "build"
+        old = self.font.read_bytes()
+        shutil.copyfile(self.family / "fonts/woff2/Argon-Italic[wght].woff2", self.family / "fonts/woff2/Argon[wght].woff2")
+        # Stop after staging, before the first replacement. No process is launched by the builder.
+        child = """import os, runpy
+def stop(src, dest):
+    os._exit(73)
+os.replace = stop
+runpy.run_path('tools/site.py', run_name='__main__')
+"""
+        result = subprocess.run([sys.executable, "-c", child, "build"], cwd=self.root)
+        self.assertEqual(result.returncode, 73)
+        abandoned, = staging.iterdir()
+        self.assertEqual(old, self.font.read_bytes())
+        self.run_site("build")
+        self.run_site("check")
+        self.assertTrue(abandoned.exists())
+        self.assertNotEqual(old, self.font.read_bytes())
 
     def test_matching_broken_inputs(self):
         self.fixture()
