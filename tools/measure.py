@@ -128,10 +128,22 @@ def vary(font, location):
                 setattr(font[tag], attr, getattr(font[tag], attr) + otRound(store[record.VarIdx]))
 
 
+def regular_input(path):
+    """Check each component before reading from a stable local input tree."""
+    path = path.absolute()
+    if ".." in path.parts:
+        raise ValueError("unsafe input path")
+    for parent in reversed(path.parents):
+        if not stat.S_ISDIR(parent.lstat().st_mode):
+            raise ValueError("unsafe input directory")
+    if not stat.S_ISREG(path.lstat().st_mode):
+        raise ValueError("unsafe input file")
+    return path
+
+
 def read(path, face=0, slots=None, math_fields=(), location=None, expected=None):
     try:
-        if not path.is_file() or path.is_symlink():
-            raise ValueError("missing or unsafe reference")
+        path = regular_input(path)
         with path.open("rb") as stream:
             collection = stream.read(4) == b"ttcf"
         if type(face) is not int or face < 0 or (face != 0 and not collection):
@@ -297,7 +309,7 @@ PUBLIC_MAPS = {
 
 
 def public_map(path, name):
-    text = path.read_text(encoding="utf-8")
+    text = regular_input(path).read_text(encoding="utf-8")
     if hashlib.sha256(text.encode()).hexdigest() != PUBLIC_MAPS[name]:
         raise ValueError(f"unexpected public symbol map {name}")
     return text
@@ -407,7 +419,7 @@ def needs_reference(slug, name):
 
 
 def inventory():
-    source = json.loads((ROOT / "pack/families.json").read_text(), object_pairs_hook=unique)["families"]
+    source = json.loads(regular_input(ROOT / "pack/families.json").read_text(), object_pairs_hook=unique)["families"]
     records = unique((f["slug"], f["measured_from"]) for f in source if "measured_from" in f)
     if len(records) != 28 or set(records) != {f["slug"] for f in source} - EXCLUDED:
         raise ValueError("incomplete reference inventory")

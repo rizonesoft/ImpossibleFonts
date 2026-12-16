@@ -494,15 +494,47 @@ class Command(unittest.TestCase):
         self.font.write_bytes(saved)
         self.retry()
 
+    def test_safe_public_inputs(self):
+        name = "webdings.txt"
+        real = ROOT / "families/tungsten-dings/source/data" / name
+        alias = m.ROOT / "alias"
+        alias.symlink_to(real)
+        parent = m.ROOT / "parent"
+        parent.symlink_to(real.parent, target_is_directory=True)
+        for path in (alias, parent / name):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                m.public_map(path, name)
+        linked = m.ROOT / "input"
+        linked.symlink_to(self.font.parent, target_is_directory=True)
+        with self.subTest(linked=linked), self.assertRaises(ValueError):
+            m.read(linked / self.font.name)
+        pipe = m.ROOT / "pipe"
+        m.os.mkfifo(pipe)
+        with patch.object(Path, "read_text", side_effect=AssertionError("special input opened")):
+            with self.assertRaises(ValueError):
+                m.public_map(pipe, name)
+
     def test_bad_slot_map(self):
-        folder = m.ROOT / "families/tungsten-dings/source/data"
-        folder.mkdir(parents=True)
-        (folder / "wingdings.txt").write_text("20 0020")
+        folders = []
+        for slug in ("tungsten-dings", "rhodium-web"):
+            rel = Path("families") / slug / "source/data"
+            folder = m.ROOT / rel
+            folder.mkdir(parents=True)
+            for source in (ROOT / rel).iterdir():
+                (folder / source.name).write_bytes(source.read_bytes())
+            folders.append(folder)
         m.inventory.return_value = {"tungsten-dings": {"TungstenDings-Regular": {"file": self.font.name}}}
-        for invalid in ("[]", '{"wingdings":[]}', '{"wingdings":{"FF":false}}'):
-            with self.subTest(invalid=invalid):
-                (folder / "overrides.json").write_text(invalid)
-                self.failure("check the reference inventory and public slot maps")
+        for folder in folders:
+            override = folder / "overrides.json"
+            original = override.read_bytes()
+            for invalid in ("[]", '{"wingdings":[]}', '{"wingdings":{"FF":false}}'):
+                with self.subTest(folder=folder, invalid=invalid):
+                    override.write_text(invalid)
+                    with patch.object(m, "public_map", wraps=m.public_map) as calls:
+                        self.failure("check the reference inventory and public slot maps")
+                        self.assertEqual(calls.call_args.args[0], override)
+            override.write_bytes(original)
+            self.assertIn(255, m.slots_for("tungsten-dings", "TungstenDings-Regular"))
 
     def test_public_slot_coverage(self):
         rel = Path("families/sulfur-symbol/source/symbol-slots.csv")
