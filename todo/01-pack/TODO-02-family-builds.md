@@ -312,6 +312,8 @@ Silicon and Gold keep the widths of their base and match only the line height, w
 
 **Comparison and adoption:** Pin the previous inventory at v2.007. Expect eight Argon Narrow files and 61 Bismuth files, including ten each of BDF, compressed PCF, compressed PSF, OTB, TTF and WOFF2 and one Windows FON. Require table equality for every SFNT and exact comparison for other containers. Set deterministic metadata in the recipes. Do not extend the comparison exclusions to hide tool drift. Verify bitmap cells against their drawings, including OTB, and inspect the rendered results. Test the private response with open measurements, the absence of a selection for Bismuth, and relocated builds. Retain the existing licensing notices. Repair prohibited replacement names in both families at source, bump affected versions, account for every table or container difference against the tag and follow section 5 for the publication drill, guides, specimens, site, system pack and release.
 
+**Corrected 2026-12-16:** The renewed review requires independent v2.007 coverage for Argon Narrow, independent CP437 order and aliases for Bismuth, distinct changes to every consumed measurement field and the isolated positive checkpoint. Reject a lost mapping in either Narrow format and a change to the mapping source even after regenerating the bitmap files. Reference-only characters absent from the approved Narrow repertoire do not represent a loss.
+
 **Verification after plan review:**
 
 1. Use two open fixture sets with distinct style records for Argon Narrow. Check every shared advance, hhea, typo, Windows box, underline, strike, angle, useTypo and average in TTF and WOFF2, including unchanged controls. Make the verifier fail discrepancies. Compare glyphs, components, positioning, hinting and style links with v2.007. Shape fractions, superiors, local forms and alternates in both formats.
@@ -335,7 +337,7 @@ Silicon and Gold keep the widths of their base and match only the line height, w
 - [x] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal` with all 69 paths under both relocated Python 3.13 and 3.14 callers using a Python 3.13 worker. Cheaper substitute: accepting a difference unread.
 - [x] Commit: `fonts: argon Narrow and the bitmap containers`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py argon-narrow bismuth` exits 0 with two equal results. Move one glyph separately in an Argon Narrow TTF and WOFF2 and one Bismuth OTB. Separately change a byte in each of BDF, PCF, PSF and FON. Run `command -p python3 -I tools/rebuild.py --compare-only <slug>` each time. Require exit 1 identifying the file and table or byte difference, unchanged staged files and exit 0 after restoration.
+**Test checkpoint:** `command -p python3 -I tools/rebuild.py argon-narrow bismuth` exits 0 with two equal results. Exercise both supported callers with conflicting Python and uv settings. Move one glyph separately in an Argon Narrow TTF and WOFF2 and one Bismuth OTB. Separately change a byte in each of BDF, PCF, PSF and FON. Run `command -p python3 -I tools/rebuild.py --compare-only <slug>` each time. Require exit 1 identifying the file and table or byte difference, unchanged staged files and exit 0 after restoration.
 
 ## 7. Width claims proved against the originals
 
