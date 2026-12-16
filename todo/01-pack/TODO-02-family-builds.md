@@ -130,25 +130,39 @@ Consumers select a snapshot by its explicit digest and verify its schema, invent
 
 ## 3. Sans families that match a replaced font
 
-Argon comes first, because Argon Rounded is built from it and five others borrow its symbols.
+> **Started:** 2026-12-16T02:51:46Z
+
+Argon comes first, because Argon Rounded is built from it and Barium, Francium and Iridium borrow its symbols.
 
 **Phase:** 1
-**Needs:** none
+**Needs:** windows-host
 **Surface:** no
+
+**Threat model:** CPython 3.13 and 3.14 on WSL for builds and Linux CI for open tests. One trusted checkout and trusted pinned recipes, one writer using the rebuild lock. Reject malformed catalogue and dependency records, external links, hard links and special files in recipe paths. No hostile concurrent path swaps. Treat downloaded bases and private inputs as untrusted. Preserve pin verification, private snapshot restrictions and timeouts with full process group teardown.
+
+**Corrected 2026-12-16:** Four families import generated Argon faces according to pack/bases.json. Argon Rounded uses them as bases. Barium, Francium and Iridium use them as donors. The old claim that five other families here borrow Argon symbols confuses the three other independent copies of geometric symbol code with generated input dependencies. Validate the closure of after, topologically order the requested subset and rebuild every predecessor once. Reject unknown, cyclic, repeated, malformed and self dependencies by name before running commands. Test reverse order, a standalone dependent and shared predecessors. Pass verified current predecessor outputs directly to the consumers. Never fall back to cached donor copies. Prove propagation with an actual transferred outline in each family in isolation.
+
+**Verification:** Use the selected private measurements as documented in docs/private-metrics.md and the pinned source files in pack/bases.json. Pin all additional builder dependencies. Build into the isolated rebuild area without changing released fonts, snapshots or tracked files. Diagnose missing or stale measurements, missing bases and failed commands by family with exit 1, omit private values and allow a clean retry. Compare all 166 desktop, variable and WOFF2 outputs for the nine families. Record build times and reproducible commands. Document any real differences in docs/rebuild.md and settle them at source. A documented explanation never makes a failing comparison pass. A deliberate change to a published family requires the version, all formats, specimens, site, pack, visual checks and release. Keep the seven existing builds passing with private inputs unavailable.
+
+**Input contract:** Run tools/measure.py under the licensed Windows host before building, select the verified digest via IMPOSSIBLE_METRICS and have tools/rebuild.py supply the trusted tools path and family selector to staged consumers. Remove legacy per-face metric directory assumptions and hardcoded private measurements including Selenium UI. Reject stale donor records and preserve dependency pinning through the underlying open source. Check source scripts and documentation for /root as well as the three original prefixes. Use stable source creation dates, preserve the existing comparison rules and test graph handling without private data.
+
+**Name repairs:** Inspect every name and vendor ID including feature names and descriptions against the licence rules before adopting references. Remove prohibited names in source, including Argon and Vanadium descriptions, retain all required credits and test every format across all nine. Update versions, licences and catalogue as needed. Check advance, style, shaping, OTS, rendered specimens and both web copies against the release, isolating each approved difference. Regenerate the site and pack and release the new tree.
 
 **Build order:**
 
 1. Give each family its `build` command in `pack/families.json`. Done when: `tools/rebuild.py` runs it without a hand.
-2. Explain or remove each difference. Done when: the list is empty or every line has a reason.
+2. Repair the sources and compare every output. Done when: all nine are equal.
 
-- [ ] Replace fixed folders with arguments in the build sources of `argon`, `argon-rounded`, `vanadium`, `thallium`, `terbium`, `barium`, `francium`, `iridium`, `selenium-ui`. Done when: none of their files names `/home/user`, `/mnt/project-files` or `/tmp`. Cheaper substitute: editing paths by hand.
+- [ ] Replace fixed folders with arguments in the build sources of `argon`, `argon-rounded`, `vanadium`, `thallium`, `terbium`, `barium`, `francium`, `iridium`, `selenium-ui`. Done when: none of their files names `/home/user`, `/mnt/project-files`, `/tmp` or `/root`. Cheaper substitute: editing paths by hand.
+- [ ] Connect each staged generator to `tools/measure.py` per `docs/private-metrics.md`. Done when: each uses its verified records without persisting private measurements and a stale selection fails by name. Cheaper substitute: reuse an old export.
+- [ ] Repair names at source per the font builder licence rules. Done when: tests inspect every name in all nine families, including feature names, and versions, specimens, index and installed pack agree. Cheaper substitute: checking the family name only.
 - [ ] Record the one `build` command of each in `pack/families.json`. Done when: `tools/rebuild.py` finds one for all 9. Cheaper substitute: a note in the README.
 - [ ] Write or correct `source/README.md` of each, with the bases, the command and the time it takes. Done when: someone who follows only that file gets the same fonts. Cheaper substitute: the script as its own explanation.
 - [ ] Build Argon before the families that take glyphs from it, through `after` in `pack/families.json`. Done when: a changed Argon symbol reaches Argon Rounded, Barium, Francium and Iridium. Cheaper substitute: building in alphabetical order.
-- [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: each is `equal`, or `docs/rebuild.md` gives the table and the reason. Cheaper substitute: accepting a difference unread.
+- [ ] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: all nine are `equal` and `docs/rebuild.md` records each resolved difference and reason. Cheaper substitute: accepting a difference unread.
 - [ ] Commit: `fonts: sans families that match a replaced font`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui` exits 0, and exits 1 when one glyph of one of them is moved.
+**Test checkpoint:** With the private snapshot selected, `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui` exits 0, and exits 1 when one glyph of one of them is moved.
 
 ## 4. Serif and handwriting families that match a replaced font
 

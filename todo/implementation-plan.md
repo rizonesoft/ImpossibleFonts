@@ -8,7 +8,7 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 1: Pack and sync
 
-Sections: 16 | Checklist items: 100
+Sections: 16 | Checklist items: 102
 
 | Status | Reference  | Deliverable                                               | Needs                | Items |
 | ------ | ---------- | --------------------------------------------------------- | -------------------- | ----- |
@@ -19,7 +19,7 @@ Sections: 16 | Checklist items: 100
 | [x]    | D01 T01 §5 | Coverage and fallback order in the manifest               | none                 | 7     |
 | [x]    | D01 T02 §1 | Families that need no measurements                        | none                 | 8     |
 | [x]    | D01 T02 §2 | Private measurements of the replaced fonts                | windows-host         | 8     |
-| [ ]    | D01 T02 §3 | Sans families that match a replaced font                  | none                 | 6     |
+| [ ]    | D01 T02 §3 | Sans families that match a replaced font                  | windows-host         | 8     |
 | [ ]    | D01 T02 §4 | Serif and handwriting families that match a replaced font | none                 | 5     |
 | [ ]    | D01 T02 §5 | Remaining families that match a replaced font             | none                 | 6     |
 | [ ]    | D01 T02 §6 | Argon Narrow and the bitmap containers                    | none                 | 7     |
@@ -59,4 +59,4 @@ Sections: 21 | Checklist items: 118
 
 Progress: 6/37 verified sections, 1 withdrawn, 13 ready to run now.
 
-Checklist: 45/218 items completed (includes Commit items).
+Checklist: 45/220 items completed (includes Commit items).
