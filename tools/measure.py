@@ -290,22 +290,37 @@ def checked_slots(codes, expected):
     return expected
 
 
+def adobe_slots(path):
+    """Read the same complete Adobe Symbol records for the builder and measurement."""
+    slots = []
+    names, points = set(), set()
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = csv.reader(stream, strict=True)
+        if next(rows, None) != ["code", "symbol_pua", "adobe_glyph_name", "unicode",
+                                "character", "adobe_width_per_1000"]:
+            raise ValueError("invalid public symbol header")
+        for code, pua, name, point, character, width in rows:
+            slot = int(code, 16)
+            uni = int(point[2:], 16)
+            expected = "" if 0xE000 <= uni <= 0xF8FF else chr(uni)
+            if (code != f"0x{slot:02X}" or pua != f"U+{0xF000 + slot:04X}"
+                    or point != f"U+{uni:04X}" or character != expected or uni in points
+                    or not name.isascii() or not name.isalnum() or name in names
+                    or not width.isascii() or not width.isdecimal() or not 100 <= int(width) <= 2000):
+                raise ValueError("invalid Adobe Symbol record")
+            names.add(name)
+            points.add(uni)
+            slots.append((slot, name, uni, int(width)))
+    coverage = set(range(0x20, 0x7F)) | (set(range(0xA0, 0xFF)) - {0xF0})
+    checked_slots([row[0] for row in slots], coverage)
+    return slots
+
+
 def slots_for(slug, name):
     if slug == "sulfur-symbol":
-        with (ROOT / "families/sulfur-symbol/source/symbol-slots.csv").open(newline="") as stream:
-            rows = csv.reader(stream, strict=True)
-            if next(rows, None) != ["code", "symbol_pua", "adobe_glyph_name", "unicode",
-                                    "character", "adobe_width_per_1000"]:
-                raise ValueError("invalid public symbol header")
-            codes = []
-            for code, pua, _, _, _, _ in rows:
-                slot = int(code, 16)
-                if pua != f"U+{0xF000 + slot:04X}":
-                    raise ValueError("invalid public symbol code")
-                codes.append(slot)
-            # Adobe Symbol adds a Euro at A0. Windows Symbol has no such slot.
-            expected = set(range(0x20, 0x7F)) | (set(range(0xA0, 0xFF)) - {0xF0})
-            return checked_slots(codes, expected) - {0xA0}
+        rows = adobe_slots(ROOT / "families/sulfur-symbol/source/symbol-slots.csv")
+        # Adobe Symbol adds a Euro at A0. Windows Symbol has no such slot.
+        return {row[0] for row in rows} - {0xA0}
     if slug in {"tungsten-dings", "rhodium-web"}:
         stem = {"TungstenDings": "wingdings", "TungstenDings2": "wingdings2",
                 "TungstenDings3": "wingdings3", "RhodiumWeb": "webdings"}[name.split("-")[0]]

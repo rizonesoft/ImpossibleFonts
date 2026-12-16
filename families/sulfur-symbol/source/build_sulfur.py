@@ -11,7 +11,7 @@ Usage:
   0x20-0xFE (Mac 1,0 mirror), exactly the layout Windows' Symbol uses.
 * The selected private snapshot supplies line spacing.
 """
-import csv, sys, argparse
+import sys, argparse
 import pathops
 from fontTools.ttLib import TTFont, newTable
 from fontTools.fontBuilder import FontBuilder
@@ -39,7 +39,7 @@ assert src['head'].unitsPerEm == 1000
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-from measure import selected
+from measure import adobe_slots, selected
 references = selected("sulfur-symbol")
 reference = references["SulfurSymbol-Regular"]
 ASC, DESC = [round(v * UPM / reference["upm"]) for v in reference["win"]]
@@ -86,11 +86,8 @@ def to_glyph(p):
     return pen.glyph()
 
 # ---- slots ---------------------------------------------------------------
-slots = []
-with open(a.slots) as fh:
-    for r in csv.DictReader(fh):
-        slots.append(dict(code=int(r['code'], 16), name=r['adobe_glyph_name'],
-                          uni=int(r['unicode'][2:], 16), adv=round(int(r['adobe_width_per_1000']) * K)))
+slots = [dict(code=code, name=name, uni=uni, adv=round(width * K))
+         for code, name, uni, width in adobe_slots(Path(a.slots))]
 # where the Symbol slot's Unicode value is a private-use code, the STIX drawing used instead
 # phi and phi1: Symbol shows the straight-stroke phi at 0x66 and the open (loop) phi at 0x6A.
 # Unicode later swapped the reference pictures of U+03C6 and U+03D5, so take each drawing by

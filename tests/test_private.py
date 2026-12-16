@@ -515,6 +515,13 @@ class Command(unittest.TestCase):
             with self.subTest(case=case):
                 path.write_text("".join(body))
                 self.failure("check the reference inventory and public slot maps")
+        for field, value in ((5, ""), (5, "4"), (5, "bad"), (5, "-1"), (4, ""), (3, "U+0000"),
+                             (2, ""), (2, "space"), (1, "U+F001"), (0, "FE")):
+            with self.subTest(field=field, value=value):
+                last = rows[-1].strip().split(",")
+                last[field] = value
+                path.write_text("".join(rows[:-1]) + ",".join(last))
+                self.failure("check the reference inventory and public slot maps")
         path.write_text("".join(rows))
         self.assertEqual(len(m.slots_for("sulfur-symbol", "SulfurSymbol-Regular")), 188)
 
