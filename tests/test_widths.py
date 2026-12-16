@@ -61,6 +61,14 @@ class Widths(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "version"):
             w.check_public(ROOT / "families/germanium/fonts", dict(family, version="9.999"))
 
+    def test_conflicting_localized_version(self):
+        for kind in ("ttf", "woff2"):
+            with self.subTest(kind=kind), TTFont(ROOT / "system/Argon-Regular.ttf" if kind == "ttf" else
+                    ROOT / "families/argon/fonts/woff2/Argon-Regular.woff2") as font:
+                font["name"].setName("Version 9.999", 5, 3, 1, 0x407)
+                with self.assertRaisesRegex(ValueError, "version"):
+                    w.check_version(font, "1.101", "Argon-Regular")
+
     def test_version_fields_independently(self):
         for kind in ("ttf", "woff2"):
             path = ROOT / "families/argon/fonts" / kind / ("Argon-Regular." + kind)
@@ -314,7 +322,7 @@ class Claims(unittest.TestCase):
         # Numeric comparisons in prose and fact panels. A missing generator
         # means the specimen itself owns that passage.
         sources = {
-            "argon": "specimen.html", "titanium": "make_specimen.py",
+            "argon": "specimen.html", "titanium": "make_specimen.py", "carbon": "gen.py",
             "cobalt-mono": "tools/specimen.py", "calcium": "gen.py",
             "germanium": "template.html", "vanadium": "specimen.html",
             "selenium-ui": None, "argon-narrow": "tools/specimen_gen.py",
@@ -334,11 +342,15 @@ class Claims(unittest.TestCase):
             totals = {a + b for a, b in pairs}
             lo, hi = f"{low:,}", f"{high:,}"
             total = f"{next(iter(totals)):,}" if len(totals) == 1 else None
+            words = "zero one two three four five six seven eight nine".split()
+            differences = [n for _, n in pairs]
             # Check the context of each occurrence, including repeated figures.
             claims = {
                 "argon": [f"{lo} shared advances and", f"{lo} shared advances matched"],
                 "titanium": [f"{lo} and {hi} of {total} shared advances"],
                 "cobalt-mono": [f"{lo} of {total} advances"],
+                "carbon": [f"Between {words[min(differences)]} and {words[max(differences)]} shared advances per style differ"]
+                          if slug == "carbon" else [],
                 "calcium": [f"{hi} in Regular, {lo} in each"],
                 "germanium": [f"{lo} of {total} {suffix}" for suffix in
                               ("shared advances matching", "advances match Georgia", "shared advances matched")],
@@ -364,27 +376,32 @@ class Claims(unittest.TestCase):
                 "cerium": [f"{lo} to {hi} of {total} shared advances", f"{hi} of {total} shared characters",
                            f"{lo} to {hi} per style"],
             }[slug]
+            if slug == "vanadium":
+                self.assertEqual(len(set(differences)), 1)
+                claims.append(f"{words[differences[0]].title()} shared advances differ per style")
+            if slug == "cesium":
+                claims.append(f"{100 * low / int(total):.1f} to {100 * high / int(total):.1f} %")
+            if slug == "copper":
+                equal, different = re.search(r"Copper-Regular \| direct \| (\d+) \| (\d+)", body).groups()
+                claims.append(f"{100 * int(equal) / (int(equal) + int(different)):.1f} %")
             paths = [home / "specimen/index.html", ROOT / "site" / slug / "index.html"]
             if source:
                 paths.append(home / "source" / source)
 
-            def check(text):
-                prose = " ".join(re.sub(r"</?b>|<span>|['\"] *, *['\"]", " ", text).split())
-                for phrase in claims:
-                    self.assertTrue(phrase in prose, phrase)
-                if slug == "thallium":
-                    self.assertEqual(prose.count(f"{hi} in Bold"), 3)
-                if slug == "copper":
-                    equal, different = re.search(r"Copper-Regular \| direct \| (\d+) \| (\d+)", body).groups()
-                    percent = 100 * int(equal) / (int(equal) + int(different))
-                    self.assertIn(f"{percent:.1f} %", text)
-
+            patterns = [(re.compile(r"(?<![\w,.])" + re.escape(phrase) + r"(?!\w)"),
+                         3 if slug == "thallium" and phrase == f"{hi} in Bold" else 1)
+                        for phrase in claims]
             for path in paths:
                 with self.subTest(path=path.relative_to(ROOT)):
-                    text = path.read_text()
-                    check(text)
-                    with self.assertRaises(AssertionError):
-                        check(text.replace(f"{low:,}", "9,999"))
+                    prose = " ".join(re.sub(r"</?b>|<span>|['\"] *, *['\"]", " ", path.read_text()).split())
+                    for pattern, expected in patterns:
+                        matches = list(pattern.finditer(prose))
+                        self.assertEqual(len(matches), expected, pattern.pattern)
+                        for match in matches:
+                            # Change one occurrence while leaving every other figure intact.
+                            start = match.start() + (len("Between ") if slug == "carbon" else 0)
+                            altered = prose[:start] + "9" + prose[start:]
+                            self.assertEqual(len(pattern.findall(altered)), expected - 1, pattern.pattern)
 
     def test_wrong_visible_count_despite_correct_metadata(self):
         read = Path.read_text
@@ -395,6 +412,32 @@ class Claims(unittest.TestCase):
             return text
         with patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
             Claims("test_specimen_counts").test_specimen_counts()
+
+    def test_individual_counts(self):
+        read = Path.read_text
+        for slug, original, wrong in [
+            ("carbon", "six and eight", "sixty and eighty"),
+            ("vanadium", "Seven shared advances", "Zero shared advances"),
+            ("germanium", "445 of 453", "1445 of 453"),
+        ]:
+            def change(path, *args, **kwargs):
+                text = read(path, *args, **kwargs)
+                return text.replace(original, wrong) if slug in path.parts else text
+            with self.subTest(slug=slug), patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
+                Claims("test_specimen_counts").test_specimen_counts()
+
+    def test_sulfur_guidance(self):
+        home = ROOT / "families/sulfur-symbol"
+        version = w.catalogue(ROOT)["sulfur-symbol"]["version"]
+        for path in (home / "source/gen_specimen.py", ROOT / "families/molybdenum/source/gen_specimen.py",
+                     home / "specimen/index.html", ROOT / "site/sulfur-symbol/index.html"):
+            with self.subTest(path=path):
+                self.assertIn(f"No outlines from Symbol. Version {version},", path.read_text())
+        guide = (home / "docs/README.md").read_text()
+        self.assertNotIn("full for widths and line spacing", guide)
+        self.assertNotIn("same slots and widths", guide)
+        self.assertNotIn("exactly as long", guide)
+        self.assertIn("188 shared slots", guide)
 
     def test_visible_claims(self):
         import html

@@ -22,14 +22,11 @@ Symbol has one style, and so does Sulfur Symbol.
   "STIX Fonts" is a trademark of the IEEE; Sulfur Symbol uses neither in its names, and the trademark notice is not
   in the font. The STIX copyright line is kept, with "Modifications (c) 2026 Rizonetech / Impossible OS" added.
 - Manufacturer Rizonetech / Impossible OS (rizonetech.com), vendor ID `RZNT`, embedding allowed (fsType 0).
-- **No outlines come from Symbol.** Every drawing is STIX's, or built here from STIX's pieces. Which symbol goes in
-  which slot, and each slot's width, come from Adobe's published metrics for its own Symbol font (the Core 14
-  `Symbol.afm`, which Adobe lets anyone copy). Microsoft's Symbol uses the same slots and widths.
+- **No outlines come from Symbol.** Every drawing comes from STIX or uses pieces of STIX. The slot assignments and advance widths follow Adobe's published Core 14 `Symbol.afm`, which Adobe permits anyone to copy.
 
-## Metric compatibility with Symbol: full for widths and line spacing
+## Widths and line spacing compared with Windows Symbol
 
-- **Widths:** every slot has Adobe's Symbol width (scaled to 2048 units per em), so a line typed in Symbol is
-  exactly as long in Sulfur Symbol. The glyph is centred in its slot when STIX's own drawing is narrower or wider.
+- **Widths.** All 188 shared slots match Windows Symbol in advance width. Sulfur Symbol adds the Euro in a slot without a Windows counterpart. Each drawing is centred in its slot when STIX's own drawing is narrower or wider.
 - **Line spacing.** The hhea and Windows fields agree with Symbol. The three typographic fields and the useTypoMetrics flag differ.
 - **Character map:** built like Windows' symbol fonts: a Windows symbol map at U+F020 to U+F0FE and a Mac map at
   0x20 to 0xFE, with the symbol character set flag. Programs that ask for Symbol by letter, by Alt code or by its

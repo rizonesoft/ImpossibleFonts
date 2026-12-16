@@ -79,9 +79,10 @@ def fail(error):
 
 
 def check_version(font, expected, style):
-    name = font["name"].getDebugName(5) or ""
+    names = [record.toUnicode() for record in font["name"].names if record.nameID == 5]
+    version = re.compile(r"Version " + re.escape(expected) + r"(?:$|[; ])")
     if (f"{font['head'].fontRevision:.3f}" != expected or
-            not re.match(r"Version " + re.escape(expected) + r"(?:$|[; ])", name)):
+            not names or not all(version.match(name) for name in names)):
         raise Discrepancy(f"{style}: font version differs")
 
 
