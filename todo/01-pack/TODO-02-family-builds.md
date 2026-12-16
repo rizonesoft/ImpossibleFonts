@@ -34,7 +34,7 @@ title: "TODO-02 -- Family Builds"
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Families that need no measurements | T01 §1 | [x] |
 | 2 | §2 | Private measurements of the replaced fonts | T01 §1 | [x] |
-| 3 | §3 | Sans families that match a replaced font | §1, §2 | [ ] |
+| 3 | §3 | Sans families that match a replaced font | §1, §2 | [x] |
 | 4 | §4 | Serif and handwriting families that match a replaced font | §1, §2 | [ ] |
 | 5 | §5 | Remaining families that match a replaced font | §1, §2 | [ ] |
 | 6 | §6 | Argon Narrow and the bitmap containers | §2 | [ ] |
@@ -185,9 +185,12 @@ Argon comes first, because Argon Rounded is built from it and Barium, Francium a
 - [x] Provision the open integration job in `.github/workflows/pack.yml` and exercise real isolated launches. Done when: paired fixture measurements affect the intended generated outputs and access probes and interrupted stages meet the contract. Cheaper substitute: testing a mocked launch.
 - [x] Exercise the privacy, graph, interpreter and mutation cases above through `tools/rebuild.py` and open fixtures in `tests/test_rebuild.py`. Done when: each named failure and successful retry has recorded evidence. Cheaper substitute: any exit 1.
 - [x] Rebuild them all with `tools/rebuild.py` and settle every difference. Done when: all nine are `equal` and `docs/rebuild.md` records each resolved difference and reason. Cheaper substitute: accepting a difference unread.
-- [ ] Commit: `fonts: sans families that match a replaced font`
+- [x] Commit: `fonts: sans families that match a replaced font`
 
 **Test checkpoint:** With the private snapshot selected, `uv run --no-project --with-requirements tools/requirements.txt python tools/rebuild.py argon argon-rounded vanadium thallium terbium barium francium iridium selenium-ui` reports all nine distinct families equal with the exact 166 files and exits 0. The comparison-only command above exits 1 with the family, file, glyf table and glyph for each mutation and exits 0 after restoration.
+
+> **Verified:** 2026-12-16 | §3 | dad08cf523b6c9957f2e08f131f1068fa983854d
+> **Review:** `docs/reviews/d01-t02-s3.json`
 
 ## 4. Serif and handwriting families that match a replaced font
 
