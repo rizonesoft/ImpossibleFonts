@@ -13,6 +13,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import yaml
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,10 +37,14 @@ class Publication(unittest.TestCase):
     def test_publication_checks_precede_upload_and_tests(self):
         for name, step in (("pages", "actions/upload-pages-artifact"), ("pack", "python3 tools/pack.py check")):
             workflow = (ROOT / f".github/workflows/{name}.yml").read_text()
-            command = "- run: python3 tools/site.py check"
-            self.assertIn(command, workflow)
-            self.assertLess(workflow.index("actions/checkout"), workflow.index(command))
-            self.assertLess(workflow.index(command), workflow.index(step))
+            job = "publish" if name == "pages" else "check"
+            steps = yaml.safe_load(workflow)["jobs"][job]["steps"]
+            command = {"run": "python3 tools/site.py check"}
+            self.assertIn(command, steps)
+            index = steps.index(command)
+            actions = [s.get("uses", "").split("@")[0] or s.get("run") for s in steps]
+            self.assertLess(actions.index("actions/checkout"), index)
+            self.assertLess(index, actions.index(step))
 
     def test_code_example_is_not_a_resource(self):
         spec = importlib.util.spec_from_file_location("publish_site", ROOT / "tools/site.py")
@@ -103,9 +108,10 @@ class Publication(unittest.TestCase):
         shutil.copytree(ROOT / "families/argon/fonts/woff2", self.family / "fonts/woff2")
         shutil.copyfile(ROOT / "families/argon/OFL.txt", self.family / "OFL.txt")
         self.index.parent.mkdir()
+        version = FAMILIES[0]["version"]
         self.index.write_text("""<style>@font-face{font-family:'Argon';src:url(assets/fonts/Argon-Regular.woff2)}</style>
 <article id="argon"><a href="argon/">Argon</a> <span class="file">Version 1.100</span></article>
-&lt;!-- Argon (1.100): sample --&gt;""")
+&lt;!-- Argon (1.100): sample --&gt;""".replace("1.100", version))
         self.run_site("build")
 
     def run_site(self, action, error=None):
@@ -205,7 +211,8 @@ class Publication(unittest.TestCase):
     def test_index_and_resources(self):
         self.fixture()
         text = self.index.read_text()
-        for invalid in [text.replace("1.100", "1.999"), text.replace("Argon (1.100)", "Argon (1.000)"),
+        for invalid in [text.replace(FAMILIES[0]["version"], "1.999"),
+                        text.replace("Argon (" + FAMILIES[0]["version"] + ")", "Argon (1.000)"),
                         text + "Argon-1.000.zip", text + '<img src="%2e%2e/pack/site.json">']:
             self.index.write_text(invalid)
             self.run_site("build", "site/index.html")
@@ -234,21 +241,78 @@ class Publication(unittest.TestCase):
         staging = self.root / "build"
         old = self.font.read_bytes()
         shutil.copyfile(self.family / "fonts/woff2/Argon-Italic[wght].woff2", self.family / "fonts/woff2/Argon[wght].woff2")
+        local_before = self.local.read_bytes()
         # Stop after staging, before the first replacement. No process is launched by the builder.
         child = """import os, runpy
 def stop(src, dest):
-    os._exit(73)
+    os._exit(73 if str(dest).endswith("families/argon/specimen/f/Argon-VF.woff2") else 74)
 os.replace = stop
 runpy.run_path('tools/site.py', run_name='__main__')
 """
         result = subprocess.run([sys.executable, "-c", child, "build"], cwd=self.root)
         self.assertEqual(result.returncode, 73)
+        self.assertEqual(local_before, self.local.read_bytes())
         abandoned, = staging.iterdir()
         self.assertEqual(old, self.font.read_bytes())
         self.run_site("build")
         self.run_site("check")
+        self.assertNotEqual(local_before, self.local.read_bytes())
         self.assertTrue(abandoned.exists())
         self.assertNotEqual(old, self.font.read_bytes())
+
+    def test_browser_paths(self):
+        self.fixture()
+        text = self.index.read_text()
+        for resource in ['<img src="index.html" srcset="../pack/site.json 2x">',
+                         '<img src=%2e%2e/pack/site.json>', '<pre><img src="../pack/site.json"></pre>',
+                         '<img src="../site/index.html">', '<img src="&#46;./pack/site.json">',
+                         '<base href="../">', '<style>div{background:url(../site/index.html)}</style>']:
+            with self.subTest(resource=resource):
+                self.index.write_text(text + resource)
+                self.run_site("check", "site/index.html")
+
+    def test_wrong_context(self):
+        self.fixture()
+        page = self.family / "specimen/index.html"
+        page.write_text('<template><body></template><p>sample')
+        self.run_site("build", "index.html")
+        page.write_bytes((ROOT / "families/argon/specimen/index.html").read_bytes())
+        text = self.index.read_text()
+        label = text.split('<span class="file">')[1].split('</span>')[0]
+        self.index.write_text(text.replace(f'<span class="file">{label}</span>',
+                                          f'<!--<span class="file">{label}</span>-->'
+                                          '<span class="file current">Version 1.099</span>'))
+        self.run_site("check", "site/index.html")
+
+    def test_damaged_table(self):
+        self.fixture()
+        source = self.family / "specimen/f/Arimo-VF.woff2"
+        from fontTools.ttLib.tables.DefaultTable import DefaultTable
+        with TTFont(source) as font:
+            raw = font.getTableData("OS/2")
+            font["OS/2"] = DefaultTable("OS/2")
+            font["OS/2"].data = raw[:10]
+            font.save(source)
+        shutil.copyfile(source, self.web / "f" / source.name)
+        self.run_site("check", source.name)
+
+    def test_directories_and_catalogue(self):
+        self.fixture()
+        extra = self.web / "unexpected"
+        extra.mkdir()
+        for action in ("check", "build"):
+            with self.subTest(action=action):
+                self.run_site(action, "unexpected")
+        extra.rmdir()
+        for f in [{}, {"slug": None}, {"slug": "argon"}]:
+            with self.subTest(record=f):
+                self.catalogue.write_text(json.dumps({"families": [f]}))
+                self.run_site("check", "pack/families.json")
+
+    def test_release_fixture(self):
+        with patch.dict(FAMILIES[0], version="1.901"):
+            self.fixture()
+        self.assertIn("Version 1.901", self.index.read_text())
 
     def test_matching_broken_inputs(self):
         self.fixture()

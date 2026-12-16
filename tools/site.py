@@ -13,6 +13,8 @@ import sys
 import tempfile
 from urllib.parse import unquote, urlparse
 
+import html5lib
+import tinycss2
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
@@ -49,11 +51,13 @@ def plain(path, directory=False, optional=False):
     return True
 
 
-def files(folder):
+def files(folder, directories=None):
     if plain(folder, directory=True, optional=True):
         for item in sorted(folder.iterdir()):
             if stat.S_ISDIR(item.lstat().st_mode):
-                yield from files(item)
+                if directories is not None:
+                    directories.add(item)
+                yield from files(item, directories)
             else:
                 plain(item)
                 yield item
@@ -92,7 +96,12 @@ class Specimen(HTMLParser):
         require(len(self.starts) == 1 and "All Impossible OS fonts" not in text, path, "expected one body without navigation")
         line, col, tag = self.starts[0]
         offset = sum(len(part) + 1 for part in text.split("\n")[:line-1]) + col + len(tag)
-        self.published = (text[:offset] + NAV + text[offset:]).encode()
+        result = text[:offset] + NAV + text[offset:]
+        body = document(result).find("body")
+        require(body is not None and len(body) and body[0].find("a[@href='../']") is not None
+                and not any(k in body.attrib for k in ("hidden", "inert")),
+                path, "navigation must start the document body")
+        self.published = result.encode()
 
     def handle_starttag(self, tag, attrs):
         if tag == "body":
@@ -110,6 +119,7 @@ def webfont(path, data, sample=None):
         require(data[:4] == b"wOF2" and int.from_bytes(data[8:12], "big") == len(data), path, "bad WOFF2 header")
         with TTFont(io.BytesIO(data), recalcTimestamp=False) as font:
             require(any(t.cmap for t in font["cmap"].tables) and font["maxp"].numGlyphs, path, "empty font")
+            font.ensureDecompiled()
             if sample is not None:
                 chars = set(map(ord, sample + "\u200d"))
                 require(chars <= font.getBestCmap().keys() and "COLR" in font, path, "missing colour sample")
@@ -119,19 +129,30 @@ def webfont(path, data, sample=None):
                 out = io.BytesIO()
                 font.save(out)
                 return out.getvalue()
-            for tag in font.reader.keys():
-                font.getTableData(tag)
     except Exception as exc:
         raise ValueError(f"{path}: cannot decode font: {exc}") from exc
     return data
 
 
-def validate_card(index, text, slug, name, version):
-    cards = text.split(f'id="{slug}"')
-    require(len(cards) == 2, index, f"missing or duplicate card for {slug}")
-    card = cards[1].split("</article>")[0]
-    require(re.findall(r'<span class="file">([^<]*)</span>', card) == [f"Version {version}"],
-            index, f"expected {slug} version {version}")
+def document(text):
+    return html5lib.parse(text, namespaceHTMLElements=False)
+
+
+def visible(node):
+    if not isinstance(node.tag, str) or node.tag in ("template", "style", "script", "noscript"):
+        return
+    if "hidden" in node.attrib or "inert" in node.attrib:
+        return
+    yield node
+    for child in node:
+        yield from visible(child)
+
+
+def validate_card(index, text, tree, slug, name, version):
+    cards = [el for el in visible(tree) if el.get("id") == slug and el.tag == "article"]
+    require(len(cards) == 1, index, f"missing or duplicate card for {slug}")
+    versions = [el.text for el in visible(cards[0]) if "file" in el.get("class", "").split()]
+    require(versions == [f"Version {version}"], index, f"expected {slug} version {version}")
     if slug != "tellurium-mono":
         label = name if slug != "tungsten-dings" else "Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3"
         versions = re.findall(r"&lt;!-- " + re.escape(label) + r" \(([^)]+)\)", text)
@@ -141,13 +162,22 @@ def validate_card(index, text, slug, name, version):
 def sources():
     catalogue = ROOT / "pack/families.json"
     manifest = ROOT / "pack/site.json"
-    families = load(catalogue)["families"]
+    config = load(catalogue)
+    require(isinstance(config, dict) and isinstance(config.get("families"), list), catalogue, "expected families array")
+    families = config["families"]
+    for number, f in enumerate(families):
+        require(isinstance(f, dict) and all(isinstance(f.get(k), str) for k in ("slug", "name", "version"))
+                and isinstance(f.get("licence_files"), list) and all(isinstance(x, str) for x in f["licence_files"]),
+                catalogue, f"invalid family record {number}")
     copies = load(manifest)
+    require(isinstance(copies, dict) and all(isinstance(v, list) and all(isinstance(x, str) for x in v)
+                                              for v in copies.values()), manifest, "expected lists of copy paths")
     site = ROOT / "site"
     assets = site / "assets/fonts"
     index = site / "index.html"
     text = decode(index, read(index))
     require(".zip" not in text.lower(), index, "unpublished archive reference")
+    tree = document(text)
     slugs = [f["slug"] for f in families]
     require(slugs and all(re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", s) and s != "assets" for s in slugs)
             and len(set(slugs)) == len(slugs), catalogue, "invalid or duplicate slug")
@@ -164,7 +194,7 @@ def sources():
         name = f["name"]
         prefix = name.replace(" ", "")
         require(re.fullmatch("[A-Za-z0-9]+", prefix), catalogue, "unsafe family name")
-        validate_card(index, text, slug, name, f["version"])
+        validate_card(index, text, tree, slug, name, f["version"])
         root = ROOT / "families" / slug
         spec = root / "specimen"
         fonts = root / "fonts/woff2"
@@ -210,12 +240,51 @@ def sources():
     return outputs, managed
 
 
+def css_urls(tokens):
+    for token in tokens:
+        if token.type == "url":
+            yield token.value
+        elif token.type == "function" and token.lower_name == "url":
+            yield tinycss2.serialize(token.arguments).strip().strip("'\"")
+        elif token.type == "at-rule" and token.lower_at_keyword == "import":
+            for arg in token.prelude:
+                if arg.type == "string":
+                    yield arg.value
+        for attr in ("content", "arguments", "prelude"):
+            yield from css_urls(getattr(token, attr, None) or [])
+
+
+def resources(page, text):
+    if page.suffix == ".css":
+        yield from css_urls(tinycss2.parse_stylesheet(text))
+        return
+    for el in document(text).iter():
+        if not isinstance(el.tag, str):
+            continue
+        require(el.tag != "base" and "srcdoc" not in el.attrib, page, "unsupported embedded base or document")
+        if el.tag == "style":
+            yield from css_urls(tinycss2.parse_stylesheet(el.text or ""))
+        for key, value in el.items():
+            key = key.split("}")[-1]
+            if key == "style":
+                yield from css_urls(tinycss2.parse_component_value_list(value))
+            elif key in ("srcset", "imagesrcset"):
+                for item in value.split(","):
+                    if item.strip():
+                        yield item.split()[0]
+            elif key in ("src", "href", "poster") or (el.tag == "object" and key == "data"):
+                if el.tag == "a" and urlparse(value).scheme in ("https", "http", "mailto"):
+                    continue
+                yield value
+
+
 def check_links(page, data, paths, checker):
     """Preflight the offline checker's references without probing targets."""
     text = re.sub(r'<(pre|code)\b.*?</\1>', '', decode(page, data), flags=re.S | re.I)
     refs = [m.group(3) for m in checker["ATTR"].finditer(text)]
     refs += checker["URL"].findall(text) + checker["IMPORT"].findall(text)
     refs += [h for h in checker["A"].findall(text) if not urlparse(h).scheme and not h.startswith("//")]
+    refs.extend(resources(page, decode(page, data)))
     for ref in refs:
         parts = [s.strip().split(" ")[0] for s in ref.split(",")] if "," in ref and " " in ref else [ref]
         for part in parts:
@@ -225,7 +294,13 @@ def check_links(page, data, paths, checker):
             path = unquote(url.path)
             require(not url.scheme and not url.netloc and "\\" not in path and not path.startswith("/"),
                     page, f"unsafe reference {part}")
-            target = Path(os.path.normpath(page.parent / path))
+            target = page.parent
+            for component in Path(path).parts:
+                if component == "..":
+                    require(target != ROOT / "site", page, f"reference leaves site {part}")
+                    target = target.parent
+                else:
+                    target /= component
             if path.endswith("/"):
                 target /= "index.html"
             require(target in paths, page, f"invalid local reference {part}")
@@ -252,9 +327,12 @@ def publish(path, data):
 
 def run(build):
     site = ROOT / "site"
-    existing = set(files(site))
+    directories = set()
+    existing = set(files(site, directories))
     outputs, managed = sources()
-    extras = sorted(p for p in existing - outputs.keys() if any(p.is_relative_to(d) for d in managed))
+    parents = {d for p in outputs for d in p.parents}
+    extras = sorted(p for p in (existing - outputs.keys()) | (directories - parents)
+                    if any(p.is_relative_to(d) for d in managed))
     require(not extras, extras[:1], "unexpected output")
     paths = existing | {p for p in outputs if p.is_relative_to(site)}
     checker_path = ROOT / ".codex/skills/font-family-builder/scripts/check_site.py"
