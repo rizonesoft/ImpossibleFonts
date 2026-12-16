@@ -1,0 +1,212 @@
+"""Exercise site publication on real files, with changes confined to a scratch checkout."""
+import contextlib
+import fcntl
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from fontTools.ttLib import TTFont
+
+ROOT = Path(__file__).resolve().parents[1]
+FAMILIES = json.loads((ROOT / "pack/families.json").read_text())["families"]
+CHECKER = ".codex/skills/font-family-builder/scripts/check_site.py"
+
+
+class Publication(unittest.TestCase):
+    def test_navigation_and_version_labels(self):
+        index = (ROOT / "site/index.html").read_text()
+        for f in FAMILIES:
+            slug = f["slug"]
+            with self.subTest(slug=slug):
+                page = (ROOT / "site" / slug / "index.html").read_text()
+                self.assertEqual(page.count("All Impossible OS fonts"), 1)
+                self.assertIn('href="../"', page.split("<body>")[1].split("</div>")[0])
+                card = index.split(f'id="{slug}"')[1].split("</article>")[0]
+                self.assertIn(f'Version {f["version"]}</span>', card)
+        self.assertNotIn(".zip", index)
+
+    def test_publication_checks_precede_upload_and_tests(self):
+        for name, step in (("pages", "actions/upload-pages-artifact"), ("pack", "python3 tools/pack.py check")):
+            workflow = (ROOT / f".github/workflows/{name}.yml").read_text()
+            command = "- run: python3 tools/site.py check"
+            self.assertIn(command, workflow)
+            self.assertLess(workflow.index("actions/checkout"), workflow.index(command))
+            self.assertLess(workflow.index(command), workflow.index(step))
+
+    def test_asset_inventory(self):
+        assets = ROOT / "site/assets/fonts"
+        names = {f["name"].replace(" ", "") + "-Regular.woff2" for f in FAMILIES}
+        names.update(["Indium-SemiBold.woff2", "IndiumDisplay-SemiBold.woff2",
+                      "TungstenDings2-Regular.woff2", "TungstenDings3-Regular.woff2"])
+        self.assertEqual(names, {p.name for p in assets.glob("*.woff2")})
+        self.assertEqual(len(list((assets / "licences").iterdir())), 40)
+        for name, source in {
+            "Bismuth": "bismuth/fonts/woff2/Bismuth8x12-Regular.woff2",
+            "Francium": "francium/fonts/woff2/Francium-Medium.woff2",
+            "Silicon": "silicon/fonts/woff2/SiliconText-Regular.woff2",
+            "Neodymium": "neodymium/specimen/f/NeodymiumSC.woff2",
+        }.items():
+            self.assertEqual((assets / (name+"-Regular.woff2")).read_bytes(),
+                             (ROOT / "families" / source).read_bytes())
+        with TTFont(assets / "Neon-Regular.woff2") as font:
+            self.assertEqual(set(font.getBestCmap()), set(map(ord, " \u200d❤🌍🍕🎉🐱👍😀🚀")))
+            self.assertIn("COLR", font)
+            self.assertLess((assets / "Neon-Regular.woff2").stat().st_size, 20000)
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+
+    def fixture(self):
+        spec = importlib.util.spec_from_file_location("publish_site", ROOT / "tools/site.py")
+        self.tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.tool)
+        self.tool.ROOT = self.root
+        self.family = self.root / "families/argon"
+        self.web = self.root / "site/argon"
+        self.font = self.web / "f/Argon-VF.woff2"
+        self.local = self.family / "specimen/f/Argon-VF.woff2"
+        self.assets = self.root / "site/assets/fonts"
+        self.index = self.root / "site/index.html"
+        for path in (CHECKER, "tools/site.py"):
+            (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / path, self.root / path)
+        (self.root / "pack").mkdir()
+        self.catalogue = self.root / "pack/families.json"
+        self.catalogue.write_text(json.dumps({"families": [FAMILIES[0]]}))
+        (self.root / "pack/site.json").write_text(json.dumps({"argon": ["f/Argon-VF.woff2", "f/Argon-Italic-VF.woff2"]}))
+        shutil.copytree(ROOT / "families/argon/specimen", self.family / "specimen")
+        shutil.copytree(ROOT / "families/argon/fonts/woff2", self.family / "fonts/woff2")
+        shutil.copyfile(ROOT / "families/argon/OFL.txt", self.family / "OFL.txt")
+        self.index.parent.mkdir()
+        self.index.write_text("""<style>@font-face{font-family:'Argon';src:url(assets/fonts/Argon-Regular.woff2)}</style>
+<article id="argon"><a href="argon/">Argon</a> <span class="file">Version 1.100</span></article>
+&lt;!-- Argon (1.100): sample --&gt;""")
+        self.run_site("build")
+
+    def run_site(self, action, error=None):
+        log = io.StringIO()
+        with contextlib.redirect_stderr(log), contextlib.redirect_stdout(log):
+            code = self.tool.main([action])
+        self.assertEqual(code, int(error is not None), log.getvalue())
+        if error:
+            self.assertIn(str(error), log.getvalue())
+
+    def test_propagation_and_repeat(self):
+        self.fixture()
+        before = self.index.read_bytes()
+        face = self.family / "fonts/woff2"
+        static = face / "Argon-Regular.woff2"
+        variable = face / "Argon[wght].woff2"
+        shutil.copyfile(face / "Argon-Italic.woff2", static)
+        self.run_site("check", "Argon-Regular.woff2")
+        self.run_site("build")
+        self.assertEqual(static.read_bytes(), (self.assets / static.name).read_bytes())
+        shutil.copyfile(face / "Argon-Italic[wght].woff2", variable)
+        self.run_site("check", "Argon-VF.woff2")
+        self.run_site("build")
+        for p in [self.local, self.font]:
+            self.assertEqual(p.read_bytes(), variable.read_bytes())
+            p.write_bytes(b"stale")
+            self.run_site("check", str(p.relative_to(self.root)))
+            self.assertEqual(p.read_bytes(), b"stale")
+            self.run_site("build")
+        (self.family / "OFL.txt").write_bytes(b"updated")
+        self.font.unlink()
+        self.run_site("check", "Argon-VF.woff2")
+        self.run_site("build")
+        for p in [self.web / "OFL.txt", self.assets / "licences/Argon-OFL.txt"]:
+            self.assertEqual(p.read_bytes(), b"updated")
+        self.assertEqual(self.index.read_bytes(), before)
+        def times():
+            return {p: p.stat().st_mtime_ns for p in self.root.rglob("*")}
+        previous = times()
+        self.run_site("build")
+        self.run_site("check")
+        self.assertEqual(previous, times())
+
+    def test_cli_stale_site_only(self):
+        self.fixture()
+        self.font.write_bytes(b"bad")
+        for action, code in [("check", 1), ("build", 0), ("check", 0)]:
+            result = subprocess.run([sys.executable, "tools/site.py", action], cwd=self.root,
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, code, result.stderr)
+            if code:
+                self.assertIn("site/argon/f/Argon-VF.woff2", result.stderr)
+
+    def test_retry(self):
+        self.fixture()
+        old = self.font.read_bytes()
+        shutil.copyfile(self.family / "fonts/woff2/Argon-Italic[wght].woff2", self.family / "fonts/woff2/Argon[wght].woff2")
+        orphan = self.root / "build/site-orphan"
+        orphan.write_bytes(b"interrupted")
+        real = os.replace
+        def fail(src, dest):
+            if Path(dest) == self.font:
+                raise OSError("out of space")
+            real(src, dest)
+        with patch.object(os, "replace", fail):
+            self.run_site("build", "site/argon/f/Argon-VF.woff2")
+        self.assertEqual(self.font.read_bytes(), old)
+        self.assertEqual(list(orphan.parent.iterdir()), [orphan])
+        self.run_site("build")
+        self.assertNotEqual(self.font.read_bytes(), old)
+        self.assertEqual(orphan.read_bytes(), b"interrupted")
+        self.run_site("check")
+
+    def test_refusals(self):
+        self.fixture()
+        old = self.font.read_bytes()
+        for make in [lambda p: p.symlink_to(self.root), os.mkfifo, lambda p: p.touch()]:
+            p = self.web / "unexpected"
+            make(p)
+            self.run_site("build", "unexpected")
+            p.unlink()
+        link = self.index.parent / "unmanaged"
+        link.symlink_to(self.root)
+        self.run_site("check", "unmanaged")
+        link.unlink()
+        fd = os.open(self.root, os.O_DIRECTORY)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            self.run_site("build", str(self.root))
+        finally:
+            os.close(fd)
+        for families in [[dict(FAMILIES[0], slug="../argon")], [FAMILIES[0]] * 2]:
+            self.catalogue.write_text(json.dumps({"families": families}))
+            self.run_site("build", "families.json")
+        self.assertEqual(self.font.read_bytes(), old)
+
+    def test_index_and_resources(self):
+        self.fixture()
+        text = self.index.read_text()
+        for invalid in [text.replace("1.100", "1.999"), text.replace("Argon (1.100)", "Argon (1.000)"),
+                        text + "Argon-1.000.zip", text + '<img src="%2e%2e/pack/site.json">']:
+            self.index.write_text(invalid)
+            self.run_site("build", "site/index.html")
+            self.assertEqual(self.index.read_text(), invalid)
+
+    def test_matching_broken_inputs(self):
+        self.fixture()
+        for name in ["Arimo-VF.woff2", "Argon-VF.woff2"]:
+            paths = [self.family / "specimen/f" / name, self.web / "f" / name]
+            if name.startswith("Argon"):
+                paths.append(self.family / "fonts/woff2/Argon[wght].woff2")
+            data = paths[0].read_bytes()
+            for p in paths:
+                p.write_bytes(data[:-32])
+            for action in ("check", "build"):
+                self.run_site(action, ".woff2")
+            for p in paths:
+                self.assertEqual(p.read_bytes(), data[:-32])
+                p.write_bytes(data)

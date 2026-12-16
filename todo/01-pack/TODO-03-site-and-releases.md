@@ -62,7 +62,7 @@ A font that changes has to be copied into `site/` by hand today, in three places
 1. List the differences between the two copies. Done when: each is wanted or a fault.
 2. Write `tools/site.py`. Done when: it makes the published specimens and index assets from their sources.
 
-- [ ] Record in `docs/site.md` what differs between `families/<slug>/specimen/` and `site/<slug>/` for all 35. Done when: each difference is named as wanted or a fault. Cheaper substitute: assuming they are equal.
+- [x] Record in `docs/site.md` what differs between `families/<slug>/specimen/` and `site/<slug>/` for all 35. Done when: each difference is named as wanted or a fault. Cheaper substitute: assuming they are equal.
 - [ ] Build `site/<slug>/` from the family's specimen in `tools/site.py`, adding the link to the index. Done when: a second run changes nothing. Cheaper substitute: copying by hand.
 - [ ] Take the fonts of `site/assets/fonts/` from `families/` in the same tool. Done when: a changed Argon is in the index page after one command. Cheaper substitute: a separate step.
 - [ ] Refuse a stale `site/` with `tools/site.py check` in `.github/workflows/pack.yml`. Done when: a font changed only in `families/` turns the run red. Cheaper substitute: a note in `AGENTS.md`.
