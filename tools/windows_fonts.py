@@ -68,13 +68,13 @@ def compare(renderer, cell, expected, actual):
         require(not count, f"{renderer} {w}x{h} byte {code}: {count} pixel difference(s)")
 
 
-def windows(font, crash=False):
+def windows(font, control=None):
     python = shutil.which("python.exe")
     translate = shutil.which("wslpath")
     require(python and translate, "WSL and Windows Python required")
     helper = source(ROOT, "tools/windows_raster.py")
     path = subprocess.check_output([translate, "-w", str(helper)], text=True).strip()
-    packet = dict(font=base64.b64encode(font).decode(), cells=CELLS, codes=CP437, crash=crash)
+    packet = dict(font=base64.b64encode(font).decode(), cells=CELLS, codes=CP437, crash=control == "crash", hang=control == "hang")
     # The native supervisor owns the registration and bounds its renderer.
     # A terminal interrupt must not kill the owner during its removal check.
     result = subprocess.run([python, "-I", "-B", path], input=json.dumps(packet).encode(),
@@ -86,14 +86,16 @@ def windows(font, crash=False):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["bismuth"])
-    parser.add_argument("--control", choices=["GDI", "console", "crash"])
+    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang"])
     args = parser.parse_args(argv)
     try:
         font, strikes = inputs(ROOT)
-        report = windows(font, args.control == "crash")
+        report = windows(font, args.control)
         require(report["restored"] is True, "Windows state not restored")
         require(inputs(ROOT) == (font, strikes), "inputs changed during Windows proof")
         for renderer in ("GDI", "console"):
+            if renderer == "console" and "console_error" in report:
+                raise ValueError(f"console: {report['console_error']}")
             for cell, expected in strikes.items():
                 if renderer == args.control and cell == (8, 12):
                     expected = bytearray(expected)

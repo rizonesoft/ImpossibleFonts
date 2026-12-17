@@ -65,7 +65,7 @@ SUBST = {
 </alias>""",
     "tellurium": """<alias binding="same">
   <family>Terminal</family>
-  <accept><family>Tellurium Mono</family></accept>
+  <accept><family>Bismuth 8x12</family><family>Tellurium Mono</family></accept>
 </alias>
 <alias binding="same">
   <family>monospace</family>
@@ -106,7 +106,7 @@ F = {
  ),
  "tellurium": dict(
     title="Tellurium Mono specimen", name="Tellurium Mono", base="Cascadia Code", lh=2380 / 2048,
-    replaces="Terminal and the console", built="Cascadia Code",
+    replaces="Outline fallback for Terminal", built="Cascadia Code",
     search=("A type specimen for Tellurium Mono, the Impossible OS terminal and console font built on Cascadia Code. "
             "Two terminal panes compare it with Cascadia Code on the same text, with a weight slider, italic and "
             "ligature switches, then a glyph map, weights, sizes and install notes. Font specimen, type tester."),
@@ -219,7 +219,7 @@ a{{color:var(--acc)}}
 <header><div class="wrap">
 <h1>{html.escape(F['name'])}</h1>
 <p>{html.escape(F['lede'])}</p>
-<p class="meta">Replaces {html.escape(F['replaces'])}. Built on {html.escape(F['built'])}. Version 1.000, SIL Open Font License 1.1.</p>
+<p class="meta">{"" if fam == "tellurium" else "Replaces "}{html.escape(F['replaces'])}. Built on {html.escape(F['built'])}. Version 1.000, SIL Open Font License 1.1.</p>
 </div></header>
 <main>
 <section style="border-top:0;padding-top:22px"><div class="wrap">

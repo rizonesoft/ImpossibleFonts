@@ -15,7 +15,7 @@ Index page with a tile for every family, live samples, a type tester and the sub
 | 1 | Argon | Arial, Helvetica | Arimo | Width match | 1.100 | OFL 1.1 | `argon/` | `site/argon/` |
 | 2 | Titanium | Times New Roman, Times | Tinos | Width match | 1.000 | OFL 1.1 | `titanium/` | `site/titanium/` |
 | 3 | Cobalt Mono | Courier New, Courier | Cousine | Width match | 1.000 | OFL 1.1 | `cobalt-mono/` | `site/cobalt-mono/` |
-| 4 | Tellurium Mono | Terminal fallback, console, default monospace | Cascadia Code | No match possible (Terminal is a bitmap font); Cascadia Code widths | 1.000 | OFL 1.1 | `tellurium-mono/` | `site/tellurium-mono/` |
+| 4 | Tellurium Mono | Console | Cascadia | Mono | 1.000 | OFL 1.1 | `tellurium-mono/` | `site/tellurium-mono/` |
 | 5 | Carbon | Calibri | Carlito | Width match | 1.000 | OFL 1.1 | `carbon/` | `site/carbon/` |
 | 6 | Calcium | Cambria | Caladea | Width match | 1.100 | OFL 1.1 | `calcium/` | `site/calcium/` |
 | 7 | Germanium | Georgia | Gelasio | Width match | 1.100 | OFL 1.1 | `germanium/` | `site/germanium/` |

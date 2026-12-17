@@ -43,9 +43,27 @@ class Bismuth(unittest.TestCase):
             font.write_bytes(b"changed")
             with self.assertRaisesRegex(ValueError, "integrity"):
                 wf.inputs(root)
-            with patch.object(wf, "ROOT", ROOT), patch.object(wf, "windows", return_value={"restored": True}), \
-                    patch.object(wf, "inputs", side_effect=[(b"first", {}), (b"second", {})]):
+            shutil.copyfile(ROOT / "system/Bismuth.fon", font)
+            bdf = Path("families/bismuth/fonts/bdf")
+            shutil.copytree(ROOT / bdf, root / bdf)
+
+            def substitute(*args):
+                font.write_bytes(b"replacement")
+                return {"restored": True}
+
+            with patch.object(wf, "ROOT", root), patch.object(wf, "windows", side_effect=substitute):
                 self.assertEqual(wf.main(["bismuth"]), 1)
+
+    def test_outline_fallback(self):
+        import html
+        for path in ("families/tellurium-mono/specimen/index.html", "site/tellurium-mono/index.html",
+                     "families/tellurium-mono/source/tools/specimen.py",
+                     "families/cobalt-mono/source/tools/specimen.py"):
+            text = html.unescape((ROOT / path).read_text())
+            self.assertFalse("Terminal and the console" in text, path)
+            self.assertTrue("<accept><family>Bismuth 8x12</family><family>Tellurium Mono</family></accept>" in text, path)
+        self.assertIn("collection maps Terminal to Bismuth", (ROOT / "families/tellurium-mono/docs/README.md").read_text())
+        self.assertIn("Bismuth", next((ROOT / "families/tellurium-mono/substitution").glob("*.conf")).read_text())
 
     def test_mapping(self):
         import hashlib
@@ -90,25 +108,66 @@ class NativeRefusals(unittest.TestCase):
 
         n = self.native
         font = base64.b64encode((ROOT / "system/Bismuth.fon").read_bytes())
-        n.fonts = Mock(return_value=["existing"])
-        with self.assertRaisesRegex(RuntimeError, "already installed"):
-            n.supervise(dict(font=font))
-        n.g.AddFontResourceExW.assert_not_called()
-        n.g.RemoveFontResourceExW.assert_not_called()
-        with tempfile.TemporaryDirectory() as folder, patch.object(tempfile, "tempdir", folder):
-            n.k.GetDriveTypeW.return_value = 3
-            n.inventory = Mock(return_value=[])
-            n.fonts.side_effect = [[], [("Bismuth", x, y, 1) for x, y in sorted(wf.CELLS)], []]
-            n.g.AddFontResourceExW.return_value = 10
+        with tempfile.TemporaryDirectory() as folder:
+            n.local = Mock(return_value=Path(folder))
+            root = Path(folder) / "Temp"
+            root.mkdir()
+            n.k.CreateFileW.return_value = 42
+            n.worker = Mock(side_effect=RuntimeError("already installed"))
+            with self.assertRaisesRegex(RuntimeError, "already installed"):
+                n.supervise(dict(font=font))
+            n.worker.assert_called_once_with({}, "snapshot")
+            n.g.AddFontResourceExW.assert_not_called()
+            n.g.RemoveFontResourceExW.assert_not_called()
 
-            def extra(packet):
-                (next(Path(folder).iterdir()) / "foreign").write_bytes(b"unrelated")
+            original = n.write_owned
+
+            def interrupted(path, data, owned):
+                original(path, data[:1], owned)
+                raise OSError("interrupted")
+
+            n.worker = Mock(return_value="initial")
+            with patch.object(n, "write_owned", interrupted), self.assertRaisesRegex(OSError, "interrupted"):
+                n.supervise(dict(font=font))
+            self.assertFalse(list(root.iterdir()))
+
+            for failure, final, reason in [(RuntimeError("timeout"), "initial", "timeout"),
+                                           ({}, "changed", "inventory changed")]:
+                n.worker = Mock(side_effect=["initial", failure, True, final])
+                with self.assertRaisesRegex(RuntimeError, reason):
+                    n.supervise(dict(font=font))
+                self.assertEqual([call.args[1] for call in n.worker.call_args_list],
+                                 ["snapshot", "registered", "recover", "snapshot"])
+                self.assertFalse(list(root.iterdir()))
+
+            def extra(packet, action, *args):
+                if action == "registered":
+                    (Path(packet["path"]).parent / "foreign").write_bytes(b"unrelated")
+                return {}
 
             n.worker = extra
             with self.assertRaisesRegex(RuntimeError, "unexpected temporary files"):
-                n.supervise(dict(font=font, cells=wf.CELLS))
-            n.g.RemoveFontResourceExW.assert_called_once_with(*n.g.AddFontResourceExW.call_args.args)
-            self.assertEqual(next(Path(folder).glob("*/foreign")).read_bytes(), b"unrelated")
+                n.supervise(dict(font=font))
+            self.assertEqual(next(root.glob("*/foreign")).read_bytes(), b"unrelated")
+
+            n.worker = Mock(side_effect=["initial", RuntimeError("timeout"), RuntimeError("failed recovery")])
+            with self.assertRaisesRegex(RuntimeError, "unconfirmed removal"):
+                n.supervise(dict(font=font))
+            with self.assertRaisesRegex(RuntimeError, "prior registration"):
+                n.supervise(dict(font=font))
+
+    def test_separate_results(self):
+        from unittest.mock import Mock
+
+        n = self.native
+        n.g.AddFontResourceExW.return_value = 10
+        n.fonts = Mock(return_value=[("Bismuth", x, y, 1) for x, y in sorted(wf.CELLS)])
+        n.gdi = Mock(return_value="pixels")
+        n.render = Mock(side_effect=RuntimeError("no capture"))
+        result = n.registered(dict(path="owned", cells=wf.CELLS, crash=False))
+        self.assertEqual(len(result["GDI"]), 10)
+        self.assertEqual(result["console_error"], "no capture")
+        n.g.RemoveFontResourceExW.assert_called_once_with("owned", 0, None)
 
     def test_console(self):
         from unittest.mock import patch
@@ -160,3 +219,20 @@ class NativeRefusals(unittest.TestCase):
                 surface.return_value.__enter__.return_value = (None, [])
                 with self.assertRaisesRegex(RuntimeError, "capture"):
                     n.console(None, None, 4, 6, wf.CP437)
+
+    def test_inventory_content(self):
+        import tempfile
+        import os
+        from unittest.mock import patch
+
+        n = self.native
+        with tempfile.TemporaryDirectory() as folder, patch.object(n, "local", return_value=Path(folder)), \
+                patch.object(n, "registry", return_value=None), patch.object(n, "fonts", return_value=[]):
+            path = Path(folder) / "Microsoft/Windows/Fonts/test.fon"
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"one")
+            original = path.stat()
+            before = n.inventory()
+            path.write_bytes(b"two")
+            os.utime(path, ns=(original.st_atime_ns, original.st_mtime_ns))
+            self.assertNotEqual(n.inventory(), before)

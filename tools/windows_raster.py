@@ -179,8 +179,6 @@ def position(hwnd):
 
 def render(packet):
     check(u.SetProcessDpiAwarenessContext(w.HANDLE(-4)), "per monitor DPI")
-    if packet["crash"]:
-        os._exit(17)
     hwnd = w.HWND(k.GetConsoleWindow())
     name = c.create_unicode_buffer(128)
     check(hwnd and u.GetClassNameW(hwnd, name, 128) and name.value == "ConsoleWindowClass"
@@ -189,32 +187,53 @@ def render(packet):
     check(k.GetConsoleProcessList(owner, 1) == 1 and owner[0] == os.getpid(), "shared console")
     position(hwnd)
     handle = w.HANDLE(k.CreateFileW("CONOUT$", 0xc0000000, 3, None, 3, 0, None))
-    result = {"GDI": {}, "console": {}}
+    result = {}
     try:
         check(k.SetConsoleOutputCP(437) and k.GetConsoleOutputCP() == 437 and
               k.SetConsoleCursorInfo(handle, (w.DWORD * 2)(25, 0)), "console setup")
         for width, height in packet["cells"]:
             key = f"{width}x{height}"
-            result["GDI"][key] = gdi(width, height)
-            result["console"][key] = console(handle, hwnd, width, height, packet["codes"])
+            result[key] = console(handle, hwnd, width, height, packet["codes"])
         return result
     finally:
         k.CloseHandle(handle)
 
 
-def worker(packet):
-    hidden = subprocess.STARTUPINFO(dwFlags=subprocess.STARTF_USESHOWWINDOW, wShowWindow=subprocess.SW_HIDE)
-    with subprocess.Popen([sys.executable, "-I", "-B", __file__, "render"],
-                          creationflags=subprocess.CREATE_NEW_CONSOLE, startupinfo=hidden,
-                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as proc:
+def worker(packet, action, timeout=45):
+    """The child waits on stdin until its whole process tree belongs to our job."""
+    k.CreateJobObjectW.restype = w.HANDLE
+    job = w.HANDLE(k.CreateJobObjectW(None, None))
+    check(job, "job creation")
+    try:
+        # JOBOBJECT_EXTENDED_LIMIT_INFORMATION on 64-bit Windows.
+        limits = (w.DWORD * 36)()
+        limits[4] = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+        check(c.sizeof(w.HANDLE) == 8 and k.SetInformationJobObject(job, 9, limits, c.sizeof(limits)), "job limits")
+        hidden = subprocess.STARTUPINFO(dwFlags=subprocess.STARTF_USESHOWWINDOW, wShowWindow=subprocess.SW_HIDE)
+        proc = subprocess.Popen([sys.executable, "-I", "-B", __file__, action],
+                                creationflags=subprocess.CREATE_NEW_CONSOLE, startupinfo=hidden,
+                                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         try:
-            output, error = proc.communicate(json.dumps(packet).encode(), timeout=45)
+            if not k.AssignProcessToJobObject(job, w.HANDLE(proc._handle)):
+                proc.stdin.close()
+                raise RuntimeError("job assignment")
+            try:
+                output, error = proc.communicate(json.dumps(packet).encode(), timeout=timeout)
+            except subprocess.TimeoutExpired:
+                raise RuntimeError(f"{action} timeout") from None
+            check(not proc.returncode, f"{action} exit {proc.returncode}: {error.decode(errors='replace').strip()}")
+            return json.loads(output)
         finally:
             if proc.poll() is None:
-                subprocess.run(["taskkill.exe", "/PID", str(proc.pid), "/T", "/F"], check=True,
-                               stdout=subprocess.DEVNULL)
-        check(not proc.returncode, f"worker exit {proc.returncode}: {error.decode(errors='replace').strip()}")
-        return json.loads(output)
+                k.TerminateJobObject(job, 1)
+            k.CloseHandle(job)
+            job = None
+            proc.wait(timeout=5)
+            for stream in (proc.stdin, proc.stdout, proc.stderr):
+                stream.close()
+    finally:
+        if job:
+            k.CloseHandle(job)
 
 
 def registry(path):
@@ -230,62 +249,130 @@ def registry(path):
                  (winreg.EnumKey(key, i) for i in range(children))})
 
 
+def local():
+    buf = c.create_unicode_buffer(260)
+    check(c.windll.shell32.SHGetFolderPathW(None, 28, None, 0, buf) == 0, "local profile")
+    root = Path(buf.value)
+    check(root.is_absolute() and root.resolve() == root and k.GetDriveTypeW(root.anchor) == 3,
+          "local user profile required")
+    return root
+
+
 def inventory():
     base = r"Software\Microsoft\Windows NT\CurrentVersion"
-    directory = Path(os.environ["LOCALAPPDATA"]) / "Microsoft/Windows/Fonts"
-    files = {p.name: (p.stat().st_size, p.stat().st_mtime_ns) for p in directory.glob("*")}
-    return fonts(), registry("Console"), registry(base + r"\Fonts"), registry(base + r"\FontSubstitutes"), files
+    directory = local() / "Microsoft/Windows/Fonts"
+    files = {}
+    if directory.exists():
+        for path in directory.iterdir():
+            st = path.stat()
+            check(path.resolve() == path and path.is_file(), "unexpected user font entry")
+            with path.open("rb") as stream:
+                files[path.name] = (st.st_size, st.st_mtime_ns, hashlib.file_digest(stream, "sha256").digest())
+    state = (fonts(), registry("Console"), registry(base + r"\Fonts"), registry(base + r"\FontSubstitutes"), files)
+    return hashlib.sha256(repr(state).encode()).hexdigest()
+
+
+def registered(packet):
+    path = packet["path"]
+    count = g.AddFontResourceExW(path, 0, None)
+    try:
+        check(count == 10 and fonts("Bismuth") == sorted(("Bismuth", x, y, 1) for x, y in packet["cells"]),
+              "GDI enumeration")
+        if packet.get("hang"):
+            time.sleep(30)
+        if packet["crash"]:
+            os._exit(17)
+        report = {"GDI": {}, "console": {}}
+        for width, height in packet["cells"]:
+            report["GDI"][f"{width}x{height}"] = gdi(width, height)
+        try:
+            report["console"] = render(packet)
+        except Exception as exc:
+            report["console_error"] = str(exc)
+        return report
+    finally:
+        if count:
+            check(g.RemoveFontResourceExW(path, 0, None), "worker removal failed")
+
+
+def write_owned(path, data, owned):
+    with path.open("xb") as stream:
+        owned[path] = os.fstat(stream.fileno())
+        check(stream.write(data) == len(data), "short write")
+
+
+@contextmanager
+def locked(path, data, original):
+    # FILE_SHARE_READ denies writers and removal throughout registration.
+    handle = w.HANDLE(k.CreateFileW(str(path), 0x80000000, 1, None, 3, 0x00200000, None))
+    check(handle and handle.value != w.HANDLE(-1).value, "exclusive read lock")
+    try:
+        check(path.resolve() == path and path.stat().st_nlink == 1 and os.path.samestat(original, path.stat())
+              and path.read_bytes() == data, "local copy changed")
+        yield
+    finally:
+        k.CloseHandle(handle)
 
 
 def supervise(packet):
     font = base64.b64decode(packet.pop("font"), validate=True)
-    # Do not admit arbitrary stdin bytes to the Windows font loader.
-    check(hashlib.sha256(font).hexdigest() == "f7a3666ee7bc8544974c279443abb7785e2981e714e24f2dc4102084868b01e1",
+    digest = hashlib.sha256(font).hexdigest()
+    check(digest == "f7a3666ee7bc8544974c279443abb7785e2981e714e24f2dc4102084868b01e1",
           "unrecognized Bismuth.fon")
-    check(not fonts("Bismuth"), "already installed")
-    temp = Path(tempfile.gettempdir())
-    check(k.GetDriveTypeW(temp.anchor) == 3 and temp.resolve() == temp, "local temporary directory required")
-    check(not any(temp.glob("ImpossibleBismuth-*/registration.json")), "inspect prior registration journal")
-    before = inventory()
-    folder = Path(tempfile.mkdtemp(prefix="ImpossibleBismuth-"))
+    # Windows Python 3.13+ applies a user and administrators only ACL for mode 0700.
+    root = local() / "Temp"
+    check(root.resolve() == root and root.is_dir(), "local profile temporary folder required")
+    check(not any(root.glob("ImpossibleBismuth-*/registration.json")), "inspect prior registration journal")
+    before = worker({}, "snapshot")
+    folder = Path(tempfile.mkdtemp(prefix="ImpossibleBismuth-", dir=root))
     path = folder / "Bismuth.fon"
     record = folder / "registration.json"
-    marker = json.dumps(dict(path=str(path), sha256=hashlib.sha256(font).hexdigest())).encode()
-    registered = False
+    packet["path"] = str(path)
+    owned = {}
+    pending = False
     try:
-        with record.open("xb") as stream:
-            stream.write(marker)
-        with path.open("xb") as stream:
-            stream.write(font)
-        check(path.read_bytes() == font, "local copy changed")
-        count = g.AddFontResourceExW(str(path), 0, None)
-        registered = bool(count)
-        try:
-            check(count == 10 and fonts("Bismuth") == sorted(("Bismuth", x, y, 1) for x, y in packet["cells"]),
-                  "GDI enumeration")
-            report = worker(packet)
-        finally:
-            if registered:
-                registered = not g.RemoveFontResourceExW(str(path), 0, None)
+        write_owned(path, font, owned)
+        marker = json.dumps(dict(path=str(path), sha256=digest)).encode()
+        write_owned(record, marker, owned)
+        with locked(path, font, owned[path]), locked(record, marker, owned[record]):
+            pending = True
+            try:
+                report = worker(packet, "registered", 3 if packet.get("hang") else 45)
+            finally:
+                # The worker may have died between loading the resource and returning its receipt.
+                worker({"path": str(path)}, "recover", 15)
+                pending = False
     finally:
-        check(not registered, f"removal failed, see {record}")
-        check(not fonts("Bismuth") and before == inventory(), f"inventory changed, see {record}")
+        check(not pending, f"unconfirmed removal, see {record}")
         check(folder.resolve() == folder, "temporary directory changed")
-        check(set(folder.iterdir()) == {path, record}, f"unexpected temporary files, see {record}")
-        for p, content in ((path, font), (record, marker)):
-            check(not p.is_symlink() and p.stat().st_nlink == 1 and p.read_bytes() == content, "copy changed")
-        for p in (path, record):
+        for p, original in owned.items():
+            check(p.resolve() == p and p.stat().st_nlink == 1 and os.path.samestat(original, p.stat()), "copy changed")
             p.unlink()
+        check(not any(folder.iterdir()), "unexpected temporary files")
         folder.rmdir()
+        check(worker({}, "snapshot") == before, "inventory changed")
         print("Windows state restored", file=sys.stderr)
     report["restored"] = True
     return report
 
 
 def main():
+    check(sys.version_info >= (3, 13), "Windows Python 3.13 or later required")
     packet = json.load(sys.stdin)
-    if sys.argv[1:] == ["render"]:
-        return render(packet)
+    if sys.argv[1:] == ["snapshot"]:
+        check(not fonts("Bismuth"), "already installed")
+        return inventory()
+    if sys.argv[1:] in (["registered"], ["recover"]):
+        path = Path(packet["path"])
+        check(path.name == "Bismuth.fon" and path.parent.name.startswith("ImpossibleBismuth-")
+              and path.parent.parent == local() / "Temp" and path.resolve() == path
+              and hashlib.sha256(path.read_bytes()).hexdigest() ==
+              "f7a3666ee7bc8544974c279443abb7785e2981e714e24f2dc4102084868b01e1", "registration path")
+        if sys.argv[1] == "registered":
+            return registered(packet)
+        if fonts("Bismuth"):
+            check(g.RemoveFontResourceExW(str(path), 0, None) and not fonts("Bismuth"), "recovery failed")
+        return True
     mutex = w.HANDLE(k.CreateMutexW(None, False, r"Local\ImpossibleBismuth"))
     try:
         check(mutex and c.get_last_error() != 183, "another Windows proof is active")
