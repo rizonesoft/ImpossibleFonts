@@ -48,8 +48,27 @@ class Ramp(unittest.TestCase):
         with patch.object(hb, "version_string", return_value="0"), self.assertRaisesRegex(ValueError, "HarfBuzz"):
             ramp.runtime()
 
-    def test_partial_delivery(self):
+    def test_output_boundary(self):
         with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            build = root / "build"
+            outside = root / "OS"
+            outside.mkdir()
+            build.symlink_to(outside)
+            with patch.object(ramp, "ROOT", root):
+                for path in (outside / "sheet", build / "sheet", build / ".." / "sheet"):
+                    with self.assertRaisesRegex(ValueError, "build"):
+                        ramp.publish(path, {})
+            self.assertEqual(list(outside.iterdir()), [])
+            link = root / "link"
+            link.symlink_to(REFERENCES)
+            with self.assertRaisesRegex(ValueError, "selawk.ttf"):
+                ramp.font_bytes(link / "selawk.ttf")
+
+    def test_partial_delivery(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(ramp, "ROOT", Path(folder)):
+            folder = Path(folder) / "build"
+            folder.mkdir()
             root = Path(folder)
             prior = root / "prior"
             target = root / "next"
@@ -67,6 +86,14 @@ class Ramp(unittest.TestCase):
                     ramp.publish(target, files)
                 self.assertEqual(list(root.iterdir()), [prior])
                 self.assertEqual((prior / "second").read_bytes(), b"two")
+            with patch.object(ramp, "install_directory", side_effect=KeyboardInterrupt()), self.assertRaises(KeyboardInterrupt):
+                ramp.publish(target, files)
+            self.assertFalse(target.exists())
+            with tempfile.TemporaryDirectory(dir=root) as other:
+                occupied = root / "occupied"
+                occupied.mkdir()
+                with self.assertRaises(FileExistsError):
+                    ramp.install_directory(Path(other), occupied)
             ramp.publish(target, files)
             self.assertEqual((target / "second").read_bytes(), b"two")
 
@@ -131,7 +158,12 @@ class Ramp(unittest.TestCase):
                 self.assertEqual(values[3:], tuple(map(str, expected[values[:3]])), values[:3])
 
         check(rows)
-        for bad in (rows[:-1], [dict(rows[0], style="Bold"), *rows[1:]],
+        swapped = rows.copy()
+        first_bold = next(i for i, row in enumerate(rows) if row["style"] == "Bold")
+        swapped[0] = dict(rows[first_bold], style="Regular")
+        swapped[first_bold] = dict(rows[0], style="Bold")
+        self.assertEqual([tuple(r.values())[:3] for r in rows], [tuple(r.values())[:3] for r in swapped])
+        for bad in (rows[:-1], swapped,
                     [dict(rows[0], delta64="999"), *rows[1:]]):
             with self.assertRaises(AssertionError):
                 check(bad)

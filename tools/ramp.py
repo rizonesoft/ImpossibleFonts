@@ -5,6 +5,8 @@ import ctypes
 import hashlib
 import io
 import json
+import os
+import stat
 from pathlib import Path
 import sys
 import tempfile
@@ -41,8 +43,14 @@ def runtime():
         raise ValueError("requires FreeType 2.13.2, interpreter 40 and HarfBuzz 15.0.0")
 
 
+def real_directory(path):
+    """Walk trusted, stable ancestors in order, including before any .. component."""
+    path = path.absolute()
+    return all(stat.S_ISDIR(part.lstat().st_mode) for part in (*reversed(path.parents), path))
+
+
 def font_bytes(path, digest=None):
-    if path.is_symlink() or not path.is_file():
+    if not real_directory(path.parent) or path.is_symlink() or not path.is_file():
         raise ValueError(f"{path}: expected a regular font file")
     data = path.read_bytes()
     if digest and hashlib.sha256(data).hexdigest() != digest:
@@ -194,7 +202,21 @@ def render(system, references):
     return files
 
 
+def install_directory(source, destination):
+    """Publish the complete study atomically, even when another writer wins."""
+    libc = ctypes.CDLL(None, use_errno=True)
+    if not hasattr(libc, "renameat2"):
+        raise OSError(f"{destination}: Linux renameat2 required")
+    at_fdcwd, noreplace = -100, 1
+    if libc.renameat2(at_fdcwd, os.fsencode(source), at_fdcwd, os.fsencode(destination), noreplace):
+        code = ctypes.get_errno()
+        raise OSError(code, os.strerror(code), destination)
+
+
 def publish(destination, files):
+    build = ROOT / "build"
+    if destination.absolute().parent != build or destination.name == ".." or not real_directory(build):
+        raise ValueError(f"{destination}: use a fresh directory directly under {build}")
     if destination.exists() or destination.is_symlink():
         raise FileExistsError(f"{destination}: choose a fresh directory")
     with tempfile.TemporaryDirectory(dir=destination.parent) as stage:
@@ -204,17 +226,12 @@ def publish(destination, files):
             path = ready / name
             if path.write_bytes(data) != len(data) or path.read_bytes() != data:
                 raise OSError(f"{path}: incomplete write")
-        destination.mkdir()
-        try:
-            ready.replace(destination)
-        except BaseException:
-            destination.rmdir()
-            raise
+        install_directory(ready, destination)
 
 
 def main(args=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path)
+    parser.add_argument("output", type=Path, help="new directory directly under the checkout’s build directory")
     parser.add_argument("--references", type=Path, default=ROOT / "tests/fixtures/selawik")
     options = parser.parse_args(args)
     try:
