@@ -35,7 +35,7 @@ title: "TODO-01 -- System Fonts"
 | 1 | §1 | Selenium UI at interface sizes | D01 T02 §3 | [x] |
 | 2 | §2 | Greek in Selenium UI | §1 | [x] |
 | 3 | §3 | SDK symbols judged one by one | D01 T02 §1 | [x] |
-| 4 | §4 | Bismuth on a real Windows console | D01 T02 §1 | [ ] |
+| 4 | §4 | Bismuth on a real Windows console | D01 T02 §1 | [x] |
 | 5 | §5 | Cyrillic in Selenium UI | §2 | [ ] |
 | 6 | §6 | Drawn italic for Selenium UI | §5 | [ ] |
 | 7 | §7 | Molybdenum measured against Marlett | D01 T02 §2 | [ ] |
@@ -220,9 +220,12 @@ title: "TODO-01 -- System Fonts"
 - [x] Draw all 256 characters of code page 437 in the classic console and compare them with the BDF source. Done when: no pixel differs at any size. Cheaper substitute: a photo of one size.
 - [x] Remove it again in the same tool, also after a failure. Done when: the list of installed fonts equals the one from before. Cheaper substitute: leaving it.
 - [x] Point `Terminal` at Bismuth in `substitution/impossible-os-font-substitutes.reg` and retire the optional file. Done when: the manifest maps it and the collection page says so. Cheaper substitute: leaving two answers.
-- [ ] Commit: `bismuth: proved on Windows`
+- [x] Commit: `bismuth: proved on Windows`
 
 **Test checkpoint:** `python3 tools/windows_fonts.py bismuth` exits 0 on this PC, and exits 1 when one bitmap is changed.
+
+> **Verified:** 2026-12-17 | §4 | 95192262c18863f8f7fd9bd15e83471c60d2542e
+> **Review:** `docs/reviews/d02-t01-s4.json`
 
 ## 5. Cyrillic in Selenium UI
 
