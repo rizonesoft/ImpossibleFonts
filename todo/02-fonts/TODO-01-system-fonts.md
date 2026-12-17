@@ -33,7 +33,7 @@ title: "TODO-01 -- System Fonts"
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Selenium UI at interface sizes | D01 T02 §3 | [x] |
-| 2 | §2 | Greek in Selenium UI | §1 | [ ] |
+| 2 | §2 | Greek in Selenium UI | §1 | [x] |
 | 3 | §3 | SDK symbols judged one by one | D01 T02 §1 | [x] |
 | 4 | §4 | Bismuth on a real Windows console | D01 T02 §1 | [ ] |
 | 5 | §5 | Cyrillic in Selenium UI | §2 | [ ] |
@@ -126,9 +126,12 @@ title: "TODO-01 -- System Fonts"
 - [x] Match the widths Segoe UI has, with the private measurements. Done when: `tools/widths.py` counts the Greek letters as equal. Cheaper substitute: the widths of the source.
 - [x] Space and kern them and look at them at interface sizes with `tools/ramp.py`. Done when: the pictures are in the review. Cheaper substitute: default spacing.
 - [x] Publish Selenium UI 1.102 through `tools/pack.py`. Done when: an isolated rebuild matches, both specimens show Greek and the site and generated pack checks pass. Cheaper substitute: updating the desktop faces only. Source: AGENTS.md and the family build guide.
-- [ ] Commit: `selenium-ui: Greek`
+- [x] Commit: `selenium-ui: Greek`
 
 **Test checkpoint:** Run `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_greek.py` and the same environment with `python tools/pack.py check`. Both must exit 0. The Greek coverage check must fail on 1.101. Check all ten measured styles with `tools/widths.py` and all named weights of the variables against the statics.
+
+> **Verified:** 2026-12-17 | §2 | 6886d459b7e3094761092698432d3066d2393a2b
+> **Review:** `docs/reviews/d02-t01-s2.json`
 
 ## 3. SDK symbols judged one by one
 
