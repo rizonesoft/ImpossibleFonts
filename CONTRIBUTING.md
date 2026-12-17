@@ -40,6 +40,8 @@ recipe "$family/source/sheet_molyb.py" "$family/fonts/ttf/Molybdenum-Regular.ttf
 cp -R "$family/specimen/f" "$work/ui"
 recipe "$family/source/gen_specimen.py" molybdenum "$family" "$work/ui"
 recipe "$family/source/sheet.py" "$family/fonts/ttf/Molybdenum-Regular.ttf" "$work/review"
+cp "$family/samples/molybdenum-controls.png" "$family/docs/checks/review/molybdenum-controls.png"
+cp "$work/review-grid.png" "$family/docs/checks/review/molybdenum-slots.png"
 ```
 
 Inspect the sheets in `$work` and the local `families/molybdenum/specimen/index.html` at 9 to 16 pixels and large. Compare the layers and check for clipping. Inspect the regenerated controls and samples in `families/molybdenum/samples/`. The [family build notes](families/molybdenum/source/README.md) explain the source files.
@@ -55,6 +57,8 @@ check_fonts tools/pack.py check
 ```
 
 The comparison in `tools/rebuild.py` works in disposable `build/rebuild/molybdenum/`. Expect `equal`. It never replaces the family files. If it reports a difference, check the build source, dependencies and outputs before continuing. Inspect the generated `site/molybdenum/` page alongside the local specimen. Never edit `system/` by hand.
+
+Before running the suite, [review the publication numbers](docs/rebuild.md#reviewing-publication-numbers). Compare the source and regenerated pages with the new font version and verify any changed counts against their measurements. A version bump changes the recorded paragraphs for the specimen generator, site index and fontconfig substitution file. Use the inventory command in the linked instructions and update only the entries you verified in `tests/publication_numbers.json`.
 
 ## What goes in the pull request?
 

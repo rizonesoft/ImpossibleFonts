@@ -14,6 +14,8 @@ class Community(unittest.TestCase):
         self.assertEqual(warning["type"], "markdown")
         for word in ("public", "crash", "SECURITY.md", "private", "proprietary"):
             self.assertIn(word, warning["attributes"]["value"])
+        self.assertIn("[SECURITY.md](https://github.com/rizonesoft/ImpossibleFonts/blob/main/SECURITY.md)",
+                      warning["attributes"]["value"])
         fields = {item["id"]: item for item in controls}
         self.assertEqual(len(fields), len(controls))
         self.assertEqual(set(fields), {"family", "style", "character", "size", "environment", "problem", "picture"})
@@ -22,6 +24,11 @@ class Community(unittest.TestCase):
             self.assertIs(field["validations"]["required"], key != "picture")
         self.assertEqual(fields["picture"]["type"], "textarea")
         self.assertIn("optional", fields["picture"]["attributes"]["label"].lower())
+        for key, terms in {"family": ("family", "version"), "style": ("style", "weight"),
+                           "character": ("character", "unicode"), "size": ("size", "units")}.items():
+            for term in terms:
+                self.assertIn(term, fields[key]["attributes"]["label"].lower())
+        self.assertIn("reproduce", fields["problem"]["attributes"]["description"].lower())
         for word in ("observed", "expected"):
             self.assertIn(word, fields["problem"]["attributes"]["label"].lower())
         for word in ("application", "operating system"):
@@ -43,6 +50,8 @@ class Community(unittest.TestCase):
                      "OFL", "GUST", "Arev", "Argon Narrow", "MIT", "copyright", "permission",
                      "build_molybdenum.py", "finish.py", "gen_specimen.py", "tools/site.py build",
                      "tools/pack.py build", "tools/pack.py check", "tools/site.py check", "tools/rebuild.py molybdenum",
+                     "tests/publication_numbers.json", "docs/rebuild.md#reviewing-publication-numbers",
+                     "docs/checks/review/molybdenum-controls.png", "docs/checks/review/molybdenum-slots.png",
                      "pack/families.json", "fontRevision", "site/molybdenum/", "docs/README.md", "unittest discover"):
             self.assertIn(term, guide)
         template = (ROOT / ".github/PULL_REQUEST_TEMPLATE.md").read_text().lower()
