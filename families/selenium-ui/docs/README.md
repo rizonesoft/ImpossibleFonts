@@ -16,6 +16,23 @@ is not installed.
   "Selawik" appears nowhere in this family's names or file names. Copyright line kept, with
   "Modifications (c) 2026 Rizonetech / Impossible OS" added.
 
+## Where should the OS place the baseline?
+
+Regular, Semibold and Bold share the same hhea line metrics. Ascent is 2210/2048 em, descent is -514/2048 em and line gap is 0 em. Multiply by the pixel size. The table rounds the signed metrics to three decimals. Baselines are integer pixels from the top of the role box.
+
+| Role | Size | Line | Ascent | Descent | Gap | Baseline |
+| ---- | ---- | ---- | ------ | ------- | --- | -------- |
+| Caption | 12 | 16 | 12.949 | -3.012 | 0 | 13 |
+| Body | 14 | 20 | 15.107 | -3.514 | 0 | 16 |
+| Body Strong | 14 | 20 | 15.107 | -3.514 | 0 | 16 |
+| Body Large | 18 | 24 | 19.424 | -4.518 | 0 | 19 |
+| Subtitle | 20 | 28 | 21.582 | -5.020 | 0 | 22 |
+| Title | 28 | 36 | 30.215 | -7.027 | 0 | 29 |
+| Title Large | 40 | 52 | 43.164 | -10.039 | 0 | 43 |
+| Display | 68 | 92 | 73.379 | -17.066 | 0 | 74 |
+
+Center the ascent and descent together and round once to the nearest pixel. At Title size use 29 instead of 30. Four of the eleven Start menu labels need seven pixels below the baseline. Use the same baseline for the whole role. These placements fit the [tested labels](../../../docs/reviews/02-fonts/selenium-ui/roles.csv) in the eight OS roles with FreeType grayscale rendering. Check other scripts, accents and fallback fonts before using a fixed clip rectangle. Read each face's own metrics for other styles.
+
 ## Role in the Impossible OS collection
 
 | Font        | Use it for |

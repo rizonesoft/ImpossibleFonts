@@ -1,0 +1,232 @@
+"""Render the OS menu with the installed Selenium UI faces and the pinned Selawik originals."""
+import argparse
+import csv
+import ctypes
+import hashlib
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+
+import freetype as ft
+import uharfbuzz as hb
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+# Impossible OS 44d8c16eb89953edea16d23c7c881e3314f305b2, resources/fonts.
+REFERENCES = {
+    "Regular": ("selawk.ttf", "e9d98518d8ac2817782a9a382430463a2e0793ea68350b695bb727d9a830ee1c"),
+    "Semibold": ("selawksb.ttf", "0a9e9d0549a10f24bef9b3a29e06fe6e0b5c21e7a784c503b048a307841a7783"),
+    "Bold": ("selawkb.ttf", "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904"),
+}
+# src/desktop/desktop.c, sm_left_items, sm_right_items and the search field.
+LABELS = ("About", "All Programs", "Terminal", "Computer", "Documents", "Pictures",
+          "Music", "Downloads", "Control Panel", "Help", "Search programs and files")
+# include/desktop/theme_tokens.h, THEME_TYPE_* size, line height and weight.
+ROLES = {
+    "Caption": (12, 16, "Regular"), "Body": (14, 20, "Regular"),
+    "Body Strong": (14, 20, "Semibold"), "Body Large": (18, 24, "Regular"),
+    "Subtitle": (20, 28, "Semibold"), "Title": (28, 36, "Semibold"),
+    "Title Large": (40, 52, "Semibold"), "Display": (68, 92, "Semibold"),
+}
+SIZES = sorted(set(range(9, 17)) | {size for size, _, _ in ROLES.values()})
+FLAGS = ft.FT_LOAD_RENDER | ft.FT_LOAD_NO_BITMAP | ft.FT_LOAD_TARGET_NORMAL | ft.FT_LOAD_NO_AUTOHINT
+
+
+def runtime():
+    version = ctypes.c_uint()
+    err = ft.FT_Property_Get(ft.get_handle(), b"truetype", b"interpreter-version", ctypes.byref(version))
+    if err or (ft.version(), hb.version_string(), version.value) != ((2, 13, 2), "15.0.0", 40):
+        raise ValueError("requires FreeType 2.13.2, interpreter 40 and HarfBuzz 15.0.0")
+
+
+def font_bytes(path, digest=None):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"{path}: expected a regular font file")
+    data = path.read_bytes()
+    if digest and hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError(f"{path}: wrong reference")
+    return data
+
+
+class Face:
+    def __init__(self, data):
+        self.font = hb.Font(hb.Face(data))
+        self.face = ft.Face(io.BytesIO(data))
+
+    def draw(self, text, size):
+        self.font.scale = size * 64, size * 64
+        self.face.set_pixel_sizes(0, size)
+        buf = hb.Buffer()
+        buf.add_str(text)
+        buf.direction, buf.script, buf.language = "ltr", "Latn", "en"
+        hb.shape(self.font, buf)
+        pen = 0
+        images, positions = [], []
+        for glyph, pos in zip(buf.glyph_infos, buf.glyph_positions):
+            if not glyph.codepoint or pos.y_advance:
+                raise ValueError(f"unsupported glyph in {text}")
+            positions.append((glyph.codepoint, glyph.cluster, pos.x_advance, pos.y_advance,
+                              pos.x_offset, pos.y_offset))
+            self.face.load_glyph(glyph.codepoint, FLAGS)
+            slot = self.face.glyph
+            bitmap = slot.bitmap
+            if bitmap.width:
+                if bitmap.pixel_mode != ft.FT_PIXEL_MODE_GRAY:
+                    raise ValueError("expected grayscale rendering")
+                mask = Image.frombytes("L", (bitmap.width, bitmap.rows), bytes(bitmap.buffer),
+                                       "raw", "L", bitmap.pitch)
+                x = round((pen + pos.x_offset) / 64) + slot.bitmap_left
+                y = -round(pos.y_offset / 64) - slot.bitmap_top
+                images.append((x, y, mask))
+            pen += pos.x_advance
+        left = min(x for x, y, mask in images)
+        top = min(y for x, y, mask in images)
+        right = max(x + mask.width for x, y, mask in images)
+        bottom = max(y + mask.height for x, y, mask in images)
+        ink = Image.new("L", (right - left, bottom - top))
+        for x, y, mask in images:
+            ink.paste(255, (x - left, y - top), mask)
+        a, b, c, d = ink.getbbox()
+        signature = hashlib.sha256(json.dumps(positions).encode()).hexdigest()
+        return (pen, left + a, top + b, left + c, top + d, signature), ink.crop((a, b, c, d))
+
+
+def placement(face, size, line, top, bottom):
+    baseline = round((line + size * (face.ascender + face.descender) / face.units_per_EM) / 2)
+    return baseline, max(0, -baseline - top), max(0, baseline + bottom - line)
+
+
+def stems(mask, char):
+    """Count coverage in the straight part of each stem, including antialiasing."""
+    y = mask.height // 4 if char in "Hu" else mask.height - 1
+    samples = mask.crop((0, y, mask.width, y + 1)).tobytes()
+    peaks = [i for i, alpha in enumerate(samples) if alpha >= 64]
+    limits = [0] + [(a + b + 1) // 2 for a, b in zip(peaks, peaks[1:]) if b > a + 1] + [len(samples)]
+    return [sum(samples[a:b]) for a, b in zip(limits, limits[1:])]
+
+
+def fit_baseline(center, line, top, bottom):
+    """Use a single baseline for the role, keeping the whole menu in its box."""
+    if bottom - top > line:
+        raise ValueError("ink cannot fit the line")
+    return max(-top, min(center, line - bottom))
+
+
+def sheet(style, faces, rows, boxes):
+    pairs = []
+    width = 0
+    for size in SIZES:
+        for label in ("HIlhimnu", *LABELS):
+            pair = [face.draw(label, size) for face in faces]
+            pairs.append((size, label, pair))
+            for metrics, mask in pair:
+                width = max(width, metrics[3], mask.width)
+            if label not in LABELS:
+                continue
+            new, old = (entry[0] for entry in pair)
+            rows.append((style, size, label, *new, *old, new[0] - old[0], new[4] - new[2] - old[4] + old[2]))
+            for role, (px, line, weight) in ROLES.items():
+                if (px, weight) == (size, style):
+                    boxes.setdefault(role, []).append((label, new[2], new[4]))
+    column = width + 40
+    canvas = Image.new("L", (2 * column + 80, 64 + sum(16 + size for size, _, _ in pairs)), 255)
+    draw = ImageDraw.Draw(canvas)
+    annotation = ImageFont.load_default(size=15)
+    for x, name in ((100, "Selenium UI"), (100 + column, "Selawik")):
+        draw.text((x, 14), f"{name}   /   {style}", 0, font=annotation)
+    y = 48
+    for size, label, pair in pairs:
+        if label not in LABELS:
+            draw.rectangle((0, y, canvas.width, y + size + 15), 235)
+            draw.text((12, y + 5), f"{size} px", 40, font=annotation)
+        for j, (metrics, mask) in enumerate(pair):
+            x = 100 + j * column + metrics[1]
+            top = y + 8 + round(.75 * size) + metrics[2]
+            if x < 80 + j * column or x + mask.width > 80 + (j + 1) * column or not (
+                    y <= top and top + mask.height <= y + size + 16):
+                raise ValueError(f"sheet overflow: {style} {size} {label}")
+            canvas.paste(0, (x, top), mask)
+        y += size + 16
+    result = io.BytesIO()
+    canvas.save(result, "PNG")
+    return result.getvalue()
+
+
+def table(rows):
+    stream = io.StringIO()
+    csv.writer(stream, lineterminator="\n").writerows(rows)
+    return stream.getvalue().encode()
+
+
+def render(system, references):
+    runtime()
+    fields = ("advance64", "left", "top", "right", "bottom", "shape")
+    rows = [("style", "px", "label", *fields, *("old_" + k for k in fields), "delta64", "delta_height")]
+    roles = [("role", "label", "line", "baseline", "above", "below", "recommended")]
+    coverage = [("style", "px", "glyph", "left", "middle", "right")]
+    boxes = {}
+    files = {}
+    for style, (name, digest) in REFERENCES.items():
+        current = Face(font_bytes(system / f"SeleniumUI-{style}.ttf"))
+        original = Face(font_bytes(references / name, digest))
+        files[style + ".png"] = sheet(style, (current, original), rows, boxes)
+        for size in SIZES:
+            for char in "Hhmnu":
+                runs = stems(current.draw(char, size)[1], char)
+                if len(runs) != (3 if char == "m" else 2):
+                    raise ValueError(f"merged or missing stems: {style} {size} {char}")
+                coverage.append((style, size, char, runs[0], runs[1] if char == "m" else "", runs[-1]))
+        for role, (px, line, weight) in ROLES.items():
+            if weight != style:
+                continue
+            bounds = boxes[role]
+            top = min(a for _, a, b in bounds)
+            bottom = max(b for _, a, b in bounds)
+            center, _, _ = placement(current.face, px, line, top, bottom)
+            fitted = fit_baseline(center, line, top, bottom)
+            for label, a, b in bounds:
+                roles.append((role, label, line, *placement(current.face, px, line, a, b), fitted))
+    files["stems.csv"] = table(coverage)
+    files["labels.csv"] = table(rows)
+    files["roles.csv"] = table(roles)
+    return files
+
+
+def publish(destination, files):
+    if destination.exists() or destination.is_symlink():
+        raise FileExistsError(f"{destination}: choose a fresh directory")
+    with tempfile.TemporaryDirectory(dir=destination.parent) as stage:
+        ready = Path(stage) / "ramp"
+        ready.mkdir()
+        for name, data in files.items():
+            path = ready / name
+            if path.write_bytes(data) != len(data) or path.read_bytes() != data:
+                raise OSError(f"{path}: incomplete write")
+        destination.mkdir()
+        try:
+            ready.replace(destination)
+        except BaseException:
+            destination.rmdir()
+            raise
+
+
+def main(args=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--references", type=Path, default=ROOT / "tests/fixtures/selawik")
+    options = parser.parse_args(args)
+    try:
+        publish(options.output, render(ROOT / "system", options.references))
+    except KeyboardInterrupt:
+        print(f"ramp: interrupted writing {options.output}", file=sys.stderr)
+        return 130
+    except (OSError, ValueError, ft.FT_Exception) as exc:
+        print(f"ramp: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

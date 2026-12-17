@@ -887,6 +887,13 @@ class Command(unittest.TestCase):
 
 
 class CommitCheck(unittest.TestCase):
+    def test_open_menu_references(self):
+        private = runpy.run_path(str(ROOT / "scripts/private_fonts.py"))["private"]
+        for name in ("selawk.ttf", "selawksb.ttf", "selawkb.ttf"):
+            data = (ROOT / "tests/fixtures/selawik" / name).read_bytes()
+            self.assertFalse(private(data), name)
+            self.assertTrue(private(data.replace("Selawik".encode("utf-16-be"), "Unknown".encode("utf-16-be"))))
+
     def test_modes(self):
         import subprocess
         with tempfile.TemporaryDirectory() as tmp:

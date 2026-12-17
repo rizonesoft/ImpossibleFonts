@@ -36,7 +36,7 @@ OPEN_FAMILIES = frozenset((
     "Neodymium UI KR|Neodymium UI KR Light|Neodymium UI SC|Neodymium UI SC Light|"
     "Neodymium UI TC|Neodymium UI TC Light|Neon|Nickel Mono|Nickel Mono Black|"
     "Nickel Mono ExtraBold|Nickel Mono ExtraLight|Nickel Mono Light|Nickel Mono Medium|"
-    "Nickel Mono SemiBold|Nickel Mono Variable|Platinum|Rhodium Web|Selenium UI|"
+    "Nickel Mono SemiBold|Nickel Mono Variable|Platinum|Rhodium Web|Selawik|Selawik Semibold|Selenium UI|"
     "Selenium UI Light|Selenium UI Semibold|Selenium UI Semilight|Selenium UI Variable|Silicon|"
     "Silicon Banner|Silicon Banner Semibold|Silicon Display|Silicon Display Semibold|"
     "Silicon Heading|Silicon Heading Semibold|Silicon Small|Silicon Small Semibold|"

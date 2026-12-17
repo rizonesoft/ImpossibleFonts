@@ -1,0 +1,89 @@
+role,label,line,baseline,above,below,recommended
+Caption,About,16,13,0,0,13
+Caption,All Programs,16,13,0,0,13
+Caption,Terminal,16,13,0,0,13
+Caption,Computer,16,13,0,0,13
+Caption,Documents,16,13,0,0,13
+Caption,Pictures,16,13,0,0,13
+Caption,Music,16,13,0,0,13
+Caption,Downloads,16,13,0,0,13
+Caption,Control Panel,16,13,0,0,13
+Caption,Help,16,13,0,0,13
+Caption,Search programs and files,16,13,0,0,13
+Body,About,20,16,0,0,16
+Body,All Programs,20,16,0,0,16
+Body,Terminal,20,16,0,0,16
+Body,Computer,20,16,0,0,16
+Body,Documents,20,16,0,0,16
+Body,Pictures,20,16,0,0,16
+Body,Music,20,16,0,0,16
+Body,Downloads,20,16,0,0,16
+Body,Control Panel,20,16,0,0,16
+Body,Help,20,16,0,0,16
+Body,Search programs and files,20,16,0,0,16
+Body Large,About,24,19,0,0,19
+Body Large,All Programs,24,19,0,0,19
+Body Large,Terminal,24,19,0,0,19
+Body Large,Computer,24,19,0,0,19
+Body Large,Documents,24,19,0,0,19
+Body Large,Pictures,24,19,0,0,19
+Body Large,Music,24,19,0,0,19
+Body Large,Downloads,24,19,0,0,19
+Body Large,Control Panel,24,19,0,0,19
+Body Large,Help,24,19,0,0,19
+Body Large,Search programs and files,24,19,0,0,19
+Body Strong,About,20,16,0,0,16
+Body Strong,All Programs,20,16,0,0,16
+Body Strong,Terminal,20,16,0,0,16
+Body Strong,Computer,20,16,0,0,16
+Body Strong,Documents,20,16,0,0,16
+Body Strong,Pictures,20,16,0,0,16
+Body Strong,Music,20,16,0,0,16
+Body Strong,Downloads,20,16,0,0,16
+Body Strong,Control Panel,20,16,0,0,16
+Body Strong,Help,20,16,0,0,16
+Body Strong,Search programs and files,20,16,0,0,16
+Subtitle,About,28,22,0,0,22
+Subtitle,All Programs,28,22,0,0,22
+Subtitle,Terminal,28,22,0,0,22
+Subtitle,Computer,28,22,0,0,22
+Subtitle,Documents,28,22,0,0,22
+Subtitle,Pictures,28,22,0,0,22
+Subtitle,Music,28,22,0,0,22
+Subtitle,Downloads,28,22,0,0,22
+Subtitle,Control Panel,28,22,0,0,22
+Subtitle,Help,28,22,0,0,22
+Subtitle,Search programs and files,28,22,0,0,22
+Title,About,36,30,0,0,29
+Title,All Programs,36,30,0,1,29
+Title,Terminal,36,30,0,0,29
+Title,Computer,36,30,0,1,29
+Title,Documents,36,30,0,0,29
+Title,Pictures,36,30,0,0,29
+Title,Music,36,30,0,0,29
+Title,Downloads,36,30,0,0,29
+Title,Control Panel,36,30,0,0,29
+Title,Help,36,30,0,1,29
+Title,Search programs and files,36,30,0,1,29
+Title Large,About,52,43,0,0,43
+Title Large,All Programs,52,43,0,0,43
+Title Large,Terminal,52,43,0,0,43
+Title Large,Computer,52,43,0,0,43
+Title Large,Documents,52,43,0,0,43
+Title Large,Pictures,52,43,0,0,43
+Title Large,Music,52,43,0,0,43
+Title Large,Downloads,52,43,0,0,43
+Title Large,Control Panel,52,43,0,0,43
+Title Large,Help,52,43,0,0,43
+Title Large,Search programs and files,52,43,0,0,43
+Display,About,92,74,0,0,74
+Display,All Programs,92,74,0,0,74
+Display,Terminal,92,74,0,0,74
+Display,Computer,92,74,0,0,74
+Display,Documents,92,74,0,0,74
+Display,Pictures,92,74,0,0,74
+Display,Music,92,74,0,0,74
+Display,Downloads,92,74,0,0,74
+Display,Control Panel,92,74,0,0,74
+Display,Help,92,74,0,0,74
+Display,Search programs and files,92,74,0,0,74
