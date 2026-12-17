@@ -2,8 +2,13 @@
 class Glyph:
     def __init__(s): s.enc=None; s.dw=0; s.bbx=(0,0,0,0); s.rows=[]
 def read_bdf(path):
+    with open(path,encoding='latin-1') as stream:
+        return parse_bdf(stream)
+
+
+def parse_bdf(lines):
     props={}; glyphs={}; g=None; inbm=False
-    for line in open(path,encoding='latin-1'):
+    for line in lines:
         line=line.rstrip('\n'); k=line.split(' ',1)[0]
         if inbm:
             if k=='ENDCHAR':

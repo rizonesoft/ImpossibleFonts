@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.012 (17 December 2026)
+
+- Terminal now maps to Bismuth in the shared Windows rules. Both GDI and a classic console matched every bitmap cell at 96 DPI. The separate optional Bismuth override is retired.
+
 ## 2.011 (17 December 2026)
 
 - Selenium UI 1.102 adds monotonic Greek to all desktop and web styles. The 408 existing character advances remain unchanged at the named weights.

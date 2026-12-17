@@ -46,7 +46,7 @@ Index page with a tile for every family, live samples, a type tester and the sub
 | 32 | Boron | Bookman Old Style | TeX Gyre Bonum | Width match | 1.000 | GUST Font License | `boron/` | `site/boron/` |
 | 33 | Cerium | Century Schoolbook | TeX Gyre Schola | Width match | 1.000 | GUST Font License | `cerium/` | `site/cerium/` |
 | 34 | Silicon | Sitka (Small, Text, Subheading, Heading, Display, Banner) | Source Serif 4 | Line spacing only; Source Serif 4 widths (text rewraps 1 to 15%) | 1.000 | OFL 1.1 | `silicon/` | `site/silicon/` |
-| 35 | Bismuth | Terminal (bitmap) | Terminus and X11 misc-fixed | Bitmap in Terminal's ten pixel cells, all 256 code page 437 characters | 1.000 | OFL 1.1 | `bismuth/` | `site/bismuth/` |
+| 35 | Bismuth | Terminal | Terminus, misc-fixed | 10 cells, CP437 | 1.001 | OFL 1.1 | `bismuth/` | `site/bismuth/` |
 
 Each family folder holds `fonts/`, `docs/README.md` (what changed, how it was checked, known rough edges), `specimen/`, `source/`, `substitution/`, its licence file and its own zip `<Family>-<version>.zip`. Every family zip was rebuilt from its folder on 15 December 2026 with one top folder named `<Family>-<version>/`.
 
@@ -55,9 +55,8 @@ Each family folder holds `fonts/`, `docs/README.md` (what changed, how it was ch
 | File | For | What it does |
 |---|---|---|
 | `45-impossible-os-fonts.conf` | Linux and BSD (fontconfig) | Maps every replaced name to its Impossible OS family (96 rules). The original font still wins where it is installed. Makes Indium the default sans-serif, Tellurium Mono the default monospace, Neon the default emoji font, and sends Chinese, Japanese and Korean text to the right Neodymium face. Terminal goes to Bismuth 8x12, then Tellurium Mono. |
-| `impossible-os-font-substitutes.reg` | Windows (FontSubstitutes) | 79 entries for the same names, except Marlett and the Bismuth bitmap. Windows applies a substitute even when the original is installed, so import it only where the originals are absent (as on Impossible OS). Keeps "Terminal"="Tellurium Mono", and has commented-out lines that put Tellurium Mono in the classic console. |
+| `impossible-os-font-substitutes.reg` | Windows | 79 entries including `"Terminal"="Bismuth"`. Marlett is separate. |
 | `optional-marlett-molybdenum.reg` | Windows, optional | "Marlett"="Molybdenum". Windows draws window buttons with Marlett, so import it only where Marlett is missing. |
-| `optional-terminal-bismuth.reg` | Windows, optional | "Terminal"="Bismuth", in place of Tellurium Mono. Install `bismuth/fonts/fon/Bismuth.fon` first. Not yet tested on Windows. |
 
 Each family folder also has its own snippets in `substitution/` (Nickel Mono, Argon Narrow, Thallium, Terbium and Lutetium Mono keep theirs in `config/`). Use either the collection files or the family snippets, not both.
 
@@ -66,6 +65,7 @@ Every fontconfig rule was checked with `fc-match` on 15 December 2026: all 89 re
 ## Install
 
 - **Linux and BSD:** copy the `.ttf` or `.otf` files to `~/.local/share/fonts/` (or `/usr/share/fonts/`), copy `45-impossible-os-fonts.conf` to `/etc/fonts/conf.d/`, then run `fc-cache -f`.
+- GDI and a classic Windows console matched all 2,560 Bismuth cells at 96 DPI in a temporary session. Choose the face directly in the console. Display scaling can change the selected strike.
 - **Windows:** install the `.ttf` files (Bismuth's `.fon` from `bismuth/fonts/fon/`). Then, only where the originals are absent, import `impossible-os-font-substitutes.reg` and sign out and back in.
 - **macOS:** install the fonts in Font Book and choose them by name; macOS has no system-wide substitution table.
 - **Desktop versus web:** install the static fonts on desktops and use the variable fonts or `.woff2` files on the web.
@@ -78,13 +78,11 @@ These are waiting on a decision or a test. Each family's `docs/README.md` has it
 1. **Selenium UI italics:** whether to offer a wider italic option.
 2. **Licence for scripts and docs:** no licence is set for the scripts, documentation, specimen pages and substitution files yet. MIT is common for font tooling.
 3. **Uploaded Microsoft font files:** whether to archive the Microsoft font files uploaded for width measuring. They are not in any folder, zip or release here.
-4. **Bismuth or Tellurium Mono for Terminal on Windows:** the main `.reg` keeps "Terminal"="Tellurium Mono"; `optional-terminal-bismuth.reg` switches it to Bismuth.
-5. **Molybdenum:** slots x and y (right to left size grips) need a decision; 0x60 and other unlisted slots are left empty; OFL 1.1 was chosen for him.
-6. **Name clashes kept, reported not renamed:** Argon (Monaspace Argon and others), Nickel (DJR), Platinum, Gold, Cesium (Hoefler&Co), Copper, Manganese (Comicraft), Neon, Tungsten (Hoefler&Co), Rhodium (Rhodium Libre), Terbium, Lutetium (near Lutetia), Iridium (Iridium LT), Boron (Typodermic), Silicon (near Silicone), Bismuth (URTD). Worth checking before any public release.
-7. **Iodine:** whether to draw the 561 icons it doesn't cover yet. **Neodymium:** whether to add Thin, DemiLight, Medium and Black (about 80 MB more).
+4. **Molybdenum:** slots x and y (right to left size grips) need a decision; 0x60 and other unlisted slots are left empty; OFL 1.1 was chosen for him.
+5. **Name clashes kept, reported not renamed:** Argon (Monaspace Argon and others), Nickel (DJR), Platinum, Gold, Cesium (Hoefler&Co), Copper, Manganese (Comicraft), Neon, Tungsten (Hoefler&Co), Rhodium (Rhodium Libre), Terbium, Lutetium (near Lutetia), Iridium (Iridium LT), Boron (Typodermic), Silicon (near Silicone), Bismuth (URTD). Worth checking before any public release.
+6. **Iodine:** whether to draw the 561 icons it doesn't cover yet. **Neodymium:** whether to add Thin, DemiLight, Medium and Black (about 80 MB more).
 
 **Not yet tested:**
-- Bismuth's `.fon` has never been installed on a real Windows PC, and whether the console lists it is untested.
 - Sulfur Symbol and Manganese Math have not been tried in Word or Excel on Windows.
 - fontbakery was not run on Terbium or Lutetium Mono (only the OpenType Sanitizer).
 

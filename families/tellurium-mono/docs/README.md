@@ -1,10 +1,6 @@
 # Tellurium Mono 1.000
 
-Tellurium Mono is the Impossible OS terminal and console font. It takes the place of the old
-**Terminal** font and is the default face for the console, the shell and code editors. It is built
-on **Cascadia Code**, the font Microsoft made for Windows Terminal, and changes what gets in the way
-in a terminal: ligatures are off unless you ask for them, block characters fit the line, and the
-Powerline and prompt symbols that shell themes expect are built in.
+Tellurium Mono is the outline face for the console, shell and code editors. Built on Cascadia Code, it keeps ligatures off by default, fits block characters to the line and includes Powerline and prompt symbols.
 
 - Weights: ExtraLight 200, Light 300, Regular 400, SemiBold 600, Bold 700, each with an Italic,
   as one variable font per slant (`fonts/variable/`, weight axis 200 to 700) and as 10 static
@@ -167,8 +163,7 @@ A terminal profile that used Cascadia Code at a given size gets the same grid wi
 
 ## Substitution rule
 
-Tellurium Mono answers for Terminal when Terminal is not installed, and is the preferred face for
-the generic `monospace` family on Impossible OS.
+Tellurium Mono is the preferred generic monospace face on Impossible OS. The collection maps Terminal to Bismuth. Use the following standalone examples only for an outline fallback without Bismuth.
 
 **fontconfig** (Linux and Impossible OS), for example `/etc/fonts/conf.d/30-impossible-tellurium-mono.conf`:
 
@@ -189,8 +184,7 @@ the generic `monospace` family on Impossible OS.
 </fontconfig>
 ```
 
-**Windows FontSubstitutes** (applies only when no font called Terminal is installed, which is the
-case on Impossible OS but not on stock Windows):
+**Windows FontSubstitutes** overrides the collection mapping and can replace even an installed original. Use only where Terminal is absent.
 
 ```
 [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]

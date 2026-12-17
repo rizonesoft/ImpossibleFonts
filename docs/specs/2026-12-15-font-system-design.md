@@ -79,7 +79,7 @@ Impossible SDK draws every symbol (its Impossible Symbols, by the owner's decisi
 
 ## What is Bismuth for?
 
-Bismuth is the bitmap font: ten pixel cells and all 256 characters of code page 437. It gives the terminal a raster option, and its PSF files suit text drawn before the font system exists (boot menu, recovery, crash screen), where nothing may depend on a rasterizer. The name `Terminal` resolves to Tellurium Mono, as the pack says, until Bismuth is proved on a real Windows console (D02 T01 section 4); the pack then changes that one mapping and the OS follows with its next pin.
+Bismuth is the bitmap font: ten pixel cells and all 256 characters of code page 437. It gives the terminal a raster option, and its PSF files suit text drawn before the font system exists (boot menu, recovery, crash screen), where nothing may depend on a rasterizer. The pack maps `Terminal` to Bismuth after all ten strikes matched in GDI and a classic Windows console at 96 DPI. The OS follows with its next pin.
 
 ## How do the two repositories stay in step?
 

@@ -302,7 +302,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Styles</dt><dd>10 bitmap sizes (4x6, 6x8, 8x8, 16x8, 5x12, 7x12, 8x12, 16x12, 12x16, 10x18), one weight each, 1,254 glyphs in the 8x12 pixel outline TTF</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
 <dt>What’s better</dt><dd>Terminal&#x27;s own cell sizes with box lines that join at every size, the full code page 437 set, and a .fon, console, X11, OTB and TTF build</dd>
-<dt>Rough edges</dt><dd>The .fon has not been loaded on a real Windows PC, the console may ignore the substitution, and the TTF and WOFF2 are crisp only at their pixel size</dd></dl>
+<dt>Rough edges</dt><dd>Display scaling can select another strike. Choose Bismuth directly in the classic console.</dd></dl>
 <p class="links"><a href="bismuth/">Open the Bismuth specimen</a> <span class="file">Version 1.001</span></p>
 </article></div><h3 class="group">Office</h3><div class="cards"><article class="card doc" id="carbon">
 <div class="head"><span class="sym" style="font-family:'Carbon'">C</span><div><h3>Carbon</h3><p class="sub">Office · replaces Calibri</p></div></div>
@@ -625,26 +625,25 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 &lt;/fontconfig&gt;
 </pre></div>
 <div class="code"><div class="bar"><h3>Windows: FontSubstitutes</h3><button type="button" data-copy="reg">Copy</button></div>
-<p>Windows applies a substitute even when the original font is installed, so import this only on systems that don’t have the originals.</p>
+<p>Install Bismuth.fon for Terminal. GDI and the classic console matched all 2,560 cells at 96 DPI. Import the rules only where the originals are absent because Windows can replace installed fonts.</p>
 <div role="status" id="reg-feedback"></div><pre id="reg" tabindex="0">Windows Registry Editor Version 5.00
 
-; Impossible OS fonts 2.009: FontSubstitutes entries for 34 families (16 December 2026).
+; Impossible OS fonts 2.012: FontSubstitutes entries for 34 families (17 December 2026).
 ; IMPORTANT: Windows applies a substitute even when the original font is installed.
 ; Import this file only on a system (such as Impossible OS) where the fonts named on the left are NOT
 ; installed. On a stock Windows PC, delete the lines for fonts that are present before importing.
 ; 11 families match every shared advance across directly compared styles.
 ; Other styles can differ. Kerning, shaping and fallback may change line breaks.
 ; See docs/widths.md for the measured styles and line metrics.
-; Two more entries are in their own optional files, because they need care:
+; Install Bismuth.fon for Terminal. Select Bismuth directly in a classic console.
 ;   optional-marlett-molybdenum.reg  Windows draws window frames with Marlett; use only where Marlett is absent.
-;   optional-terminal-bismuth.reg    swaps &quot;Terminal&quot; from Tellurium Mono (outline) to the Bismuth bitmap font.
 ; Install the fonts first, then import this file and sign out and back in.
 
 [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
 &quot;Arial&quot;=&quot;Argon&quot;
 &quot;Times New Roman&quot;=&quot;Titanium&quot;
 &quot;Courier New&quot;=&quot;Cobalt Mono&quot;
-&quot;Terminal&quot;=&quot;Tellurium Mono&quot;
+&quot;Terminal&quot;=&quot;Bismuth&quot;
 &quot;Calibri&quot;=&quot;Carbon&quot;
 &quot;Cambria&quot;=&quot;Calcium&quot;
 &quot;Georgia&quot;=&quot;Germanium&quot;
@@ -738,20 +737,6 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 
 [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
 &quot;Marlett&quot;=&quot;Molybdenum&quot;
-</pre></div>
-<div class="code"><div class="bar"><h3>Windows, optional: Terminal to Bismuth</h3><button type="button" data-copy="ob">Copy</button></div>
-<p>Puts the Bismuth bitmap font in place of Tellurium Mono for Terminal. Not yet tested on Windows.</p>
-<div role="status" id="ob-feedback"></div><pre id="ob" tabindex="0">Windows Registry Editor Version 5.00
-
-; Impossible OS fonts 2.000, optional: the Bismuth bitmap font answers for Terminal.
-; impossible-os-font-substitutes.reg maps &quot;Terminal&quot; to Tellurium Mono (an outline font, any size).
-; Windows keeps one value per name, so importing this file replaces that line with the bitmap Bismuth.
-; Use it only where the Terminal raster font is not installed. Install bismuth\fonts\fon\Bismuth.fon first.
-; The console (conhost) picks raster fonts by size, not through FontSubstitutes, so pick Bismuth in the
-; console&#x27;s Properties &gt; Font list as well. Bismuth&#x27;s .fon has not yet been tested on a Windows PC.
-
-[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
-&quot;Terminal&quot;=&quot;Bismuth&quot;
 </pre></div>
 </div></section>
 <section id="files"><div class="w">

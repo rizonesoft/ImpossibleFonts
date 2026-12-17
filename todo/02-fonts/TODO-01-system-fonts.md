@@ -216,10 +216,10 @@ title: "TODO-01 -- System Fonts"
 1. Install it for one user. Done when: Windows lists it.
 2. Use it. Done when: the console shows it.
 
-- [ ] Install `Bismuth.fon` for this user and read the ten sizes back through GDI in `tools/windows_fonts.py`. Done when: the names and cells equal `system/manifest.json`. Cheaper substitute: opening the file.
-- [ ] Draw all 256 characters of code page 437 in the classic console and compare them with the BDF source. Done when: no pixel differs at any size. Cheaper substitute: a photo of one size.
-- [ ] Remove it again in the same tool, also after a failure. Done when: the list of installed fonts equals the one from before. Cheaper substitute: leaving it.
-- [ ] Point `Terminal` at Bismuth in `substitution/impossible-os-font-substitutes.reg` and retire the optional file. Done when: the manifest maps it and the collection page says so. Cheaper substitute: leaving two answers.
+- [x] Install `Bismuth.fon` for this user and read the ten sizes back through GDI in `tools/windows_fonts.py`. Done when: the names and cells equal `system/manifest.json`. Cheaper substitute: opening the file.
+- [x] Draw all 256 characters of code page 437 in the classic console and compare them with the BDF source. Done when: no pixel differs at any size. Cheaper substitute: a photo of one size.
+- [x] Remove it again in the same tool, also after a failure. Done when: the list of installed fonts equals the one from before. Cheaper substitute: leaving it.
+- [x] Point `Terminal` at Bismuth in `substitution/impossible-os-font-substitutes.reg` and retire the optional file. Done when: the manifest maps it and the collection page says so. Cheaper substitute: leaving two answers.
 - [ ] Commit: `bismuth: proved on Windows`
 
 **Test checkpoint:** `python3 tools/windows_fonts.py bismuth` exits 0 on this PC, and exits 1 when one bitmap is changed.

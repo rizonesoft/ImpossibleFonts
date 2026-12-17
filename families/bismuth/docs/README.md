@@ -101,12 +101,7 @@ an independent reader and compares it with the build recipe, pixel by pixel. Res
 
 ## Known rough edges
 
-- **Not yet loaded on a real Windows PC.** The `.fon` file follows the same structure as Windows'
-  own raster font files and reads back correctly in two independent readers, but nobody has
-  installed it on Windows yet. Please try it before relying on it.
-- The Windows console picks its raster font in its own way, and it may not list Bismuth or follow
-  the `.reg` substitution. Apps that ask for Terminal through ordinary Windows drawing (Notepad,
-  older programs) should get it. This is untested.
+- Windows GDI and a classic console matched all 256 cells at each of the ten sizes in a temporary session at 96 DPI. Display scaling can select a different strike. Console selection is separate from registry substitution. The test did not import a registry file or check persistent installation.
 - The 4x6 and 6x8 sizes are tiny by nature: some accented capitals and symbols are hard to tell
   apart, as they are in Terminal.
 - In the heavy sizes, a few letters with tight gaps (`m`, `w`) keep thin strokes in places, so the
@@ -156,6 +151,6 @@ then `xterm -fn '-rznt-bismuth-medium-r-normal--12-*-*-*-c-80-iso10646-1'`.
 fontconfig (`../substitution/46-impossible-os-bismuth.conf`): Terminal → Bismuth 8x12, then
 Tellurium Mono for every other size. The real Terminal still wins where it is installed.
 
-Windows (`../substitution/bismuth-substitutes.reg`): "Terminal"="Bismuth". The collection's
-shared `.reg` already maps Terminal to Tellurium Mono, and Windows keeps one value per name, so
-the two are alternatives: Tellurium Mono for smooth text at any size, Bismuth for the real pixel look.
+Windows uses `"Terminal"="Bismuth"` in both the standalone and collection registry files. Install the bitmap font first. Choose Bismuth directly in the classic console.
+
+Run `python3 tools/windows_fonts.py bismuth` from the repository in WSL with Windows Python on PATH, a 100% display and no installed Bismuth. The probe registers the font for the session, compares GDI and console pixels to the BDF files, unregisters and checks the original inventory. For failure controls, add `--control GDI`, `--control console` or `--control crash`. If a supervisor is killed, check the registration journal under the Windows temporary directory. Sign out to clear session fonts and verify the recorded path and digest before removing only the abandoned test files.

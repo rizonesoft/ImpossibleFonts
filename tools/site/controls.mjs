@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 // Drive the browser from its initial focus. All observations use the audit world.
@@ -120,7 +121,10 @@ export async function exercise(page, slug, scan, evaluate, report) {
       assert.equal(await count('#open,a[href="#open"]'),0);
       await sample('#argon .sample','#tt');
       await size('#argon .sample','#ts');
-      await copy(['conf','reg','om','ob']);
+      testing('clipboard','#reg');
+      const reg = new URL('../../substitution/impossible-os-font-substitutes.reg', import.meta.url);
+      assert.equal(await text('#reg'), readFileSync(reg,'utf8').replaceAll('\r\n','\n'));
+      await copy(['conf','reg','om']);
       return;
     }
     if (['argon','argon-narrow','vanadium','cesium','copper','lutetium-mono','terbium','thallium'].includes(slug)) {

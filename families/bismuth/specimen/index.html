@@ -112,13 +112,13 @@ footer{color:var(--mute);font-size:14px}
 <section class="band" id="files"><div class="wrap">
 <h2>Files and where they go</h2>
 <table class="stack"><thead><tr><th>Format</th><th>For</th><th>Install</th></tr></thead><tbody>
-<tr><td><code>fon/Bismuth.fon</code></td><td>Windows, all 10 sizes in one file</td><td>Right-click, Install. Not yet tried on a real Windows PC.</td></tr>
+<tr><td><code>fon/Bismuth.fon</code></td><td>Windows, all 10 sizes in one file</td><td>Right-click and choose Install. The session test matched all 2,560 cells in both GDI and the classic console at 96 DPI.</td></tr>
 <tr><td><code>psf/*.psfu.gz</code></td><td>Linux text console, with Unicode table</td><td><code>setfont Bismuth-8x12.psfu.gz</code></td></tr>
 <tr><td><code>otb/*.otb</code></td><td>Modern Linux apps and terminals</td><td>Copy to <code>~/.local/share/fonts</code>, run <code>fc-cache -f</code></td></tr>
 <tr><td><code>bdf/</code>, <code>pcf/</code></td><td>X11 core fonts (xterm and older apps)</td><td><code>mkfontdir</code>, <code>xset +fp</code></td></tr>
 <tr><td><code>ttf/</code>, <code>woff2/</code></td><td>Apps and web pages that can't use bitmaps</td><td>Use at the cell height or a whole multiple of it</td></tr>
 </tbody></table>
-<p>Substitution: fontconfig sends Terminal to Bismuth 8x12, then Tellurium Mono for other sizes. On Windows, <code>"Terminal"="Bismuth"</code> is an alternative to the collection's Tellurium Mono line, since Windows keeps one value per name.</p>
+<p>Fontconfig sends Terminal to Bismuth 8x12, then Tellurium Mono for other sizes. Both Windows registry files use <code>"Terminal"="Bismuth"</code>. Select Bismuth directly in the classic console.</p>
 </div></section>
 <section class="band" id="about" style="background:var(--panel)"><div class="wrap">
 <h2>Base and licence</h2>
@@ -127,7 +127,7 @@ footer{color:var(--mute);font-size:14px}
 <li>X11 misc-fixed 4x6 and 5x8 by Markus Kuhn and others, public domain, for the 6 and 8 pixel sizes.</li>
 <li>Bismuth: SIL OFL 1.1, Modifications (c) 2026 Rizonetech / Impossible OS, vendor RZNT, version 1.001.</li>
 <li>No Microsoft font data is used. The cell sizes are the ones Windows lists publicly for its console raster font, and the character order is standard code page 437.</li>
-<li>Known rough edges: the .fon is untested on Windows itself; the Windows console may not list it; the 4x6 and 6x8 sizes are tiny by nature; the TTF files are crisp only at their own pixel size and whole multiples of it.</li>
+<li>Windows display scaling can select another size. The 4x6 and 6x8 cells are tiny, and the TTF files are crisp only at their own pixel size and whole multiples of it.</li>
 </ul>
 <footer>Page text is set in Inter (SIL OFL 1.1). All fonts load from this page's own files.</footer>
 </div></section>

@@ -3,7 +3,7 @@ Windows Registry Editor Version 5.00
 ; Tellurium Mono 1.000: FontSubstitutes entries (15 December 2026).
 ; Windows applies a substitute even when the original is installed, so import this only
 ; where Terminal is NOT installed (such as Impossible OS). Install Tellurium Mono first,
-; then sign out and back in. The collection file impossible-os-font-substitutes.reg holds these lines too.
+; then sign out and back in. This standalone outline fallback overrides the collection mapping to Bismuth.
 
 [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
 "Terminal"="Tellurium Mono"
