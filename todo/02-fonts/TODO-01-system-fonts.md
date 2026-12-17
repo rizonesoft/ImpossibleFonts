@@ -202,6 +202,15 @@ title: "TODO-01 -- System Fonts"
 3. Share the Windows boundary with the later installation row. Preserve its scope for the full pack. Check every cleanup path, including interrupted runs. Do not modify the active user's console configuration or any machine registry key to force a pass.
 4. Only after full proof, synchronize the primary and optional mappings, family and collection guidance, site and generated manifest, test other substitutions unchanged and release the changed pack after the green stamp.
 
+**Corrected 2026-12-17 after plan review:** These checks apply before promotion.
+
+1. Remove the session resource and compare all prior state before changing any published mapping. Recheck after a clean retry. Test preservation of the pack and guidance on failure.
+2. Use an independent Windows supervisor for the session registration. Keep the renderer separate. Hold exclusive ownership, preserve recovery evidence for abandoned work and exercise forced termination after registration, restoration and retry. Never unload an unrelated font.
+3. Mutate expected BDF pixels independently for GDI and console runs. Name renderer, strike, byte and differing pixels. Treat manifest refusal, selection failure and pixel failure separately.
+4. Prefill the destination with a contrasting pattern. Verify writes and read back console cells including NUL and graphical controls. Test an omitted blank and a mishandled control.
+5. Exercise refusal for concurrency, prior installation, unsafe or changed inputs, unexpected temporary files, substitution, unavailable classic console or capture and scaling. Report nonzero status and verify cleanup with no promotion.
+6. On promotion check registry files, both guides, collection and published pages for obsolete optional mapping instructions and contradictory defaults. D02 T02 section 7 retains its separate full pack installation scope.
+
 **Build order:**
 
 1. Install it for one user. Done when: Windows lists it.
@@ -209,8 +218,8 @@ title: "TODO-01 -- System Fonts"
 
 - [ ] Install `Bismuth.fon` for this user and read the ten sizes back through GDI in `tools/windows_fonts.py`. Done when: the names and cells equal `system/manifest.json`. Cheaper substitute: opening the file.
 - [ ] Draw all 256 characters of code page 437 in the classic console and compare them with the BDF source. Done when: no pixel differs at any size. Cheaper substitute: a photo of one size.
-- [ ] Point `Terminal` at Bismuth in `substitution/impossible-os-font-substitutes.reg` and retire the optional file. Done when: the manifest maps it and the collection page says so. Cheaper substitute: leaving two answers.
 - [ ] Remove it again in the same tool, also after a failure. Done when: the list of installed fonts equals the one from before. Cheaper substitute: leaving it.
+- [ ] Point `Terminal` at Bismuth in `substitution/impossible-os-font-substitutes.reg` and retire the optional file. Done when: the manifest maps it and the collection page says so. Cheaper substitute: leaving two answers.
 - [ ] Commit: `bismuth: proved on Windows`
 
 **Test checkpoint:** `python3 tools/windows_fonts.py bismuth` exits 0 on this PC, and exits 1 when one bitmap is changed.
