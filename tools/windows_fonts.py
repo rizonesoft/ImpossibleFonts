@@ -77,23 +77,29 @@ def windows(font, control=None):
     helper = source(ROOT, "tools/windows_raster.py")
     path = subprocess.check_output([translate, "-w", str(helper)], text=True).strip()
     packet = dict(font=base64.b64encode(font).decode(), cells=CELLS, codes=CP437, crash=control == "crash", hang=control == "hang",
-                  stall=control == "stall")
+                  stall=control == "stall", sharing=control == "sharing")
     # The native supervisor owns the registration and bounds its renderer.
     return invoke([python, "-I", "-B", path], json.dumps(packet).encode())
 
 
 def invoke(argv, payload):
     # Allow the native job watchdog and independent final snapshot to finish first.
-    proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, start_new_session=True)
+    signals = {signal.SIGINT, signal.SIGTERM, signal.SIGHUP}
+    previous = signal.pthread_sigmask(signal.SIG_BLOCK, signals)
     try:
-        output, _ = proc.communicate(payload, timeout=240)
-    except BaseException:
+        proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, start_new_session=True)
         try:
-            os.killpg(proc.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        proc.wait(timeout=5)
-        raise
+            output, _ = proc.communicate(payload, timeout=240)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            proc.wait(timeout=5)
+            raise
+    finally:
+        # Deliver an operator interrupt only after the cleanup owner has finished.
+        signal.pthread_sigmask(signal.SIG_SETMASK, previous)
     require(proc.returncode == 0, "Windows proof failed")
     return json.loads(output)
 
@@ -101,7 +107,7 @@ def invoke(argv, payload):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["bismuth"])
-    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang", "stall"])
+    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang", "stall", "sharing"])
     args = parser.parse_args(argv)
     try:
         font, strikes = inputs(ROOT)

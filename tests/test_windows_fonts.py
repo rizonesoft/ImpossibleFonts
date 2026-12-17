@@ -262,3 +262,23 @@ class NativeRefusals(unittest.TestCase):
             kill.assert_called_once()
             proc.wait.assert_called_once()
             self.assertLessEqual(proc.communicate.call_args.kwargs["timeout"], 240)
+
+    def test_interrupt_waits_for_cleanup(self):
+        import signal
+        import subprocess
+        from unittest.mock import Mock, patch
+
+        proc = Mock(pid=999999, returncode=0)
+        completed = []
+
+        def during(*args, **kwargs):
+            signal.raise_signal(signal.SIGINT)
+            completed.append(True)
+            return b'{}', None
+
+        proc.communicate.side_effect = during
+        with patch.object(subprocess, "Popen", return_value=proc), patch.object(wf.os, "killpg") as kill:
+            with self.assertRaises(KeyboardInterrupt):
+                wf.invoke(["test"], b"{}")
+            kill.assert_not_called()
+            self.assertEqual(completed, [True])

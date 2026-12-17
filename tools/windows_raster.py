@@ -346,11 +346,21 @@ def supervise(packet):
     finally:
         check(not pending, f"unconfirmed removal, see {record}")
         check(folder.resolve() == folder, "temporary directory changed")
+        sharing = None
+        if packet.get("sharing") and path in owned:
+            with locked(path, font, owned[path]):
+                try:
+                    path.unlink()
+                except PermissionError as error:
+                    sharing = error.winerror
         for p, original in owned.items():
             check(p.resolve() == p and p.stat().st_nlink == 1 and os.path.samestat(original, p.stat()), "copy changed")
             p.unlink()
         check(not any(folder.iterdir()), "unexpected temporary files")
         folder.rmdir()
+        if packet.get("sharing"):
+            check(sharing == 32, "expected Windows sharing violation")
+            raise RuntimeError("Windows sharing violation 32, retry removed owned files")
     return report
 
 
