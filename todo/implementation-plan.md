@@ -27,7 +27,7 @@ Sections: 17 | Checklist items: 120
 | [x]    | D01 T03 §1 | One source for the specimens                              | none                 | 5     |
 | [x]    | D01 T03 §2 | Website for every reader and screen                       | none                 | 6     |
 | [x]    | D01 T03 §5 | Checked release publisher                                 | none                 | 8     |
-| [ ]    | D01 T03 §3 | Downloads on the release page                             | none                 | 6     |
+| [x]    | D01 T03 §3 | Downloads on the release page                             | none                 | 6     |
 | [ ]    | D01 T03 §4 | Guide for people who want to help                         | none                 | 5     |
 
 ### Phase 2: Font quality
@@ -58,6 +58,6 @@ Sections: 21 | Checklist items: 118
 | [ ]    | D02 T02 §11 | Greek and Cyrillic in the display families      | none                          | 6     |
 | [ ]    | D02 T02 §12 | Every remaining open point answered             | none                          | 6     |
 
-Progress: 13/38 verified sections, 1 withdrawn, 12 ready to run now.
+Progress: 14/38 verified sections, 1 withdrawn, 11 ready to run now.
 
-Checklist: 107/238 items completed (includes Commit items).
+Checklist: 108/238 items completed (includes Commit items).

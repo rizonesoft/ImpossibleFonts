@@ -33,7 +33,7 @@ title: "TODO-03 -- Site and Releases"
 | 1 | §1 | One source for the specimens | -- | [x] |
 | 2 | §2 | Website for every reader and screen | §1 | [x] |
 | 3 | §5 | Checked release publisher | T02 §7 | [x] |
-| 4 | §3 | Downloads on the release page | §5 | [ ] |
+| 4 | §3 | Downloads on the release page | §5 | [x] |
 | 5 | §4 | Guide for people who want to help | -- | [ ] |
 
 ## 1. One source for the specimens
@@ -163,9 +163,12 @@ The tag job in `.github/workflows/pre-commit-commits.yml` fails on new tags. In 
 - [x] Write `SHA256SUMS` beside them. Done when: each line matches its file. Cheaper substitute: no sums.
 - [x] Publish the files for a pushed tag from `.github/workflows/release.yml`. Done when: the release of a test tag has 37 files, and the test tag is removed again. Cheaper substitute: uploading by hand.
 - [x] Link the zip from each family's page and from `README.md`. Done when: each link returns 200 and the SHA256 of the expected published ZIP after the release. Cheaper substitute: the release page only.
-- [ ] Commit: `releases: one download per family`
+- [x] Commit: `releases: one download per family`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/release_assets.py --check` exits 0, and exits 1 when a licence is missing from a zip.
+
+> **Verified:** 2026-12-17 | §3 | 8d5946b158903e9afca5e6945e008cf5da9834cd
+> **Review:** `docs/reviews/d01-t03-s3.json`
 
 ## 4. Guide for people who want to help
 
