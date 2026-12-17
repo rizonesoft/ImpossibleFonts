@@ -1,0 +1,57 @@
+name: Report a glyph
+description: Show a missing, clipped or incorrect character in an Impossible font
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Use a short example you can share. Leave out private documents, personal details, proprietary font files and measurement data.
+        If a font causes a crash or could affect security, stop here and follow [SECURITY.md](https://github.com/rizonesoft/ImpossibleFonts/blob/main/SECURITY.md) instead.
+  - type: input
+    id: family
+    attributes:
+      label: Font family and version
+      placeholder: Iodine 1.001
+    validations:
+      required: true
+  - type: input
+    id: style
+    attributes:
+      label: Style or weight
+      placeholder: Regular
+    validations:
+      required: true
+  - type: input
+    id: character
+    attributes:
+      label: Character or Unicode sequence
+      description: Paste the character with any surrounding letters needed to see the problem, or give its code points.
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Size and units
+      placeholder: 16 px at 125% display scaling
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Application and operating system
+      description: Include their versions and tell us if you used a browser specimen or an installed font.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Observed and expected appearance
+      description: How can we reproduce the problem? What do you see and what should the character look like?
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: Picture (optional)
+      description: A text-only report is fine. If safe, paste a cropped screenshot showing only the sample.
+    validations:
+      required: false

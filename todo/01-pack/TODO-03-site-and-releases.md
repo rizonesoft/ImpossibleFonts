@@ -203,9 +203,9 @@ The repository is public, and a reader cannot tell how to report a wrong letter 
 1. Read what Impossible SDK has. Done when: the differences are listed.
 2. Write them for fonts. Done when: GitHub finds all three root files, the issue form and the pull request template.
 
-- [ ] Write `CONTRIBUTING.md`: how to report a glyph, how to change a font in its source, and which licences a contribution may have. Done when: it distinguishes comparison in `tools/rebuild.py` from generation, covers licensed-host constraints, specimens, `tools/site.py`, `tools/pack.py` and tests, and cites `LICENSES.md`. Cheaper substitute: a link to the SDK.
-- [ ] Write `SECURITY.md`: how to report a font file that crashes a program. Done when: it names a private way to report. Cheaper substitute: the issue list.
-- [ ] Take `CODE_OF_CONDUCT.md` from Impossible SDK. Done when: the contact is right. Cheaper substitute: leaving it out.
+- [x] Write `CONTRIBUTING.md`: how to report a glyph, how to change a font in its source, and which licences a contribution may have. Done when: it distinguishes comparison in `tools/rebuild.py` from generation, covers licensed-host constraints, specimens, `tools/site.py`, `tools/pack.py` and tests, and cites `LICENSES.md`. Cheaper substitute: a link to the SDK.
+- [x] Write `SECURITY.md`: how to report a font file that crashes a program. Done when: it names a private way to report. Cheaper substitute: the issue list.
+- [x] Take `CODE_OF_CONDUCT.md` from Impossible SDK. Done when: the contact is right. Cheaper substitute: leaving it out.
 - [ ] Add an issue form `.github/ISSUE_TEMPLATE/glyph.yml` that asks for family, style, character, size and a picture. Done when: the local schema passes and GitHub shows it after push, with required observed and expected results and reproduction details. Cheaper substitute: a blank issue.
 - [ ] Add `.github/PULL_REQUEST_TEMPLATE.md` for font source, permissions and proof. Done when: GitHub recognizes the template and the profile reaches 100. Cheaper substitute: free text.
 - [ ] Commit: `docs: how to help`

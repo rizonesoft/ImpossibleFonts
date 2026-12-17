@@ -1,17 +1,8 @@
 # Building Molybdenum
 
-Needs Python 3 with fontTools, skia-pathops, Pillow and ttfautohint-py. There is no base font: every glyph is drawn
-in `build_molybdenum.py`.
+Every glyph is drawn in `build_molybdenum.py`. There is no base font.
 
-```
-python3 -I source/build_molybdenum.py build/raw.ttf docs/molybdenum-mapping.csv
-python3 -m ttfautohint --symbol --no-info --windows-compatibility build/raw.ttf build/hinted.ttf
-python3 -I source/finish.py build/hinted.ttf fonts/ttf/Molybdenum-Regular.ttf fonts/woff2/Molybdenum-Regular.woff2
-python3 -I source/make_docs.py molybdenum fonts/ttf/Molybdenum-Regular.ttf docs/molybdenum-mapping.csv .   # mapping table and samples
-python3 -I source/sheet_molyb.py fonts/ttf/Molybdenum-Regular.ttf samples/molybdenum-controls.png          # layered controls
-python3 -I source/sheet.py fonts/ttf/Molybdenum-Regular.ttf build/review                                   # all slots
-python3 -I source/gen_specimen.py molybdenum . specimen/f                                                                      # specimen/index.html
-```
+Follow the [Molybdenum build example](../../../CONTRIBUTING.md#how-do-i-change-a-drawing) from the repository root for the pinned dependencies, font generation, mapping table, samples, review sheets, local specimen and pack. Keep the mapping CSV input and the UI font inputs in the temporary directory shown there. Both generators copy their inputs to the family, so using their destinations as inputs would try to copy each file onto itself.
 
 The rebuild gives the released font byte for byte (checked).
 
