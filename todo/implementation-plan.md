@@ -40,7 +40,7 @@ Sections: 21 | Checklist items: 123
 | [x]    | D02 T01 §2  | Greek in Selenium UI                            | windows-host                  | 6     |
 | [x]    | D02 T01 §3  | SDK symbols judged one by one                   | none                          | 7     |
 | [x]    | D02 T01 §4  | Bismuth on a real Windows console               | windows-host, display-session | 5     |
-| [ ]    | D02 T01 §5  | Cyrillic in Selenium UI                         | windows-host                  | 7     |
+| [x]    | D02 T01 §5  | Cyrillic in Selenium UI                         | windows-host                  | 7     |
 | [ ]    | D02 T01 §6  | Drawn italic for Selenium UI                    | none                          | 6     |
 | [ ]    | D02 T01 §7  | Molybdenum measured against Marlett             | windows-host                  | 5     |
 | [ ]    | D02 T01 §8  | Iodine built from the approved symbols          | none                          | 7     |
@@ -58,6 +58,6 @@ Sections: 21 | Checklist items: 123
 | [ ]    | D02 T02 §11 | Greek and Cyrillic in the display families      | none                          | 6     |
 | [ ]    | D02 T02 §12 | Every remaining open point answered             | none                          | 6     |
 
-Progress: 19/38 verified sections, 1 withdrawn, 9 ready to run now.
+Progress: 20/38 verified sections, 1 withdrawn, 9 ready to run now.
 
-Checklist: 145/244 items completed (includes Commit items).
+Checklist: 146/244 items completed (includes Commit items).

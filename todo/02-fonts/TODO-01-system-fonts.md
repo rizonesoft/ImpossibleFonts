@@ -36,7 +36,7 @@ title: "TODO-01 -- System Fonts"
 | 2 | §2 | Greek in Selenium UI | §1 | [x] |
 | 3 | §3 | SDK symbols judged one by one | D01 T02 §1 | [x] |
 | 4 | §4 | Bismuth on a real Windows console | D01 T02 §1 | [x] |
-| 5 | §5 | Cyrillic in Selenium UI | §2 | [ ] |
+| 5 | §5 | Cyrillic in Selenium UI | §2 | [x] |
 | 6 | §6 | Drawn italic for Selenium UI | §5 | [ ] |
 | 7 | §7 | Molybdenum measured against Marlett | D01 T02 §2 | [ ] |
 | 8 | §8 | Iodine built from the approved symbols | §3 | [ ] |
@@ -269,9 +269,12 @@ The same as section 2, for Russian, Ukrainian, Belarusian, Bulgarian, Serbian an
 - [x] Space and kern them and look at them at interface sizes with `tools/ramp.py`. Done when: the pictures are in the review. Cheaper substitute: default spacing.
 - [x] Implement explicit tabular digits in `families/selenium-ui/source/prep.py` for Calculator. Done when: HarfBuzz with tnum yields ten equal U+0030 through U+0039 advances per style including Semibold and Light in desktop, web and named variable positions without manual placement. Default proportional metrics remain unchanged and the guide describes them correctly. Cheaper substitute: testing digit zero alone.
 - [x] Publish Selenium UI 1.103 through `tools/pack.py`. Done when: an isolated rebuild matches, both specimens show Cyrillic, the family documentation reflects the figures and coverage and the site and generated pack checks pass. Cheaper substitute: updating the desktop faces only. Source: AGENTS.md and the family build guide.
-- [ ] Commit: `selenium-ui: Cyrillic`
+- [x] Commit: `selenium-ui: Cyrillic`
 
 **Test checkpoint:** Run `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_cyrillic.py` and the same environment with `python tools/pack.py check`. Both must exit 0. The new coverage and tnum tests must fail on 1.102. Check all ten measured styles with `tools/widths.py` and all named weights of the variables against the statics.
+
+> **Verified:** 2026-12-18 | §5 | 1bf5a1b517eb69a8c0de07b3080ac4a72abc669e
+> **Review:** `docs/reviews/d02-t01-s5.json`
 
 ## 6. Drawn italic for Selenium UI
 
