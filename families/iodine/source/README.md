@@ -23,3 +23,20 @@ uv run --no-project --with-requirements tools/requirements.txt python tools/rebu
   `python3 -I gen_specimen.py ../docs/codepoints.csv specimen_template.html ../specimen/index.html`.
 
 No script reads Segoe Fluent Icons or Segoe MDL2 Assets font files.
+
+## Which SDK symbols passed review?
+
+See the [review record](../../../docs/reviews/02-fonts/D02-T01-s3.md). The current comparison is against Iodine 1.001. This is a drawing review only. It does not install a new font.
+
+Run these commands on Linux or WSL from the checkout root. The first run downloads the public SDK archive and historical Iodine font into build/symbols. Later runs verify those bytes before using them. If a download fails, retry. If a cached object fails its hash check, move that object to scratch before downloading again. A changed archive needs a fresh comparison with the SDK Git objects before updating its digest.
+
+```sh
+symbols() { uv run --no-project --with-requirements tools/requirements.txt python tools/symbols.py "$@"; }
+symbols blind --output build/unlabelled
+symbols card Settings --output build/settings
+symbols card all --output build/cards
+symbols approvals
+symbols group --output build/accepted
+```
+
+Use fresh output names directly under build. The unlabelled view is ordered by Regular 20 px drawing digest. The cards use that same drawing at every size. The final grid sorts by meaning and then name. A changed mapping, artist, drawing or verdict invalidates the review. Keep the existing pin and evidence together until the replacement set has passed. The validator checks cached source files, saved cards and Heliograph receipt contents offline. The reviewer checks delivery against the live Heliograph log.

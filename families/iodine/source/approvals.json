@@ -1,0 +1,6124 @@
+{
+  "Add": {
+    "entry": {
+      "name": "Add",
+      "codepoint": "U+E710",
+      "meaning": "add a new item",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "26362809b5acfffe9381a3981325856997673891bcd19b0488e6814e5edf28c6",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The equal arms and clear intersection make a balanced plus even at the smallest size.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e1881373be8f2e3e301ca71781d2b74b5e4fae99113ac53e07880522bfbdc92b",
+    "message": null
+  },
+  "Cancel": {
+    "entry": {
+      "name": "Cancel",
+      "codepoint": "U+E711",
+      "meaning": "cancel, close a dialog",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "9780576fff42318386954fc51df797ab15c92395f264022d19eaa6879cde86bd",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The open diagonal cross spans the cell cleanly without the heavier center of the old X.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "cb6721dff0a80dfd20fe69f8451878dcad98653b4cdc683d84f7ca2329fb3294",
+    "message": null
+  },
+  "ChevronDown": {
+    "entry": {
+      "name": "ChevronDown",
+      "codepoint": "U+E70D",
+      "meaning": "expand, open a drop-down",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "6900de7ceecbb8062d5a899debb9b049e91129765a19285213d333cb5cb2f3b6",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The wider descending V has a single readable point and equal shoulders.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "d24d0ffa9a449afbdbea717a5cab5456cf1b3829ef22cf502c19eebae3af1f74",
+    "message": null
+  },
+  "Back": {
+    "entry": {
+      "name": "Back",
+      "codepoint": "U+E72B",
+      "meaning": "go back",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "2e6cee8a08e77ce36f48fe0dd61296f04ed3fb9bf707344e6360df25799d38fd",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The long shaft meets a symmetric left head without a spur, clearer than the shallow old head.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "6cd0d009785f0c98f265e4493d173cd1ee3ec37caa1608379ecbc3dc46a2906a",
+    "message": null
+  },
+  "Search": {
+    "entry": {
+      "name": "Search",
+      "codepoint": "U+E721",
+      "meaning": "search",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "1d135651b4808a02c42976fec2f5ad518dcd87aa2da2a26f7d699bfc355572ff",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The handle extends far enough to distinguish the open lens from a plain ring at 16 px.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e47c2f8d281a40f40cb14707fca1e6cba3fdec244e0d332872dd891d1b507fac",
+    "message": null
+  },
+  "Settings": {
+    "entry": {
+      "name": "Settings",
+      "codepoint": "U+E713",
+      "meaning": "settings",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "c0047dcc41f8159ade8693c71a89b729a458b2e29e21fe788377d4324c868fe6",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The wider bore and distinct teeth read as a gear on both backgrounds.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "047c1de14c26af4c0153450456fa2043893af2c70fffa7a2b1ca1c75a20b3f43",
+    "message": null
+  },
+  "Folder": {
+    "entry": {
+      "name": "Folder",
+      "codepoint": "U+E8B7",
+      "meaning": "a folder",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "31b32497555b62f22cad33b2329a936f769cda5c5f9ed998016f4e19117a5f6b",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The simple tab survives reduction better than the doubled line in the old folder.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "1fbf402d0919af908296e1c988568b04a52027f6ab6ae20e8f668244b9df4231",
+    "message": null
+  },
+  "Copy": {
+    "entry": {
+      "name": "Copy",
+      "codepoint": "U+E8C8",
+      "meaning": "copy",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "3cf1177407571c676e4845ce4801f0661648a7b53b76c802810811c9e74b3e98",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The stepped corners separate two matching sheets more clearly than the rounded original.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "da8c23fe4aa46382e6f747c6b32a516d8673ae2e1fb34199faa69411e7dcc372",
+    "message": null
+  },
+  "ChevronUp": {
+    "entry": {
+      "name": "ChevronUp",
+      "codepoint": "U+E70E",
+      "meaning": "chevron pointing up",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "12ac6af4085030c547547c7d9c755e07b04a0ee961577aa01b27fdb99a5140ee",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The high point holds together at 16 px and pairs evenly with the down chevron.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "47631cdc83a20bc5c6de6d79abf565e86a5ad5f8e891d243190afa926030ae8d",
+    "message": null
+  },
+  "ChevronLeft": {
+    "entry": {
+      "name": "ChevronLeft",
+      "codepoint": "U+E76B",
+      "meaning": "chevron pointing left",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "430a83d1725ad644846e94cc1f9589a15540128377bb47f75d45279bcbf1918b",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The tall left wedge stays open on the right with an even join.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "1b3a31b08804f00fe50e36f56e380b9c65def54cfc7dade5f0369e5c52e894c9",
+    "message": null
+  },
+  "ChevronRight": {
+    "entry": {
+      "name": "ChevronRight",
+      "codepoint": "U+E76C",
+      "meaning": "chevron pointing right",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "88cdd8761405d9d439b06258a7f501d2c6f1a3f04c2924fb05f45dd0d9733e6e",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The light forward wedge mirrors the left one and avoids the old bulky vertex.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "8a2f13a5d4047daa293776cd3aafdb28121d859d2730a1c1772f0c31553f3053",
+    "message": null
+  },
+  "ChevronDownMed": {
+    "entry": {
+      "name": "ChevronDownMed",
+      "codepoint": "U+E972",
+      "meaning": "med chevron pointing down; deliberately smaller than the full chevron: it spans 10 of 16 px",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "18fe34f2892957d5b8ebeed6df215932321ac300509a0012cee9685f2c854837",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The intermediate V keeps a clear size step below the full dropdown while retaining its point.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "3fa491b68d2fd9586356f945abe215c08e01a76555e051f151708afb50f95015",
+    "message": null
+  },
+  "ChevronUpMed": {
+    "entry": {
+      "name": "ChevronUpMed",
+      "codepoint": "U+E971",
+      "meaning": "med chevron pointing up; deliberately smaller than the full chevron: it spans 10 of 16 px",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "3ad11ce1bff83cc89191b3b2f222bd449dbcbfa4681fe90cc585146d075da145",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The medium cap is distinct from the wide up mark and keeps two matched legs.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "04bbd91167dc5fa6e96fc51cafcb1636ce1858f48576e148814654aea031c424",
+    "message": null
+  },
+  "ChevronLeftMed": {
+    "entry": {
+      "name": "ChevronLeftMed",
+      "codepoint": "U+E973",
+      "meaning": "med chevron pointing left; deliberately smaller than the full chevron: it spans 10 of 16 px",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "da65a09f2aba6c4abc139133baf68eac70945a26af7c80d8a569d79543735de2",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A short even left turn retains its opening at menu size.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "3d7021a98533b9eadaf9e731c5950da42eebb71dc0d9ac62f343f84bbb9c0061",
+    "message": null
+  },
+  "ChevronRightMed": {
+    "entry": {
+      "name": "ChevronRightMed",
+      "codepoint": "U+E974",
+      "meaning": "med chevron pointing right; deliberately smaller than the full chevron: it spans 10 of 16 px",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "4dec3de17b4a6b0844fe12401be396560c2abfb8ccc0bab430b20e09faabe962",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The right tip remains clear with the same reach as its left partner.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "553046a3bd82d4cff0c54471f31c9e93063ada1bad4e2d101589b2be92920207",
+    "message": null
+  },
+  "ChevronDownSmall": {
+    "entry": {
+      "name": "ChevronDownSmall",
+      "codepoint": "U+E96E",
+      "meaning": "small chevron pointing down; deliberately smaller than the full chevron: it spans 8 of 16 px",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "07b91ace1032b48ec6bc1251dd0ab944a9fe1225bfb62888f7e43457d30ed94e",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The compact downward notch leaves padding where the previous full chevron filled the cell.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "99ba43e88ecbaaa22b506a8a3e2b3c10dd8c873bc771c638d441c772110d35c9",
+    "message": null
+  },
+  "ChevronUpSmall": {
+    "entry": {
+      "name": "ChevronUpSmall",
+      "codepoint": "U+E96D",
+      "meaning": "small chevron pointing up; deliberately smaller than the full chevron: it spans 8 of 16 px",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "e622a38cdb47668a745c76759af65fd51b1349d0d91604dd3bbe4f7ba33a7c10",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The tiny peak reads upward and gives the small and medium sizes distinct spans.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "046068fa96bc2891e6ec7227a0b45cb858b559b444272e56d97d8363f7bfe9f4",
+    "message": null
+  },
+  "ChevronLeftSmall": {
+    "entry": {
+      "name": "ChevronLeftSmall",
+      "codepoint": "U+E96F",
+      "meaning": "small chevron pointing left; deliberately smaller than the full chevron: it spans 8 of 16 px",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "230629e35a4f6cc0da7293d543bf4b4c2c489c216fb2515f92dc7895e71b89c5",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The small left angle retains a sharp elbow and useful side space.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "a4b7df75aca5958b0a7ae2db4900c6aa5c502830d93488b133165d6f7fc55538",
+    "message": null
+  },
+  "ChevronRightSmall": {
+    "entry": {
+      "name": "ChevronRightSmall",
+      "codepoint": "U+E970",
+      "meaning": "small chevron pointing right; deliberately smaller than the full chevron: it spans 8 of 16 px",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "58278e534ec0b7d3a577742875263816cd7fc8d2b76fa0cf4bdd0dcf13910529",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The reduced right chevron keeps a symmetrical pair of short strokes.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "f75b6984f82b38e42e0e36d933df7aeb14fa50996f4eee496249b3e4ab120848",
+    "message": null
+  },
+  "CaretLeftSolid8": {
+    "entry": {
+      "name": "CaretLeftSolid8",
+      "codepoint": "U+EDD9",
+      "meaning": "small solid caret pointing left",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "a1bd86542026b4496546833a91611bb57b3bc3e7f2d7bec57e5b2742726dae2c",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The flat rear edge and fine left tip make a distinct compact disclosure triangle.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "dabcb2a643ac8d09ca807ab09d40cd63d6a4e9dd22684c12e03f3465f12c8b26",
+    "message": null
+  },
+  "CaretRightSolid8": {
+    "entry": {
+      "name": "CaretRightSolid8",
+      "codepoint": "U+EDDA",
+      "meaning": "small solid caret pointing right",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "8daa62b8e5e9bf869a0949d96efda4903b36fb4086697bf89ed4d5c8f415a86d",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The right caret has enough ink at 16 px without the rounded wedge appearing heavy.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e6aaa913f274b09cbb87b9801531047ff4a6e9d63e2d0ae9e79cd2a0501a5a98",
+    "message": null
+  },
+  "CaretUpSolid8": {
+    "entry": {
+      "name": "CaretUpSolid8",
+      "codepoint": "U+EDDB",
+      "meaning": "small solid caret pointing up",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "052146db738b1abea627676bcd61bfc89960cd25fdcae32d1389d4201cef93c9",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The broad horizontal base gives the tiny solid up triangle a stable footing.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "3d39b1cbae87c912a5f375807c56ecdb1414c816a0ab18ef5345f906621ac421",
+    "message": null
+  },
+  "CaretDownSolid8": {
+    "entry": {
+      "name": "CaretDownSolid8",
+      "codepoint": "U+EDDC",
+      "meaning": "small solid caret pointing down",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "3100082e6d70d07d4b14a58f12596381113c8b6903213fdca0335861504b598f",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The lower tip stays visible below a straight top edge on both themes.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "3debc1092663f08b9d7b622b1f536d3357dcc953058f4ddb7f42332707f88235",
+    "message": null
+  },
+  "Forward": {
+    "entry": {
+      "name": "Forward",
+      "codepoint": "U+E72A",
+      "meaning": "go forward",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "13397771b1587914fb49d5d8dafd8219663e6fae85aac52b24805ae83516f299",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The right arrow matches Back in reach and meets its shaft at one clean point.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "44451f06f7d902fb08056eda63a4b053be585911424128965175b6d1172e3f1e",
+    "message": null
+  },
+  "Up": {
+    "entry": {
+      "name": "Up",
+      "codepoint": "U+E74A",
+      "meaning": "up, go to the parent",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "1d21a68e04dc1955be2ecb95de21e36548904aa5f40b644f328c84f5ab6e2861",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The parent arrow has even diagonals and a long vertical with a little more space at the ends.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "80dc9edf08aba8ca7a432e203c65ce521ff1b12af6def302c0315d1be6166916",
+    "message": null
+  },
+  "Down": {
+    "entry": {
+      "name": "Down",
+      "codepoint": "U+E74B",
+      "meaning": "down",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "82ed731f9ea4c5c884cf5a1f0b22c79e0985d23478e64e116ad065f212c0605c",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The downward arrow has a well-defined bottom point and preserves the Up proportions.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "838f8547dab42fe541e0d9957e5c1e7124d39453f71064eab846464729a489f1",
+    "message": null
+  },
+  "GlobalNavButton": {
+    "entry": {
+      "name": "GlobalNavButton",
+      "codepoint": "U+E700",
+      "meaning": "open the navigation menu (hamburger)",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "19013e9ccdaf5cb7c52024ee279c7eb354cef283070c2ae15acbafb7a37662b0",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The three equal menu rules have consistent gaps and no heavy center bar.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "232daf16a9f3e655f3ab84473a10f3c154e1e006af3fda7f6d41c5d96f9d6210",
+    "message": null
+  },
+  "More": {
+    "entry": {
+      "name": "More",
+      "codepoint": "U+E712",
+      "meaning": "more options (ellipsis)",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "abc8f4d222d82d819ea843703029f196c0ba84fa4f94b0e66014f767dd021a25",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The smaller evenly spaced dots remain separate on both backgrounds and match the lighter menu strokes.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "108e71f10554e9cf00bedaf751b670a17910d15390a5544ba194d1ae2c7847c5",
+    "message": null
+  },
+  "CheckMark": {
+    "entry": {
+      "name": "CheckMark",
+      "codepoint": "U+E73E",
+      "meaning": "a check mark: done, selected",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "9bf8f93346afff3c5a58b0e11c75b5b0179bbc0ccc3a330c46953db5e0fd6b9b",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The short leading arm and long rising arm meet cleanly in a clear tick.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "f5abf67f5afe68b39c564a8f737b42e6ff98b1aa09c0f3ca432f8a02ec6195db",
+    "message": null
+  },
+  "Accept": {
+    "entry": {
+      "name": "Accept",
+      "codepoint": "U+E8FB",
+      "meaning": "accept",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "9bf8f93346afff3c5a58b0e11c75b5b0179bbc0ccc3a330c46953db5e0fd6b9b",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The affirmative tick is readily visible and consistent with CheckMark.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "a02507c3d6daf93d4eaf3e3e08830487c52061ab34af9c21789cc0a28a739892",
+    "message": null
+  },
+  "CheckboxIndeterminate": {
+    "entry": {
+      "name": "CheckboxIndeterminate",
+      "codepoint": "U+E73C",
+      "meaning": "the mark of a checkbox in the mixed state: a bar. Brand gives a mark that must outweigh its checkbox frame a 2-unit weight, as the check is, so the bar is 2 px thick by rule",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "05389095549780b5062e4442185c28bf42b9fb708f0fcb9b8a046632d337583d",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A heavy horizontal mark reads as mixed state inside a control much better than the old solid square.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "72f9c37082a3d69280dabd06a3d5cab6e193f91d39b031ea1e8fe42e690ee1a6",
+    "message": null
+  },
+  "RadioBullet": {
+    "entry": {
+      "name": "RadioBullet",
+      "codepoint": "U+E915",
+      "meaning": "the dot of a selected radio button",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "78efc15c4ceb86aba3f4a7b058dc7b4a7315d229f855323eff970099e388ec9b",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The solid inner dot leaves room for a radio frame and corrects the previous hollow mark.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "d783d464579e02483d9f0ff3cbb543f7f09e006a095926624d7118a0c8e9356f",
+    "message": null
+  },
+  "CircleFill": {
+    "entry": {
+      "name": "CircleFill",
+      "codepoint": "U+EA3B",
+      "meaning": "a filled circle",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "b49512f3efb8f09d5abe837340db28f148bab4505fc504d95ead763037e6c877",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A full, even disc keeps a little outside air and stays larger than RadioBullet.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "a686e992e3cd4f0fba6ab87e95f44b15441ca0040e6b229ece76c47a5a4ac2a0",
+    "message": null
+  },
+  "DashKey": {
+    "entry": {
+      "name": "DashKey",
+      "codepoint": "U+E9AE",
+      "meaning": "a dash",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "40f5402cc2d2dcc25c4cbb4c2247d8b393af2d8443d564de0a2dd83362604e29",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A single level dash has distinct ends and provides the missing key mark.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "3ff64d22047bde5b9d4083c4612cf2f8e0af8a5f2dfb41fd4ee45f5c92d6feda",
+    "message": null
+  },
+  "Asterisk": {
+    "entry": {
+      "name": "Asterisk",
+      "codepoint": "U+EA38",
+      "meaning": "an asterisk: required field",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "596eb6ea3438de3a2121a5ca482b430f8cc4eb568a97f9b3dd9185a72d3f2d8f",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Six open rays reduce the crowded hub of the old eight-spoke required mark.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "52131b5174cec1e590ee2578f570fc73a27022e8dd175e24687b31d902a5567a",
+    "message": null
+  },
+  "Clear": {
+    "entry": {
+      "name": "Clear",
+      "codepoint": "U+E894",
+      "meaning": "clear a text box (small x)",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "6d0e053b3c3da347a132e06a5efff99f405ab6974594a72e97db7ca10e8df9a0",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "This smaller cross remains legible in a field with more breathing room than Cancel.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "298133d409435cfdf60127193cf1306e11d1d104ec528a13e2ea339925380fbc",
+    "message": null
+  },
+  "Contact": {
+    "entry": {
+      "name": "Contact",
+      "codepoint": "U+E77B",
+      "meaning": "a person: account, contact",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "2d2c6ba298380c05112d1b4e87bd1c7fcbcd901f7f467930506aac1b729b02ba",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The head clears the shoulders and the flat base makes a convincing user silhouette.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e57285593d69a73524a196028ffbfc90de15040479642180293ec82943afc653",
+    "message": null
+  },
+  "People": {
+    "entry": {
+      "name": "People",
+      "codepoint": "U+E716",
+      "meaning": "people: a group, contacts",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "a4cf7517808cbbd76d03680e4ebf3cfc00f9f11ba64ad0b32033ac51f32676ad",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Both heads and the stepped shoulders remain distinct with the second figure set back.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "f789609457c2b0dc3cf1fe030db7bf074b62a51bdca4b17dd3c22c0864b5d79f",
+    "message": null
+  },
+  "FavoriteStar": {
+    "entry": {
+      "name": "FavoriteStar",
+      "codepoint": "U+E734",
+      "meaning": "favourite (outline star)",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "73156d713dad20b96b166cc4ce1caf9c225d9e425ee541ea358fb6b6bdef2ff6",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The open five-point star has unbroken corners and holds its shape at menu size.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "3fd8ffd2fa82427c13d9b718dfc87b13ba384edbe571c9014ece4e63ad6dd513",
+    "message": null
+  },
+  "FavoriteStarFill": {
+    "entry": {
+      "name": "FavoriteStarFill",
+      "codepoint": "U+E735",
+      "meaning": "favourite, set (filled star)",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "f5f45fa4e0779349f200de14701a0bf4da78b77932fed20350ee94119e243216",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The solid star echoes the outline with sharper, distinct tips for the selected state.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "fe360fb1d54f5974dd310f2bc76b684bbdac422118a0737ea215fc5dd256e626",
+    "message": null
+  },
+  "Calendar": {
+    "entry": {
+      "name": "Calendar",
+      "codepoint": "U+E787",
+      "meaning": "a calendar, a date",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "05b469ce15a56febaacdb65b6b47beee4fbde7ed58153975e3e0be3bb8024f58",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The square dates form clear rows below a separate header, unlike an undifferentiated grid.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "3e2057e9c3af61179b981b5d9566e585490d0cade3209fb7d4ef5acf57868bd9",
+    "message": null
+  },
+  "AspectRatio": {
+    "entry": {
+      "name": "AspectRatio",
+      "codepoint": "U+E799",
+      "meaning": "aspect ratio",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "df1e855b9081a7513d6cbfc0b713c30327d596e6aec551b36207c353f0dcbd8d",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Opposite corner marks inside a landscape frame express resizing without the old fixed ratio.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "3752a0a44729e98d996a0a14e5f12c07982c55df67a3c60d2d2379ca60271438",
+    "message": null
+  },
+  "Previous": {
+    "entry": {
+      "name": "Previous",
+      "codepoint": "U+E892",
+      "meaning": "previous track",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "ee91cbccc74df5f5e768c6beeca7dcb739b8de3e6bf1c3a3bceaf6329fe386b1",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The left-facing triangle stops short of the leading bar even in the smallest sample.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "1913da8e3aac9521a10ee4dafe9be9c9d51dbe6c0418db63f030e1191ff78248",
+    "message": null
+  },
+  "Next": {
+    "entry": {
+      "name": "Next",
+      "codepoint": "U+E893",
+      "meaning": "next track",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "2b9937447110e05ff566da97ea3a679fbb436636530ae131877450dd9ca38ec2",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The right stop and open triangle stay apart and align with Previous.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "ca1360cf99c01d3c418ea92f2cc3d61657ef84c8d8fbcfae0d5605b29a2294c1",
+    "message": null
+  },
+  "Picture": {
+    "entry": {
+      "name": "Picture",
+      "codepoint": "U+E8B9",
+      "meaning": "a picture, an image",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "0880eb791fa573315e6a1e069a73bfa2cfe9c11feb60a6881218f4d5579007f0",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The sun and mountain remain separate inside the frame and read immediately as a photo.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "bd3d1e1bef64ce4df047efb6e2f593d3d25c67aae2e54328409597efa9322b4a",
+    "message": null
+  },
+  "Characters": {
+    "entry": {
+      "name": "Characters",
+      "codepoint": "U+E8C1",
+      "meaning": "characters, fonts (A and a)",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "c38ba2c2c884e5b72a64ab80584219109c2a962d289164141ce1dd27e8f9da61",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The readable capital and lowercase pair identifies a character set better than the old single T.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "2e66d8b0d93c236ac9792d88057085441c6792dad32d5b9e5560273961c3b9bd",
+    "message": null
+  },
+  "Info": {
+    "entry": {
+      "name": "Info",
+      "codepoint": "U+E946",
+      "meaning": "information: an i in a circle. The i is a 2 px solid stem and dot so it is both crisp and exactly centred in a circle that fills the box",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "efa8058ce6bca73e74ce0f7a06b5982bd28c2d20b6665c75b2b67974f2a1c0f5",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The dot stays apart from the stout stem and the circular rim remains even.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "61d6167fbaf8b36aa928d60fb97512a2e85730fb9ea5e36aa8ba7f7b99ccecc9",
+    "message": null
+  },
+  "Unknown": {
+    "entry": {
+      "name": "Unknown",
+      "codepoint": "U+E9CE",
+      "meaning": "unknown, a question",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "b5c6aab3d5a86b671619563b07cd3bb60d46e862c9798b6746e05750ba2d78f9",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The enclosed question mark keeps its hook and dot clear and gives the unknown state a visible boundary.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "3be2c0d5e08c5beb84bf8a8a087385f349af88292bb8f7f0a811c62c3cac77fd",
+    "message": null
+  },
+  "FastForward": {
+    "entry": {
+      "name": "FastForward",
+      "codepoint": "U+EB9D",
+      "meaning": "fast forward",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "15911f710abe0d79c948d94fc16d61bfd56ecf08358c53b698d973ddab79eed5",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The paired right triangles have a readable foreground edge and the cut behind it keeps the join light.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "13c94e95cdf53bb33f4fcc9a82839641d071e64059e648ac79fe8f3bbb0feaeb",
+    "message": null
+  },
+  "Rewind": {
+    "entry": {
+      "name": "Rewind",
+      "codepoint": "U+EB9E",
+      "meaning": "rewind",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "56310dd230a6e810c51c9d4c87f52395fb7f01a03fb8e27e57c7298955051f8e",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The left triangles preserve the intentional overlap gap and mirror the forward pair.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e3f5ab6e0cfa5fa8a0c231288eb9d069e25e30fb22517a8877671fbab0cffc64",
+    "message": null
+  },
+  "MiracastLogoSmall": {
+    "entry": {
+      "name": "MiracastLogoSmall",
+      "codepoint": "U+EC15",
+      "meaning": "cast to a screen; it has no selected state, so no Filled style",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "0dba718921d8c543b3e142ca5cffb038f9bad3aef93699dbe56081614fd3e6b9",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The two cast waves and corner dot are clearer with the screen corner open.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "f5263073f59e99da67840b7c132b9e046b8a883a03c24a6fca79ae0f030b647e",
+    "message": null
+  },
+  "PlaybackRate1x": {
+    "entry": {
+      "name": "PlaybackRate1x",
+      "codepoint": "U+EC57",
+      "meaning": "playback speed, 1x",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "2cda5fec1788c4009d88dd54028f7d4bbf714733ef0a5f7797e20550a30c4945",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The compact 1x stays inside a distinct ring and supplies the missing speed indicator.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "d92619a51bef41b8163ffe24846911f388f5e24560f96b6d72006026b1afed87",
+    "message": null
+  },
+  "ScrollUpDown": {
+    "entry": {
+      "name": "ScrollUpDown",
+      "codepoint": "U+EC8F",
+      "meaning": "scroll up or down",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "c81cb59c6fb469be549bcff553bebdbff9688642b06d6afe866f1f263ad7d9de",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "One shared stem makes the two-way movement easier to read than two offset arrows.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "ab022607b47bf4b11eb46972ec16b0934b9bfbce9813a708af74ec5cebac4b9c",
+    "message": null
+  },
+  "Subtitles": {
+    "entry": {
+      "name": "Subtitles",
+      "codepoint": "U+ED1E",
+      "meaning": "subtitles, captions",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "d5fd89eb3bbb407d8e9292fe7fa2010d02f7febed0cd2c6ef135deb3278123d3",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Two staggered rows inside a screen keep the subtitle breaks clear of the frame.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "707d71b257baddd4556fc7788320a60e9143c0b0dcae00daf15282dfeb39bd90",
+    "message": null
+  },
+  "SubtitlesAudio": {
+    "entry": {
+      "name": "SubtitlesAudio",
+      "codepoint": "U+ED1F",
+      "meaning": "audio subtitles, described captions",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "fbfc144316ae235f959a0caec816f38df1ba0c5a357a635f0c9d9c4334ce6116",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The wave bars above the caption line add a recognizable audio cue to the empty slot.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "adef1e93f2078bd968b47c3e9749725b26bc8daf2009d0361c42c37f0c81918b",
+    "message": null
+  },
+  "SkipBack10": {
+    "entry": {
+      "name": "SkipBack10",
+      "codepoint": "U+ED3C",
+      "meaning": "skip back 10 seconds; it has no selected state, so no Filled style",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "51f1a34b0e0cb231036b825f667ae84224af2309c42c56cda0f91d57249313e1",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": false,
+      "geometry": false,
+      "comparison": false
+    },
+    "judgment": "refuse",
+    "reason": "The enclosing arc crowds the 1 at 16 px and dims the zero on dark backgrounds, so enlarge the digits and leave more space at the left arc.",
+    "reopened": null,
+    "runner": "refuse",
+    "verdict": "refuse",
+    "card_sha256": "f362a85e452052bbac7ce9c72c7b144f28b5c74642abe096b24440bb0e388327",
+    "message": "1797507000905610-08ee8f"
+  },
+  "SkipForward30": {
+    "entry": {
+      "name": "SkipForward30",
+      "codepoint": "U+ED3D",
+      "meaning": "skip forward 30 seconds; it has no selected state, so no Filled style",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "eeb88d81f959276d360114c442f5f25ea0e233558b32cec6abf057787e0379f7",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": false,
+      "geometry": false,
+      "comparison": false
+    },
+    "judgment": "refuse",
+    "reason": "At 16 px the 3 loses its middle and the 0 runs into the arc, so open the right gap and give the numbers more height.",
+    "reopened": null,
+    "runner": "refuse",
+    "verdict": "refuse",
+    "card_sha256": "99930d52ff24b05a871e782a71b013a2e02805314c45b2fc88223005c66f0c79",
+    "message": "1797507000982745-e694b7"
+  },
+  "StatusCircleOuter": {
+    "entry": {
+      "name": "StatusCircleOuter",
+      "codepoint": "U+F136",
+      "meaning": "the status disc behind a status symbol. By Brand's rule a status glyph is always a filled shape with its symbol knocked out, in every state, and its symbol may be 2 px",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "b49512f3efb8f09d5abe837340db28f148bab4505fc504d95ead763037e6c877",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The solid disc matches the other status backplates and supplies the missing base layer.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "653b8b654608570a7eab7e0c1534fc553a3eef25db2c62d843f53181fa0de198",
+    "message": null
+  },
+  "StatusCircleExclamation": {
+    "entry": {
+      "name": "StatusCircleExclamation",
+      "codepoint": "U+F13C",
+      "meaning": "status: warning. By Brand's rule a status glyph is always a filled disc with its symbol knocked out (2 px), never an outline",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "f5b37faa6b04d95e03b7fa187281954c6054936bc36e2f74512552069ccc1ffe",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The knocked-out point and bar stay distinct inside the filled warning disc.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "9fd8955d7fa5f4d88d388ecadf51dea5b58316d1c11e43d00e53830075be889a",
+    "message": null
+  },
+  "StatusCircleErrorX": {
+    "entry": {
+      "name": "StatusCircleErrorX",
+      "codepoint": "U+F13D",
+      "meaning": "status: error. By Brand's rule a status glyph is always a filled disc with its symbol knocked out (2 px), never an outline",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "3a0b4bcc6d361e86a088391f2c6c11a55a7b8caa8149cb537cec2adc79af0ee2",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The bold reversed cross reads as error immediately and leaves an even rim.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e0d9df987536475410098b2fac1e149b462c499fd437b7dd3dedbe73f48c0df3",
+    "message": null
+  },
+  "StatusCircleCheckmark": {
+    "entry": {
+      "name": "StatusCircleCheckmark",
+      "codepoint": "U+F13E",
+      "meaning": "status: success. By Brand's rule a status glyph is always a filled disc with its symbol knocked out (2 px), never an outline",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "4305738dc42704e43c539571cfaac3a6a4e765ca6968a90186b7351b46df4440",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The contrasting tick has a continuous rising stroke and a visible margin all around.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "1bfc76e3adb8f6f8587bb947a853d13c5d29142fa9e4301aec5bf96dead83ec6",
+    "message": null
+  },
+  "StatusCircleInfo": {
+    "entry": {
+      "name": "StatusCircleInfo",
+      "codepoint": "U+F13F",
+      "meaning": "status: information. By Brand's rule a status glyph is always a filled disc with its symbol knocked out (2 px), never an outline",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "fbb396ec7f6ebb71b56925005e35cad8ff636895755da46985436e0d7bdf5665",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The two-part i cuts cleanly through the status disc and balances the warning variant.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "efecdd970f081425ed45404a2d70e97817fe56c23b67b5122e8bcc197b6a4eb4",
+    "message": null
+  },
+  "PlaySolid": {
+    "entry": {
+      "name": "PlaySolid",
+      "codepoint": "U+F5B0",
+      "meaning": "play (solid)",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "b9c2cf9c2602b0b31d0fb320b48925dc92e61c695b9a9caa1c7a46ed6bef10df",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The unbroken right triangle has a distinct nose and fills the intended player control.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "15ff3b5309f06f955f57a61aa06610bbeed3b21a60fb272a528ad3306e0947b5",
+    "message": null
+  },
+  "PauseBold": {
+    "entry": {
+      "name": "PauseBold",
+      "codepoint": "U+F8AE",
+      "meaning": "pause (bold)",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "32b9d843a6ee056eb8060b2c5d79a3f5ae599aef49508686e90e13108ef20924",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Two solid rails keep a clear gap and convey the requested bold pause better than outlines.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "d23879befa8b256fe69793a93c097e5d5f8ad129623dcac4efafb6fb01664878",
+    "message": null
+  },
+  "BackSolidBold": {
+    "entry": {
+      "name": "BackSolidBold",
+      "codepoint": "U+F8AC",
+      "meaning": "back, bold: the Bold variant is drawn with 2 px strokes by definition",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "7a68355956129430583214ba999ca2bd6547d648fbb734e18262b8dbf9beb2a5",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The broad left head and rounded tail make the bold weight distinct from normal Back.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "54004648fa13088eddf7ac7440e6786649dd5e506e7a32af4b4ffaade6d532f6",
+    "message": null
+  },
+  "ForwardSolidBold": {
+    "entry": {
+      "name": "ForwardSolidBold",
+      "codepoint": "U+F8AD",
+      "meaning": "forward, bold: the Bold variant is drawn with 2 px strokes by definition",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "652232790fe31591054ce7e16af962fdd08b7d279917d3c9c28f53dc23e2f669",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The heavy right shaft joins without a bulge and matches the bold back direction.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "b77ab523be59b153e96e93fa3b30478b7baff2ed0d3a7e864716ac06b7781c28",
+    "message": null
+  },
+  "RevealPasswordMedium": {
+    "entry": {
+      "name": "RevealPasswordMedium",
+      "codepoint": "U+F78D",
+      "meaning": "show the password (an eye)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "7f730350affad7974d71324bf49ba5ce0e7350ba58d93ac33147877548de6bfc",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Closing the lower lid makes the iris unmistakable beside the old open arc.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "d55225251b43fd800e7a9da1df4567a63d51ed8c9c280d0e9c4774d9f840595f",
+    "message": null
+  },
+  "ChromeClose": {
+    "entry": {
+      "name": "ChromeClose",
+      "codepoint": "U+E8BB",
+      "meaning": "close the window (caption button)",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "6d0e053b3c3da347a132e06a5efff99f405ab6974594a72e97db7ca10e8df9a0",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The smaller cross has the correct caption scale and leaves a margin around its tips.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "7c382138fa45f68443e80dce34a98285cd06c1b512f0a52982aa5095e710dc99",
+    "message": null
+  },
+  "ChromeMinimize": {
+    "entry": {
+      "name": "ChromeMinimize",
+      "codepoint": "U+E921",
+      "meaning": "minimise the window (caption button)",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "53d2b21ffe5dc605e9a904bed5407d15c859dd8cbf86dffd898fdd3689913f00",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The narrow centered horizontal fits the caption set without filling the button.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "08f23386fb91f77a1c7ced2d6f9fbadc8644a7a4adaa34be2cb4b4a1b4551a03",
+    "message": null
+  },
+  "ChromeMaximize": {
+    "entry": {
+      "name": "ChromeMaximize",
+      "codepoint": "U+E922",
+      "meaning": "maximise the window (caption button)",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "c378376b91957280440d19a152e3948709ae402b8f64f016e4641d346c545cf1",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The compact straight-sided square preserves the interior and matches the close span.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "fcb6729d96873d1b905acb50247796f9e14aa6e15b7915e835bf3741744450d6",
+    "message": null
+  },
+  "ChromeRestore": {
+    "entry": {
+      "name": "ChromeRestore",
+      "codepoint": "U+E923",
+      "meaning": "restore the window (caption button)",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "a3719a7e02c6103fedf9b28415cc00c2e19152a2b1ce1cb9984592e92267d62a",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Two offset square outlines are still identifiable as overlapping windows at 16 px.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e20aae1a2a1705f04fa87c0d710cc734421dc5fc1b2fb61d6360b04fc9c88655",
+    "message": null
+  },
+  "ChromeBack": {
+    "entry": {
+      "name": "ChromeBack",
+      "codepoint": "U+E830",
+      "meaning": "go back (caption bar)",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "2e6cee8a08e77ce36f48fe0dd61296f04ed3fb9bf707344e6360df25799d38fd",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The broad head makes a left navigation cue that pairs with the standard back arrow.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "964b86c10ab4ad143a524ac2301d38a452a9b0e375e026d1c4deed1fdcc9f586",
+    "message": null
+  },
+  "FullScreen": {
+    "entry": {
+      "name": "FullScreen",
+      "codepoint": "U+E740",
+      "meaning": "full screen",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "037cb22dfb3b922f1eefde7d3d8dbb6afb58133abf639021f77b94e0fbe19cc5",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Four outward right angles frame a clear open center and read as expansion.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "bef7e5e3a1c9c8da0cde672a90342f0910203b8c6672104788c4fda9f3e3e3c1",
+    "message": null
+  },
+  "BackToWindow": {
+    "entry": {
+      "name": "BackToWindow",
+      "codepoint": "U+E73F",
+      "meaning": "leave full screen",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "2857624e168d370064e2981dbe0e9274a81384ba2788155959052158a0b275bb",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Inward elbows invert the full-screen corners and remain separated at their inner edges.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "1f1b156cd374726a5a1594cde10b29ffc24730a2b573e618422addfc65400bb8",
+    "message": null
+  },
+  "Pin": {
+    "entry": {
+      "name": "Pin",
+      "codepoint": "U+E718",
+      "meaning": "pin",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "966cfd308e26a5110ebeb7b0ff4b9aa4792f10f508313ddd924e84be2990470a",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The broad cap and straight needle distinguish a thumbtack in less horizontal space.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "22ec1436fd4a51046250998da6964dd0ac30a8d0a6baf15f1722c59f4f4766d6",
+    "message": null
+  },
+  "Unpin": {
+    "entry": {
+      "name": "Unpin",
+      "codepoint": "U+E77A",
+      "meaning": "unpin",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "b773e018538ae9412b290eca70bf004076c4b9117f21ac87cbbee397dd6d83dd",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The slash crosses a recognizable tack and the gap keeps it from fusing with the cap.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "6977831016f2ec8301f983f9c1812b370a426b806a8e691c0b9384503a69d54f",
+    "message": null
+  },
+  "NewWindow": {
+    "entry": {
+      "name": "NewWindow",
+      "codepoint": "U+E78B",
+      "meaning": "open a new window",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "754b211cb79ce93ede4f34935f84434f87c2377c1694a03381513d6aedc7b023",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The separate plus at the window corner signals creation better than the old launch arrow.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "a7a17350f6bba1bf68344c24de9736b3c771d2e4ffa9d8b4c569ffd0f6e7b566",
+    "message": null
+  },
+  "OpenInNewWindow": {
+    "entry": {
+      "name": "OpenInNewWindow",
+      "codepoint": "U+E8A7",
+      "meaning": "open in a new window",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": true
+    },
+    "sha256": "cccd5359588f468335b91dbf9250846ed7fb436faf0bda1f7a6b3f66168154be",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The diagonal exits through the open corner with a clear offset from the frame.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "1be133ee63a85df31d54364513a7db33a41e629429baf751c7ac6fc153436e48",
+    "message": null
+  },
+  "TaskView": {
+    "entry": {
+      "name": "TaskView",
+      "codepoint": "U+E7C4",
+      "meaning": "task view: an overview of open windows",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "7ccedb03b3718910c659cc441f3eaf293a323e8ff79c6173b1897ecef176eca4",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Two offset wide panes convey open windows far better than the old checklist.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "6b435eee5d5337bfd3fd46c1e9b46f8f11058006df854373ca140f0e3fb1ffc0",
+    "message": null
+  },
+  "Remove": {
+    "entry": {
+      "name": "Remove",
+      "codepoint": "U+E738",
+      "meaning": "remove (minus)",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "4e04f0ccfe04ea82101b8ad71b2fbf233c19360629e6b0863a2acbb357c9dc08",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The level minus matches the horizontal stroke of Add and remains crisp.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "1435a2dc54131d17487aecf89381520c0154a30e4c5ddc2dd5e66633b413948c",
+    "message": null
+  },
+  "Delete": {
+    "entry": {
+      "name": "Delete",
+      "codepoint": "U+E74D",
+      "meaning": "delete (a bin)",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "507efd58d3f6b861ec166b518168a37ee6bcd8069ad30c77d7292709f6e83fad",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Two separate slats and a raised handle make a readable bin with a wide lid.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "d784b598882b1dd3e607ef3a7c05a2930dd38c1052cd836d3774b2bb9893f8b4",
+    "message": null
+  },
+  "Edit": {
+    "entry": {
+      "name": "Edit",
+      "codepoint": "U+E70F",
+      "meaning": "edit (a pencil)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "d9ad285f6077f95bf48a054eb8c0c98f9b9f75114e199a7045721c19b31fad36",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The contrasting pencil tip stands out and the band at the other end stays separate.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "bd839ed38c17a5c6b2c40227fa9057cf7c16d0c0eac29212598bd9c164b605d7",
+    "message": null
+  },
+  "Save": {
+    "entry": {
+      "name": "Save",
+      "codepoint": "U+E74E",
+      "meaning": "save",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "4f4aabd14f97e484c3693a56bce05072e4c088d162f924a8e90adac83241f7e4",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The square floppy and corner cut preserve both inset panels at menu size.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "fa5c641ac3b9caac0f57a51182e93850dd1f5281732a80512687acf13d52174e",
+    "message": null
+  },
+  "SaveAs": {
+    "entry": {
+      "name": "SaveAs",
+      "codepoint": "U+E792",
+      "meaning": "save as",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "4c5832866bbac4128051ed89493ead0a91c06642c5b479aad880e5191fd05370",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The pencil separates from the lower panel while enough of the disk remains to read Save As.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "daa4dcb8de5e9ff967f6c38be3a3329bec07a670232d253c3633da14ab8ef207",
+    "message": null
+  },
+  "Cut": {
+    "entry": {
+      "name": "Cut",
+      "codepoint": "U+E8C6",
+      "meaning": "cut (scissors)",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "548eaa5ae38c1103bfe5d71959edcef3224eb212217f65c1151531f0fa0c897f",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The scissors have open handles and a readable crossing with a deliberate gap behind the blade.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "f6d9e81d7bbffc79a82fcd5a0337a66d65658f5f201bf64b07e21df04e03697b",
+    "message": null
+  },
+  "Paste": {
+    "entry": {
+      "name": "Paste",
+      "codepoint": "U+E77F",
+      "meaning": "paste (clipboard)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "3452f70a0fe77ca04142241185006867292f1f54197398af444737bcd4ecf923",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A centered clip and uninterrupted board outline make a cleaner clipboard at 16 px.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "000aa0f3d9d8f1f42ea6b551604e32d933408988ff2d8cc6cf126ec03aabdbf2",
+    "message": null
+  },
+  "Undo": {
+    "entry": {
+      "name": "Undo",
+      "codepoint": "U+E7A7",
+      "meaning": "undo",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "6b640140e66d64e3d8b7d31852ed6da13858bf8032e47a2ef386a4a0db61cd9b",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The arrow turns back to the left with an open counter and distinct straight tail.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "6d88ec367543e8623631b1b2d016db482ab04e132259f5058a0c8660b1536a6c",
+    "message": null
+  },
+  "Redo": {
+    "entry": {
+      "name": "Redo",
+      "codepoint": "U+E7A6",
+      "meaning": "redo",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "e3c8ebbee383c6fc3d46e520f160609fddc8aa51b0a12dab617ae02ab4fe4111",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The rightward return bend mirrors Undo without a pinched corner.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "b8d31f9d49581a7deb36d9785fd0f5f713e98b3820322af113d831977d959028",
+    "message": null
+  },
+  "Rename": {
+    "entry": {
+      "name": "Rename",
+      "codepoint": "U+E8AC",
+      "meaning": "rename",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "b54023db274ad237c01e2f96052c97813b0969f60b1189f7ce8d092bd10518b2",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The I-beam at the field end makes the text-editing cue clear even in the small sample.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "b27021c3b71398d644b155dc9dbf2f0062d0a107b06618cc5eb28f3aaf350f2f",
+    "message": null
+  },
+  "Share": {
+    "entry": {
+      "name": "Share",
+      "codepoint": "U+E72D",
+      "meaning": "share",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": true
+    },
+    "sha256": "97a8d4a95cb548003268ae878b38b778736ec1147394e1739f1cb43db0a8910f",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A centered arrow exiting an open tray gives a familiar sharing cue distinct from Upload.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "c10693b2327e09e9e0fcd5d0d9719867ed646ffb399b60d2059abfa1c7e85143",
+    "message": null
+  },
+  "Sync": {
+    "entry": {
+      "name": "Sync",
+      "codepoint": "U+E895",
+      "meaning": "sync",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "f2f20a1ea04c54f3ac5f12d64c5aa08dc51a8903647cda4ca81aa6ab36702fea",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Two opposite curved arrows retain a visible break between each head and tail.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "8a4dde219fe47e12a5bcfab78c10c567b0c0ebe4d28391596f5ce8f9e1433069",
+    "message": null
+  },
+  "Refresh": {
+    "entry": {
+      "name": "Refresh",
+      "codepoint": "U+E72C",
+      "meaning": "refresh: a clockwise ring whose head points right at the top",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "fba4f25c06869050b0d58fe0b0db64012987f3a65aa96d8121d01399d23c1fc0",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The single clockwise arc and prominent right tip distinguish refresh from synchronization.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "3bec080cda6679ce3162b60b765a658197e0bbd6fe743f6929b045570b004147",
+    "message": null
+  },
+  "Download": {
+    "entry": {
+      "name": "Download",
+      "codepoint": "U+E896",
+      "meaning": "download",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "a341c9e615819587c181ad1baccf6cd7bd8f295820d2348ef896272c84b46547",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The descending point stops visibly above its wide landing bar.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "648c4eb6100020209b5808dd9bbca8eea3eea06c6e8041b78ea364cd9e61adcd",
+    "message": null
+  },
+  "Upload": {
+    "entry": {
+      "name": "Upload",
+      "codepoint": "U+E898",
+      "meaning": "upload",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "52497cf148607083ccf7ee8bcef1b2a6587199c0ed22e565545d863cd3c52088",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The thin overhead bar stays clear of the upward head and matches Download.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e540fb51c71f7ba70cacd2607d8c764af05b2e28433f2a610bc9b59432bbb995",
+    "message": null
+  },
+  "Filter": {
+    "entry": {
+      "name": "Filter",
+      "codepoint": "U+E71C",
+      "meaning": "filter (funnel)",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "05782a1e972c6f18eb6ff040763e173d051c738cf60a0b7b4e98b2c6f763e89e",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The funnel has a broad mouth and a legible narrow spout that clarifies the old stacked lines.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "01a2318f66cac1cbe310b5b575f96ab2b8d7815136aed6c8e4a90592b911a034",
+    "message": null
+  },
+  "Sort": {
+    "entry": {
+      "name": "Sort",
+      "codepoint": "U+E8CB",
+      "meaning": "sort",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "2814d7eac53b390d1f1430736288e8a7bdc656d14577256a53a628323c7f2b1f",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The opposing vertical arrows are parallel and leave enough space to distinguish both directions.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "4de4a112776e9a603c8f44bcbf014060193a00d767389fdca5365ac9c2cbcade",
+    "message": null
+  },
+  "ZoomIn": {
+    "entry": {
+      "name": "ZoomIn",
+      "codepoint": "U+E8A3",
+      "meaning": "zoom in",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "22869e2282860148f842c3eb3a61e913e2509a8af746fdba00eaca7228fca97f",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A compact plus fits inside the round lens without touching the rim or the handle.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "a9e5500de26d96fbb2d6322dafe50163ca055d9ed8562d0c4957f8c9441c37ba",
+    "message": null
+  },
+  "ZoomOut": {
+    "entry": {
+      "name": "ZoomOut",
+      "codepoint": "U+E71F",
+      "meaning": "zoom out",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "b402cd65be231e7eb9a79d01af3baec81f92d284c001a60df29d95c64662824b",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The short horizontal minus is isolated cleanly from the lens and aligned with ZoomIn.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "90d2390146aa678a4326cbce68dbccf31e989739bbee2c5428635cabf1c0568a",
+    "message": null
+  },
+  "Print": {
+    "entry": {
+      "name": "Print",
+      "codepoint": "U+E749",
+      "meaning": "print",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "b89ccf913db4cc7a77b315bfe54d1c00046d4e55fece4b65284fb837f3cef4e4",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The sheet projects below the printer and the top tray remains distinct in both themes.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "d5defa6aa80d2027204eb04d93c783780522c1d8b09b4c9250c6e36e9b9f0714",
+    "message": null
+  },
+  "Send": {
+    "entry": {
+      "name": "Send",
+      "codepoint": "U+E724",
+      "meaning": "send (a paper plane)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": true
+    },
+    "sha256": "d35014ef2783764782b15dcf1a0af5ad4559557752792145fc6b3f9c22850318",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A single fold and balanced triangular wings give a direct paper-plane silhouette.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "00b63d03ef1d106f9f7c28ac10bba58dbb5be8b1cab20700e76a3c55d04ee6d4",
+    "message": null
+  },
+  "Link": {
+    "entry": {
+      "name": "Link",
+      "codepoint": "U+E71B",
+      "meaning": "link",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "e15ec41386cddb33940652d613eb3eba64f0644b9106ce3d6ff86e0f8f555492",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The two open ends are bridged by a clear centered bar that holds up when reduced.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "744cd5a283d9b7f3c92e0840ffbdbd5f0e40f8488b685943c8b9d2b52f5d7378",
+    "message": null
+  },
+  "Attach": {
+    "entry": {
+      "name": "Attach",
+      "codepoint": "U+E723",
+      "meaning": "attach (paper clip)",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "a8f98a44a99c63abbd853d10496d11afb7cc50f9f53cf11b3dd93e3de2b18030",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The upright paper clip keeps an open hook and a legible return stroke.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "189dcf984ee310ad6ef648623d2ba6ab86a971b6dc6cb20d32d8f4a81927d797",
+    "message": null
+  },
+  "Tag": {
+    "entry": {
+      "name": "Tag",
+      "codepoint": "U+E8EC",
+      "meaning": "a tag, a label",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "2d59b71138137301339f6b16fae0d084f8c4fce8c41424d030168b3743eddd27",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The clipped shoulder and round hole make a compact and recognizable price tag.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "87438f19a7794245bb4e85cb99f80f1b858cf86b097f1c3f6997703f34f2d6e5",
+    "message": null
+  },
+  "Flag": {
+    "entry": {
+      "name": "Flag",
+      "codepoint": "U+E7C1",
+      "meaning": "a flag",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "4569f0e599bfd3b42fd29c4019c3b25aad64bf367c5960248ea76a840d7b9201",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The deep fork separates the flag tips without weakening the vertical pole.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "878299c4ebc1fd670e379f684b6bef83d2be021ba3f9dfd42154e21f636f42fe",
+    "message": null
+  },
+  "Heart": {
+    "entry": {
+      "name": "Heart",
+      "codepoint": "U+EB51",
+      "meaning": "a heart: like, love",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "e67291c073515cb1cadcb857298092e19473fa1af498d6e97192cf8fcfd0282f",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The two lobes meet smoothly and the pointed bottom reads cleanly at small sizes.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "69836dc61c0cf5916ce0f9fe6fe3af248314b01aa6a5b3c4590d2fc4947f32b9",
+    "message": null
+  },
+  "HeartFill": {
+    "entry": {
+      "name": "HeartFill",
+      "codepoint": "U+EB52",
+      "meaning": "a filled heart",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "c6e1798c1ab1b9181b9d8549b043e716c5f25413403682ad18081f922ec62b92",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The solid heart matches its open state closely and keeps the central notch.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "b8a613541dad3b2e838393b3c087c0d25603474ec1ac2ecac267917bd4d08531",
+    "message": null
+  },
+  "Like": {
+    "entry": {
+      "name": "Like",
+      "codepoint": "U+E8E1",
+      "meaning": "like (thumbs up)",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "30b324a6ef94abb1a36f2a37196f79d89d0fd940e451d5ae9ade4cf9f159b549",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The detached cuff and raised thumb give the hand a clearer silhouette than the previous small blob.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "3aed04dd3ae2e229d45d3bd107af19ebfac6183e1dbfb8d46c9104d2b42dfc73",
+    "message": null
+  },
+  "View": {
+    "entry": {
+      "name": "View",
+      "codepoint": "U+E890",
+      "meaning": "view (an eye)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "7f730350affad7974d71324bf49ba5ce0e7350ba58d93ac33147877548de6bfc",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A complete almond outline makes the eye read faster than the former upper lid alone.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "25f2cc7b36ee02745bf4dd8fca748cb15409be5048cc8b43a007cea1cebc3c73",
+    "message": null
+  },
+  "Hide": {
+    "entry": {
+      "name": "Hide",
+      "codepoint": "U+ED1A",
+      "meaning": "hide (an eye struck through)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "50e7664277a7c1eadc66f0638a2debe49debddb0bec373f5b6dfc39904a1a51b",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The slash crosses a full eye with visible clearance around the pupil and lower lid.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "8e2a5e6353622f96dcd77a4a28a5225d0a26eca935df2dd6403ffe677f35ce53",
+    "message": null
+  },
+  "SelectAll": {
+    "entry": {
+      "name": "SelectAll",
+      "codepoint": "U+E8B3",
+      "meaning": "select all",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "4f92e94021fdb7108bf26fbc39bed281aff579a0122f16a05e169ca977914c51",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A clear tick within a dashed perimeter identifies the whole selection more directly than overlapping boxes.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "bfb614df6a8685ee4eb7f27a3bf01d32d5abb4d1b914de745d0ed8d4804775e2",
+    "message": null
+  },
+  "ClearSelection": {
+    "entry": {
+      "name": "ClearSelection",
+      "codepoint": "U+E8E6",
+      "meaning": "clear the selection",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "daa936c8c71e5239b608ef2bd6dfb1592ea7fbc4ff0f084c6e9e5be19227ebf5",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The X replaces the tick within the same dashed box and makes deselection explicit.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "16fa2da533de98778330b435869f5bae03f842c3520a070317161a3f8fd67356",
+    "message": null
+  },
+  "Lock": {
+    "entry": {
+      "name": "Lock",
+      "codepoint": "U+E72E",
+      "meaning": "locked",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "9141a2c83a9e0488b511325b89db01d73ffa506dbbe1825604ecdaf923c4d1b6",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The closed bow and centered keyhole remain crisp in the broad rectangular lock body.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "ebcf5326e953bdcce39ee7f82a40f45524e28dc488856f31d111ca406b8b16de",
+    "message": null
+  },
+  "Unlock": {
+    "entry": {
+      "name": "Unlock",
+      "codepoint": "U+E785",
+      "meaning": "unlocked",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "102787475e334868e30213c2a7670532f357129061d70bad937c96eadcaca4f6",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The break at the upper right survives at 16 px on both backgrounds with the same body as Lock.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e1b1f4f6d7cad9f0fee0ea4968d378d0b6d00a75092b6133f7b419eacde37e7e",
+    "message": null
+  },
+  "Shield": {
+    "entry": {
+      "name": "Shield",
+      "codepoint": "U+EA18",
+      "meaning": "a shield: security, protection",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "3332ae80146c96d9264018c51f4a80f15de50dbda5cf1ce3090f733eb7e5af37",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The symmetric roof and tapered lower point make a clear protective outline.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "c9d78dc155664baa85e241d38b86b0a6480f852df385daf9adb7debf97b6030f",
+    "message": null
+  },
+  "Permissions": {
+    "entry": {
+      "name": "Permissions",
+      "codepoint": "U+E8D7",
+      "meaning": "permissions (a key)",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "2ea13dfa86c5154b4a2f8f1f22b1e9d4ae5b5c13a514e75e37cf3bc61d39d918",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The ring and two teeth of the key distinguish access from the generic shield.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "0a862c1f3e76ea4d2fac3525a9362f18ee04743d4d574b24e7c32afc9a2770b7",
+    "message": null
+  },
+  "Help": {
+    "entry": {
+      "name": "Help",
+      "codepoint": "U+E897",
+      "meaning": "help (a question in a circle)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "b5c6aab3d5a86b671619563b07cd3bb60d46e862c9798b6746e05750ba2d78f9",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The question hook has a visible dot and a consistent open margin inside the ring.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "3c8a9387b6bc6f27252301978d9ce8b123c56f6de51d7cbe11825a2e454a318b",
+    "message": null
+  },
+  "Warning": {
+    "entry": {
+      "name": "Warning",
+      "codepoint": "U+E7BA",
+      "meaning": "warning. A status glyph: by Brand's rule its symbol may be 2 px",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "85ef856016d79406d6eaef19d0e843a3bd8f54adbfc8d14de2f8f3110a2a6242",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The strong central bar and dot fit cleanly in a sharper warning triangle.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "31b68f9d0d26ae7dfdc3d5f83f531f28d25bc846f846c7d02d21014d289c1eb8",
+    "message": null
+  },
+  "Error": {
+    "entry": {
+      "name": "Error",
+      "codepoint": "U+E783",
+      "meaning": "error",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "cd151af7469fb2357fc91e998e381a9eed5671c44f7336a71a0642b4df77a741",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A ringed cross distinguishes failure from the previous ambiguous alert mark.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "04e864856d8c19b98d8187a9a4aacbfe684246d708193ad763afe77d161f69f2",
+    "message": null
+  },
+  "Completed": {
+    "entry": {
+      "name": "Completed",
+      "codepoint": "U+E930",
+      "meaning": "completed, success",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "af3e2c85eb9d6dbc6044aa553200ed0743820b965da8fd727a1aacd772c8a6d7",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The tick clears its circular boundary and agrees with the shape of Accept.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "c36bf58273a1e5e5e6513f805f2c23ceaab35e995d24a0d2aca10d0634efa19b",
+    "message": null
+  },
+  "Important": {
+    "entry": {
+      "name": "Important",
+      "codepoint": "U+E8C9",
+      "meaning": "important (exclamation)",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "7f15e38fea47bd86f999ebe80a11471abecaa3770bb912874f0d0e4dd7579855",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A straight exclamation with a distinct dot is simpler to read than the hollow tapered mark.",
+    "reopened": "The dot almost vanishes beside the other punctuation at 16 px, so enlarge the dot and move it onto a stronger pixel center while preserving the gap.",
+    "runner": "refuse",
+    "verdict": "refuse",
+    "card_sha256": "20fbedaba4ee8a03b1c7e077a697e003636a3121ebc60046d705830ea5eab95e",
+    "message": "1797507001048072-676dc5"
+  },
+  "Clock": {
+    "entry": {
+      "name": "Clock",
+      "codepoint": "U+E917",
+      "meaning": "a clock, time",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "2dc160d135e3082c33687f8d1d84c3e68835e4919e5309aab599daa031223fe8",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The right-angle hands meet near the center with white space to the circular case.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "cacb3f907f8145a3b9b749eebfeac327d2a342135f879c7579fe10599c098d58",
+    "message": null
+  },
+  "History": {
+    "entry": {
+      "name": "History",
+      "codepoint": "U+E81C",
+      "meaning": "history (a clock turning back)",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "ab6697fae45eda24fd70a2668b850256dacee0d2fe3f0560bcb5ea3f6f875ffb",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The backward arrow is distinct from the interior clock hands at menu size.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "ce57d352a3371c8ee02e7896b511593be2862dd486a57029bc6296fe225bffcd",
+    "message": null
+  },
+  "System": {
+    "entry": {
+      "name": "System",
+      "codepoint": "U+E770",
+      "meaning": "the system: a monitor",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "1d559b4809fef643c2a257ac736355d78eb96e8166a19472122eceecfc9769eb",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The short stand changes the old plain rectangle into an obvious desktop screen.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "82f2ad3236b087ed9c4aec8d9d263fbda8433cf19a80e171fc638a90dc70599e",
+    "message": null
+  },
+  "TVMonitor": {
+    "entry": {
+      "name": "TVMonitor",
+      "codepoint": "U+E7F4",
+      "meaning": "a display, a TV",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "ee3591e82bd8cd2650a4dc7ce41dcebe61ebf8ebec04b769413a3f4324f2616f",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A wider foot and level bezel distinguish the display from a desktop monitor.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "ca0a3214867fc18bda774abe2d867102a49d173129c44bfa8ee23f67b1294c76",
+    "message": null
+  },
+  "Devices": {
+    "entry": {
+      "name": "Devices",
+      "codepoint": "U+E772",
+      "meaning": "devices: a screen and a phone",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "762262067a9c91f10094cd955df55e74257571bb40a447155b33bc724269e02e",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The small upright phone clears the corner of the larger screen and shows both device types.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "33fd3d6a6fa05f083e75b1a1b4bcabd503be881db3a52fbf97139826e852a248",
+    "message": null
+  },
+  "Personalize": {
+    "entry": {
+      "name": "Personalize",
+      "codepoint": "U+E771",
+      "meaning": "personalise (a paint palette)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "e496c0d54263c3c1af7203ea74f6c42f797e26c4c0bbbecc10bb9c0c18ec2ebf",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The paint wells and thumb cutout make a clear palette for theme changes.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "830ea15998b97e6e9a05c42d226acb5e156d312fbe072b65f6e926421e947014",
+    "message": null
+  },
+  "AllApps": {
+    "entry": {
+      "name": "AllApps",
+      "codepoint": "U+E71D",
+      "meaning": "all apps",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "7f9c8e6f88107383bbdea94c4a52d034f56e00e3506c9d799fef1db741162a79",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A balanced two-by-two grid reads as an app collection with clean gutters.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "a0d547e101e214ea6e1573c3f208d5e70a0cef98cf8363365a00ef4acf112821",
+    "message": null
+  },
+  "TimeLanguage": {
+    "entry": {
+      "name": "TimeLanguage",
+      "codepoint": "U+E775",
+      "meaning": "time and language: a globe with a clock",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "8a26ef8161f0331115feef6ff6eda8ffc7853300902c0fc17297972a2829d2c7",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The globe and inset clock remain distinguishable and communicate both region and time.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e020a8b73bf83666f47917ce85e956ff59bc74e68f903693b921fa65a61f7ba3",
+    "message": null
+  },
+  "Game": {
+    "entry": {
+      "name": "Game",
+      "codepoint": "U+E7FC",
+      "meaning": "games (a controller)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "53d3c3742a65f7f05667b4e574e8a357afd4a4c2a26100606c9ce37b6b63396c",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The angled grips and two contrasting controls read more like a controller than the old oval.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "0d3e4d5baa906a365829e9cb33261934c6def75b33f2151abdc8a709bc5036e4",
+    "message": null
+  },
+  "EaseOfAccess": {
+    "entry": {
+      "name": "EaseOfAccess",
+      "codepoint": "U+E776",
+      "meaning": "accessibility",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "b61f7c732d1e41c91c6682badece8c8084a9fa7d012f79819baae22115f24ff5",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The open arms and splayed legs keep the accessibility figure legible without a double outline.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "a8d432fe9e50f9ef8736f1d01b508cd75cce86f7dcc14c3598602e2a9bd0d952",
+    "message": null
+  },
+  "UpdateRestore": {
+    "entry": {
+      "name": "UpdateRestore",
+      "codepoint": "U+E777",
+      "meaning": "update and restore",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "6af3db018734bd3f431f8c5d1084c4e80ed7d78d0970cf3b0f3857108765ffa7",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The inner download arrow distinguishes updating from the previous sync-like loop.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "8b523c326b691fe25d554ba6bf3e922f3195373aa0cedf8f3b6bc3079f4c0674",
+    "message": null
+  },
+  "Bluetooth": {
+    "entry": {
+      "name": "Bluetooth",
+      "codepoint": "U+E702",
+      "meaning": "Bluetooth",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "1849cb4c612e23787bae73abc2c8f9b69a93f9284fa930b9fbd7862720496444",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The upright rune keeps both triangular openings and a clean central crossing.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e30783454aa7fd2795c1282985fac6cdcbe4865a43493d8a25bba2b70e1ef0cf",
+    "message": null
+  },
+  "Wifi": {
+    "entry": {
+      "name": "Wifi",
+      "codepoint": "U+E701",
+      "meaning": "Wi-Fi",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "6eda6feecd7747d66eecf4f65fa230fff601e9862a2be22b38dcb73c7b07f69e",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The signal dot and three spaced arcs stay distinct on light and dark.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "18d9f5a88d91780f55e6214a858520b712c44f5c1c2ab88e5769304f635cc200",
+    "message": null
+  },
+  "Battery10": {
+    "entry": {
+      "name": "Battery10",
+      "codepoint": "U+E83F",
+      "meaning": "battery, nearly full",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "271a460fa0034222542401925c2e5693a2f9bdd77c7603eaa2186fc0f0a03a1e",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A rectangular cell with a prominent fill and clear terminal conveys a full charge.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "ff789940efb1bd00719a94c719d40671c8e48e104df5dc5ceb74dea4dc6a8dc8",
+    "message": null
+  },
+  "BatteryCharging9": {
+    "entry": {
+      "name": "BatteryCharging9",
+      "codepoint": "U+E83E",
+      "meaning": "battery, charging",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "d3064d17971352e53657f4c747bab65f28ac2a7acb3225fbe00fec0783cc439e",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The zigzag is contained in the cell with enough space to recognize charging at small size.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "0883f10c103a6d82499a6183a55d9336c947d2f7fc110d75e355e7ab0f7ba991",
+    "message": null
+  },
+  "PowerButton": {
+    "entry": {
+      "name": "PowerButton",
+      "codepoint": "U+E7E8",
+      "meaning": "power",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "547cdc347e13c5aee2f2a434168df05cfbef1d0a49647f0efa653c35ab1c807f",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The vertical stroke breaks the ring cleanly and preserves the universal power shape.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "fa7bdedbd2223dcf7339ece1ddd24c0c3b871ffa64c4e0c189da5d0418ba4fe2",
+    "message": null
+  },
+  "Brightness": {
+    "entry": {
+      "name": "Brightness",
+      "codepoint": "U+E706",
+      "meaning": "brightness (a sun). Its rays meet on a single pixel column and row, so it follows the above-left centring rule",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "632e1983c245d56ab61faceeff1022d7a3d409740c67ced33fc8d440fea39cd6",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Long axial and diagonal rays leave space around a crisp central sun.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "321622e7cdfcd9a4219d502bdfc5ce07c43c1bc688f0a298e3e7d0c8d736bc80",
+    "message": null
+  },
+  "Volume": {
+    "entry": {
+      "name": "Volume",
+      "codepoint": "U+E767",
+      "meaning": "volume; left-aligned like the rest of the volume family",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": true
+    },
+    "sha256": "738c3f3ba4bfe7d6b70021c55da96e6685a92b94c94db144fe3eea42b9a3617e",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Two separated sound waves complement the shared speaker outline at full volume.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "7704cc09d0334acd1b98efcb6e74422fe49cb532020d0be208a8f4705d028790",
+    "message": null
+  },
+  "Volume0": {
+    "entry": {
+      "name": "Volume0",
+      "codepoint": "U+E992",
+      "meaning": "volume, off (a speaker with no waves); the speaker keeps its place in the volume family, so it is left-aligned by design",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": true
+    },
+    "sha256": "56ef4f1a335f29de8eed803e00472dd8f89b26b51671d70fb7275993e40bfea7",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The speaker stays in place without waves and correctly distinguishes zero from the old one-wave symbol.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "d76528366a61b89b9b21502b39d17466261d89b93658fdb62a5cf63be18640ae",
+    "message": null
+  },
+  "Volume1": {
+    "entry": {
+      "name": "Volume1",
+      "codepoint": "U+E993",
+      "meaning": "volume, medium (one wave); left-aligned like the rest of the volume family",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": true
+    },
+    "sha256": "5d871b9b6f080537d6d3f4b5ad6b64fea994c822abe1d3aa45d7d1df64b68f76",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A single short wave is easily counted and clears the fixed speaker edge.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "6b96492dd6bf7f8b7edf0834a176a19e6a1ea488676ba618486225c0bcb9c1ff",
+    "message": null
+  },
+  "Mute": {
+    "entry": {
+      "name": "Mute",
+      "codepoint": "U+E74F",
+      "meaning": "mute",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": true
+    },
+    "sha256": "f72f2129026bfae30c90c014b6b39f3e166f9dfc8e461ce5fa9bfb0e4e7db090",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The separate X uses the space occupied by the waves without touching the cone.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "5cfc0f46b641341017fa12f24fca0d75c58eb23d52d509d8fff154e15dd6af69",
+    "message": null
+  },
+  "Airplane": {
+    "entry": {
+      "name": "Airplane",
+      "codepoint": "U+E709",
+      "meaning": "airplane mode",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "18db6b6858ad9be739bc6e084a722d38df5576241493245a8cfec2f5961481c7",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The upright fuselage, swept wings and forked tail give a clearer airplane silhouette.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "4d133f2b95d4e7f8e36f3ad098a2fc21ae61137dc21116922bc99e0f50565db8",
+    "message": null
+  },
+  "QuietHours": {
+    "entry": {
+      "name": "QuietHours",
+      "codepoint": "U+E708",
+      "meaning": "quiet hours, night (a moon)",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "0ad6afd72bf6ee2603c05779accc4539a6f5b4554536061f7b84ff26a84fc4df",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The large open cut makes a balanced crescent with distinct horns at night-mode sizes.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "f32383f11c12f91c6a733552bf23c5535f1d57539ba773a02e36e46bb6a94ccf",
+    "message": null
+  },
+  "MapPin": {
+    "entry": {
+      "name": "MapPin",
+      "codepoint": "U+E707",
+      "meaning": "location (a map pin)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "7f80cd8dfc686aea42753c589152f4bff0e3009d02d6d247b3ee9b715f2d6e9e",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The small central hole and tapered base give the pin an unambiguous location point.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "c9909f5f062a4f9bd1795895e5c6e6d825cf65276f2b0129f71f400a8bf4ace1",
+    "message": null
+  },
+  "Microphone": {
+    "entry": {
+      "name": "Microphone",
+      "codepoint": "U+E720",
+      "meaning": "microphone",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "6e805847527468e1da93beb2f8e177d48eafc149bfab4015c34025156d69a31a",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A visible cradle and base give the capsule a stable microphone silhouette.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "d1ec28367382515012f17d07acff5359c025b5911c6079a3d399dc9fd75f097b",
+    "message": null
+  },
+  "Camera": {
+    "entry": {
+      "name": "Camera",
+      "codepoint": "U+E722",
+      "meaning": "camera",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "6ba0494b8b64615f9e8fca0039b5f4f5f03f8a64bebb318c589acaf0ca76122b",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The round lens is centered under the raised top and clear of the body edges.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "104e8fa59c16946f3ed61cb3664107ccd33693600633f3438b38a63a1a4adb90",
+    "message": null
+  },
+  "Speakers": {
+    "entry": {
+      "name": "Speakers",
+      "codepoint": "U+E7F5",
+      "meaning": "speakers",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "d68ed6470d353844f4dbc60ea25c96b78382d750f490c6520c3416ec1abbd006",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The woofer and tweeter distinguish a physical speaker from the former volume indicator.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "16b3200c06dde61bdacbaaa870403d4c920b64ad7190eb3021930b893442e6c2",
+    "message": null
+  },
+  "Headphone": {
+    "entry": {
+      "name": "Headphone",
+      "codepoint": "U+E7F6",
+      "meaning": "headphones",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "0162340c98cabd1e3007dd74ff0fddaffabb2108879d550ad735f4381caf2e1a",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The even arch and long separate ear pads make an immediately readable headset.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "8f0218272a09ab870b17e730b7901a326cddae096a80ecef93102e17a09fc688",
+    "message": null
+  },
+  "KeyboardClassic": {
+    "entry": {
+      "name": "KeyboardClassic",
+      "codepoint": "U+E765",
+      "meaning": "keyboard",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "4077ed0dcda287149f6f98ce9fefbaf9d10989fb6fbcfb3dba4f46e22d81ad05",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The spaced row of keys and broad space bar give the small keyboard a simpler interior.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "2533f6e9df0889ea773c03e7cffba695fbf50f2b6ea0b82ad8c184cf4fc86b8a",
+    "message": null
+  },
+  "Mouse": {
+    "entry": {
+      "name": "Mouse",
+      "codepoint": "U+E962",
+      "meaning": "a mouse",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "11567fd9ecb06655cad274a72aca25fad4bd2c56ee9c3cc7565a0f6d0aade57f",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The divided buttons and rounded body correctly depict the device rather than a pointer.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "4fc2e7b6d6d5e207fc5ad6bf88c6365148c7811a721ca8fa5bd2941e4ee839b1",
+    "message": null
+  },
+  "Project": {
+    "entry": {
+      "name": "Project",
+      "codepoint": "U+EBC6",
+      "meaning": "project to a screen (a projector)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "3eae4ed5560f6a856b16f001374044376dd01c6d4999c680249aca02a7beacdf",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The lens and feet distinguish a projector from the previous casting symbol.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "a6dd5b8375def55f95425b657d12ec574c8c91cf1328a9999d2a7f500504da91",
+    "message": null
+  },
+  "Ringer": {
+    "entry": {
+      "name": "Ringer",
+      "codepoint": "U+EA8F",
+      "meaning": "notifications (a bell)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "d4190e20d4b7e1fe9405f2bb4a37ba3c95112c9515915a83d9183a52d9bdcc1a",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The domed bell has a horizontal lip and the clapper stays visibly separate below it.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "ebc378e2d4172cb09dcf7429c85dbfa85f443fc3e5fb59ef686d2badf3d6e10c",
+    "message": null
+  },
+  "ActionCenter": {
+    "entry": {
+      "name": "ActionCenter",
+      "codepoint": "U+E91C",
+      "meaning": "the action centre (a message)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "613332f2f8212612e59f8d498b73451e4eea6bc7dcbc25056feadc6ec33585f7",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Two short message lines and a clear tail distinguish this panel from a notification bell.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "7ae3d99b2205ec39356ffd49734f61f33d36c2af2bebafa5fac1edb560d76874",
+    "message": null
+  },
+  "Feedback": {
+    "entry": {
+      "name": "Feedback",
+      "codepoint": "U+ED15",
+      "meaning": "give feedback (a smiling speech bubble)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "693624178b22ee825dba9fb0d0922ddd65c7ca192c4e18af26e444db45fce903",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A smiling speech bubble communicates feedback more clearly than the old tiny person and bubble.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "96e6cda2153d57b38a432aa7d96b36f683d959838b1c7cd9d846846dc5eadbec",
+    "message": null
+  },
+  "Lightbulb": {
+    "entry": {
+      "name": "Lightbulb",
+      "codepoint": "U+EA80",
+      "meaning": "an idea (a light bulb)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "887549686a4e4133a37723306ecc637af39c434becc4af6ec561e34f80ad6733",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A round bulb and two short base bars retain the recognizable idea silhouette.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "039a838d840f0131e9b9a08a92c6538539d3df8e1877f5bbbe421e9fe3badc97",
+    "message": null
+  },
+  "Color": {
+    "entry": {
+      "name": "Color",
+      "codepoint": "U+E790",
+      "meaning": "colour (a drop)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "447dee4e110c480beedb36410fb264f037e4285d653d2ae1b6fdd61af5ad7a92",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": false,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": false
+    },
+    "judgment": "refuse",
+    "reason": "The lone outline reads as water without context and loses the palette's color cue, so add a distinct pigment or swatch detail inside the drop.",
+    "reopened": null,
+    "runner": "refuse",
+    "verdict": "refuse",
+    "card_sha256": "6ce30e060c4c7d7c85752d2a0937ca985596dc33824177121e4baf620a8d82e1",
+    "message": "1797507001124667-3227e8"
+  },
+  "Font": {
+    "entry": {
+      "name": "Font",
+      "codepoint": "U+E8D2",
+      "meaning": "fonts (a letter A)",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "3b8b05a78158ddc08c48b50384410c807a0adf850af71f94b5c375023d31c217",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The single capital A has a clear counter and crossbar without the crowding of two letters.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "a6378b95b906c449fd35ef873c630fab39ce51285867f9f931b57998a023d703",
+    "message": null
+  },
+  "Emoji": {
+    "entry": {
+      "name": "Emoji",
+      "codepoint": "U+E899",
+      "meaning": "emoji (a smiling face)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "063dd89b3676802c9548553d1b9a42b0fd2aafd02296690cfd4f0e36ac5cde87",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Two visible eyes and a broad smile sit comfortably inside the round face.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "149d994529426bec88e4dc1e1b68b672c6fabf79ca6bbc20d754bf3992328796",
+    "message": null
+  },
+  "LocaleLanguage": {
+    "entry": {
+      "name": "LocaleLanguage",
+      "codepoint": "U+F2B7",
+      "meaning": "language (a letter A beside a script character)",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "719f0d41bd2d273f991b9e53d51fafa11498faf41ab9bbe1335b297da797eac2",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The two scripts occupy opposite corners with enough space to read them separately.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "24a9e4f5589f0371f836fe68b5207145e004c0f5f380c15e7c301daf0d5b45f8",
+    "message": null
+  },
+  "Globe": {
+    "entry": {
+      "name": "Globe",
+      "codepoint": "U+E774",
+      "meaning": "the internet, a globe",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "cc119eacf83b0b95dc215ca877b788c303ea110a1fff3dedd77f93fd3e617667",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "One equator and an open meridian preserve the globe at small sizes with less internal noise.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "5f0687a784e16f336b3928d2b302f0bc187fa25e18ce3e3af94a11e351458c6c",
+    "message": null
+  },
+  "DeveloperTools": {
+    "entry": {
+      "name": "DeveloperTools",
+      "codepoint": "U+EC7A",
+      "meaning": "developer tools (a terminal prompt)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "f3cc6f4a507759d91dd06e01f40435a0bf7fd2271f50e24ec83a548ef4a874a4",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The terminal chevron and underscore are clearer at menu size than the earlier wrench composite.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "cdbf1c0c89ce428e70eb39a61aa95a99fb59a310221bf696153a77b65096866d",
+    "message": null
+  },
+  "Shop": {
+    "entry": {
+      "name": "Shop",
+      "codepoint": "U+E719",
+      "meaning": "the store (a shopping bag)",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "76535959d5b993d6b4e50e64afbd9a128487f6378048268d444e9648ecebbaf0",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The handle and broad rectangular bag make a clear store symbol with a clean top edge.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "764a7a2b3330246235e2692dcbea717e51df2acf27a56543d2d56ab112711061",
+    "message": null
+  },
+  "SignOut": {
+    "entry": {
+      "name": "SignOut",
+      "codepoint": "U+F3B1",
+      "meaning": "sign out",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": true
+    },
+    "sha256": "399d0da09a4c3176322733633c40ee269d8c2dcb564922c2ea94746261749a4b",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The exiting arrow passes through the open side of the frame without a cramped door detail.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "7ef8c4f79f22cb8f31af9043f4d9a242c5452cfe096b991a7a2cd4025fa7a332",
+    "message": null
+  },
+  "Diagnostic": {
+    "entry": {
+      "name": "Diagnostic",
+      "codepoint": "U+E9D9",
+      "meaning": "diagnostics (a pulse)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "f722f1ad1775a83a3bd0892426c18da2f612009f08e0de46f1d92516893e3855",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The pulse is distinct inside its monitor and more directly suggests system diagnostics.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "b37eea4a9502d62cf1d7558c0432aac4f8b230c4d4305316a674a9a6d07007ec",
+    "message": null
+  },
+  "Calculator": {
+    "entry": {
+      "name": "Calculator",
+      "codepoint": "U+E8EF",
+      "meaning": "calculator",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "ab24a2beb372c33640779c052c48ef5f85b575e6afeede03fd4995e5f83afe3c",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A long display and six evenly spaced keys remain separable in the small calculator.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "ca220f6cf8a38fd5a585c617cc96eef8ffec0ee7aceac02edadf9d281a4a32d4",
+    "message": null
+  },
+  "Repair": {
+    "entry": {
+      "name": "Repair",
+      "codepoint": "U+E90F",
+      "meaning": "repair (a wrench)",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "20d06be767c47d7f0e8910b14aa7bae67fd64f463a3cd7d3b0deda49747d3e53",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The open wrench jaw and diagonal handle preserve the tool silhouette and sit comfortably inside the cell.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "9705728906b0e8414f94c2326a313792de1eaf362d81a9c9d47c718855638def",
+    "message": null
+  },
+  "Document": {
+    "entry": {
+      "name": "Document",
+      "codepoint": "U+E8A5",
+      "meaning": "a document",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "b0f389742fbd747af588766d64380dd5b1ac875688a9f17960806b1a614b24cb",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Two short lines distinguish a written document from a blank page under the folded corner.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "bfa64cb1ffb464d6f2ad9e1774a96360b780d224505176cfcbe3db37b09c0ba2",
+    "message": null
+  },
+  "Page": {
+    "entry": {
+      "name": "Page",
+      "codepoint": "U+E7C3",
+      "meaning": "a page",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "fb25963d0da6d547ddf1fafef25779bd1a68680fb15b141634502389d9bb3083",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A crisp folded corner gives the empty sheet an identifiable profile alongside Document.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "7b238ba3ce49f1031f4c32ab72f00c2da0c5d7f9557af5ad04a368efebdbffc9",
+    "message": null
+  },
+  "OpenFolderHorizontal": {
+    "entry": {
+      "name": "OpenFolderHorizontal",
+      "codepoint": "U+ED25",
+      "meaning": "an open folder",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "c124e16f50d42de37348560908692c52f5b7b23da08932487d61976f2af8cfb7",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The sloping front flap and offset tab give a clear open state with space behind the flap.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "bbe6ee31beccf13280bfc860c105e23e09b9bc02912873f22262d0867c4d3648",
+    "message": null
+  },
+  "NewFolder": {
+    "entry": {
+      "name": "NewFolder",
+      "codepoint": "U+E8F4",
+      "meaning": "a new folder",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "ab59b795060ebae32a8bf26d5adf0977d1c7ae772f822bf298a80985eec1ba48",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A separate lower-right plus reads clearly without covering the folder body.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "03713fd68090e60521bc2b2323bf018de05b503c23b92bc0a5bf4ee1de31a353",
+    "message": null
+  },
+  "MoveToFolder": {
+    "entry": {
+      "name": "MoveToFolder",
+      "codepoint": "U+E8DE",
+      "meaning": "move into a folder",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": true
+    },
+    "sha256": "64af2adfa05810dd0399158b6f1d5a132145e49410dc0287f173c9ef2b81362c",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The arrow enters through the left edge and makes the direction of movement explicit.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "966da412cfce4c9a382da1dbb2a35141457fc374941a031e1e1295e4c08b8fee",
+    "message": null
+  },
+  "ZipFolder": {
+    "entry": {
+      "name": "ZipFolder",
+      "codepoint": "U+F012",
+      "meaning": "a compressed (zip) file",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "5485a14d034335f048c79072853a36c6e19a29e57891e68b5893ef22636c8216",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Staggered zipper teeth and a distinct pull identify the compressed file at either contrast.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "bd6997e3bc61ff7d208ad1b90a59f2ef646717214172e328f1a8fb13bf66090e",
+    "message": null
+  },
+  "Video": {
+    "entry": {
+      "name": "Video",
+      "codepoint": "U+E714",
+      "meaning": "a video",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "c63a4ac4fe0a9097e4715add460ccca177523c4a98e4b6979a5b6aa1eee84b73",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A small lens wedge stays clear of the square camera body on both backgrounds.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "131070fad99de107625c612a7a3173c7dd92fd375d5e8ae2cd8e065d6ee248e4",
+    "message": null
+  },
+  "MusicNote": {
+    "entry": {
+      "name": "MusicNote",
+      "codepoint": "U+EC4F",
+      "meaning": "music (notes)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "b1905bb6cfebbd688eb3485ef6a3794c97bbfb97ac94d8543807d95dd65a74bf",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The rising beam and paired open notes make a more distinctive music mark.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "c8844adb4b8b87d04565b03de3d966b750114aa1eaff739729d2f35158db1e31",
+    "message": null
+  },
+  "Library": {
+    "entry": {
+      "name": "Library",
+      "codepoint": "U+E8F1",
+      "meaning": "a library (books)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "ebb4ca4487482d376d53d73bfe5f13ae666c82cb3b6a3db63a7bf0098e200893",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Three spines of varying height retain their top bands and suggest a row of books.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "045669e7e5fa6be86d99e67bff4d0a03cd756fa8584eb35b5a46125c63974ee4",
+    "message": null
+  },
+  "HardDrive": {
+    "entry": {
+      "name": "HardDrive",
+      "codepoint": "U+EDA2",
+      "meaning": "a drive",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "528469662c92e611823b74c4898d767b5a8dc9e5d3c866a2f05927a0e83b626e",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": false,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": false
+    },
+    "judgment": "refuse",
+    "reason": "The flat slot and dot read as a generic front panel, so restore a visible top plane to distinguish a drive from a port.",
+    "reopened": null,
+    "runner": "refuse",
+    "verdict": "refuse",
+    "card_sha256": "18475fae12ea9be0fab0e044d8ae8c87c8eb2ef598abd42beddc561ed589bd37",
+    "message": "1797507001196486-249cdb"
+  },
+  "USB": {
+    "entry": {
+      "name": "USB",
+      "codepoint": "U+E88E",
+      "meaning": "a USB device (a USB-A plug)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "dfe19a3da9e0bfc2d8ac1d59079aa7ec867e456296cb2ac88c97764b9fb2a123",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The short plug neck and paired contact holes make the USB device recognizable.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "b0f35952810ad6d0187572fccdc49461c8d0ff875e795416056ba7ecc602aeb3",
+    "message": null
+  },
+  "Network": {
+    "entry": {
+      "name": "Network",
+      "codepoint": "U+E968",
+      "meaning": "a network",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "e83a6552754cda65c0b9b063cb18fe76acf9b7602bde21c5fd8cf4f4e01e1d11",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Three linked nodes express a local network more precisely than the old globe.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e8e9ac0f677a902164b8d9fbec9c19524db6204e10ebc4aaed41e7f5d0241f9d",
+    "message": null
+  },
+  "Cloud": {
+    "entry": {
+      "name": "Cloud",
+      "codepoint": "U+E753",
+      "meaning": "the cloud",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "16dc31d1353ad084323d684f30cdd1e992a273562d6997d568bd2d308f6f128d",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The broad top lobe flows into two smaller lobes with a level bottom.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e41f2ac2be3967b4e2ff4d10119ef462a7edd72aff2ece71cb9dda3cf1f71ab0",
+    "message": null
+  },
+  "Mail": {
+    "entry": {
+      "name": "Mail",
+      "codepoint": "U+E715",
+      "meaning": "mail",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "40e239ecb9cb7825f525b0dfefcc9c6612b9f373bd7a5b4c4b1e9739e4f6d6a0",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The V of the envelope flap remains open and clearly separated from the lower edge.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "00c877fd4c5b049204f431cc550585949ba40b1ece2b9a424daed83cded03421",
+    "message": null
+  },
+  "CellPhone": {
+    "entry": {
+      "name": "CellPhone",
+      "codepoint": "U+E8EA",
+      "meaning": "a phone",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "0b388d57e966dbeda8495e64f9ea1c3b34fa85fe987c2e24652be6ae1f918595",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The inset bottom bar and tall screen are recognizable as a phone in both themes.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "fdb4c19eeaa0d6259b9f38b00689a5e23420d872ebcdeb8212f19794e130b5af",
+    "message": null
+  },
+  "List": {
+    "entry": {
+      "name": "List",
+      "codepoint": "U+EA37",
+      "meaning": "a list",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "b6357f14bf7603836f62086e523fc8003b123ad77883fc7c1ecefa1a59acab3e",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The three matching rows with short leaders distinguish a list from centered text.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "c9f9b0202761a2d3676bf32cb50c99c75be7ef8acd20df0467cfa622cf17fb9d",
+    "message": null
+  },
+  "BulletedList": {
+    "entry": {
+      "name": "BulletedList",
+      "codepoint": "U+E8FD",
+      "meaning": "a bulleted list",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": true
+    },
+    "sha256": "ee73daab713d3e58807bbae93a40106d18df18d6a86c9b3e5626766ddcec9227",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The round bullets and even rule lengths provide a clear text-formatting cue.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "c32769f29842c01fa059ee318015a18cb1553edef7838da90e2c0493d180dc9f",
+    "message": null
+  },
+  "ViewAll": {
+    "entry": {
+      "name": "ViewAll",
+      "codepoint": "U+E8A9",
+      "meaning": "view all",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "7f9c8e6f88107383bbdea94c4a52d034f56e00e3506c9d799fef1db741162a79",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Four even panes fit the available area and keep the complete overview readable.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "59e9d36767b2076133b3b6932a364876a9a15df870771de12675dfbb84468558",
+    "message": null
+  },
+  "GridView": {
+    "entry": {
+      "name": "GridView",
+      "codepoint": "U+F0E2",
+      "meaning": "grid view. Three equal squares with 1 px gaps cannot divide the 20 px box evenly, so at 20 px the grid sits 1 px above-left of centre",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "31aa2b62d68d3ba9ab8a2bfba7b87b6ddc0fa92a0b4b0c4f286e5f654e97220e",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The nine aligned squares retain their gutters and make a finer grid than ViewAll.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e738e53acf70b514bd5d34eac0035da7c16ee6044d961398fa7bcbd1cfbef858",
+    "message": null
+  },
+  "Tiles": {
+    "entry": {
+      "name": "Tiles",
+      "codepoint": "U+ECA5",
+      "meaning": "tiles view",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "1c0624014d7e8be7103f6b9e8d2168b6d9fd21317f893e7b36985507474cd162",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The wide bottom tile and unequal top pair distinguish this layout from the old four squares.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "f81df7aa12dc633fe86bbf621c725d7abc0f57b30842f8ddd41ff11f439c6336",
+    "message": null
+  },
+  "PreviewLink": {
+    "entry": {
+      "name": "PreviewLink",
+      "codepoint": "U+E8A1",
+      "meaning": "the preview pane",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": true
+    },
+    "sha256": "2a0f6b3bbd5370d231b589a5a61e0d8e7d2a281a8f3dd7988708bd54141836df",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A vertical divider and two text rules communicate a separate preview pane.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "8a4544571ee6ad2598d343194e0fe4481b186fd0f929799ea384a6bb05e4a53e",
+    "message": null
+  },
+  "OpenWith": {
+    "entry": {
+      "name": "OpenWith",
+      "codepoint": "U+E7AC",
+      "meaning": "open with another app",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": true
+    },
+    "sha256": "234b452caf7303a9aeffc5c8c32e63ba7b43b7bf30466b10c7a9e3ad9b9f5707",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The corner launch arrow next to three app tiles expresses a choice of applications.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "3c29264ca71c8d26a85fa1e682b7f924b952fc20191f842bb5fb0888d43be4b0",
+    "message": null
+  },
+  "Recent": {
+    "entry": {
+      "name": "Recent",
+      "codepoint": "U+E823",
+      "meaning": "recent (a clock)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "2dc160d135e3082c33687f8d1d84c3e68835e4919e5309aab599daa031223fe8",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The simple round clock keeps its short hand visible and suits a recency cue.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "de2033249753c3855bd6a73fa512e20b6cab2568c7533a6a845b3d731a2a0f13",
+    "message": null
+  },
+  "Home": {
+    "entry": {
+      "name": "Home",
+      "codepoint": "U+E80F",
+      "meaning": "home",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "2a2ea95567e786222a25499f3dc862132ce4d9aa8bf91b90634b1afd05637c21",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Projecting eaves and an open door make the small house immediately recognizable.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "bd16a0c27079c2a71c72fcb8a1b7973161aad20b2a8d9f49da3fd35228d8d5a2",
+    "message": null
+  },
+  "Play": {
+    "entry": {
+      "name": "Play",
+      "codepoint": "U+E768",
+      "meaning": "play",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "28dd04a59855b5caaff88e67508530c0999d272040fd791a715d377a6c5bbe19",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The open right triangle retains the profile of PlaySolid and balances the other transport buttons.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "2e0cd9073569369057e5fd9f3e6d82a56629e4bcd4e934397808acfacffcfeea",
+    "message": null
+  },
+  "Pause": {
+    "entry": {
+      "name": "Pause",
+      "codepoint": "U+E769",
+      "meaning": "pause",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "5388d44fb2c0986c76e523456aec1a4b592b235f013e9cbf0d8b190c958722be",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Two equally sized outlined bars show a clear center gap and pair well with the open play mark.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "87fbed5acf87b286f282f49b63c095a270c576cd2b9b5ff6e4e39ab8f3c1df99",
+    "message": null
+  },
+  "Stop": {
+    "entry": {
+      "name": "Stop",
+      "codepoint": "U+E71A",
+      "meaning": "stop",
+      "styles": [
+        "regular",
+        "filled"
+      ],
+      "mirror": false
+    },
+    "sha256": "c8e71de16b0e38c53d1f4a8d58b05ed70ab778ba72467e3b75637b62689cb820",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The full-size square is easy to pick out from the smaller window-control frame.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "c4835d66a6a34712039dfcd6e603f4bf52bc3dc3a2ce5c9170ad25932361693d",
+    "message": null
+  },
+  "RepeatAll": {
+    "entry": {
+      "name": "RepeatAll",
+      "codepoint": "U+E8EE",
+      "meaning": "repeat all",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "3986a72cbbad87df5dad1cc603e54f5ebc17917a1958739b474bb914ccc80247",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The two parallel return paths have clear opposed arrowheads and read as a repeat loop.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "77ef126a2408671a48db122c886f71f4a7cd072a5c0ca5abbf2bc676ed41c161",
+    "message": null
+  },
+  "Shuffle": {
+    "entry": {
+      "name": "Shuffle",
+      "codepoint": "U+E8B1",
+      "meaning": "shuffle",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "f94fcd1e5abb2182dd2db5c1b5578af84df4eb7f9135947421b942df7db0a7af",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The break behind the rising diagonal makes both crossing playback paths traceable.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "f75dbd67c9a622faa474ee3322ca165b783ab1158dcd0b4d42b9956991885ddf",
+    "message": null
+  },
+  "Bold": {
+    "entry": {
+      "name": "Bold",
+      "codepoint": "U+E8DD",
+      "meaning": "bold text. The Bold glyph is drawn with 2 px strokes by definition",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "a3550a2279c2f77e324be32483c5a6ce3a3e385d63778b8cdaa87ad31d1dbca9",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The heavier B keeps both bowls open and contrasts clearly with the lighter italic stroke.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e9475bf76a0669405cb21ce09068c77f20df37eb84c0c7c2039ac41e74b05d6a",
+    "message": null
+  },
+  "Italic": {
+    "entry": {
+      "name": "Italic",
+      "codepoint": "U+E8DB",
+      "meaning": "italic text",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "ead30caef4204981e183111541c5fa8b153f07d681dc1d78ffc90b15f30525b1",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The sloping I and parallel top and bottom bars give the expected formatting cue.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "5dea256a557bf2bdeaa8373143524f219fc057c9284e2f06457e2732f4c498b8",
+    "message": null
+  },
+  "Underline": {
+    "entry": {
+      "name": "Underline",
+      "codepoint": "U+E8DC",
+      "meaning": "underlined text",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "1a62256773048046557b5346920197f0544b2c44e91e35f31f099e00bcf7500c",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The rule clears the rounded base of the U and remains separate even at 16 px.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "acc0cc12145b2cdd1a20464f9e76f82db07209ce0434236e081be4d0bff17118",
+    "message": null
+  },
+  "AlignLeft": {
+    "entry": {
+      "name": "AlignLeft",
+      "codepoint": "U+E8E4",
+      "meaning": "align left",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "e7153827967158e1c8ae8d76f344dbc897ddd1a62ccdc1f30caf3b0218362736",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Four alternating lengths share a straight left edge and make the ragged side evident.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "32d077617453ef88084bc27066302e33d17f8a272bf8f6ac18b886fe117cdba7",
+    "message": null
+  },
+  "AlignCenter": {
+    "entry": {
+      "name": "AlignCenter",
+      "codepoint": "U+E8E3",
+      "meaning": "align centre",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "2eda17bfd6094480eef4e6ca4a216a5992480edad2adfdbdef720f552eea7cf6",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The alternating centered lines have equal side margins and even vertical rhythm.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "11f285709513f413ec15d287017efc40cc6aa0412223e7bca9832c526e2f98e4",
+    "message": null
+  },
+  "AlignRight": {
+    "entry": {
+      "name": "AlignRight",
+      "codepoint": "U+E8E2",
+      "meaning": "align right",
+      "styles": [
+        "regular"
+      ],
+      "mirror": true
+    },
+    "sha256": "3cb52227606c1fdb97297e3ab633a82e9c55723c3cbecfb62759d75cd2e5d376",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The short lines finish flush right and clearly mirror the left-aligned set.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "c3b2c3677cae7a0e2756b87492d5e831733d530a844ff9dd291926d8921a3596",
+    "message": null
+  },
+  "FontSize": {
+    "entry": {
+      "name": "FontSize",
+      "codepoint": "U+E8E9",
+      "meaning": "font size (a large and a small A)",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "e58a786cde0b5690cee748c1f56ad8b56de00373babc76c4c491a17a3029b1e5",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The differently sized capitals sit apart on one baseline and no longer touch at the feet.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e866526e293d4f6fa7e19a2cb05bb80ec4cf26241c9fa2b32ff60ed57d3247c8",
+    "message": null
+  },
+  "Highlight": {
+    "entry": {
+      "name": "Highlight",
+      "codepoint": "U+E7E6",
+      "meaning": "highlight (a marker)",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "0382b095e9fb0d8e5bb0c2890142340e22ed6048dcfa93024b9ccfc7bf465f9f",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "A chisel tip above a separate underline makes the marker action clearer than a pen alone.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "2a828d67b8911912e8b2009c9d51550a95d159790203177ff785ded36e6f7e5d",
+    "message": null
+  },
+  "CalculatorBackspace": {
+    "entry": {
+      "name": "CalculatorBackspace",
+      "codepoint": "U+E94F",
+      "meaning": "backspace, delete the last digit",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "9a8b7b62647c3f1ba2704e388bc4066acea072a34caa82796c18371ee539c192",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-17",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The rounded key has a distinct left point and a centered X with clear padding on both sides.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "c913e35a38196dfcad49022efc8bd6f7d23ab59b73a1e570dac9deafaf6852b0",
+    "message": null
+  }
+}
