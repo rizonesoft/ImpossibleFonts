@@ -150,13 +150,17 @@ def main(api=github):
     current()
     created = datetime.fromisoformat(api("actions/runs/"+run_id)["created_at"])
     deadline = time.monotonic() + 75*60
-    while True:
-        ready = checks(api, tag, sha, created)
-        remaining = deadline - time.monotonic()
-        require(remaining > 0, tag, "checks deadline exceeded, rerun after success")
-        if ready:
-            break
-        time.sleep(min(60, remaining))
+
+    def wait_for_checks():
+        while True:
+            ready = checks(api, tag, sha, created)
+            remaining = deadline - time.monotonic()
+            require(remaining > 0, tag, "checks deadline exceeded, rerun after success")
+            if ready:
+                return
+            time.sleep(min(60, remaining))
+
+    wait_for_checks()
     hashes = run(root, commit=sha)
     inventory = "\n".join(f"- {slug}.zip ({f['name']} {f['version']})" for slug, f in sorted(catalogue(root).items()))
     body = (f"Impossible Fonts {tag}\n\nCommit {sha}\n\nSystem tree {tree}\n\n"
@@ -174,7 +178,7 @@ def main(api=github):
         draft = api(path)
         require(draft["draft"], tag, "draft state changed")
         readback(api, draft, expected, hashes)
-        require(checks(api, tag, sha, created), tag, "checks changed before publication")
+        wait_for_checks()
         latest = find(api, tag, test)
         require(latest and latest["id"] == draft["id"] and latest["draft"] and identity(latest) == identity(draft),
                 tag, "draft changed before publication")

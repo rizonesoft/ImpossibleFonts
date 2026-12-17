@@ -137,7 +137,7 @@ class Publish(Tree):
 
     def test_successful_run_with_pending_job_details(self):
         job = self.jobs[4][0]  # Tag pre-commit job
-        job.update(status="in_progress", conclusion=None)
+        job.update(status="in_progress", conclusion="success")
 
         def refresh(_):
             self.assertFalse(self.changes)
@@ -145,6 +145,25 @@ class Publish(Tree):
 
         with mock.patch.object(publisher.time, "sleep", side_effect=refresh) as wait:
             self.execute()
+        wait.assert_called_once_with(60)
+        self.assertFalse(self.release["draft"])
+
+    def test_pending_before_promotion(self):
+        job = self.jobs[4][0]
+
+        def during_upload(path, *args, **kwargs):
+            result = self.api(path, *args, **kwargs)
+            if path.startswith("releases/11/assets?name="):
+                job.update(status="in_progress", conclusion=None)
+            return result
+
+        def settle(_):
+            self.assertTrue(self.release["draft"])
+            self.assertNotIn("PATCH", self.changes)
+            job.update(status="completed", conclusion="success")
+
+        with mock.patch.object(publisher.time, "sleep", side_effect=settle) as wait:
+            self.execute(during_upload)
         wait.assert_called_once_with(60)
         self.assertFalse(self.release["draft"])
 
