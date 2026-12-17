@@ -61,13 +61,19 @@ class Fallback(unittest.TestCase):
                         index = list(REGIONS.values()).index(region)
                         self.assertEqual(self.resolve(script, text, locale), ("Neodymium " + region, index))
                 else:
-                    expected = "Selenium UI" if script in ("Latn", "Grek") else (
-                        "Argon" if script in ("Cyrl", "Hebr") else "Vanadium")
+                    expected = "Selenium UI" if script in ("Latn", "Grek", "Cyrl") else (
+                        "Argon" if script == "Hebr" else "Vanadium")
                     self.assertEqual(self.resolve(script, text), (expected, 0))
         self.assertEqual(self.resolve("Zyyy", "😀"), ("Neon", 0))
         self.assertEqual(self.resolve("Zyyy", "∀"), ("Manganese Math", 0))
         self.assertEqual(self.resolve("Zyyy", chr(0xe700)), ("Iodine", 0))
         self.assertIsNone(self.resolve("Zzzz", chr(0x10ffff)))
+
+    def test_cyrillic_fallback(self):
+        for lang, word in zip(("ru", "uk", "be", "bg", "sr", "mk"),
+                              ("мир", "пʼять", "ўваход", "ѝ", "љубав", "ѓавол"), strict=True):
+            self.assertEqual(self.resolve("Cyrl", word, lang), ("Selenium UI", 0))
+        self.assertEqual(self.resolve("Cyrl", "ЖҚ"), ("Argon", 0))
 
     def test_polytonic_fallback(self):
         from unittest.mock import patch

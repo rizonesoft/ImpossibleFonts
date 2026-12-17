@@ -238,7 +238,7 @@
     {
       "slug": "selenium-ui",
       "width_claim": "partial",
-      "layout_sha256": "2ae7fd3b9de6c72d06fd6e8ad19e7d609f1dfb747bf7d7cc2747b07956147bed",
+      "layout_sha256": "93fe43ebceacfacbcf2ace9c286467576d986547602735983fa5ec57476231a4",
       "build": [["python3", "-I", "/recipe.py", "selenium-ui"]],
       "measured_from": {
         "SeleniumUI-Bold": {"file": "segoeuib.ttf"},
@@ -258,9 +258,9 @@
       "name": "Selenium UI",
       "role": "ui",
       "replaces": "Segoe UI",
-      "base": "Selawik and Noto Sans",
-      "widths": "467 to 471 shared characters match in width per style across 10 directly compared styles. All line fields match.",
-      "version": "1.102",
+      "base": "Selawik, Noto Sans and Source Sans 3",
+      "widths": "564 to 568 shared characters match in width per style across 10 directly compared styles. All line fields match.",
+      "version": "1.103",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"

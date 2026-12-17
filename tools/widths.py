@@ -144,6 +144,17 @@ def greek_count(face, reference):
     return total
 
 
+def cyrillic_count(face, reference):
+    # Modern Russian plus the distinct letters used by the other five languages.
+    upper = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯЂЃЄЅІЇЈЉЊЋЌЍЎЏҐ"
+    required = {str(ord(char)) for char in upper + upper.lower()}
+    if not required <= face["widths"].keys() & reference["widths"].keys():
+        raise Discrepancy("incomplete Cyrillic inventory")
+    if letter_counts(face, reference, "Cyrl") != (96, 96):
+        raise Discrepancy("incomplete Cyrillic match")
+    return len(required)
+
+
 def rows(family, faces, records):
     entries = []
     direct = []
@@ -212,6 +223,8 @@ def report(root, records, day):
                 if family["measured_from"][style] is not None:
                     total = greek_count(face, records[style])
                     entries.extend(["", f"{style} matches all {total} monotonic Greek letters."])
+                    count_cyrl = cyrillic_count(face, records[style])
+                    entries.extend(["", f"{style} matches all {count_cyrl} Cyrillic letters."])
         if slug == "cesium":
             # The guide makes a separate per-style assertion for this alphabet.
             for style in faces:

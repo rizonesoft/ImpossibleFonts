@@ -263,12 +263,12 @@ The same as section 2, for Russian, Ukrainian, Belarusian, Bulgarian, Serbian an
 1. Draw the shared letters. Done when: Russian is whole.
 2. Add the others. Done when: each alphabet is whole.
 
-- [ ] Add the Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian alphabets in all 10 static styles and both variable fonts. Done when: a test finds every letter of each alphabet in each. Cheaper substitute: Russian only.
-- [ ] Add the Bulgarian, Serbian and Macedonian local forms through the `locl` feature. Done when: a shaped sample in each language uses its own forms. Cheaper substitute: one form for all.
-- [ ] Match the widths Segoe UI has, with the private measurements. Done when: `tools/widths.py` counts the Cyrillic letters as equal. Cheaper substitute: the widths of the source.
-- [ ] Space and kern them and look at them at interface sizes with `tools/ramp.py`. Done when: the pictures are in the review. Cheaper substitute: default spacing.
-- [ ] Implement explicit tabular digits in `families/selenium-ui/source/prep.py` for Calculator. Done when: HarfBuzz with tnum yields ten equal U+0030 through U+0039 advances per style including Semibold and Light in desktop, web and named variable positions without manual placement. Default proportional metrics remain unchanged and the guide describes them correctly. Cheaper substitute: testing digit zero alone.
-- [ ] Publish Selenium UI 1.103 through `tools/pack.py`. Done when: an isolated rebuild matches, both specimens show Cyrillic, the family documentation reflects the figures and coverage and the site and generated pack checks pass. Cheaper substitute: updating the desktop faces only. Source: AGENTS.md and the family build guide.
+- [x] Add the Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian alphabets in all 10 static styles and both variable fonts. Done when: a test finds every letter of each alphabet in each. Cheaper substitute: Russian only.
+- [x] Add the Bulgarian, Serbian and Macedonian local forms through the `locl` feature. Done when: a shaped sample in each language uses its own forms. Cheaper substitute: one form for all.
+- [x] Match the widths Segoe UI has, with the private measurements. Done when: `tools/widths.py` counts the Cyrillic letters as equal. Cheaper substitute: the widths of the source.
+- [x] Space and kern them and look at them at interface sizes with `tools/ramp.py`. Done when: the pictures are in the review. Cheaper substitute: default spacing.
+- [x] Implement explicit tabular digits in `families/selenium-ui/source/prep.py` for Calculator. Done when: HarfBuzz with tnum yields ten equal U+0030 through U+0039 advances per style including Semibold and Light in desktop, web and named variable positions without manual placement. Default proportional metrics remain unchanged and the guide describes them correctly. Cheaper substitute: testing digit zero alone.
+- [x] Publish Selenium UI 1.103 through `tools/pack.py`. Done when: an isolated rebuild matches, both specimens show Cyrillic, the family documentation reflects the figures and coverage and the site and generated pack checks pass. Cheaper substitute: updating the desktop faces only. Source: AGENTS.md and the family build guide.
 - [ ] Commit: `selenium-ui: Cyrillic`
 
 **Test checkpoint:** Run `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_cyrillic.py` and the same environment with `python tools/pack.py check`. Both must exit 0. The new coverage and tnum tests must fail on 1.102. Check all ten measured styles with `tools/widths.py` and all named weights of the variables against the statics.

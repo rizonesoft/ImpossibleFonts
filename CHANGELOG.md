@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.013 (17 December 2026)
+
+- Selenium UI 1.103 adds Cyrillic for six languages and explicit tabular digits in all styles. The previous default advances and proportional figure widths remain unchanged at the named weights.
+
 ## 2.012 (17 December 2026)
 
 - Terminal now maps to Bismuth in the shared Windows rules. Both GDI and a classic console matched every bitmap cell at 96 DPI. The separate optional Bismuth override is retired.

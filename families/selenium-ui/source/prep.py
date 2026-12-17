@@ -1,6 +1,6 @@
 """Prepare Selenium UI master UFOs from the Selawik (SIL OFL 1.1) Glyphs-derived masters.
 
-usage: python3 prep.py SRC_MASTER_DIR OUT_DIR NOTO_SANS [--italic]
+usage: python3 prep.py SRC_MASTER_DIR OUT_DIR NOTO_SANS SOURCE_SANS [--italic]
 Family name lives in FAMILY below so it is easy to change.
 """
 import sys, os, math, copy, unicodedata, shutil
@@ -16,15 +16,16 @@ from fontTools.misc.transform import Transform
 FAMILY = "Selenium UI"
 VF_FAMILY = "Selenium UI Variable"
 PS = "SeleniumUI"
-VERSION = (1, 102)        # 1.100: widths matched to Segoe UI
+VERSION = (1, 103)        # 1.100: widths matched to Segoe UI
 SLANT = 10.0            # degrees, obliques
 MASTERS = [("Light", 300), ("Regular", 400), ("Bold", 700)]
 COPYRIGHT = ("Copyright 2015 Microsoft Corporation (www.microsoft.com), with Reserved Font Name Selawik. "
              "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic). "
+             "Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name Source. "
              "Modifications (c) 2026 Rizonetech / Impossible OS.")
 LICENSE = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
            "This license is available with a FAQ at: https://openfontlicense.org")
-DESCRIPTION = ("Selenium UI is an interface family for Impossible OS with Latin and monotonic Greek, "
+DESCRIPTION = ("Selenium UI is an interface family for Impossible OS with Latin, monotonic Greek and Cyrillic, "
                "collision-checked kerning, italics with a cursive a, a variable weight axis, extra figures and UI symbols.")
 
 src, out = sys.argv[1], sys.argv[2]
@@ -648,6 +649,47 @@ with TTFont(sys.argv[3]) as donor:
             original.draw(GreekPen(source, glyph, scale))
 
 
+# Source Sans 3 supplies separate upright and drawn italic outlines.
+upper = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯЂЃЄЅІЇЈЉЊЋЌЍЎЏҐ"
+cyrillic = upper + upper.lower()
+bulgarian = "ДЛФвджзклфю" if ITALIC else "ДЛФвгджзийклптфцшщюѝ"
+serbian = "бгдпт" if ITALIC else "б"
+locales = {"BGR": bulgarian, "SRB": serbian, "MKD": serbian + ("ѓ" if ITALIC else "")}
+
+
+def cyrl_name(char, tag=""):
+    return f"uni{ord(char):04X}" + (".locl" + ("BGR" if tag == "BGR" else "SRB") if tag else "")
+
+
+regional = {}
+for language, chars in locales.items():
+    for char in chars:
+        variant = ("b" if char in "жк" else "a") if language == "BGR" else ("c" if char in "дѓ" else "a")
+        regional[cyrl_name(char, language)] = char, cyrl_name(char) + "." + variant
+
+CYR = [cyrl_name(c) for c in cyrillic] + list(regional)
+with TTFont(sys.argv[4]) as donor:
+    mapping = donor.getBestCmap()
+    for master, weight in MASTERS:
+        font = F[master]
+        source = donor.getGlyphSet(location={"wght": weight})
+        scales = {}
+        for key in ("x", "H"):
+            pen = BoundsPen(source)
+            source[mapping[ord(key)]].draw(pen)
+            scales[key] = bounds(font, key)[3] / pen.bounds[3]
+        for name in CYR + ["uni02BC"]:
+            if name in regional:
+                char, drawing = regional[name]
+            else:
+                char = chr(int(name[3:], 16))
+                drawing = mapping[ord(char)]
+            scale = scales["x" if char.islower() else "H"]
+            original = source[drawing]
+            glyph = add_glyph(font, name, original.width * scale, None if name in regional else ord(char))
+            original.draw(GreekPen(source, glyph, scale))
+
+
 # ---------------------------------------------------------------- check compatibility of new glyphs
 ref = F["Regular"]
 bad = []
@@ -672,12 +714,22 @@ blocks = {}
 for tag in ("ccmp", "locl"):
     mm = re.search(r"feature %s \{(.*?)\} %s;" % (tag, tag), fea_old, re.S)
     blocks[tag] = mm.group(0)
+keep += "languagesystem cyrl dflt;\n"
+regional_rules = ["feature locl {", "  script cyrl;"]
+for tag, chars in locales.items():
+    keep += f"languagesystem cyrl {tag};\n"
+    regional_rules.append(f"  language {tag} exclude_dflt;")
+    for char in chars:
+        regional_rules.append(f"  sub {cyrl_name(char)} by {cyrl_name(char, tag)};")
+regional_rules.append("} locl;")
+blocks["locl"] += "\n" + "\n".join(regional_rules)
 fig = " ".join(DIG)
 supn = " ".join(["zerosuperior", "onesuperior", "twosuperior", "threesuperior", "foursuperior", "fivesuperior",
                  "sixsuperior", "sevensuperior", "eightsuperior", "ninesuperior"])
 fea = keep + "\n" + blocks["ccmp"] + "\n\n" + blocks["locl"] + f"""
 
 @fig = [{fig}];
+@fig_tnum = [{' '.join(d + '.tnum' for d in DIG)}];
 @fig_pnum = [{' '.join(d + '.pnum' for d in DIG)}];
 @fig_sups = [{supn}];
 @fig_sinf = [{' '.join(d + 'inferior' for d in DIG)}];
@@ -687,7 +739,7 @@ fea = keep + "\n" + blocks["ccmp"] + "\n\n" + blocks["locl"] + f"""
 @case_on = [{' '.join(CASE)}];
 
 feature pnum {{ sub @fig by @fig_pnum; }} pnum;
-feature tnum {{ sub @fig_pnum by @fig; }} tnum;
+feature tnum {{ sub @fig by @fig_tnum; sub @fig_pnum by @fig_tnum; }} tnum;
 feature sups {{ sub @fig by @fig_sups; }} sups;
 feature subs {{ sub @fig by @fig_sinf; }} subs;
 feature sinf {{ sub @fig by @fig_sinf; }} sinf;
@@ -723,7 +775,7 @@ if ITALIC:
         UPRIGHT = {"arrowright", "arrowleft", "arrowup", "arrowdown", "arrowboth", "arrowupdn", "checkmark",
                    "ballotx", "triagup", "triagrt", "triagdn", "triaglf", "blackcircle", "whitecircle", ".notdef"}
         for g in f:
-            if g.name in UPRIGHT: continue      # 1.000: icons stay upright (a slanted circle reads as an oval)
+            if g.name in UPRIGHT or g.name in CYR or g.name == "uni02BC": continue      # 1.000: icons stay upright (a slanted circle reads as an oval)
             for ct in g.contours:
                 for p in ct.points:
                     p.x = round(p.x + (p.y - c) * TAN)
@@ -748,6 +800,19 @@ if bad:
     raise ValueError("width mismatch after fitting")
 
 # ---------------------------------------------------------------- kerning
+# The default digit advances are part of the measured layout. Give explicit
+# tabular figures their own components after fitting the default outlines.
+for master, _ in MASTERS:
+    font = F[master]
+    cell = max(font[d].width for d in DIG)
+    for digit in DIG:
+        # Centre the fitted ink, including the overhang of the drawn italic.
+        ink = bounds(font, digit)
+        for suffix, width in ((".tnum", cell), (".pnum", font[digit + ".pnum"].width)):
+            glyph = add_glyph(font, digit + suffix, width)
+            dx = round((width - ink.xMin - ink.xMax) / 2)
+            glyph.getPen().addComponent(digit, (1, 0, 0, 1, dx, 0))
+
 UC = [chr(c) for c in range(65, 91)]
 LC = [chr(c) for c in range(97, 123)]
 PUNCT = ["period", "comma", "colon", "semicolon", "hyphen", "endash", "emdash", "quotesingle", "quotedbl",
@@ -756,8 +821,8 @@ PUNCT = ["period", "comma", "colon", "semicolon", "hyphen", "endash", "emdash", 
          "backslash", "question", "exclam", "guillemetleft", "guillemetright", "guilsinglleft", "guilsinglright",
          "asterisk", "ampersand", "AE", "OE", "ae", "oe", "germandbls", "Thorn", "thorn", "Eth", "eth"]
 GREEK = [f"uni{ord(c):04X}" for c in alphabet]
-KSET = [n for n in UC + LC + PUNCT + GREEK if n in ref]
-LETTERS = set(UC + LC + GREEK + ["AE", "OE", "ae", "oe", "germandbls", "Thorn", "thorn", "Eth", "eth"])
+KSET = [n for n in UC + LC + PUNCT + GREEK + CYR if n in ref]
+LETTERS = set(UC + LC + GREEK + CYR + ["AE", "OE", "ae", "oe", "germandbls", "Thorn", "thorn", "Eth", "eth"])
 cmap = {u: g.name for g in ref for u in g.unicodes}
 
 def base_of(name):

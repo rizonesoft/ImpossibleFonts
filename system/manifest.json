@@ -1163,7 +1163,7 @@
    "name": "Selenium UI",
    "role": "ui",
    "replaces": "Segoe UI",
-   "version": "1.102",
+   "version": "1.103",
    "licence": "OFL-1.1",
    "protected": true
   },
@@ -21535,8 +21535,8 @@
   {
    "file": "SeleniumUI-Bold.ttf",
    "slug": "selenium-ui",
-   "bytes": 114356,
-   "sha256": "abaab3bd7d15bfbef4b9c9c67363108db201de751850216cda1e58208afb19f7",
+   "bytes": 209220,
+   "sha256": "dd108349fffef840a18cd7cc7ada705dcb0d1014ac578bf4baa09bcf6aeeee8c",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21556,11 +21556,13 @@
      "code_page_bits": [
       0,
       1,
+      2,
       3,
       4,
       7
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -21586,7 +21588,7 @@
        "assigned": 65
       }
      ],
-     "characters": 481,
+     "characters": 578,
      "embedding": 0,
      "index": 0
     }
@@ -21596,8 +21598,8 @@
   {
    "file": "SeleniumUI-BoldItalic.ttf",
    "slug": "selenium-ui",
-   "bytes": 126704,
-   "sha256": "0bb0a1e0a4a87fb0f8d93c77a8b57456e7f466a4acc625350b11a1847cc3acd1",
+   "bytes": 220976,
+   "sha256": "2403ec28923a8afd26ba451ec5ac83a4d275dde03031b6bfe7a54a575dd0e1c6",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21617,11 +21619,13 @@
      "code_page_bits": [
       0,
       1,
+      2,
       3,
       4,
       7
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -21647,7 +21651,7 @@
        "assigned": 65
       }
      ],
-     "characters": 481,
+     "characters": 578,
      "embedding": 0,
      "index": 0
     }
@@ -21657,8 +21661,8 @@
   {
    "file": "SeleniumUI-Italic.ttf",
    "slug": "selenium-ui",
-   "bytes": 123696,
-   "sha256": "df71922f7d074a762cad56440a9171a56ae805daf4eaf7b0e79fb7c704cafd8c",
+   "bytes": 220148,
+   "sha256": "6bbb071d4fb88bfb62a9a8cfa016fea6d09949d5dc34cdcbbc2b7b87a7815058",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21678,11 +21682,13 @@
      "code_page_bits": [
       0,
       1,
+      2,
       3,
       4,
       7
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -21708,7 +21714,7 @@
        "assigned": 65
       }
      ],
-     "characters": 481,
+     "characters": 578,
      "embedding": 0,
      "index": 0
     }
@@ -21718,8 +21724,8 @@
   {
    "file": "SeleniumUI-Light.ttf",
    "slug": "selenium-ui",
-   "bytes": 111164,
-   "sha256": "923bcbb07cb059876d767655bb46f8ab7811cbb2184fcde904898c4137b1cbb4",
+   "bytes": 205104,
+   "sha256": "c1d5a516030c8af06b43b4eb4f0e9ea7ac4bcf690f9a1c4ef44505e25fece088",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21739,11 +21745,13 @@
      "code_page_bits": [
       0,
       1,
+      2,
       3,
       4,
       7
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -21769,7 +21777,7 @@
        "assigned": 65
       }
      ],
-     "characters": 481,
+     "characters": 578,
      "embedding": 0,
      "index": 0
     }
@@ -21779,8 +21787,8 @@
   {
    "file": "SeleniumUI-LightItalic.ttf",
    "slug": "selenium-ui",
-   "bytes": 122140,
-   "sha256": "611229fc8597a7399d007a17222c52f4923e76f1ca3a2dd9c93309adcd962723",
+   "bytes": 215036,
+   "sha256": "ba7a36f9ccf0d9487042f2d8a24c7df8104f522e988436d1d9e1b5f34dfece80",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21800,11 +21808,13 @@
      "code_page_bits": [
       0,
       1,
+      2,
       3,
       4,
       7
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -21830,7 +21840,7 @@
        "assigned": 65
       }
      ],
-     "characters": 481,
+     "characters": 578,
      "embedding": 0,
      "index": 0
     }
@@ -21840,8 +21850,8 @@
   {
    "file": "SeleniumUI-Regular.ttf",
    "slug": "selenium-ui",
-   "bytes": 113112,
-   "sha256": "9bdfb88113b9d14b692d817ac4e5db22429e988385dcf92b456da6752d54d6d6",
+   "bytes": 207840,
+   "sha256": "439c1ae2261c1b03093b7e63bd686dc24e1be5735b072864dd72b2a438894728",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21861,11 +21871,13 @@
      "code_page_bits": [
       0,
       1,
+      2,
       3,
       4,
       7
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -21891,7 +21903,7 @@
        "assigned": 65
       }
      ],
-     "characters": 481,
+     "characters": 578,
      "embedding": 0,
      "index": 0
     }
@@ -21901,8 +21913,8 @@
   {
    "file": "SeleniumUI-Semibold.ttf",
    "slug": "selenium-ui",
-   "bytes": 113196,
-   "sha256": "8b64fab137418f025a27a449453364f70625942ca39e1adc55ff84eda36e0076",
+   "bytes": 208276,
+   "sha256": "9243a69b40d241f8ef51a2b14ea3e0ea9745c665f20cfed93639c642c7bedafc",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21922,11 +21934,13 @@
      "code_page_bits": [
       0,
       1,
+      2,
       3,
       4,
       7
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -21952,7 +21966,7 @@
        "assigned": 65
       }
      ],
-     "characters": 481,
+     "characters": 578,
      "embedding": 0,
      "index": 0
     }
@@ -21962,8 +21976,8 @@
   {
    "file": "SeleniumUI-SemiboldItalic.ttf",
    "slug": "selenium-ui",
-   "bytes": 122964,
-   "sha256": "dbe07d52190e48f40fcb9bc89a489764afc39e597fa94dd23039131d48838fb5",
+   "bytes": 216692,
+   "sha256": "c4d673ffec2eec7f49fa762a9c876dda915e857ea39d4e994fafc233fea3ed43",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21983,11 +21997,13 @@
      "code_page_bits": [
       0,
       1,
+      2,
       3,
       4,
       7
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -22013,7 +22029,7 @@
        "assigned": 65
       }
      ],
-     "characters": 481,
+     "characters": 578,
      "embedding": 0,
      "index": 0
     }
@@ -22023,8 +22039,8 @@
   {
    "file": "SeleniumUI-Semilight.ttf",
    "slug": "selenium-ui",
-   "bytes": 112924,
-   "sha256": "37c807210d8f757eeacf2a2a409a366b77af95e6e8a15db4e5929a61216b424b",
+   "bytes": 208172,
+   "sha256": "66e7ca5e6e111e97317fa0c42d6c24b6a36b53ab217f5a7e29ca7ba92834b741",
    "faces": [
     {
      "family": "Selenium UI",
@@ -22044,11 +22060,13 @@
      "code_page_bits": [
       0,
       1,
+      2,
       3,
       4,
       7
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -22074,7 +22092,7 @@
        "assigned": 65
       }
      ],
-     "characters": 481,
+     "characters": 578,
      "embedding": 0,
      "index": 0
     }
@@ -22084,8 +22102,8 @@
   {
    "file": "SeleniumUI-SemilightItalic.ttf",
    "slug": "selenium-ui",
-   "bytes": 123384,
-   "sha256": "2d8315145a8108066fa9ecda3bfdea2a906028502c4d0865f2d2e742957b9201",
+   "bytes": 216380,
+   "sha256": "91906c4f955a7359256a30e81bbfeddc5afb09b8900ea2947186b608ca7ab75b",
    "faces": [
     {
      "family": "Selenium UI",
@@ -22105,11 +22123,13 @@
      "code_page_bits": [
       0,
       1,
+      2,
       3,
       4,
       7
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -22135,7 +22155,7 @@
        "assigned": 65
       }
      ],
-     "characters": 481,
+     "characters": 578,
      "embedding": 0,
      "index": 0
     }

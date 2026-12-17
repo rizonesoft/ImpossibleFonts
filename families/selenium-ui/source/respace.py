@@ -125,7 +125,7 @@ class Fitter:
             base = g.name.split(".")[0]
             sfx = g.name[len(base):]
             # heavy alternates (swapped in from weight 500) always take the base's width; case forms do when they had it
-            if base in target and (".BRACKET" in sfx or (sfx.startswith(".case") and old_w[g.name] == old_w[base])):
+            if base in target and (".BRACKET" in sfx or sfx.startswith(".locl") or (sfx.startswith(".case") and old_w[g.name] == old_w[base])):
                 target[g.name] = target[base]
         self.target = target
         self.shift = {}      # name -> horizontal shift of the glyph's centre (what composites compensate)

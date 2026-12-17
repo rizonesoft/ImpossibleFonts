@@ -952,7 +952,7 @@ shutil.copyfile = fail
 
     def test_greek_donor(self):
         _, bases = rb.catalogue(ROOT)
-        donor, = [item for item in bases["selenium-ui"] if item["name"].endswith(".ttf")]
+        donor, = [item for item in bases["selenium-ui"] if item["name"].startswith("NotoSans")]
         self.assertIn(donor, bases["tungsten-dings"])
         sample = b"public donor fixture"
         item = dict(donor, sha256=hashlib.sha256(sample).hexdigest())
@@ -995,7 +995,7 @@ shutil.copyfile = fail
         expected = {
             "rhodium-web": symbols,
             "tungsten-dings": symbols | {"NotoSans[wdth,wght].ttf"},
-            "selenium-ui": {"selawik.glyphs", "NotoSans[wdth,wght].ttf"},
+            "selenium-ui": {"selawik.glyphs", "NotoSans[wdth,wght].ttf", "SourceSans3[wght].ttf", "SourceSans3-Italic[wght].ttf"},
             "thallium": {"DejaVuSans.ttf"} | {"DejaVuSansCondensed" + s + ".ttf" for s in ("", "-Bold", "-Oblique", "-BoldOblique")},
             "neon": {"NotoEmoji[wght].ttf", "NotoColorEmoji.ttf", "Noto-COLRv1.ttf"},
             "neodymium": {

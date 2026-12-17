@@ -40,7 +40,7 @@ class Pack(unittest.TestCase):
 
         self.policy = self.root / "pack/fallback.json"
         self.routes = [{"script": code, "locale": None, "families": ["Selenium UI", "Neon", "Sulfur Symbol", "Molybdenum"]}
-                       for code in ("Latn", "Grek", "default")]
+                       for code in ("Latn", "Grek", "Cyrl", "default")]
         self.policy.write_text(json.dumps(self.routes))
 
     def test_policy_refusals(self):

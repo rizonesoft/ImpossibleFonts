@@ -115,7 +115,7 @@ for p in sorted(glob.glob(f"{work}/build/fm/var/*.ttf")):
     set_name(f, 2, "Italic" if italic else "Regular")
     set_name(f, 4, f"{VF_FAMILY}{' Italic' if italic else ''}")
     set_name(f, 6, f"{PS}Variable-{'Italic' if italic else 'Regular'}")
-    set_name(f, 3, f"1.102;RZNT;{PS}Variable-{'Italic' if italic else 'Regular'}")
+    set_name(f, 3, f"1.103;RZNT;{PS}Variable-{'Italic' if italic else 'Regular'}")
     f["name"].removeNames(nameID=16); f["name"].removeNames(nameID=17)
     f["name"].removeNames(nameID=25)
     set_name(f, 25, f"{PS}Variable{'Italic' if italic else ''}")

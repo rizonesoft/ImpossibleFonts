@@ -239,9 +239,7 @@ def check_ink(line, baseline, top, bottom):
         raise ValueError("clipped Greek ink")
 
 
-def greek(system):
-    """Render every static master and the eight OS roles without a fallback face."""
-    runtime()
+def selenium_faces(system):
     manifest = json.loads(font_bytes(system / "manifest.json"))
     hashes = {}
     for entry in manifest["fonts"]:
@@ -250,16 +248,24 @@ def greek(system):
             if name in hashes or not entry["sha256"]:
                 raise ValueError(f"{name}: invalid reference")
             hashes[name] = entry["sha256"]
-    canvas = Image.new("L", (900, 10 * 151), 255)
-    draw = ImageDraw.Draw(canvas)
-    annotation = ImageFont.load_default(size=15)
     faces = {}
-    for i, style in enumerate(("Light", "Semilight", "Regular", "Semibold", "Bold",
-                               "LightItalic", "SemilightItalic", "Italic", "SemiboldItalic", "BoldItalic")):
+    for style in ("Light", "Semilight", "Regular", "Semibold", "Bold",
+                               "LightItalic", "SemilightItalic", "Italic", "SemiboldItalic", "BoldItalic"):
         filename = f"SeleniumUI-{style}.ttf"
         if filename not in hashes:
             raise ValueError(f"{filename}: missing reference")
-        face = faces[style] = Face(font_bytes(system / filename, hashes[filename]))
+        faces[style] = Face(font_bytes(system / filename, hashes[filename]))
+    return faces
+
+
+def greek(system):
+    """Render every static master and the eight OS roles without a fallback face."""
+    runtime()
+    canvas = Image.new("L", (900, 10 * 151), 255)
+    draw = ImageDraw.Draw(canvas)
+    annotation = ImageFont.load_default(size=15)
+    faces = selenium_faces(system)
+    for i, (style, face) in enumerate(faces.items()):
         y = i * 151
         draw.rectangle((0, y, 899, y + 22), 231)
         draw.text((16, y + 2), style, 25, font=annotation)
@@ -304,14 +310,65 @@ def greek(system):
     return files
 
 
+def cyrillic(system):
+    """Render every regional form and both slopes at the English OS baselines."""
+    runtime()
+    samples = {
+        "ru": "Открыть", "uk": "пʼять Її Ґґ", "be": "ўваход",
+        "bg": "ДЛФ вгджзийклптфцшщюѝ", "sr": "бгдпт ЉЊЋЂ", "mk": "бгдптѓ ЌЅЏ",
+    }
+    faces = selenium_faces(system)
+    rows = [("role", "style", "language", "label", "size", "line", "baseline", "top", "bottom", "shape")]
+    sheets = {}
+    annotation = ImageFont.load_default(size=14)
+    for name, lines in (("roles", list(ROLES.items())), ("languages", [
+            (style, (27, 40, style)) for style in ("Light", "Semilight", "Regular", "Semibold", "Bold")])):
+        positions = []
+        y = 0
+        for role, (size, line, style) in lines:
+            face = faces[style]
+            latin = [face.draw(s, size)[0] for s in LABELS]
+            top, bottom = min(r[2] for r in latin), max(r[4] for r in latin)
+            center, _, _ = placement(face.face, size, line, top, bottom)
+            baseline = fit_baseline(center, line, top, bottom)
+            for actual in (style, "Italic" if style == "Regular" else style + "Italic"):
+                x = 163
+                for lang, text in samples.items():
+                    result, mask = faces[actual].draw(text, size, "Cyrl", lang)
+                    advance, left, top, right, bottom, signature = result
+                    if top + baseline < 0 or bottom + baseline > line:
+                        raise ValueError(f"clipped {role} {actual} {lang}: {top}, {bottom} at {baseline}")
+                    if name == "roles":
+                        rows.append((role, actual, lang, text, size, line, baseline, top, bottom, signature))
+                    positions.append((f"{role} {size}" + (" i" if actual != style else ""),
+                                      x + left, y, line, top + baseline, mask))
+                    x += max(right, round(advance / 64)) + 18
+                y += line + 5
+        image = Image.new("L", (max(x + mask.width for _, x, *_, mask in positions) + 16, y), 255)
+        draw = ImageDraw.Draw(image)
+        for label, x, y, line, offset, mask in positions:
+            if x < 180:
+                draw.rectangle((0, y, image.width - 1, y + line - 1), 241)
+                draw.text((6, y + line // 2), label, 40, font=annotation, anchor="lm")
+            image.paste(0, (x, y + offset), mask)
+        stream = io.BytesIO()
+        image.save(stream, "PNG")
+        sheets[name + ".png"] = stream.getvalue()
+    return dict(sheets, **{"cyrillic.csv": table(rows)})
+
+
 def main(args=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="new directory directly under the checkout’s build directory")
     parser.add_argument("--references", type=Path, default=ROOT / "tests/fixtures/selawik")
-    parser.add_argument("--greek", action="store_true")
+    script = parser.add_mutually_exclusive_group()
+    script.add_argument("--greek", action="store_true")
+    script.add_argument("--cyrillic", action="store_true")
     options = parser.parse_args(args)
     try:
-        publish(options.output, greek(ROOT / "system") if options.greek else render(ROOT / "system", options.references))
+        system = ROOT / "system"
+        files = cyrillic(system) if options.cyrillic else greek(system) if options.greek else render(system, options.references)
+        publish(options.output, files)
     except KeyboardInterrupt:
         print(f"ramp: interrupted writing {options.output}", file=sys.stderr)
         return 130

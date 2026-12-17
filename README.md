@@ -31,7 +31,7 @@ The 35 system font families of [Impossible OS](https://github.com/rizonesoft/imp
 
 | Family | Stands in for | Built from | Licence |
 | --- | --- | --- | --- |
-| [Selenium UI](families/selenium-ui/docs/README.md) | Segoe UI | Selawik and Noto Sans | OFL-1.1 |
+| [Selenium UI](families/selenium-ui/docs/README.md) | Segoe UI | Selawik, Noto Sans and Source Sans 3 | OFL-1.1 |
 | [Iodine](families/iodine/docs/README.md) | Segoe Fluent Icons, Segoe MDL2 Assets | Fluent UI System Icons | MIT |
 | [Neon](families/neon/docs/README.md) | Segoe UI Emoji | Noto Color Emoji | OFL-1.1 |
 | [Neodymium](families/neodymium/docs/README.md) | Microsoft YaHei and others | Noto Sans CJK | OFL-1.1 |

@@ -80,7 +80,8 @@ class Greek(unittest.TestCase):
                     if int(weight):
                         font.set_variations({"wght": int(weight)})
                     row = [(c, font.get_glyph_h_advance(font.get_nominal_glyph(c)))
-                           for c in sorted(tt.getBestCmap()) if chr(c) not in GREEK]
+                           for c in sorted(tt.getBestCmap()) if chr(c) not in GREEK
+                           and c != 0x02BC and not 0x0400 <= c <= 0x052F]
                     self.assertEqual(len(row), 408)
                     self.assertEqual(hashlib.sha256(json.dumps(row).encode()).hexdigest(), digest)
                     index = next(i for i, entry in enumerate(row) if entry[0] == ord("Ł"))
