@@ -6,8 +6,10 @@ import io
 import json
 from pathlib import Path
 import re
+import shutil
 import stat
 import sys
+import tempfile
 import textwrap
 import xml.etree.ElementTree as ET
 import zipfile
@@ -252,8 +254,7 @@ def ordered(rows, names):
     return sorted(names, key=lambda n: (rows[n]["meaning"].casefold(), n))
 
 
-def accepted(pin, files, rows, artists, face):
-    records = decode(input_file(SOURCE / "approvals.json"))
+def accepted(pin, files, rows, artists, face, records):
     approved = decisions(pin, rows, artists, records, decode(input_file(RECEIPTS)))
     for name, row in rows.items():
         generated = card(row, files[drawing(name)], face)
@@ -269,13 +270,58 @@ def accepted(pin, files, rows, artists, face):
     return approved
 
 
+def validate(pin, records):
+    archive, baseline = fetch(pin)
+    files = sources(pin, archive)
+    return accepted(pin, files, *inventory(files), ft.Face(str(baseline)), records)
+
+
+def install(draft):
+    """Validate both proposed records before replacing either tracked file."""
+    require(draft.parent == ROOT / "build" and draft.name != "..", "expected build subdirectory")
+    names = ("symbols.json", "approvals.json")
+    proposed = {n: input_file(draft / n) for n in names}
+    approved = validate(*(decode(proposed[n]) for n in names))
+    previous = {n: input_file(SOURCE / n) for n in names}
+    stage = Path(tempfile.mkdtemp(dir=SOURCE))
+    keep = False
+    try:
+        for name in names:
+            for path, data in ((stage / name, proposed[name]), (stage / ("old-" + name), previous[name])):
+                if path.write_bytes(data) != len(data) or path.read_bytes() != data:
+                    raise OSError(f"{path}: incomplete write")
+                path.chmod(stat.S_IMODE((SOURCE / name).stat().st_mode))
+        try:
+            for name in names:
+                (stage / name).replace(SOURCE / name)
+        except (OSError, KeyboardInterrupt):
+            keep = True
+            try:
+                for name in names:
+                    if not (stage / name).exists():
+                        (stage / ("old-" + name)).replace(SOURCE / name)
+            except (OSError, KeyboardInterrupt) as exc:
+                raise OSError(f"recover previous records from {stage}") from exc
+            keep = False
+            raise
+    finally:
+        if not keep:
+            shutil.rmtree(stage)
+    return approved
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("card", "blind", "approvals", "group"))
-    parser.add_argument("name", nargs="?", help="one symbol or all for card")
+    parser.add_argument("action", choices=("card", "blind", "approvals", "group", "install"))
+    parser.add_argument("name", nargs="?", help="one symbol or all for card, build subdirectory for install")
     parser.add_argument("--output", type=Path, help="fresh direct child of build")
     args = parser.parse_args(argv)
     try:
+        if args.action == "install":
+            require(args.name and not args.output, "use install build/<draft>")
+            approved = install(Path(args.name).absolute())
+            print(f"installed review with {len(approved)} approvals")
+            return 0
         pin = decode(input_file(SOURCE / "symbols.json"))
         archive, baseline = fetch(pin)
         files = sources(pin, archive)
@@ -288,7 +334,7 @@ def main(argv=None):
             names = sorted(rows, key=lambda n: digest(files[drawing(n)]))
             result = {"blind.png": grid([files[drawing(n)] for n in names])}
         else:
-            names = accepted(pin, files, rows, artists, face)
+            names = accepted(pin, files, rows, artists, face, decode(input_file(SOURCE / "approvals.json")))
             if args.action == "approvals":
                 print(f"{len(rows)} reviewed, {len(names)} approved, {len(rows) - len(names)} returned")
                 return 0

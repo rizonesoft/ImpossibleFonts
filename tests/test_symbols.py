@@ -166,3 +166,47 @@ class Symbols(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 s.ramp.publish(output, {})
             self.assertEqual(s.digest((output / "Settings.png").read_bytes()), self.records["Settings"]["card_sha256"])
+
+    def test_review_replacement(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(s, "ROOT", Path(folder)), patch.object(
+                s, "SOURCE", Path(folder) / "source"):
+            s.SOURCE.mkdir()
+            draft = s.ROOT / "build" / "draft"
+            draft.mkdir(parents=True)
+            names = ("symbols.json", "approvals.json")
+            for name, data in zip(names, (self.pin, self.records)):
+                (s.SOURCE / name).write_bytes(b"{}")
+                (draft / name).write_text(json.dumps(data))
+
+            def unchanged():
+                self.assertEqual(set(s.SOURCE.iterdir()), {s.SOURCE / n for n in names})
+                for n in names:
+                    self.assertEqual((s.SOURCE / n).read_bytes(), b"{}")
+
+            with self.assertRaisesRegex(ValueError, "wrong hash"):
+                with patch.object(s, "validate", side_effect=ValueError("wrong hash")):
+                    s.install(draft)
+            unchanged()
+
+            def validate(pin, records):
+                self.assertEqual(pin, self.pin)
+                self.assertEqual(records, self.records)
+                return s.decisions(pin, self.rows, self.artists, records, self.receipts)
+
+            replace = Path.replace
+
+            def interrupt(path, target):
+                if path.name == "approvals.json":
+                    raise KeyboardInterrupt()
+                return replace(path, target)
+
+            with patch.object(s, "validate", validate):
+                with patch.object(Path, "write_bytes", side_effect=OSError("disk full")), self.assertRaises(OSError):
+                    s.install(draft)
+                unchanged()
+                with patch.object(Path, "replace", interrupt), self.assertRaises(KeyboardInterrupt):
+                    s.install(draft)
+                unchanged()
+                self.assertEqual(len(s.install(draft)), 199)
+            for name in names:
+                self.assertEqual((s.SOURCE / name).read_bytes(), (draft / name).read_bytes())
