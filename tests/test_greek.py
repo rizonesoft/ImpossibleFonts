@@ -2,6 +2,10 @@
 import hashlib
 import io
 import json
+import os
+import sys
+import tempfile
+from unittest.mock import patch
 from pathlib import Path
 import unicodedata
 import unittest
@@ -10,6 +14,10 @@ from fontTools.ttLib import TTFont
 import uharfbuzz as hb
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import ramp
+import widths
+
 FONTS = ROOT / "families/selenium-ui/fonts"
 LETTERS = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρςστυφχψωΆΈΉΊΌΎΏάέήίόύώΪΫϊϋΐΰ"
 GREEK = LETTERS + ";΄΅·"
@@ -78,9 +86,6 @@ class Greek(unittest.TestCase):
                     self.assertNotEqual(hashlib.sha256(json.dumps(row).encode()).hexdigest(), digest)
 
     def test_script_audit(self):
-        import sys
-        sys.path.insert(0, str(ROOT / "tools"))
-        import widths
         for style in WEIGHTS:
             for italic in (False, True):
                 key = "SeleniumUI-" + ("Italic" if italic and style == "Regular" else style + "Italic" * italic)
@@ -96,9 +101,6 @@ class Greek(unittest.TestCase):
                     widths.greek_count(layout, reference)
 
     def test_role_bounds(self):
-        import sys
-        sys.path.insert(0, str(ROOT / "tools"))
-        import ramp
         for baseline, bounds in ((30, (-21, 7)), (20, (-21, 7))):
             with self.assertRaisesRegex(ValueError, "clipped"):
                 ramp.check_ink(36, baseline, *bounds)
@@ -117,10 +119,6 @@ class Greek(unittest.TestCase):
                         self.assertNotIn("Selawik", record.toUnicode())
 
     def test_reviewed_drawings(self):
-        import sys
-        from unittest.mock import patch
-        sys.path.insert(0, str(ROOT / "tools"))
-        import ramp
         review = ROOT / "docs/reviews/02-fonts/greek"
         original = ramp.greek(FONTS / "ttf")
         self.assertEqual(set(original), {"menu.png", "alphabet.png", "greek.csv"})
@@ -136,3 +134,30 @@ class Greek(unittest.TestCase):
                 with patch.object(ramp, "font_bytes", side_effect=lambda p: stream.getvalue()
                                   if p == regular else p.read_bytes()):
                     self.assertNotEqual(ramp.greek(FONTS / "ttf")["alphabet.png"], original["alphabet.png"])
+
+    def test_linked_proof_input(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "SeleniumUI-Light.ttf"
+            path.write_bytes((FONTS / "ttf" / path.name).read_bytes())
+            second = path.with_suffix(".link")
+            os.link(path, second)
+            with self.assertRaisesRegex(ValueError, "regular font"):
+                ramp.font_bytes(path)
+            second.unlink()
+            self.assertEqual(ramp.font_bytes(path), path.read_bytes())
+
+    def test_named_advances(self):
+        for italic in (False, True):
+            for ext in ("ttf", "woff2"):
+                path, = FONTS.glob(f"*/SeleniumUI-Variable{'Italic' if italic else ''}.{ext}")
+                with TTFont(path) as tt:
+                    variable = face(tt)
+                    for style, weight in WEIGHTS.items():
+                        variable.set_variations({"wght": weight})
+                        suffix = "Italic" if italic and style == "Regular" else style + "Italic" * italic
+                        static, = FONTS.glob(f"*/SeleniumUI-{suffix}.{ext}")
+                        with TTFont(static) as fixed:
+                            for c in GREEK:
+                                self.assertEqual(variable.get_glyph_h_advance(variable.get_nominal_glyph(ord(c))),
+                                                 fixed["hmtx"][fixed.getBestCmap()[ord(c)]][0],
+                                                 (path.name, weight, c))

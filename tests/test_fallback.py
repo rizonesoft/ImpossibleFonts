@@ -103,7 +103,8 @@ class Fallback(unittest.TestCase):
             path = Path(scratch) / "pack/fallback.json"
             path.parent.mkdir()
             for script, locale, change in (("Hani", None, "swap"), ("Hang", "ko", "swap"),
-                                           ("Grek", None, "Barium"), ("default", None, "Vanadium")):
+                                           ("Grek", None, "Barium"), ("Grek", None, "Vanadium"),
+                                           ("Grek", None, "swap"), ("default", None, "Vanadium")):
                 with self.subTest(script=script, locale=locale):
                     routes = json.loads((ROOT / "pack/fallback.json").read_text())
                     order = next(r["families"] for r in routes if (r["script"], r["locale"]) == (script, locale))

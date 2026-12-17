@@ -269,11 +269,12 @@ def fallback(root, fonts, families, sources):
         if script in CJK:
             if set(choices) != set(cjk.values()) or not choices or choices[0] != cjk[locale or CJK[script]]:
                 raise PackError(f"fallback.json: wrong CJK order for {script}/{locale}")
-        # The UI face covers monotonic Greek. Also test a polytonic letter
-        # whenever an installed Greek family supplies it.
-        if script == "Grek" and not any(draws(name, "ἀ") for name in order[:boundary]):
-            if any(script in scripts and draws(name, "ἀ") for name, scripts in installed.items()):
-                raise PackError("fallback.json: unresolved polytonic Greek sample")
+        # The UI face covers monotonic Greek. Keep the installed Argon face
+        # first for polytonic letters even when another family can draw them.
+        if script == "Grek" and "Argon" in installed:
+            winner = next((name for name in order[:boundary] if draws(name, "ἀ")), None)
+            if winner != "Argon":
+                raise PackError("fallback.json: expected Argon for polytonic Greek")
         if script == "default":
             if choices:
                 raise PackError("fallback.json: unexpected script family on default route")

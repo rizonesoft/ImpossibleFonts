@@ -50,7 +50,7 @@ def real_directory(path):
 
 
 def font_bytes(path, digest=None):
-    if not real_directory(path.parent) or path.is_symlink() or not path.is_file():
+    if not real_directory(path.parent) or path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1:
         raise ValueError(f"{path}: expected a regular font file")
     data = path.read_bytes()
     if digest and hashlib.sha256(data).hexdigest() != digest:
