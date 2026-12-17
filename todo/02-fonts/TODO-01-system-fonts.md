@@ -107,20 +107,33 @@ title: "TODO-01 -- System Fonts"
 
 ## 3. SDK symbols judged one by one
 
+> **Started:** 2026-12-17T11:21Z
+
 **Groomed 2026-12-15:** this section held the whole import. Building is now section 8 and the sync is section 9. Impossible SDK draws the symbols and Iodine carries them (owner, 2026-12-15). The SDK's checks prove that a drawing is clean, not that it is good, and the model that runs the SDK changes. So every symbol is looked at here before it enters the font, whoever drew it. A symbol that does not pass is not redrawn here: it goes back to the SDK with the reason, and Iodine keeps the Fluent drawing meanwhile. The owner chose Claude Opus to draw the rest of the set (2026-12-15), so the judge of a symbol is of another model family than the one that drew it: Codex for what Claude drew, Claude for anything else. The runner opens every card as well: it may refuse a symbol that the judge passed, and it may never pass one that the judge refused.
 
 **Phase:** 2
 **Needs:** none
 **Surface:** no
 
+**Corrected 2026-12-17:** The original count was 203. SDK main 55dea45c526cdeac8a91323e231ab57f182d2fc2 has 204, including CalculatorBackspace at E94F only. Use every entry at the pin, with artists from icons/review/artists.json. All are Claude Opus. Codex judges each. The installed source in section 8 is regular/Name.20.svg. Scale that exact drawing at every size. The separate 16 px drawing and Filled and Accent are not font candidates. Preserve the SDK's documented optical decisions in icons/README.md and distinguish UI symbols from the Brand colour icons.
+
+**Threat model:** Linux and WSL with pinned dependencies, public SDK Git objects at an immutable commit and the current installed open Iodine face. Verify all names, regular files, sizes and hashes before use. No scripts, external resources or untrusted archive extraction. The runner alone changes the tracked pin and approvals. Publish into fresh owned build directories, reject linked paths, existing outputs and partial inputs. Hostile replacement during a read is excluded. Tests run without a sibling or private inputs.
+
+**Proof:**
+
+1. Bind the manifest, aliases, artist map, MIT licence, review rules and both SVG grids of every declared style by hash. Compare an independent network fetch against the original Git objects and prove offline validation. Reject missing, changed, duplicate and unrecognized inputs with diagnostics, nonzero exit and a clean retry.
+2. Render the Regular 20 px source on both backgrounds beside the current Iodine glyph. Clearly mark the four empty slots (DashKey, PlaybackRate1x, SubtitlesAudio, StatusCircleOuter). For those, judge the gain over an empty slot. Verify labels, actual sizes, both themes and comparisons on Settings. Inspect unlabelled symbols first and then the full cards.
+3. Record all five individual answers, a specific reason, judge, artist, date, decision and SVG hash per name. Test coverage, a changed drawing, dishonest artist, same-family judge, invalid verdict and missing refusal receipt. An approval requires all five answers and a final runner pass. Record any reversals after the meaning-sorted group inspection. No modification to Iodine or SDK here.
+4. Reproduce all evidence from the pin. Refusals include one actionable Heliograph finding per symbol with a durable card and verified id. Reconcile an interruption against existing messages before retrying.
+
 **Build order:**
 
 1. Make the card. Done when: one symbol can be judged from one picture.
-2. Judge all 203. Done when: each has a verdict.
+2. Judge every pinned symbol. Done when: each has a verdict.
 
 - [ ] Pin `icons/manifest.json`, `icons/legacy-aliases.json` and the SVG files of Impossible SDK by commit in `families/iodine/source/symbols.json`, read from its main branch. Done when: a build without the checkout fetches the same bytes. Cheaper substitute: a copy without a source.
 - [ ] Draw one card per symbol in `tools/symbols.py card`: ours at 16, 20, 24, 32 and 48 px and large, light and dark, beside the Fluent drawing Iodine has now, with its name, code point and meaning. Done when: the card of `Settings` shows all of it. Cheaper substitute: one sheet of everything.
-- [ ] Open every card and judge five things: the meaning is clear without the name, the weight and size sit with its neighbours, it is sharp at 16 px, nothing is crooked or crowded, and it is better than or equal to the drawing it replaces. Done when: each of the 203 has five answers, never one for a group. Cheaper substitute: the verdict of the SDK's own review.
+- [ ] Open every card and judge five things: the meaning is clear without the name, the weight and size sit with its neighbours, it is sharp at 16 px, nothing is crooked or crowded, and it is better than or equal to the drawing it replaces. Done when: each of the 204 has five answers, never one for a group. Cheaper substitute: the verdict of the SDK's own review.
 - [ ] Record each verdict in `families/iodine/source/approvals.json` with the sha256 of the drawing, who drew it, the judge, the date and one sentence. Done when: a test refuses a verdict for a changed drawing and one whose judge and artist are of the same model family. Cheaper substitute: a list of names.
 - [ ] Look at all approved symbols together once, sorted by meaning, and reopen those that stand out. Done when: the sheet and the reopened names are in the review. Cheaper substitute: the single cards only.
 - [ ] Send each refused symbol to `impossible/apps` with `helio find`: its card, what is wrong and what would be right. Done when: every refusal has its message id in `approvals.json`. Cheaper substitute: a general complaint.
