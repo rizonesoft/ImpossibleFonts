@@ -135,6 +135,26 @@ class Publish(Tree):
         self.assertEqual(self.release["make_latest"], "false")
         self.assertEqual(self.changes.count("PATCH"), 1)
 
+    def test_successful_run_with_pending_job_details(self):
+        job = self.jobs[4][0]  # Tag pre-commit job
+        job.update(status="in_progress", conclusion=None)
+
+        def refresh(_):
+            self.assertFalse(self.changes)
+            job.update(status="completed", conclusion="success")
+
+        with mock.patch.object(publisher.time, "sleep", side_effect=refresh) as wait:
+            self.execute()
+        wait.assert_called_once_with(60)
+        self.assertFalse(self.release["draft"])
+
+    def test_missing_job_conclusion_times_out(self):
+        self.jobs[4][0]["conclusion"] = None
+        with mock.patch.object(publisher.time, "monotonic", side_effect=[0, 5000]):
+            with self.assertRaisesRegex(ValueError, "deadline"):
+                self.execute()
+        self.assertFalse(self.changes)
+
     def test_wrong_evidence(self):
         run = self.runs["pack.yml"][1]
         for key, value in [("event", "schedule"), ("head_sha", "0"*40), ("conclusion", "cancelled"),

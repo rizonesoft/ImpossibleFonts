@@ -60,7 +60,11 @@ def checks(api, tag, sha, created):
             require(len(jobs) == len(names) and {j["name"] for j in jobs} == names, ref, f"wrong jobs for {workflow}")
             for job in jobs:
                 expected = "skipped" if job["name"] == "registry" and branch == tag else "success"
-                require(job["status"] == "completed" and job["conclusion"] == expected, ref, job["name"])
+                # A successful run can become visible before its job details settle.
+                if job["status"] != "completed" or job["conclusion"] is None:
+                    ready = False
+                    continue
+                require(job["conclusion"] == expected, ref, job["name"])
     return ready
 
 
