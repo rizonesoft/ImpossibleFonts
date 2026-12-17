@@ -61,13 +61,20 @@ class Fallback(unittest.TestCase):
                         index = list(REGIONS.values()).index(region)
                         self.assertEqual(self.resolve(script, text, locale), ("Neodymium " + region, index))
                 else:
-                    expected = "Selenium UI" if script == "Latn" else (
-                        "Argon" if script in ("Grek", "Cyrl", "Hebr") else "Vanadium")
+                    expected = "Selenium UI" if script in ("Latn", "Grek") else (
+                        "Argon" if script in ("Cyrl", "Hebr") else "Vanadium")
                     self.assertEqual(self.resolve(script, text), (expected, 0))
         self.assertEqual(self.resolve("Zyyy", "😀"), ("Neon", 0))
         self.assertEqual(self.resolve("Zyyy", "∀"), ("Manganese Math", 0))
         self.assertEqual(self.resolve("Zyyy", chr(0xe700)), ("Iodine", 0))
         self.assertIsNone(self.resolve("Zzzz", chr(0x10ffff)))
+
+    def test_polytonic_fallback(self):
+        from unittest.mock import patch
+        route = self.routes["Grek", None]
+        self.assertEqual(self.resolve("Grek", "ἀ"), ("Argon", 0))
+        with patch.dict(self.routes, {("Grek", None): [n for n in route if n != "Argon"]}):
+            self.assertEqual(self.resolve("Grek", "ἀ"), ("Vanadium", 0))
 
     def test_symbol_slots(self):
         symbols = set()

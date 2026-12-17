@@ -1163,7 +1163,7 @@
    "name": "Selenium UI",
    "role": "ui",
    "replaces": "Segoe UI",
-   "version": "1.101",
+   "version": "1.102",
    "licence": "OFL-1.1",
    "protected": true
   },
@@ -21535,8 +21535,8 @@
   {
    "file": "SeleniumUI-Bold.ttf",
    "slug": "selenium-ui",
-   "bytes": 78960,
-   "sha256": "ed78624dfac3c337fe1d5185bb5b8b241a5720c3c151662eaa61cdb3bb5fefdc",
+   "bytes": 114356,
+   "sha256": "abaab3bd7d15bfbef4b9c9c67363108db201de751850216cda1e58208afb19f7",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21556,10 +21556,12 @@
      "code_page_bits": [
       0,
       1,
+      3,
       4,
       7
      ],
      "scripts": [
+      "Grek",
       "Latn"
      ],
      "blocks": [
@@ -21567,6 +21569,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -21579,7 +21586,7 @@
        "assigned": 65
       }
      ],
-     "characters": 408,
+     "characters": 481,
      "embedding": 0,
      "index": 0
     }
@@ -21589,8 +21596,8 @@
   {
    "file": "SeleniumUI-BoldItalic.ttf",
    "slug": "selenium-ui",
-   "bytes": 91188,
-   "sha256": "aeba4679cd625e84bcd171a5a6fbd2a207a490c812c449dd5a03649a5b93579a",
+   "bytes": 126704,
+   "sha256": "0bb0a1e0a4a87fb0f8d93c77a8b57456e7f466a4acc625350b11a1847cc3acd1",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21610,10 +21617,12 @@
      "code_page_bits": [
       0,
       1,
+      3,
       4,
       7
      ],
      "scripts": [
+      "Grek",
       "Latn"
      ],
      "blocks": [
@@ -21621,6 +21630,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -21633,7 +21647,7 @@
        "assigned": 65
       }
      ],
-     "characters": 408,
+     "characters": 481,
      "embedding": 0,
      "index": 0
     }
@@ -21643,8 +21657,8 @@
   {
    "file": "SeleniumUI-Italic.ttf",
    "slug": "selenium-ui",
-   "bytes": 87764,
-   "sha256": "876fe0871ac9b6b340ea140bef7da97974b367a499de30bc9d370f7127b194d1",
+   "bytes": 123696,
+   "sha256": "df71922f7d074a762cad56440a9171a56ae805daf4eaf7b0e79fb7c704cafd8c",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21664,10 +21678,12 @@
      "code_page_bits": [
       0,
       1,
+      3,
       4,
       7
      ],
      "scripts": [
+      "Grek",
       "Latn"
      ],
      "blocks": [
@@ -21675,6 +21691,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -21687,7 +21708,7 @@
        "assigned": 65
       }
      ],
-     "characters": 408,
+     "characters": 481,
      "embedding": 0,
      "index": 0
     }
@@ -21697,8 +21718,8 @@
   {
    "file": "SeleniumUI-Light.ttf",
    "slug": "selenium-ui",
-   "bytes": 76608,
-   "sha256": "c2aaee286f8fb8deeb7d959a226c2b4de78b70bc1ff0032c7a10b2897bb956cb",
+   "bytes": 111164,
+   "sha256": "923bcbb07cb059876d767655bb46f8ab7811cbb2184fcde904898c4137b1cbb4",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21718,10 +21739,12 @@
      "code_page_bits": [
       0,
       1,
+      3,
       4,
       7
      ],
      "scripts": [
+      "Grek",
       "Latn"
      ],
      "blocks": [
@@ -21729,6 +21752,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -21741,7 +21769,7 @@
        "assigned": 65
       }
      ],
-     "characters": 408,
+     "characters": 481,
      "embedding": 0,
      "index": 0
     }
@@ -21751,8 +21779,8 @@
   {
    "file": "SeleniumUI-LightItalic.ttf",
    "slug": "selenium-ui",
-   "bytes": 86968,
-   "sha256": "6d70df1df8adbd76add2d3d4634f75cde928be60326643a70dff8c6ac6206fd8",
+   "bytes": 122140,
+   "sha256": "611229fc8597a7399d007a17222c52f4923e76f1ca3a2dd9c93309adcd962723",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21772,10 +21800,12 @@
      "code_page_bits": [
       0,
       1,
+      3,
       4,
       7
      ],
      "scripts": [
+      "Grek",
       "Latn"
      ],
      "blocks": [
@@ -21783,6 +21813,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -21795,7 +21830,7 @@
        "assigned": 65
       }
      ],
-     "characters": 408,
+     "characters": 481,
      "embedding": 0,
      "index": 0
     }
@@ -21805,8 +21840,8 @@
   {
    "file": "SeleniumUI-Regular.ttf",
    "slug": "selenium-ui",
-   "bytes": 77708,
-   "sha256": "74a916b934d30eb777b8c697f6611692970f47866ead541456dbc7c05717e12d",
+   "bytes": 113112,
+   "sha256": "9bdfb88113b9d14b692d817ac4e5db22429e988385dcf92b456da6752d54d6d6",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21826,10 +21861,12 @@
      "code_page_bits": [
       0,
       1,
+      3,
       4,
       7
      ],
      "scripts": [
+      "Grek",
       "Latn"
      ],
      "blocks": [
@@ -21837,6 +21874,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -21849,7 +21891,7 @@
        "assigned": 65
       }
      ],
-     "characters": 408,
+     "characters": 481,
      "embedding": 0,
      "index": 0
     }
@@ -21859,8 +21901,8 @@
   {
    "file": "SeleniumUI-Semibold.ttf",
    "slug": "selenium-ui",
-   "bytes": 77144,
-   "sha256": "0280be23db1982da3e8ee667a3012edfe7b8070333c4b5a25bc5c8d261978710",
+   "bytes": 113196,
+   "sha256": "8b64fab137418f025a27a449453364f70625942ca39e1adc55ff84eda36e0076",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21880,10 +21922,12 @@
      "code_page_bits": [
       0,
       1,
+      3,
       4,
       7
      ],
      "scripts": [
+      "Grek",
       "Latn"
      ],
      "blocks": [
@@ -21891,6 +21935,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -21903,7 +21952,7 @@
        "assigned": 65
       }
      ],
-     "characters": 408,
+     "characters": 481,
      "embedding": 0,
      "index": 0
     }
@@ -21913,8 +21962,8 @@
   {
    "file": "SeleniumUI-SemiboldItalic.ttf",
    "slug": "selenium-ui",
-   "bytes": 86708,
-   "sha256": "b969e5a1c5b25bd11cc4946633eb891c92da6c3a9b3058f445a9a89c8a56f8c4",
+   "bytes": 122964,
+   "sha256": "dbe07d52190e48f40fcb9bc89a489764afc39e597fa94dd23039131d48838fb5",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21934,10 +21983,12 @@
      "code_page_bits": [
       0,
       1,
+      3,
       4,
       7
      ],
      "scripts": [
+      "Grek",
       "Latn"
      ],
      "blocks": [
@@ -21945,6 +21996,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -21957,7 +22013,7 @@
        "assigned": 65
       }
      ],
-     "characters": 408,
+     "characters": 481,
      "embedding": 0,
      "index": 0
     }
@@ -21967,8 +22023,8 @@
   {
    "file": "SeleniumUI-Semilight.ttf",
    "slug": "selenium-ui",
-   "bytes": 77624,
-   "sha256": "b1e6cacafeb269121ba6552f79a73f78a01cf311df3a3b83e7567ee0107c45ea",
+   "bytes": 112924,
+   "sha256": "37c807210d8f757eeacf2a2a409a366b77af95e6e8a15db4e5929a61216b424b",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21988,10 +22044,12 @@
      "code_page_bits": [
       0,
       1,
+      3,
       4,
       7
      ],
      "scripts": [
+      "Grek",
       "Latn"
      ],
      "blocks": [
@@ -21999,6 +22057,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -22011,7 +22074,7 @@
        "assigned": 65
       }
      ],
-     "characters": 408,
+     "characters": 481,
      "embedding": 0,
      "index": 0
     }
@@ -22021,8 +22084,8 @@
   {
    "file": "SeleniumUI-SemilightItalic.ttf",
    "slug": "selenium-ui",
-   "bytes": 87616,
-   "sha256": "c812bc5fb7adf003b6098abc16bbd0c69a58501f124aaa1f9110a5d5864e1a42",
+   "bytes": 123384,
+   "sha256": "2d8315145a8108066fa9ecda3bfdea2a906028502c4d0865f2d2e742957b9201",
    "faces": [
     {
      "family": "Selenium UI",
@@ -22042,10 +22105,12 @@
      "code_page_bits": [
       0,
       1,
+      3,
       4,
       7
      ],
      "scripts": [
+      "Grek",
       "Latn"
      ],
      "blocks": [
@@ -22053,6 +22118,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -22065,7 +22135,7 @@
        "assigned": 65
       }
      ],
-     "characters": 408,
+     "characters": 481,
      "embedding": 0,
      "index": 0
     }

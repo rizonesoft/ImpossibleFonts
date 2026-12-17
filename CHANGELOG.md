@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.011 (17 December 2026)
+
+- Selenium UI 1.102 adds monotonic Greek to all desktop and web styles. The 408 existing character advances remain unchanged at the named weights.
+
 ## 2.009 (16 December 2026)
 
 - The [width report](docs/widths.md) compares desktop and web layouts for 145 direct styles and identifies unpaired and borrowed styles. Eleven families match all shared advances across directly compared styles.

@@ -950,6 +950,34 @@ shutil.copyfile = fail
                             # Terminal maps to Bismuth first. Lowercase terminal describes the device.
                             self.assertNotIn("Terminal", record.toUnicode(), path.name)
 
+    def test_greek_donor(self):
+        _, bases = rb.catalogue(ROOT)
+        donor, = [item for item in bases["selenium-ui"] if item["name"].endswith(".ttf")]
+        self.assertIn(donor, bases["tungsten-dings"])
+        sample = b"public donor fixture"
+        item = dict(donor, sha256=hashlib.sha256(sample).hexdigest())
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            dest = cache / item["sha256"]
+            with patch.object(rb, "urlopen", side_effect=FileNotFoundError("offline")), self.assertRaises(FileNotFoundError):
+                rb.base(cache, item, ROOT)
+            self.assertFalse(dest.exists())
+            dest.symlink_to(cache / "absent")
+            with self.assertRaisesRegex(ValueError, "unsafe entry"):
+                rb.base(cache, item, ROOT)
+            dest.unlink()
+            os.mkfifo(dest)
+            with self.assertRaisesRegex(ValueError, "unsafe entry"):
+                rb.base(cache, item, ROOT)
+            dest.unlink()
+            dest.write_bytes(b"corrupt")
+            with self.assertRaisesRegex(ValueError, "wrong sha256"):
+                rb.base(cache, item, ROOT)
+            dest.unlink()
+            with patch.object(rb, "urlopen", return_value=io.BytesIO(sample)):
+                self.assertEqual(rb.base(cache, item, ROOT).read_bytes(), sample)
+            self.assertEqual(rb.base(cache, item, ROOT), dest)
+
     def test_inventory(self):
         recipes, bases = rb.catalogue(ROOT)
         self.assertEqual(len(recipes), 35)
@@ -967,7 +995,7 @@ shutil.copyfile = fail
         expected = {
             "rhodium-web": symbols,
             "tungsten-dings": symbols | {"NotoSans[wdth,wght].ttf"},
-            "selenium-ui": {"selawik.glyphs"},
+            "selenium-ui": {"selawik.glyphs", "NotoSans[wdth,wght].ttf"},
             "thallium": {"DejaVuSans.ttf"} | {"DejaVuSansCondensed" + s + ".ttf" for s in ("", "-Bold", "-Oblique", "-BoldOblique")},
             "neon": {"NotoEmoji[wght].ttf", "NotoColorEmoji.ttf", "Noto-COLRv1.ttf"},
             "neodymium": {

@@ -121,11 +121,11 @@ title: "TODO-01 -- System Fonts"
 1. Choose an open source for the shapes. Done when: its licence and name rules are recorded.
 2. Draw and space the letters. Done when: the specimen shows them.
 
-- [ ] Record the source, its licence and any reserved name in `families/selenium-ui/docs/README.md`. Done when: the licence allows it and no reserved name is used. Cheaper substitute: asking later.
-- [ ] Add the monotonic Greek alphabet with its accents in all 10 static styles and both variable fonts. Done when: a test finds every letter of the alphabet in each. Cheaper substitute: Regular only.
-- [ ] Match the widths Segoe UI has, with the private measurements. Done when: `tools/widths.py` counts the Greek letters as equal. Cheaper substitute: the widths of the source.
-- [ ] Space and kern them and look at them at interface sizes with `tools/ramp.py`. Done when: the pictures are in the review. Cheaper substitute: default spacing.
-- [ ] Publish Selenium UI 1.102 through `tools/pack.py`. Done when: an isolated rebuild matches, both specimens show Greek and the site and generated pack checks pass. Cheaper substitute: updating the desktop faces only. Source: AGENTS.md and the family build guide.
+- [x] Record the source, its licence and any reserved name in `families/selenium-ui/docs/README.md`. Done when: the licence allows it and no reserved name is used. Cheaper substitute: asking later.
+- [x] Add the monotonic Greek alphabet with its accents in all 10 static styles and both variable fonts. Done when: a test finds every letter of the alphabet in each. Cheaper substitute: Regular only.
+- [x] Match the widths Segoe UI has, with the private measurements. Done when: `tools/widths.py` counts the Greek letters as equal. Cheaper substitute: the widths of the source.
+- [x] Space and kern them and look at them at interface sizes with `tools/ramp.py`. Done when: the pictures are in the review. Cheaper substitute: default spacing.
+- [x] Publish Selenium UI 1.102 through `tools/pack.py`. Done when: an isolated rebuild matches, both specimens show Greek and the site and generated pack checks pass. Cheaper substitute: updating the desktop faces only. Source: AGENTS.md and the family build guide.
 - [ ] Commit: `selenium-ui: Greek`
 
 **Test checkpoint:** Run `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_greek.py` and the same environment with `python tools/pack.py check`. Both must exit 0. The Greek coverage check must fail on 1.101. Check all ten measured styles with `tools/widths.py` and all named weights of the variables against the statics.

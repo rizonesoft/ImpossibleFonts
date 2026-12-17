@@ -63,12 +63,12 @@ class Face:
         self.font = hb.Font(hb.Face(data))
         self.face = ft.Face(io.BytesIO(data))
 
-    def draw(self, text, size):
+    def draw(self, text, size, script="Latn", language="en"):
         self.font.scale = size * 64, size * 64
         self.face.set_pixel_sizes(0, size)
         buf = hb.Buffer()
         buf.add_str(text)
-        buf.direction, buf.script, buf.language = "ltr", "Latn", "en"
+        buf.direction, buf.script, buf.language = "ltr", script, language
         hb.shape(self.font, buf)
         pen = 0
         images, positions = [], []
@@ -229,13 +229,78 @@ def publish(destination, files):
         install_directory(ready, destination)
 
 
+GREEK = ("ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ", "αβγδεζηθικλμνξοπρςστυφχψω",
+         "ΆΈΉΊΌΎΏάέήίόύώΪΫϊϋΐΰ;΄΅·")
+MENUS = ("Άνοιγμα", "Ρυθμίσεις", "Φάκελος", "Έξοδος", "Προβολή", "Μαΐου", "ΰ", "κόσμος")
+
+
+def check_ink(line, baseline, top, bottom):
+    if top + baseline < 0 or bottom + baseline > line:
+        raise ValueError("clipped Greek ink")
+
+
+def greek(system):
+    """Render every static master and the eight OS roles without a fallback face."""
+    runtime()
+    canvas = Image.new("L", (900, 10 * 151), 255)
+    draw = ImageDraw.Draw(canvas)
+    annotation = ImageFont.load_default(size=15)
+    faces = {}
+    for i, style in enumerate(("Light", "Semilight", "Regular", "Semibold", "Bold",
+                               "LightItalic", "SemilightItalic", "Italic", "SemiboldItalic", "BoldItalic")):
+        face = faces[style] = Face(font_bytes(system / f"SeleniumUI-{style}.ttf"))
+        y = i * 151
+        draw.rectangle((0, y, 899, y + 22), 231)
+        draw.text((16, y + 2), style, 25, font=annotation)
+        for j, label in enumerate(GREEK):
+            (_, left, top, right, bottom, _), mask = face.draw(label, 33, "Grek", "el")
+            check_ink(42, 31, top, bottom)
+            if left < -16 or right > canvas.width - 16:
+                raise ValueError("Greek proof too wide")
+            canvas.paste(0, (16 + left, y + 55 + j * 42 + top), mask)
+    rows = [("role", "label", "size", "line", "baseline", "top", "bottom", "shape")]
+    lines = []
+    for role, (size, line, style) in ROLES.items():
+        face = faces[style]
+        samples = [(s, *face.draw(s, size, "Grek", "el")) for s in MENUS]
+        # Share the existing role baseline with the English menu.
+        latin = [face.draw(s, size)[0] for s in LABELS]
+        top, bottom = min(r[2] for r in latin), max(r[4] for r in latin)
+        center, _, _ = placement(face.face, size, line, top, bottom)
+        baseline = fit_baseline(center, line, top, bottom)
+        x = 125
+        for label, (advance, left, top, right, bottom, signature), mask in samples:
+            check_ink(line, baseline, top, bottom)
+            rows.append((role, label, size, line, baseline, top, bottom, signature))
+            lines.append((role, x + left, baseline + top, mask))
+            x += max(right, round(advance / 64)) + 14
+    image = Image.new("L", (max(x + mask.width for _, x, _, mask in lines) + 16,
+                            sum(line + 8 for _, line, _ in ROLES.values())), 255)
+    draw = ImageDraw.Draw(image)
+    y = 0
+    for role, (size, line, _) in ROLES.items():
+        draw.rectangle((0, y, image.width - 1, y + line - 1), 241)
+        draw.text((6, y + line // 2), f"{role} {size}", 40, font=annotation, anchor="lm")
+        for name, x, offset, mask in lines:
+            if name == role:
+                image.paste(0, (x, y + offset), mask)
+        y += line + 8
+    files = {"greek.csv": table(rows)}
+    for name, sheet in (("alphabet", canvas), ("menu", image)):
+        stream = io.BytesIO()
+        sheet.save(stream, "PNG")
+        files[name + ".png"] = stream.getvalue()
+    return files
+
+
 def main(args=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="new directory directly under the checkout’s build directory")
     parser.add_argument("--references", type=Path, default=ROOT / "tests/fixtures/selawik")
+    parser.add_argument("--greek", action="store_true")
     options = parser.parse_args(args)
     try:
-        publish(options.output, render(ROOT / "system", options.references))
+        publish(options.output, greek(ROOT / "system") if options.greek else render(ROOT / "system", options.references))
     except KeyboardInterrupt:
         print(f"ramp: interrupted writing {options.output}", file=sys.stderr)
         return 130

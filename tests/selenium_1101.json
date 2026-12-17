@@ -1,0 +1,22 @@
+{
+  "SeleniumUI-Bold@0": "61f354ca50fc8d3eb96f760a42cd0a7e7f05865450b4ab5c5270ae237417b94f",
+  "SeleniumUI-BoldItalic@0": "7d420760e59ebaa0a2c76489feb83723b692693ae00136960b332117083c7032",
+  "SeleniumUI-Italic@0": "47778ecbb2e5e8faa28475352ffe7a8e1d2c763a36e193377181a4814e5d1f06",
+  "SeleniumUI-Light@0": "82b91e82a4b5454ffcf02463834dbd3ae417aaadfee822642a501f1f439600df",
+  "SeleniumUI-LightItalic@0": "1c7f07642458deb128b50e0f75ad6c8b725b0f591981d9ba59981fcab83d3fdc",
+  "SeleniumUI-Regular@0": "6d4ca4b036b2a32c377b93a478fac3a6a8258b6e2f3295a5c35b52c0ccd9b96d",
+  "SeleniumUI-Semibold@0": "351ef0be805ac45d29419242266246723308f729e9bf435c60dca21a6a4d2d07",
+  "SeleniumUI-SemiboldItalic@0": "a26426683648b748afbc8bc2058686b3047a9fa6179da04799316a73574674ea",
+  "SeleniumUI-Semilight@0": "0e9c0cb87cdf153bfb7e54097ac661958efcbf684f6dd4c6446cb9e1d946ccd3",
+  "SeleniumUI-SemilightItalic@0": "8f35f8a706a714b16ee9afb168f227796154a62af8ebba65eb53fe8250aa1f89",
+  "SeleniumUI-Variable@300": "82b91e82a4b5454ffcf02463834dbd3ae417aaadfee822642a501f1f439600df",
+  "SeleniumUI-Variable@350": "0e9c0cb87cdf153bfb7e54097ac661958efcbf684f6dd4c6446cb9e1d946ccd3",
+  "SeleniumUI-Variable@400": "6d4ca4b036b2a32c377b93a478fac3a6a8258b6e2f3295a5c35b52c0ccd9b96d",
+  "SeleniumUI-Variable@600": "351ef0be805ac45d29419242266246723308f729e9bf435c60dca21a6a4d2d07",
+  "SeleniumUI-Variable@700": "61f354ca50fc8d3eb96f760a42cd0a7e7f05865450b4ab5c5270ae237417b94f",
+  "SeleniumUI-VariableItalic@300": "1c7f07642458deb128b50e0f75ad6c8b725b0f591981d9ba59981fcab83d3fdc",
+  "SeleniumUI-VariableItalic@350": "8f35f8a706a714b16ee9afb168f227796154a62af8ebba65eb53fe8250aa1f89",
+  "SeleniumUI-VariableItalic@400": "47778ecbb2e5e8faa28475352ffe7a8e1d2c763a36e193377181a4814e5d1f06",
+  "SeleniumUI-VariableItalic@600": "a26426683648b748afbc8bc2058686b3047a9fa6179da04799316a73574674ea",
+  "SeleniumUI-VariableItalic@700": "7d420760e59ebaa0a2c76489feb83723b692693ae00136960b332117083c7032"
+}

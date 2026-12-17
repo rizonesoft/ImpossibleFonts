@@ -1,6 +1,6 @@
 # Widths and line metrics
 
-Measured on 2026-12-16.
+Measured on 2026-12-17.
 
 11 families match every shared advance across directly compared styles. The counts cover the listed desktop and web pairs. Variable files use the default instance. A match does not guarantee the same line breaks. Kerning, shaping and fallback also affect layout.
 
@@ -8,7 +8,7 @@ Exact means every shared advance matches. Partial means at least one differs. Un
 
 Max em is the largest absolute advance difference as a fraction of an em. The nine line indicators use = for agreement and ! for a difference. Read them as hhea ascent, descent and gap, then typographic ascent, descent and gap, Windows ascent and descent, then the useTypoMetrics flag.
 
-Shared character coverage SHA-256 `849774c130c669c08250c4903fd558f7b0b9a917083b6a4b5c465d90e2f49079`
+Shared character coverage SHA-256 `60ad727c821fd810dbb0d9b7ce137f2a1044c5a5502ded06f571f784ec4daf66`
 
 ## Argon 1.101 (exact)
 
@@ -104,24 +104,44 @@ Public layout SHA-256 `246e41a0e28e20e65c09d827e125c4bd2c71ec9e185dce2809af3b108
 | VanadiumCondensed-Oblique | unpaired | null | null | null | null |
 | VanadiumCondensed-Regular | unpaired | null | null | null | null |
 
-## Selenium UI 1.101 (partial)
+## Selenium UI 1.102 (partial)
 
-Public layout SHA-256 `3c51105bfda8ac05d8a85009d81826ca452f32026cee34d1814b964cbc416c4c`
+Public layout SHA-256 `2ae7fd3b9de6c72d06fd6e8ad19e7d609f1dfb747bf7d7cc2747b07956147bed`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
-| SeleniumUI-Bold | direct | 398 | 2 | 549/2048 | ========= |
-| SeleniumUI-BoldItalic | direct | 396 | 2 | 549/2048 | ========= |
-| SeleniumUI-Italic | direct | 394 | 4 | 715/2048 | ========= |
-| SeleniumUI-Light | direct | 397 | 2 | 549/2048 | ========= |
-| SeleniumUI-LightItalic | direct | 396 | 2 | 307/1024 | ========= |
-| SeleniumUI-Regular | direct | 398 | 2 | 549/2048 | ========= |
-| SeleniumUI-Semibold | direct | 397 | 2 | 549/2048 | ========= |
-| SeleniumUI-SemiboldItalic | direct | 395 | 3 | 549/2048 | ========= |
-| SeleniumUI-Semilight | direct | 397 | 2 | 549/2048 | ========= |
-| SeleniumUI-SemilightItalic | direct | 394 | 4 | 73/256 | ========= |
+| SeleniumUI-Bold | direct | 471 | 2 | 549/2048 | ========= |
+| SeleniumUI-BoldItalic | direct | 469 | 2 | 549/2048 | ========= |
+| SeleniumUI-Italic | direct | 467 | 4 | 715/2048 | ========= |
+| SeleniumUI-Light | direct | 470 | 2 | 549/2048 | ========= |
+| SeleniumUI-LightItalic | direct | 469 | 2 | 307/1024 | ========= |
+| SeleniumUI-Regular | direct | 471 | 2 | 549/2048 | ========= |
+| SeleniumUI-Semibold | direct | 470 | 2 | 549/2048 | ========= |
+| SeleniumUI-SemiboldItalic | direct | 468 | 3 | 549/2048 | ========= |
+| SeleniumUI-Semilight | direct | 470 | 2 | 549/2048 | ========= |
+| SeleniumUI-SemilightItalic | direct | 467 | 4 | 73/256 | ========= |
 | SeleniumUI-Variable | unpaired | null | null | null | null |
 | SeleniumUI-VariableItalic | unpaired | null | null | null | null |
+
+SeleniumUI-Bold matches all 69 monotonic Greek letters.
+
+SeleniumUI-BoldItalic matches all 69 monotonic Greek letters.
+
+SeleniumUI-Italic matches all 69 monotonic Greek letters.
+
+SeleniumUI-Light matches all 69 monotonic Greek letters.
+
+SeleniumUI-LightItalic matches all 69 monotonic Greek letters.
+
+SeleniumUI-Regular matches all 69 monotonic Greek letters.
+
+SeleniumUI-Semibold matches all 69 monotonic Greek letters.
+
+SeleniumUI-SemiboldItalic matches all 69 monotonic Greek letters.
+
+SeleniumUI-Semilight matches all 69 monotonic Greek letters.
+
+SeleniumUI-SemilightItalic matches all 69 monotonic Greek letters.
 
 ## Nickel Mono 1.001 (partial)
 

@@ -225,6 +225,12 @@
       "version": "1.001",
       "address": "https://raw.githubusercontent.com/microsoft/Selawik/89362e84731d1f5777fa078fd4d5ebbd339e4378/Source%20files/Glyphs/selawik.glyphs",
       "sha256": "a16e3ba2a2f383ffe205d1ba2acd5569ead2029dfc2ee3cb3dc942d83017b1a9"
+    },
+    {
+      "name": "NotoSans[wdth,wght].ttf",
+      "version": "2.015",
+      "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosans/NotoSans%5Bwdth,wght%5D.ttf",
+      "sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d"
     }
   ],
   "indium": [

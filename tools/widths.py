@@ -137,6 +137,13 @@ def letter_counts(face, ref, script_code):
     return equal, len(codes)
 
 
+def greek_count(face, reference):
+    equal, total = letter_counts(face, reference, "Grek")
+    if (equal, total) != (69, 69):
+        raise Discrepancy("incomplete monotonic Greek match")
+    return total
+
+
 def rows(family, faces, records):
     entries = []
     direct = []
@@ -200,6 +207,11 @@ def report(root, records, day):
         digest = fingerprint(faces)
         if family["width_claim"] != claim or family["widths"] != text or family["layout_sha256"] != digest:
             errors.append(slug)
+        if slug == "selenium-ui":
+            for style, face in faces.items():
+                if family["measured_from"][style] is not None:
+                    total = greek_count(face, records[style])
+                    entries.extend(["", f"{style} matches all {total} monotonic Greek letters."])
         if slug == "cesium":
             # The guide makes a separate per-style assertion for this alphabet.
             for style in faces:

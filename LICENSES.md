@@ -29,3 +29,5 @@ The SIL Open Font License lets a font's authors reserve its name. A modified ver
 ## Names of other fonts
 
 Arial, Times New Roman, Calibri, Segoe UI, Wingdings, Comic Sans MS, Franklin Gothic, Sitka and the other names in the README are names of fonts owned by others, used here only to say what each family replaces. None of those fonts, or any file from them, is included. Width matching was measured against licensed copies on the build machine; only the resulting numbers informed the spacing.
+
+Selenium UI combines Selawik (Copyright 2015 Microsoft Corporation, Reserved Font Name Selawik) and Greek drawings from Noto Sans (Copyright 2022 The Noto Project Authors, https://github.com/notofonts/latin-greek-cyrillic). Both use the [SIL Open Font License 1.1](families/selenium-ui/OFL.txt).

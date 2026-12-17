@@ -18,6 +18,7 @@ with tempfile.TemporaryDirectory() as work:
     masters = f"{work}/masters"
     sys.argv = ["glyphs2ufo", f"{base}/selawik.glyphs", "-m", masters, "--no-preserve-glyphsapp-metadata"]
     _glyphs2ufo_entry_point()
-    stage("prep.py", masters, f"{work}/build/roman")
-    stage("prep.py", masters, f"{work}/build/italic", "--italic")
+    donor = f"{base}/NotoSans[wdth,wght].ttf"
+    stage("prep.py", masters, f"{work}/build/roman", donor)
+    stage("prep.py", masters, f"{work}/build/italic", donor, "--italic")
     stage("build.py", work, out)

@@ -1,20 +1,17 @@
-# Selenium UI 1.101
+# Selenium UI 1.102
 
-[Measured widths](../../../docs/widths.md). 394 to 398 shared characters match in width per style across 10 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
+[Measured widths](../../../docs/widths.md). 467 to 471 shared characters match in width per style across 10 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
 
-Corrected the embedded names and version at source. Semibold Italic now uses its own measured horizontal header line gap in desktop and web formats. See [the reproducible build](../source/README.md).
+Version 1.101 corrected the embedded names and version at source. Semibold Italic now uses its own measured horizontal header line gap in desktop and web formats. See [the reproducible build](../source/README.md).
 
 Selenium UI is the Impossible OS system interface font: menus, title bars, buttons, dialogs,
 tabs, status bars and settings labels. It stands in for **Segoe UI** on systems where Segoe UI
 is not installed.
 
-- Version: 1.101 (16 December 2026).
-  Previous builds include 1.100, 1.000 and 0.100.
-- Base: **Selawik** by Microsoft (Aaron Bell), from the official repository
-  github.com/microsoft/Selawik (Glyphs source, converted to UFO).
-- Licence: SIL Open Font License 1.1 (see `OFL.txt`). Selawik is a Reserved Font Name, so the name
-  "Selawik" appears nowhere in this family's names or file names. Copyright line kept, with
-  "Modifications (c) 2026 Rizonetech / Impossible OS" added.
+- Version: 1.102 (17 December 2026).
+  Previous builds include 1.101, 1.100, 1.000 and 0.100.
+- Sources include Microsoft's [Selawik](https://github.com/microsoft/Selawik) by Aaron Bell and Noto Sans by The Noto Project Authors. The recipe converts the Selawik Glyphs source to UFO.
+- Both sources use the SIL Open Font License 1.1. Selawik is a Reserved Font Name. The copyright notice preserves it. No style or file uses it as its name.
 
 ## Where should the OS place the baseline?
 
@@ -37,8 +34,8 @@ Center the ascent and descent together and round once to the nearest pixel. At T
 
 | Font        | Use it for |
 |-------------|------------|
-| Selenium UI | The system's own chrome: menus, title bars, buttons, dialogs, tabs, tooltips, notifications. Segoe UI stand-in. Latin only. |
-| Indium      | Content inside apps: forms, tables, data, settings values, file names, code-free text where I, l and 1 must not be confused, and anything in Greek, Cyrillic or Vietnamese. Also large headings. |
+| Selenium UI | Menus, title bars, buttons and dialogs in Latin and monotonic Greek. |
+| Indium | App content, forms, data, file names, large headings, Cyrillic and Vietnamese. |
 
 Rule of thumb: if the system draws it, use Selenium UI; if the user wrote or reads it as content, use Indium.
 
@@ -117,9 +114,11 @@ and these fixes:
 
 ## Coverage
 
-408 characters, 476 glyphs per upright style and 477 per italic. Western, Central and Eastern European Latin (Polish, Czech, Slovak,
-Hungarian, Romanian with comma below, Baltic, Turkish, Croatian, Slovenian, Icelandic, Welsh and others).
-No Greek, Cyrillic or Vietnamese, and no capital ẞ; use Indium for those.
+481 mapped characters, 549 glyphs per upright static style and 550 per italic. The existing Latin repertoire includes Polish, Czech, Slovak, Hungarian, Romanian with comma below, Baltic, Turkish, Croatian, Slovenian, Icelandic and Welsh.
+
+Version 1.102 adds monotonic Greek. All 69 letters including final sigma, tonos and dialytika forms match the measured advances in every static style. The four other additions are the Greek question mark, tonos, dialytika tonos and ano teleia. The Greek drawings come from Noto Sans 2.015, Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic), under the SIL Open Font License 1.1. Its notice lists no reserved name. The family keeps the Selenium UI name and the original Selawik and Noto notices.
+
+[Greek menu proofs](../../../docs/reviews/02-fonts/greek/menu.png) use the same eight baselines as the English labels. [All ten styles](../../../docs/reviews/02-fonts/greek/alphabet.png) show Ά, ΐ, ΰ and the distinction between σ and ς. Use Argon for polytonic Greek and Indium for Cyrillic, Vietnamese or capital ẞ.
 
 ## OpenType features
 
@@ -129,7 +128,7 @@ No Greek, Cyrillic or Vietnamese, and no capital ẞ; use Indium for those.
 
 ## Metric compatibility
 
-Some shared advances differ from Segoe UI. The ten static styles match all nine line indicators. Selawik supplies the shapes and kerning.
+Some shared advances differ from Segoe UI. The ten static styles match all nine line indicators. The build spaces and kerns the Selawik and Noto Sans drawings together.
 
 ## What was checked for 1.100 (15 December 2026)
 
@@ -171,7 +170,7 @@ Some shared advances differ from Segoe UI. The ten static styles match all nine 
 - The underline of ª and º sits a little left of the letter in the italics (an effect of slanting).
 - Symbols (arrows, check marks, triangles, circles) are geometric constructions, not drawn shapes.
 - The variable fonts have no hinting; on Windows at small sizes the hinted statics look sharper.
-- Latin only.
+- Greek coverage is monotonic.
 
 ## Specimen
 

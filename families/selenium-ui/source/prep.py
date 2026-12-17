@@ -1,6 +1,6 @@
 """Prepare Selenium UI master UFOs from the Selawik (SIL OFL 1.1) Glyphs-derived masters.
 
-usage: python3 prep.py SRC_MASTER_DIR OUT_DIR [--italic]
+usage: python3 prep.py SRC_MASTER_DIR OUT_DIR NOTO_SANS [--italic]
 Family name lives in FAMILY below so it is easy to change.
 """
 import sys, os, math, copy, unicodedata, shutil
@@ -9,19 +9,22 @@ import ufoLib2
 from ufoLib2.objects import Component
 import pyclipper
 from fontTools.pens.basePen import BasePen
+from fontTools.pens.reverseContourPen import ReverseContourPen
+from fontTools.ttLib import TTFont
 from fontTools.misc.transform import Transform
 
 FAMILY = "Selenium UI"
 VF_FAMILY = "Selenium UI Variable"
 PS = "SeleniumUI"
-VERSION = (1, 101)        # 1.100: widths matched to Segoe UI
+VERSION = (1, 102)        # 1.100: widths matched to Segoe UI
 SLANT = 10.0            # degrees, obliques
 MASTERS = [("Light", 300), ("Regular", 400), ("Bold", 700)]
 COPYRIGHT = ("Copyright 2015 Microsoft Corporation (www.microsoft.com), with Reserved Font Name Selawik. "
+             "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic). "
              "Modifications (c) 2026 Rizonetech / Impossible OS.")
 LICENSE = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
            "This license is available with a FAQ at: https://openfontlicense.org")
-DESCRIPTION = ("Selenium UI is a modified version of Selawik (Microsoft, SIL OFL 1.1), made for Impossible OS: "
+DESCRIPTION = ("Selenium UI is an interface family for Impossible OS with Latin and monotonic Greek, "
                "collision-checked kerning, italics with a cursive a, a variable weight axis, extra figures and UI symbols.")
 
 src, out = sys.argv[1], sys.argv[2]
@@ -261,7 +264,7 @@ for m, wv in MASTERS:
     i.openTypeNameManufacturer = "Rizonetech / Impossible OS"
     i.openTypeNameManufacturerURL = None
     i.openTypeNameDescription = DESCRIPTION
-    i.openTypeNameDesigner = "Aaron Bell (Selawik); Selenium UI changes by Rizonetech / Impossible OS"
+    i.openTypeNameDesigner = "Aaron Bell, The Noto Project Authors and Rizonetech / Impossible OS"
     i.openTypeOS2VendorID = "RZNT"      # 1.100: collection vendor ID in the build itself
     i.openTypeOS2Type = []
     i.versionMajor, i.versionMinor = VERSION
@@ -517,10 +520,10 @@ for m, wv in MASTERS:
 COMMA_FLOOR = 8 - min(record["win"][1] for record in METRICS.values())
 COMMA_CASE_GAP = -100   # the capital form sits under a flat base, so it may come a little closer
 COMMA_SRC = {"Light": ("Light", "Regular", 0.45), "Regular": ("Regular", "Bold", 0.35), "Bold": ("Regular", "Bold", 1.35)}
-from fontTools.pens.boundsPen import BoundsPen as _BP
+from fontTools.pens.boundsPen import BoundsPen
 def _fit_below(cts, top):
     """cts: list of contours of (x, y, type, smooth). Scale about (centre x, top) so the curve's bottom is COMMA_FLOOR."""
-    bp = _BP(None)
+    bp = BoundsPen(None)
     from ufoLib2.objects import Glyph as _G
     tmp = _G(); pp = tmp.getPointPen()
     for ct in cts:
@@ -600,6 +603,51 @@ for name in F["Regular"].keys():
             fixed_order.append((m, name))
 print("contour order fixed:", fixed_order)
 
+
+class GreekPen(BasePen):
+    """Decompose the donor and convert quadratic segments exactly to UFO cubics."""
+    def __init__(self, source, target, scale):
+        super().__init__(source)
+        self.pen = ReverseContourPen(target.getPen())
+        self.scale = scale
+
+    def point(self, pt):
+        return tuple(round(x * self.scale) for x in pt)
+
+    def _moveTo(self, pt):
+        self.pen.moveTo(self.point(pt))
+
+    def _lineTo(self, pt):
+        self.pen.lineTo(self.point(pt))
+
+    def _curveToOne(self, a, b, c):
+        self.pen.curveTo(self.point(a), self.point(b), self.point(c))
+
+    def _closePath(self):
+        self.pen.closePath()
+
+
+# Match case heights before interpolation, oblique construction and measured spacing.
+alphabet = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρςστυφχψω"
+greek = alphabet + "ΆΈΉΊΌΎΏάέήίόύώΪΫϊϋΐΰ;΄΅·"
+with TTFont(sys.argv[3]) as donor:
+    mapping = donor.getBestCmap()
+    for master, weight in MASTERS:
+        font = F[master]
+        source = donor.getGlyphSet(location={"wght": weight})
+        scales = {}
+        for key in ("x", "H"):
+            sample = source[mapping[ord(key)]]
+            pen = BoundsPen(source)
+            sample.draw(pen)
+            scales[key] = bounds(font, key)[3] / pen.bounds[3]
+        for char in greek:
+            scale = scales["x" if char.islower() else "H"]
+            original = source[mapping[ord(char)]]
+            glyph = add_glyph(font, f"uni{ord(char):04X}", original.width * scale, ord(char))
+            original.draw(GreekPen(source, glyph, scale))
+
+
 # ---------------------------------------------------------------- check compatibility of new glyphs
 ref = F["Regular"]
 bad = []
@@ -618,7 +666,7 @@ if bad:
 # ---------------------------------------------------------------- features
 CASE = [n for n in ref.keys() if n.endswith(".case") and "comb" not in n]
 fea_old = ref.features.text
-keep = fea_old.split("feature aalt")[0]   # languagesystems
+keep = fea_old.split("feature aalt")[0] + "\nlanguagesystem grek dflt;\n"
 import re
 blocks = {}
 for tag in ("ccmp", "locl"):
@@ -707,8 +755,9 @@ PUNCT = ["period", "comma", "colon", "semicolon", "hyphen", "endash", "emdash", 
          "parenleft", "parenright", "bracketleft", "bracketright", "braceleft", "braceright", "slash",
          "backslash", "question", "exclam", "guillemetleft", "guillemetright", "guilsinglleft", "guilsinglright",
          "asterisk", "ampersand", "AE", "OE", "ae", "oe", "germandbls", "Thorn", "thorn", "Eth", "eth"]
-KSET = [n for n in UC + LC + PUNCT if n in ref]
-LETTERS = set(UC + LC + ["AE", "OE", "ae", "oe", "germandbls", "Thorn", "thorn", "Eth", "eth"])
+GREEK = [f"uni{ord(c):04X}" for c in alphabet]
+KSET = [n for n in UC + LC + PUNCT + GREEK if n in ref]
+LETTERS = set(UC + LC + GREEK + ["AE", "OE", "ae", "oe", "germandbls", "Thorn", "thorn", "Eth", "eth"])
 cmap = {u: g.name for g in ref for u in g.unicodes}
 
 def base_of(name):
@@ -832,8 +881,7 @@ for (a, b), v in MANUAL.items():
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 from shapely.affinity import translate
-from fontTools.pens.basePen import BasePen as _BP
-class PolyPen(_BP):
+class PolyPen(BasePen):
     def __init__(s, gs): super().__init__(gs); s.c = []; s.cur = []
     def _moveTo(s, p): s.cur = [p]
     def _lineTo(s, p): s.cur.append(p)
