@@ -44,24 +44,31 @@ title: "TODO-01 -- System Fonts"
 
 ## 1. Selenium UI at interface sizes
 
-The OS will draw with FreeType, and its type ramp runs from 12 to 68 pixels. Nobody has looked at Selenium UI there yet.
+> **Started:** 2026-12-17T09:03Z
+
+**Corrected 2026-12-17:** The original plan assumed eight sizes and no host requirement. Impossible OS at `44d8c16eb89953edea16d23c7c881e3314f305b2` has eight roles at seven sizes in `include/desktop/theme_tokens.h`. Body and Body Strong both use 14 px. The rebuild and ledger require the licensed host. FreeType is the target in `docs/graphics/text-fonts.md`. This is a render study, not a live desktop test.
 
 **Phase:** 2
-**Needs:** none
+**Needs:** windows-host
 **Surface:** no
+
+**Threat model:** Linux or WSL with pinned Python dependencies, trusted regular static font files from this pack and pinned OS Git objects, licensed host inputs through the existing private workflow only. One tracked writer. Use a fresh runner-owned output directory, never write into OS or follow untrusted links. Untrusted font parsing, hostile concurrent replacement and Windows-native execution are outside scope.
 
 **Build order:**
 
-1. Write `tools/ramp.py`, which draws the ramp with FreeType. Done when: it writes one picture per style.
-2. Fix what is wrong in the build source. Done when: the pictures are clean.
+1. Capture the 1.101 baseline before changing sources. Compare the three installed faces with OS resources/fonts/selawk.ttf, selawksb.ttf and selawkb.ttf by pinned contents. Use the two Start menu lists and search placeholder from OS src/desktop/desktop.c (11 labels). Include diagnostic straight stems and inspect all sheets visually. Done when: each baseline sheet contains all sizes and labels.
+2. Render grayscale with FreeType 2.13.2, native hints, normal target, no embedded bitmaps and HarfBuzz 15.0.0 shaped advances. Record versions and pixel placement. Report wider shaped advances and taller ink separately from line metrics. Preserve measured layout as required by [the font design](../../docs/specs/2026-12-15-font-system-design.md). Done when: each increase is recorded with both measurements.
+3. Reject missing or mismatched references and existing output destinations with a path diagnostic and nonzero exit. Exercise refusal and retry in a fresh directory. Discard only incomplete owned scratch output. Keep prior published evidence in Git. Done when: refusal and retry tests pass.
 
-- [ ] Draw the eight sizes of the OS type ramp and 9 to 16 px in Regular, Semibold and Bold with `tools/ramp.py`. Done when: the pictures are in the review and every uneven stem is listed. Cheaper substitute: a browser screenshot.
-- [ ] Draw the same sizes beside Selawik with the interface words of the OS. Done when: each label that grows wider or taller is listed for the OS. Cheaper substitute: one sentence.
-- [ ] Correct the listed stems, heights and spacing in `families/selenium-ui/source/`. Done when: a second set of pictures has none of them and `tools/widths.py` passes. Cheaper substitute: a larger size.
-- [ ] Publish the line metrics the OS should use in `families/selenium-ui/docs/README.md`. Done when: ascent, descent and line gap are given in em and at each ramp size. Cheaper substitute: the raw table.
+- [ ] Draw Regular, Semibold and Bold with `tools/ramp.py` at 9 through 16 px plus all OS roles (12, 14, 14 strong, 18, 20, 28, 40, 68). Done when: the review links each baseline and final sheet and lists each uneven stem found with size, style and glyph. Cheaper substitute: a browser screenshot.
+- [ ] Compare Selenium UI beside Selawik with `tools/ramp.py`. Done when: both sets show the 11 OS labels at every size in each face and a reproducible report lists every width or ink height increase for the OS. Cheaper substitute: one sentence.
+- [ ] Add a rendered defect regression in `tests/test_ramp.py`. Done when: a measured defect fails with 1.101 and passes on the corrected installed face under the same render settings. Cheaper substitute: testing pack consistency alone.
+- [ ] Correct confirmed defects in outlines or hinting in `families/selenium-ui/source/`. Done when: final pictures and regression confirm every correction, layout_sha256 is unchanged and `tools/widths.py` passes against fresh measurements. Cheaper substitute: a larger size.
+- [ ] Publish the three installed faces' line metrics in `families/selenium-ui/docs/README.md`. Done when: ascent, descent and line gap in em and at each role are verified from the fonts, with rounding and source table named. Cheaper substitute: the raw table.
+- [ ] Rebuild Selenium UI 1.102 per `docs/rebuild.md`. Done when: desktop, web, variable, catalogue, version references, documentation, both specimens, review evidence and installed pack agree, isolated rebuild is equal and site and pack checks pass. Release the changed pack after green stamp per the runner brief. Cheaper substitute: replacing a single binary.
 - [ ] Commit: `selenium-ui: interface sizes`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_ramp.py` passes after the rendered regression failed on 1.101. Run the full suite and the site, width and pack checks with the same dependencies.
 
 ## 2. Greek in Selenium UI
 
