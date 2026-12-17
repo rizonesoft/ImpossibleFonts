@@ -2,6 +2,7 @@
 import copy
 import json
 import os
+import time
 from pathlib import Path
 from unittest import mock
 import yaml
@@ -14,6 +15,8 @@ from os_sync import create_tag
 class Publish(Tree):
     def setUp(self):
         super().setUp()
+        # Keep subprocess and HTTP server clocks real while simulating the publisher deadline.
+        self.enterContext(mock.patch.object(publisher, "time", mock.Mock(wraps=time)))
         self.tag = "v2.010"
         self.git("update-ref", "refs/remotes/origin/main", self.head)
         self.event = self.root / "event.json"
@@ -123,7 +126,7 @@ class Publish(Tree):
         run["status"] = "in_progress"
         with mock.patch.object(publisher.time, "sleep", side_effect=lambda _: run.update(status="completed")) as wait:
             self.execute()
-        wait.assert_called_once()
+        wait.assert_called_once_with(60)
         self.assertTrue(self.release["prerelease"])
         self.assertEqual(self.release["make_latest"], "false")
         self.assertEqual(self.changes.count("PATCH"), 1)
@@ -241,6 +244,7 @@ class Publish(Tree):
 
         fixture = self
         errors = []
+        downloads = []
 
         class Service(BaseHTTPRequestHandler):
             def log_message(self, *args):
@@ -263,6 +267,13 @@ class Publish(Tree):
                     if not path.startswith("releases/assets/"):
                         fixture.assertFalse(public)
                     value = fixture.api(path, self.command, payload, public)
+                    if path.startswith("releases/assets/"):
+                        downloads.append((public, path))
+                    if (case == "interrupted" and self.command == "POST" and len(fixture.uploads) == 3
+                            or case == "lost" and self.command == "PATCH"):
+                        # The service accepted the request but the caller never got a success response.
+                        self.send_error(502)
+                        return
                     if case == "newer" and path.startswith("releases?") and len(fixture.uploads) == 37:
                         value.append(dict(tag_name="v2.011", draft=False, prerelease=False))
                     if case == "corrupt" and public:
@@ -302,11 +313,14 @@ urllib.request.urlopen = local
             thread = threading.Thread(target=server.serve_forever)
             thread.start()
             try:
-                for case in ("failed", "newer", "corrupt", "success"):
+                for case in ("failed", "newer", "corrupt", "success", "interrupted", "lost", "recovered"):
                     with self.subTest(case=case):
-                        self.release = None
-                        self.uploads.clear()
-                        self.changes.clear()
+                        # The final three invocations form one transaction across independent processes.
+                        if case not in ("lost", "recovered"):
+                            self.release = None
+                            self.uploads.clear()
+                            self.changes.clear()
+                        downloads.clear()
                         self.runs["pack.yml"][1]["conclusion"] = "failure" if case == "failed" else "success"
                         env = dict(self.env, PATH=os.environ["PATH"], PYTHONPATH=str(self.root), GH_TOKEN="fixture")
                         process = subprocess.Popen(command, cwd=self.root, env=env, start_new_session=True,
@@ -318,11 +332,24 @@ urllib.request.urlopen = local
                                 os.killpg(process.pid, signal.SIGKILL)
                                 process.communicate()
                         self.assertFalse(errors, errors)
-                        self.assertEqual(process.returncode, int(case != "success"), err)
+                        self.assertEqual(process.returncode, int(case not in ("success", "recovered")), err)
                         self.assertNotIn("Traceback", err)
-                        self.assertEqual(self.changes.count("PATCH"), int(case in ("corrupt", "success")))
-                        if case == "success":
+                        self.assertEqual(self.changes.count("PATCH"), int(case in ("corrupt", "success", "lost", "recovered")))
+                        if case in ("success", "recovered"):
                             self.assertIn("verified 37 published files", out)
+                            self.assertEqual(len({path for public, path in downloads if public}), 37)
+                            self.assertEqual(self.changes.count("POST"), 38)
+                            self.assertFalse(self.release["draft"])
+                        elif case == "interrupted":
+                            self.assertIn("502", err)
+                            self.assertTrue(self.release["draft"])
+                            self.assertEqual(len(self.uploads), 3)
+                        elif case == "lost":
+                            self.assertIn("502", err)
+                            self.assertFalse(self.release["draft"])
+                            self.assertEqual(len(self.uploads), 37)
+                            self.assertEqual(len({path for public, path in downloads if not public}), 37)
+                            self.assertEqual(self.changes.count("POST"), 38)
                         elif case == "newer":
                             self.assertEqual(len(self.uploads), 37)
                             self.assertIn("cannot replace latest release", err)
