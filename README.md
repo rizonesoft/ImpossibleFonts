@@ -126,13 +126,17 @@ Each family ZIP includes its fonts, licence files, documentation and substitutio
 
 ## How do I install them?
 
+Extract the ZIP first. The system collection puts the desktop fonts directly in `system/`. In a family ZIP, `<slug>` is the folder named after the archive. Look in `<slug>/fonts/ttf/` for desktop fonts or `<slug>/fonts/otc/` for Neodymium collections.
+
 | System | What to do |
 | --- | --- |
-| Windows | Select the fonts in `system/`, right-click and choose Install |
-| Linux | Copy them to `~/.local/share/fonts/` and run `fc-cache -f` |
-| Web | Use the WOFF2 files in `families/<family>/fonts/woff2/` |
+| Windows | Select the desktop font files, right-click and choose Install |
+| Linux | Copy the desktop fonts to `~/.local/share/fonts/` and run `fc-cache -f` |
+| Web | Use the family ZIP and take WOFF2 files from `<slug>/fonts/woff2/` |
 
-On Windows a substitution applies even where the original font is installed, so import `substitution/impossible-os-font-substitutes.reg` only on a system without the originals. On Linux, copy `substitution/45-impossible-os-fonts.conf` to `/etc/fonts/conf.d/`.
+Substitution is optional. A family ZIP provides its own rules in `<slug>/substitution/` or `<slug>/config/`. The system collection includes `system/impossible-os-font-substitutes.reg`. Windows applies substitutions even when the original fonts are installed, so import the registry file only on systems without the originals.
+
+The collection-wide Linux configuration is in the repository only. Copy [substitution/45-impossible-os-fonts.conf](substitution/45-impossible-os-fonts.conf) to `/etc/fonts/conf.d/` if you need those substitutions.
 
 ## How does Impossible OS use this repository?
 
