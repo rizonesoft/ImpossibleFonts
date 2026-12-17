@@ -8,7 +8,7 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 1: Pack and sync
 
-Sections: 17 | Checklist items: 120
+Sections: 17 | Checklist items: 121
 
 | Status | Reference  | Deliverable                                               | Needs                | Items |
 | ------ | ---------- | --------------------------------------------------------- | -------------------- | ----- |
@@ -28,7 +28,7 @@ Sections: 17 | Checklist items: 120
 | [x]    | D01 T03 §2 | Website for every reader and screen                       | none                 | 6     |
 | [x]    | D01 T03 §5 | Checked release publisher                                 | none                 | 8     |
 | [x]    | D01 T03 §3 | Downloads on the release page                             | none                 | 6     |
-| [ ]    | D01 T03 §4 | Guide for people who want to help                         | none                 | 5     |
+| [ ]    | D01 T03 §4 | Guide for people who want to help                         | none                 | 6     |
 
 ### Phase 2: Font quality
 
@@ -60,4 +60,4 @@ Sections: 21 | Checklist items: 118
 
 Progress: 14/38 verified sections, 1 withdrawn, 11 ready to run now.
 
-Checklist: 108/238 items completed (includes Commit items).
+Checklist: 108/239 items completed (includes Commit items).

@@ -172,24 +172,31 @@ The tag job in `.github/workflows/pre-commit-commits.yml` fails on new tags. In 
 
 ## 4. Guide for people who want to help
 
+> **Started:** 2026-12-17T07:10Z
+
 The repository is public, and a reader cannot tell how to report a wrong letter or which licence a drawing must have.
 
 **Phase:** 1
 **Needs:** none
 **Surface:** no
 
+**Corrected 2026-12-17:** The profile scores 42. The four original additions omit a pull request template, and GitHub private vulnerability reporting is disabled here. Use the owner's public GitHub profile email as the private destination for reports. Do not change shared settings. Verify the conduct template against the SDK and record differences in the review record.
+
+**Threat model:** Trusted repository and SDK policy sources, public GitHub rendering and community profile, Linux or WSL with Python 3.13 or 3.14. Treat reports and attached files as untrusted. Do not solicit private measurements, proprietary files, sensitive screenshots or public crash samples. No execution of attachments, automated issue submission, email or changes to hosted settings. Local edits only by the runner, with plain tracked files and normal Git recovery.
+
 **Build order:**
 
 1. Read what Impossible SDK has. Done when: the differences are listed.
-2. Write them for fonts. Done when: GitHub finds all three.
+2. Write them for fonts. Done when: GitHub finds all three root files, the issue form and the pull request template.
 
-- [ ] Write `CONTRIBUTING.md`: how to report a glyph, how to change a font in its source, and which licences a contribution may have. Done when: it names the commands of `tools/rebuild.py` and `tools/pack.py`. Cheaper substitute: a link to the SDK.
+- [ ] Write `CONTRIBUTING.md`: how to report a glyph, how to change a font in its source, and which licences a contribution may have. Done when: it distinguishes comparison in `tools/rebuild.py` from generation, covers licensed-host constraints, specimens, `tools/site.py`, `tools/pack.py` and tests, and cites `LICENSES.md`. Cheaper substitute: a link to the SDK.
 - [ ] Write `SECURITY.md`: how to report a font file that crashes a program. Done when: it names a private way to report. Cheaper substitute: the issue list.
 - [ ] Take `CODE_OF_CONDUCT.md` from Impossible SDK. Done when: the contact is right. Cheaper substitute: leaving it out.
 - [ ] Add an issue form `.github/ISSUE_TEMPLATE/glyph.yml` that asks for family, style, character, size and a picture. Done when: GitHub shows it. Cheaper substitute: a blank issue.
+- [ ] Add `.github/PULL_REQUEST_TEMPLATE.md` for font source, permissions and proof. Done when: GitHub recognizes the template and the profile reaches 100. Cheaper substitute: free text.
 - [ ] Commit: `docs: how to help`
 
-**Test checkpoint:** `gh api repos/rizonesoft/ImpossibleFonts/community/profile --jq .health_percentage` prints 100 after the push.
+**Test checkpoint:** `gh api repos/rizonesoft/ImpossibleFonts/community/profile --jq .health_percentage` prints 100 after the push. Check actual profile entries, rendered documents and the GitHub glyph form without posting. Assert the required fields and private contact locally. Retry transient indexing delays and record any host limitation.
 
 ## 5. Checked release publisher
 
