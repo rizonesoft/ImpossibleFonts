@@ -86,11 +86,24 @@ title: "TODO-01 -- System Fonts"
 
 ## 2. Greek in Selenium UI
 
+> **Started:** 2026-12-17T13:23Z
+
 **Groomed 2026-12-15:** Cyrillic moved to section 5. Segoe UI has both, and without them a Greek interface falls back to another design.
 
 **Phase:** 2
-**Needs:** none
+**Needs:** windows-host
 **Surface:** no
+
+**Corrected 2026-12-17:** Section 1 established the licensed host requirement. Test the released 1.101 before changing the sources. Extend the existing Selawik masters with the open Noto Sans 2.015 drawings already pinned for Tungsten Dings. Keep Selenium UI's Latin advances and reviewed interface ramp. Cyrillic is section 5 and drawn italics are section 6.
+
+**Threat model:** Linux or WSL with recipe Python 3.13, pinned public source files and local private measurements on the licensed Windows host. Use the existing isolated rebuild, hash checks, exclusive lock and ordinary files. Reject missing, linked, special or corrupt inputs. No network in the recipe, no private inputs in public proofs and no hostile path replacement during a build. Only the runner publishes tracked files. Use fresh scratch destinations, preserve the last good outputs on failure and test recovery after invalid input.
+
+**Proof:**
+
+1. Pin the public Noto Sans variable font in `pack/bases.json`. Preserve both copyrights in name ID 0 and the shipped OFL notice, record the reserved name and update `LICENSES.md`. Verify the isolated build with both open inputs.
+2. Cover U+0391 to U+03A9 except U+03A2, U+03B1 to U+03C9 including final sigma, ΆΈΉΊΌΎΏάέήίόύώΪΫϊϋΐΰ and U+037E, U+0384, U+0385, U+0387. Check cmap, ink, advances, NFC and decomposed shaping in all 12 TTF and 12 WOFF2 files, including named masters of both variables. Verify Selenium UI wins for κόσμος and Argon still covers an absent Greek letter.
+3. Fit the forms to the Selenium masters, include Greek in kerning and collision checks, verify active pair adjustments with HarfBuzz and look at actual Greek labels at interface sizes. Count every Greek letter in each measured style in `tools/widths.py`. Refuse any discrepancy. Verify the ledger and keep the input measurements private.
+4. Bump source and embedded versions together, rebuild, update the catalogue and layout hash, docs, both specimens, site and generated system. Check the previous Latin study, repeat the isolated build, run the site audit and pack tests and verify the published release after stamping.
 
 **Build order:**
 
@@ -101,9 +114,10 @@ title: "TODO-01 -- System Fonts"
 - [ ] Add the monotonic Greek alphabet with its accents in all 10 static styles and both variable fonts. Done when: a test finds every letter of the alphabet in each. Cheaper substitute: Regular only.
 - [ ] Match the widths Segoe UI has, with the private measurements. Done when: `tools/widths.py` counts the Greek letters as equal. Cheaper substitute: the widths of the source.
 - [ ] Space and kern them and look at them at interface sizes with `tools/ramp.py`. Done when: the pictures are in the review. Cheaper substitute: default spacing.
+- [ ] Publish Selenium UI 1.102 through `tools/pack.py`. Done when: an isolated rebuild matches, both specimens show Greek and the site and generated pack checks pass. Cheaper substitute: updating the desktop faces only. Source: AGENTS.md and the family build guide.
 - [ ] Commit: `selenium-ui: Greek`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+**Test checkpoint:** Run `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_greek.py` and the same environment with `python tools/pack.py check`. Both must exit 0. The Greek coverage check must fail on 1.101. Check all ten measured styles with `tools/widths.py` and all named weights of the variables against the statics.
 
 ## 3. SDK symbols judged one by one
 
