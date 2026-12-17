@@ -85,8 +85,34 @@ def status(imported=False):
     return verdict(state, imported)
 
 
+VERSION = re.compile(r"v([1-9][0-9]*)\.([0-9]{3})")
+TEST = re.compile(r"release-test-[a-f0-9]{32}")
+
+
+def annotation(root, tag, commit):
+    """Derive a single permitted annotated object from the push ref and commit.
+
+    Use the commit timestamp and project identity so verification never has to
+    trust a fresh lookup of a movable ref. Release notes go to the OS separately.
+    """
+    if not (VERSION.fullmatch(tag) or TEST.fullmatch(tag)):
+        raise SyncError("invalid release tag")
+    timestamp = git(root, "show", "-s", "--format=%ct", commit)
+    tree = git(root, "rev-parse", f"{commit}:system")
+    return (f"object {commit}\ntype commit\ntag {tag}\ntagger Impossible Fonts <> {timestamp} +0000\n\n"
+            f"Impossible Fonts {tag}\nsystem {tree}\n").encode()
+
+
+def create_tag(root, tag, commit):
+    data = annotation(root, tag, commit)
+    oid = subprocess.check_output(["git", "mktag"], cwd=root, input=data).decode().strip()
+    ref = "refs/tags/" + tag
+    if git(root, "rev-parse", "--verify", "--quiet", ref, check=False) != oid:
+        git(root, "update-ref", ref, oid, "0"*40)
+
+
 def release(version, changes):
-    if not re.fullmatch(r"\d+\.\d{3}", version) or not changes.strip() or "\n" in changes:
+    if not VERSION.fullmatch("v" + version) or not changes.strip() or "\n" in changes:
         raise SyncError("expected a version such as 2.001 and one line saying what changed")
     commit = git(ROOT, "rev-parse", "HEAD")
 
@@ -103,8 +129,7 @@ def release(version, changes):
     existing = git(ROOT, "rev-parse", "--verify", "--quiet", f"refs/tags/{tag}^{{commit}}", check=False)
     if existing and existing != commit:
         raise SyncError(f"{tag} already names {existing[:12]}: a published tag never moves")
-    if not existing:
-        git(ROOT, "tag", "-a", tag, "-m", f"Impossible Fonts {version}: {changes}", commit)
+    create_tag(ROOT, tag, commit)
     git(ROOT, "push", "--quiet", "origin", f"refs/tags/{tag}")
     tree = git(ROOT, "rev-parse", f"{commit}:system")
     body = f"{tag}\ncommit {commit}\nsystem/ tree {tree}\n{changes}\n"

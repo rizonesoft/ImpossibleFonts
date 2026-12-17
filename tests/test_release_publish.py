@@ -1,4 +1,5 @@
 """Exercise the workflow entry point against an in-memory GitHub service."""
+import copy
 import json
 import os
 from pathlib import Path
@@ -7,6 +8,7 @@ import yaml
 
 from test_release_assets import Tree, ROOT
 import release_publish as publisher
+from os_sync import create_tag
 
 
 class Publish(Tree):
@@ -24,7 +26,7 @@ class Publish(Tree):
 
     def configure(self, tag):
         self.tag = tag
-        self.git("tag", "-a", tag, "-m", "test")
+        create_tag(self.root, tag, self.head)
         self.oid = self.git("rev-parse", tag)
         self.payload = dict(ref="refs/tags/"+tag, created=True, deleted=False, forced=False,
                             before="0"*40, after=self.head)
@@ -45,6 +47,9 @@ class Publish(Tree):
                                      for name in names]
 
     def api(self, path, method="GET", data=None, public=False):
+        return copy.deepcopy(self.response(path, method, data, public))
+
+    def response(self, path, method, data, public):
         if method != "GET":
             self.changes.append(method)
         if path == "actions/runs/10":
@@ -72,7 +77,14 @@ class Publish(Tree):
             return self.release["assets"][-1]
         if path.startswith("releases/assets/"):
             self.assertEqual(public, not self.release["draft"])
-            return list(self.uploads.values())[int(path.split("/")[-1])-1]
+            index = int(path.split("/")[-1])-1
+            if method == "DELETE":
+                asset = self.release["assets"].pop(index)
+                self.assertEqual(asset["state"], "starter")
+                return None
+            asset = self.release["assets"][index]
+            asset["download_count"] = asset.get("download_count", 0) + 1
+            return list(self.uploads.values())[index]
         if path == "releases/11" and method == "PATCH":
             self.assertEqual(len(self.uploads), 37)
             self.release.update(data)
@@ -186,3 +198,35 @@ class Publish(Tree):
         with self.assertRaisesRegex(ValueError, "main"):
             self.execute()
         self.assertFalse(self.changes)
+
+    def test_replaced_before_checkout(self):
+        self.git("tag", "-d", self.tag)
+        self.git("tag", "-a", self.tag, "-m", "different annotation")
+        self.oid = self.git("rev-parse", self.tag)
+        with self.assertRaises(ValueError):
+            self.execute()
+        self.assertFalse(self.changes)
+
+    def test_late_success(self):
+        run = self.runs["pack.yml"][1]
+        run["status"] = "in_progress"
+        with mock.patch.object(publisher.time, "sleep", side_effect=lambda _: run.update(status="completed")), \
+                mock.patch.object(publisher.time, "monotonic", side_effect=[0, 4499, 4501, 4501]):
+            with self.assertRaisesRegex(ValueError, "deadline"):
+                self.execute()
+        self.assertFalse(self.changes)
+
+    def test_resume_empty_starter(self):
+        def broken(path, method="GET", data=None, public=False):
+            if "/assets?name=" in path:
+                self.release["assets"].append(dict(id=1, name=path.split("=")[1], state="starter",
+                                                   uploader={"login": "github-actions[bot]"}, size=0))
+                raise OSError("502")
+            return self.api(path, method, data, public)
+        with self.assertRaises(OSError):
+            self.execute(broken)
+        with mock.patch.dict(self.release["assets"][0], {"size": 8}), self.assertRaises(ValueError):
+            self.execute()
+        self.execute()
+        self.assertEqual(self.changes.count("DELETE"), 1)
+        self.assertFalse(self.release["draft"])

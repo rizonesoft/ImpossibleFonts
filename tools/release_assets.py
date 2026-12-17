@@ -80,7 +80,7 @@ def catalogue(root):
                 CATALOGUE, "invalid or repeated slug")
         portable(slug)
         licences = family["licence_files"]
-        require(isinstance(licences, list) and licences and len(set(licences)) == len(licences),
+        require(isinstance(licences, list) and licences and len({name.lower() for name in licences}) == len(licences),
                 slug, "missing or duplicate licences")
         for name in licences:
             portable(name)

@@ -241,3 +241,30 @@ class TagGate(Tree):
         self.file.chmod(0o755)
         with self.assertRaisesRegex(ValueError, "dirty"):
             assets.run(self.root, check=True)
+
+    def test_duplicate_root_licences(self):
+        path = self.root / "pack/families.json"
+        data = json.loads(path.read_text())
+        data["families"][0]["licence_files"].append("License")
+        path.write_text(json.dumps(data))
+        (self.root / "families/family-0/License").write_text("more")
+        self.git("add", "families", "pack")
+        self.git("commit", "-qm", "collision")
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            assets.run(self.root)
+
+    def test_real_hook_rejects_removed_private_blob_on_orphan_history(self):
+        scripts = self.root / "scripts"
+        (scripts / "hooks").mkdir(parents=True)
+        for file in ("hooks/pre-commit", "private_fonts.py"):
+            shutil.copy(ROOT / "scripts" / file, scripts / file)
+        self.git("add", "scripts")
+        self.git("commit", "-qm", "trusted")
+        tip = self.git("rev-parse", "HEAD")
+        tree = self.git("rev-parse", "HEAD^{tree}")
+        (self.root / "private").write_text(json.dumps({"private_metrics": 1}))
+        self.git("add", "private")
+        orphan = self.git("commit-tree", self.git("write-tree"), "-m", "private")
+        clean = self.git("commit-tree", tree, "-p", orphan, "-m", "removed")
+        self.git("update-ref", "HEAD", clean)
+        self.gate(orphan + ": private reference", tip)

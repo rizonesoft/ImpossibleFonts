@@ -81,6 +81,12 @@ class Sync(unittest.TestCase):
                 os_sync.release("2.005", "changed")
             self.assertEqual(os_sync.git(remote, "rev-parse", "v2.005"), tag)
 
+    def test_release_version_grammar(self):
+        for value in ("0.010", "02.010", "2.٠١٠"):
+            with mock.patch.object(os_sync, "git", side_effect=AssertionError("invalid tag reached Git")):
+                with self.assertRaises(os_sync.SyncError):
+                    os_sync.release(value, "fixture")
+
     def test_before_the_import(self):
         self.assertEqual(self.state({}, None), "not-registered")
         self.assertEqual(self.state(self.pinned(None), None), "not-imported")

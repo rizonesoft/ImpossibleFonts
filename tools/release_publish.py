@@ -10,11 +10,10 @@ import sys
 import time
 from urllib.request import Request, urlopen
 
+from os_sync import TEST, VERSION, annotation
 from release_assets import catalogue, git, require, run
 
 REPO = "rizonesoft/ImpossibleFonts"
-VERSION = re.compile(r"v([1-9][0-9]*)\.([0-9]{3})")
-TEST = re.compile(r"release-test-[a-f0-9]{32}")
 CHECKS = {
     "pre-commit-commits.yml": {"pre-commit checks on every commit"},
     "pack.yml": {"archives", "check", "site-label", "remaining", "fontforge", "measured (11)", "measured (42)", "registry"},
@@ -33,6 +32,8 @@ def github(path, method="GET", data=None, public=False):
     if not public:
         request.add_unredirected_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])
     with urlopen(request, timeout=180) as response:
+        if response.status == 204:
+            return None
         return response.read() if binary else json.load(response)
 
 
@@ -87,15 +88,31 @@ def readback(api, release, expected, hashes, partial=False):
     require(release.get("author", {}).get("login") == "github-actions[bot]" and
             all(release.get(k) == v for k, v in expected.items()), expected["tag_name"], "foreign release")
     seen = set()
+    starters = {}
     for asset in release["assets"]:
         name = asset["name"]
-        require(name in hashes and name not in seen and asset["state"] == "uploaded", name, "conflicting asset")
+        require(name in hashes and name not in seen and name not in starters, name, "conflicting asset")
+        if partial and release["draft"] and asset["state"] == "starter" and asset["size"] == 0 and (
+                asset["uploader"]["login"] == "github-actions[bot]"):
+            starters[name] = asset["id"]
+            continue
+        require(asset["state"] == "uploaded", name, "unfinished asset")
         data = api(f"releases/assets/{asset['id']}", public=not release["draft"])
         require(hashlib.sha256(data).hexdigest() == hashes[name], name, "download mismatch")
         seen.add(name)
     missing = hashes.keys() - seen
     require(not missing or partial and release["draft"], expected["tag_name"], "incomplete release")
+    for asset_id in starters.values():
+        api(f"releases/assets/{asset_id}", "DELETE")
     return missing
+
+
+def identity(release):
+    # GitHub updates download counts as we verify the assets.
+    metadata = ("id", "tag_name", "name", "body", "draft", "prerelease", "target_commitish")
+    files = ("id", "name", "state", "size", "digest", "updated_at")
+    return ([release.get(k) for k in metadata], release["author"]["login"],
+            sorted(tuple(asset.get(k) for k in files) for asset in release["assets"]))
 
 
 def main(api=github):
@@ -113,6 +130,7 @@ def main(api=github):
     tree = git(root, "rev-parse", sha+":system").decode().strip()
     require(event["after"] in (sha, oid) and git(root, "rev-parse", ref+"^{commit}").decode().strip() == sha
             and git(root, "rev-parse", "HEAD").decode().strip() == sha, ref, "wrong commit")
+    require(git(root, "cat-file", "tag", oid) == annotation(root, tag, sha), ref, "unexpected annotation")
     ancestor = subprocess.run(["git", "merge-base", "--is-ancestor", sha, "refs/remotes/origin/main"], cwd=root)
     require(ancestor.returncode == 0, ref, "tagged commit outside main history")
 
@@ -123,9 +141,13 @@ def main(api=github):
     current()
     created = datetime.fromisoformat(api("actions/runs/"+run_id)["created_at"])
     deadline = time.monotonic() + 75*60
-    while not checks(api, tag, sha, created):
-        require(time.monotonic() < deadline, tag, "checks pending or missing, rerun after success")
-        time.sleep(60)
+    while True:
+        ready = checks(api, tag, sha, created)
+        remaining = deadline - time.monotonic()
+        require(remaining > 0, tag, "checks deadline exceeded, rerun after success")
+        if ready:
+            break
+        time.sleep(min(60, remaining))
     hashes = run(root, commit=sha)
     inventory = "\n".join(f"- {slug}.zip ({f['name']} {f['version']})" for slug, f in sorted(catalogue(root).items()))
     body = (f"Impossible Fonts {tag}\n\nCommit {sha}\n\nSystem tree {tree}\n\n"
@@ -145,7 +167,7 @@ def main(api=github):
         readback(api, draft, expected, hashes)
         require(checks(api, tag, sha, created), tag, "checks changed before publication")
         latest = find(api, tag, test)
-        require(latest and latest["id"] == draft["id"] and latest["draft"] and latest == draft,
+        require(latest and latest["id"] == draft["id"] and latest["draft"] and identity(latest) == identity(draft),
                 tag, "draft changed before publication")
         current()
         api(path, "PATCH", dict(draft=False, make_latest="false" if test else "true"))
