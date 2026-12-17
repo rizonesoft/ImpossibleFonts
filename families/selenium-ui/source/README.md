@@ -10,4 +10,4 @@ The three upright masters take monotonic Greek from the Noto Sans weight axis. T
 
 Version 1.101 corrected the embedded names and version at source. Semibold Italic now uses its own measured horizontal header line gap in desktop and web formats.
 
-Source Sans 3 supplies Cyrillic at the three drawing weights, including the language alternates. Keep the drawn italic outlines separate from the Latin slant. Fit each localized form to the advance of the corresponding default letter. Generate tnum components after fitting, centering the unchanged digit in the widest digit cell for each master.
+Source Sans 3 supplies Cyrillic at the three drawing weights, including the language alternates. Keep the drawn italic outlines separate from the Latin slant. Fit each localized form to the advance of the corresponding default letter. Generate tnum components after fitting, centering the unchanged digit in the widest digit cell for each master. Apply tnum after fraction and script substitutions, then select a separate tabular slashed zero when zero is enabled.

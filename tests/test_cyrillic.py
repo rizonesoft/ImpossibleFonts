@@ -9,7 +9,7 @@ import uharfbuzz as hb
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.ttLib import TTFont
 
-from test_greek import FONTS, face, widths
+from test_greek import FONTS, WEIGHTS, face, widths
 
 UPPER = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯЂЃЄЅІЇЈЉЊЋЌЍЎЏҐ"
 LETTERS = UPPER + UPPER.lower()
@@ -60,6 +60,13 @@ class Cyrillic(unittest.TestCase):
                     f = face(tt)
                     if int(weight):
                         f.set_variations({"wght": int(weight)})
+                    if int(weight):
+                        label = next(n for n, w in WEIGHTS.items() if w == int(weight))
+                        if "Italic" in style:
+                            label = "Italic" if label == "Regular" else label + "Italic"
+                        static, = FONTS.glob(f"*/SeleniumUI-{label}.{ext}")
+                        with TTFont(static) as fixed:
+                            self.check_advances(f, fixed)
                     cmap = tt.getBestCmap()
                     row = [(c, f.get_glyph_h_advance(f.get_nominal_glyph(c)))
                            for c in sorted(cmap) if chr(c) not in LETTERS + "ʼ"]
@@ -86,6 +93,42 @@ class Cyrillic(unittest.TestCase):
                         self.assertTrue(all(g and a > 0 for g, a in run))
                         self.assertEqual(run, shape(f, unicodedata.normalize("NFD", text), lang))
                         self.check_forms(tt, f, lang, "Italic" in style)
+
+    def check_advances(self, variable, fixed):
+        cmap = fixed.getBestCmap()
+        for char in LETTERS + "ʼ":
+            gid = variable.get_nominal_glyph(ord(char))
+            self.assertEqual(variable.get_glyph_h_advance(gid), fixed["hmtx"][cmap[ord(char)]][0], char)
+
+    def test_variable_advance_drift(self):
+        with TTFont(FONTS / "variable/SeleniumUI-Variable.ttf") as tt, TTFont(
+                FONTS / "ttf/SeleniumUI-Regular.ttf") as fixed:
+            key = tt.getBestCmap()[ord("А")]
+            width, bearing = tt["hmtx"][key]
+            tt["hmtx"][key] = width + 100, bearing
+            with self.assertRaisesRegex(AssertionError, "А"):
+                self.check_advances(face(tt), fixed)
+
+    def test_numeric_combinations(self):
+        for path in FONTS.glob("*/*"):
+            with TTFont(path) as tt:
+                f = face(tt)
+                for weight in WEIGHTS.values() if "fvar" in tt else [None]:
+                    if weight:
+                        f.set_variations({"wght": weight})
+                    for feature in ("frac", "sups", "subs", "sinf", "numr", "dnom"):
+                        with self.subTest(path=path.name, weight=weight, feature=feature):
+                            text = "1/2" if feature == "frac" else DIGITS
+                            expected = shape(f, text, "", **{feature: True})
+                            self.assertNotEqual(expected, shape(f, text, ""))
+                            self.assertEqual(shape(f, text, "", tnum=True, **{feature: True}), expected)
+                    with self.subTest(path=path.name, weight=weight, feature="zero"):
+                        normal, = shape(f, "0", "", zero=True)
+                        tab, = shape(f, "0", "", tnum=True)
+                        slash, = shape(f, "0", "", zero=True, tnum=True)
+                        self.assertEqual(tab[1], slash[1])
+                        self.assertNotEqual(drawing(f, tab[0]), drawing(f, slash[0]))
+                        self.assertEqual(drawing(f, normal[0]), drawing(f, slash[0]))
 
     def check_forms(self, tt, f, lang, italic):
         changes = {"bg": "ДЛФвджзклфю" if italic else "ДЛФвгджзийклптфцшщюѝ",

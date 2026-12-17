@@ -73,7 +73,8 @@ class Fallback(unittest.TestCase):
         for lang, word in zip(("ru", "uk", "be", "bg", "sr", "mk"),
                               ("мир", "пʼять", "ўваход", "ѝ", "љубав", "ѓавол"), strict=True):
             self.assertEqual(self.resolve("Cyrl", word, lang), ("Selenium UI", 0))
-        self.assertEqual(self.resolve("Cyrl", "ЖҚ"), ("Argon", 0))
+        for clusters in (("Ж", "Қ"), ("и\u0306", "Қ"), ("г\u0301", "Қ")):
+            self.assertEqual([self.resolve("Cyrl", c) for c in clusters], [("Selenium UI", 0), ("Argon", 0)])
 
     def test_polytonic_fallback(self):
         from unittest.mock import patch

@@ -466,6 +466,11 @@ class Claims(unittest.TestCase):
                 self.assertEqual(len(section), 2)
                 body = section[1].split("\n## ")[0]
                 self.assertIn(family["layout_sha256"], body)
+                if slug == "selenium-ui":
+                    statics = [p.stem for p in (home / "fonts/ttf").glob("*.ttf")]
+                    self.assertEqual(len(statics), 10)
+                    self.assertCountEqual([s for s in body.splitlines() if "Cyrillic letters." in s],
+                                          [f"{style} matches all 96 Cyrillic letters." for style in statics])
                 if slug == "cesium":
                     for style in inventory[slug]:
                         with TTFont(home / "fonts/ttf" / (style + ".ttf")) as font:
@@ -626,6 +631,18 @@ class Claims(unittest.TestCase):
             if path == ROOT / "families/cesium/docs/README.md":
                 return text.replace("All 94 Cyrillic letters", "All 95 Cyrillic letters")
             return text
+        with patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
+            Claims("test_public_ledger").test_public_ledger()
+
+    def test_missing_cyrillic_claim(self):
+        read = Path.read_text
+
+        def change(path, *args, **kwargs):
+            text = read(path, *args, **kwargs)
+            if path == ROOT / "docs/widths.md":
+                return text.replace("SeleniumUI-Light matches all 96 Cyrillic letters.", "")
+            return text
+
         with patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
             Claims("test_public_ledger").test_public_ledger()
 

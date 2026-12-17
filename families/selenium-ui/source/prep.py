@@ -739,7 +739,6 @@ fea = keep + "\n" + blocks["ccmp"] + "\n\n" + blocks["locl"] + f"""
 @case_on = [{' '.join(CASE)}];
 
 feature pnum {{ sub @fig by @fig_pnum; }} pnum;
-feature tnum {{ sub @fig by @fig_tnum; sub @fig_pnum by @fig_tnum; }} tnum;
 feature sups {{ sub @fig by @fig_sups; }} sups;
 feature subs {{ sub @fig by @fig_sinf; }} subs;
 feature sinf {{ sub @fig by @fig_sinf; }} sinf;
@@ -751,7 +750,8 @@ feature frac {{
     lookup FRAC_DNOM {{ sub [fraction @fig_dnom] @fig_numr' by @fig_dnom; }} FRAC_DNOM;
 }} frac;
 feature ordn {{ sub a by ordfeminine; sub o by ordmasculine; }} ordn;
-feature zero {{ sub zero by zero.zero; }} zero;
+feature tnum {{ sub @fig by @fig_tnum; sub @fig_pnum by @fig_tnum; }} tnum;
+feature zero {{ sub zero by zero.zero; sub zero.tnum by zero.zero.tnum; }} zero;
 feature case {{ sub @case_off by @case_on; }} case;
 """
 for m, _ in MASTERS:
@@ -805,10 +805,13 @@ if bad:
 for master, _ in MASTERS:
     font = F[master]
     cell = max(font[d].width for d in DIG)
-    for digit in DIG:
+    for digit in [*DIG, "zero.zero"]:
         # Centre the fitted ink, including the overhang of the drawn italic.
         ink = bounds(font, digit)
-        for suffix, width in ((".tnum", cell), (".pnum", font[digit + ".pnum"].width)):
+        forms = [(".tnum", cell)]
+        if digit != "zero.zero":
+            forms.append((".pnum", font[digit + ".pnum"].width))
+        for suffix, width in forms:
             glyph = add_glyph(font, digit + suffix, width)
             dx = round((width - ink.xMin - ink.xMax) / 2)
             glyph.getPen().addComponent(digit, (1, 0, 0, 1, dx, 0))

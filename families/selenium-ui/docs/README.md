@@ -114,7 +114,7 @@ and these fixes:
 
 ## Coverage
 
-578 mapped characters, 677 glyphs per upright static style and 674 per italic. The existing Latin repertoire includes Polish, Czech, Slovak, Hungarian, Romanian with comma below, Baltic, Turkish, Croatian, Slovenian, Icelandic and Welsh.
+578 mapped characters, 678 glyphs per upright static style and 675 per italic. The existing Latin repertoire includes Polish, Czech, Slovak, Hungarian, Romanian with comma below, Baltic, Turkish, Croatian, Slovenian, Icelandic and Welsh.
 
 Version 1.103 adds 96 Cyrillic letters for Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian, plus the modifier letter apostrophe in пʼять. The Cyrillic drawings come from [Source Sans 3](https://github.com/google/fonts/tree/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/sourcesans3) under the SIL Open Font License 1.1. Adobe reserves the name Source. The original notice is in the family licence. All 96 letters match the measured advances in every static style. The original 481 advances are unchanged at every named weight.
 
@@ -126,7 +126,7 @@ Version 1.102 added monotonic Greek. All 69 letters including final sigma, tonos
 
 ## OpenType features
 
-Regular and Bold use equal digit widths by default. Light, Semilight and Semibold use proportional defaults. This holds for both slopes. Use `tnum` for equal columns in every weight, or `pnum` for proportional digits.
+Regular and Bold use equal digit widths by default. Light, Semilight and Semibold use proportional defaults. This holds for both slopes. Use `tnum` for equal columns in every weight, or `pnum` for proportional digits. With `tnum`, slashed zero keeps its column width and fractions, superscripts and subscripts keep their specialized forms.
 
 Other features include `kern`, `mark`, `mkmk`, `ccmp`, `locl`, `case`, `sups`, `subs`, `sinf`, `numr`, `dnom`, `frac`, `ordn` and `zero`.
 

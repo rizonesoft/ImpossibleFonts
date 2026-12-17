@@ -21535,8 +21535,8 @@
   {
    "file": "SeleniumUI-Bold.ttf",
    "slug": "selenium-ui",
-   "bytes": 209220,
-   "sha256": "dd108349fffef840a18cd7cc7ada705dcb0d1014ac578bf4baa09bcf6aeeee8c",
+   "bytes": 209260,
+   "sha256": "e6f0c515764fcbb59a4e783c0476ff9f0f417bdeb2edb08eecfbcc51a7232ca7",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21598,8 +21598,8 @@
   {
    "file": "SeleniumUI-BoldItalic.ttf",
    "slug": "selenium-ui",
-   "bytes": 220976,
-   "sha256": "2403ec28923a8afd26ba451ec5ac83a4d275dde03031b6bfe7a54a575dd0e1c6",
+   "bytes": 221012,
+   "sha256": "c56e724e97c0dcb671640b4eb63ac4d6e921f8db52b8ee12a7d6c2348177dfdf",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21661,8 +21661,8 @@
   {
    "file": "SeleniumUI-Italic.ttf",
    "slug": "selenium-ui",
-   "bytes": 220148,
-   "sha256": "6bbb071d4fb88bfb62a9a8cfa016fea6d09949d5dc34cdcbbc2b7b87a7815058",
+   "bytes": 220184,
+   "sha256": "3f2937bc26f3cb2bd5b52c270f9091a8112ad2f97dff7da636cd9c16116ce4e9",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21724,8 +21724,8 @@
   {
    "file": "SeleniumUI-Light.ttf",
    "slug": "selenium-ui",
-   "bytes": 205104,
-   "sha256": "c1d5a516030c8af06b43b4eb4f0e9ea7ac4bcf690f9a1c4ef44505e25fece088",
+   "bytes": 205144,
+   "sha256": "a450650dc0e7d19c66dc8f01b376d2c21daeac699eb64c64726174e925a0557d",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21787,8 +21787,8 @@
   {
    "file": "SeleniumUI-LightItalic.ttf",
    "slug": "selenium-ui",
-   "bytes": 215036,
-   "sha256": "ba7a36f9ccf0d9487042f2d8a24c7df8104f522e988436d1d9e1b5f34dfece80",
+   "bytes": 215072,
+   "sha256": "ab2865e4789c09105ff83152006ad6f70f04254b1914d0b5f471e9b81bfa39ef",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21850,8 +21850,8 @@
   {
    "file": "SeleniumUI-Regular.ttf",
    "slug": "selenium-ui",
-   "bytes": 207840,
-   "sha256": "439c1ae2261c1b03093b7e63bd686dc24e1be5735b072864dd72b2a438894728",
+   "bytes": 207880,
+   "sha256": "62d4d587fe23280b2f919565251535f66ab3b2b5315075b128ef5cfd60aeeb35",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21913,8 +21913,8 @@
   {
    "file": "SeleniumUI-Semibold.ttf",
    "slug": "selenium-ui",
-   "bytes": 208276,
-   "sha256": "9243a69b40d241f8ef51a2b14ea3e0ea9745c665f20cfed93639c642c7bedafc",
+   "bytes": 208316,
+   "sha256": "14085562435560c761dca6c583a393ce005d37fc729bd04a58d3cc45fe4a4f90",
    "faces": [
     {
      "family": "Selenium UI",
@@ -21976,8 +21976,8 @@
   {
    "file": "SeleniumUI-SemiboldItalic.ttf",
    "slug": "selenium-ui",
-   "bytes": 216692,
-   "sha256": "c4d673ffec2eec7f49fa762a9c876dda915e857ea39d4e994fafc233fea3ed43",
+   "bytes": 216728,
+   "sha256": "2027373772b4f8c785043ac255fa6f3be970830a9dd28715f9b4687e583bf1bb",
    "faces": [
     {
      "family": "Selenium UI",
@@ -22039,8 +22039,8 @@
   {
    "file": "SeleniumUI-Semilight.ttf",
    "slug": "selenium-ui",
-   "bytes": 208172,
-   "sha256": "66e7ca5e6e111e97317fa0c42d6c24b6a36b53ab217f5a7e29ca7ba92834b741",
+   "bytes": 208212,
+   "sha256": "c2637f8bf65054cdb3f272d093d5e31653b681dbe33da84e8b75e22c69e99006",
    "faces": [
     {
      "family": "Selenium UI",
@@ -22102,8 +22102,8 @@
   {
    "file": "SeleniumUI-SemilightItalic.ttf",
    "slug": "selenium-ui",
-   "bytes": 216380,
-   "sha256": "91906c4f955a7359256a30e81bbfeddc5afb09b8900ea2947186b608ca7ab75b",
+   "bytes": 216416,
+   "sha256": "83f978c898a37e932e11db705490d35196f08a94f427cda8361cc790b1aa4c6a",
    "faces": [
     {
      "family": "Selenium UI",

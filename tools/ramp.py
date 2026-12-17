@@ -2,6 +2,7 @@
 import argparse
 import csv
 import ctypes
+import fcntl
 import hashlib
 import io
 import json
@@ -50,9 +51,37 @@ def real_directory(path):
 
 
 def font_bytes(path, digest=None):
-    if not real_directory(path.parent) or path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1:
-        raise ValueError(f"{path}: expected a regular font file")
-    data = path.read_bytes()
+    """Pin each directory and read one bounded snapshot from a regular file."""
+    path = path.absolute()
+    error = f"{path}: expected a stable regular font file"
+
+    def identity(info):
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise ValueError(error)
+        return info.st_dev, info.st_ino, info.st_size, info.st_ctime_ns, info.st_mtime_ns
+
+    try:
+        if not real_directory(path.parent):
+            raise ValueError(error)
+        seen = identity(path.lstat())
+        flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+        directory = os.open(path.anchor, flags)
+        try:
+            for part in path.parts[1:-1]:
+                child = os.open(part, flags, dir_fd=directory)
+                os.close(directory)
+                directory = child
+            fd = os.open(path.name, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW, dir_fd=directory)
+        finally:
+            os.close(directory)
+        with os.fdopen(fd, "rb") as stream:
+            if identity(os.fstat(fd)) != seen:
+                raise ValueError(error)
+            data = stream.read(seen[2] + 1)
+            if len(data) != seen[2] or identity(os.fstat(fd)) != seen or identity(path.lstat()) != seen:
+                raise ValueError(error)
+    except OSError as exc:
+        raise ValueError(error) from exc
     if digest and hashlib.sha256(data).hexdigest() != digest:
         raise ValueError(f"{path}: wrong reference")
     return data
@@ -240,7 +269,19 @@ def check_ink(line, baseline, top, bottom):
 
 
 def selenium_faces(system):
-    manifest = json.loads(font_bytes(system / "manifest.json"))
+    # Pack publication takes an exclusive lock on this same directory.
+    fd = os.open(system.parent, os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_SH)
+        return read_faces(system)
+    finally:
+        os.close(fd)
+
+
+def read_faces(system):
+    path = system / "manifest.json"
+    snapshot = font_bytes(path)
+    manifest = json.loads(snapshot)
     hashes = {}
     for entry in manifest["fonts"]:
         if entry["slug"] == "selenium-ui":
@@ -255,6 +296,8 @@ def selenium_faces(system):
         if filename not in hashes:
             raise ValueError(f"{filename}: missing reference")
         faces[style] = Face(font_bytes(system / filename, hashes[filename]))
+    if snapshot != font_bytes(path):
+        raise ValueError(f"{path}: manifest changed during rendering")
     return faces
 
 

@@ -65,6 +65,40 @@ class Ramp(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "selawk.ttf"):
                 ramp.font_bytes(link / "selawk.ttf")
 
+    def test_swapped_input(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "manifest.json"
+            path.write_bytes(b"first")
+            initial = path.lstat()
+            original = Path.lstat
+
+            def swap(p):
+                seen = original(p)
+                if p == path and seen.st_ino == initial.st_ino:
+                    p.unlink()
+                    p.symlink_to(SYSTEM / "manifest.json")
+                return seen
+
+            with patch.object(Path, "lstat", swap), self.assertRaises(ValueError):
+                ramp.font_bytes(path)
+
+    def test_manifest_change(self):
+        with tempfile.TemporaryDirectory() as folder:
+            system = Path(folder) / "system"
+            system.mkdir()
+            manifest = system / "manifest.json"
+            manifest.write_bytes((SYSTEM / manifest.name).read_bytes())
+            read = ramp.font_bytes
+
+            def replace(path, digest=None):
+                if path == manifest:
+                    return read(path)
+                manifest.write_bytes(b"{}")
+                return read(SYSTEM / path.name, digest)
+
+            with patch.object(ramp, "font_bytes", replace), self.assertRaisesRegex(ValueError, "manifest"):
+                ramp.selenium_faces(system)
+
     def test_partial_delivery(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(ramp, "ROOT", Path(folder)):
             folder = Path(folder) / "build"
