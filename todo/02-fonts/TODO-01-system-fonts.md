@@ -183,11 +183,24 @@ title: "TODO-01 -- System Fonts"
 
 ## 4. Bismuth on a real Windows console
 
+> **Started:** 2026-12-17T16:31Z
+
 `Bismuth.fon` was built without Windows ever reading it.
 
 **Phase:** 2
 **Needs:** windows-host, display-session
 **Surface:** no
+
+**Corrected 2026-12-17:** Windows responds and the desktop probe detects Explorer. Neither proves that a classic console can select this raster face. The design in docs/specs/2026-12-15-font-system-design.md keeps Terminal mapped to Tellurium Mono until real console selection and pixels are proved. No registry import on this machine.
+
+**Threat model:** Linux or WSL Python orchestrates a temporary Windows worker on this user's interactive desktop. Use stable, regular single-link inputs from the verified pack and open BDF sources. Reject prior installation, another worker, unexpected files and an unavailable classic console. Use only an owned local temporary path and session registration. No admin rights, persistent console settings or system-wide registration. Preserve existing sessions. Bound worker and child lifetimes, guard cleanup on failure and compare font inventory, per-user registry and file state before and after.
+
+**Proof:**
+
+1. Check the manifest against the shipped FON and all ten independent BDF strikes. Verify Windows GDI enumeration, selected face, cell and real raster output for each byte. Repeat with a changed drawing and require a visible pixel mismatch, nonzero exit, cleanup and clean retry.
+2. Use a fresh classic console. Read back selected family and cell before testing the actual rendered client pixels for all 256 slots per size. Reject substitution, invisible or unavailable capture, scaling, missing cells or control interpretation. Record separate GDI and console outcomes and diagnostics without user data.
+3. Share the Windows boundary with the later installation row. Preserve its scope for the full pack. Check every cleanup path, including interrupted runs. Do not modify the active user's console configuration or any machine registry key to force a pass.
+4. Only after full proof, synchronize the primary and optional mappings, family and collection guidance, site and generated manifest, test other substitutions unchanged and release the changed pack after the green stamp.
 
 **Build order:**
 
