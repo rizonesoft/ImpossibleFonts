@@ -308,7 +308,7 @@ Old programs place window buttons by the size of Marlett's glyphs. Molybdenum wa
 **Needs:** windows-host
 **Surface:** no
 
-**Threat model:** WSL Python owns publication. Use an isolated, bounded native Windows Python process for GDI. Read only the installed reference and a verified open face from a stable regular single-link file. Reject links, special files and unexpected faces. Register the open font only in process memory. Leave system settings, font registration, other processes and user data unchanged. Keep private measurements and reference images in memory or protected scratch outside the checkout. Serialize publication and check for changed inputs before replacing anything.
+**Threat model:** WSL Python owns publication. Use an isolated, bounded native Windows Python process for GDI. Require a stable regular single-link file for the open face. Allow managed hard links only for the installed Windows reference at its verified Fonts path. Reject links, special files and unexpected faces. Register the open font only in process memory. Leave system settings, font registration, other processes and user data unchanged. Keep private measurements and reference images in memory or protected scratch outside the checkout. Serialize publication and check for changed inputs before replacing anything.
 
 **Corrected 2026-12-18:** The layout reader in tools/measure.py deliberately excludes Molybdenum and cannot measure hinted ink. Preserve that inventory and the independent build without reference inputs. Use the Windows probe for this comparison. Microsoft documents no font argument for [DrawFrameControl](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-drawframecontrol). Exercise it with each selection and report what it actually does. Use direct GDI text in matching caption rectangles to demonstrate each face separately. Keep the two reference comparisons private and commit only open drawings and aggregate outcomes.
 
@@ -323,6 +323,14 @@ Old programs place window buttons by the size of Marlett's glyphs. Molybdenum wa
 - [ ] Compare caption bars in `tools/windows_fonts.py`. Done when: the review records both DrawFrameControl selections, both explicit GDI renders and their interpretation. Cheaper substitute: a web page.
 - [ ] Publish Molybdenum 1.001 in `pack/families.json`. Done when: source, mapping, docs, samples, both specimens, catalogue and generated pack agree, the independent build reproduces the fonts and the verified stamp is followed by release. Cheaper substitute: only replacing the TTF.
 - [ ] Commit: `molybdenum: where Marlett draws`
+
+**Corrected 2026-12-18 after plan review:** The following five checks govern the comparison and publication.
+
+1. Test acceptance of the Windows-managed reference with component-store links and refusal of a linked open input, a relocated reference and reparse points.
+2. Compare GDI font data with both the exact loaded open font and the verified installed reference. Reject a competitor with the same name and different data.
+3. Inspect assembled check boxes, radios and both grip directions at both sizes. Check seams, overlaps, layer order and light versus shadow. Include a broken composition with unchanged edge bounds.
+4. Compare decoded WOFF2 assignments, outlines and metrics with the passing TTF. Exercise both actual specimens in Chromium and reject a substituted face.
+5. Retain verified prior and candidate copies and a change record. Refuse publication or release of mixed results. Exercise replacement denial and interrupted rollback separately. A fresh process must restore and verify the prior set without overwriting intervening edits before retrying.
 
 **Test checkpoint:** `python3 tools/windows_fonts.py molybdenum` exits 1 for the original font and a displaced edge and 0 for the candidate. Include portable open fixtures for boundary and control failures. Refuse wrong faces, missing glyphs, malformed results and timeouts with a diagnostic and exit 1. Bound the entire worker lifetime, release resources and retry cleanly. Stage changes in scratch, restore the verified prior set on failed promotion, exercise interruption and full disk recovery. Run the normal pack, site, suite and review checks.
 
