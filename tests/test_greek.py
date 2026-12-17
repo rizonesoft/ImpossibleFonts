@@ -5,7 +5,9 @@ import json
 import os
 import sys
 import tempfile
-from unittest.mock import patch
+import shutil
+import freetype as ft
+from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from pathlib import Path
 import unicodedata
 import unittest
@@ -120,7 +122,7 @@ class Greek(unittest.TestCase):
 
     def test_reviewed_drawings(self):
         review = ROOT / "docs/reviews/02-fonts/greek"
-        original = ramp.greek(FONTS / "ttf")
+        original = ramp.greek(ROOT / "system")
         self.assertEqual(set(original), {"menu.png", "alphabet.png", "greek.csv"})
         for name, data in original.items():
             self.assertEqual(data, (review / name).read_bytes())
@@ -131,9 +133,34 @@ class Greek(unittest.TestCase):
                 tt["glyf"][cmap[ord(wrong)]] = tt["glyf"][cmap[ord(other)]]
                 stream = io.BytesIO()
                 tt.save(stream)
-                with patch.object(ramp, "font_bytes", side_effect=lambda p: stream.getvalue()
-                                  if p == regular else p.read_bytes()):
-                    self.assertNotEqual(ramp.greek(FONTS / "ttf")["alphabet.png"], original["alphabet.png"])
+                with tempfile.TemporaryDirectory() as folder:
+                    system = Path(folder)
+                    for path in (FONTS / "ttf").glob("*.ttf"):
+                        shutil.copyfile(path, system / path.name)
+                    manifest = system / "manifest.json"
+                    shutil.copyfile(ROOT / "system/manifest.json", manifest)
+                    target = system / regular.name
+                    target.write_bytes(stream.getvalue())
+                    with self.assertRaisesRegex(ValueError, "wrong reference"):
+                        ramp.greek(system)
+                    shutil.copyfile(regular, target)
+                    self.assertEqual(ramp.greek(system), original)
+                    # Re-sign this wrong but parseable drawing to test the visual proof independently.
+                    target.write_bytes(stream.getvalue())
+                    data = json.loads(manifest.read_text())
+                    entry, = [r for r in data["fonts"] if r["file"] == target.name]
+                    entry.update(sha256=hashlib.sha256(target.read_bytes()).hexdigest(), bytes=target.stat().st_size)
+                    manifest.write_text(json.dumps(data))
+                    self.assertNotEqual(ramp.greek(system)["alphabet.png"], original["alphabet.png"])
+
+    def test_collapsed_beta(self):
+        with TTFont(FONTS / "variable/SeleniumUI-Variable.ttf") as tt:
+            name = tt.getBestCmap()[ord("β")]
+            coords = tt["glyf"][name].coordinates
+            deltas = [(-x, -y) for x, y in coords] + [(0, 0)] * 4
+            tt["gvar"].variations[name] = [TupleVariation({"wght": (0, 1, 1)}, deltas)]
+            with self.assertRaisesRegex(AssertionError, "β.*700"):
+                self.check_ink(tt)
 
     def test_linked_proof_input(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -146,11 +173,25 @@ class Greek(unittest.TestCase):
             second.unlink()
             self.assertEqual(ramp.font_bytes(path), path.read_bytes())
 
+    def check_ink(self, tt):
+        stream = io.BytesIO()
+        tt.flavor = None
+        tt.save(stream)
+        stream.seek(0)
+        face = ft.Face(stream)
+        face.set_pixel_sizes(0, 33)
+        for weight in WEIGHTS.values():
+            face.set_var_design_coords([weight])
+            for char in GREEK:
+                face.load_char(char, ft.FT_LOAD_RENDER | ft.FT_LOAD_NO_HINTING | ft.FT_LOAD_NO_BITMAP)
+                self.assertTrue(any(face.glyph.bitmap.buffer), f"{char} blank at {weight}")
+
     def test_named_advances(self):
         for italic in (False, True):
             for ext in ("ttf", "woff2"):
                 path, = FONTS.glob(f"*/SeleniumUI-Variable{'Italic' if italic else ''}.{ext}")
                 with TTFont(path) as tt:
+                    self.check_ink(tt)
                     variable = face(tt)
                     for style, weight in WEIGHTS.items():
                         variable.set_variations({"wght": weight})

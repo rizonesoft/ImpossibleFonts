@@ -242,13 +242,24 @@ def check_ink(line, baseline, top, bottom):
 def greek(system):
     """Render every static master and the eight OS roles without a fallback face."""
     runtime()
+    manifest = json.loads(font_bytes(system / "manifest.json"))
+    hashes = {}
+    for entry in manifest["fonts"]:
+        if entry["slug"] == "selenium-ui":
+            name = entry["file"]
+            if name in hashes or not entry["sha256"]:
+                raise ValueError(f"{name}: invalid reference")
+            hashes[name] = entry["sha256"]
     canvas = Image.new("L", (900, 10 * 151), 255)
     draw = ImageDraw.Draw(canvas)
     annotation = ImageFont.load_default(size=15)
     faces = {}
     for i, style in enumerate(("Light", "Semilight", "Regular", "Semibold", "Bold",
                                "LightItalic", "SemilightItalic", "Italic", "SemiboldItalic", "BoldItalic")):
-        face = faces[style] = Face(font_bytes(system / f"SeleniumUI-{style}.ttf"))
+        filename = f"SeleniumUI-{style}.ttf"
+        if filename not in hashes:
+            raise ValueError(f"{filename}: missing reference")
+        face = faces[style] = Face(font_bytes(system / filename, hashes[filename]))
         y = i * 151
         draw.rectangle((0, y, 899, y + 22), 231)
         draw.text((16, y + 2), style, 25, font=annotation)
@@ -304,7 +315,7 @@ def main(args=None):
     except KeyboardInterrupt:
         print(f"ramp: interrupted writing {options.output}", file=sys.stderr)
         return 130
-    except (OSError, ValueError, ft.FT_Exception) as exc:
+    except (OSError, ValueError, KeyError, TypeError, ft.FT_Exception) as exc:
         print(f"ramp: {exc}", file=sys.stderr)
         return 1
     return 0
