@@ -196,6 +196,8 @@ The repository is public, and a reader cannot tell how to report a wrong letter 
 6. Check the Python versions against the README and rebuild guide. Distinguish ordinary checks, recipe Python and the rebuild caller.
 7. Retry a delayed profile index or unavailable service within a bounded window. Repair confirmed omissions. Unresolved hosted evidence leaves the row open and an unavailable host is a parking condition.
 
+**Corrected 2026-12-17 after the replacement plan review:** Separate local proof from checks that need a pushed candidate. Before committing, exercise the exact documented generation, comparison and verification commands with a deliberate changed glyph in a disposable clean copy. Confirm new coordinates in TTF, WOFF2, both specimen fonts and system. The form requires observed and expected appearance plus application and platform for reproduction. Check those fields in GitHub's rendered template after push.
+
 **Build order:**
 
 1. Read what Impossible SDK has. Done when: the differences are listed.
@@ -204,11 +206,11 @@ The repository is public, and a reader cannot tell how to report a wrong letter 
 - [ ] Write `CONTRIBUTING.md`: how to report a glyph, how to change a font in its source, and which licences a contribution may have. Done when: it distinguishes comparison in `tools/rebuild.py` from generation, covers licensed-host constraints, specimens, `tools/site.py`, `tools/pack.py` and tests, and cites `LICENSES.md`. Cheaper substitute: a link to the SDK.
 - [ ] Write `SECURITY.md`: how to report a font file that crashes a program. Done when: it names a private way to report. Cheaper substitute: the issue list.
 - [ ] Take `CODE_OF_CONDUCT.md` from Impossible SDK. Done when: the contact is right. Cheaper substitute: leaving it out.
-- [ ] Add an issue form `.github/ISSUE_TEMPLATE/glyph.yml` that asks for family, style, character, size and a picture. Done when: GitHub shows it. Cheaper substitute: a blank issue.
+- [ ] Add an issue form `.github/ISSUE_TEMPLATE/glyph.yml` that asks for family, style, character, size and a picture. Done when: the local schema passes and GitHub shows it after push, with required observed and expected results and reproduction details. Cheaper substitute: a blank issue.
 - [ ] Add `.github/PULL_REQUEST_TEMPLATE.md` for font source, permissions and proof. Done when: GitHub recognizes the template and the profile reaches 100. Cheaper substitute: free text.
 - [ ] Commit: `docs: how to help`
 
-**Test checkpoint:** `gh api repos/rizonesoft/ImpossibleFonts/community/profile --jq .health_percentage` prints 100 after the push. Check actual profile entries, rendered documents and the GitHub glyph form without posting. Assert the required fields and private contact locally. Retry transient indexing delays and record any host limitation.
+**Test checkpoint:** Before commit, `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_community.py` passes and a scratch rebuild from the guide propagates the edited glyph. Before stamp, `gh api repos/rizonesoft/ImpossibleFonts/community/profile --jq .health_percentage` prints 100 after the push. Check actual profile entries, rendered documents and the GitHub glyph form without posting. Assert the required fields and private contact locally. Retry transient indexing delays and record any host limitation.
 
 ## 5. Checked release publisher
 
