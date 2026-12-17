@@ -38,7 +38,7 @@ Sections: 21 | Checklist items: 120
 | ------ | ----------- | ----------------------------------------------- | ----------------------------- | ----- |
 | [x]    | D02 T01 §1  | Selenium UI at interface sizes                  | windows-host                  | 7     |
 | [ ]    | D02 T01 §2  | Greek in Selenium UI                            | none                          | 5     |
-| [ ]    | D02 T01 §3  | SDK symbols judged one by one                   | none                          | 7     |
+| [x]    | D02 T01 §3  | SDK symbols judged one by one                   | none                          | 7     |
 | [ ]    | D02 T01 §4  | Bismuth on a real Windows console               | windows-host, display-session | 5     |
 | [ ]    | D02 T01 §5  | Cyrillic in Selenium UI                         | none                          | 5     |
 | [ ]    | D02 T01 §6  | Drawn italic for Selenium UI                    | none                          | 6     |
@@ -58,6 +58,6 @@ Sections: 21 | Checklist items: 120
 | [ ]    | D02 T02 §11 | Greek and Cyrillic in the display families      | none                          | 6     |
 | [ ]    | D02 T02 §12 | Every remaining open point answered             | none                          | 6     |
 
-Progress: 16/38 verified sections, 1 withdrawn, 10 ready to run now.
+Progress: 17/38 verified sections, 1 withdrawn, 10 ready to run now.
 
-Checklist: 127/241 items completed (includes Commit items).
+Checklist: 128/241 items completed (includes Commit items).

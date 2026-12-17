@@ -34,7 +34,7 @@ title: "TODO-01 -- System Fonts"
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Selenium UI at interface sizes | D01 T02 §3 | [x] |
 | 2 | §2 | Greek in Selenium UI | §1 | [ ] |
-| 3 | §3 | SDK symbols judged one by one | D01 T02 §1 | [ ] |
+| 3 | §3 | SDK symbols judged one by one | D01 T02 §1 | [x] |
 | 4 | §4 | Bismuth on a real Windows console | D01 T02 §1 | [ ] |
 | 5 | §5 | Cyrillic in Selenium UI | §2 | [ ] |
 | 6 | §6 | Drawn italic for Selenium UI | §5 | [ ] |
@@ -146,9 +146,12 @@ title: "TODO-01 -- System Fonts"
 - [x] Record each verdict in `families/iodine/source/approvals.json` with the sha256 of the drawing, who drew it, the judge, the date and one sentence. Done when: a test refuses a verdict for a changed drawing and one whose judge and artist are of the same model family. Cheaper substitute: a list of names.
 - [x] Look at all approved symbols together once, sorted by meaning, and reopen those that stand out. Done when: the sheet and the reopened names are in the review. Cheaper substitute: the single cards only.
 - [x] Send each refused symbol to `impossible/apps` with `helio find`: its card, what is wrong and what would be right. Done when: every refusal has its message id in `approvals.json`. Cheaper substitute: a general complaint.
-- [ ] Commit: `iodine: every SDK symbol judged`
+- [x] Commit: `iodine: every SDK symbol judged`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/symbols.py approvals` exits 0 when every pinned symbol has a verdict for its present drawing, and exits 1 after one drawing is changed.
+
+> **Verified:** 2026-12-17 | §3 | 5002ff1224ab7caf48b18d0675b93476257fc3b4
+> **Review:** `docs/reviews/d02-t01-s3.json`
 
 ## 4. Bismuth on a real Windows console
 
