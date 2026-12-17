@@ -158,11 +158,11 @@ The tag job in `.github/workflows/pre-commit-commits.yml` fails on new tags. In 
 1. Verify the publisher shipped by §5 on the release commit. Done when: all 37 assets pass independent readback twice.
 2. Publish the test and production tags before adding links. Done when: the release page has every asset, all links resolve and the test tag and release are gone.
 
-- [ ] Pack one zip per family, with its fonts, licences, docs and substitution or config files, in `tools/release_assets.py`. Done when: the same commit gives the same bytes twice. Cheaper substitute: zipping the folder.
-- [ ] Pack the whole collection once, as `system/` is. Done when: its content equals `system/` file for file. Cheaper substitute: a second layout.
-- [ ] Write `SHA256SUMS` beside them. Done when: each line matches its file. Cheaper substitute: no sums.
-- [ ] Publish the files for a pushed tag from `.github/workflows/release.yml`. Done when: the release of a test tag has 37 files, and the test tag is removed again. Cheaper substitute: uploading by hand.
-- [ ] Link the zip from each family's page and from `README.md`. Done when: each link returns 200 and the SHA256 of the expected published ZIP after the release. Cheaper substitute: the release page only.
+- [x] Pack one zip per family, with its fonts, licences, docs and substitution or config files, in `tools/release_assets.py`. Done when: the same commit gives the same bytes twice. Cheaper substitute: zipping the folder.
+- [x] Pack the whole collection once, as `system/` is. Done when: its content equals `system/` file for file. Cheaper substitute: a second layout.
+- [x] Write `SHA256SUMS` beside them. Done when: each line matches its file. Cheaper substitute: no sums.
+- [x] Publish the files for a pushed tag from `.github/workflows/release.yml`. Done when: the release of a test tag has 37 files, and the test tag is removed again. Cheaper substitute: uploading by hand.
+- [x] Link the zip from each family's page and from `README.md`. Done when: each link returns 200 and the SHA256 of the expected published ZIP after the release. Cheaper substitute: the release page only.
 - [ ] Commit: `releases: one download per family`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/release_assets.py --check` exits 0, and exits 1 when a licence is missing from a zip.

@@ -20,8 +20,11 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
-NAV = ('\n<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px">'
-       '<a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a></div>')
+NAV = ('\n<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px">'
+       '<a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a>'
+       '<span><a style="color:inherit;text-decoration:underline" '
+       'href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/{slug}.zip">'
+       'Download {name} (ZIP)</a> from the latest release. The preview may be newer.</span></div>')
 REGULAR = {"bismuth": "Bismuth8x12-Regular", "francium": "Francium-Medium", "silicon": "SiliconText-Regular"}
 EXTRA = {"indium": ["Indium-SemiBold", "IndiumDisplay-SemiBold"],
          "tungsten-dings": ["TungstenDings2-Regular", "TungstenDings3-Regular"]}
@@ -106,7 +109,7 @@ class Specimen(HTMLParser):
                     f'See the lettering and try {name} in your browser.">\n'
                     f'<link rel="canonical" href="https://fonts.impossibleos.co/{slug}/">\n'
                     '<meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">\n')
-        result = text[:head] + metadata + text[head:offset] + NAV + text[offset:]
+        result = text[:head] + metadata + text[head:offset] + NAV.format(slug=slug, name=name) + text[offset:]
         body = document(result).find("body")
         require(body is not None and len(body) and body[0].find("a[@href='../']") is not None
                 and not any(k in body.attrib for k in ("hidden", "inert")),

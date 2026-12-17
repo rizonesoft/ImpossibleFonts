@@ -153,7 +153,7 @@ __FORMS__
 </ul>
 </div></section>
 </main>
-<footer class="band"><div class="wrap">Neodymium 1.000 · Impossible OS fonts · folder <code>neodymium/</code>, download <code>Neodymium-1.000.zip</code> · © 2014-2021 Adobe, modifications © 2026 Rizonetech / Impossible OS · SIL Open Font License 1.1 · web fonts on this page are subsets · UI type Hanken Grotesk (OFL).</div></footer>
+<footer class="band"><div class="wrap">Neodymium 1.000 · Impossible OS fonts · folder <code>neodymium/</code> · © 2014-2021 Adobe, modifications © 2026 Rizonetech / Impossible OS · SIL Open Font License 1.1 · web fonts on this page are subsets · UI type Hanken Grotesk (OFL).</div></footer>
 <script>
 {
 const R=__R__,LANG=__LANG__,SAMPLE=__SAMPLE__,CH=__CH__,BASE={SC:'Noto Sans CJK SC',TC:'Noto Sans CJK TC',HK:'Noto Sans CJK HK',JP:'Noto Sans CJK JP',KR:'Noto Sans CJK KR'};

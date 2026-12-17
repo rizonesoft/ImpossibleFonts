@@ -88,6 +88,9 @@ test('browser regressions are reported against their actual controls', async t =
   const files = inventory(dir), browser = await chromium.launch();
   try {
     for (const [slug,from,to,rule,target] of [
+      ['barium','/download/barium.zip','/download/gold.zip','download','barium.zip'],
+      ['barium','/download/barium.zip','/unpublished/barium.zip','download','barium.zip'],
+      ['barium','</body>', '<a href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/barium.zip">Download</a></body>','download','barium.zip'],
       ['barium','href="../"','href="../../missing.html"','navigation','../../missing.html'],
       ['barium','href="../"','href="../#missing"','navigation','../#missing'],
       ['barium','<body>', '<body><script>Object.defineProperty(window,"axe",{value:{run:()=>({violations:[]})}})</script><input id="missing">','label','#missing'],

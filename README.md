@@ -13,7 +13,7 @@
 
 The 35 system font families of [Impossible OS](https://github.com/rizonesoft/impossible-os). Each one is built from an open font, improved, and named after a chemical element. Each stands in for a font that Windows programs and documents ask for, so a page keeps its look without a single proprietary file.
 
-[See every family live](https://fonts.impossibleos.co/) · [Impossible OS](https://impossibleos.co/) · [Impossible SDK](https://sdk.impossibleos.co/) · [Impossible Brand](https://rizonesoft.github.io/ImpossibleBrand/) · [Roadmap](todo/implementation-plan.md)
+[See every family live](https://fonts.impossibleos.co/) · [Downloads](#downloads) · [Impossible OS](https://impossibleos.co/) · [Impossible SDK](https://sdk.impossibleos.co/) · [Impossible Brand](https://rizonesoft.github.io/ImpossibleBrand/) · [Roadmap](todo/implementation-plan.md)
 
 > [!NOTE]
 > **Status:** the fonts are ready to use today. Impossible OS does not install them yet: it still ships Selawik and Cascadia Code.
@@ -76,6 +76,53 @@ The 35 system font families of [Impossible OS](https://github.com/rizonesoft/imp
 | [Tungsten Dings](families/tungsten-dings/docs/README.md) | Wingdings and others | Noto Sans Symbols 2 | OFL-1.1 |
 | [Rhodium Web](families/rhodium-web/docs/README.md) | Webdings | Noto Sans Symbols 2 | OFL-1.1 |
 | [Sulfur Symbol](families/sulfur-symbol/docs/README.md) | Symbol | STIX Two Math | OFL-1.1 |
+
+## Downloads
+
+These files come from the [latest release](https://github.com/rizonesoft/ImpossibleFonts/releases/latest). The preview may be newer. Check the version in the release notes or in the family's `docs/README.md` inside the ZIP.
+
+- [Download the system collection (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/system.zip)
+- [SHA256SUMS](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/SHA256SUMS)
+
+### Individual families
+
+Each family ZIP includes its fonts, licence files, documentation and substitution or configuration files.
+
+- [Download Argon (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/argon.zip)
+- [Download Argon Narrow (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/argon-narrow.zip)
+- [Download Argon Rounded (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/argon-rounded.zip)
+- [Download Barium (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/barium.zip)
+- [Download Bismuth (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/bismuth.zip)
+- [Download Boron (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/boron.zip)
+- [Download Calcium (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/calcium.zip)
+- [Download Carbon (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/carbon.zip)
+- [Download Cerium (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/cerium.zip)
+- [Download Cesium (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/cesium.zip)
+- [Download Cobalt Mono (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/cobalt-mono.zip)
+- [Download Copper (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/copper.zip)
+- [Download Francium (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/francium.zip)
+- [Download Germanium (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/germanium.zip)
+- [Download Gold (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/gold.zip)
+- [Download Indium (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/indium.zip)
+- [Download Iodine (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/iodine.zip)
+- [Download Iridium (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/iridium.zip)
+- [Download Lutetium Mono (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/lutetium-mono.zip)
+- [Download Manganese Math (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/manganese-math.zip)
+- [Download Molybdenum (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/molybdenum.zip)
+- [Download Neodymium (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/neodymium.zip)
+- [Download Neon (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/neon.zip)
+- [Download Nickel Mono (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/nickel-mono.zip)
+- [Download Platinum (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/platinum.zip)
+- [Download Rhodium Web (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/rhodium-web.zip)
+- [Download Selenium UI (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/selenium-ui.zip)
+- [Download Silicon (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/silicon.zip)
+- [Download Sulfur Symbol (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/sulfur-symbol.zip)
+- [Download Tellurium Mono (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/tellurium-mono.zip)
+- [Download Terbium (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/terbium.zip)
+- [Download Thallium (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/thallium.zip)
+- [Download Titanium (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/titanium.zip)
+- [Download Tungsten Dings (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/tungsten-dings.zip)
+- [Download Vanadium (ZIP)](https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/vanadium.zip)
 
 ## How do I install them?
 

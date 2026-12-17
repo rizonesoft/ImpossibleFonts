@@ -106,6 +106,17 @@ async function measurements(context, page) {
 
 async function navigation(evaluate, files, slug, report) {
   const links = await evaluate(() => [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')));
+  if (slug) {
+    const asset = 'https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/' + slug + '.zip';
+    const valid = await evaluate(expected => {
+      const downloads = [...document.links].filter(a => a.href.includes('/releases/latest/download/'));
+      const a = downloads[0];
+      return downloads.length === 1 && a.href === expected && a.closest('[aria-label="Collection"]')
+        && a.innerText.trim().startsWith('Download ') && a.tabIndex === 0
+        && a.checkVisibility({opacityProperty:true, visibilityProperty:true});
+    }, asset);
+    if (!valid) report('download', slug + '.zip', 'expected one visible family download');
+  }
   const base = origin + '/' + file(slug);
   for (const href of links) {
     try {

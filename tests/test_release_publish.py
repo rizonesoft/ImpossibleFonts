@@ -78,8 +78,12 @@ class Publish(Tree):
             self.uploads[name] = data.read_bytes()
             self.release["assets"].append(dict(id=len(self.uploads), name=name, state="uploaded"))
             return self.release["assets"][-1]
+        if public:
+            self.assertFalse(self.release["draft"])
+            self.assertTrue(path.startswith("releases/download/" + self.tag + "/"), path)
+            return self.uploads[path.split("/")[-1]]
         if path.startswith("releases/assets/"):
-            self.assertEqual(public, not self.release["draft"])
+            self.assertTrue(self.release["draft"])
             index = int(path.split("/")[-1])-1
             if method == "DELETE":
                 asset = self.release["assets"].pop(index)
@@ -252,7 +256,8 @@ class Publish(Tree):
 
             def handle_request(self):
                 try:
-                    prefix = "/repos/" + publisher.REPO + "/"
+                    host = urlsplit(self.headers["Endpoint"]).hostname
+                    prefix = ("/" if host == "github.com" else "/repos/") + publisher.REPO + "/"
                     fixture.assertTrue(self.path.startswith(prefix))
                     path = self.path.removeprefix(prefix)
                     data = self.rfile.read(int(self.headers.get("Content-Length", 0)))
@@ -261,13 +266,12 @@ class Publish(Tree):
                         payload = fixture.root / "upload"
                         payload.write_bytes(data)
                     else:
-                        fixture.assertEqual(urlsplit(self.headers["Endpoint"]).hostname, "api.github.com")
+                        fixture.assertEqual(host, "github.com" if path.startswith("releases/download/") else "api.github.com")
                         payload = json.loads(data) if data else None
                     public = "Authorization" not in self.headers
-                    if not path.startswith("releases/assets/"):
-                        fixture.assertFalse(public)
+                    fixture.assertEqual(public, host == "github.com")
                     value = fixture.api(path, self.command, payload, public)
-                    if path.startswith("releases/assets/"):
+                    if public or path.startswith("releases/assets/"):
                         downloads.append((public, path))
                     if (case == "interrupted" and self.command == "POST" and len(fixture.uploads) == 3
                             or case == "lost" and self.command == "PATCH"):

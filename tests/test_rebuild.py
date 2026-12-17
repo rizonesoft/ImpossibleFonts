@@ -331,7 +331,12 @@ class Rebuild(unittest.TestCase):
                             r"\bSitka sets its lines \d|Palatino Linotype: \{pal|\bmsmetrics\.py)", content)
                         self.assertIsNone(unsafe and unsafe.start() + 1, str(path))
                         if path.name == "index.html":
-                            self.assertFalse(".zip" in content, str(path))
+                            if path == ROOT / "site" / slug / "index.html":
+                                url = f"https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/{slug}.zip"
+                                self.assertIn(f'href="{url}"', content)
+                                self.assertEqual(content.lower().count(".zip"), 1)
+                            else:
+                                self.assertNotIn(".zip", content.lower())
                         if path.name.startswith("fontbakery"):
                             self.assertFalse(bool(re.search(
                                 r"(?i)(?:typo(?:ascender|descender|linegap)|uswin(?:ascent|descent)|"

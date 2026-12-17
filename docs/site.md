@@ -13,9 +13,17 @@ Edit specimen markup, comparison fonts and other original resources in `families
 
 The builder locks the checkout directory during publication. On failure, correct the reported path and rerun. Inspect unexpected files manually. A failed write leaves earlier replacements complete. A stopped writer's staging file in ignored `build/` is outside the site and never reused.
 
+## Downloads
+
+Release assets belong to the tagged commit. The README and each published specimen link to the latest stable release. The preview tracks main and can be newer. The release description and each family archive's `docs/README.md` identify what was downloaded. Keep the local specimens independent of GitHub and the index free of archive links.
+
+From the checkout root run `python3 tools/release_assets.py` to create the 35 family ZIPs, `system.zip` and `SHA256SUMS` in `build/release/`. Use `python3 tools/release_assets.py --check` for read-only comparison, or temporary verification when the output directory is absent. Move an older set aside before building another commit. Inspect unexpected entries and keep the old set until verification succeeds.
+
+Use `tools/os_sync.py release` on green main to create a new annotated version tag. The workflow verifies the tag and main jobs, reads all draft assets back, promotes the draft, and compares every public file again. On interruption, rerun the same workflow run. The publisher verifies ownership and existing assets before retrying. A conflict needs investigation. Never replace a version tag. A release failure leaves the public links pointing to the last stable release until promotion.
+
 ## Reading and testing the pages
 
-The publisher adds a labelled return landmark, a description for the family, the canonical address and the social preview to each specimen. The index owns its own metadata. Only a self-canonical link in the exact published form is exempt from resource checks. Ordinary links to the roadmap and other sites are reader navigation. The image for sharing is in `site/assets/social-preview.png`.
+The publisher adds a collection landmark with a return link and family download, a description for the family, the canonical address and the social preview to each specimen. The index owns its own metadata. Only a self-canonical link in the exact published form is exempt from resource checks. Ordinary links to the roadmap and other sites are reader navigation. The image for sharing is in `site/assets/social-preview.png`.
 
 Use Node 22 with the same Chromium revision as the Python check. From the repository root run the following commands.
 

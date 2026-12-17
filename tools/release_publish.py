@@ -22,10 +22,11 @@ CHECKS = {
 
 def github(path, method="GET", data=None, public=False):
     upload = isinstance(data, Path)
-    binary = path.startswith("releases/assets/")
+    binary = public or path.startswith("releases/assets/")
     host = "uploads.github.com" if upload else "api.github.com"
+    url = f"https://github.com/{REPO}/{path}" if public else f"https://{host}/repos/{REPO}/{path}"
     body = data.read_bytes() if upload else json.dumps(data).encode() if data is not None else None
-    request = Request(f"https://{host}/repos/{REPO}/{path}", method=method, data=body)
+    request = Request(url, method=method, data=body)
     request.add_header("Accept", "application/octet-stream" if binary else "application/vnd.github+json")
     if body is not None:
         request.add_header("Content-Type", "application/octet-stream" if upload else "application/json")
@@ -97,7 +98,11 @@ def readback(api, release, expected, hashes, partial=False):
             starters[name] = asset["id"]
             continue
         require(asset["state"] == "uploaded", name, "unfinished asset")
-        data = api(f"releases/assets/{asset['id']}", public=not release["draft"])
+        if release["draft"]:
+            data = api(f"releases/assets/{asset['id']}")
+        else:
+            # Read the public file as a visitor would, outside the anonymous REST quota.
+            data = api(f"releases/download/{expected['tag_name']}/{name}", public=True)
         require(hashlib.sha256(data).hexdigest() == hashes[name], name, "download mismatch")
         seen.add(name)
     missing = hashes.keys() - seen

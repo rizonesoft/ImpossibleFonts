@@ -151,7 +151,7 @@ footer{font-size:14px;color:var(--mute)}
 </ul>
 </div></section>
 </main>
-<footer class="band"><div class="wrap">Neon 1.000 · Impossible OS fonts · folder <code>neon/</code>, download <code>Neon-1.000.zip</code> · artwork © 2013 Google LLC, modifications © 2026 Rizonetech / Impossible OS · SIL Open Font License 1.1 · UI type Hanken Grotesk (OFL).</div></footer>
+<footer class="band"><div class="wrap">Neon 1.000 · Impossible OS fonts · folder <code>neon/</code> · artwork © 2013 Google LLC, modifications © 2026 Rizonetech / Impossible OS · SIL Open Font License 1.1 · UI type Hanken Grotesk (OFL).</div></footer>
 <script>
 {
 const DATA=__DATA__;
