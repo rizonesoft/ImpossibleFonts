@@ -164,6 +164,7 @@ def card(row, svg, face):
     draw.text((12, 6), row["name"] + "   " + row["codepoint"], "#182636", font=ImageFont.load_default(size=17))
     draw.multiline_text((12, 30), textwrap.fill(row["meaning"], 69), "#263e54", spacing=1,
                         font=ImageFont.load_default(size=12))
+    masks = [(svg_mask(svg, px), comparison(face, row["codepoint"], px)) for px in SIZES]
     for j, (bg, fg) in enumerate(THEMES):
         left = j * 312
         draw.rectangle((left, 76, left + 311, 259), bg)
@@ -172,7 +173,7 @@ def card(row, svg, face):
         for k, (size, center) in enumerate(zip(SIZES, (54, 78, 105, 138, 184, 264), strict=True)):
             x = left + center
             draw.text((x, 87), str(size), fg, anchor="mm", font=ImageFont.load_default(size=11))
-            for i, mask in enumerate((svg_mask(svg, size), comparison(face, row["codepoint"], size))):
+            for i, mask in enumerate(masks[k]):
                 y = 138 + 81 * i
                 if mask is None:
                     if not k:
@@ -205,12 +206,14 @@ def finding(name, record):
 
 
 def reconcile(messages, name, record):
-    matches = [m for m in messages if m.get("kind") == "finding" and m.get("from") == "impossible/fonts"
+    key = f"iodine:{name}:{record['sha256']}"
+    matches = [m for m in messages if m.get("key") == key and m.get("kind") == "finding"
+               and m.get("from") == "impossible/fonts"
                and m.get("to") == "impossible/apps" and m.get("body", "").strip() == finding(name, record)]
     require(len(matches) <= 1, f"duplicate delivery for {name}")
     if not matches:
         return None
-    return {k: matches[0][k] for k in ("id", "from", "to", "kind", "body")}
+    return {k: matches[0][k] for k in ("id", "key", "from", "to", "kind", "body")}
 
 
 def decisions(pin, rows, artists, records, receipts):

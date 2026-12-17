@@ -4,34 +4,39 @@
     "from": "impossible/fonts",
     "to": "impossible/apps",
     "kind": "finding",
-    "body": "Iodine SDK symbol SkipBack10 U+ED3C returned for revision\nRegular/SkipBack10.20.svg sha256 51f1a34b0e0cb231036b825f667ae84224af2309c42c56cda0f91d57249313e1\nThe enclosing arc crowds the 1 at 16 px and dims the zero on dark backgrounds, so enlarge the digits and leave more space at the left arc.\nCard in Impossible Fonts: docs/reviews/02-fonts/iodine/SkipBack10.png (sha256 f362a85e452052bbac7ce9c72c7b144f28b5c74642abe096b24440bb0e388327).\nUse the 20 px Regular source scaled to 16 px on light and dark. Iodine keeps its existing drawing pending a reviewed replacement.\n"
+    "body": "Iodine SDK symbol SkipBack10 U+ED3C returned for revision\nRegular/SkipBack10.20.svg sha256 51f1a34b0e0cb231036b825f667ae84224af2309c42c56cda0f91d57249313e1\nThe enclosing arc crowds the 1 at 16 px and dims the zero on dark backgrounds, so enlarge the digits and leave more space at the left arc.\nCard in Impossible Fonts: docs/reviews/02-fonts/iodine/SkipBack10.png (sha256 f362a85e452052bbac7ce9c72c7b144f28b5c74642abe096b24440bb0e388327).\nUse the 20 px Regular source scaled to 16 px on light and dark. Iodine keeps its existing drawing pending a reviewed replacement.\n",
+    "key": "iodine:SkipBack10:51f1a34b0e0cb231036b825f667ae84224af2309c42c56cda0f91d57249313e1"
   },
   {
     "id": "1797507000982745-e694b7",
     "from": "impossible/fonts",
     "to": "impossible/apps",
     "kind": "finding",
-    "body": "Iodine SDK symbol SkipForward30 U+ED3D returned for revision\nRegular/SkipForward30.20.svg sha256 eeb88d81f959276d360114c442f5f25ea0e233558b32cec6abf057787e0379f7\nAt 16 px the 3 loses its middle and the 0 runs into the arc, so open the right gap and give the numbers more height.\nCard in Impossible Fonts: docs/reviews/02-fonts/iodine/SkipForward30.png (sha256 99930d52ff24b05a871e782a71b013a2e02805314c45b2fc88223005c66f0c79).\nUse the 20 px Regular source scaled to 16 px on light and dark. Iodine keeps its existing drawing pending a reviewed replacement.\n"
+    "body": "Iodine SDK symbol SkipForward30 U+ED3D returned for revision\nRegular/SkipForward30.20.svg sha256 eeb88d81f959276d360114c442f5f25ea0e233558b32cec6abf057787e0379f7\nAt 16 px the 3 loses its middle and the 0 runs into the arc, so open the right gap and give the numbers more height.\nCard in Impossible Fonts: docs/reviews/02-fonts/iodine/SkipForward30.png (sha256 99930d52ff24b05a871e782a71b013a2e02805314c45b2fc88223005c66f0c79).\nUse the 20 px Regular source scaled to 16 px on light and dark. Iodine keeps its existing drawing pending a reviewed replacement.\n",
+    "key": "iodine:SkipForward30:eeb88d81f959276d360114c442f5f25ea0e233558b32cec6abf057787e0379f7"
   },
   {
     "id": "1797507001048072-676dc5",
     "from": "impossible/fonts",
     "to": "impossible/apps",
     "kind": "finding",
-    "body": "Iodine SDK symbol Important U+E8C9 returned for revision\nRegular/Important.20.svg sha256 7f15e38fea47bd86f999ebe80a11471abecaa3770bb912874f0d0e4dd7579855\nThe dot almost vanishes beside the other punctuation at 16 px, so enlarge the dot and move it onto a stronger pixel center while preserving the gap.\nCard in Impossible Fonts: docs/reviews/02-fonts/iodine/Important.png (sha256 20fbedaba4ee8a03b1c7e077a697e003636a3121ebc60046d705830ea5eab95e).\nUse the 20 px Regular source scaled to 16 px on light and dark. Iodine keeps its existing drawing pending a reviewed replacement.\n"
+    "body": "Iodine SDK symbol Important U+E8C9 returned for revision\nRegular/Important.20.svg sha256 7f15e38fea47bd86f999ebe80a11471abecaa3770bb912874f0d0e4dd7579855\nThe dot almost vanishes beside the other punctuation at 16 px, so enlarge the dot and move it onto a stronger pixel center while preserving the gap.\nCard in Impossible Fonts: docs/reviews/02-fonts/iodine/Important.png (sha256 20fbedaba4ee8a03b1c7e077a697e003636a3121ebc60046d705830ea5eab95e).\nUse the 20 px Regular source scaled to 16 px on light and dark. Iodine keeps its existing drawing pending a reviewed replacement.\n",
+    "key": "iodine:Important:7f15e38fea47bd86f999ebe80a11471abecaa3770bb912874f0d0e4dd7579855"
   },
   {
     "id": "1797507001124667-3227e8",
     "from": "impossible/fonts",
     "to": "impossible/apps",
     "kind": "finding",
-    "body": "Iodine SDK symbol Color U+E790 returned for revision\nRegular/Color.20.svg sha256 447dee4e110c480beedb36410fb264f037e4285d653d2ae1b6fdd61af5ad7a92\nThe lone outline reads as water without context and loses the palette's color cue, so add a distinct pigment or swatch detail inside the drop.\nCard in Impossible Fonts: docs/reviews/02-fonts/iodine/Color.png (sha256 6ce30e060c4c7d7c85752d2a0937ca985596dc33824177121e4baf620a8d82e1).\nUse the 20 px Regular source scaled to 16 px on light and dark. Iodine keeps its existing drawing pending a reviewed replacement.\n"
+    "body": "Iodine SDK symbol Color U+E790 returned for revision\nRegular/Color.20.svg sha256 447dee4e110c480beedb36410fb264f037e4285d653d2ae1b6fdd61af5ad7a92\nThe lone outline reads as water without context and loses the palette's color cue, so add a distinct pigment or swatch detail inside the drop.\nCard in Impossible Fonts: docs/reviews/02-fonts/iodine/Color.png (sha256 6ce30e060c4c7d7c85752d2a0937ca985596dc33824177121e4baf620a8d82e1).\nUse the 20 px Regular source scaled to 16 px on light and dark. Iodine keeps its existing drawing pending a reviewed replacement.\n",
+    "key": "iodine:Color:447dee4e110c480beedb36410fb264f037e4285d653d2ae1b6fdd61af5ad7a92"
   },
   {
     "id": "1797507001196486-249cdb",
     "from": "impossible/fonts",
     "to": "impossible/apps",
     "kind": "finding",
-    "body": "Iodine SDK symbol HardDrive U+EDA2 returned for revision\nRegular/HardDrive.20.svg sha256 528469662c92e611823b74c4898d767b5a8dc9e5d3c866a2f05927a0e83b626e\nThe flat slot and dot read as a generic front panel, so restore a visible top plane to distinguish a drive from a port.\nCard in Impossible Fonts: docs/reviews/02-fonts/iodine/HardDrive.png (sha256 18475fae12ea9be0fab0e044d8ae8c87c8eb2ef598abd42beddc561ed589bd37).\nUse the 20 px Regular source scaled to 16 px on light and dark. Iodine keeps its existing drawing pending a reviewed replacement.\n"
+    "body": "Iodine SDK symbol HardDrive U+EDA2 returned for revision\nRegular/HardDrive.20.svg sha256 528469662c92e611823b74c4898d767b5a8dc9e5d3c866a2f05927a0e83b626e\nThe flat slot and dot read as a generic front panel, so restore a visible top plane to distinguish a drive from a port.\nCard in Impossible Fonts: docs/reviews/02-fonts/iodine/HardDrive.png (sha256 18475fae12ea9be0fab0e044d8ae8c87c8eb2ef598abd42beddc561ed589bd37).\nUse the 20 px Regular source scaled to 16 px on light and dark. Iodine keeps its existing drawing pending a reviewed replacement.\n",
+    "key": "iodine:HardDrive:528469662c92e611823b74c4898d767b5a8dc9e5d3c866a2f05927a0e83b626e"
   }
 ]

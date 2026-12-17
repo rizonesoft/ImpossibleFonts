@@ -77,7 +77,9 @@ class Symbols(unittest.TestCase):
         record = self.records[name]
         msg = s.reconcile(self.receipts, name, record)
         self.assertEqual(msg["id"], record["message"])
-        for key, value in (("body", "unrelated"), ("to", "impossible/main"), ("id", "unknown")):
+        self.assertEqual(msg["key"], f"iodine:{name}:{record['sha256']}")
+        self.assertIsNone(s.reconcile([dict(msg, key="wrong")], name, record))
+        for key, value in (("body", "unrelated"), ("to", "impossible/main"), ("id", "unknown"), ("key", "wrong")):
             with patch.dict(self.receipts[self.receipts.index(msg)], {key: value}), self.assertRaises(ValueError):
                 self.approved()
         with patch.dict(record, message=self.records["Color"]["message"]), self.assertRaises(ValueError):
@@ -99,10 +101,20 @@ class Symbols(unittest.TestCase):
         missing = {n for n, row in self.rows.items() if not self.face.get_char_index(int(row["codepoint"][2:], 16))}
         self.assertEqual(missing, {"DashKey", "PlaybackRate1x", "SubtitlesAudio", "StatusCircleOuter"})
         for name in missing:
+            svg = (FIX / f"{name}.20.svg").read_bytes()
+            self.assertEqual(s.digest(svg), self.pin["files"][s.drawing(name)])
+            with patch.object(s.ImageDraw.ImageDraw, "text", autospec=True,
+                              side_effect=s.ImageDraw.ImageDraw.text) as draw:
+                generated = s.card(self.rows[name], svg, self.face)
+            self.assertEqual(s.digest(generated), self.records[name]["card_sha256"])
+            labels = [call.args[1] for call in draw.call_args_list if call.args[2] == "Iodine: empty slot"]
+            self.assertEqual(labels, [(135, 219), (447, 219)])
             for px in s.SIZES:
                 self.assertIsNone(s.comparison(self.face, self.rows[name]["codepoint"], px))
         row = self.rows["Settings"]
-        data = s.card(row, self.svg, self.face)
+        with patch.object(s, "svg_mask", wraps=s.svg_mask) as raster:
+            data = s.card(row, self.svg, self.face)
+        self.assertEqual(raster.call_count, len(s.SIZES))
         self.assertEqual(s.digest(data), self.records["Settings"]["card_sha256"])
         image = Image.open(io.BytesIO(data))
         for offset in (0, 312):
