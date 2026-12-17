@@ -150,9 +150,11 @@ class Publish(Tree):
 
     def test_missing_job_conclusion_times_out(self):
         self.jobs[4][0]["conclusion"] = None
-        with mock.patch.object(publisher.time, "monotonic", side_effect=[0, 5000]):
+        with (mock.patch.object(publisher.time, "monotonic", side_effect=[0, 1, 5000]),
+              mock.patch.object(publisher.time, "sleep") as wait):
             with self.assertRaisesRegex(ValueError, "deadline"):
                 self.execute()
+        wait.assert_called_once_with(60)
         self.assertFalse(self.changes)
 
     def test_wrong_evidence(self):
