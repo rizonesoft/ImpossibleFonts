@@ -172,7 +172,9 @@ The tag job in `.github/workflows/pre-commit-commits.yml` fails on new tags. In 
 
 ## 4. Guide for people who want to help
 
-> **Started:** 2026-12-17T07:10Z
+> **Started:** 2026-12-17T07:11Z
+
+**Corrected 2026-12-17:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-17T07:10Z; its review chain is kept as `docs/reviews/01-pack/D01-T03-s4-chain1.md`.
 
 The repository is public, and a reader cannot tell how to report a wrong letter or which licence a drawing must have.
 
@@ -182,7 +184,17 @@ The repository is public, and a reader cannot tell how to report a wrong letter 
 
 **Corrected 2026-12-17:** The profile scores 42. The four original additions omit a pull request template, and GitHub private vulnerability reporting is disabled here. Use the owner's public GitHub profile email as the private destination for reports. Do not change shared settings. Verify the conduct template against the SDK and record differences in the review record.
 
-**Threat model:** Trusted repository and SDK policy sources, public GitHub rendering and community profile, Linux or WSL with Python 3.13 or 3.14. Treat reports and attached files as untrusted. Do not solicit private measurements, proprietary files, sensitive screenshots or public crash samples. No execution of attachments, automated issue submission, email or changes to hosted settings. Local edits only by the runner, with plain tracked files and normal Git recovery.
+**Threat model:** Trusted repository and SDK policy sources, public GitHub rendering and community profile, Linux or WSL with Python 3.12 or newer for ordinary checks and Python 3.13 or 3.14 for the rebuild launcher. Treat reports and attached files as untrusted. Do not solicit private measurements, proprietary files, sensitive screenshots or public crash samples. No execution of attachments, automated issue submission, email or changes to hosted settings. Local edits only by the runner, with plain tracked files and normal Git recovery.
+
+**Corrected 2026-12-17 after plan review:** Include the documented Python 3.12 check environment. Use Python 3.13 for the pinned generation example. Prove the following before stamp.
+
+1. Put a privacy warning before public form inputs, direct crashes to SECURITY.md and allow text-only reports. Check the rendered form, required details and optional safe picture without submitting.
+2. Run a source-to-specimen example on Molybdenum in scratch. Include actual TTF and WOFF2 generation, version, documentation and catalogue updates, local and published specimens, visual inspection, comparison, site and pack builds and checks.
+3. Name the target family's licence and provenance requirements, including permission, notices, naming restrictions and non-OFL cases. Compare with LICENSES.md and the pull request prompts.
+4. Verify the public owner email against the GitHub profile. Require it in both policies and reject links to the disabled route. If no verified address exists, park for the owner rather than guess.
+5. Read back the template and compare its full body and actionable source, permission and proof prompts through GitHub's pullRequestTemplates field. Do not open a pull request.
+6. Check the Python versions against the README and rebuild guide. Distinguish ordinary checks, recipe Python and the rebuild caller.
+7. Retry a delayed profile index or unavailable service within a bounded window. Repair confirmed omissions. Unresolved hosted evidence leaves the row open and an unavailable host is a parking condition.
 
 **Build order:**
 
