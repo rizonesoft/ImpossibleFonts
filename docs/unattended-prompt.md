@@ -11,3 +11,7 @@ You are running with nobody at the keyboard. Work the implementation plan to com
 - Run `git pull --rebase origin main` before every push: Impossible OS and other runs push here too. GitHub is the only second copy, so a finished section is pushed.
 - Between sections run `python3 tools/os_sync.py status`. `behind` means the OS waits for a release: when main is checked and green, run `tools/os_sync.py release <version> <what changed>` with the next version. `drift` means the copy in the OS was changed: say so to `impossible/main` with the two tree ids, and never edit the OS checkout.
 - A changed font is rendered and looked at, at 9 to 16 px and large, before its section is called done.
+
+## On call
+
+When `.git/on-call` exists at your start, Impossible OS's on-call service opened this window because another project's Heliograph request was open and no runner was live (operator, 2026-12-17). Work the open requests to this lane only, oldest first, with every rule, gate and review unchanged. A request to adopt something another project shipped also covers the row here that waited for it: build that row. A request that needs a new section gets it, and you build that section. Take no other plan row and start no phase. One you cannot finish is answered with what is missing and refused or released, never left taken. When no request is open, every commit is pushed and CI is green, end your turn: the service closes this window. Without that file, this section does not apply.
