@@ -379,10 +379,16 @@ def main(arguments=None, root=ROOT):
     command = parser.parse_args(arguments).command
     if command == "check":
         return process(root, command)
-    (root / "build").mkdir(exist_ok=True)
-    with open(root / "build/pack.lock", "a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        return process(root, command)
+    # Serialize with release verification even in a fresh checkout with no build directory.
+    fd = os.open(root, os.O_DIRECTORY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        (root / "build").mkdir(exist_ok=True)
+        with open(root / "build/pack.lock", "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            return process(root, command)
+    finally:
+        os.close(fd)
 
 
 def process(root, command):

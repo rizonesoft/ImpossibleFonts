@@ -1,0 +1,29 @@
+name: Release fonts
+on:
+  push:
+    tags: ['v*.*', 'release-test-*']
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: font-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.created && !github.event.deleted && !github.event.forced
+    runs-on: ubuntu-26.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python3 tools/release_publish.py
+        env:
+          GH_TOKEN: ${{ github.token }}

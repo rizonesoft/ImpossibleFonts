@@ -146,6 +146,21 @@ def git(*args):
     return subprocess.check_output(["git", *args])
 
 
+def tree(revision):
+    """A tag publishes inherited files too. Check each distinct tracked blob."""
+    seen = set()
+    for entry in git("ls-tree", "-rz", revision).split(b"\0"):
+        if not entry:
+            continue
+        header, path = entry.split(b"\t", 1)
+        mode, kind, oid = header.split()
+        if kind != b"blob" or mode not in (b"100644", b"100755"):
+            raise ValueError(f"{revision}: unsupported entry {path.decode(errors='replace')}")
+        if oid not in seen and private(git("cat-file", "blob", oid.decode())):
+            raise ValueError(f"{revision}: private reference or measurements in {path.decode(errors='replace')}")
+        seen.add(oid)
+
+
 def check(revision):
     args = (["diff", "--cached"] if revision == "staged" else
             ["diff-tree", "--root", "--no-commit-id", "-r", "-m", revision])
@@ -161,7 +176,10 @@ def check(revision):
 
 if __name__ == "__main__":
     try:
-        for rev in sys.argv[1:] or sys.stdin:
-            check(rev.strip())
+        if len(sys.argv) == 3 and sys.argv[1] == "--tree":
+            tree(sys.argv[2])
+        else:
+            for rev in sys.argv[1:] or sys.stdin:
+                check(rev.strip())
     except (ValueError, struct.error, subprocess.CalledProcessError) as exc:
         sys.exit(f"pre-commit: {exc}")

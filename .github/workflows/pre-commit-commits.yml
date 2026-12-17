@@ -3,6 +3,7 @@
 # earlier push range, and always snapshots scripts/ from an independently trusted ref (never falling back to candidate
 # workspace code on push or pull_request).
 name: pre-commit commits
+run-name: ${{ github.event_name }} ${{ github.ref }}
 
 on:
   push:
@@ -31,7 +32,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PUSH_BEFORE: ${{ github.event.before }}
-          PUSH_AFTER: ${{ github.sha }}
+          PUSH_AFTER: ${{ github.event.after }}
           GITHUB_REF_NAME_FULL: ${{ github.ref }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
@@ -51,7 +52,13 @@ jobs:
               echo "hook=$GITHUB_WORKSPACE/scripts/hooks/pre-commit" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-            if [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "$ZERO" ]; then
+            if [[ "$GITHUB_REF_NAME_FULL" == refs/tags/* ]]; then
+              if [ -z "$DEFAULT_BRANCH" ] || ! TRUSTED_REF=$(git rev-parse --verify "refs/remotes/origin/$DEFAULT_BRANCH^{commit}"); then
+                echo "pre-commit-commits: cannot determine trusted default branch for tag" >&2
+                exit 1
+              fi
+              echo "tag_base=$TRUSTED_REF" >> "$GITHUB_OUTPUT"
+            elif [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "$ZERO" ]; then
               if ! git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
                 git fetch --no-tags origin "$PUSH_BEFORE" >/dev/null 2>&1 || true
               fi
@@ -92,18 +99,28 @@ jobs:
       - name: Run pre-commit checks on every commit in range
         shell: bash
         env:
+          TAG_BASE: ${{ steps.trusted.outputs.tag_base }}
           HOOK: ${{ steps.trusted.outputs.hook }}
           EVENT_NAME: ${{ github.event_name }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           PUSH_BEFORE: ${{ github.event.before }}
-          PUSH_AFTER: ${{ github.sha }}
+          PUSH_AFTER: ${{ github.event.after }}
         run: |
           set -euo pipefail
           if [ "$EVENT_NAME" = "pull_request" ]; then
             sh "$HOOK" --commit-range "$PR_BASE" "$PR_HEAD"
           elif [ "$EVENT_NAME" = "push" ]; then
-            sh "$HOOK" --commit-range "$PUSH_BEFORE" "$PUSH_AFTER"
+            if [ "$PUSH_AFTER" = "0000000000000000000000000000000000000000" ]; then
+              exit 0
+            elif [[ "$GITHUB_REF" == refs/tags/* ]]; then
+              tip=$(git rev-parse --verify "$PUSH_AFTER^{commit}")
+              sh "$HOOK" --commit-range "${TAG_BASE:?missing trusted tag base}" "$tip"
+              sh "$HOOK" --commit "$tip"
+              python3 -I "$(dirname "$HOOK")/../private_fonts.py" --tree "$tip"
+            else
+              sh "$HOOK" --commit-range "$PUSH_BEFORE" "$PUSH_AFTER"
+            fi
           else
             sh "$HOOK" --commit HEAD
           fi

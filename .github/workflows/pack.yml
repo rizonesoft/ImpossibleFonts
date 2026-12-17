@@ -1,4 +1,5 @@
 name: Pack
+run-name: ${{ github.event_name }} ${{ github.ref }}
 
 # system/ is exactly what its sources build, every font keeps the pack's rules, and once a day the copy inside
 # Impossible OS is compared with its pin: drift there turns this run red.
@@ -15,7 +16,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-26.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
@@ -185,3 +186,15 @@ jobs:
             Write-Output "$file verified as $added"
           }
           if ($mismatches.Count) { throw ($mismatches -join [Environment]::NewLine) }
+
+  archives:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python3 tools/release_assets.py --check
