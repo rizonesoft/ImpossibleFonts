@@ -32,7 +32,7 @@ title: "TODO-01 -- System Fonts"
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | Selenium UI at interface sizes | D01 T02 §3 | [ ] |
+| 1 | §1 | Selenium UI at interface sizes | D01 T02 §3 | [x] |
 | 2 | §2 | Greek in Selenium UI | §1 | [ ] |
 | 3 | §3 | SDK symbols judged one by one | D01 T02 §1 | [ ] |
 | 4 | §4 | Bismuth on a real Windows console | D01 T02 §1 | [ ] |
@@ -77,9 +77,12 @@ title: "TODO-01 -- System Fonts"
 - [x] Resolve the listed findings and correct confirmed defects in outlines or hinting in `families/selenium-ui/source/`. Done when: final pictures and regression confirm every correction, layout_sha256 is unchanged and `tools/widths.py` passes against fresh measurements. Cheaper substitute: a larger size.
 - [x] Publish the three installed faces' line metrics in `families/selenium-ui/docs/README.md`. Done when: ascent, descent and line gap in em and at each role are verified from the fonts, with rounding and source table named. Cheaper substitute: the raw table.
 - [x] Verify the published family, rebuilding as 1.102 only for confirmed fixes per `docs/rebuild.md`. Done when: desktop, web, variable, catalogue, version references, documentation, both specimens, review evidence and installed pack agree, isolated rebuild is equal and site and pack checks pass. Release the changed pack after green stamp per the runner brief. Cheaper substitute: replacing a single binary.
-- [ ] Commit: `selenium-ui: interface sizes`
+- [x] Commit: `selenium-ui: interface sizes`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_ramp.py` passes after the rendered regression failed on the defective font as defined above. Run the full suite and the site, width and pack checks with the same dependencies.
+
+> **Verified:** 2026-12-17 | §1 | d7915838b39a95c4961ef24b6fd15e4d84e57284
+> **Review:** `docs/reviews/d02-t01-s1.json`
 
 ## 2. Greek in Selenium UI
 
