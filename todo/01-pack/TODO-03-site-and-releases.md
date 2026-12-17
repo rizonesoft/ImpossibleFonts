@@ -2,7 +2,7 @@
 schema_version: 1
 id: site-and-releases
 domain: 01-pack
-status: active
+status: done
 title: "TODO-03 -- Site and Releases"
 ---
 
@@ -34,7 +34,7 @@ title: "TODO-03 -- Site and Releases"
 | 2 | §2 | Website for every reader and screen | §1 | [x] |
 | 3 | §5 | Checked release publisher | T02 §7 | [x] |
 | 4 | §3 | Downloads on the release page | §5 | [x] |
-| 5 | §4 | Guide for people who want to help | -- | [ ] |
+| 5 | §4 | Guide for people who want to help | -- | [x] |
 
 ## 1. One source for the specimens
 
@@ -206,11 +206,14 @@ The repository is public, and a reader cannot tell how to report a wrong letter 
 - [x] Write `CONTRIBUTING.md`: how to report a glyph, how to change a font in its source, and which licences a contribution may have. Done when: it distinguishes comparison in `tools/rebuild.py` from generation, covers licensed-host constraints, specimens, `tools/site.py`, `tools/pack.py` and tests, and cites `LICENSES.md`. Cheaper substitute: a link to the SDK.
 - [x] Write `SECURITY.md`: how to report a font file that crashes a program. Done when: it names a private way to report. Cheaper substitute: the issue list.
 - [x] Take `CODE_OF_CONDUCT.md` from Impossible SDK. Done when: the contact is right. Cheaper substitute: leaving it out.
-- [ ] Add an issue form `.github/ISSUE_TEMPLATE/glyph.yml` that asks for family, style, character, size and a picture. Done when: the local schema passes and GitHub shows it after push, with required observed and expected results and reproduction details. Cheaper substitute: a blank issue.
-- [ ] Add `.github/PULL_REQUEST_TEMPLATE.md` for font source, permissions and proof. Done when: GitHub recognizes the template and the profile reaches 100. Cheaper substitute: free text.
-- [ ] Commit: `docs: how to help`
+- [x] Add an issue form `.github/ISSUE_TEMPLATE/glyph.yml` that asks for family, style, character, size and a picture. Done when: the local schema passes and GitHub shows it after push, with required observed and expected results and reproduction details. Cheaper substitute: a blank issue.
+- [x] Add `.github/PULL_REQUEST_TEMPLATE.md` for font source, permissions and proof. Done when: GitHub recognizes the template and the profile reaches 100. Cheaper substitute: free text.
+- [x] Commit: `docs: how to help`
 
 **Test checkpoint:** Before commit, `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_community.py` passes and a scratch rebuild from the guide propagates the edited glyph. Before stamp, `gh api repos/rizonesoft/ImpossibleFonts/community/profile --jq .health_percentage` prints 100 after the push. Check actual profile entries, rendered documents and the GitHub glyph form without posting. Assert the required fields and private contact locally. Retry transient indexing delays and record any host limitation.
+
+> **Verified:** 2026-12-17 | §4 | 65e172ff7dade2e2dd07643dba3b5b31cf6e8dce
+> **Review:** `docs/reviews/d01-t03-s4.json`
 
 ## 5. Checked release publisher
 
