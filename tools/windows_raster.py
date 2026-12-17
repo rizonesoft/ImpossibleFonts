@@ -323,7 +323,8 @@ def supervise(packet):
     root = local() / "Temp"
     check(root.resolve() == root and root.is_dir(), "local profile temporary folder required")
     check(not any(root.glob("ImpossibleBismuth-*/registration.json")), "inspect prior registration journal")
-    before = worker({}, "snapshot")
+    if packet.get("stall"):
+        time.sleep(30)
     folder = Path(tempfile.mkdtemp(prefix="ImpossibleBismuth-", dir=root))
     path = folder / "Bismuth.fon"
     record = folder / "registration.json"
@@ -350,7 +351,16 @@ def supervise(packet):
             p.unlink()
         check(not any(folder.iterdir()), "unexpected temporary files")
         folder.rmdir()
-        check(worker({}, "snapshot") == before, "inventory changed")
+    return report
+
+
+def guard(packet):
+    before = worker({}, "snapshot", 25)
+    try:
+        report = worker(packet, "supervise", 3 if packet.get("stall") else 150)
+    finally:
+        # Even failed unlink, directory checks and timeouts must reach this comparison.
+        check(worker({}, "snapshot", 25) == before, "inventory changed")
         print("Windows state restored", file=sys.stderr)
     report["restored"] = True
     return report
@@ -359,6 +369,8 @@ def supervise(packet):
 def main():
     check(sys.version_info >= (3, 13), "Windows Python 3.13 or later required")
     packet = json.load(sys.stdin)
+    if sys.argv[1:] == ["supervise"]:
+        return supervise(packet)
     if sys.argv[1:] == ["snapshot"]:
         check(not fonts("Bismuth"), "already installed")
         return inventory()
@@ -376,7 +388,7 @@ def main():
     mutex = w.HANDLE(k.CreateMutexW(None, False, r"Local\ImpossibleBismuth"))
     try:
         check(mutex and c.get_last_error() != 183, "another Windows proof is active")
-        return supervise(packet)
+        return guard(packet)
     finally:
         k.CloseHandle(mutex)
 

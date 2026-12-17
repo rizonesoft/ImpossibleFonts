@@ -3,6 +3,8 @@ import argparse
 import base64
 import hashlib
 import json
+import os
+import signal
 from pathlib import Path
 import shutil
 import subprocess
@@ -74,19 +76,32 @@ def windows(font, control=None):
     require(python and translate, "WSL and Windows Python required")
     helper = source(ROOT, "tools/windows_raster.py")
     path = subprocess.check_output([translate, "-w", str(helper)], text=True).strip()
-    packet = dict(font=base64.b64encode(font).decode(), cells=CELLS, codes=CP437, crash=control == "crash", hang=control == "hang")
+    packet = dict(font=base64.b64encode(font).decode(), cells=CELLS, codes=CP437, crash=control == "crash", hang=control == "hang",
+                  stall=control == "stall")
     # The native supervisor owns the registration and bounds its renderer.
-    # A terminal interrupt must not kill the owner during its removal check.
-    result = subprocess.run([python, "-I", "-B", path], input=json.dumps(packet).encode(),
-                            stdout=subprocess.PIPE, start_new_session=True)
-    require(result.returncode == 0, "Windows proof failed")
-    return json.loads(result.stdout)
+    return invoke([python, "-I", "-B", path], json.dumps(packet).encode())
+
+
+def invoke(argv, payload):
+    # Allow the native job watchdog and independent final snapshot to finish first.
+    proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, start_new_session=True)
+    try:
+        output, _ = proc.communicate(payload, timeout=240)
+    except BaseException:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.wait(timeout=5)
+        raise
+    require(proc.returncode == 0, "Windows proof failed")
+    return json.loads(output)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["bismuth"])
-    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang"])
+    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang", "stall"])
     args = parser.parse_args(argv)
     try:
         font, strikes = inputs(ROOT)

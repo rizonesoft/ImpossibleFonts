@@ -115,8 +115,8 @@ class NativeRefusals(unittest.TestCase):
             n.k.CreateFileW.return_value = 42
             n.worker = Mock(side_effect=RuntimeError("already installed"))
             with self.assertRaisesRegex(RuntimeError, "already installed"):
-                n.supervise(dict(font=font))
-            n.worker.assert_called_once_with({}, "snapshot")
+                n.guard(dict(font=font))
+            n.worker.assert_called_once_with({}, "snapshot", 25)
             n.g.AddFontResourceExW.assert_not_called()
             n.g.RemoveFontResourceExW.assert_not_called()
 
@@ -133,11 +133,17 @@ class NativeRefusals(unittest.TestCase):
 
             for failure, final, reason in [(RuntimeError("timeout"), "initial", "timeout"),
                                            ({}, "changed", "inventory changed")]:
-                n.worker = Mock(side_effect=["initial", failure, True, final])
+                n.worker = Mock(side_effect=["initial", failure, final])
                 with self.assertRaisesRegex(RuntimeError, reason):
+                    n.guard(dict(font=font))
+                n.worker = Mock(side_effect=[failure, True])
+                if isinstance(failure, Exception):
+                    with self.assertRaisesRegex(RuntimeError, reason):
+                        n.supervise(dict(font=font))
+                else:
                     n.supervise(dict(font=font))
                 self.assertEqual([call.args[1] for call in n.worker.call_args_list],
-                                 ["snapshot", "registered", "recover", "snapshot"])
+                                 ["registered", "recover"])
                 self.assertFalse(list(root.iterdir()))
 
             def extra(packet, action, *args):
@@ -150,7 +156,7 @@ class NativeRefusals(unittest.TestCase):
                 n.supervise(dict(font=font))
             self.assertEqual(next(root.glob("*/foreign")).read_bytes(), b"unrelated")
 
-            n.worker = Mock(side_effect=["initial", RuntimeError("timeout"), RuntimeError("failed recovery")])
+            n.worker = Mock(side_effect=[RuntimeError("timeout"), RuntimeError("failed recovery")])
             with self.assertRaisesRegex(RuntimeError, "unconfirmed removal"):
                 n.supervise(dict(font=font))
             with self.assertRaisesRegex(RuntimeError, "prior registration"):
@@ -236,3 +242,23 @@ class NativeRefusals(unittest.TestCase):
             path.write_bytes(b"two")
             os.utime(path, ns=(original.st_atime_ns, original.st_mtime_ns))
             self.assertNotEqual(n.inventory(), before)
+
+    def test_deadline_and_final_snapshot(self):
+        from unittest.mock import Mock, patch
+        import subprocess
+
+        n = self.native
+        for failure in ("unexpected temporary files", "sharing violation", "supervisor timeout"):
+            n.worker = Mock(side_effect=["initial", RuntimeError(failure), "initial"])
+            with self.assertRaisesRegex(RuntimeError, failure):
+                n.guard({})
+            self.assertEqual([call.args[1] for call in n.worker.call_args_list], ["snapshot", "supervise", "snapshot"])
+            self.assertLessEqual(n.worker.call_args_list[1].args[2], 150)
+        proc = Mock(pid=999999)
+        proc.communicate.side_effect = subprocess.TimeoutExpired("test", 1)
+        with patch.object(subprocess, "Popen", return_value=proc), patch.object(wf.os, "killpg") as kill:
+            with self.assertRaises(subprocess.TimeoutExpired):
+                wf.invoke(["test"], b"{}")
+            kill.assert_called_once()
+            proc.wait.assert_called_once()
+            self.assertLessEqual(proc.communicate.call_args.kwargs["timeout"], 240)
