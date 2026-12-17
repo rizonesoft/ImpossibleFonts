@@ -365,3 +365,65 @@ urllib.request.urlopen = local
             finally:
                 server.shutdown()
                 thread.join()
+
+    def test_newer_preview_then_family_promotion(self):
+        import hashlib
+        import io
+        import runpy
+        import zipfile
+        import html5lib
+
+        self.execute()
+        first = self.release
+        prior = self.uploads
+        self.release, self.uploads = None, {}
+        self.out.rename(self.root / "previous")
+        catalogue = self.root / "pack/families.json"
+        data = json.loads(catalogue.read_bytes())
+        family = data["families"][0]
+        family["version"] = "1.001"
+        catalogue.write_text(json.dumps(data))
+        base = self.root / "families/family-0"
+        (base / "docs/README.md").write_text("# family-0 1.001\n")
+        (base / "fonts/font.ttf").write_bytes(b"new drawing")
+        self.git("add", "families", "pack")
+        self.git("commit", "-qm", "new family preview")
+        self.head = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/remotes/origin/main", self.head)
+        self.configure("v2.011")
+
+        specimen = runpy.run_path(str(ROOT / "tools/site.py"))["Specimen"]
+        markup = b"<html><head></head><body><main>family-0 1.001</main></body></html>"
+        preview = specimen(base / "index.html", markup, family["slug"], family["name"]).published
+        dom = html5lib.parse(preview, namespaceHTMLElements=False)
+        self.assertIn("The preview may be newer", "".join(dom.itertext()))
+        link = dom.find(".//*[@aria-label='Collection']").findall(".//a")[1].get("href")
+        prefix = "https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/"
+        self.assertEqual(link, prefix + "family-0.zip")
+        latest = prior
+
+        def inspect(version, drawing):
+            name = link.removeprefix(prefix)
+            archive = latest[name]
+            digest = hashlib.sha256(archive).hexdigest()
+            self.assertIn(f"{digest}  {name}", latest["SHA256SUMS"].decode().splitlines())
+            with zipfile.ZipFile(io.BytesIO(archive)) as z:
+                self.assertEqual(z.read("family-0/docs/README.md").decode(), f"# family-0 {version}\n")
+                self.assertEqual(z.read("family-0/fonts/font.ttf"), drawing)
+            return digest
+
+        def service(path, method="GET", data=None, public=False):
+            nonlocal latest
+            if method == "PATCH":
+                self.assertEqual(inspect("1.000", b"fonts/font.ttf"), original)
+            value = self.api(path, method, data, public)
+            if path.startswith("releases?"):
+                value.append(first)
+            if method == "PATCH" and data.get("make_latest") == "true" and not self.release["draft"]:
+                latest = self.uploads
+            return value
+
+        original = inspect("1.000", b"fonts/font.ttf")
+        self.execute(service)
+        self.assertNotEqual(original, inspect("1.001", b"new drawing"))
+        self.assertIn("family-0 1.001", self.release["body"])
