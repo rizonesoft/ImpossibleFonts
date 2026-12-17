@@ -247,6 +247,17 @@ The same as section 2, for Russian, Ukrainian, Belarusian, Bulgarian, Serbian an
 
 **Advisory corrections:** Private measurements require the Windows host. Keep each localized form at its default advance. Register cyrl and BGR, SRB and MKD and verify resolved localized glyphs, ink and kerning with HarfBuzz. Include both slopes now. Preserve the original 408-character check independently of Greek and Cyrillic.
 
+**Corrected 2026-12-17 after plan review:** All eight findings apply to the following acceptance checks.
+
+1. Check installed fallback for the six languages in tests/test_fallback.py. Selenium UI must win before Argon for supported text. An unsupported Cyrillic letter must still reach the next supporting family.
+2. Require both cases of А through Я, Ё, Ђ, Ѓ, Є, Ѕ, І, Ї, Ј, Љ, Њ, Ћ, Ќ, Ѝ, Ў, Џ and Ґ, plus U+02BC and the straight and curly apostrophes. Shape the inventory and canonical decompositions, including Ukrainian and Bulgarian text, across static and named variable instances in both formats.
+3. Use the pinned open Source Sans 3 drawings for Cyrillic. Preserve its notice and reserved name restriction. Bulgarian has ДЛФвгджзийклптфцшщюѝ upright and ДЛФвджзклфю italic. Serbian and Macedonian use regional б upright and бгдпт italic, with Macedonian ѓ as well. Verify each intended drawing and advance against reviewed outlines. Test unaffected letters and Russian defaults. Reject a missing lookup and a swapped nonempty drawing.
+4. Verify tnum digit identity, visible ink and spacing on repeated and mixed strings under normal shaping. Reject wrong-digit substitution even at the correct width.
+5. Document equal defaults in Regular and Bold and proportional defaults in Light, Semilight and Semibold, both slopes. Test explicit pnum independently against the previous release.
+6. Require the exact independent Cyrillic inventory in the Selenium UI branch of tools/widths.py. Reject missing public or reference letters and unequal advances per style. Verify the ledger entries.
+7. Render Cyrl with explicit language tags and review every localized form at the OS role sizes and baselines. Check ink, accents, clipping, collisions and kerning. Keep the actual images with the review.
+8. Run the named test module directly with PYTHONPATH=tests and unittest test_cyrillic, require nonzero test counts and run the full suite including Greek and fallback. Freeze the independent 1.102 baseline before rebuilding.
+
 **Build order:**
 
 1. Draw the shared letters. Done when: Russian is whole.
