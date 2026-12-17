@@ -230,3 +230,107 @@ class Publish(Tree):
         self.execute()
         self.assertEqual(self.changes.count("DELETE"), 1)
         self.assertFalse(self.release["draft"])
+
+    def test_workflow_process(self):
+        """Run the unmodified workflow command with a loopback-only GitHub transport."""
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        import signal
+        import subprocess
+        import threading
+        from urllib.parse import urlsplit
+
+        fixture = self
+        errors = []
+
+        class Service(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def handle_request(self):
+                try:
+                    prefix = "/repos/" + publisher.REPO + "/"
+                    fixture.assertTrue(self.path.startswith(prefix))
+                    path = self.path.removeprefix(prefix)
+                    data = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+                    if "/assets?name=" in path:
+                        fixture.assertEqual(urlsplit(self.headers["Endpoint"]).hostname, "uploads.github.com")
+                        payload = fixture.root / "upload"
+                        payload.write_bytes(data)
+                    else:
+                        fixture.assertEqual(urlsplit(self.headers["Endpoint"]).hostname, "api.github.com")
+                        payload = json.loads(data) if data else None
+                    public = "Authorization" not in self.headers
+                    if not path.startswith("releases/assets/"):
+                        fixture.assertFalse(public)
+                    value = fixture.api(path, self.command, payload, public)
+                    if case == "newer" and path.startswith("releases?") and len(fixture.uploads) == 37:
+                        value.append(dict(tag_name="v2.011", draft=False, prerelease=False))
+                    if case == "corrupt" and public:
+                        value = b"changed"
+                    body = value if isinstance(value, bytes) else json.dumps(value).encode()
+                    self.send_response(200)
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                except Exception as exc:
+                    errors.append(exc)
+                    self.send_error(500)
+
+            do_GET = do_POST = do_PATCH = handle_request
+
+        (self.root / "tools").mkdir()
+        for name in ("release_publish.py", "release_assets.py", "os_sync.py"):
+            (self.root / "tools" / name).write_bytes((ROOT / "tools" / name).read_bytes())
+        (self.root / "scripts").mkdir()
+        (self.root / "scripts/private_fonts.py").write_bytes((ROOT / "scripts/private_fonts.py").read_bytes())
+        self.event.write_text(json.dumps(self.payload))
+        workflow = yaml.safe_load((ROOT / ".github/workflows/release.yml").read_text())
+        command = workflow["jobs"]["publish"]["steps"][-1]["run"].split()
+        with HTTPServer(("127.0.0.1", 0), Service) as server:
+            (self.root / "sitecustomize.py").write_text(f"""
+import urllib.request
+from urllib.parse import urlsplit
+original = urllib.request.urlopen
+
+def local(request, timeout):
+    request.add_header("Endpoint", request.full_url)
+    request.full_url = "http://127.0.0.1:{server.server_port}" + request.selector
+    return original(request, timeout=timeout)
+
+urllib.request.urlopen = local
+""")
+            thread = threading.Thread(target=server.serve_forever)
+            thread.start()
+            try:
+                for case in ("failed", "newer", "corrupt", "success"):
+                    with self.subTest(case=case):
+                        self.release = None
+                        self.uploads.clear()
+                        self.changes.clear()
+                        self.runs["pack.yml"][1]["conclusion"] = "failure" if case == "failed" else "success"
+                        env = dict(self.env, PATH=os.environ["PATH"], PYTHONPATH=str(self.root), GH_TOKEN="fixture")
+                        process = subprocess.Popen(command, cwd=self.root, env=env, start_new_session=True,
+                                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                        try:
+                            out, err = process.communicate(timeout=30)
+                        finally:
+                            if process.poll() is None:
+                                os.killpg(process.pid, signal.SIGKILL)
+                                process.communicate()
+                        self.assertFalse(errors, errors)
+                        self.assertEqual(process.returncode, int(case != "success"), err)
+                        self.assertNotIn("Traceback", err)
+                        self.assertEqual(self.changes.count("PATCH"), int(case in ("corrupt", "success")))
+                        if case == "success":
+                            self.assertIn("verified 37 published files", out)
+                        elif case == "newer":
+                            self.assertEqual(len(self.uploads), 37)
+                            self.assertIn("cannot replace latest release", err)
+                        elif case == "failed":
+                            self.assertFalse(self.changes)
+                            self.assertIn("failed or cancelled", err)
+                        else:
+                            self.assertIn("download mismatch", err)
+            finally:
+                server.shutdown()
+                thread.join()
