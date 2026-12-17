@@ -229,24 +229,38 @@ title: "TODO-01 -- System Fonts"
 
 ## 5. Cyrillic in Selenium UI
 
+> **Started:** 2026-12-17T19:44Z
+
 The same as section 2, for Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian.
 
 **Phase:** 2
-**Needs:** none
+**Needs:** windows-host
 **Surface:** no
+
+**Requested-by:** impossible/apps 1797517567684210-d2aec5
+
+**Corrected 2026-12-17:** Include Bulgarian explicitly in the coverage test. The same release must serve Calculator request 1797517405780447-4259c6 (Calculator design/SPEC.md line 63 and D01 T02 section 11). The previous guide promised default tabular digits. Semibold zero and one have advances 1137 and 824, Light 1055 and 730, and the current tnum lookup only returns proportional alternates to those defaults. Preserve all default advances. Reply with the shipped revision for SDK and Calculator adoption.
+
+**Threat model:** WSL is the sole publisher. Use pinned open drawing inputs and isolated recipes. Reject linked or unstable inputs and verify names, licences and hashes. Private reference metrics stay in the approved local selection. Never commit those files, original outlines or raw measurements. Compare all 35 rebuilds, retire the selection and prove a clean retry. Publish only the verified pack and both sets of specimens.
+
+**Proof:** Preserve the 481 existing scalar advances across ten named styles in desktop and web, static and variable. Check actual shaping with and without locl per language, including italic variants, and verify usable ink and spacing at UI sizes. Keep default and pnum shaping separate from explicit tnum. Include a failing control for each new behavior. Recheck the English and Greek ramps. Bump the family version, rebuild specimens and system and release after green stamp.
+
+**Advisory corrections:** Private measurements require the Windows host. Keep each localized form at its default advance. Register cyrl and BGR, SRB and MKD and verify resolved localized glyphs, ink and kerning with HarfBuzz. Include both slopes now. Preserve the original 408-character check independently of Greek and Cyrillic.
 
 **Build order:**
 
 1. Draw the shared letters. Done when: Russian is whole.
 2. Add the others. Done when: each alphabet is whole.
 
-- [ ] Add the Russian, Ukrainian, Belarusian, Serbian and Macedonian alphabets in all 10 static styles and both variable fonts. Done when: a test finds every letter of each alphabet in each. Cheaper substitute: Russian only.
+- [ ] Add the Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian alphabets in all 10 static styles and both variable fonts. Done when: a test finds every letter of each alphabet in each. Cheaper substitute: Russian only.
 - [ ] Add the Bulgarian, Serbian and Macedonian local forms through the `locl` feature. Done when: a shaped sample in each language uses its own forms. Cheaper substitute: one form for all.
 - [ ] Match the widths Segoe UI has, with the private measurements. Done when: `tools/widths.py` counts the Cyrillic letters as equal. Cheaper substitute: the widths of the source.
 - [ ] Space and kern them and look at them at interface sizes with `tools/ramp.py`. Done when: the pictures are in the review. Cheaper substitute: default spacing.
+- [ ] Implement explicit tabular digits in `families/selenium-ui/source/prep.py` for Calculator. Done when: HarfBuzz with tnum yields ten equal U+0030 through U+0039 advances per style including Semibold and Light in desktop, web and named variable positions without manual placement. Default proportional metrics remain unchanged and the guide describes them correctly. Cheaper substitute: testing digit zero alone.
+- [ ] Publish Selenium UI 1.103 through `tools/pack.py`. Done when: an isolated rebuild matches, both specimens show Cyrillic, the family documentation reflects the figures and coverage and the site and generated pack checks pass. Cheaper substitute: updating the desktop faces only. Source: AGENTS.md and the family build guide.
 - [ ] Commit: `selenium-ui: Cyrillic`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+**Test checkpoint:** Run `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_cyrillic.py` and the same environment with `python tools/pack.py check`. Both must exit 0. The new coverage and tnum tests must fail on 1.102. Check all ten measured styles with `tools/widths.py` and all named weights of the variables against the statics.
 
 ## 6. Drawn italic for Selenium UI
 
