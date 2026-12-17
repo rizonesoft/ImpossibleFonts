@@ -32,7 +32,7 @@ title: "TODO-03 -- Site and Releases"
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | One source for the specimens | -- | [x] |
 | 2 | §2 | Website for every reader and screen | §1 | [x] |
-| 3 | §5 | Checked release publisher | T02 §7 | [ ] |
+| 3 | §5 | Checked release publisher | T02 §7 | [x] |
 | 4 | §3 | Downloads on the release page | §5 | [ ] |
 | 5 | §4 | Guide for people who want to help | -- | [ ] |
 
@@ -228,9 +228,12 @@ The tag job in `.github/workflows/pre-commit-commits.yml` fails on new tags. In 
 - [x] Gate `.github/workflows/release.yml` on annotated tag creation, main history and successful Pack and pre-commit results for the exact candidate. Done when: wrong events and missing, pending, stale, cancelled and failed checks cannot publish. Cheaper substitute: assume separate workflows finish in order.
 - [x] Publish only verified drafts via `tools/release_publish.py` from `.github/workflows/release.yml`. Done when: tests cover interruption, conflict, idempotent retry, stale promotion, private readback, test prerelease isolation and final public readback of 37 assets. Cheaper substitute: create a visible release before uploads finish.
 - [x] Add `tests/test_release_assets.py` and Pack CI checks. Done when: mutated archives, licences, unsafe paths and publication failures are rejected and a fresh checkout passes. Cheaper substitute: exercise only the happy path.
-- [ ] Commit: `releases: verify assets before publishing tags`
+- [x] Commit: `releases: verify assets before publishing tags`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/release_assets.py --check` exits 0 with 37 verified files and 1 when an archive licence is removed and the sums rewritten. A clean checkout without outputs verifies in temporary storage.
+
+> **Verified:** 2026-12-17 | §5 | 76091d9af929af82fea793f126abcc336eff25f5
+> **Review:** `docs/reviews/d01-t03-s5.json`
 
 ## Verification
 

@@ -1,0 +1,108 @@
+{
+  "ref": "D01 T03 \u00a75",
+  "title": "Checked release publisher",
+  "implementation_sha": "76091d9af929af82fea793f126abcc336eff25f5",
+  "date": "2026-12-17",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/01-pack/D01-T03-s5.md",
+      "verdict": "fixed",
+      "writer_model": "gpt-6"
+    }
+  ],
+  "checks": [
+    "python tools/release_assets.py --check, site and pack checks, unittest discover -> 37 verified files, missing Iodine licence with recomputed sums exit 1, 244 tests and 443 site references passed. Seven command scenarios with a simulated service including interruption, retry and readback. Section 3 owns live publication.",
+    "pack.yml -> green check, archives, measured (11), measured (42), remaining, fontforge, site-label and registry https://github.com/rizonesoft/ImpossibleFonts/actions/runs/49954691043"
+  ],
+  "completion": {
+    "report": "docs/reviews/01-pack/D01-T03-s5.md",
+    "verdict": "reconciled",
+    "candidate": "76091d9af929af82fea793f126abcc336eff25f5",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "filed": [],
+    "writer_model": "gpt-6"
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/01-pack/D01-T03-s5.md",
+    "candidate": "3e119e1a5257e848987ce437058572788401dd16",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ],
+    "writer_model": "gpt-6"
+  },
+  "schedule_sha": "3e119e1a5257e848987ce437058572788401dd16",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "finding_classes": true,
+    "recurrence_cap": 3,
+    "replan_cap": 2,
+    "threat_model": true,
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 5,
+  "pass_cap": 33,
+  "writer_model": "gpt-6",
+  "reconciliations": [
+    {
+      "run": "2026-12-17T00:54:36Z",
+      "candidate": "c6dfa487cfa045a84c151d3202cd1a1d5f6e1f7c",
+      "writer_model": "gpt-6"
+    },
+    {
+      "run": "2026-12-17T01:55:01Z",
+      "candidate": "76091d9af929af82fea793f126abcc336eff25f5",
+      "writer_model": "gpt-6"
+    }
+  ]
+}
