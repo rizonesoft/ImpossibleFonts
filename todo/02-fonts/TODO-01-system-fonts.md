@@ -126,6 +126,15 @@ title: "TODO-01 -- System Fonts"
 3. Record all five individual answers, a specific reason, judge, artist, date, decision and SVG hash per name. Test coverage, a changed drawing, dishonest artist, same-family judge, invalid verdict and missing refusal receipt. An approval requires all five answers and a final runner pass. Record any reversals after the meaning-sorted group inspection. No modification to Iodine or SDK here.
 4. Reproduce all evidence from the pin. Refusals include one actionable Heliograph finding per symbol with a durable card and verified id. Reconcile an interruption against existing messages before retrying.
 
+**Corrected 2026-12-17 after plan review:** The following checks are part of the verdict and card requirements.
+
+1. Require five explicit affirmative answers, judge approval, runner approval and no group veto for any final pass. Reject attempted overrides including group reversals.
+2. Bind each verdict to its complete reviewed manifest entry and source hash. Test changed name, code point and meaning with unchanged SVG.
+3. Pin the comparison font at Fonts b5ed8bfd8c37f6c32cd62e39b572db10f0def258 by path and SHA-256. Render independently of later installed versions and verify reproduction after replacement.
+4. Provide an unlabelled view without identity hints. Test that view, Settings and all four gaps against the real baseline cmap.
+5. Stage complete output, test interruption and disk failure, preserve prior tracked records and retry in fresh space. Update tracked inputs by atomic replacement after validation.
+6. Save verified refusal evidence for offline comparison of id, recipient, name, drawing hash, card and finding. Forbid reused or unrelated ids. Test interruption after send and reconciliation with the same delivery key.
+
 **Build order:**
 
 1. Make the card. Done when: one symbol can be judged from one picture.
