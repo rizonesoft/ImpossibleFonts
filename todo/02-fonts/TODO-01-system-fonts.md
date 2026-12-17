@@ -105,6 +105,17 @@ title: "TODO-01 -- System Fonts"
 3. Fit the forms to the Selenium masters, include Greek in kerning and collision checks, verify active pair adjustments with HarfBuzz and look at actual Greek labels at interface sizes. Count every Greek letter in each measured style in `tools/widths.py`. Refuse any discrepancy. Verify the ledger and keep the input measurements private.
 4. Bump source and embedded versions together, rebuild, update the catalogue and layout hash, docs, both specimens, site and generated system. Check the previous Latin study, repeat the isolated build, run the site audit and pack tests and verify the published release after stamping.
 
+**Corrected 2026-12-17 after plan review:** The following checks are part of the four proofs above.
+
+1. Use a separate Greek ramp with HarfBuzz Grek and el, without a Selawik dependency. Check accent placement, spacing and ink against each OS role box and the recommended baseline. Force a bad baseline and a clipped accent.
+2. Inspect every rendered character across all masters and verify accents and final sigma. Substitute a wrong nonempty drawing to prove detection.
+3. Compare all retained advances with an independent pre-change 1.101 baseline across statics and named variable weights. Mutate an advance outside the menu labels.
+4. Stage the entire publication including sources of published figures, fonts, specimens, catalogue and pack. Demonstrate restoration on interruption and disk failure, then retry and verify the inventory.
+5. Test both pinned build inputs and pass the verified donor to both preparation paths. Reject a missing, linked, special or corrupt donor and demonstrate recovery.
+6. Check the installed Greek route for κόσμος and the absent polytonic ἀ (U+1F00). Require Argon for the latter and test removal of that route.
+7. Check the 69 Greek letters per measured style independently of the ledger. Test a wrong advance and a missing reference.
+8. Verify the changed figures and publication digests against the new ledger. Run the full unittest suite in the pack environment before shipping.
+
 **Build order:**
 
 1. Choose an open source for the shapes. Done when: its licence and name rules are recorded.
