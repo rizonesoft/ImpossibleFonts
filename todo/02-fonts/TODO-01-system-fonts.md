@@ -54,6 +54,17 @@ title: "TODO-01 -- System Fonts"
 
 **Threat model:** Linux or WSL with pinned Python dependencies, trusted regular static font files from this pack and pinned OS Git objects, licensed host inputs through the existing private workflow only. One tracked writer. Use a fresh runner-owned output directory, never write into OS or follow untrusted links. Untrusted font parsing, hostile concurrent replacement and Windows-native execution are outside scope.
 
+**Corrected 2026-12-17 after plan review:** The previous checkpoint assumed a defect. Use these acceptance criteria for all findings.
+
+1. Check all 429 combinations per stage independently in the test suite (3 styles, 13 distinct sizes, 11 labels). Verify shaped advance, raster ink bounds, increases and evidence completeness. Reject missing rows, swapped faces and incorrect deltas.
+2. Center the hhea ascent and descent in each role's actual OS line box with nearest-pixel baseline placement. Report baseline and overflow for each label, including both 14 px roles. Test a clipped box.
+3. Compare glyph identifiers, clusters, advances and offsets from HarfBuzz before and after. Reject changed positioning even with identical layout fingerprint. Prove with a kerning mutation.
+4. Record all suspected defects and dispositions. Correct only confirmed faults. If none are found, retain 1.101 and the installed files, verify the same rendered evidence again and prove the regression with a deliberate broken font. No unchanged pack release.
+5. Require the specified runtime versions and TrueType interpreter 40 before rendering, including an incompatible-settings failure test. Use integer origins rounded from cumulative shaped positions.
+6. Publish only a complete checked set after all writes succeed. Simulate a failed write and interruption, verify prior evidence survives and retry successfully.
+7. For a changed face, review first-build differences before adopting all staged binaries with recovery as in docs/rebuild.md. Regenerate the pack and verify a second isolated rebuild.
+8. Keep byte-exact open Selawik fixtures with their licence and source revision for offline tests. Verify the original OS inputs separately. Use public baseline evidence and test without private data or a sibling checkout.
+
 **Build order:**
 
 1. Capture the 1.101 baseline before changing sources. Compare the three installed faces with OS resources/fonts/selawk.ttf, selawksb.ttf and selawkb.ttf by pinned contents. Use the two Start menu lists and search placeholder from OS src/desktop/desktop.c (11 labels). Include diagnostic straight stems and inspect all sheets visually. Done when: each baseline sheet contains all sizes and labels.
@@ -62,13 +73,13 @@ title: "TODO-01 -- System Fonts"
 
 - [ ] Draw Regular, Semibold and Bold with `tools/ramp.py` at 9 through 16 px plus all OS roles (12, 14, 14 strong, 18, 20, 28, 40, 68). Done when: the review links each baseline and final sheet and lists each uneven stem found with size, style and glyph. Cheaper substitute: a browser screenshot.
 - [ ] Compare Selenium UI beside Selawik with `tools/ramp.py`. Done when: both sets show the 11 OS labels at every size in each face and a reproducible report lists every width or ink height increase for the OS. Cheaper substitute: one sentence.
-- [ ] Add a rendered defect regression in `tests/test_ramp.py`. Done when: a measured defect fails with 1.101 and passes on the corrected installed face under the same render settings. Cheaper substitute: testing pack consistency alone.
-- [ ] Correct confirmed defects in outlines or hinting in `families/selenium-ui/source/`. Done when: final pictures and regression confirm every correction, layout_sha256 is unchanged and `tools/widths.py` passes against fresh measurements. Cheaper substitute: a larger size.
+- [ ] Add a rendered defect regression in `tests/test_ramp.py`. Done when: a confirmed defect fails with 1.101 and passes on the corrected face, or a deliberate fault fails when the baseline is clean. Cheaper substitute: testing pack consistency alone.
+- [ ] Resolve the listed findings and correct confirmed defects in outlines or hinting in `families/selenium-ui/source/`. Done when: final pictures and regression confirm every correction, layout_sha256 is unchanged and `tools/widths.py` passes against fresh measurements. Cheaper substitute: a larger size.
 - [ ] Publish the three installed faces' line metrics in `families/selenium-ui/docs/README.md`. Done when: ascent, descent and line gap in em and at each role are verified from the fonts, with rounding and source table named. Cheaper substitute: the raw table.
-- [ ] Rebuild Selenium UI 1.102 per `docs/rebuild.md`. Done when: desktop, web, variable, catalogue, version references, documentation, both specimens, review evidence and installed pack agree, isolated rebuild is equal and site and pack checks pass. Release the changed pack after green stamp per the runner brief. Cheaper substitute: replacing a single binary.
+- [ ] Verify the published family, rebuilding as 1.102 only for confirmed fixes per `docs/rebuild.md`. Done when: desktop, web, variable, catalogue, version references, documentation, both specimens, review evidence and installed pack agree, isolated rebuild is equal and site and pack checks pass. Release the changed pack after green stamp per the runner brief. Cheaper substitute: replacing a single binary.
 - [ ] Commit: `selenium-ui: interface sizes`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_ramp.py` passes after the rendered regression failed on 1.101. Run the full suite and the site, width and pack checks with the same dependencies.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_ramp.py` passes after the rendered regression failed on the defective font as defined above. Run the full suite and the site, width and pack checks with the same dependencies.
 
 ## 2. Greek in Selenium UI
 
