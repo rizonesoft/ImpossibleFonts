@@ -176,8 +176,16 @@ def faces(path):
     return found
 
 
+def unique(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise PackError("duplicate key in pack configuration")
+    return obj
+
+
 def catalogue(root):
-    listed = json.loads(plain(root / "pack/families.json").read_text(encoding="utf-8"))["families"]
+    listed = json.loads(plain(root / "pack/families.json").read_text(encoding="utf-8"),
+                        object_pairs_hook=unique)["families"]
     slugs = [family["slug"] for family in listed]
     present = {path.name for path in (root / "families").iterdir() if path.is_dir()}
     if len(slugs) != len(set(slugs)) or set(slugs) != present:
@@ -223,12 +231,6 @@ def fallback(root, fonts, families, sources):
         buf.guess_segment_properties()
         hb.shape(hb.Font(hb.Face(load(file), index)), buf)
         return bool(buf.glyph_infos) and all(g.codepoint for g in buf.glyph_infos)
-
-    def unique(pairs):
-        obj = dict(pairs)
-        if len(obj) != len(pairs):
-            raise PackError("fallback.json: duplicate key")
-        return obj
 
     path = plain(root / "pack/fallback.json")
     if path.stat().st_nlink != 1:

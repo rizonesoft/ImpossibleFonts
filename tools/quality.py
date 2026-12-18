@@ -17,6 +17,7 @@ import tempfile
 from fontTools.ttLib import TTFont
 import ots
 
+import measure
 import rebuild
 import pack
 import quality_publish
@@ -41,6 +42,12 @@ def sandbox(folder, argv, seconds=1200):
            "--dev", "/dev", "--size", "805306368", "--tmpfs", "/tmp", "--setenv", "HOME", "/tmp", "--setenv", "LANG", "C.UTF-8"]
     runtime = ["/usr", "/lib", "/lib64", sys.base_prefix, sys.prefix]
     runtime += [str(Path(p).parents[2]) for p in sys.path if p.endswith("/site-packages")]
+    try:
+        private = measure.directory()
+    except measure.MissingDirectory:
+        pass
+    else:
+        rebuild.check_mounts([*runtime, folder, ROOT / "tools/quality_worker.py"], private)
     for path in dict.fromkeys(runtime):
         if Path(path).is_dir():
             cmd.extend(["--ro-bind", path, path])
@@ -73,13 +80,18 @@ def groups(manifest):
     return result
 
 
-def inspect_group(folder, entries):
+def inspect_group(folder, entries, collections=None):
     names = []
     for item, index in entries:
         name = item["file"]
         src = rebuild.child(ROOT, "system/" + name)
-        data = src.read_bytes()
-        require(digest(data) == item["sha256"], f"changed file {name}")
+        if collections is not None and name in collections:
+            data = collections[name]
+        else:
+            data = src.read_bytes()
+            require(digest(data) == item["sha256"], f"changed file {name}")
+            if collections is not None and name.endswith(".ttc"):
+                collections[name] = data
         if name.endswith(".ttc"):
             from io import BytesIO
             with TTFont(BytesIO(data), fontNumber=index, lazy=True, recalcTimestamp=False) as font:
@@ -174,9 +186,9 @@ def strikes(path):
     return checked
 
 
-def scan(key, entries):
+def scan(key, entries, collections):
     with tempfile.TemporaryDirectory() as tmp:
-        status, names, report = inspect_group(Path(tmp), entries)
+        status, names, report = inspect_group(Path(tmp), entries, collections)
         records = results(status, names, report)
         output = {"family": records.pop(None), "faces": {}}
         for name, (item, index) in zip(names, entries, strict=True):
@@ -265,8 +277,11 @@ def evaluate(manifest, shard, previous):
                 records[key[0]][key[1]] = previous["checks"][key[0]][key[1]]
     extra = containers(manifest) if shard in (None, 0) else previous["containers"]
 
+    # TTC members share the same verified bytes for this run only.
+    collections = {}
+
     def run(key):
-        group = scan(key, grouped[key])
+        group = scan(key, grouped[key], collections)
         group["name"] = key[1]
         if previous:
             before = previous["checks"].get(key[0], {}).get(key[1], {})
@@ -310,9 +325,6 @@ def inputs():
 
 def run(write, shard):
     require(sys.version_info[:2] == (3, 13), "use Python 3.13")
-    for pin in (ROOT / "tools/requirements-quality.txt").read_text().splitlines():
-        name, wanted = pin.split("==")
-        require(version(name) == wanted, "use the pinned quality environment")
     folder = ROOT / "docs/quality"
     with quality_publish.locked(ROOT, write) as old:
         initial = inputs()
@@ -321,6 +333,9 @@ def run(write, shard):
                 require(inputs() == initial, "changed quality inputs")
                 pack.require_quiet(watch)
 
+            for pin in (ROOT / "tools/requirements-quality.txt").read_text().splitlines():
+                name, wanted = pin.split("==")
+                require(version(name) == wanted, "use the pinned quality environment")
             manifest, holds = pack.plan(ROOT)
             require(len(manifest["families"]) == 35 and len(manifest["fonts"]) == 262
                     and sum(len(i["faces"]) for i in manifest["fonts"]) == 308, "unexpected pack inventory")

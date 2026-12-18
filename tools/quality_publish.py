@@ -41,6 +41,13 @@ def recover(root):
                 molybdenum.move_new(live, stage)
             else:
                 exchange(live, stage)
+        # An untouched stage still at its original inode means the live
+        # directory never left its slot, or rollback already succeeded.
+        elif saved == new:
+            marker.unlink()
+            molybdenum.sync(work)
+            pack.discard(work)
+            return
         if fingerprint(live) != old or fingerprint(stage) != new:
             raise ValueError("quality publication changed during recovery, preserve both trees")
         marker.unlink()
@@ -78,18 +85,25 @@ def publish(root, old, reports, verify):
         if new[1] != {name: pack.digest(data) for name, data in reports.items()}:
             raise ValueError("incomplete staged reports")
         verify()
-        marker = work / "pending.json"
-        molybdenum.replace(marker, json.dumps([old, new]).encode())
-        if fingerprint(live) != old:
-            raise ValueError("intervening report edit")
-        if old is None:
-            molybdenum.move_new(stage, live)
-        else:
-            exchange(stage, live)
-        if fingerprint(live) != new or fingerprint(stage) != old:
-            raise ValueError("quality report exchange changed")
-        verify()
-        marker.unlink()
-        molybdenum.sync(work)
+        with pack.publication_watch(live.parent, {}) as prior, pack.publication_watch(work, {}) as fresh:
+            # Refuse open writers before exchange. Leases follow the inodes
+            # through renaming, including the previous report directory.
+            prior_id = pack.protect_tree(live.parent, live, prior)
+            fresh_id = pack.protect_tree(work, stage, fresh)
+            if fingerprint(live) != old or fingerprint(stage) != new:
+                raise ValueError("intervening report edit")
+            marker = work / "pending.json"
+            molybdenum.replace(marker, json.dumps([old, new]).encode())
+            if old is None:
+                molybdenum.move_new(stage, live)
+            else:
+                exchange(stage, live)
+            verify()
+            if fingerprint(live) != new or fingerprint(stage) != old:
+                raise ValueError("quality report exchange changed")
+            pack.require_quiet(prior, prior_id)
+            pack.require_quiet(fresh, fresh_id)
+            marker.unlink()
+            molybdenum.sync(work)
     finally:
         recover(root)

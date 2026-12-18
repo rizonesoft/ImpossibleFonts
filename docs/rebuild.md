@@ -205,7 +205,7 @@ For a cache mismatch, move the affected digest file out of build/tools for inspe
 
 The sorted inventory of 69 font paths is pinned in tests/test_rebuild.py. The four Liberation Sans Narrow SFDs, small_figures.pe, five bitmap bases and the Terminus, X11 and Liberation attribution and licence files remain unchanged. Two successive builds gave identical bytes across all outputs.
 
-- Argon Narrow 1.001 has four TTFs and four WOFF2s. Bismuth 1.002 has ten TTFs and ten WOFF2s. For all 28 files the name changes are limited to the unique ID, version and design description (3, 5 and 10). Both generators now describe their own typefaces. The head revision and checksum adjustment changed, as did the modified date in the four Narrow TTFs and all 14 web fonts. All other tables match, including drawings, components, hinting, positioning, mappings and style links.
+- Argon Narrow 1.001 has four TTFs and four WOFF2s. Bismuth 1.001 has ten TTFs and ten WOFF2s. For all 28 files the name changes are limited to the unique ID, version and design description (3, 5 and 10). Both generators now describe their own typefaces. The head revision and checksum adjustment changed, as did the modified date in the four Narrow TTFs and all 14 web fonts. All other tables match, including drawings, components, hinting, positioning, mappings and style links.
 - Each of the ten Bismuth OTBs comes from the newly generated BDF. The embedded BDF version and name IDs 3 and 5 changed. The unique ID now uses the version, vendor and PostScript name. The generator removes the variable FFTM timestamp table and sets both head dates to 16 December 2026. The revision and checksum changed. EBLC, EBDT and all remaining tables match.
 - The ten BDFs, ten decompressed PCFs and one FON differ only in the version string. The ten compressed PSFs are byte-identical. The CP437 mapping CSV uses LF throughout, with no changed mapping.
 
@@ -246,6 +246,10 @@ Keep a copy of the prior outputs in a separate directory. Build a second full ca
 From the checkout run `python tools/iodine.py publish PRIOR CANDIDATE`. The prior tree and current checkout must match, including absence of the new sources table in a 1.001 upgrade. Publication holds the directory lock used by pack builds. It journals both versions under `build/iodine-recovery.json`, retires the actual prior files into private folders under build and installs into vacant paths only. A failed publication rolls back. If interrupted, retain both trees and use `python tools/iodine.py recover`. A competing save blocks recovery until the edit has been preserved and reconciled. Check the retired files for late edits by applications with open handles.
 
 After the green stamp run `python tools/os_sync.py release 2.016 "Iodine 1.002 with approved SDK symbols" --adopt` and verify the tag, system tree, release assets and OS adoption request. A notification failure is retried by repeating the command at the same commit. The tag and message keys are stable.
+
+## Bismuth 1.002 compared with v2.016
+
+The Unicode 6x8, 8x8 and 16x8 sizes now draw U+040D and U+045D in BDF, PCF, OTB, TTF and WOFF2. The outlines drop redundant Macintosh names. The 20 FON version strings changed and every other byte matches v2.016. All 2,560 CP437 cells still match in GDI and the classic console. The comparison above describes the earlier 1.001 release.
 
 ## Checking the installed pack
 

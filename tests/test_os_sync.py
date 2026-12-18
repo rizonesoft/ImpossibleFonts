@@ -112,6 +112,7 @@ class Sync(unittest.TestCase):
             self.assertEqual(os_sync.git(remote, "rev-parse", "v2.005"), tag)
 
     def test_release_version_grammar(self):
+        self.enterContext(mock.patch.object(os_sync, "ROOT", self.fonts))
         for value in ("0.010", "02.010", "2.٠١٠"):
             with mock.patch.object(os_sync, "git", side_effect=AssertionError("invalid tag reached Git")):
                 with self.assertRaises(os_sync.SyncError):

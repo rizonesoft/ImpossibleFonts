@@ -51,6 +51,27 @@ class Publication(unittest.TestCase):
         self.write()
         self.assertEqual(self.live.read_bytes(), b"new")
 
+    def test_open_report_handle_survives(self):
+        with self.live.open("r+b") as opened:
+            def edit():
+                if self.live.read_bytes() == b"new":
+                    opened.write(b"changed!")
+                    opened.flush()
+
+            with self.assertRaises(ValueError):
+                self.write(edit)
+            opened.write(b"changed!")
+            opened.flush()
+            self.assertTrue(os.path.samestat(self.live.stat(), os.fstat(opened.fileno())))
+        self.assertEqual(self.live.read_bytes(), b"changed!")
+
+    def test_pre_exchange_save_can_retry(self):
+        with self.assertRaises(ValueError):
+            self.write(lambda: self.live.write_bytes(b"edit"))
+        self.assertEqual(self.live.read_bytes(), b"edit")
+        self.write()
+        self.assertEqual(self.live.read_bytes(), b"new")
+
     def test_interrupted_exchange(self):
         def check():
             if self.live.read_bytes() == b"new":
@@ -104,6 +125,12 @@ class Worker(unittest.TestCase):
         with PackFont(ROOT / "system/Molybdenum-Regular.ttf") as font:
             self.assertEqual(font.getBestCmap(), font["cmap"].getcmap(3, 0).cmap)
             self.assertIsNone(font.getBestCmap(((3, 1),)))
+
+    def test_private_mount(self):
+        import measure
+        with tempfile.TemporaryDirectory() as tmp, patch.object(measure, "directory", return_value=Path(tmp)):
+            with self.assertRaisesRegex(ValueError, "overlap"):
+                q.sandbox(Path(tmp), ["/usr/bin/true"])
 
     def test_isolation(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -164,8 +191,13 @@ time.sleep(4)""", 1)
             checks.append(checks[0])
             with self.assertRaises(q.Refusal):
                 q.results(status, names, report)
-            del checks[:2]
-            with self.assertRaises(q.Refusal):
+            checks.pop()
+            removed = checks.pop()
+            for totals in (report["sections"][0]["result"], report["result"]):
+                totals[removed["result"]] -= 1
+                if not totals[removed["result"]]:
+                    del totals[removed["result"]]
+            with self.assertRaisesRegex(q.Refusal, "incomplete checker profile"):
                 q.results(status, names, report)
 
 class Guides(unittest.TestCase):
@@ -256,6 +288,39 @@ class Mutants(unittest.TestCase):
         q.strikes(ROOT / "system/Bismuth.fon")
         self.mutate("Bismuth.fon", damage, "Bismuth FON pixels differ")
 
+    def test_duplicate_catalogue(self):
+        path = self.root / "pack/families.json"
+        original = path.read_text()
+        try:
+            path.write_text(original.replace('"slug":', '"slug":"duplicate", "slug":', 1))
+            with self.assertRaisesRegex(q.pack.PackError, "duplicate key"):
+                q.pack.catalogue(self.root)
+        finally:
+            path.write_text(original)
+
+    def test_requirements_before_read(self):
+        path = self.root / "tools/requirements-quality.txt"
+        backup = path.with_suffix(".backup")
+        path.rename(backup)
+        os.mkfifo(path)
+        try:
+            # Keep the negative control bounded even if a regression opens the pipe.
+            original = Path.read_text
+            attempts = []
+
+            def read(p, *args, **kwargs):
+                if p == path:
+                    attempts.append(p)
+                    raise OSError("unsafe read")
+                return original(p, *args, **kwargs)
+
+            with patch.object(Path, "read_text", read):
+                self.command("invalid input")
+            self.assertEqual(attempts, [])
+        finally:
+            path.unlink()
+            backup.rename(path)
+
     def test_unsafe_and_changing(self):
         path = self.root / "system/extra.ttf"
         for create in (lambda: path.symlink_to("manifest.json"),
@@ -267,11 +332,16 @@ class Mutants(unittest.TestCase):
                              and path.stat().st_nlink == 1 else "invalid input")
             finally:
                 path.unlink()
-        with patch.object(q, "ROOT", self.root), q.pack.publication_watch(self.root, q.inputs()) as watch:
+        baseline = pub.fingerprint(self.root / "docs/quality")
+
+        def mutate(manifest, shard, previous):
             path.write_bytes(b"changed")
             path.unlink()
-            with self.assertRaises(q.pack.PackError):
-                q.pack.require_quiet(watch)
+            return previous["checks"], previous["containers"]
+
+        with patch.object(q, "evaluate", mutate):
+            self.command("invalid input or failed check (PackError)")
+        self.assertEqual(pub.fingerprint(self.root / "docs/quality"), baseline)
 
 
 if __name__ == "__main__":
