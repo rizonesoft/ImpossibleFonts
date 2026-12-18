@@ -411,6 +411,10 @@ def recover(root):
         current, backup = inventory(system), inventory(retired)
         if backup is not None and backup != old:
             raise PackError("intervening edit to retired pack")
+        if len(record) == 2 and current is not None and current == new and current != old:
+            # Only a complete digest match identifies a two-field candidate.
+            # Preserve it separately and restore the prior state before planning.
+            staged = directory_id(system)
         if current is not None and directory_id(system) == staged and (backup is not None or old is None):
             # The journal is still live, so final input verification never committed.
             # Roll back even byte-perfect output when source stability is unknown.

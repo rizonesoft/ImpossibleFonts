@@ -440,6 +440,10 @@ class Pack(unittest.TestCase):
                     system.replace(work / "old")
                     if installed:
                         candidate.replace(system)
+                    if fields:
+                        with mock.patch.object(pack, "plan", side_effect=pack.PackError("invalid source")):
+                            self.refused("invalid source")
+                        self.assertEqual(pack.listing(system), expected)
                     self.run_pack("build")
                     self.assertEqual(pack.listing(system), expected)
                     self.assertFalse(work.exists())
