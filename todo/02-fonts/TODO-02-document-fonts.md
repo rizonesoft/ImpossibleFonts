@@ -58,12 +58,24 @@ The families were checked one by one, with different tools and versions.
 
 **Threat model:** Run pinned Python 3.13 checkers on WSL and Linux CI over stable public pack inputs only. Reject missing, extra, linked, duplicate, special or changing files and unsafe paths. Bound execution, output and process trees. Disable network checks and keep raw diagnostics in private scratch. Only publish check IDs, outcomes, counts and reviewed public explanations. Keep check mode read-only. Lock competing publication, stage reports, verify writes and test interrupted recovery. A measured source repair uses the documented licensed Windows workflow without publishing private data.
 
+**Corrected 2026-12-18 after plan review:** The following acceptance checks apply.
+
+1. Require every applicable OTS run to pass. A FontBakery ERROR, fatal event, incomplete result, timeout or crash always fails. Explain only demonstrated FontBakery FAILs. Verify the profile against the real input formats, including symbol maps and bitmap-only faces.
+2. Group related styles for family checks as well as individual results. Retain the family outcomes. Exercise a planted sibling mismatch.
+3. Bind the private diagnostic comparison to the exact finding including all affected glyphs. Publish only identifiers, outcomes and opaque comparison digests. Test substitutions and additions within an existing failing check.
+4. Plant faults in consistent scratch packs that pass pack validation. Prove the intended checker and identifier are reached and recover after restoration. Include OTS, FontBakery, a later TTC member and a damaged FON strike.
+5. Test unsafe and changing files, malformed results, bounds on time and output, child cleanup, network denial, diagnostic confidentiality and no writes to inputs or reports under --check.
+6. Publish with tools/quality.py --write. Lock and exchange the complete report directory. Test competing writes, interruption, disk exhaustion, denied replacement, preservation of intervening edits, recovery of the prior tree and retry.
+7. Preserve historical evidence. Link and check the current family results from the family guides and update the collection list. Identify the cause of every remaining FAIL in the linked family report.
+8. The pinned checker environment and runner come first. Unsupported FON input receives explicit format status and independent verification of each cell of all ten strikes.
+
 **Build order:**
 
-1. Run fontbakery and the OpenType Sanitizer over `system/`. Done when: every result is recorded.
-2. Fix or explain. Done when: no failure is unexplained.
+1. Pin and implement the runner. Done when: representative real files exercise both checkers.
+2. Run the applicable checks over `system/`. Done when: every file and face has verified evidence.
+3. Fix or explain. Done when: no failure is unexplained.
 
-- [ ] Run both checkers over all 262 files through `tools/quality.py`. Done when: a table per family is in `docs/quality/`. Cheaper substitute: the previously unchecked families only.
+- [ ] Run the applicable checks over all 262 files through `tools/quality.py`. Done when: a table per family is in `docs/quality/`. Cheaper substitute: the previously unchecked families only.
 - [ ] Pin FontBakery universal and OTS in `tools/requirements-quality.txt` and isolate them from the pack environment. Done when: both run on every supported face, TTC members are independently checked and the ten unsupported FON strikes are verified against Bismuth bitmap sources. Cheaper substitute: treating unsupported inputs as passes.
 - [ ] Bind `docs/quality/` to the real file, face, checker, check ID and outcome, including ERROR and FAIL. Done when: a new failure cannot hide behind an existing failure or a missing check. Verify a real modified font with its pack hash refreshed. Cheaper substitute: comparing totals.
 - [ ] Fix what is wrong in the build source. Done when: the second run no longer reports it. Cheaper substitute: editing the font file.
