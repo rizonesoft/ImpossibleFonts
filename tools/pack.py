@@ -10,6 +10,8 @@ fonts only, because the variable ones share family names with them and only one 
 Needs fontTools, unicodedata2 and uharfbuzz (tools/requirements.txt).
 """
 import argparse
+from contextlib import contextmanager
+import ctypes
 from collections import Counter
 from functools import cache
 import runpy
@@ -430,7 +432,43 @@ def inputs(root):
     return snapshot
 
 
-def replace(root, holds, old, new, snapshot):
+@contextmanager
+def publication_watch(root, snapshot):
+    """Keep a Linux change queue open across the entire exchange and final scan."""
+    libc = ctypes.CDLL(None, use_errno=True)
+    fd = libc.inotify_init1(os.O_NONBLOCK | os.O_CLOEXEC)
+    if fd < 0:
+        raise OSError(ctypes.get_errno(), "cannot monitor pack inputs")
+    try:
+        # Include the ancestor directories for rename-based saves and the files
+        # themselves for direct writes. Exclude the checkout root we publish into.
+        paths = set(snapshot)
+        for path in snapshot:
+            parent = path.parent
+            while parent != root:
+                paths.add(parent)
+                parent = parent.parent
+        # MODIFY, ATTRIB, CLOSE_WRITE, MOVE, CREATE, DELETE, DELETE_SELF, MOVE_SELF.
+        changes = 0x002 | 0x004 | 0x008 | 0x0C0 | 0x100 | 0x200 | 0x400 | 0x800
+        for path in paths:
+            if libc.inotify_add_watch(fd, os.fsencode(path), changes | 0x02000000) < 0:  # IN_DONT_FOLLOW
+                raise OSError(ctypes.get_errno(), "cannot monitor pack input", str(path))
+        yield fd
+    finally:
+        os.close(fd)
+
+
+def require_quiet(fd):
+    # The empty nonblocking read commits the snapshot. Any notification,
+    # including loss of a watch or queue overflow, invalidates the exchange.
+    try:
+        os.read(fd, 4096)
+    except BlockingIOError:
+        return
+    raise PackError("pack inputs changed during publication")
+
+
+def replace(root, holds, old, new, snapshot, watch):
     """Verify the entire staged tree and keep the prior tree through readback."""
     work, system = root / "build/pack", root / "system"
     fresh, retired = work / "new", work / "old"
@@ -463,6 +501,7 @@ def replace(root, holds, old, new, snapshot):
             raise PackError("intervening edit after pack exchange")
         if inputs(root) != snapshot:
             raise PackError("pack inputs changed during exchange")
+        require_quiet(watch)
     except BaseException:
         recover(root)
         raise
@@ -510,7 +549,8 @@ def process(root, command):
     if command == "check" and changed:
         raise PackError(f"system/ is not what its sources build ({len(changed)} files, first {changed[0]}): run python3 tools/pack.py build")
     if changed:
-        replace(root, holds, prior, new, snapshot)
+        with publication_watch(root, snapshot) as watch:
+            replace(root, holds, prior, new, snapshot, watch)
     size = sum(font["bytes"] for font in manifest["fonts"])
     print(f"{len(manifest['families'])} families, {len(manifest['fonts'])} files, {sum(len(font['faces']) for font in manifest['fonts'])} faces, "
           f"{size / 1e6:.1f} MB, {len(manifest['substitutes'])} substitutes" + (f"; {len(changed)} files written" if changed else "; current"))
