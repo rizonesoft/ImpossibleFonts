@@ -169,6 +169,98 @@ class Pack(unittest.TestCase):
         self.run_pack("build")
         self.run_pack("check")
 
+    def test_interrupted_cleanup(self):
+        self.run_pack("build")
+        self.registry.write_text(self.registry.read_text() + "\n")
+        remove = shutil.rmtree
+
+        def partial(path, *args, **kwargs):
+            if (path / "old").is_dir():
+                next((path / "old").glob("*.ttf")).unlink()
+                raise KeyboardInterrupt
+            remove(path, *args, **kwargs)
+
+        with mock.patch.object(shutil, "rmtree", partial), self.assertRaises(KeyboardInterrupt):
+            self.run_pack("build")
+        self.run_pack("check")
+        self.run_pack("build")
+
+    def test_tampered_install(self):
+        self.run_pack("build")
+        before = pack.listing(self.root / "system")
+        self.registry.write_text(self.registry.read_text() + "\n")
+        rename = os.replace
+
+        def change(src, dst):
+            if src.name == "new":
+                (src / "SeleniumUI-Italic.ttf").write_bytes(b"changed")
+            rename(src, dst)
+
+        with mock.patch.object(os, "replace", change):
+            self.refused("intervening")
+        self.assertEqual(before, pack.listing(self.root / "system"))
+        self.run_pack("build")
+        self.run_pack("check")
+
+    def test_linked_build_and_special_inventory(self):
+        target = self.root / "elsewhere"
+        target.mkdir()
+        (self.root / "build").symlink_to(target)
+        self.refused("link")
+        self.assertFalse(list(target.iterdir()))
+        (self.root / "build").unlink()
+        self.run_pack("build")
+        fifo = self.root / "system/pipe"
+        os.mkfifo(fifo)
+        writer = os.open(fifo, os.O_RDWR | os.O_NONBLOCK)
+        try:
+            with mock.patch.object(Path, "read_bytes", autospec=True, side_effect=self.guard_fifo(fifo)):
+                self.refused("ordinary")
+        finally:
+            os.close(writer)
+
+    @staticmethod
+    def guard_fifo(fifo):
+        read = Path.read_bytes
+
+        def checked(path):
+            if path == fifo:
+                raise AssertionError("reading a FIFO would hang")
+            return read(path)
+        return checked
+
+    def test_registry_change_during_planning(self):
+        read = pack.substitutes
+
+        def changed(root):
+            mapping = read(root)
+            self.registry.write_text('"Symbol"="Selenium UI"\n')
+            return mapping
+
+        with mock.patch.object(pack, "substitutes", changed):
+            self.refused("changed")
+        self.assertFalse((self.root / "system").exists())
+
+    def test_partial_writes(self):
+        self.run_pack("build")
+        before = pack.listing(self.root / "system")
+        self.registry.write_text(self.registry.read_text() + "\n")
+
+        def stage(path, blob):
+            path.write_text("partial")
+            raise OSError(28, "disk full")
+
+        def journal(data, stream):
+            stream.write("[")
+            raise OSError(28, "disk full")
+
+        for fault in (mock.patch.object(Path, "write_bytes", stage), mock.patch.object(json, "dump", journal)):
+            with fault, self.assertRaisesRegex(OSError, "disk full"):
+                self.run_pack("build")
+            self.assertEqual(before, pack.listing(self.root / "system"))
+        self.run_pack("build")
+        self.run_pack("check")
+
     def test_pack_restart(self):
         self.run_pack("build")
         system = self.root / "system"

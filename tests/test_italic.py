@@ -3,8 +3,10 @@ import hashlib
 import io
 import json
 import string
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import freetype as ft
 import uharfbuzz as hb
@@ -54,10 +56,6 @@ def islands(bitmap):
                         ink.remove((i, j))
                         todo.append((i, j))
     return count
-
-
-def overlaps(left, right, distance):
-    return any((x + distance, y) in left for x, y in right)
 
 
 def offset(f, c):
@@ -115,7 +113,23 @@ class Italic(unittest.TestCase):
 
     def test_proof(self):
         import ramp
-        result = ramp.italic(FONTS.parents[2] / "system")
+        import rebuild
+        root = FONTS.parents[2]
+        bases = json.loads((root / "pack/bases.json").read_text())["selenium-ui"]
+        item, = [row for row in bases if row["name"] == "SourceSans3-Italic[wght].ttf"]
+        self.assertEqual(item["sha256"], ramp.SOURCE_ITALIC)
+        source = root / "build/bases" / item["sha256"]
+        with tempfile.TemporaryDirectory() as tmp:
+            if not source.exists():
+                source = rebuild.base(Path(tmp), item, root)
+            result = ramp.italic(root / "system", source)
+            review = root / "docs/reviews/02-fonts/italic"
+            for name in ("roles.png", "regional.png", "italic.csv"):
+                self.assertEqual(result[name], (review / name).read_bytes())
+            with patch.object(ramp, "SILICON_ITALIC", "0" * 64), self.assertRaisesRegex(ValueError, "wrong reference"):
+                ramp.italic(root / "system", source)
+            with patch.object(ramp, "ROOT", Path(tmp)), self.assertRaisesRegex(ValueError, "OFL.txt"):
+                ramp.italic(root / "system", source)
         self.assertTrue(result["roles.png"].startswith(b"\x89PNG"))
         self.assertEqual(len(result["italic.csv"].splitlines()), 9)
         with self.assertRaises(ValueError):
@@ -171,10 +185,31 @@ class Italic(unittest.TestCase):
                 (_, lsb, top, *_), mask = f.draw(c, size)
                 ink[c] = {(x + lsb, y + top) for y in range(mask.height) for x in range(mask.width)
                           if mask.getpixel((x, y)) >= 128}
-            for pair in PAIRS:
-                distance = round(shape(f.font, pair, "")[0][1] / 64)
-                self.assertFalse(overlaps(ink[pair[0]], ink[pair[1]], distance), (size, style, pair))
-            self.assertTrue(overlaps(ink["e"], ink["e"], 0))
+            for text in PAIRS + ["ffi", "ffl"]:
+                buf = hb.Buffer()
+                buf.add_str(text)
+                buf.guess_segment_properties()
+                hb.shape(f.font, buf)
+                self.check_run(f.font, text, ink, buf)
+            collision = hb.Buffer()
+            collision.add_str("ee")
+            collision.guess_segment_properties()
+            hb.shape(f.font, collision)
+            with self.assertRaisesRegex(AssertionError, "collision"):
+                self.check_run(f.font, "ee", ink, collision, collapse=True)
+
+    def check_run(self, font, text, ink, buf, collapse=False):
+        pen = 0
+        occupied = set()
+        for c, glyph, pos in zip(text, buf.glyph_infos, buf.glyph_positions, strict=True):
+            self.assertEqual(glyph.codepoint, font.get_nominal_glyph(ord(c)))
+            dx = round((pen + pos.x_offset) / 64)
+            dy = -round(pos.y_offset / 64)
+            current = {(x + dx, y + dy) for x, y in ink[c]}
+            self.assertTrue(occupied.isdisjoint(current), f"collision in {text} at {font.scale}")
+            occupied.update(current)
+            if not collapse:
+                pen += pos.x_advance
 
     def test_negative_controls(self):
         path = FONTS / "ttf/SeleniumUI-Italic.ttf"

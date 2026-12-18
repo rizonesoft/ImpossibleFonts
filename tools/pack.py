@@ -19,7 +19,9 @@ import json
 import os
 import re
 import shutil
+import stat
 import struct
+import tempfile
 import sys
 from pathlib import Path
 
@@ -49,7 +51,7 @@ def digest(data):
 
 def plain(path):
     """The path, when it is an ordinary file: a link would be imported as a link, not as the font it names."""
-    if path.is_symlink() or not path.is_file():
+    if path.is_symlink() or not path.is_file() or any(parent.is_symlink() for parent in path.parents):
         raise PackError(f"{path.name} is missing or not an ordinary file")
     return path
 
@@ -172,7 +174,7 @@ def faces(path):
 
 
 def catalogue(root):
-    listed = json.loads((root / "pack/families.json").read_text(encoding="utf-8"))["families"]
+    listed = json.loads(plain(root / "pack/families.json").read_text(encoding="utf-8"))["families"]
     slugs = [family["slug"] for family in listed]
     present = {path.name for path in (root / "families").iterdir() if path.is_dir()}
     if len(slugs) != len(set(slugs)) or set(slugs) != present:
@@ -307,6 +309,8 @@ def plan(root):
         if not family["licence_files"]:
             raise PackError(f"{family['slug']}: no licence file is listed")
         for licence in family["licence_files"]:
+            if Path(licence).is_absolute() or ".." in Path(licence).parts:
+                raise PackError("invalid licence path")
             holds[f"licences/{family['slug']}/{licence}"] = plain(home / licence)
         for path in map(plain, files):
             if path.name.lower() in used:
@@ -353,7 +357,7 @@ def plan(root):
 
 def listing(folder):
     """Every path under the folder: its hash, or "link" for a link, which no source ever builds."""
-    return {path.relative_to(folder).as_posix(): "link" if path.is_symlink() else digest(path)
+    return {path.relative_to(folder).as_posix(): "link" if path.is_symlink() else digest(plain(path))
             for path in folder.rglob("*") if path.is_symlink() or not path.is_dir()}
 
 
@@ -361,6 +365,21 @@ def inventory(folder):
     if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
         raise PackError(f"unexpected pack path {folder.name}")
     return listing(folder) if folder.exists() else None
+
+
+def discard(work):
+    # Remove the exchange from the recovery path before deleting its contents.
+    # A killed cleanup can leave scratch files but cannot corrupt the journal.
+    garbage = Path(tempfile.mkdtemp(prefix="pack-finished-", dir=work.parent))
+    os.replace(work, garbage)
+    shutil.rmtree(garbage)
+
+
+def directory_id(folder):
+    info = folder.lstat()
+    if not stat.S_ISDIR(info.st_mode):
+        raise PackError(f"unexpected pack directory {folder.name}")
+    return [info.st_dev, info.st_ino]
 
 
 def recover(root):
@@ -372,10 +391,15 @@ def recover(root):
     if not work.exists():
         return
     if journal.exists():
-        old, new = json.loads(plain(journal).read_bytes())
+        old, new, staged = json.loads(plain(journal).read_bytes())
         current, backup = inventory(system), inventory(retired)
         if backup is not None and backup != old:
             raise PackError("intervening edit to retired pack")
+        if current not in (None, old, new) and directory_id(system) == staged:
+            # Only move our own staged directory. Keep the edited bytes for inspection.
+            saved = Path(tempfile.mkdtemp(prefix="pack-conflict-", dir=work.parent))
+            os.replace(system, saved)
+            current = None
         if current is None and backup is not None:
             os.replace(retired, system)
             current = inventory(system)
@@ -383,14 +407,28 @@ def recover(root):
             raise PackError("intervening edit during pack exchange")
     elif inventory(retired) is not None:
         raise PackError("retired pack without recovery record")
-    shutil.rmtree(work)
+    discard(work)
 
 
-def policy_hashes(root):
-    return tuple(digest(plain(root / "pack" / name)) for name in ("families.json", "fallback.json"))
+def inputs(root):
+    """Bind planning and staging to the same regular files, including the registry."""
+    paths = [root / "pack/fallback.json", root / "pack/families.json", root / "substitution" / REGISTRY]
+    for family in catalogue(root):
+        home = root / "families" / family["slug"]
+        paths.extend(path for pattern in INSTALLED for path in home.glob(pattern))
+        paths.extend(home / licence for licence in family["licence_files"])
+    snapshot = {}
+    for path in paths:
+        if not path.is_relative_to(root) or ".." in path.parts:
+            raise PackError("invalid pack source")
+        info = plain(path).stat()
+        if info.st_nlink != 1:
+            raise PackError(f"{path.name}: hard link")
+        snapshot[path] = info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+    return snapshot
 
 
-def replace(root, holds, old, new, policies):
+def replace(root, holds, old, new, snapshot):
     """Verify the entire staged tree and keep the prior tree through readback."""
     work, system = root / "build/pack", root / "system"
     fresh, retired = work / "new", work / "old"
@@ -399,11 +437,10 @@ def replace(root, holds, old, new, policies):
         target = fresh / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(source if isinstance(source, bytes) else plain(source).read_bytes())
-    if (inventory(fresh) != new or policy_hashes(root) != policies
-            or any(digest(plain(source)) != new[name] for name, source in holds.items() if not isinstance(source, bytes))):
+    if inventory(fresh) != new or inputs(root) != snapshot:
         raise PackError("pack inputs changed while staging")
     with (work / "pending").open("x") as stream:
-        json.dump([old, new], stream)
+        json.dump([old, new, directory_id(fresh)], stream)
         stream.flush()
         os.fsync(stream.fileno())
     if inventory(system) != old:
@@ -420,8 +457,9 @@ def replace(root, holds, old, new, policies):
             os.replace(retired, system)
         raise
     if inventory(system) != new:
+        recover(root)
         raise PackError("intervening edit after pack exchange")
-    recover(root)
+    discard(work)
 
 
 def main(arguments=None, root=ROOT):
@@ -434,8 +472,17 @@ def main(arguments=None, root=ROOT):
     fd = os.open(root, os.O_DIRECTORY)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX)
-        (root / "build").mkdir(exist_ok=True)
-        with open(root / "build/pack.lock", "a") as lock:
+        build = root / "build"
+        if build.is_symlink():
+            raise PackError("unexpected build link")
+        build.mkdir(exist_ok=True)
+        lockfile = build / "pack.lock"
+        if lockfile.is_symlink() or (lockfile.exists() and not lockfile.is_file()):
+            raise PackError("invalid pack lock")
+        flags = os.O_CREAT | os.O_WRONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+        with os.fdopen(os.open(lockfile, flags, 0o600), "a") as lock:
+            if os.fstat(lock.fileno()).st_nlink != 1:
+                raise PackError("linked pack lock")
             fcntl.flock(lock, fcntl.LOCK_EX)
             recover(root)
             return process(root, command)
@@ -444,17 +491,19 @@ def main(arguments=None, root=ROOT):
 
 
 def process(root, command):
-    policies = policy_hashes(root)
+    snapshot = inputs(root)
     manifest, holds = plan(root)
     known = {font["file"]: font["sha256"] for font in manifest["fonts"]}
     new = {name: known.get(name) or digest(source) for name, source in holds.items()}
+    if inputs(root) != snapshot:
+        raise PackError("pack inputs changed during planning")
     prior = inventory(root / "system")
     old = prior or {}
     changed = sorted(name for name in new.keys() | old.keys() if old.get(name) != new.get(name))
     if command == "check" and changed:
         raise PackError(f"system/ is not what its sources build ({len(changed)} files, first {changed[0]}): run python3 tools/pack.py build")
     if changed:
-        replace(root, holds, prior, new, policies)
+        replace(root, holds, prior, new, snapshot)
     size = sum(font["bytes"] for font in manifest["fonts"])
     print(f"{len(manifest['families'])} families, {len(manifest['fonts'])} files, {sum(len(font['faces']) for font in manifest['fonts'])} faces, "
           f"{size / 1e6:.1f} MB, {len(manifest['substitutes'])} substitutes" + (f"; {len(changed)} files written" if changed else "; current"))

@@ -422,7 +422,7 @@ def regional(face, language):
     return face.draw("дтп", 54, "Cyrl", language)[1]
 
 
-def italic(system, source=None):
+def italic(system, source):
     """Render fitted Latin forms at OS baselines and compare localized Cyrillic."""
     runtime()
     faces = selenium_faces(system)
@@ -453,22 +453,23 @@ def italic(system, source=None):
     stream = io.BytesIO()
     image.save(stream, "PNG")
     result = {"roles.png": stream.getvalue(), "italic.csv": table(rows)}
-    if source is not None:
-        silicon = ROOT / "families/silicon/fonts/ttf/SiliconText-Italic.ttf"
-        columns = (("Selenium UI", faces["Italic"]), ("Source Sans 3", Face(font_bytes(source, SOURCE_ITALIC))),
-                   ("Silicon Text", Face(font_bytes(silicon, SILICON_ITALIC))))
-        image = Image.new("L", (720, 460), 255)
-        draw = ImageDraw.Draw(image)
-        for i, (name, face) in enumerate(columns):
-            x = 65 + i * 220
-            draw.text((x, 10), name, 40, font=annotation)
-            for j, language in enumerate(("ru", "uk", "be", "bg", "sr", "mk")):
-                y = 38 + j * 70
-                draw.text((10, y + 15), language, 40, font=annotation)
-                image.paste(0, (x, y), regional(face, language))
-        stream = io.BytesIO()
-        image.save(stream, "PNG")
-        result["regional.png"] = stream.getvalue()
+    font_bytes(ROOT / "families/selenium-ui/OFL.txt", "a17d01f054de7d13af45e0a2d5d8df2130c57891abf89e28c9b314e3593a167d")
+    font_bytes(ROOT / "families/silicon/OFL.txt", "5f94c3fd3a23131a417ab5a0c8452de57e70c3cfb9f604d88241f7065ebf9fd9")
+    silicon = ROOT / "families/silicon/fonts/ttf/SiliconText-Italic.ttf"
+    columns = (("Selenium UI", faces["Italic"]), ("Source Sans 3", Face(font_bytes(source, SOURCE_ITALIC))),
+               ("Silicon Text", Face(font_bytes(silicon, SILICON_ITALIC))))
+    image = Image.new("L", (720, 460), 255)
+    draw = ImageDraw.Draw(image)
+    for i, (name, face) in enumerate(columns):
+        x = 65 + i * 220
+        draw.text((x, 10), name, 40, font=annotation)
+        for j, language in enumerate(("ru", "uk", "be", "bg", "sr", "mk")):
+            y = 38 + j * 70
+            draw.text((10, y + 15), language, 40, font=annotation)
+            image.paste(0, (x, y), regional(face, language))
+    stream = io.BytesIO()
+    image.save(stream, "PNG")
+    result["regional.png"] = stream.getvalue()
     return result
 
 
