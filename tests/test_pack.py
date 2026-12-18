@@ -397,6 +397,31 @@ class Pack(unittest.TestCase):
         self.run_pack("build")
         self.run_pack("check")
 
+    def test_full_disk_during_rollback(self):
+        self.run_pack("build")
+        system = self.root / "system"
+        previous = pack.listing(system)
+        self.registry.write_text(self.registry.read_text() + "\n")
+        mkdir = os.mkdir
+        installed = False
+
+        def full(*args, **kwargs):
+            if installed:
+                raise OSError(28, "disk full")
+            return mkdir(*args, **kwargs)
+
+        def fail(*args):
+            nonlocal installed
+            installed = True
+            raise ValueError("failed verification")
+
+        with mock.patch.object(os, "mkdir", full), mock.patch.object(pack, "require_quiet", fail):
+            with self.assertRaisesRegex(ValueError, "failed verification"):
+                self.run_pack("build")
+        self.assertEqual(previous, pack.listing(system))
+        self.run_pack("build")
+        self.run_pack("check")
+
     def test_pack_restart(self):
         self.run_pack("build")
         system = self.root / "system"

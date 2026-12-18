@@ -24,7 +24,7 @@ import shutil
 import signal
 import stat
 import struct
-import tempfile
+import uuid
 import sys
 from pathlib import Path
 
@@ -373,7 +373,7 @@ def inventory(folder):
 def discard(work):
     # Remove the exchange from the recovery path before deleting its contents.
     # A killed cleanup can leave scratch files but cannot corrupt the journal.
-    garbage = Path(tempfile.mkdtemp(prefix="pack-finished-", dir=work.parent))
+    garbage = work.parent / f"pack-finished-{uuid.uuid4().hex}"
     os.replace(work, garbage)
     shutil.rmtree(garbage)
 
@@ -385,6 +385,12 @@ def directory_id(folder):
     return [info.st_dev, info.st_ino]
 
 
+def rollback_slot(work, key):
+    if not isinstance(key, str) or not re.fullmatch("[a-f0-9]{32}", key):
+        raise PackError("invalid rollback slot")
+    return work.parent / f"pack-conflict-{key}"
+
+
 def recover(root):
     """Resolve an interrupted directory exchange under the publication lock."""
     work, system = root / "build/pack", root / "system"
@@ -394,7 +400,8 @@ def recover(root):
     if not work.exists():
         return
     if journal.exists():
-        old, new, staged = json.loads(plain(journal).read_bytes())
+        old, new, staged, key = json.loads(plain(journal).read_bytes())
+        saved = rollback_slot(work, key)
         current, backup = inventory(system), inventory(retired)
         if backup is not None and backup != old:
             raise PackError("intervening edit to retired pack")
@@ -402,7 +409,7 @@ def recover(root):
             # The journal is still live, so final input verification never committed.
             # Roll back even byte-perfect output when source stability is unknown.
             # Only move our own staged directory. Keep the edited bytes for inspection.
-            saved = Path(tempfile.mkdtemp(prefix="pack-conflict-", dir=work.parent))
+            # The empty destination was reserved before moving the prior directory.
             os.replace(system, saved)
             current = None
         if current is None and backup is not None:
@@ -410,6 +417,8 @@ def recover(root):
             current = inventory(system)
         if current not in (old, new):
             raise PackError("intervening edit during pack exchange")
+        if saved.exists() and directory_id(saved) != staged:
+            saved.rmdir()
     elif inventory(retired) is not None:
         raise PackError("retired pack without recovery record")
     discard(work)
@@ -532,12 +541,18 @@ def replace(root, holds, old, new, snapshot, watch, prior_watch):
         target.write_bytes(source if isinstance(source, bytes) else plain(source).read_bytes())
     if inventory(fresh) != new or inputs(root) != snapshot:
         raise PackError("pack inputs changed while staging")
+    staged = directory_id(fresh)
+    key = uuid.uuid4().hex
     with (work / "pending").open("x") as stream:
-        json.dump([old, new, directory_id(fresh)], stream)
+        json.dump([old, new, staged, key], stream)
         stream.flush()
         os.fsync(stream.fileno())
     if inventory(system) != old:
         raise PackError("intervening edit to installed pack")
+    # Reserve the directory entry for an unaccepted candidate while there
+    # is still space. Recovery only renames directories into existing slots.
+    saved = rollback_slot(work, key)
+    saved.mkdir()
     os.replace(work / "pending", work / "exchange.json")
     if old is not None:
         os.replace(system, retired)
@@ -562,6 +577,7 @@ def replace(root, holds, old, new, snapshot, watch, prior_watch):
         recover(root)
         raise
     discard(work)
+    saved.rmdir()
 
 
 def main(arguments=None, root=ROOT):
