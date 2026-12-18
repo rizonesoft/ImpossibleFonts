@@ -46,24 +46,32 @@ title: "TODO-02 -- Document Fonts"
 
 ## 1. One checker run over all 35 families
 
+> **Started:** 2026-12-18T12:53Z
+
 The families were checked one by one, with different tools and versions.
+
+**Corrected 2026-12-18:** The manifest has 258 TTF files, 40 faces in three TTCs and ten strikes in Bismuth.fon. Thallium also lacked FontBakery evidence. Keep the historical reports and point current readers to this new run. The sources are the system manifest, the family validation reference and the public reporting rules in docs/rebuild.md.
 
 **Phase:** 2
 **Needs:** none
 **Surface:** no
+
+**Threat model:** Run pinned Python 3.13 checkers on WSL and Linux CI over stable public pack inputs only. Reject missing, extra, linked, duplicate, special or changing files and unsafe paths. Bound execution, output and process trees. Disable network checks and keep raw diagnostics in private scratch. Only publish check IDs, outcomes, counts and reviewed public explanations. Keep check mode read-only. Lock competing publication, stage reports, verify writes and test interrupted recovery. A measured source repair uses the documented licensed Windows workflow without publishing private data.
 
 **Build order:**
 
 1. Run fontbakery and the OpenType Sanitizer over `system/`. Done when: every result is recorded.
 2. Fix or explain. Done when: no failure is unexplained.
 
-- [ ] Run both checkers over all 262 files through `tools/quality.py`. Done when: a table per family is in `docs/quality/`. Cheaper substitute: the two missing families only.
+- [ ] Run both checkers over all 262 files through `tools/quality.py`. Done when: a table per family is in `docs/quality/`. Cheaper substitute: the previously unchecked families only.
+- [ ] Pin FontBakery universal and OTS in `tools/requirements-quality.txt` and isolate them from the pack environment. Done when: both run on every supported face, TTC members are independently checked and the ten unsupported FON strikes are verified against Bismuth bitmap sources. Cheaper substitute: treating unsupported inputs as passes.
+- [ ] Bind `docs/quality/` to the real file, face, checker, check ID and outcome, including ERROR and FAIL. Done when: a new failure cannot hide behind an existing failure or a missing check. Verify a real modified font with its pack hash refreshed. Cheaper substitute: comparing totals.
 - [ ] Fix what is wrong in the build source. Done when: the second run no longer reports it. Cheaper substitute: editing the font file.
 - [ ] Explain in `docs/quality/` what comes from the base or from the copied line metrics. Done when: no failure is without a fix or a sentence. Cheaper substitute: a waiver for all.
 - [ ] Refuse a new failure in `.github/workflows/pack.yml`. Done when: a planted fault turns the run red. Cheaper substitute: running it by hand.
 - [ ] Commit: `fonts: one quality run over the whole pack`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/quality.py --check` exits 0, and exits 1 for a font with a planted fault.
+**Test checkpoint:** `uv run --no-project --python 3.13 --with-requirements tools/requirements-quality.txt python tools/quality.py --check` exits 0, and exits 1 for a font with a planted fault.
 
 ## 2. Greek and Cyrillic in Calcium
 
