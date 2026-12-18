@@ -39,7 +39,7 @@ title: "TODO-01 -- System Fonts"
 | 5 | §5 | Cyrillic in Selenium UI | §2 | [x] |
 | 6 | §6 | Drawn italic for Selenium UI | §5 | [x] |
 | 7 | §7 | Molybdenum measured against Marlett | D01 T02 §2 | [x] |
-| 8 | §8 | Iodine built from the approved symbols | §3 | [ ] |
+| 8 | §8 | Iodine built from the approved symbols | §3 | [x] |
 | 9 | §9 | Sync and drift detection with the SDK's symbols | §8 | [ ] |
 
 ## 1. Selenium UI at interface sizes
@@ -414,6 +414,9 @@ Compute the optical scale from the full Fluent selection before substitutions. C
 - [x] Commit: `iodine: drawn by Impossible SDK`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and `tests/test_symbols.py` fails when one approved symbol still shows its Fluent drawing.
+
+> **Verified:** 2026-12-18 | §8 | 3654e4988c196b2e86a80cbf407b70a361b54fd4
+> **Review:** `docs/reviews/d02-t01-s8.json`
 
 ## 9. Sync and drift detection with the SDK's symbols
 
