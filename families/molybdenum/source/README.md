@@ -2,7 +2,7 @@
 
 Every glyph is drawn in `build_molybdenum.py`. There is no base font.
 
-Follow the [Molybdenum build example](../../../CONTRIBUTING.md#how-do-i-change-a-drawing) from the repository root for the pinned dependencies, font generation, mapping table, samples, review sheets, local specimen and pack. Keep the mapping CSV input and the UI font inputs in the temporary directory shown there. Both generators copy their inputs to the family, so using their destinations as inputs would try to copy each file onto itself.
+Follow the [Molybdenum build example](../../../CONTRIBUTING.md#how-do-i-change-a-drawing) from the repository root for the pinned dependencies, font generation, mapping table, samples, review sheets, local specimen and pack. Use `python3 tools/molybdenum.py build` from the checkout root. It stages the mapping CSV, UI fonts and generated files separately before publishing. Use `python3 tools/molybdenum.py recover` if rollback is interrupted.
 
 The rebuild gives the released font byte for byte (checked).
 

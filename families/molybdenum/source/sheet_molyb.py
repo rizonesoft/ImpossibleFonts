@@ -35,12 +35,13 @@ for size in (13, 16, 26, 44):
                                    ('l', (64, 64, 64)), ('m', (212, 208, 200)), ('i', 'black')])
     # caption buttons on a grey button face
     bx = x + 2 * size + 60
-    for ch in '0128r':
+    for ch in '012rs':
         d.rectangle((bx, y, bx + size, y + size), fill=(212, 208, 200))
         layer(bx, y, size, [(ch, 'black')]); bx += size + 6
-    # size grip
-    d.rectangle((bx, y, bx + size, y + size), fill=(212, 208, 200))
-    layer(bx, y, size, [('o', 'white'), ('p', (128, 128, 128))])
-    x = bx + size + 50
+    for light, shadow in ('op', 'xy'):
+        d.rectangle((bx, y, bx + size, y + size), fill=(212, 208, 200))
+        layer(bx, y, size, [(light, 'white'), (shadow, (128, 128, 128))])
+        bx += size + 6
+    x = bx + 36
 d.text((10, H - 30), 'Grey backgrounds and layer colours imitate the classic look; the font itself only draws black shapes.', fill='grey', font=lab)
 im.save(out); print('wrote', out)

@@ -41,6 +41,11 @@ class Molybdenum(unittest.TestCase):
     def check_web(self, tt, web):
         for pair in ((1, 0), (3, 0)):
             self.assertEqual(tt["cmap"].getcmap(*pair).cmap, web["cmap"].getcmap(*pair).cmap)
+        for table, fields in (("head", ("unitsPerEm",)), ("hhea", ("ascent", "descent", "lineGap")),
+                              ("OS/2", ("sTypoAscender", "sTypoDescender", "sTypoLineGap",
+                                        "usWinAscent", "usWinDescent", "fsSelection"))):
+            for field in fields:
+                self.assertEqual(getattr(tt[table], field), getattr(web[table], field), field)
         self.assertEqual(tt.getGlyphOrder(), web.getGlyphOrder())
         self.assertEqual(tt["hmtx"].metrics, web["hmtx"].metrics)
         for name in tt.getGlyphOrder():
@@ -103,3 +108,25 @@ class Molybdenum(unittest.TestCase):
         observation["captions"]["r"] = False
         with self.assertRaises(ValueError):
             wf.check_observations(observation, "16")
+
+    def test_grip_ridges(self):
+        for size in (13, 16):
+            light = {(x, y) for x in range(size) for y in range(size) if 2 * size - 2 - x - y in (2, 5, 8)}
+            shadow = {(x, y) for x in range(size) for y in range(size) if 2 * size - 2 - x - y in (0, 1, 3, 4, 6, 7)}
+            # Each ridge must be continuous all the way to the two outside edges.
+            wf.check_ridges(light, shadow, size)
+            light.remove((size - 5, size - 5))
+            with self.assertRaisesRegex(ValueError, "ridge"):
+                wf.check_ridges(light, shadow, size)
+
+    def test_scale_and_baseline(self):
+        for table, attribute in (("head", "unitsPerEm"), ("hhea", "ascent"), ("OS/2", "sTypoAscender")):
+            with TTFont(TTF) as tt, TTFont(WEB) as web:
+                setattr(web[table], attribute, 1024)
+                with self.assertRaises(AssertionError):
+                    self.check_web(tt, web)
+
+    def test_sheet(self):
+        source = (HOME / "source/sheet_molyb.py").read_text()
+        self.assertIn("012rs", source)
+        self.assertIn("xy", source)

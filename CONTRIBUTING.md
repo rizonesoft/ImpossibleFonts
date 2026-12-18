@@ -26,35 +26,23 @@ Start in a clean copy. The generation commands replace the family outputs. Run t
 
 For a changed font, advance its version in the unique identifier, version string and `head.fontRevision` in that source. Match it in `pack/families.json`, the family's `docs/README.md`, the Molybdenum text in `source/gen_specimen.py`, the family card and fontconfig example in `site/index.html` and the corresponding comment in `substitution/45-impossible-os-fonts.conf`. Document the drawing change and add a regression that fails with the old drawing.
 
+Run the staged build with the repository's tracked files in place. It reads current working files, including your edits. It requires an up-to-date pack and site apart from the Molybdenum outputs.
+
 ```bash
 set -eu
-mkdir -p build
-work=$(mktemp -d "$PWD/build/molybdenum.XXXXXXXX")
-family=families/molybdenum
-recipe() { uv run --no-project --python 3.13 --with-requirements tools/requirements-build.txt python -I "$@"; }
-recipe "$family/source/build_molybdenum.py" "$work/raw.ttf" "$work/mapping.csv"
-recipe -m ttfautohint --symbol --no-info --windows-compatibility "$work/raw.ttf" "$work/hinted.ttf"
-recipe "$family/source/finish.py" "$work/hinted.ttf" "$family/fonts/ttf/Molybdenum-Regular.ttf" "$family/fonts/woff2/Molybdenum-Regular.woff2"
-recipe "$family/source/make_docs.py" molybdenum "$family/fonts/ttf/Molybdenum-Regular.ttf" "$work/mapping.csv" "$family"
-recipe "$family/source/sheet_molyb.py" "$family/fonts/ttf/Molybdenum-Regular.ttf" "$family/samples/molybdenum-controls.png"
-cp -R "$family/specimen/f" "$work/ui"
-recipe "$family/source/gen_specimen.py" molybdenum "$family" "$work/ui"
-recipe "$family/source/sheet.py" "$family/fonts/ttf/Molybdenum-Regular.ttf" "$work/review"
-cp "$family/samples/molybdenum-controls.png" "$family/docs/checks/review/molybdenum-controls.png"
-cp "$work/review-grid.png" "$family/docs/checks/review/molybdenum-slots.png"
-```
-
-Inspect the sheets in `$work` and the local `families/molybdenum/specimen/index.html` at 9 to 16 pixels and large. Compare the layers and check for clipping. Inspect the regenerated controls and samples in `families/molybdenum/samples/`. The [family build notes](families/molybdenum/source/README.md) explain the source files.
-
-```bash
 check_fonts() { uv run --no-project --with-requirements tools/requirements.txt python "$@"; }
 check_fonts -m playwright install --only-shell chromium
+python3 tools/molybdenum.py build
 command -p python3 -I tools/rebuild.py molybdenum
-check_fonts tools/site.py build
-check_fonts tools/pack.py build
 check_fonts tools/site.py check
 check_fonts tools/pack.py check
 ```
+
+The publisher holds the checkout lock and runs the recipe in a disposable copy under `build/`. It runs `build_molybdenum.py`, ttfautohint and `finish.py` before regenerating the mapping, samples and specimen with `make_docs.py`, `sheet_molyb.py`, `sheet.py` and `gen_specimen.py`. It runs `tools/site.py build` and `tools/pack.py build` there, then checks both. It replaces only verified Molybdenum outputs and records the prior bytes in `build/molybdenum-recovery.json` until verification finishes.
+
+If publication fails, release any file lock or free disk space. If the recovery file remains, run `python3 tools/molybdenum.py recover` before retrying the build. Recovery refuses to overwrite intervening edits. Preserve those edits separately and reconcile them with the recorded versions before retrying. Never commit or release a mixed set.
+
+Inspect `families/molybdenum/docs/checks/review/molybdenum-controls.png`, `families/molybdenum/docs/checks/review/molybdenum-slots.png`, the samples and the local specimen at 9 to 16 pixels and large. Check the layers, clipping and both grip directions. On a licensed Windows host, run `python3 tools/windows_fonts.py molybdenum` from WSL to verify placement.
 
 The comparison in `tools/rebuild.py` works in disposable `build/rebuild/molybdenum/`. Expect `equal`. It never replaces the family files. If it reports a difference, check the build source, dependencies and outputs before continuing. Inspect the generated `site/molybdenum/` page alongside the local specimen. Never edit `system/` by hand.
 

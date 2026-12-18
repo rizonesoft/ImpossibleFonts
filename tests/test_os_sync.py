@@ -42,6 +42,12 @@ class Sync(unittest.TestCase):
     def pinned(self, commit):
         return {os_sync.SOURCE: {"path": COPY, "commit": commit}}
 
+    def test_interrupted_publication(self):
+        (self.fonts / "build").mkdir()
+        (self.fonts / "build/molybdenum-recovery.json").write_text("{}")
+        with mock.patch.object(os_sync, "ROOT", self.fonts), self.assertRaisesRegex(os_sync.SyncError, "recovery"):
+            os_sync.release("2.014", "fixture")
+
     def test_retry_notification_keeps_published_tag(self):
         remote = self.fonts.parent / "remote.git"
         subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)

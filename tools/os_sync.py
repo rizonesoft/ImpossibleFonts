@@ -117,6 +117,9 @@ def release(version, changes):
     commit = git(ROOT, "rev-parse", "HEAD")
 
     def still():
+        pending = ROOT / "build/molybdenum-recovery.json"
+        if pending.is_symlink() or pending.exists():
+            raise SyncError("Molybdenum recovery pending, run python3 tools/molybdenum.py recover")
         if git(ROOT, "status", "--porcelain") or git(ROOT, "rev-parse", "HEAD") != commit:
             raise SyncError("the checkout has local changes or has moved: a release is one checked commit")
     still()

@@ -320,6 +320,7 @@ export async function exercise(page, slug, scan, evaluate, report) {
             await symbols('#win .ctrlx .s, #win .grip .s',checked ? 24 : 23);
           }
           await symbols('#t .tile .s, .cap .s, .menu .s',41);
+          await symbols('.layerdemo .s',12);
           await marks(true,0);
           await change('.cb','Space');
           await marks(false,0);

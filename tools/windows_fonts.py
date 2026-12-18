@@ -140,6 +140,20 @@ def check_join(layers, keys, size):
             require(len(xs) == size, "check box edge")
 
 
+def check_ridges(light, shadow, size):
+    # Each of three diagonal highlights has two parallel rows of shadow.
+    def diagonals(points):
+        return {x + y for x, y in points}
+
+    starts = diagonals(light)
+    require(len(starts) == 3 and diagonals(shadow) == {d + step for d in starts for step in (1, 2)},
+            "missing grip ridge")
+    for points in (light, shadow):
+        for d in diagonals(points):
+            require(size - 1 <= d < 2 * size - 1 and
+                    all((x, d - x) in points for x in range(d - size + 1, size)), "broken grip ridge")
+
+
 def check_observations(result, label):
     require(isinstance(result, dict), "invalid observations")
     for key, chars in (("slots", "0123456789Wabcdefghijklmnopqrstuvwxy"), ("captions", "012rs")):
@@ -170,6 +184,8 @@ def check_symbols(report):
             require(layers[mark] < layers[face], "mark outside face")
         for top, bottom in ("ef", "cd", "jk", "lm"):
             require(min(x + y for x, y in layers[top]) < min(x + y for x, y in layers[bottom]), "reversed edges")
+        check_ridges(layers["o"], layers["p"], size)
+        check_ridges(*({(size - 1 - x, y) for x, y in layers[key]} for key in "xy"), size)
         for light, shadow in ("op", "xy"):
             require(layers[light].isdisjoint(layers[shadow]) and
                     min(y for _, y in layers[light]) < min(y for _, y in layers[shadow]), "grip shading")
