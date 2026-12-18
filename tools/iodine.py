@@ -1,6 +1,7 @@
 """Promote a checked Iodine publication or recover the previous version."""
 import argparse
 import fcntl
+import json
 import os
 from pathlib import Path
 import sys
@@ -25,12 +26,24 @@ OUTPUTS = {
 }
 
 
+PROOF = "docs/reviews/02-fonts/iodine/publication.json"
+TABLE = "families/iodine/docs/sources.csv"
+
+
 def promote(root, before, stage):
+    # The review inventory belongs to the writer checkout. Never trust a
+    # digest list supplied in the candidate directory.
+    proof = json.loads(transaction.read(root, PROOF), object_pairs_hook=rebuild.unique)
+    if set(proof) != OUTPUTS:
+        raise ValueError("incomplete Iodine review inventory")
     old, new = {}, {}
     for key in sorted(OUTPUTS):
-        expected = transaction.read(before, key)
+        read = transaction.optional if key == TABLE else transaction.read
+        expected = read(before, key)
         data = transaction.read(stage, key)
-        if transaction.read(root, key) != expected:
+        if transaction.digest(data) != proof[key] and (expected != data or "iodine" in key.lower()):
+            raise ValueError(f"unreviewed output: {key}")
+        if read(root, key) != expected:
             raise ValueError(f"changed during build: {key}")
         if expected != data:
             old[key], new[key] = expected, data

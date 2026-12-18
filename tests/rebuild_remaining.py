@@ -381,6 +381,26 @@ class OpenRemaining(unittest.TestCase):
             self.assertEqual((work / "docs/iodine-map.json").read_bytes(),
                              (ROOT / "families/iodine/docs/iodine-map.json").read_bytes())
             before = (work / "fonts/ttf/Iodine-Regular.ttf").read_bytes()
+
+            def attempt():
+                # Each invocation starts with the same empty intermediate directory.
+                with tempfile.TemporaryDirectory(dir=root) as directory:
+                    trial = Path(directory)
+                    for name in ("source", "base", "fonts"):
+                        shutil.copytree(work / name, trial / name)
+                    (trial / "build").mkdir()
+                    (trial / "docs").mkdir()
+                    try:
+                        rb.measured(root, "iodine", trial, recipes["iodine"][0])
+                    finally:
+                        self.assertEqual((trial / "fonts/ttf/Iodine-Regular.ttf").read_bytes(), before)
+                    self.assertEqual((trial / "build/ttf/Iodine-Regular.ttf").read_bytes(), before)
+
+            def repeat():
+                attempt()
+                self.assertEqual((work / "fonts/ttf/Iodine-Regular.ttf").read_bytes(), before)
+
+            repeat()
             for relative in ("sdk/icons/manifest.json", "sdk/icons/regular/Settings.20.svg",
                              "sdk/icons/legacy-aliases.json", "approvals.json", "receipts.json"):
                 path = work / "source" / relative
@@ -395,9 +415,10 @@ class OpenRemaining(unittest.TestCase):
                     else:
                         path.write_bytes(data + b" ")
                     with self.assertRaises(ValueError):
-                        rb.measured(root, "iodine", work, recipes["iodine"][0])
+                        attempt()
                     self.assertEqual((work / "fonts/ttf/Iodine-Regular.ttf").read_bytes(), before)
                     path.write_bytes(data)
+                    repeat()
 
     def test_launcher_recovery(self):
         slug = "rhodium-web"

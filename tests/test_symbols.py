@@ -361,3 +361,23 @@ class ImportedSymbols(unittest.TestCase):
                     page.close()
             finally:
                 browser.close()
+
+    def test_return_to_empty_slot(self):
+        import csv
+        import runpy
+        import shutil
+        mapping = json.loads((s.SOURCE.parent / "docs/iodine-map.json").read_text())
+        returned = {"E9AE", "EC57", "ED1F", "F136"}
+        for cp in returned:
+            del mapping[cp]
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for name in ("gaps.csv", "iodine.css"):
+                shutil.copyfile(s.SOURCE.parent / "docs" / name, folder / name)
+            runpy.run_path(str(s.SOURCE / "icon_coverage.py"))["generate"](folder, mapping)
+            with (folder / "gaps.csv").open() as stream:
+                gaps = {r["codepoint"]: r["group"] for r in csv.DictReader(stream)}
+            self.assertEqual(len(gaps), 561)
+            self.assertEqual(gaps["E9AE"], "IME and keyboard keys")
+            self.assertEqual(gaps["F136"], "Status overlays and badges")
+            self.assertEqual(gaps["ED1F"], gaps["EC57"])

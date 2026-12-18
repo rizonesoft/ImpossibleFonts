@@ -16,6 +16,8 @@ of the folder it copied. Both sides are read from committed main branches, never
     drift            the copy is not what its pin says, or has no pin                  corrected in the OS by pulling the pin again
 """
 import argparse
+import fcntl
+import os
 import json
 import re
 import subprocess
@@ -111,7 +113,16 @@ def create_tag(root, tag, commit):
         git(root, "update-ref", ref, oid, "0"*40)
 
 
-def release(version, changes):
+def release(version, changes, *, adopt=False):
+    fd = os.open(ROOT, os.O_DIRECTORY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return locked_release(version, changes, adopt)
+    finally:
+        os.close(fd)
+
+
+def locked_release(version, changes, adopt):
     if not VERSION.fullmatch("v" + version) or not changes.strip() or "\n" in changes:
         raise SyncError("expected a version such as 2.001 and one line saying what changed")
     commit = git(ROOT, "rev-parse", "HEAD")
@@ -129,18 +140,26 @@ def release(version, changes):
     subprocess.run([sys.executable, str(ROOT / "tools/pack.py"), "check"], check=True, cwd=ROOT)
     still()
     git(ROOT, "fetch", "--quiet", "origin", "main")
+    still()
     tag = f"v{version}"
     if commit != git(ROOT, "rev-parse", "origin/main"):
         raise SyncError("HEAD is not origin/main: push it, or check out main")
     existing = git(ROOT, "rev-parse", "--verify", "--quiet", f"refs/tags/{tag}^{{commit}}", check=False)
     if existing and existing != commit:
         raise SyncError(f"{tag} already names {existing[:12]}: a published tag never moves")
+    still()
     create_tag(ROOT, tag, commit)
+    still()
     git(ROOT, "push", "--quiet", "origin", f"refs/tags/{tag}")
+    still()
     tree = git(ROOT, "rev-parse", f"{commit}:system")
     body = f"{tag}\ncommit {commit}\nsystem/ tree {tree}\n{changes}\n"
     subprocess.run(["helio", "--as", "impossible/fonts", "tell", "impossible/main", f"Fonts release {tag}: {changes}"[:118],
                     "--key", f"fonts-release-{tag}"], input=body, text=True, check=True, cwd=ROOT)
+    if adopt:
+        subprocess.run(["helio", "--as", "impossible/fonts", "ask", "impossible/main",
+                        f"Fonts {tag} is ready: adopt {commit}", "--key", f"fonts-adopt-{tag}"],
+                       input=body, text=True, check=True, cwd=ROOT)
     print(f"released {tag} at {commit[:12]}, system/ {tree[:12]}")
     return 0
 
@@ -153,8 +172,9 @@ def main():
     new = commands.add_parser("release")
     new.add_argument("version")
     new.add_argument("changes")
+    new.add_argument("--adopt", action="store_true", help="request OS adoption of a requested pack")
     given = parser.parse_args()
-    return release(given.version, given.changes) if given.command == "release" else status(given.command == "imported")
+    return release(given.version, given.changes, adopt=given.adopt) if given.command == "release" else status(given.command == "imported")
 
 
 if __name__ == "__main__":

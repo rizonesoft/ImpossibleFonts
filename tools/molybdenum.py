@@ -53,6 +53,18 @@ def sync(folder):
         os.close(fd)
 
 
+def move_new(src, dest):
+    """Install only into a vacant name, including during rollback."""
+    import ctypes
+    libc = ctypes.CDLL(None, use_errno=True)
+    if libc.renameat2(-100, os.fsencode(src), -100, os.fsencode(dest), 1):
+        code = ctypes.get_errno()
+        raise OSError(code, os.strerror(code), dest)
+    sync(dest.parent)
+    if src.parent != dest.parent:
+        sync(src.parent)
+
+
 def replace(path, data):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
         tmp = Path(stream.name)
@@ -61,42 +73,80 @@ def replace(path, data):
             stream.flush()
             os.fsync(stream.fileno())
             stream.close()
-            tmp.chmod(0o644 if not path.name.endswith("-recovery.json") else 0o600)
-            tmp.replace(path)
-            sync(path.parent)
+            tmp.chmod(0o600 if path.name.endswith("-recovery.json") else 0o644)
+            move_new(tmp, path)
         finally:
             tmp.unlink(missing_ok=True)
 
 
+def optional(root, name):
+    try:
+        return read(root, name)
+    except FileNotFoundError:
+        if rebuild.child(root, name).exists():
+            raise
+        return None
+
+
+def fingerprint(data):
+    return None if data is None else digest(data)
+
+
+def retire(root, name, expected, destination):
+    # No check-then-overwrite. Move the actual inode out first. Retain it
+    # even on success so writers with an existing descriptor lose no bytes.
+    path = rebuild.child(root, name)
+    move_new(path, destination)
+    if fingerprint(optional(destination.parent, destination.name)) != expected:
+        move_new(destination, path)
+        raise ValueError(f"intervening change to {name}")
+
+
 def complete(root, expected, journal_name):
     for name, data in expected.items():
-        if read(root, name) != data:
+        if optional(root, name) != data:
             raise ValueError(f"verification failed for {name}")
     (root / journal_name).unlink()
     sync(root / "build")
 
 
 def recover(root, journal_name=JOURNAL, outputs=OUTPUTS):
-    records = json.loads(read(root, journal_name))
+    records = json.loads(read(root, journal_name), object_pairs_hook=rebuild.unique)
     if not isinstance(records, dict) or not records or not records.keys() <= outputs:
         raise ValueError("invalid recovery file")
     original = {}
     for name, record in records.items():
-        if not isinstance(record, list) or len(record) not in (3, 4) or not all(isinstance(v, str) for v in record):
+        if not isinstance(record, list) or len(record) not in (3, 4, 5):
             raise ValueError("invalid recovery entry")
         encoded, before, after = record[:3]
-        # A journal from the first publisher has only the candidate digest.
-        if len(record) == 4 and digest(base64.b64decode(record[3], validate=True)) != after:
+        if len(record) >= 4 and digest(base64.b64decode(record[3], validate=True)) != after:
             raise ValueError(f"damaged candidate copy for {name}")
-        original[name] = base64.b64decode(encoded, validate=True)
-        if digest(original[name]) != before or digest(read(root, name)) not in (before, after):
-            raise ValueError(f"intervening change to {name}")
-    for name, data in original.items():
-        current = read(root, name)
-        if current != data:
-            if digest(current) != records[name][2]:
+        original[name] = None if encoded is None else base64.b64decode(encoded, validate=True)
+        if fingerprint(original[name]) != before:
+            raise ValueError(f"damaged original copy for {name}")
+        current = fingerprint(optional(root, name))
+        if current not in (before, after):
+            if current is not None or len(record) != 5:
                 raise ValueError(f"intervening change to {name}")
-            replace(root / name, data)
+            # A kill between retirement and installation leaves a vacant slot.
+            retired = rebuild.child(root, record[4])
+            if fingerprint(optional(retired.parent, retired.name)) != before:
+                raise ValueError(f"missing retirement evidence for {name}")
+    for name, data in original.items():
+        current = optional(root, name)
+        if current != data:
+            if current is not None:
+                if digest(current) != records[name][2]:
+                    raise ValueError(f"intervening change to {name}")
+                saved = Path(tempfile.mkdtemp(dir=root / "build", prefix="rollback-"))
+                retire(root, name, digest(current), saved / Path(name).name)
+            if data is not None:
+                try:
+                    replace(root / name, data)
+                except BaseException:
+                    if current is not None and optional(root, name) is None:
+                        move_new(saved / Path(name).name, root / name)
+                    raise
     complete(root, original, journal_name)
 
 
@@ -106,17 +156,21 @@ def publish(root, original, candidate, journal_name=JOURNAL, outputs=OUTPUTS):
         raise ValueError("invalid publication or recovery pending")
     if not original:
         return
-    records = {name: [base64.b64encode(data).decode(), digest(data), digest(candidate[name]),
-                      base64.b64encode(candidate[name]).decode()]
-               for name, data in original.items()}
+    saved = Path(tempfile.mkdtemp(dir=root / "build", prefix="retired-"))
+    records = {name: [None if data is None else base64.b64encode(data).decode(), fingerprint(data),
+                      digest(candidate[name]), base64.b64encode(candidate[name]).decode(),
+                      str((saved / str(i)).relative_to(root))]
+               for i, (name, data) in enumerate(original.items())}
     payload = json.dumps(records).encode()
     replace(journal, payload)
     if read(root, journal_name) != payload:
         raise ValueError("recovery journal readback failed")
     try:
         for name, data in candidate.items():
-            if read(root, name) != original[name]:
+            if optional(root, name) != original[name]:
                 raise ValueError(f"changed during build: {name}")
+            if original[name] is not None:
+                retire(root, name, records[name][1], root / records[name][4])
             replace(root / name, data)
         complete(root, candidate, journal_name)
     except BaseException:

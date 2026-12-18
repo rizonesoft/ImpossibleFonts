@@ -54,6 +54,18 @@ class Sync(unittest.TestCase):
         with mock.patch.object(os_sync, "ROOT", self.fonts), self.assertRaisesRegex(os_sync.SyncError, "Iodine recovery"):
             os_sync.release("2.016", "fixture")
 
+    def test_publication_during_fetch(self):
+        def fetch(root, *args, **kw):
+            if args[0] == "fetch":
+                (root / "build").mkdir()
+                (root / "build/iodine-recovery.json").write_text("{}")
+            return "" if args[0] == "status" else self.first
+        with mock.patch.object(os_sync, "ROOT", self.fonts), mock.patch.object(os_sync, "git", fetch), \
+                mock.patch.object(os_sync, "create_tag") as tag, mock.patch.object(subprocess, "run"), \
+                self.assertRaisesRegex(os_sync.SyncError, "Iodine recovery"):
+            os_sync.release("2.016", "fixture")
+        tag.assert_not_called()
+
     def test_retry_notification_keeps_published_tag(self):
         remote = self.fonts.parent / "remote.git"
         subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
@@ -87,6 +99,12 @@ class Sync(unittest.TestCase):
             self.assertEqual(calls[0], calls[1])
             self.assertIn(git("rev-parse", "HEAD:system"), calls[1][1])
             self.assertIn("impossible/main", calls[1][0])
+            self.assertEqual(os_sync.release("2.005", "fixture", adopt=True), 0)
+            self.assertEqual(calls[2], calls[1])
+            self.assertIn("ask", calls[3][0])
+            self.assertIn("impossible/main", calls[3][0])
+            self.assertIn(f"Fonts v2.005 is ready: adopt {commit}", calls[3][0])
+            self.assertIn("fonts-adopt-v2.005", calls[3][0])
             self.commit(self.fonts, {"system/A.ttf": "changed"})
             git("push", "-q", "origin", "main")
             with self.assertRaisesRegex(os_sync.SyncError, "never moves"):

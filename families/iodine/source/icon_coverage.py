@@ -16,7 +16,7 @@ def generate(folder, mapping):
             writer.writerow(fields.split())
             writer.writerows(rows)
 
-    with (folder / "gaps.csv").open(encoding="utf-8") as stream:
+    with (Path(__file__).parent / "data/gap-groups.csv").open(encoding="utf-8") as stream:
         groups = {r["codepoint"]: r["group"] for r in csv.DictReader(stream)}
     rows, gaps, sources = [], [], []
     css = (folder / "iodine.css").read_text().splitlines()[:4]

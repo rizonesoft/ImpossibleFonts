@@ -69,20 +69,33 @@ class Publication(TestCase):
         self.assertTrue(all((self.root / name).read_bytes() == b"after" for name in self.files))
 
     def test_denied_replacement(self):
-        original = Path.replace
+        original = publication.move_new
 
         def locked(tmp, target):
-            if target.suffix == ".woff2":
+            if target.suffix == ".woff2" and tmp.read_bytes() == b"after":
                 self.assertEqual((self.root / self.files[0]).read_bytes(), b"after")
                 raise PermissionError("sharing denial")
             return original(tmp, target)
 
-        with mock.patch.object(Path, "replace", locked), self.assertRaises(PermissionError):
+        with mock.patch.object(publication, "move_new", locked), self.assertRaises(PermissionError):
             self.publish()
         self.assertTrue(all((self.root / name).read_bytes() == b"before" for name in self.files))
         self.assertFalse((self.root / publication.JOURNAL).exists())
         self.publish()
         self.assertTrue(all((self.root / name).read_bytes() == b"after" for name in self.files))
+
+    def test_editor_between_validation_and_install(self):
+        real = publication.replace
+        first = self.root / self.files[0]
+
+        def intervene(path, data):
+            if data == b"after" and path == first:
+                first.write_bytes(b"editor")
+            real(path, data)
+
+        with mock.patch.object(publication, "replace", intervene), self.assertRaises((ValueError, OSError)):
+            self.publish()
+        self.assertEqual(first.read_bytes(), b"editor")
 
     def test_rollback(self):
         put = publication.replace

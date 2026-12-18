@@ -1,0 +1,562 @@
+codepoint,group
+E70C,Devices and hardware
+E730,Other Windows-specific
+E731,Other Windows-specific
+E741,Devices and hardware
+E742,Devices and hardware
+E743,Devices and hardware
+E744,Devices and hardware
+E745,Devices and hardware
+E746,Devices and hardware
+E747,Devices and hardware
+E74C,Other Windows-specific
+E755,Other Windows-specific
+E759,Handwriting and text editing panel
+E75A,Handwriting and text editing panel
+E75B,Handwriting and text editing panel
+E75D,Other Windows-specific
+E75E,Other Windows-specific
+E773,Other Windows-specific
+E7A5,Signal, network and SIM
+E7B5,Other Windows-specific
+E7DE,Other Windows-specific
+E7EA,Devices and hardware
+E7EB,Devices and hardware
+E7F3,Devices and hardware
+E802,Other Windows-specific
+E803,Other Windows-specific
+E809,Other Windows-specific
+E80A,Other Windows-specific
+E80B,Phone and dialer
+E812,Other Windows-specific
+E813,Other Windows-specific
+E829,Handwriting and text editing panel
+E82A,Other Windows-specific
+E82C,Other Windows-specific
+E835,Other Windows-specific
+E836,Devices and hardware
+E83A,Other Windows-specific
+E83B,Other Windows-specific
+E83C,Phone and dialer
+E843,IME and keyboard keys
+E844,IME and keyboard keys
+E845,IME and keyboard keys
+E846,IME and keyboard keys
+E847,IME and keyboard keys
+E84C,IME and keyboard keys
+E84D,IME and keyboard keys
+E84E,IME and keyboard keys
+E84F,IME and keyboard keys
+E875,Signal, network and SIM
+E876,Signal, network and SIM
+E878,Signal, network and SIM
+E879,Signal, network and SIM
+E87A,Phone and dialer
+E87B,Signal, network and SIM
+E87C,Handwriting and text editing panel
+E87D,Handwriting and text editing panel
+E87E,Handwriting and text editing panel
+E87F,Handwriting and text editing panel
+E880,Signal, network and SIM
+E881,Signal, network and SIM
+E882,Signal, network and SIM
+E883,Signal, network and SIM
+E884,Signal, network and SIM
+E885,Signal, network and SIM
+E886,Status overlays and badges
+E887,Status overlays and badges
+E888,Signal, network and SIM
+E88B,IME and keyboard keys
+E88C,IME and keyboard keys
+E88D,IME and keyboard keys
+E8BC,Other Windows-specific
+E911,Other Windows-specific
+E931,Other Windows-specific
+E933,Handwriting and text editing panel
+E934,Handwriting and text editing panel
+E935,Handwriting and text editing panel
+E936,Handwriting and text editing panel
+E937,Handwriting and text editing panel
+E938,Handwriting and text editing panel
+E94A,Calculator
+E94D,Calculator
+E94E,Calculator
+E951,Other Windows-specific
+E953,Other Windows-specific
+E954,Other Windows-specific
+E955,Other Windows-specific
+E95A,Other Windows-specific
+E96A,Other Windows-specific
+E978,Other Windows-specific
+E979,Media and playback
+E97B,Other Windows-specific
+E97C,Other Windows-specific
+E97D,IME and keyboard keys
+E97E,Handwriting and text editing panel
+E97F,Handwriting and text editing panel
+E980,IME and keyboard keys
+E981,IME and keyboard keys
+E982,Handwriting and text editing panel
+E983,Handwriting and text editing panel
+E984,IME and keyboard keys
+E985,IME and keyboard keys
+E986,IME and keyboard keys
+E987,IME and keyboard keys
+E988,IME and keyboard keys
+E989,IME and keyboard keys
+E98A,IME and keyboard keys
+E98F,Other Windows-specific
+E998,Signal, network and SIM
+E9A1,Other Windows-specific
+E9AD,IME and keyboard keys
+E9AE,IME and keyboard keys
+E9AF,IME and keyboard keys
+E9B0,Other Windows-specific
+E9B3,IME and keyboard keys
+E9B4,IME and keyboard keys
+E9B5,IME and keyboard keys
+E9B6,IME and keyboard keys
+E9B7,IME and keyboard keys
+E9B8,IME and keyboard keys
+E9B9,IME and keyboard keys
+E9BA,IME and keyboard keys
+E9BB,IME and keyboard keys
+E9BC,IME and keyboard keys
+EA0D,Status overlays and badges
+EA21,Window snapping and task view
+EA43,Phone and dialer
+EA44,Signal, network and SIM
+EA5F,Devices and hardware
+EA60,Devices and hardware
+EA61,Devices and hardware
+EA62,Devices and hardware
+EA65,Other Windows-specific
+EA79,Other Windows-specific
+EAA1,Signal, network and SIM
+EAA2,Signal, network and SIM
+EAA3,Signal, network and SIM
+EAA4,Signal, network and SIM
+EAA5,Signal, network and SIM
+EAA8,Signal, network and SIM
+EAAE,Devices and hardware
+EABB,Other Windows-specific
+EAC7,Other Windows-specific
+EAD4,Other Windows-specific
+EAD5,Other Windows-specific
+EAD7,Other Windows-specific
+EAD8,Sparkle and AI features
+EB17,IME and keyboard keys
+EB19,Sparkle and AI features
+EB1A,IME and keyboard keys
+EB33,Status overlays and badges
+EB34,Status overlays and badges
+EB57,Status overlays and badges
+EB58,Status overlays and badges
+EB67,Devices and hardware
+EB78,Sparkle and AI features
+EB82,Devices and hardware
+EB83,Devices and hardware
+EB84,Devices and hardware
+EB85,Devices and hardware
+EB86,Devices and hardware
+EB87,Devices and hardware
+EB88,Devices and hardware
+EB89,Devices and hardware
+EB8A,Devices and hardware
+EB8B,Devices and hardware
+EB8C,Devices and hardware
+EB8D,Devices and hardware
+EB91,Window snapping and task view
+EBC3,Other Windows-specific
+EBC4,Other Windows-specific
+EBC5,Signal, network and SIM
+EBC8,Other Windows-specific
+EBC9,Other Windows-specific
+EBD2,Other Windows-specific
+EBD4,Signal, network and SIM
+EBD5,Signal, network and SIM
+EBD6,Signal, network and SIM
+EBD7,Signal, network and SIM
+EBD8,Signal, network and SIM
+EBD9,Signal, network and SIM
+EBDB,Other Windows-specific
+EBDE,Devices and hardware
+EBE7,IME and keyboard keys
+EBFD,Status overlays and badges
+EBFE,Status overlays and badges
+EBFF,Status overlays and badges
+EC00,Status overlays and badges
+EC11,Other Windows-specific
+EC12,Other Windows-specific
+EC13,Other Windows-specific
+EC14,Other Windows-specific
+EC19,Other Windows-specific
+EC1E,Signal, network and SIM
+EC24,Other Windows-specific
+EC45,IME and keyboard keys
+EC48,Other Windows-specific
+EC52,IME and keyboard keys
+EC57,Media and playback
+EC58,Media and playback
+EC59,Other Windows-specific
+EC5C,Other Windows-specific
+EC64,Other Windows-specific
+EC6C,Other Windows-specific
+EC6D,Other Windows-specific
+EC72,Other Windows-specific
+EC74,Other Windows-specific
+EC75,Other Windows-specific
+EC76,Other Windows-specific
+EC77,Devices and hardware
+EC80,Other Windows-specific
+EC83,Status overlays and badges
+ECA7,Other Windows-specific
+ECB9,Battery and charging
+ECBA,Battery and charging
+ECBB,Battery and charging
+ECBC,Battery and charging
+ECBD,Battery and charging
+ECBE,Battery and charging
+ECBF,Battery and charging
+ECC4,Devices and hardware
+ECC5,Other Windows-specific
+ECCC,Other Windows-specific
+ECCD,Other Windows-specific
+ECE7,Other Windows-specific
+ECE8,Other Windows-specific
+ECE9,Other Windows-specific
+ECF6,Other Windows-specific
+ED1F,Media and playback
+ED2A,Signal, network and SIM
+ED2B,Signal, network and SIM
+ED2C,Signal, network and SIM
+ED2D,Signal, network and SIM
+ED2E,Signal, network and SIM
+ED2F,Other Windows-specific
+ED47,Other Windows-specific
+ED59,Other Windows-specific
+ED5B,Other Windows-specific
+ED5C,Other Windows-specific
+ED5D,Devices and hardware
+ED65,Handwriting and text editing panel
+ED66,Handwriting and text editing panel
+ED67,Handwriting and text editing panel
+ED6D,Window snapping and task view
+ED6E,Window snapping and task view
+ED6F,Window snapping and task view
+ED70,Window snapping and task view
+ED71,Window snapping and task view
+ED72,Window snapping and task view
+ED73,Window snapping and task view
+ED74,Window snapping and task view
+EDA8,Other Windows-specific
+EDA9,Media and playback
+EDAA,Media and playback
+EDC6,Devices and hardware
+EDE3,Other Windows-specific
+EDE5,IME and keyboard keys
+EE3F,Window snapping and task view
+EE40,Window snapping and task view
+EE41,IME and keyboard keys
+EE42,IME and keyboard keys
+EE43,Handwriting and text editing panel
+EE44,IME and keyboard keys
+EE45,Handwriting and text editing panel
+EE4E,Window snapping and task view
+EE4F,Window snapping and task view
+EE50,Window snapping and task view
+EE56,Devices and hardware
+EE64,Phone and dialer
+EE65,Window snapping and task view
+EE77,Signal, network and SIM
+EE79,Window snapping and task view
+EE7A,Window snapping and task view
+EE94,Other Windows-specific
+EEA3,Other Windows-specific
+EECA,Other Windows-specific
+EF15,Devices and hardware
+EF16,Devices and hardware
+EF1F,Other Windows-specific
+EF31,Other Windows-specific
+EF3D,Devices and hardware
+EF40,Other Windows-specific
+EF58,Media and playback
+EF91,Media and playback
+EFFF,Other Windows-specific
+F035,Other Windows-specific
+F06C,Other Windows-specific
+F080,Other Windows-specific
+F081,Other Windows-specific
+F085,IME and keyboard keys
+F093,Controller buttons
+F094,Controller buttons
+F095,Controller buttons
+F096,Controller buttons
+F0B2,Other Windows-specific
+F0B3,Other Windows-specific
+F0B6,Status overlays and badges
+F0B7,Status overlays and badges
+F0B8,Status overlays and badges
+F0CA,Partial stars and rating
+F0CB,Partial stars and rating
+F0CC,Partial stars and rating
+F0CD,Partial stars and rating
+F0CE,Status overlays and badges
+F0E5,Partial stars and rating
+F0E6,Partial stars and rating
+F0E9,Partial stars and rating
+F0EA,Partial stars and rating
+F0EB,Media and playback
+F0EC,Media and playback
+F0ED,Media and playback
+F0EE,Media and playback
+F0EF,Other Windows-specific
+F0F6,Devices and hardware
+F0F9,Other Windows-specific
+F0FB,Status overlays and badges
+F103,Other Windows-specific
+F108,Controller buttons
+F109,Controller buttons
+F10A,Controller buttons
+F10B,Controller buttons
+F10C,Controller buttons
+F10D,Controller buttons
+F10E,Controller buttons
+F111,IME and keyboard keys
+F11B,Other Windows-specific
+F126,Other Windows-specific
+F127,Other Windows-specific
+F12F,Status overlays and badges
+F136,Status overlays and badges
+F137,Status overlays and badges
+F138,Status overlays and badges
+F139,Status overlays and badges
+F13A,Status overlays and badges
+F146,Phone and dialer
+F147,Phone and dialer
+F148,Phone and dialer
+F149,Phone and dialer
+F14A,Phone and dialer
+F14B,Phone and dialer
+F14C,Phone and dialer
+F14D,Phone and dialer
+F14E,Phone and dialer
+F14F,Phone and dialer
+F150,Phone and dialer
+F151,Phone and dialer
+F152,Phone and dialer
+F153,Phone and dialer
+F154,Phone and dialer
+F155,Phone and dialer
+F156,Phone and dialer
+F157,Phone and dialer
+F158,Phone and dialer
+F159,Phone and dialer
+F15F,Other Windows-specific
+F161,Other Windows-specific
+F163,Other Windows-specific
+F164,Other Windows-specific
+F165,Other Windows-specific
+F166,Other Windows-specific
+F169,Other Windows-specific
+F16A,Status overlays and badges
+F175,Status overlays and badges
+F178,Status overlays and badges
+F179,Status overlays and badges
+F17F,IME and keyboard keys
+F180,Other Windows-specific
+F191,Devices and hardware
+F193,Signal, network and SIM
+F1B1,Battery and charging
+F1BA,Sparkle and AI features
+F1BB,Handwriting and text editing panel
+F1CB,Other Windows-specific
+F1CC,Other Windows-specific
+F1D5,Sparkle and AI features
+F1D6,Sparkle and AI features
+F1D9,Status overlays and badges
+F20C,IME and keyboard keys
+F20D,IME and keyboard keys
+F211,Signal, network and SIM
+F240,Phone and dialer
+F259,Other Windows-specific
+F260,IME and keyboard keys
+F26C,IME and keyboard keys
+F26D,IME and keyboard keys
+F26E,IME and keyboard keys
+F270,Other Windows-specific
+F277,Other Windows-specific
+F27F,Other Windows-specific
+F2AE,Other Windows-specific
+F32A,Other Windows-specific
+F386,Signal, network and SIM
+F39B,Signal, network and SIM
+F3CD,Status overlays and badges
+F3E2,Other Windows-specific
+F3E7,Other Windows-specific
+F404,Other Windows-specific
+F408,Other Windows-specific
+F45E,Devices and hardware
+F45F,Devices and hardware
+F460,Handwriting and text editing panel
+F461,Handwriting and text editing panel
+F462,Handwriting and text editing panel
+F463,Handwriting and text editing panel
+F464,Handwriting and text editing panel
+F465,Handwriting and text editing panel
+F466,Handwriting and text editing panel
+F470,Phone and dialer
+F47F,Other Windows-specific
+F4A5,Other Windows-specific
+F4BE,Devices and hardware
+F4BF,Other Windows-specific
+F539,Devices and hardware
+F572,Printing
+F573,Printing
+F574,Printing
+F575,Printing
+F576,Printing
+F577,Printing
+F578,Printing
+F579,Printing
+F57A,Printing
+F57B,Printing
+F57C,Printing
+F57D,Printing
+F57E,Printing
+F57F,Printing
+F580,Printing
+F581,Printing
+F582,Printing
+F583,Printing
+F584,Printing
+F585,Printing
+F586,Printing
+F587,Printing
+F588,Printing
+F589,Printing
+F58A,Printing
+F58B,Printing
+F58C,Printing
+F58D,Printing
+F58E,Printing
+F58F,Printing
+F590,Printing
+F591,Printing
+F592,Printing
+F593,Printing
+F594,Printing
+F595,Printing
+F596,Printing
+F597,Printing
+F598,Printing
+F599,Printing
+F59A,Printing
+F59B,Printing
+F59C,Printing
+F59D,Printing
+F59E,Printing
+F59F,Printing
+F5A0,Printing
+F5A1,Printing
+F5A2,Printing
+F5A3,Printing
+F5A4,Printing
+F5A5,Printing
+F5A6,Printing
+F5A7,Printing
+F5A8,Printing
+F5A9,Printing
+F5AA,Signal, network and SIM
+F5AB,IME and keyboard keys
+F5AC,Printing
+F5AD,Printing
+F5AE,Printing
+F5CA,Other Windows-specific
+F5ED,Other Windows-specific
+F5EE,Other Windows-specific
+F5EF,Other Windows-specific
+F5FD,IME and keyboard keys
+F5FE,IME and keyboard keys
+F5FF,IME and keyboard keys
+F600,IME and keyboard keys
+F601,IME and keyboard keys
+F602,IME and keyboard keys
+F603,IME and keyboard keys
+F604,IME and keyboard keys
+F605,IME and keyboard keys
+F606,IME and keyboard keys
+F607,IME and keyboard keys
+F608,Battery and charging
+F614,Other Windows-specific
+F615,Other Windows-specific
+F616,Other Windows-specific
+F617,Other Windows-specific
+F618,IME and keyboard keys
+F619,Signal, network and SIM
+F61A,Signal, network and SIM
+F61C,Signal, network and SIM
+F61D,Signal, network and SIM
+F61E,Signal, network and SIM
+F61F,Other Windows-specific
+F620,Other Windows-specific
+F623,Media and playback
+F624,Media and playback
+F657,Signal, network and SIM
+F658,Signal, network and SIM
+F659,Signal, network and SIM
+F65A,Signal, network and SIM
+F65B,Signal, network and SIM
+F65C,Signal, network and SIM
+F683,Other Windows-specific
+F684,Other Windows-specific
+F698,IME and keyboard keys
+F69E,IME and keyboard keys
+F6A9,Other Windows-specific
+F6B8,IME and keyboard keys
+F6BA,Other Windows-specific
+F714,Other Windows-specific
+F716,Other Windows-specific
+F71A,Phone and dialer
+F71E,Other Windows-specific
+F738,Status overlays and badges
+F739,Status overlays and badges
+F73D,IME and keyboard keys
+F785,Other Windows-specific
+F7AD,Handwriting and text editing panel
+F7AE,Handwriting and text editing panel
+F7B1,Handwriting and text editing panel
+F7B2,Handwriting and text editing panel
+F7B3,Handwriting and text editing panel
+F7B4,Handwriting and text editing panel
+F7B5,Handwriting and text editing panel
+F7B6,Handwriting and text editing panel
+F7B7,Handwriting and text editing panel
+F7B8,Handwriting and text editing panel
+F7B9,IME and keyboard keys
+F7BA,IME and keyboard keys
+F7DB,Other Windows-specific
+F809,Status overlays and badges
+F83D,Battery and charging
+F83F,Status overlays and badges
+F87C,IME and keyboard keys
+F87D,Other Windows-specific
+F87E,IME and keyboard keys
+F89A,Printing
+F8A5,Other Windows-specific
+F8A6,Other Windows-specific
+F8B3,Other Windows-specific
+F8B4,Sparkle and AI features
+F8C0,Signal, network and SIM
+F8C1,Signal, network and SIM
+F8C2,Signal, network and SIM
+F8C3,Signal, network and SIM
+F8C4,Signal, network and SIM
+F8C5,Signal, network and SIM
+F8C6,Signal, network and SIM
+F8C7,Signal, network and SIM
+F8C8,Signal, network and SIM
+F8C9,Signal, network and SIM
+F8CA,Signal, network and SIM
+F8CB,Signal, network and SIM
+F8CC,Signal, network and SIM

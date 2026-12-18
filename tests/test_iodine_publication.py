@@ -2,6 +2,7 @@
 import errno
 import fcntl
 import os
+import shutil
 from pathlib import Path
 import sys
 import tempfile
@@ -15,15 +16,38 @@ class Publication(TestCase):
     def test_publication(self):
         with tempfile.TemporaryDirectory() as temp:
             root, prior, stage = [Path(temp) / n for n in ("working", "prior", "candidate")]
-            for folder in (root, prior, stage):
-                for key in iodine.OUTPUTS:
-                    path = folder / key
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    path.write_bytes(b"after" if folder == stage else b"before")
+            checkout = Path(__file__).resolve().parents[1]
+            before, after = {}, {}
+            for key in iodine.OUTPUTS:
+                data = (checkout / key).read_bytes()
+                after[key] = data
+                # Force all outputs through the transaction, with the 1.001
+                # font and an absent sources table as in the original upgrade.
+                if key != iodine.TABLE:
+                    before[key] = ((checkout / "tests/fixtures/symbols/Iodine-Regular.ttf").read_bytes()
+                                   if key.endswith(".ttf") else b"prior " + data)
+                    if "iodine" not in key.lower():
+                        # Other family releases legitimately update shared outputs.
+                        before[key] = data
+            for folder, contents in ((prior, before), (root, before), (stage, after)):
+                for name, data in contents.items():
+                    target = folder / name
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(data)
+            proof = root / iodine.PROOF
+            proof.parent.mkdir(parents=True)
+            shutil.copyfile(checkout / iodine.PROOF, proof)
 
-            def check(data):
+            def check(expected):
                 for key in iodine.OUTPUTS:
-                    self.assertEqual((root / key).read_bytes(), data, key)
+                    self.assertEqual(iodine.transaction.optional(root, key), expected.get(key), key)
+
+            for name in ("system/Iodine-Regular.ttf", "families/iodine/LICENSE.txt", "site/iodine/index.html"):
+                (stage / name).write_bytes(before[name])
+                with self.assertRaisesRegex(ValueError, "unreviewed"):
+                    iodine.run(root, prior, stage)
+                check(before)
+                (stage / name).write_bytes(after[name])
 
             fd = os.open(root, os.O_DIRECTORY)
             try:
@@ -32,14 +56,15 @@ class Publication(TestCase):
                     iodine.run(root, prior, stage)
             finally:
                 os.close(fd)
-            check(b"before")
+            check(before)
             put = iodine.transaction.replace
-            first, last = sorted(iodine.OUTPUTS)[::len(iodine.OUTPUTS)-1]
+            changed = sorted(k for k, data in after.items() if data != before.get(k))
+            first, last = changed[0], changed[-1]
             for failure in (OSError(errno.ENOSPC, "full"), KeyboardInterrupt(), PermissionError()):
                 def interrupted(path, data):
-                    if path == root / last:
+                    if path == root / last and data == after[last]:
                         raise failure
-                    if data == b"before" and isinstance(failure, PermissionError):
+                    if path == root / first and data == before[first] and isinstance(failure, PermissionError):
                         raise PermissionError("sharing denial on rollback")
                     put(path, data)
 
@@ -50,9 +75,9 @@ class Publication(TestCase):
                     with self.assertRaisesRegex(ValueError, "intervening"):
                         iodine.run(root)
                     self.assertEqual((root / first).read_bytes(), b"edited")
-                    (root / first).write_bytes(b"after")
+                    (root / first).write_bytes(after[first])
                     iodine.run(root)
-                check(b"before")
+                check(before)
                 self.assertFalse((root / iodine.JOURNAL).exists())
             iodine.run(root, prior, stage)
-            check(b"after")
+            check(after)

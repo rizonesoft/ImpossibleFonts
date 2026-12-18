@@ -119,7 +119,7 @@ fb.setupOS2(achVendID='RZNT',usWeightClass=400,usWidthClass=5,fsType=0,fsSelecti
   usWinAscent=UPM,usWinDescent=0,sxHeight=UPM,sCapHeight=UPM,ulCodePageRange1=1,ulCodePageRange2=0,version=4,usDefaultChar=0,usBreakChar=32,
   ulUnicodeRange1=1,ulUnicodeRange2=0x10000000,ulUnicodeRange3=0,ulUnicodeRange4=0)
 fb.setupPost(keepGlyphNames=True,isFixedPitch=1)
-fb.setupHead(unitsPerEm=UPM,fontRevision=float(VERSION),created=timestampFromString('Fri Dec 18 12:00:00 2026'),modified=timestampFromString('Fri Dec 18 12:00:00 2026'))
+fb.setupHead(unitsPerEm=UPM,fontRevision=float(VERSION),created=timestampFromString('Fri Dec 18 09:07:35 2026'),modified=timestampFromString('Fri Dec 18 09:07:35 2026'))
 fb.font['head'].flags=0x000B
 gasp=newTable('gasp'); gasp.version=1; gasp.gaspRange={0xFFFF:0x000A}; fb.font['gasp']=gasp
 from fontTools.ttLib.tables import ttProgram
@@ -130,8 +130,9 @@ os2=fb.font['OS/2']; pn=Panose(); pn.bFamilyType=5; pn.bSerifStyle=0; pn.bWeight
 for a in ('bContrast','bStrokeVariation','bArmStyle','bLetterForm','bMidline','bXHeight'): setattr(pn,a,0)
 os2.panose=pn
 fb.font.recalcBBoxes=True
+fb.font.recalcTimestamp=False
 fb.save(OUT)
 from fontTools.ttLib import TTFont as _T
-_f=_T(OUT); _f['OS/2'].usWinAscent=max(UPM,_f['head'].yMax); _f['OS/2'].usWinDescent=max(0,-_f['head'].yMin); _f.save(OUT)
+_f=_T(OUT,recalcTimestamp=False); _f['OS/2'].usWinAscent=max(UPM,_f['head'].yMax); _f['OS/2'].usWinDescent=max(0,-_f['head'].yMin); _f.save(OUT)
 json.dump(info,open(sys.argv[4],'w'),indent=1)
 print('glyphs',len(order),'slots',len(info))
