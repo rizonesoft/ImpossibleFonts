@@ -290,6 +290,17 @@ The owner asked for drawn italics on 2026-12-15 after the interface and language
 
 **Corrected 2026-12-18:** Section 5 already supplied drawn Cyrillic and regional forms. Compare those shapes with two open italic families and keep the approved drawings unless the comparison demonstrates a defect. Use Source Sans 3 Italic, already pinned for Cyrillic, and Selawik geometry for the eight Latin letters. Fit to the existing x-height and slant in the generated UFO masters before building ligatures and accented forms. Preserve the Greek obliques from section 2, whose note set the order of the italic work. This section specifies Latin and Cyrillic. Keep the Greek limitation explicit.
 
+**Corrected 2026-12-18 after plan review:**
+
+1. Verify complete prior and candidate digests before retiring copies. Exercise `tools/pack.py` and staged family, catalogue and specimen promotion with concurrent edits, competing locks, denied writes, full disk, interrupted rollback, restart and retry.
+2. Compare each letter visually for identity, slope, anchors and proportion, then bind approved geometry to its character. Reject double shear, swaps and stale accents.
+3. Draw æ and œ. Retain unligated fi, fl, ff, ffi and ffl. Assert actual glyph sequences and measure their spacing.
+4. Pin the open Source Sans 3 Italic and Silicon Text Italic references by digest and check their licences. Verify actual regional substitutions for дтп and render all six language tags without fallback.
+5. Freeze all 578 mappings and advances in 1.103 before building. Reject a missing mapping and a changed advance even outside the private comparison.
+6. Shape every pair involving efkvwxyz and an ASCII letter in either order plus affected punctuation and f sequences. Compare reviewed positioning, inspect tight pairs in OS roles and reject removed kerning, collisions and excessive gaps.
+7. Check master compatibility and rendered geometry and shaping between each pair of named weights, including 500, in both variable formats. Compare outlines independently of hinting.
+8. Run `python -m unittest discover -s tests -p test_italic.py` with the pack requirements on both versions. Require a nonempty pass on 1.104 alone. Read back versions, styles and rebuilt bytes across 24 binaries, both specimen resource sets and installed faces.
+
 **Build order:**
 
 1. Draw and compare. Done when: the prior release fails the new checks and the new forms pass.
