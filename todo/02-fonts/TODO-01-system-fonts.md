@@ -388,6 +388,18 @@ Impossible SDK owns the symbols, names, drawing code and controls. Iodine carrie
 
 Compute the optical scale from the full Fluent selection before substitutions. Compare all surviving outlines and advances with 1.001. Expand strokes and subtract masks at 20 px before quadratic conversion. Check scalable outlines separately from exact 20 px coverage using the pinned SDK renderer and FreeType. Verify desktop, web and pack files. Refresh coverage, gaps, catalogue, specimens, site, version and release together.
 
+**Corrected 2026-12-18 after plan review:** Apply the following checks to the build and release.
+
+1. Vendor verified 20 px regular inputs and metadata. Stage the explicit source data and two verified bases for the isolated iodine recipe in tools/sans.py. Run with no network, SDK checkout or download cache mounted.
+2. Require matching manifest, approval, artist, alias and drawing evidence before writing. Plant valid refusals and preserve Fluent or empty. Abort on missing, malformed or changed evidence and test each input through the recipe.
+3. FreeType rendered CalculatorBackspace and masked People exactly in the prototype. Embed resvg-py 0.5.0 alpha as 8-bit coverage at 20 ppem. Compare every byte under FT_LOAD_RENDER at x zero, baseline 20. Independently compare unhinted scalable ink against high resolution SVG masks and exercise deliberate outline corruption.
+4. Check every point against the reviewed manifest, aliases and 1.001 fixture including glyph identities, all outlines and widths, both spaces, all gaps and the five Backspace assignments. Mutate siblings, aliases, gaps and swaps.
+5. Use python tools/iodine.py publish under the repository lock with prior and candidate bytes journaled before replacement. Verify readback and rollback. Test contention, full disk, sharing denial, interruption, failed rollback, intervening edit refusal, python tools/iodine.py recover and retry. Refuse release during recovery.
+6. Compare isolated output with desktop, decoded web, both specimens, site assets and installed pack including licence, version and glyph data. Plant the old font at each destination.
+7. Generate and verify map, sources, gaps, coverage, specimen counts and provenance, keeping aliases separate. Check actual font and distributed notices.
+8. Inspect finished sheets beside Selenium UI for alignment, weight, clipping, sharpness and masks. Record judgment. Fix conversion defects here and return failed drawings to SDK for review before import.
+9. After verified commit, push and green stamp, release via tools/os_sync.py. Verify tag, commit, system tree and requesting lane delivery. Test rerunning the same release after a successful tag push and failed notification.
+
 **Build order:**
 
 1. Convert the drawings. Done when: one symbol in the font equals its SVG.
