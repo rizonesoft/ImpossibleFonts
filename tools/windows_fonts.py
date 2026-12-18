@@ -140,10 +140,20 @@ def check_join(layers, keys, size):
             require(len(xs) == size, "check box edge")
 
 
+def check_observations(result, label):
+    require(isinstance(result, dict), "invalid observations")
+    for key, chars in (("slots", "0123456789Wabcdefghijklmnopqrstuvwxy"), ("captions", "012rs")):
+        outcomes = result.get(key)
+        require(isinstance(outcomes, dict) and set(outcomes) == set(chars), f"{label} px incomplete {key}")
+        for ch, passed in outcomes.items():
+            require(passed is True, f"{label} px {key} mismatch at {ch}")
+    require(result.get("space") is True and result.get("grips") is True, "space or grip failure")
+
+
 def check_symbols(report):
     require(isinstance(report, dict) and set(report) == {"13", "16"}, "missing sizes")
     for label, result in report.items():
-        require(isinstance(result, dict) and result.get("failed") == [], f"{label} px symbol mismatch")
+        check_observations(result, label)
         size = int(label)
         raw = result["layers"]
         require(isinstance(raw, dict) and set(raw) == set("bcdefgijklmnopxy"), "missing layers")
@@ -166,7 +176,7 @@ def check_symbols(report):
 
 
 def molybdenum(control):
-    require(control in (None, "shift", "hang", "competitor"), "invalid symbol control")
+    require(control in (None, "shift", "hang", "competitor", "missing"), "invalid symbol control")
     python = shutil.which("python.exe")
     translate = shutil.which("wslpath")
     require(python and translate, "WSL and Windows Python required")
@@ -185,12 +195,12 @@ def molybdenum(control):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["bismuth", "molybdenum"])
-    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang", "stall", "sharing", "shift", "competitor"])
+    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang", "stall", "sharing", "shift", "competitor", "missing"])
     args = parser.parse_args(argv)
     try:
         if args.action == "molybdenum":
             return molybdenum(args.control)
-        require(args.control not in ("shift", "competitor"), "invalid bitmap control")
+        require(args.control not in ("shift", "competitor", "missing"), "invalid bitmap control")
         font, strikes = inputs(ROOT)
         report = windows(font, args.control)
         require(report["restored"] is True, "Windows state not restored")

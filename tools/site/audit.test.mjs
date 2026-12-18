@@ -99,6 +99,7 @@ test('browser regressions are reported against their actual controls', async t =
       ['argon-narrow',"more.addEventListener('click'", "more.addEventListener('unused'",'pagination','#more'],
       ['calcium',"e.addEventListener('input',show)", "e.addEventListener('unused',show)",'sample','#on'],
       ['molybdenum','.s{font-family:"Molybdenum"', '.s{font-family:"Arial"','symbol-font','#t .tile .s'],
+      ['molybdenum','.ly{position:absolute;', '.ctrlx .mk{font-family:Arial}.ly{position:absolute;','symbol-font','.ctrlx'],
       ['indium','e.style.fontWeight=w','e.style.fontWeight=402','weight','#ed'],
       ['indium','</style>', '#btxt[style*="401"]{height:3px;overflow:hidden}</style>', 'clipping','#btxt'],
       ['boron',"addEventListener('focusin',preview)", "addEventListener('unused',preview)",'preview','#zoom'],

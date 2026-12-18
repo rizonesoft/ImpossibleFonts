@@ -445,7 +445,7 @@ def read_reference(root, path):
     return data
 
 
-def controls(name, data, size):
+def controls(name, data, size, slots, control):
     # DFC_CAPTION and DFC_SCROLL. Draw the same buttons via explicit text too.
     width = size * 5
     with surface(width, size) as (dc, pixels), selected(dc, name, data, size):
@@ -460,8 +460,18 @@ def controls(name, data, size):
         frame = grab()
         c.memset(pixels, 255, c.sizeof(pixels))
         for i, ch in enumerate("012rs"):
+            if control == "missing" and ch == "r":
+                continue
             check(g.TextOutW(dc, i * size, 0, chr(0xf000 + ord(ch)), 1), "caption text")
         text = grab()
+        captions = {}
+        for i, ch in enumerate("012rs"):
+            indices = [y * width + i * size + x for y in range(size) for x in range(size)]
+            button = tuple(frame[j] for j in indices)
+            check(len(set(button)) > 1, f"empty frame {ch}")
+            mask = {(j % size, j // size) for j, source in enumerate(indices) if text[source] != 0xffffff}
+            check(mask and mask == slots[ch][1], f"caption rectangle {ch}")
+            captions[ch] = (button, mask)
         grips = []
         for style in (8, 16):
             c.memset(pixels, 255, c.sizeof(pixels))
@@ -470,7 +480,7 @@ def controls(name, data, size):
             grips.append(grab())
         check(all(len(set(image)) > 1 for image in (frame, text, *grips)), "empty control")
         check(grips[0] != grips[1], "RTL grip indistinguishable")
-        return frame, text, grips
+        return captions, grips
 
 
 def molybdenum(packet):
@@ -495,19 +505,25 @@ def molybdenum(packet):
             for slots in (base, ours):
                 for left, right in zip("xy", "op"):
                     check(slots[left][1] == {(size - 1 - x, y) for x, y in slots[right][1]}, "RTL reflection")
-            failed = []
+            slots = {}
             for ch in base:
                 original = box(base[ch])
                 current = box(ours[ch])
                 if packet["control"] == "shift" and ch == "1":
                     current[1] = original[1] + 2
-                if any(abs(a - b) > 1 for a, b in zip(original, current, strict=True)):
-                    failed.append(ch)
-            a, b, grips = controls("Marlett", ref, size)
-            x, y, rtl = controls("Molybdenum", font, size)
-            check(a == x and b != y and grips == rtl, "unexpected Windows control behavior")
+                matches = all(abs(a - b) <= 1 for a, b in zip(original, current, strict=True))
+                if ch != " ":
+                    slots[ch] = matches
+                else:
+                    check(matches, "space advance")
+            frames, grips = controls("Marlett", ref, size, base, None)
+            candidate, directions = controls("Molybdenum", font, size, ours, packet["control"])
+            captions = {ch: frame == candidate[ch][0] for ch, (frame, _) in frames.items()}
+            check(any(mask != candidate[ch][1] for ch, (_, mask) in frames.items()), "identical explicit captions")
             # Only open layers leave this process. No reference pixels or raw metrics.
-            result[str(size)] = dict(failed=failed, layers={ch: sorted(ours[ch][1]) for ch in "bcdefgijklmnopxy"})
+            result[str(size)] = dict(slots=slots, space=ours[" "][0] == size and not ours[" "][1],
+                                     grips=grips == directions, captions=captions,
+                                     layers={ch: sorted(ours[ch][1]) for ch in "bcdefgijklmnopxy"})
         check(reference() == ref, "Marlett changed")
         return result
     finally:

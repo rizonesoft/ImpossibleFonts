@@ -86,3 +86,20 @@ class Molybdenum(unittest.TestCase):
                 self.assertNotEqual(face.get_char_index(code), 0)
                 face.load_char(code, ft.FT_LOAD_RENDER)
                 self.assertTrue(any(face.glyph.bitmap.buffer), (size, ch))
+
+    def test_missing_observation(self):
+        from copy import deepcopy
+        observation = dict(slots=dict.fromkeys("0123456789Wabcdefghijklmnopqrstuvwxy", True),
+                           space=True, grips=True, captions=dict.fromkeys("012rs", True))
+        wf.check_observations(observation, "13")
+        for key in observation:
+            broken = deepcopy(observation)
+            if isinstance(broken[key], dict):
+                del broken[key]["1"]
+            else:
+                del broken[key]
+            with self.assertRaises(ValueError):
+                wf.check_observations(broken, "13")
+        observation["captions"]["r"] = False
+        with self.assertRaises(ValueError):
+            wf.check_observations(observation, "16")

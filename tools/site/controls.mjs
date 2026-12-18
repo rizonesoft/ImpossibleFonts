@@ -296,21 +296,40 @@ export async function exercise(page, slug, scan, evaluate, report) {
       }
     } else if (['molybdenum','sulfur-symbol'].includes(slug)) {
       if (slug === 'molybdenum') {
-        testing('symbol-font','#t .tile .s');
         const session = await page.context().newCDPSession(page);
         try {
           await session.send('DOM.enable');
           await session.send('CSS.enable');
           const {root} = await session.send('DOM.getDocument');
-          const {nodeIds} = await session.send('DOM.querySelectorAll', {
-            nodeId:root.nodeId, selector:'#t .tile .s, .cap .s, .menu .s'
-          });
-          assert.equal(nodeIds.length,41);
-          for (const nodeId of nodeIds) {
-            const {fonts} = await session.send('CSS.getPlatformFontsForNode',{nodeId});
-            assert.equal(fonts.length,1);
-            assert(fonts[0].isCustomFont && fonts[0].familyName === 'Molybdenum');
+          async function symbols(selector, expected) {
+            testing('symbol-font',selector);
+            const {nodeIds} = await session.send('DOM.querySelectorAll',{nodeId:root.nodeId,selector});
+            assert.equal(nodeIds.length,expected);
+            for (const nodeId of nodeIds) {
+              const {fonts} = await session.send('CSS.getPlatformFontsForNode',{nodeId});
+              assert.equal(fonts.length,1);
+              assert(fonts[0].isCustomFont && fonts[0].familyName === 'Molybdenum');
+            }
           }
+          async function marks(checked, radio) {
+            testing('toggle','#win .ctrlx');
+            const states = await evaluate(() => [...document.querySelectorAll('#win .ctrlx')].map(el =>
+              [el.getAttribute('aria-checked'),[...el.querySelectorAll('.mk')].map(m => m.textContent)]));
+            assert.deepEqual(states,[checked,false,radio === 0,radio === 1].map((on,i) =>
+              [String(on),on ? [i < 2 ? '\uf062' : '\uf069'] : []]));
+            await symbols('#win .ctrlx .s, #win .grip .s',checked ? 24 : 23);
+          }
+          await symbols('#t .tile .s, .cap .s, .menu .s',41);
+          await marks(true,0);
+          await change('.cb','Space');
+          await marks(false,0);
+          await page.locator('.cb').first().click({timeout:3000});
+          await marks(true,0);
+          await change('.opt:last-child .rb','Space');
+          await marks(true,1);
+          await page.locator('.rb').first().click({timeout:3000});
+          await marks(true,0);
+          await size('.cb');
         } finally {
           await session.detach();
         }
@@ -319,10 +338,6 @@ export async function exercise(page, slug, scan, evaluate, report) {
           const box = icon.getBoundingClientRect(), row = icon.parentElement.getBoundingClientRect();
           return box.top >= row.top && box.bottom <= row.bottom && box.left >= row.left && box.right <= row.right;
         })));
-        const before = (await read('.cb')).checked;
-        await change('.cb','Space');
-        testing('toggle','.cb');
-        assert.notEqual((await read('.cb')).checked,before);
       } else await size('#o');
       const before = await count('#t .tile');
       await type('#f','zzzznoresult');
