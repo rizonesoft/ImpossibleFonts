@@ -134,6 +134,14 @@ class Pack(unittest.TestCase):
                         slots[entry["faces"][0]["family"]] = table.cmap
             self.assertEqual(next(name for name in order if 0xf030 in slots.get(name, {})), expected)
 
+    @staticmethod
+    def save_input(path, data):
+        # Direct writable opens are excluded by read leases. Exercise an
+        # editor that saves a new inode over the leased path instead.
+        edited = path.with_suffix(".edited")
+        edited.write_text(data)
+        edited.replace(path)
+
     def test_changed_pack_inputs(self):
         self.run_pack("build")
         system = self.root / "system"
@@ -143,7 +151,7 @@ class Pack(unittest.TestCase):
 
         def inject(path, data):
             if path.name == pack.REGISTRY:
-                write(self.registry, b"intervening edit")
+                self.save_input(self.registry, "intervening edit")
             return write(path, data)
 
         with mock.patch.object(Path, "write_bytes", inject):
@@ -160,7 +168,7 @@ class Pack(unittest.TestCase):
 
         def inject(path, data):
             if path.name == pack.REGISTRY:
-                write(catalogue, catalogue.read_bytes() + b"\n")
+                self.save_input(catalogue, catalogue.read_text() + "\n")
             return write(path, data)
 
         with mock.patch.object(Path, "write_bytes", inject):
@@ -234,7 +242,7 @@ class Pack(unittest.TestCase):
 
         def changed(root):
             mapping = read(root)
-            self.registry.write_text('"Symbol"="Selenium UI"\n')
+            self.save_input(self.registry, '"Symbol"="Selenium UI"\n')
             return mapping
 
         with mock.patch.object(pack, "substitutes", changed):
@@ -271,7 +279,7 @@ class Pack(unittest.TestCase):
         def late(src, dst):
             rename(src, dst)
             if src.name == "new":
-                self.registry.write_text('"Symbol"="Selenium UI"\n')
+                self.save_input(self.registry, '"Symbol"="Selenium UI"\n')
 
         with mock.patch.object(os, "replace", late):
             self.refused("changed")
@@ -299,6 +307,42 @@ class Pack(unittest.TestCase):
             self.refused("changed")
         self.assertEqual(previous, pack.listing(system))
         self.assertEqual(self.registry.read_text(), '"Symbol"="Selenium UI"\n')
+        self.run_pack("build")
+        self.run_pack("check")
+
+    def test_mapped_pack_inputs(self):
+        import mmap
+        self.run_pack("build")
+        system = self.root / "system"
+        previous = pack.listing(system)
+        self.registry.write_text(self.registry.read_text() + "\n")
+        for path in (self.registry, self.root / "pack/families.json",
+                     self.root / "families/selenium-ui/fonts/ttf/SeleniumUI-Italic.ttf"):
+            with self.subTest(path=path):
+                with path.open("r+b") as stream:
+                    mapping = mmap.mmap(stream.fileno(), 0)
+                with mapping:
+                    self.refused("writer")
+                    self.assertEqual(previous, pack.listing(system))
+        self.run_pack("build")
+        self.run_pack("check")
+
+    def test_writable_open_during_exchange(self):
+        self.run_pack("build")
+        system = self.root / "system"
+        previous = pack.listing(system)
+        self.registry.write_text(self.registry.read_text() + "\n")
+        rename = os.replace
+
+        def compete(src, dst):
+            rename(src, dst)
+            if src.name == "new":
+                with self.assertRaises(BlockingIOError):
+                    os.close(os.open(self.registry, os.O_RDWR | os.O_NONBLOCK))
+
+        with mock.patch.object(os, "replace", compete):
+            self.refused("writer")
+        self.assertEqual(previous, pack.listing(system))
         self.run_pack("build")
         self.run_pack("check")
 

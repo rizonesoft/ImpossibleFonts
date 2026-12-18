@@ -10,7 +10,7 @@ fonts only, because the variable ones share family names with them and only one 
 Needs fontTools, unicodedata2 and uharfbuzz (tools/requirements.txt).
 """
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, ExitStack, nullcontext
 import ctypes
 from collections import Counter
 from functools import cache
@@ -21,6 +21,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import stat
 import struct
 import tempfile
@@ -453,12 +454,33 @@ def publication_watch(root, snapshot):
         for path in paths:
             if libc.inotify_add_watch(fd, os.fsencode(path), changes | 0x02000000) < 0:  # IN_DONT_FOLLOW
                 raise OSError(ctypes.get_errno(), "cannot monitor pack input", str(path))
-        yield fd
+        # A writable shared mapping may dirty pages without any notification.
+        # Hold read leases before parsing and until the publication is committed.
+        with ExitStack() as stack:
+            leases = []
+            for path, identity in snapshot.items():
+                handle = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+                stack.callback(os.close, handle)
+                info = os.fstat(handle)
+                if not stat.S_ISREG(info.st_mode) or (info.st_dev, info.st_ino) != identity[:2]:
+                    raise PackError(f"changed pack input {path.name}")
+                # SIGURG is ignored by default. Check break requests synchronously
+                # with F_GETLEASE without changing the process signal handlers.
+                fcntl.fcntl(handle, fcntl.F_SETSIG, signal.SIGURG)
+                try:
+                    fcntl.fcntl(handle, fcntl.F_SETLEASE, fcntl.F_RDLCK)
+                except BlockingIOError as exc:
+                    raise PackError(f"active writer for pack input {path.name}") from exc
+                leases.append(handle)
+            yield fd, leases
     finally:
         os.close(fd)
 
 
-def require_quiet(fd):
+def require_quiet(watch):
+    fd, leases = watch
+    if any(fcntl.fcntl(handle, fcntl.F_GETLEASE) != fcntl.F_RDLCK for handle in leases):
+        raise PackError("competing writer for pack input")
     # The empty nonblocking read commits the snapshot. Any notification,
     # including loss of a watch or queue overflow, invalidates the exchange.
     try:
@@ -538,6 +560,12 @@ def main(arguments=None, root=ROOT):
 
 def process(root, command):
     snapshot = inputs(root)
+    guard = publication_watch(root, snapshot) if command == "build" else nullcontext()
+    with guard as watch:
+        return process_snapshot(root, command, snapshot, watch)
+
+
+def process_snapshot(root, command, snapshot, watch):
     manifest, holds = plan(root)
     known = {font["file"]: font["sha256"] for font in manifest["fonts"]}
     new = {name: known.get(name) or digest(source) for name, source in holds.items()}
@@ -549,8 +577,9 @@ def process(root, command):
     if command == "check" and changed:
         raise PackError(f"system/ is not what its sources build ({len(changed)} files, first {changed[0]}): run python3 tools/pack.py build")
     if changed:
-        with publication_watch(root, snapshot) as watch:
-            replace(root, holds, prior, new, snapshot, watch)
+        replace(root, holds, prior, new, snapshot, watch)
+    elif watch is not None:
+        require_quiet(watch)
     size = sum(font["bytes"] for font in manifest["fonts"])
     print(f"{len(manifest['families'])} families, {len(manifest['fonts'])} files, {sum(len(font['faces']) for font in manifest['fonts'])} faces, "
           f"{size / 1e6:.1f} MB, {len(manifest['substitutes'])} substitutes" + (f"; {len(changed)} files written" if changed else "; current"))
