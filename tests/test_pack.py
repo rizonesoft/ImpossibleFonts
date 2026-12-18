@@ -366,6 +366,37 @@ class Pack(unittest.TestCase):
         self.run_pack("build")
         self.run_pack("check")
 
+    def test_old_pack_writer(self):
+        self.run_pack("build")
+        system = self.root / "system"
+        self.registry.write_text(self.registry.read_text() + "\n")
+        previous = pack.listing(system)
+        path = system / pack.REGISTRY
+        with path.open("r+b") as writer:
+            self.refused("writer")
+            self.assertEqual(previous, pack.listing(system))
+            writer.write(b"edited")
+        self.assertTrue(path.read_bytes().startswith(b"edited"))
+        self.run_pack("build")
+        self.run_pack("check")
+
+    def test_unchanged_build_race(self):
+        self.run_pack("build")
+        system = self.root / "system"
+        scan = pack.inventory
+
+        def save(folder):
+            result = scan(folder)
+            if folder == system:
+                self.save_input(system / pack.REGISTRY, "edited after read")
+            return result
+
+        with mock.patch.object(pack, "inventory", save):
+            self.refused("changed")
+        self.assertEqual((system / pack.REGISTRY).read_text(), "edited after read")
+        self.run_pack("build")
+        self.run_pack("check")
+
     def test_pack_restart(self):
         self.run_pack("build")
         system = self.root / "system"

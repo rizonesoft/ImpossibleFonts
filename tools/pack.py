@@ -447,13 +447,16 @@ def publication_watch(root, snapshot):
         yield watch
 
 
-def protect(root, snapshot, watch):
+def protect(root, snapshot, watch, tree=None):
     """Use the same notification queue and read leases for both sides of the exchange."""
     fd, leases, stack = watch
     libc = ctypes.CDLL(None, use_errno=True)
     # Include the ancestor directories for rename-based saves and the files
     # themselves for direct writes. Exclude the checkout root we publish into.
     paths = set(snapshot)
+    if tree is not None:
+        paths.add(tree)
+    tree_watch = None
     for path in snapshot:
         parent = path.parent
         while parent != root:
@@ -462,7 +465,10 @@ def protect(root, snapshot, watch):
     # MODIFY, ATTRIB, CLOSE_WRITE, MOVE, CREATE, DELETE, DELETE_SELF, MOVE_SELF.
     changes = 0x002 | 0x004 | 0x008 | 0x0C0 | 0x100 | 0x200 | 0x400 | 0x800
     for path in paths:
-        if libc.inotify_add_watch(fd, os.fsencode(path), changes | 0x02000000) < 0:  # IN_DONT_FOLLOW
+        descriptor = libc.inotify_add_watch(fd, os.fsencode(path), changes | 0x02000000)  # IN_DONT_FOLLOW
+        if path == tree:
+            tree_watch = descriptor
+        if descriptor < 0:
             raise OSError(ctypes.get_errno(), "cannot monitor pack input", str(path))
     # Shared mappings can dirty pages without notifications. Acquire leases
     # before inspecting the protected bytes and keep them until acceptance.
@@ -480,22 +486,42 @@ def protect(root, snapshot, watch):
         except BlockingIOError as exc:
             raise PackError(f"active writer for pack input {path.name}") from exc
         leases.append(handle)
+    return tree_watch
 
 
-def require_quiet(watch):
+def protect_tree(root, folder, watch):
+    """Acquire leases before the first hash, retaining them even across retirement."""
+    if folder.is_symlink():
+        raise PackError("unexpected pack directory link")
+    if not folder.exists():
+        return None
+    directory_id(folder)
+    snapshot = {}
+    for path in folder.rglob("*"):
+        if path.is_symlink() or path.is_dir():
+            continue
+        info = plain(path).stat()
+        snapshot[path] = info.st_dev, info.st_ino
+    return protect(root, snapshot, watch, folder)
+
+
+def require_quiet(watch, retired_watch=None):
     fd, leases, _ = watch
     if any(fcntl.fcntl(handle, fcntl.F_GETLEASE) != fcntl.F_RDLCK for handle in leases):
         raise PackError("competing writer for pack input")
-    # The empty nonblocking read commits the snapshot. Any notification,
-    # including loss of a watch or queue overflow, invalidates the exchange.
-    try:
-        os.read(fd, 4096)
-    except BlockingIOError:
-        return
-    raise PackError("pack files changed during publication")
+    # The only expected event is MOVE_SELF on the directory we retired.
+    # Refuse every other change, including queue overflow and lost watches.
+    while True:
+        try:
+            events = os.read(fd, 4096)
+        except BlockingIOError:
+            return
+        if retired_watch is None or events != struct.pack("iIII", retired_watch, 0x800, 0, 0):
+            raise PackError("pack files changed during publication")
+        retired_watch = None
 
 
-def replace(root, holds, old, new, snapshot, watch):
+def replace(root, holds, old, new, snapshot, watch, prior_watch):
     """Verify the entire staged tree and keep the prior tree through readback."""
     work, system = root / "build/pack", root / "system"
     fresh, retired = work / "new", work / "old"
@@ -526,17 +552,12 @@ def replace(root, holds, old, new, snapshot, watch):
     try:
         # Start protecting the installed files before reading their bytes.
         # A rename anywhere under system/ then invalidates the same final read.
-        installed = {}
-        for name in new:
-            path = plain(system / name)
-            info = path.stat()
-            installed[path] = info.st_dev, info.st_ino
-        protect(root, installed, watch)
+        protect_tree(root, system, watch)
         if inventory(system) != new:
             raise PackError("intervening edit after pack exchange")
         if inputs(root) != snapshot:
             raise PackError("pack inputs changed during exchange")
-        require_quiet(watch)
+        require_quiet(watch, prior_watch)
     except BaseException:
         recover(root)
         raise
@@ -584,13 +605,14 @@ def process_snapshot(root, command, snapshot, watch):
     new = {name: known.get(name) or digest(source) for name, source in holds.items()}
     if inputs(root) != snapshot:
         raise PackError("pack inputs changed during planning")
+    prior_watch = protect_tree(root, root / "system", watch) if watch is not None else None
     prior = inventory(root / "system")
     old = prior or {}
     changed = sorted(name for name in new.keys() | old.keys() if old.get(name) != new.get(name))
     if command == "check" and changed:
         raise PackError(f"system/ is not what its sources build ({len(changed)} files, first {changed[0]}): run python3 tools/pack.py build")
     if changed:
-        replace(root, holds, prior, new, snapshot, watch)
+        replace(root, holds, prior, new, snapshot, watch, prior_watch)
     elif watch is not None:
         require_quiet(watch)
     size = sum(font["bytes"] for font in manifest["fonts"])
