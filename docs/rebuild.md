@@ -20,7 +20,7 @@ command -p python3 -I tools/rebuild.py --compare-only argon
 
 ## Changes from v2.004 to v2.005
 
-This comparison describes the sans rebuild at v2.005. Later Selenium UI releases add monotonic Greek in 1.102 and Cyrillic and explicit tabular figures in 1.103. The latter uses two more pinned variable inputs from Source Sans 3. Allow about four minutes for its cached rebuild.
+This comparison describes the sans rebuild at v2.005. Later Selenium UI releases add monotonic Greek in 1.102 and Cyrillic and explicit tabular figures in 1.103. The latter uses two more pinned variable inputs from Source Sans 3. Version 1.104 uses that same italic input for drawn Latin forms. Allow about four minutes for its cached rebuild.
 
 The reference inventory is every file in families/SLUG/fonts at v2.004. Every path remains present. The columns count static TTFs, variable TTFs and WOFF2s. Seconds are approximate standalone wall times on the build host with cached inputs, including predecessor time.
 

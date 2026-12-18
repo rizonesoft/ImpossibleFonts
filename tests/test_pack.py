@@ -134,6 +134,70 @@ class Pack(unittest.TestCase):
                         slots[entry["faces"][0]["family"]] = table.cmap
             self.assertEqual(next(name for name in order if 0xf030 in slots.get(name, {})), expected)
 
+    def test_changed_pack_inputs(self):
+        self.run_pack("build")
+        system = self.root / "system"
+        original = pack.listing(system)
+        self.registry.write_text(self.registry.read_text() + "\n")
+        write = Path.write_bytes
+
+        def inject(path, data):
+            if path.name == pack.REGISTRY:
+                write(self.registry, b"intervening edit")
+            return write(path, data)
+
+        with mock.patch.object(Path, "write_bytes", inject):
+            self.refused("changed")
+        self.assertEqual(original, pack.listing(system))
+        self.assertEqual(self.registry.read_bytes(), b"intervening edit")
+
+    def test_changed_catalogue_before_install(self):
+        self.run_pack("build")
+        previous = pack.listing(self.root / "system")
+        self.registry.write_text(self.registry.read_text() + "\n")
+        catalogue = self.root / "pack/families.json"
+        write = Path.write_bytes
+
+        def inject(path, data):
+            if path.name == pack.REGISTRY:
+                write(catalogue, catalogue.read_bytes() + b"\n")
+            return write(path, data)
+
+        with mock.patch.object(Path, "write_bytes", inject):
+            self.refused("changed")
+        self.assertEqual(previous, pack.listing(self.root / "system"))
+        self.run_pack("build")
+        self.run_pack("check")
+
+    def test_pack_restart(self):
+        self.run_pack("build")
+        system = self.root / "system"
+        original = pack.listing(system)
+        self.registry.write_text(self.registry.read_text() + "\n")
+        replace = os.replace
+        retired = self.root / "build/pack/old"
+
+        def interrupt(src, dst):
+            if dst == system:
+                if src == retired:
+                    raise KeyboardInterrupt
+                raise PermissionError("sharing denial")
+            replace(src, dst)
+
+        with mock.patch.object(os, "replace", interrupt), self.assertRaises(KeyboardInterrupt):
+            self.run_pack("build")
+        self.assertEqual(original, pack.listing(retired))
+        system.mkdir()
+        (system / "edited").write_bytes(b"another writer")
+        self.refused("intervening")
+        self.assertEqual(original, pack.listing(retired))
+        self.assertEqual((system / "edited").read_bytes(), b"another writer")
+        (system / "edited").unlink()
+        system.rmdir()
+        self.run_pack("build")
+        self.run_pack("check")
+        self.assertFalse(retired.exists())
+
     def test_queued_build_plans_after_lock(self):
         self.run_pack("build")
         reached = threading.Event()

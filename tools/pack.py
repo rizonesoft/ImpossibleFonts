@@ -357,26 +357,71 @@ def listing(folder):
             for path in folder.rglob("*") if path.is_symlink() or not path.is_dir()}
 
 
-def replace(root, holds):
-    """Put the new folder in place. The old one stays in build/ until the new one stands, and comes back if it cannot."""
+def inventory(folder):
+    if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
+        raise PackError(f"unexpected pack path {folder.name}")
+    return listing(folder) if folder.exists() else None
+
+
+def recover(root):
+    """Resolve an interrupted directory exchange under the publication lock."""
+    work, system = root / "build/pack", root / "system"
+    retired, journal = work / "old", work / "exchange.json"
+    if work.is_symlink():
+        raise PackError("unexpected pack work link")
+    if not work.exists():
+        return
+    if journal.exists():
+        old, new = json.loads(plain(journal).read_bytes())
+        current, backup = inventory(system), inventory(retired)
+        if backup is not None and backup != old:
+            raise PackError("intervening edit to retired pack")
+        if current is None and backup is not None:
+            os.replace(retired, system)
+            current = inventory(system)
+        if current not in (old, new):
+            raise PackError("intervening edit during pack exchange")
+    elif inventory(retired) is not None:
+        raise PackError("retired pack without recovery record")
+    shutil.rmtree(work)
+
+
+def policy_hashes(root):
+    return tuple(digest(plain(root / "pack" / name)) for name in ("families.json", "fallback.json"))
+
+
+def replace(root, holds, old, new, policies):
+    """Verify the entire staged tree and keep the prior tree through readback."""
     work, system = root / "build/pack", root / "system"
     fresh, retired = work / "new", work / "old"
-    if retired.exists() and not system.exists():
-        os.replace(retired, system)  # an earlier run was stopped between the two renames
-    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir()
     for name, source in holds.items():
         target = fresh / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(source if isinstance(source, bytes) else source.read_bytes())
-    if system.exists():
+        target.write_bytes(source if isinstance(source, bytes) else plain(source).read_bytes())
+    if (inventory(fresh) != new or policy_hashes(root) != policies
+            or any(digest(plain(source)) != new[name] for name, source in holds.items() if not isinstance(source, bytes))):
+        raise PackError("pack inputs changed while staging")
+    with (work / "pending").open("x") as stream:
+        json.dump([old, new], stream)
+        stream.flush()
+        os.fsync(stream.fileno())
+    if inventory(system) != old:
+        raise PackError("intervening edit to installed pack")
+    os.replace(work / "pending", work / "exchange.json")
+    if old is not None:
         os.replace(system, retired)
     try:
+        if inventory(retired) != old or inventory(system) is not None:
+            raise PackError("intervening edit during pack exchange")
         os.replace(fresh, system)
     except OSError:
-        if retired.exists():
+        if old is not None and inventory(system) is None and inventory(retired) == old:
             os.replace(retired, system)
         raise
-    shutil.rmtree(work, ignore_errors=True)
+    if inventory(system) != new:
+        raise PackError("intervening edit after pack exchange")
+    recover(root)
 
 
 def main(arguments=None, root=ROOT):
@@ -392,20 +437,24 @@ def main(arguments=None, root=ROOT):
         (root / "build").mkdir(exist_ok=True)
         with open(root / "build/pack.lock", "a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
+            recover(root)
             return process(root, command)
     finally:
         os.close(fd)
 
 
 def process(root, command):
+    policies = policy_hashes(root)
     manifest, holds = plan(root)
     known = {font["file"]: font["sha256"] for font in manifest["fonts"]}
-    new, old = {name: known.get(name) or digest(source) for name, source in holds.items()}, listing(root / "system")
+    new = {name: known.get(name) or digest(source) for name, source in holds.items()}
+    prior = inventory(root / "system")
+    old = prior or {}
     changed = sorted(name for name in new.keys() | old.keys() if old.get(name) != new.get(name))
     if command == "check" and changed:
         raise PackError(f"system/ is not what its sources build ({len(changed)} files, first {changed[0]}): run python3 tools/pack.py build")
     if changed:
-        replace(root, holds)
+        replace(root, holds, prior, new, policies)
     size = sum(font["bytes"] for font in manifest["fonts"])
     print(f"{len(manifest['families'])} families, {len(manifest['fonts'])} files, {sum(len(font['faces']) for font in manifest['fonts'])} faces, "
           f"{size / 1e6:.1f} MB, {len(manifest['substitutes'])} substitutes" + (f"; {len(changed)} files written" if changed else "; current"))

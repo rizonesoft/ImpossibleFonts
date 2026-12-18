@@ -260,7 +260,7 @@
       "replaces": "Segoe UI",
       "base": "Selawik, Noto Sans and Source Sans 3",
       "widths": "564 to 568 shared characters match in width per style across 10 directly compared styles. All line fields match.",
-      "version": "1.103",
+      "version": "1.104",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"

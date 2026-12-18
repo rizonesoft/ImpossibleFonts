@@ -8,6 +8,7 @@ import numpy as np
 import ufoLib2
 from ufoLib2.objects import Component
 import pyclipper
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.basePen import BasePen
 from fontTools.pens.reverseContourPen import ReverseContourPen
 from fontTools.ttLib import TTFont
@@ -16,7 +17,7 @@ from fontTools.misc.transform import Transform
 FAMILY = "Selenium UI"
 VF_FAMILY = "Selenium UI Variable"
 PS = "SeleniumUI"
-VERSION = (1, 103)        # 1.100: widths matched to Segoe UI
+VERSION = (1, 104)        # 1.100: widths matched to Segoe UI
 SLANT = 10.0            # degrees, obliques
 MASTERS = [("Light", 300), ("Regular", 400), ("Bold", 700)]
 COPYRIGHT = ("Copyright 2015 Microsoft Corporation (www.microsoft.com), with Reserved Font Name Selawik. "
@@ -26,7 +27,7 @@ COPYRIGHT = ("Copyright 2015 Microsoft Corporation (www.microsoft.com), with Res
 LICENSE = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
            "This license is available with a FAQ at: https://openfontlicense.org")
 DESCRIPTION = ("Selenium UI is an interface family for Impossible OS with Latin, monotonic Greek and Cyrillic, "
-               "collision-checked kerning, italics with a cursive a, a variable weight axis, extra figures and UI symbols.")
+               "collision-checked kerning, drawn Latin and Cyrillic italics, a variable weight axis, extra figures and UI symbols.")
 
 src, out = sys.argv[1], sys.argv[2]
 ITALIC = "--italic" in sys.argv
@@ -175,6 +176,68 @@ def digit_source(m):
 
 S = 0.592   # same scale as Selawik's own superiors (onesuperior height / one height)
 
+class DonorPen(BasePen):
+    """Decompose the donor and convert quadratic segments exactly to UFO cubics."""
+    def __init__(self, source, target, scale):
+        super().__init__(source)
+        self.pen = ReverseContourPen(target.getPen())
+        self.scale = scale
+
+    def point(self, pt):
+        return tuple(round(x * self.scale) for x in pt)
+
+    def _moveTo(self, pt):
+        self.pen.moveTo(self.point(pt))
+
+    def _lineTo(self, pt):
+        self.pen.lineTo(self.point(pt))
+
+    def _curveToOne(self, a, b, c):
+        self.pen.curveTo(self.point(a), self.point(b), self.point(c))
+
+    def _closePath(self):
+        self.pen.closePath()
+
+
+class LatinPen(DonorPen):
+    """Undo the common master shear here so it is applied only once."""
+    def __init__(self, source, target, scale, center):
+        super().__init__(source, target, scale)
+        self.center = center
+
+    def point(self, pt):
+        x, y = super().point(pt)
+        return round(x - (y - self.center) * TAN), y
+
+
+def draw_italic(font, source, mapping):
+    sample = BoundsPen(source)
+    source[mapping[ord("x")]].draw(sample)
+    scale = bounds(font, "x").yMax / sample.bounds[3]
+    targets = {g.unicode: g for g in font if g.unicode is not None}
+    for char in "efkvwxyzæœę":
+        target = targets[ord(char)]
+        original = source[mapping[ord(char)]]
+        prior = bounds(font, target.name)
+        target.clearComponents()
+        target.clearContours()
+        original.draw(LatinPen(source, target, scale, font.info.xHeight / 2))
+        # Centre the de-slanted shape in the original ink box. Leave component
+        # attachment points in Selawik coordinates for the spacing pass.
+        ink = bounds(font, target.name)
+        dx = round((prior.xMin + prior.xMax - ink.xMin - ink.xMax) / 2)
+        for contour in target.contours:
+            contour.move((dx, 0))
+
+
+if ITALIC:
+    with TTFont(sys.argv[4]) as donor:
+        # Closest f stem at 30% of x-height, sampled in five-unit weight
+        # steps. The two families have different thickness at equal wght.
+        for master, weight in (("Light", 315), ("Regular", 435), ("Bold", 900)):
+            draw_italic(F[master], donor.getGlyphSet(location={"wght": weight}), donor.getBestCmap())
+
+
 # ---------------- 1.000: .notdef box (was empty) and cursive a for the italics
 for m, wv in MASTERS:
     f = F[m]
@@ -213,23 +276,6 @@ for m, wv in MASTERS:
         a.appendAnchor({"name": "top", "x": top.x, "y": xh})
         a.appendAnchor({"name": "bottom", "x": top.x, "y": 0})
         a.appendAnchor({"name": "ogonek", "x": stem_r - 40, "y": 10})
-        # italic ae: cursive bowl and stem (no exit stroke) with the e joined onto the stem
-        ae = f["ae"]; e = f["e"]
-        eb = e.getBounds(f)
-        stem = d.contours[2]
-        stem_l = min(q.x for q in stem.points)
-        X = round(stem_l - eb.xMin + 6)
-        ae.clearContours(); ae.clearComponents()
-        pp = ae.getPointPen()
-        for ci in (0, 2):
-            pp.beginPath()
-            for q in d.contours[ci].points:
-                y = xh if q.y > xh + 60 else q.y
-                if ci == 2 and q.y < xh * 0.5: y = round(xh * 0.40)     # stem ends inside the e's bowl
-                pp.addPoint((q.x, y), segmentType=q.type, smooth=q.smooth)
-            pp.endPath()
-        ae.components.append(Component("e", transformation=Transform(1, 0, 0, 1, X, 0)))
-        ae.width = X + e.width
         # accented a: new advance width, marks re-placed on the new anchors
         aanch = {an.name: (an.x, an.y) for an in a.anchors}
         ag = f["aogonek"]; ag.clearContours(); ag.clearComponents()
@@ -521,7 +567,6 @@ for m, wv in MASTERS:
 COMMA_FLOOR = 8 - min(record["win"][1] for record in METRICS.values())
 COMMA_CASE_GAP = -100   # the capital form sits under a flat base, so it may come a little closer
 COMMA_SRC = {"Light": ("Light", "Regular", 0.45), "Regular": ("Regular", "Bold", 0.35), "Bold": ("Regular", "Bold", 1.35)}
-from fontTools.pens.boundsPen import BoundsPen
 def _fit_below(cts, top):
     """cts: list of contours of (x, y, type, smooth). Scale about (centre x, top) so the curve's bottom is COMMA_FLOOR."""
     bp = BoundsPen(None)
@@ -605,29 +650,6 @@ for name in F["Regular"].keys():
 print("contour order fixed:", fixed_order)
 
 
-class GreekPen(BasePen):
-    """Decompose the donor and convert quadratic segments exactly to UFO cubics."""
-    def __init__(self, source, target, scale):
-        super().__init__(source)
-        self.pen = ReverseContourPen(target.getPen())
-        self.scale = scale
-
-    def point(self, pt):
-        return tuple(round(x * self.scale) for x in pt)
-
-    def _moveTo(self, pt):
-        self.pen.moveTo(self.point(pt))
-
-    def _lineTo(self, pt):
-        self.pen.lineTo(self.point(pt))
-
-    def _curveToOne(self, a, b, c):
-        self.pen.curveTo(self.point(a), self.point(b), self.point(c))
-
-    def _closePath(self):
-        self.pen.closePath()
-
-
 # Match case heights before interpolation, oblique construction and measured spacing.
 alphabet = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρςστυφχψω"
 greek = alphabet + "ΆΈΉΊΌΎΏάέήίόύώΪΫϊϋΐΰ;΄΅·"
@@ -646,7 +668,7 @@ with TTFont(sys.argv[3]) as donor:
             scale = scales["x" if char.islower() else "H"]
             original = source[mapping[ord(char)]]
             glyph = add_glyph(font, f"uni{ord(char):04X}", original.width * scale, ord(char))
-            original.draw(GreekPen(source, glyph, scale))
+            original.draw(DonorPen(source, glyph, scale))
 
 
 # Source Sans 3 supplies separate upright and drawn italic outlines.
@@ -687,7 +709,7 @@ with TTFont(sys.argv[4]) as donor:
             scale = scales["x" if char.islower() else "H"]
             original = source[drawing]
             glyph = add_glyph(font, name, original.width * scale, None if name in regional else ord(char))
-            original.draw(GreekPen(source, glyph, scale))
+            original.draw(DonorPen(source, glyph, scale))
 
 
 # ---------------------------------------------------------------- check compatibility of new glyphs
@@ -795,6 +817,16 @@ F["Semilight"] = respace.interpolate_master(F, "Light", "Regular", 0.5, "Semilig
 F["Semibold"] = respace.interpolate_master(F, "Regular", "Bold", 2 / 3, "Semibold")
 MASTERS[:] = [("Light", 300), ("Semilight", 350), ("Regular", 400), ("Semibold", 600), ("Bold", 700)]
 respace.respace(F, [m for m, _ in MASTERS], METRICS, ITALIC, TAN)
+if ITALIC:
+    # The underline sits below the slant centre of the miniature letter.
+    # Balance it against the actual curves after fitting each named style.
+    for master, _ in MASTERS:
+        for name in ("ordfeminine", "ordmasculine"):
+            glyph = F[master][name]
+            line = min(glyph.contours, key=lambda c: c.bounds.yMin)
+            body = [c.bounds for c in glyph.contours if c is not line]
+            center = (min(b.xMin for b in body) + max(b.xMax for b in body)) / 2
+            line.move((round(center - (line.bounds.xMin + line.bounds.xMax) / 2), 0))
 bad = respace.check(F, [m for m, _ in MASTERS], METRICS, ITALIC)
 if bad:
     raise ValueError("width mismatch after fitting")

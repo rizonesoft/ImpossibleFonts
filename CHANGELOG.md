@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.015 (18 December 2026)
+
+- Selenium UI 1.104 adds drawn Latin italics, joins æ in Light Italic and centres both ordinal lines. Named advances are unchanged.
+
 ## 2.014 (18 December 2026)
 
 - Molybdenum 1.001 registers as a Windows symbol font. Its 36 drawings match Marlett advances and ink bounds within one pixel at 13 and 16 px in Windows GDI. The check box and radio layers share aligned edges.

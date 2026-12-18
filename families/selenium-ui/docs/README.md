@@ -1,4 +1,4 @@
-# Selenium UI 1.103
+# Selenium UI 1.104
 
 [Measured widths](../../../docs/widths.md). 564 to 568 shared characters match in width per style across 10 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
 
@@ -8,8 +8,8 @@ Selenium UI is the Impossible OS system interface font: menus, title bars, butto
 tabs, status bars and settings labels. It stands in for **Segoe UI** on systems where Segoe UI
 is not installed.
 
-- Version: 1.103 (17 December 2026).
-  Previous builds include 1.102, 1.101, 1.100, 1.000 and 0.100.
+- Version: 1.104 (18 December 2026).
+  Previous builds include 1.103, 1.102, 1.101, 1.100, 1.000 and 0.100.
 - Sources include Microsoft's [Selawik](https://github.com/microsoft/Selawik) by Aaron Bell, Noto Sans by The Noto Project Authors and Source Sans 3 by Adobe. The recipe converts the Selawik Glyphs source to UFO.
 - All three sources use the SIL Open Font License 1.1. The licence preserves the original copyright notices. The family uses neither reserved name.
 
@@ -116,7 +116,9 @@ and these fixes:
 
 578 mapped characters, 678 glyphs per upright static style and 675 per italic. The existing Latin repertoire includes Polish, Czech, Slovak, Hungarian, Romanian with comma below, Baltic, Turkish, Croatian, Slovenian, Icelandic and Welsh.
 
-Version 1.103 adds 96 Cyrillic letters for Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian, plus the modifier letter apostrophe in пʼять. The Cyrillic drawings come from [Source Sans 3](https://github.com/google/fonts/tree/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/sourcesans3) under the SIL Open Font License 1.1. Adobe reserves the name Source. The original notice is in the family licence. All 96 letters match the measured advances in every static style. The original 481 advances are unchanged at every named weight.
+Version 1.104 draws e, f, k, v, w, x, y and z from Source Sans 3 Italic and uses its continuous joins for æ, œ and ę. The italic a keeps its single storey. Both ordinal lines sit under the centre of the letter. All 578 advances retain their 1.103 values at the named weights. See the [italic comparisons](../../../docs/reviews/02-fonts/italic/).
+
+Version 1.103 added 96 Cyrillic letters for Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian, plus the modifier letter apostrophe in пʼять. The Cyrillic drawings come from [Source Sans 3](https://github.com/google/fonts/tree/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/sourcesans3) under the SIL Open Font License 1.1. Adobe reserves the name Source. The original notice is in the family licence. All 96 letters match the measured advances in every static style. The original 481 advances are unchanged at every named weight.
 
 [Language samples](../../../docs/reviews/02-fonts/cyrillic/languages.png) show the upright and drawn italic forms in all ten styles. [Role samples](../../../docs/reviews/02-fonts/cyrillic/roles.png) share the English baselines. Set the text language to Bulgarian, Serbian or Macedonian to select regional forms through locl.
 
@@ -167,10 +169,8 @@ Some shared advances differ from Segoe UI. The ten static styles match all nine 
 
 ## Known rough edges
 
-- Latin and Greek italics are obliques (slanted uprights, 10°) apart from the a family and æ. Cyrillic uses drawn italics.
+- Greek and the remaining Latin letters use a 10° slant. Cyrillic uses drawn italics.
 - Kerning is generated and collision-checked, and spot-checked in proofs, but it was not tuned pair by pair.
-- In Light Italic, æ is built from the cursive a and e, and the join shows slightly at large sizes.
-- The underline of ª and º sits a little left of the letter in the italics (an effect of slanting).
 - Symbols (arrows, check marks, triangles, circles) are geometric constructions, not drawn shapes.
 - The variable fonts have no hinting; on Windows at small sizes the hinted statics look sharper.
 - Greek coverage is monotonic.

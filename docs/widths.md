@@ -104,7 +104,7 @@ Public layout SHA-256 `246e41a0e28e20e65c09d827e125c4bd2c71ec9e185dce2809af3b108
 | VanadiumCondensed-Oblique | unpaired | null | null | null | null |
 | VanadiumCondensed-Regular | unpaired | null | null | null | null |
 
-## Selenium UI 1.103 (partial)
+## Selenium UI 1.104 (partial)
 
 Public layout SHA-256 `93fe43ebceacfacbcf2ace9c286467576d986547602735983fa5ec57476231a4`
 

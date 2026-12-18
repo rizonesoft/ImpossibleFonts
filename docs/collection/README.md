@@ -20,7 +20,7 @@ Index page with a tile for every family, live samples, a type tester and the sub
 | 6 | Calcium | Cambria | Caladea | Width match | 1.100 | OFL 1.1 | `calcium/` | `site/calcium/` |
 | 7 | Germanium | Georgia | Gelasio | Width match | 1.100 | OFL 1.1 | `germanium/` | `site/germanium/` |
 | 8 | Vanadium | Verdana | DejaVu Sans | Verdana: width and line-spacing match (4 styles). Tahoma now goes to Thallium | 1.100 | Bitstream Vera and Arev | `vanadium/` | `site/vanadium/` |
-| 9 | Selenium UI | Segoe UI | Selawik + 2 | Partial | 1.103 | OFL 1.1 | `selenium-ui/` | `site/selenium-ui/` |
+| 9 | Selenium UI | Segoe UI | Selawik + 2 | Partial | 1.104 | OFL 1.1 | `selenium-ui/` | `site/selenium-ui/` |
 | 10 | Indium | Inter (and the default sans-serif) | Inter | Stands in for no Microsoft font; keeps Inter widths except I, l and some digits | 1.000 | OFL 1.1 | `indium/` | `site/indium/` |
 | 11 | Nickel Mono | Consolas | Inconsolata | Width match | 1.000 | OFL 1.1 | `nickel-mono/` | `site/nickel-mono/` |
 | 12 | Argon Narrow | Arial Narrow | Liberation Sans Narrow | Width match | 1.000 | GPL-2.0 with font exception | `argon-narrow/` | `site/argon-narrow/` |

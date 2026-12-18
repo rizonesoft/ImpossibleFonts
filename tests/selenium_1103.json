@@ -1,0 +1,162 @@
+{
+  "SeleniumUI-Bold@0": {
+    "advances": "945b20cf12d109db64a0c992b1871e0291a900630fb84c905ad9eda84fe51a9e"
+  },
+  "SeleniumUI-BoldItalic@0": {
+    "advances": "ff42ccd861e8eb5aafbeb65de063f8a41ea0fcbcf006153f18fa229aff9d6367",
+    "old": {
+      "e": "b03758f3f9e3152d0f76d936f2cae913b35e057890f302061dfcbd9ab6c62d5e",
+      "f": "40a65b3c563c6f0a8f1be0ca7f34e75a341bd3fe405e086ab8e5e84220da4d7b",
+      "k": "b32a2cc5d553e040d5e569337bba833dd5c880e4c79f2a9070ee7aff4e03a4fb",
+      "v": "e416119fc9e61815930487092ac78d69268edbc33792954b2ad0b5ca18db4f17",
+      "w": "a3a16919cbfbff35804a94ec1a7bc435dc9d89e8f8dbc2072d4cd1313774c15c",
+      "x": "c402d4890dac074996199f5ddd0ed393e137094bf5e81c2d9f646ea20e90bd57",
+      "y": "4afab3a224e4dec1276c6a8e625acc37fc1c404a205fd614f692c65da7ec9d7f",
+      "z": "0b8167f34d9f097ed79416f4a142c164a3fa601562f67ff8b58c2a8ef7c11cf8"
+    }
+  },
+  "SeleniumUI-Italic@0": {
+    "advances": "ab66754e825f11c84165e26d5bc5965fedf90b87d0faaca08e81653b7888d956",
+    "old": {
+      "e": "17c27d8bd848a675349f7e9b8196ae7d895d868755a60a07b36238dafbc849c7",
+      "f": "3223b4e6779dd4e14b7dee43cd1e627bc1ee85816b25d9885e31431d7eaeceb9",
+      "k": "c263d82d1a8664b8b402cf9d24ce5ad7d9e1b5f398ccafe48f00d14d7df57548",
+      "v": "50c1b1e2e25fc970fd0bdcd59592228f76c4649de620d9816402ff71a576acb4",
+      "w": "2010936208fe3ded3a6d10655568669ad49eba37188f8c63166a556f4dba172b",
+      "x": "5a7d1782daf0bda08d9ba0b047bca1cda04fa43c5c4c49c74e5407bfa3fe5ccd",
+      "y": "2a77127029456dfd766393be17d68969b1ea72dc2f4d2c48d188c8a4dc348e82",
+      "z": "c6d7d863d1530e57af705d3b65d318781bd036af6a8f04684590b776a4c37273"
+    }
+  },
+  "SeleniumUI-Light@0": {
+    "advances": "72d7c1949599a7bfacfc811292f6234f00639a916e0ffaaa45333e488f3125c7"
+  },
+  "SeleniumUI-LightItalic@0": {
+    "advances": "527143220498813d097e2fce47f5040521b200539529b2b09e879f7a2b604fa0",
+    "old": {
+      "e": "5df22a3cbe4b809fad8510fa0ab2ca7c2c6c75601ec137d310a3afa138ab1494",
+      "f": "007350d2b57e1a394a2dc76968de78c85beede5f36b47740515a0c1eebe70d73",
+      "k": "9dbeaccf5a43fafc0aec0776f03f16fd5eea22a0ca79c4c1cd74b9c1776685dc",
+      "v": "8d5e18e24d255663c72693af32f57e22f5969b30a39c4cb4443f232fcb0a57be",
+      "w": "e6e15a1744034fbc95f2145cc19b55909024a00dc9707493b6323a0baf4cac0e",
+      "x": "946f7d139b43400629893755e2cfb1b84c74864952d5720acafb49e937d66a1b",
+      "y": "ada15c2fe9408e8be068052c7106bcdda97e8984fcec2b5981be33bcc09a9593",
+      "z": "5bd5a5d6ac2c06ae7f848787a92807fe103a6650319cdf91a4ee9538579cf1bb"
+    }
+  },
+  "SeleniumUI-Regular@0": {
+    "advances": "1eacae388ccb3a532fc15d8a5d34929422f9f9005bc429fa32cb8c2eeaef3500"
+  },
+  "SeleniumUI-Semibold@0": {
+    "advances": "1d5ca6c44d06f6896c4427a3ba901239ea21da042c4c0f574c09456ef3072440"
+  },
+  "SeleniumUI-SemiboldItalic@0": {
+    "advances": "588ae85ac7cae6ab1b2f751eefea6748d9b06e5b30e2a5741ef4ec7eccb64e05",
+    "old": {
+      "e": "308e7b6319f3592282f66fb2fc040970ce170371016730e13ebc680eddca30d2",
+      "f": "0a838dda09b1fb91c0cbeccd80bcf0ccb902daa10d6a051e21d9e927a9943fc0",
+      "k": "fbee96f8c5980c1ccc9cb4f15634ff8b898ad11e788655c22b1834df150b4d62",
+      "v": "8312fddbac6b2b3f38e2cbe51de5bae3d9241b722b3bd6d7cecea16c1310cb51",
+      "w": "617bf9f3f3ab7911dc47852bbf0a78c43c30ba6922153b740de1e1d8cdff8201",
+      "x": "2b7d335a60b881d7f9621d75fd21340e7a0afd519ddde051fac32384606bd04f",
+      "y": "4a390093b91031aae26a61e074919d01e3788014ca21c1ce8c52e81bf5df3d7a",
+      "z": "489a690b1fffec0a3fc6d9eb584e23d18111de67591c442cb631a19a0e586a3e"
+    }
+  },
+  "SeleniumUI-Semilight@0": {
+    "advances": "bd8296ba47ceea11f60f518ffc73e32777a18aa05bf160395969b6a6ab66a5d6"
+  },
+  "SeleniumUI-SemilightItalic@0": {
+    "advances": "e4a156fcdac2bbe18471fe0c96e03f9e86138293264dce9241b400b92c42c229",
+    "old": {
+      "e": "25bc5fa4dc279547290d80af01f733b31c747ecb537fb6bc12fa0f8adfebd8aa",
+      "f": "407343c03513a9b1ff2eefd7dc82b4a0ce2f64b7d249f36ced69e0c2afd79a25",
+      "k": "78f6443767d7d27d6e93f59c320b041ecf3211178bd594d596250bbefd62e96c",
+      "v": "9b5e82d145febee8568005c4f22d8648a107b1769a42bace95ce78e744522556",
+      "w": "3b21d1128c0ffacd2644eb5441e652d16077fbd2446d3bd7daa8ccd35f0f6f96",
+      "x": "dcbd9309358ac6f9f6fc1f1873b40544858214d9fa1e69dc54f4a539792cf47f",
+      "y": "1087a411da75ba89176766365c805c5ebc3f06d9f366c24209e252782fd78fb1",
+      "z": "8f804e74f4bbcbb93fb5abcb3921ffbdfb8749a9839968c580a062aa3d1a2da0"
+    }
+  },
+  "SeleniumUI-Variable@300": {
+    "advances": "72d7c1949599a7bfacfc811292f6234f00639a916e0ffaaa45333e488f3125c7"
+  },
+  "SeleniumUI-Variable@350": {
+    "advances": "bd8296ba47ceea11f60f518ffc73e32777a18aa05bf160395969b6a6ab66a5d6"
+  },
+  "SeleniumUI-Variable@400": {
+    "advances": "1eacae388ccb3a532fc15d8a5d34929422f9f9005bc429fa32cb8c2eeaef3500"
+  },
+  "SeleniumUI-Variable@600": {
+    "advances": "1d5ca6c44d06f6896c4427a3ba901239ea21da042c4c0f574c09456ef3072440"
+  },
+  "SeleniumUI-Variable@700": {
+    "advances": "945b20cf12d109db64a0c992b1871e0291a900630fb84c905ad9eda84fe51a9e"
+  },
+  "SeleniumUI-VariableItalic@300": {
+    "advances": "527143220498813d097e2fce47f5040521b200539529b2b09e879f7a2b604fa0",
+    "old": {
+      "e": "a4f7f982533754b06ae1ccaa88a02b2ae2ca7e05fad367172e9f94ea3a75c43b",
+      "f": "701629a65acec975ec2b3a54e70c83b308507e8ac979ae6221c44c532216c2e8",
+      "k": "cd1f08355f089e858752fe9c5b4a9322560d849a5b5509de1db06877a194e673",
+      "v": "c7a89ebf2b420d16432114d5c226b35b4fc8e89236c80c495a9549cf25b3f0ef",
+      "w": "0c8855ff53fbd14cc9d17183e18dec4d212e9790bcfa3053fd9edc647e4de31a",
+      "x": "946f7d139b43400629893755e2cfb1b84c74864952d5720acafb49e937d66a1b",
+      "y": "595fb9786ef68f49d537d96a1ad854913e9a5b903631004d9c6ff2f8ef555e35",
+      "z": "5bd5a5d6ac2c06ae7f848787a92807fe103a6650319cdf91a4ee9538579cf1bb"
+    }
+  },
+  "SeleniumUI-VariableItalic@350": {
+    "advances": "e4a156fcdac2bbe18471fe0c96e03f9e86138293264dce9241b400b92c42c229",
+    "old": {
+      "e": "176645c7d64f2c395488d943ab75970d11bdf4e37db428f1306466bff81df995",
+      "f": "d61db653c0376e395e8c4455314260b1d859d4a1acb90be9439170dc394f16ac",
+      "k": "72f79651a55d80d4f5bdec60c58c86bcaeafafac27171f2e6cbecaaedba277a7",
+      "v": "9b5e82d145febee8568005c4f22d8648a107b1769a42bace95ce78e744522556",
+      "w": "c57e2c646756680f6681d83a1fe09dd693af35c7896f247e7bea7501af4e588c",
+      "x": "dcbd9309358ac6f9f6fc1f1873b40544858214d9fa1e69dc54f4a539792cf47f",
+      "y": "e6d86c41bac622227e7582d2d0a1ee92bccd88894100a4d39e1ef335fbe8e997",
+      "z": "8f804e74f4bbcbb93fb5abcb3921ffbdfb8749a9839968c580a062aa3d1a2da0"
+    }
+  },
+  "SeleniumUI-VariableItalic@400": {
+    "advances": "ab66754e825f11c84165e26d5bc5965fedf90b87d0faaca08e81653b7888d956",
+    "old": {
+      "e": "7ef624eab489828961b234ae926680b9c45e09f17fd73a634a4fb5c1f7c1012d",
+      "f": "9b3e66b7b1ed2d2e858474cd4ea0eb3412e511270e595a0766637ab1c963f68f",
+      "k": "45ecda6af05d20b9bad41c0154e54f804a8c728f7648b8b0af93cc30c3341e54",
+      "v": "50c1b1e2e25fc970fd0bdcd59592228f76c4649de620d9816402ff71a576acb4",
+      "w": "6ef10c39cc5df499a9711481f1d7ae4741ca7bd371c0d7bebc61a3273547a071",
+      "x": "5a7d1782daf0bda08d9ba0b047bca1cda04fa43c5c4c49c74e5407bfa3fe5ccd",
+      "y": "2a77127029456dfd766393be17d68969b1ea72dc2f4d2c48d188c8a4dc348e82",
+      "z": "c6d7d863d1530e57af705d3b65d318781bd036af6a8f04684590b776a4c37273"
+    }
+  },
+  "SeleniumUI-VariableItalic@600": {
+    "advances": "588ae85ac7cae6ab1b2f751eefea6748d9b06e5b30e2a5741ef4ec7eccb64e05",
+    "old": {
+      "e": "94b9698e307dfd42381e639e8e7d52f0cc0f3513d7b4afa73e3cb1fd92c41753",
+      "f": "89caf0e63aa45840b4c5d1fe1a97af2a65b92bdd9135f644f1485f76795ce21e",
+      "k": "56116c3321b16add27c4ea61855dac59653e5eb49591756a09dc95ece3a603bb",
+      "v": "8312fddbac6b2b3f38e2cbe51de5bae3d9241b722b3bd6d7cecea16c1310cb51",
+      "w": "35b0805aef819a45761a4004feb9caaf97ecbb16657a8cfed14c46d99b5cb810",
+      "x": "2b7d335a60b881d7f9621d75fd21340e7a0afd519ddde051fac32384606bd04f",
+      "y": "4a390093b91031aae26a61e074919d01e3788014ca21c1ce8c52e81bf5df3d7a",
+      "z": "489a690b1fffec0a3fc6d9eb584e23d18111de67591c442cb631a19a0e586a3e"
+    }
+  },
+  "SeleniumUI-VariableItalic@700": {
+    "advances": "ff42ccd861e8eb5aafbeb65de063f8a41ea0fcbcf006153f18fa229aff9d6367",
+    "old": {
+      "e": "4fd0ccc6855e29506e8c93b66e383e02c8f7eb252d29d0f34c513886e02c6a10",
+      "f": "72f596ecb80864b6bf645b9fad6b49f4fdc0459b6fb9d13e4d4582e308c823e7",
+      "k": "c29d6a7c80bcd0e4217a6a784211135d976adeec069c43da52b8db23fe00da88",
+      "v": "e416119fc9e61815930487092ac78d69268edbc33792954b2ad0b5ca18db4f17",
+      "w": "a3a16919cbfbff35804a94ec1a7bc435dc9d89e8f8dbc2072d4cd1313774c15c",
+      "x": "c402d4890dac074996199f5ddd0ed393e137094bf5e81c2d9f646ea20e90bd57",
+      "y": "4afab3a224e4dec1276c6a8e625acc37fc1c404a205fd614f692c65da7ec9d7f",
+      "z": "0b8167f34d9f097ed79416f4a142c164a3fa601562f67ff8b58c2a8ef7c11cf8"
+    }
+  }
+}

@@ -306,12 +306,12 @@ The owner asked for drawn italics on 2026-12-15 after the interface and language
 1. Draw and compare. Done when: the prior release fails the new checks and the new forms pass.
 2. Build every style. Done when: all five static italics and the variable italic agree in both formats.
 
-- [ ] Draw e, f, k, v, w, x, y and z in `families/selenium-ui/source/prep.py`. Done when: compare 1.103 and the candidate side by side, reject plain slants and check dependent accented letters, marks and ligatures at all named weights. Cheaper substitute: slanting further.
-- [ ] Check cursive Cyrillic д, т and п and the regional alternatives in `tools/ramp.py`. Done when: show each beside two open italics and verify shaping in all six languages. Cheaper substitute: the upright forms.
-- [ ] Keep every advance width in `tools/widths.py`. Done when: compare every mapped character directly with 1.103 in all desktop, web and named variable styles and reproduce the previous ledger counts. Cheaper substitute: re-spacing the style.
-- [ ] Join æ in Light Italic and centre the lines under ª and º in `families/selenium-ui/source/prep.py`. Done when: verify both at 200 px with rendered comparisons and failing controls. Cheaper substitute: leaving the faults listed.
-- [ ] Kern the changed letters and look at them at interface sizes with `tools/ramp.py`. Done when: the proof shows the affected pairs at UI sizes without touching, with negative controls for collisions. Cheaper substitute: the old kerning.
-- [ ] Publish Selenium UI 1.104 in `pack/families.json`. Done when: verify the 24 font files, docs, both specimens, pack and site, reproduce all 35 families and retire the selection with clean retry. Release after the green stamp. Cheaper substitute: replacing only the desktop italic.
+- [x] Draw e, f, k, v, w, x, y and z in `families/selenium-ui/source/prep.py`. Done when: compare 1.103 and the candidate side by side, reject plain slants and check dependent accented letters, marks and ligatures at all named weights. Cheaper substitute: slanting further.
+- [x] Check cursive Cyrillic д, т and п and the regional alternatives in `tools/ramp.py`. Done when: show each beside two open italics and verify shaping in all six languages. Cheaper substitute: the upright forms.
+- [x] Keep every advance width in `tools/widths.py`. Done when: compare every mapped character directly with 1.103 in all desktop, web and named variable styles and reproduce the previous ledger counts. Cheaper substitute: re-spacing the style.
+- [x] Join æ in Light Italic and centre the lines under ª and º in `families/selenium-ui/source/prep.py`. Done when: verify both at 200 px with rendered comparisons and failing controls. Cheaper substitute: leaving the faults listed.
+- [x] Kern the changed letters and look at them at interface sizes with `tools/ramp.py`. Done when: the proof shows the affected pairs at UI sizes without touching, with negative controls for collisions. Cheaper substitute: the old kerning.
+- [x] Publish Selenium UI 1.104 in `pack/families.json`. Done when: verify the 24 font files, docs, both specimens, pack and site, reproduce all 35 families and retire the selection with clean retry. Release after the green stamp. Cheaper substitute: replacing only the desktop italic.
 - [ ] Commit: `selenium-ui: a drawn italic`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0. Test on released 1.103 first. Retain visual comparisons in the review and run the full suite, site audit and real build. On errors stop promotion, preserve unrelated changes, verify recovery from full disk, interrupted rollback and sharing denial, then retry from a clean verified set.

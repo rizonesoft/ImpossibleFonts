@@ -400,6 +400,78 @@ def cyrillic(system):
     return dict(sheets, **{"cyrillic.csv": table(rows)})
 
 
+SOURCE_ITALIC = "39e3ab05ccd7cb94907c31005bb5bec1d5432f0b096a2b782976e217a540eb6c"
+SILICON_ITALIC = "55ed2ee4641fd6eacf81f827a460c5847449ba48c5c21440a9df49e92e151206"
+
+
+def regional(face, language):
+    """Require the three cursive forms and their actual regional substitutions."""
+    def ids(lang):
+        buf = hb.Buffer()
+        buf.add_str("дтп")
+        buf.direction, buf.script, buf.language = "ltr", "Cyrl", lang
+        hb.shape(face.font, buf)
+        return [g.codepoint for g in buf.glyph_infos]
+
+    default, local = ids("ru"), ids(language)
+    different = [i for i, pair in enumerate(zip(default, local)) if pair[0] != pair[1]]
+    expected = {"bg": [0], "sr": [0, 1, 2], "mk": [0, 1, 2]}.get(language, [])
+    if (len(local) != 3 or not all(local) or len(set(local)) != 3 or different != expected
+            or (language == "mk" and local != ids("sr"))):
+        raise ValueError(f"wrong regional italic forms for {language}")
+    return face.draw("дтп", 54, "Cyrl", language)[1]
+
+
+def italic(system, source=None):
+    """Render fitted Latin forms at OS baselines and compare localized Cyrillic."""
+    runtime()
+    faces = selenium_faces(system)
+    annotation = ImageFont.load_default(size=14)
+    rows = [("role", "style", "size", "line", "baseline", "top", "bottom", "shape")]
+    samples = []
+    for role, (size, line, style) in ROLES.items():
+        upright = faces[style]
+        latin = [upright.draw(s, size)[0] for s in LABELS]
+        top, bottom = min(r[2] for r in latin), max(r[4] for r in latin)
+        center, _, _ = placement(upright.face, size, line, top, bottom)
+        baseline = fit_baseline(center, line, top, bottom)
+        name = "Italic" if style == "Regular" else style + "Italic"
+        result, mask = faces[name].draw("Verify new keys   off file fly   æ œ ę   xy wz   To Te Ty", size)
+        _, left, top, _, bottom, signature = result
+        if top + baseline < 0 or bottom + baseline > line:
+            raise ValueError(f"clipped italic {role}")
+        rows.append((role, name, size, line, baseline, top, bottom, signature))
+        samples.append((role, line, left, baseline + top, mask))
+    image = Image.new("L", (max(x + mask.width for _, _, x, _, mask in samples) + 150,
+                            sum(line + 12 for _, line, *_ in samples)), 255)
+    draw = ImageDraw.Draw(image)
+    y = 6
+    for label, line, left, dy, mask in samples:
+        draw.text((8, y + line // 2), label, 56, font=annotation, anchor="lm")
+        image.paste(0, (130 + left, y + dy), mask)
+        y += line + 12
+    stream = io.BytesIO()
+    image.save(stream, "PNG")
+    result = {"roles.png": stream.getvalue(), "italic.csv": table(rows)}
+    if source is not None:
+        silicon = ROOT / "families/silicon/fonts/ttf/SiliconText-Italic.ttf"
+        columns = (("Selenium UI", faces["Italic"]), ("Source Sans 3", Face(font_bytes(source, SOURCE_ITALIC))),
+                   ("Silicon Text", Face(font_bytes(silicon, SILICON_ITALIC))))
+        image = Image.new("L", (720, 460), 255)
+        draw = ImageDraw.Draw(image)
+        for i, (name, face) in enumerate(columns):
+            x = 65 + i * 220
+            draw.text((x, 10), name, 40, font=annotation)
+            for j, language in enumerate(("ru", "uk", "be", "bg", "sr", "mk")):
+                y = 38 + j * 70
+                draw.text((10, y + 15), language, 40, font=annotation)
+                image.paste(0, (x, y), regional(face, language))
+        stream = io.BytesIO()
+        image.save(stream, "PNG")
+        result["regional.png"] = stream.getvalue()
+    return result
+
+
 def main(args=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="new directory directly under the checkout’s build directory")
@@ -407,10 +479,14 @@ def main(args=None):
     script = parser.add_mutually_exclusive_group()
     script.add_argument("--greek", action="store_true")
     script.add_argument("--cyrillic", action="store_true")
+    script.add_argument("--italic", action="store_true")
     options = parser.parse_args(args)
     try:
         system = ROOT / "system"
-        files = cyrillic(system) if options.cyrillic else greek(system) if options.greek else render(system, options.references)
+        if options.italic:
+            files = italic(system, ROOT / "build/bases" / SOURCE_ITALIC)
+        else:
+            files = cyrillic(system) if options.cyrillic else greek(system) if options.greek else render(system, options.references)
         publish(options.output, files)
     except KeyboardInterrupt:
         print(f"ramp: interrupted writing {options.output}", file=sys.stderr)
