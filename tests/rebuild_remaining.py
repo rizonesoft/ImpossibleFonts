@@ -402,7 +402,8 @@ class OpenRemaining(unittest.TestCase):
 
             repeat()
             for relative in ("sdk/icons/manifest.json", "sdk/icons/regular/Settings.20.svg",
-                             "sdk/icons/legacy-aliases.json", "approvals.json", "receipts.json"):
+                             "sdk/icons/legacy-aliases.json", "sdk/icons/review/artists.json",
+                             "sdk/LICENSE", "symbols.json", "approvals.json", "receipts.json"):
                 path = work / "source" / relative
                 data = path.read_bytes()
                 with self.subTest(path=relative):
@@ -410,6 +411,14 @@ class OpenRemaining(unittest.TestCase):
                         records = json.loads(data)
                         records["Important"]["verdict"] = "approve"
                         path.write_text(json.dumps(records))
+                    elif relative == "sdk/icons/review/artists.json":
+                        artists = json.loads(data)
+                        artists["Cancel"] = "Other"
+                        path.write_text(json.dumps(artists))
+                    elif relative == "symbols.json":
+                        pin = json.loads(data)
+                        pin["files"]["icons/regular/Cancel.20.svg"] = "0" * 64
+                        path.write_text(json.dumps(pin))
                     elif relative == "receipts.json":
                         path.unlink()
                     else:
@@ -419,6 +428,49 @@ class OpenRemaining(unittest.TestCase):
                     self.assertEqual((work / "fonts/ttf/Iodine-Regular.ttf").read_bytes(), before)
                     path.write_bytes(data)
                     repeat()
+
+            # Synthetic review evidence stays inside this temporary recipe.
+            source = work / "source"
+            evidence = runpy.run_path(str(source / "iodine_inputs.py"))
+            approvals = json.loads((source / "approvals.json").read_text())
+            receipts = json.loads((source / "receipts.json").read_text())
+            for i, name in enumerate(("Cancel", "DashKey")):
+                record = approvals[name]
+                self.assertEqual(record["verdict"], "approve")
+                ident = f"000000000000000{i}-abcdef"
+                record.update(verdict="refuse", runner="refuse", reopened="Fixture group veto", message=ident)
+                receipts.append({"id": ident, "key": f"iodine:{name}:{record['sha256']}", "kind": "finding",
+                                 "from": "impossible/fonts", "to": "impossible/apps",
+                                 "body": evidence["finding"](name, record)})
+            (source / "approvals.json").write_text(json.dumps(approvals))
+            (source / "receipts.json").write_text(json.dumps(receipts))
+            with tempfile.TemporaryDirectory(dir=root) as directory:
+                trial = Path(directory)
+                for name in ("source", "base"):
+                    shutil.copytree(work / name, trial / name)
+                for name in ("build", "docs", "fonts/ttf", "fonts/woff2"):
+                    (trial / name).mkdir(parents=True)
+                rb.measured(root, "iodine", trial, recipes["iodine"][0])
+                old = TTFont(ROOT / "tests/fixtures/symbols/Iodine-Regular.ttf")
+                point = 0xE711
+                glyph = old.getBestCmap()[point]
+                self.assertNotIn(0xE9AE, old.getBestCmap())
+                for ext in ("ttf", "woff2"):
+                    with TTFont(trial / f"fonts/{ext}/Iodine-Regular.{ext}") as font:
+                        cmap = font.getBestCmap()
+                        self.assertEqual(cmap[point], glyph)
+                        self.assertEqual(font["hmtx"][glyph], old["hmtx"][glyph])
+                        self.assertEqual(font["glyf"][glyph].getCoordinates(font["glyf"]),
+                                         old["glyf"][glyph].getCoordinates(old["glyf"]))
+                        self.assertNotIn(0xE9AE, cmap)
+                        self.assertNotIn(0xE10A, cmap)
+                        self.assertEqual(cmap[0xE94F], "sdk.CalculatorBackspace")
+                        for name in ("Cancel", "DashKey"):
+                            self.assertNotIn("sdk." + name, font.getGlyphOrder())
+                mapping = json.loads((trial / "docs/iodine-map.json").read_text())
+                self.assertEqual(mapping["E711"]["glyph"], glyph)
+                self.assertNotIn("E9AE", mapping)
+                self.assertNotIn("E10A", mapping)
 
     def test_launcher_recovery(self):
         slug = "rhodium-web"
