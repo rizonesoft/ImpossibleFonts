@@ -1,0 +1,103 @@
+{
+  "ref": "D02 T01 \u00a77",
+  "title": "Molybdenum measured against Marlett",
+  "implementation_sha": "85230dbd6dff1cc920e5c57c70758e9beebf9912",
+  "date": "2026-12-18",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/02-fonts/D02-T01-s7.md",
+      "verdict": "fixed",
+      "writer_model": "gpt-6"
+    }
+  ],
+  "checks": [
+    "tools/windows_fonts.py molybdenum, pack, site, isolated rebuild and unit tests -> 36 symbols at both sizes within one pixel, 319 tests, 443 references and 144 browser combinations passed.",
+    "pack.yml -> green check, archives, measured (11), measured (42), remaining, fontforge, site-label and registry https://github.com/rizonesoft/ImpossibleFonts/actions/runs/50206147439"
+  ],
+  "completion": {
+    "report": "docs/reviews/02-fonts/D02-T01-s7.md",
+    "verdict": "reconciled",
+    "candidate": "85230dbd6dff1cc920e5c57c70758e9beebf9912",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "filed": [],
+    "writer_model": "gpt-6"
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/02-fonts/D02-T01-s7.md",
+    "candidate": "7abe0fd0cec166b28f5acbd4d1382d8c7946f26e",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ],
+    "writer_model": "gpt-6"
+  },
+  "schedule_sha": "7abe0fd0cec166b28f5acbd4d1382d8c7946f26e",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "finding_classes": true,
+    "recurrence_cap": 3,
+    "replan_cap": 2,
+    "threat_model": true,
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 4,
+  "pass_cap": 33,
+  "writer_model": "gpt-6",
+  "reconciliations": [
+    {
+      "run": "2026-12-18T02:09:37Z",
+      "candidate": "85230dbd6dff1cc920e5c57c70758e9beebf9912",
+      "writer_model": "gpt-6"
+    }
+  ]
+}

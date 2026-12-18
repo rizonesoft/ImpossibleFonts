@@ -38,7 +38,7 @@ title: "TODO-01 -- System Fonts"
 | 4 | §4 | Bismuth on a real Windows console | D01 T02 §1 | [x] |
 | 5 | §5 | Cyrillic in Selenium UI | §2 | [x] |
 | 6 | §6 | Drawn italic for Selenium UI | §5 | [ ] |
-| 7 | §7 | Molybdenum measured against Marlett | D01 T02 §2 | [ ] |
+| 7 | §7 | Molybdenum measured against Marlett | D01 T02 §2 | [x] |
 | 8 | §8 | Iodine built from the approved symbols | §3 | [ ] |
 | 9 | §9 | Sync and drift detection with the SDK's symbols | §8 | [ ] |
 
@@ -326,7 +326,7 @@ Old programs place window buttons by the size of Marlett's glyphs. Molybdenum wa
 - [x] Resolve x and y in `families/molybdenum/docs/README.md`. Done when: individual slot renders, their relation to o and p and a right-to-left size grip control establish the assignment and document any Windows rendering limitation. Cheaper substitute: the public list.
 - [x] Compare caption bars in `tools/windows_fonts.py`. Done when: the review records both DrawFrameControl selections, both explicit GDI renders and their interpretation. Cheaper substitute: a web page.
 - [x] Publish Molybdenum 1.001 in `pack/families.json`. Done when: source, mapping, docs, samples, both specimens, catalogue and generated pack agree, the independent build reproduces the fonts and the verified stamp is followed by release. Cheaper substitute: only replacing the TTF.
-- [ ] Commit: `molybdenum: where Marlett draws`
+- [x] Commit: `molybdenum: where Marlett draws`
 
 **Corrected 2026-12-18 after plan review:** The following five checks govern the comparison and publication.
 
@@ -345,6 +345,9 @@ Old programs place window buttons by the size of Marlett's glyphs. Molybdenum wa
 5. Release the unused pack version 2.014 with `tools/os_sync.py release` and a change description. Verify the remote tag, stamped commit and system tree. If notification fails, repeat the identical command from unchanged main, as covered by `tests/test_os_sync.py`. Never move the tag.
 
 **Test checkpoint:** `python3 tools/windows_fonts.py molybdenum` exits 1 for the original font and a displaced edge and 0 for the candidate. Include portable open fixtures for boundary and control failures. Refuse wrong faces, missing glyphs, malformed results and timeouts with a diagnostic and exit 1. Bound the entire worker lifetime, release resources and retry cleanly. Stage changes in scratch, restore the verified prior set on failed promotion, exercise interruption and full disk recovery. Run the normal pack, site, suite and review checks.
+
+> **Verified:** 2026-12-18 | §7 | 85230dbd6dff1cc920e5c57c70758e9beebf9912
+> **Review:** `docs/reviews/d02-t01-s7.json`
 
 ## 8. Iodine built from the approved symbols
 
