@@ -336,6 +336,14 @@ Old programs place window buttons by the size of Marlett's glyphs. Molybdenum wa
 4. Compare decoded WOFF2 assignments, outlines and metrics with the passing TTF. Exercise both actual specimens in Chromium and reject a substituted face.
 5. Retain verified prior and candidate copies and a change record. Refuse publication or release of mixed results. Exercise replacement denial and interrupted rollback separately. A fresh process must restore and verify the prior set without overwriting intervening edits before retrying.
 
+**Corrected 2026-12-18 after the second plan review:** These five requirements supplement the acceptance checks.
+
+1. Use internally consistent isolated packs to distinguish the original registration failure from the measured bounds failure with names alone repaired. Check the specific diagnostics.
+2. Require per-size evidence for every symbol, blank, grip and caption in the WSL reader. Reject omitted results and never transmit private measurements or reference pixels.
+3. Verify each of the five button rectangles independently at both sizes. Reject a missing button even when its neighbours pass.
+4. Exercise both specimens with keyboard and pointer. Verify the size control, exclusive radio marks and check mark insertion and removal. Check actual font selection on all assembled layers and reject a replacement confined to one layer.
+5. Release the unused pack version 2.014 with `tools/os_sync.py release` and a change description. Verify the remote tag, stamped commit and system tree. If notification fails, repeat the identical command from unchanged main, as covered by `tests/test_os_sync.py`. Never move the tag.
+
 **Test checkpoint:** `python3 tools/windows_fonts.py molybdenum` exits 1 for the original font and a displaced edge and 0 for the candidate. Include portable open fixtures for boundary and control failures. Refuse wrong faces, missing glyphs, malformed results and timeouts with a diagnostic and exit 1. Bound the entire worker lifetime, release resources and retry cleanly. Stage changes in scratch, restore the verified prior set on failed promotion, exercise interruption and full disk recovery. Run the normal pack, site, suite and review checks.
 
 ## 8. Iodine built from the approved symbols
