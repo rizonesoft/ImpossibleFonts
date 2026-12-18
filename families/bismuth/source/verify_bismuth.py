@@ -13,7 +13,7 @@ from bdflib import read_bdf, pixels
 from build_bismuth import ascent
 
 def fon_fonts(path):
-    d=open(path,'rb').read()
+    d=Path(path).read_bytes()
     ne=struct.unpack_from('<I',d,0x3c)[0]; assert d[ne:ne+2]==b'NE'
     rt=ne+struct.unpack_from('<H',d,ne+0x24)[0]
     shift=struct.unpack_from('<H',d,rt)[0]; p=rt+2; out=[]
@@ -99,7 +99,8 @@ def main(out):
         g,face=fonmap.get((W,H),({},b''))
         ok(face==b'Bismuth' and set(g)==set(CP437) and all(g.get(u,frozenset())==cp.get(u,frozenset()) for u in CP437),'%s FON: face %s, 256 glyphs match'%(tag,face.decode()))
         # PSF2
-        d=gzip.open(os.path.join(out,'fonts/psf/Bismuth-%s.psfu.gz'%tag)).read()
+        with gzip.open(os.path.join(out,'fonts/psf/Bismuth-%s.psfu.gz'%tag)) as stream:
+            d=stream.read()
         magic,ver,hs,flags,n,cs,h,w=struct.unpack_from('<IIIIIIII',d,0)
         nb=(w+7)//8; good=(magic,ver,hs,flags,n,cs,h,w)==(0x864ab572,0,32,1,256,nb*H,H,W)
         for i,u in enumerate(CP437):

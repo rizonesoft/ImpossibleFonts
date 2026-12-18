@@ -1,0 +1,20 @@
+# Boron 1.001
+
+FontBakery 1.1.0 universal, offline. OTS 9.2.0. Indices start at zero.
+See the [check ledger](ledger.json) and [check order](../../tools/quality-profile.json).
+
+| File and index or family | OTS | Pass | Skip | Info | Warn | Fail |
+| --- | --- | --- | --- | --- | --- | --- |
+| Boron | Family | 9 | 2 | 0 | 0 | 1 |
+| Boron-Bold.ttf#0 | PASS | 66 | 34 | 3 | 9 | 3 |
+| Boron-BoldItalic.ttf#0 | PASS | 67 | 33 | 3 | 9 | 3 |
+| Boron-Italic.ttf#0 | PASS | 66 | 33 | 3 | 9 | 4 |
+| Boron-Regular.ttf#0 | PASS | 65 | 34 | 3 | 9 | 4 |
+
+## Findings
+
+- `case_mapping` (4). The repertoire from TeX Gyre Bonum lacks some Unicode case partners, including the counterpart of U+0259.
+- `family/vertical_metrics` (1). Boron retains separate line settings for its styles. The checker expects a single set across the family.
+- `family/win_ascent_and_descent` (4). The Boron Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.
+- `os2_metrics_match_hhea` (4). The separate typographic and horizontal header line settings preserve the spacing selected for Boron. Making them equal would change layout in applications that read one of the two tables.
+- `whitespace_widths` (2). Space and no-break space have separate advances in the compatibility spacing. Equalizing them would change line lengths.

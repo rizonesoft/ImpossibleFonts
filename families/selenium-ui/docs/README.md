@@ -1,5 +1,7 @@
 # Selenium UI 1.104
 
+[Current pack checks](../../../docs/quality/selenium-ui.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 [Measured widths](../../../docs/widths.md). 564 to 568 shared characters match in width per style across 10 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
 
 Version 1.101 corrected the embedded names and version at source. Semibold Italic now uses its own measured horizontal header line gap in desktop and web formats. See [the reproducible build](../source/README.md).

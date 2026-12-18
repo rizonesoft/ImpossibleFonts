@@ -1,5 +1,7 @@
 # Gold 1.001
 
+[Current pack checks](../../../docs/quality/gold.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 [Measured widths](../../../docs/widths.md). 0 to 6 of 576 shared characters match in width across 3 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
 
 Gold is a Renaissance old-style serif for books, invitations and certificates that ask for **Garamond**. It keeps EB Garamond’s advances.

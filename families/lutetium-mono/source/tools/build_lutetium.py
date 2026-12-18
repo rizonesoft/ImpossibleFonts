@@ -17,7 +17,7 @@ def win_split(paths, cps):
                 if gg.numberOfContours: gg.recalcBounds(gl); deep = max(deep, -gg.yMin)
     return deep
 
-VERSION = "1.001"
+VERSION = "1.002"
 DESC = ("Lutetium Mono is the Impossible OS monospaced sans for terminals, code and documents. "
         "It is a modified version of DejaVu Sans Mono 2.37 (Bitstream Vera licence with DejaVu and Arev additions) "
         "with extra symbols, fraction and figure features and fuller obliques.")

@@ -1,5 +1,7 @@
 # Neon 1.000
 
+[Current pack checks](../../../docs/quality/neon.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 Neon is the Impossible OS colour emoji font. It stands in for **Segoe UI Emoji** on systems where
 Segoe UI Emoji is not installed, and it is what the generic `emoji` family resolves to on Impossible OS.
 

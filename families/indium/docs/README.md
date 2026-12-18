@@ -1,5 +1,7 @@
 # Indium 1.000
 
+[Current pack checks](../../../docs/quality/indium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 Indium is the Impossible OS content font: the text people read and type inside apps. It is built for
 places where a misread character costs something, such as file names, passwords shown in clear, serial
 numbers, IP addresses, tables of figures and form fields. It is a new family, so it does not stand in for

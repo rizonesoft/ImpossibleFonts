@@ -1,4 +1,8 @@
-# Terbium 1.001
+# Terbium 1.002
+
+[Current pack checks](../../../docs/quality/terbium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
+All 18 hinted faces now request integer pixel sizes. Each upright weight with a Regular legacy style sets the Regular flag, including separate weight families such as Terbium Light. The glyphs and advances stay unchanged.
 
 [Measured widths](../../../docs/widths.md). 603 of 603 shared characters match in width across 4 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
 
@@ -27,7 +31,8 @@ Terbium is a humanist sans for interfaces and documents that ask for **Trebuchet
 | Base | Fira Sans 4.203 (the 18 static styles in Google Fonts' `ofl/firasans`) |
 | Base licence | SIL Open Font License 1.1, no Reserved Font Name. Full text in `../OFL.txt` and in each font. |
 | Trademark | "Fira Sans" is a trademark of the Mozilla Foundation. Terbium does not use the name: the trademark line (name ID 7) was removed and the description says Terbium is a modified version of Fira Sans and is not made or endorsed by Mozilla. |
-| This font | Copyright lines kept, "Modifications (c) 2026 Rizonetech / Impossible OS." added. Vendor `RZNT`, version 1.001, unique ID `1.001;RZNT;Terbium-Regular` (and so on per style). Embedding: installable (fsType 0). |
+| This font | Copyright lines kept, "Modifications (c) 2026 Rizonetech / Impossible OS." added. |
+| Identity | Vendor `RZNT`, version 1.002, unique ID `1.002;RZNT;Terbium-Regular`. Embedding: installable (fsType 0). |
 | Name check | No typeface called "Terbium" was found in the main font libraries, but a web search shows a small textured display font sold online under the name "Terbium". It is a different kind of font and, as far as the search shows, not a registered name, so the name was kept as agreed for the collection. Worth knowing before any public release. |
 
 ## Matching Trebuchet MS
@@ -88,7 +93,7 @@ and the shapes above.
 - Widths, outlines, mark placement and kerning against Trebuchet MS by script (`checks/metric-check.txt`).
 - Every added glyph drawn to sheets and looked over in Thin, Regular, Italic, Bold and Black Italic (`checks/added-glyphs-*.png`).
 - Sample text at 9, 11, 13 and 16 px, hinted (`checks/small-sizes.png`), and at 40 px.
-- OTS (the browser font sanitiser): all 18 TTF and 18 WOFF2 files pass (`checks/ots.txt`). fontbakery was not run.
+- OTS (the browser font sanitiser): all 18 TTF and 18 WOFF2 files pass (`checks/ots.txt`). The original run covered OTS only.
 - What each build step did per style is in `checks/build-log.txt`.
 
 ## Install

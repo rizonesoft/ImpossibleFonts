@@ -33,6 +33,7 @@ FAKE_TMUX = textwrap.dedent('''\
 
 class SessionControl(unittest.TestCase):
     def setUp(self):
+        self.enterContext(unittest.mock.patch.dict(os.environ, CODEX_RUNNER_ON_CALL=""))
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.dir = pathlib.Path(tmp.name)

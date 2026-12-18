@@ -1,5 +1,7 @@
 # Argon Rounded 1.001
 
+[Current pack checks](../../../docs/quality/argon-rounded.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 [Measured widths](../../../docs/widths.md). 240 of 241 shared characters match in width across 1 directly compared style. All line fields match. Only Bold has a direct counterpart. Shaping and fallback can change line breaks.
 
 Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).

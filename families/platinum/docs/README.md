@@ -1,5 +1,7 @@
 # Platinum 1.001
 
+[Current pack checks](../../../docs/quality/platinum.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 [Measured widths](../../../docs/widths.md). 663 of 663 shared characters match in width across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
 
 Platinum is a calligraphic book serif for reports, letters and books that ask for **Palatino Linotype**.

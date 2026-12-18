@@ -16,7 +16,7 @@ from release_assets import catalogue, git, require, run
 REPO = "rizonesoft/ImpossibleFonts"
 CHECKS = {
     "pre-commit-commits.yml": {"pre-commit checks on every commit"},
-    "pack.yml": {"archives", "check", "site-label", "remaining", "fontforge", "measured (11)", "measured (42)", "registry"},
+    "pack.yml": {*(f"quality ({i})" for i in range(6)), "archives", "check", "site-label", "remaining", "fontforge", "measured (11)", "measured (42)", "registry"},
 }
 
 

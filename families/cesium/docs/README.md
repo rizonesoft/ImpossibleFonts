@@ -1,5 +1,7 @@
 # Cesium 2.001
 
+[Current pack checks](../../../docs/quality/cesium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 [Measured widths](../../../docs/widths.md). 644 to 650 of 652 shared characters match in width across 4 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
 
 Cesium is a geometric sans for documents and web pages that ask for **Century Gothic**. It keeps some Adventor advances to avoid collisions.

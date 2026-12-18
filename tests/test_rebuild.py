@@ -63,6 +63,18 @@ class Rebuild(unittest.TestCase):
         for wrong in (paths[1:], paths + ["extra"], paths[1:] + ["renamed"]):
             self.assertFalse(matches(wrong))
 
+    def test_bismuth_grave_letters(self):
+        for width in (6, 8, 16):
+            for ext in ("ttf", "woff2"):
+                name = f"Bismuth{width}x8-Regular.{ext}"
+                with self.subTest(name=name), TTFont(ROOT / "families/bismuth/fonts" / ext / name) as font:
+                    cmap = font.getBestCmap()
+                    for grave, plain in ((0x040D, 0x0418), (0x045D, 0x0438)):
+                        glyph = font["glyf"][cmap[grave]]
+                        self.assertGreater(glyph.numberOfContours, 0)
+                        self.assertNotEqual(glyph.coordinates, font["glyf"][cmap[plain]].coordinates)
+                    self.assertFalse(any(n.platformID == 1 for n in font["name"].names))
+
     def test_bismuth_sample_border(self):
         sample = ROOT / "families/bismuth/samples/bismuth-sample.txt"
         lines = sample.read_text(encoding="utf-8").splitlines()
@@ -79,8 +91,35 @@ class Rebuild(unittest.TestCase):
                     for record in font["name"].names:
                         self.assertNotRegex(record.toUnicode(), r"Arial Narrow|Windows Terminal")
                     self.assertNotIn("FFTM", font)
-                    self.assertEqual(font["name"].getDebugName(5), "Version 1.001")
-                    self.assertAlmostEqual(font["head"].fontRevision, 1.001, places=4)
+                    version = "1.002" if slug == "bismuth" else "1.001"
+                    self.assertEqual(font["name"].getDebugName(5), "Version " + version)
+                    self.assertAlmostEqual(font["head"].fontRevision, float(version), places=4)
+
+    def test_symbol_registration_names(self):
+        for path in (ROOT / "system").glob("*.ttf"):
+            with TTFont(path, lazy=True) as font:
+                if not font["cmap"].getcmap(3, 0):
+                    continue
+                with self.subTest(path=path.name):
+                    names = font["name"]
+                    for record in names.names:
+                        if (record.platformID, record.platEncID) == (3, 1):
+                            other = names.getName(record.nameID, 3, 0, record.langID)
+                            self.assertIsNotNone(other)
+                            self.assertEqual(record.toUnicode(), other.toUnicode())
+
+    def test_lutetium_modifier_ou(self):
+        with TTFont(ROOT / "system/LutetiumMono-Oblique.ttf") as f:
+            glyph = f["glyf"][f.getBestCmap()[0x1D3D]]
+            self.assertEqual(glyph.numberOfContours, 2)
+            neighbor = f["glyf"][f.getBestCmap()[0x1D3C]]
+            self.assertEqual((glyph.yMin, glyph.yMax), (neighbor.yMin, neighbor.yMax))
+
+    def test_terbium_style_and_hint_flags(self):
+        for path in (ROOT / "system").glob("Terbium-*.ttf"):
+            with self.subTest(name=path.name), TTFont(path) as font:
+                self.assertTrue(font["head"].flags & 8)
+                self.assertEqual(bool(font["OS/2"].fsSelection & 64), font["name"].getDebugName(2) == "Regular")
 
     def test_remaining_inputs(self):
         recipes, _ = rb.catalogue(ROOT)

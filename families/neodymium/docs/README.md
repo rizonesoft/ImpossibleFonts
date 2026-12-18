@@ -1,5 +1,7 @@
 # Neodymium 1.000
 
+[Current pack checks](../../../docs/quality/neodymium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 Neodymium is the Impossible OS font for Chinese, Japanese and Korean. It stands in for the Windows
 CJK fonts (**Microsoft YaHei**, **Microsoft JhengHei**, **Meiryo**, **Yu Gothic**, **Malgun Gothic**,
 and their UI variants) on systems where they are not installed, and it is the CJK fallback for

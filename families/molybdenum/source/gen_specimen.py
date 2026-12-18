@@ -97,8 +97,8 @@ if which == 'sulfur':
     pieces = ''.join(f'<span class="s stack">{"<br>".join(PUA(c) for c in col)}</span>' for col in ('æçççè', 'éêêêë', 'ìïíïî', 'óôôôõ', 'ö÷÷÷ø', 'ùúúúû', 'üïýïþ'))
     body = f"""<header class="band hero"><div class="wrap">
 <div><p class="tag">Impossible OS symbol font · stands in for Symbol</p>
-<h1>Sulfur Symbol</h1><p class="lede">Documents written with the Symbol font type plain letters and let the font draw Greek letters and math signs in their place: a becomes α, p becomes π, ³ becomes ≥. Sulfur Symbol puts the same symbol in every one of those slots, at the same width and line height, so old formulas and reports read correctly. Its drawings come from the open STIX Two Math font.</p>
-<div class="facts"><div><b>189</b><span>Symbol slots, all filled</span></div><div><b>Same</b><span>widths and line height as Symbol</span></div><div><b>OFL</b><span>free to use and embed</span></div></div></div>
+<h1>Sulfur Symbol</h1><p class="lede">Documents written with the Symbol font type plain letters and let the font draw Greek letters and math signs in their place: a becomes α, p becomes π, ³ becomes ≥. Sulfur Symbol puts the same symbol in every one of those slots, with all 188 shared advances matching. The typographic line metrics differ. Its drawings come from the open STIX Two Math font.</p>
+<div class="facts"><div><b>189</b><span>Symbol slots, all filled</span></div><div><b>Same</b><span>advances in all 188 shared slots</span></div><div><b>OFL</b><span>free to use and embed</span></div></div></div>
 <div class="big s" aria-label="Sample symbols">{hero}</div>
 </div></header>
 <nav><div class="scroll"><a href="#try">Type in it</a><a href="#slots">Every slot</a><a href="#pieces">Tall brackets</a><a href="#use">How to use it</a></div></nav>
@@ -126,10 +126,10 @@ if which == 'sulfur':
 <div><h3>Install</h3><p><b>Impossible OS and Linux:</b> copy SulfurSymbol-Regular.ttf to ~/.local/share/fonts and run fc-cache -f.<br><b>Windows:</b> right-click the TTF and choose Install for all users.<br><b>Web:</b> load the WOFF2 with @font-face and set text in "Sulfur Symbol".</p>
 <h3>Fontconfig rule</h3><p>Answers for "Symbol" only where Symbol isn't installed. <button type="button" data-copy="c1">Copy</button></p><div role="status" id="c1-feedback"></div><pre id="c1" tabindex="0">{html.escape(conf)}</pre></div>
 <div><h3>Windows substitute</h3><p>Windows applies a substitute even when Symbol is installed, so add this only where it isn't. <button type="button" data-copy="c2">Copy</button></p><div role="status" id="c2-feedback"></div><pre id="c2" tabindex="0">{html.escape(reg)}</pre>
-<h3>What's in it</h3><p>Drawings from STIX Two Math 2.12 (SIL Open Font License 1.1). Slots and widths from Adobe's published Symbol font metrics. No outlines from Symbol. Version 1.001, Rizonetech / Impossible OS.</p></div>
+<h3>What's in it</h3><p>Drawings from STIX Two Math 2.12 (SIL Open Font License 1.1). Slots and widths from Adobe's published Symbol font metrics. No outlines from Symbol. Version 1.002, Rizonetech / Impossible OS.</p></div>
 </div></section>
 </main>
-<footer class="band"><div class="wrap"><p>Sulfur Symbol 1.000 is part of the Impossible OS font collection by Rizonetech. Licence: SIL Open Font License 1.1; the page text uses Inter and Outfit, also OFL. Everything on this page loads from the page itself.</p></div></footer>"""
+<footer class="band"><div class="wrap"><p>Sulfur Symbol 1.002 is part of the Impossible OS font collection by Rizonetech. Licence: SIL Open Font License 1.1; the page text uses Inter and Outfit, also OFL. Everything on this page loads from the page itself.</p></div></footer>"""
     css_extra = '<style>.pieces{display:flex;flex-wrap:wrap;gap:28px;font-size:56px;line-height:1}.stack{display:inline-block;line-height:1.225}</style>'
     body = body.replace('<nav>', css_extra + '<nav>', 1)
     script = COPY + f"""

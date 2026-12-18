@@ -1,5 +1,7 @@
 # Argon Narrow 1.001
 
+[Current pack checks](../../../docs/quality/argon-narrow.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 [Measured widths](../../../docs/widths.md). 656 of 656 shared characters match in width across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
 
 Argon Narrow is a condensed sans serif for forms, tables and labels that ask for **Arial Narrow**. It adds superior and inferior figures, fractions, a slashed zero, a clearer I and l and Romanian comma-below letters.

@@ -1,4 +1,4 @@
-Tungsten Dings 1.001 against Wingdings
+Tungsten Dings 1.002 against Wingdings
 Slots that hold a glyph in Wingdings: 223 (including the space)
 Filled in Tungsten Dings: 223 (including the space)
 Gaps: 0

@@ -1,5 +1,7 @@
 # Vanadium 1.101
 
+[Current pack checks](../../../docs/quality/vanadium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 [Measured widths](../../../docs/widths.md). 886 of 893 shared characters match in width across 4 directly compared styles. All line fields match. ExtraLight borrows Regular. Shaping and fallback can change line breaks.
 
 Corrected the embedded names and version at source. Preserved licence and copyright records while removing reserved names from descriptive and vendor fields. See [the reproducible build](../source/README.md).

@@ -1,4 +1,4 @@
-# Rebuild Terbium 1.001
+# Rebuild Terbium 1.002
 
 Fira Sans static faces. The four directly matched styles provide width ratios for other weights. See [the input pins](../../../pack/bases.json) for versions, addresses and SHA-256 checksums.
 

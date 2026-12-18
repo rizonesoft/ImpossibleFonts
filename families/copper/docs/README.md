@@ -1,5 +1,7 @@
 # Copper 1.001
 
+[Current pack checks](../../../docs/quality/copper.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 [Measured widths](../../../docs/widths.md). 421 to 427 of 433 shared characters match in width across 4 directly compared styles. All line fields match. Light has no direct counterpart. Shaping and fallback can change line breaks.
 
 Copper is the Impossible OS casual handwriting face for documents and web pages that ask for **Comic Sans MS**. It is a

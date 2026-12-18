@@ -1,5 +1,7 @@
 # Francium 1.001
 
+[Current pack checks](../../../docs/quality/francium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 [Measured widths](../../../docs/widths.md). 583 to 588 shared characters match in width per style across 8 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
 
 Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).

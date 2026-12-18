@@ -1,4 +1,8 @@
-# Rhodium Web 1.001
+# Rhodium Web 1.002
+
+[Current pack checks](../../../docs/quality/rhodium-web.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
+The Windows symbol character map now has matching symbol name records. Windows GDI accepts the font in memory. The drawings, slots and advances are unchanged.
 
 [Measured widths](../../../docs/widths.md). 223 of 223 shared slots match in width across 1 directly compared style. All line fields match. Shaping and fallback can change line breaks.
 
@@ -11,7 +15,7 @@ documents show the right symbols again.
 |---|---|---|
 | Rhodium Web | Webdings | `fonts/ttf/RhodiumWeb-Regular.ttf` (and `fonts/woff2/RhodiumWeb-Regular.woff2`) |
 
-- Version: 1.001 (16 December 2026).
+- Version: 1.002 (18 December 2026).
 - Bases: **Noto Sans Symbols 2** 2.008 (216 of the 222 pictures), **Noto Sans Symbols** 2.003, **Noto Sans Math**
   3.000 and **Noto Emoji** 3.002 (the monochrome emoji font), from the google/fonts repository. Variable bases were
   fixed at weight 400 with overlaps removed.

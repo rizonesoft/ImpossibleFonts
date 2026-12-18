@@ -2,7 +2,7 @@
 import struct, datetime
 from cp437 import CP437
 
-VERSION='1.001'
+VERSION='1.002'
 COPYRIGHT=('Copyright (C) 2020 Dimitar Toshkov Zhekov, with Reserved Font Name "Terminus Font" (12, 16 and 18 pixel cells). '
            'X11 misc-fixed 4x6 and 5x8 by Markus Kuhn and others, public domain (6 and 8 pixel cells). '
            'Modifications (c) 2026 Rizonetech / Impossible OS.')
@@ -58,7 +58,7 @@ def psf2(path, W, H, glyphs):
     hdr=struct.pack('<IIIIIIII',0x864ab572,0,32,1,256,cs,H,W)
     open(path,'wb').write(hdr+data+table)
 
-def fnt(W,H,asc,glyphs,face='Bismuth',weight=400,copyright='Bismuth 1.001 (c) 2026 Rizonetech. OFL 1.1'):
+def fnt(W,H,asc,glyphs,face='Bismuth',weight=400,copyright='Bismuth 1.002 (c) 2026 Rizonetech. OFL 1.1'):
     """Windows raster font resource, FNT version 2.0, OEM character set, CP437 order 0x00-0xFF."""
     first,last=0,255; n=last-first+1
     cols=(W+7)//8
@@ -211,7 +211,7 @@ def ttf(path, W, H, asc, glyphs, family, unit=125):
         'designer':'Dimitar Toshkov Zhekov (Terminus Font); Markus Kuhn and X11 contributors (misc-fixed); Rizonetech',
         'description':'Fixed-cell console typeface drawn as pixel outlines. %dx%d pixel cell.'%(W,H),
         'licenseDescription':'This Font Software is licensed under the SIL Open Font License, Version 1.1.',
-        'licenseInfoURL':'https://openfontlicense.org'})
+        'licenseInfoURL':'https://openfontlicense.org'}, mac=False)
     fb.setupOS2(version=4,sTypoAscender=asc*unit,sTypoDescender=-(H-asc)*unit,sTypoLineGap=0,usWinAscent=asc*unit,usWinDescent=(H-asc)*unit,
         achVendID='RZNT',fsType=0,xAvgCharWidth=W*unit,fsSelection=0x40|0x80,usWeightClass=400,
         panose={'bFamilyType':2,'bSerifStyle':0,'bWeight':0,'bProportion':9,'bContrast':0,'bStrokeVariation':0,'bArmStyle':0,'bLetterForm':0,'bMidline':0,'bXHeight':0},

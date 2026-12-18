@@ -1,4 +1,8 @@
-# Sulfur Symbol 1.001
+# Sulfur Symbol 1.002
+
+[Current pack checks](../../../docs/quality/sulfur-symbol.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
+The Windows symbol character map now has matching symbol name records. Windows GDI accepts the font in memory. The drawings, slots and advances are unchanged.
 
 [Measured widths](../../../docs/widths.md). 188 of 188 shared slots match in width across 1 directly compared style. Some line fields differ. The added Euro has no counterpart. Shaping and fallback can change line breaks.
 
@@ -14,7 +18,7 @@ with the same advance in all 188 shared slots. Vertical placement can differ.
 
 Symbol has one style, and so does Sulfur Symbol.
 
-- Version: 1.001 (16 December 2026).
+- Version: 1.002 (18 December 2026).
 - Base: **STIX Two Math 2.12** (build b168a) by The STIX Fonts Project Authors, from the npm package
   `@expo-google-fonts/stix-two-math` 0.4.0 (Google Fonts' build of the official release). It is a math font, so it
   draws every Greek letter, operator, arrow and bracket piece Symbol needs.

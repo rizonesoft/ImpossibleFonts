@@ -89,7 +89,7 @@ footer{color:var(--mute);font-size:14px}
 </div>
 <label for="txt" style="margin-bottom:10px">Text</label>
 <textarea id="txt" spellcheck="false">C:\IMPOSSIBLE> type readme.txt
-░▒▓█ Bismuth 1.001 █▓▒░   ♠♣♥♦  ☺☻  ►◄▲▼
+░▒▓█ Bismuth 1.002 █▓▒░   ♠♣♥♦  ☺☻  ►◄▲▼
 Ç ü é â ä à å ç ê ë è ï î ì Ä Å É æ Æ ½ ¼ « »
 α ß Γ π Σ σ µ τ Φ Θ Ω δ ∞ φ ε ∩ ≡ ± ≥ ≤ ÷ ≈ ° √ ²</textarea>
 <div id="out" tabindex="0" class="scroll" style="margin-top:14px"><span class="px" id="outp"></span></div>
@@ -125,7 +125,7 @@ footer{color:var(--mute);font-size:14px}
 <ul>
 <li>Terminus Font 4.49.1 by Dimitar Toshkov Zhekov, SIL Open Font License 1.1, with Reserved Font Name "Terminus Font". Bismuth does not use that name.</li>
 <li>X11 misc-fixed 4x6 and 5x8 by Markus Kuhn and others, public domain, for the 6 and 8 pixel sizes.</li>
-<li>Bismuth: SIL OFL 1.1, Modifications (c) 2026 Rizonetech / Impossible OS, vendor RZNT, version 1.001.</li>
+<li>Bismuth: SIL OFL 1.1, Modifications (c) 2026 Rizonetech / Impossible OS, vendor RZNT, version 1.002.</li>
 <li>No Microsoft font data is used. The cell sizes are the ones Windows lists publicly for its console raster font, and the character order is standard code page 437.</li>
 <li>Windows display scaling can select another size. The 4x6 and 6x8 cells are tiny, and the TTF files are crisp only at their own pixel size and whole multiples of it.</li>
 </ul>
@@ -139,9 +139,9 @@ const S=[[4,6],[6,8],[8,8],[16,8],[5,12],[7,12],[8,12],[16,12],[12,16],[10,18]];
 const NOTE={'4x6':'X11 fixed 4x6','6x8':'X11 fixed 5x8, heavy','8x8':'X11 fixed 5x8, heavy','16x8':'8x8 doubled','5x12':'Terminus, squeezed','7x12':'Terminus 6x12','8x12':'Terminus, heavy (default)','16x12':'8x12 doubled','12x16':'Terminus 8x16','10x18':'Terminus 10x18'};
 const fam=(w,h)=>'B'+w+'x'+h;
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const hero=['╔══════════════════════════════╗','║ ░▒▓█ BISMUTH 1.001 █▓▒░      ║','╟──────────────────────────────╢','║ C:\\> dir /w                  ║','║ ┌─────┬─────┐ ♠♣♥♦ ☺☻ ►◄▲▼   ║','║ │ ½ ¼ │ « » │ Ç ü é â å ñ ß  ║','║ └─────┴─────┘ α Γ π Σ ∞ ≈ √  ║','╚══════════════════════════════╝'];
+const hero=['╔══════════════════════════════╗','║ ░▒▓█ BISMUTH 1.002 █▓▒░      ║','╟──────────────────────────────╢','║ C:\\> dir /w                  ║','║ ┌─────┬─────┐ ♠♣♥♦ ☺☻ ►◄▲▼   ║','║ │ ½ ¼ │ « » │ Ç ü é â å ñ ß  ║','║ └─────┴─────┘ α Γ π Σ ∞ ≈ √  ║','╚══════════════════════════════╝'];
 const h=document.getElementById('hero');
-h.innerHTML=hero.map((l,i)=>i==1?l.replace('BISMUTH 1.001','<span class="y">BISMUTH 1.001</span>'):i==3?l.replace('C:\\> dir /w','<span class="w">C:\\> dir /w</span>'):l).join('\n');
+h.innerHTML=hero.map((l,i)=>i==1?l.replace('BISMUTH 1.002','<span class="y">BISMUTH 1.002</span>'):i==3?l.replace('C:\\> dir /w','<span class="w">C:\\> dir /w</span>'):l).join('\n');
 const line='╔═╗ ░▒▓█ The quick brown fox jumps over the lazy dog 0123 ☺♥ ►';
 document.getElementById('rows').innerHTML=S.map(([w,h])=>'<div class="row"><div><h3>'+w+'x'+h+'</h3><small>'+NOTE[w+'x'+h]+'</small></div><div class="scroll" tabindex="0"><span class="px" style="font-family:'+fam(w,h)+';font-size:'+(h*2)+'px">'+esc(line)+'</span></div></div>').join('');
 const opts=S.map(([w,h])=>'<option value="'+w+'x'+h+'"'+(w==8&&h==12?' selected':'')+'>'+w+'x'+h+'</option>').join('');

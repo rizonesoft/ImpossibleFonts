@@ -21,7 +21,7 @@ with publication(root) as root:
         lines = [slots[i:i + 16] for i in range(0, len(slots), 16)]
         d = os.path.join(root, folder, 'samples'); os.makedirs(d, exist_ok=True)
         im = Image.new('RGB', (1800, 40 + len(lines) * 3 * 70), 'white'); dr = ImageDraw.Draw(im)
-        dr.text((16, 10), f'{fam} 1.001: every slot, at 16, 24 and 40 px', font=LAB, fill='black')
+        dr.text((16, 10), f'{fam} 1.002: every slot, at 16, 24 and 40 px', font=LAB, fill='black')
         y = 48
         for line in lines:
             for col, code in enumerate(line):

@@ -282,8 +282,8 @@ fb.setupHorizontalHeader(ascent=ASC, descent=-DESC, lineGap=0)
 names = {
     'copyright': 'Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts). Modifications (c) 2026 Rizonetech / Impossible OS.',
     'familyName': 'Sulfur Symbol', 'styleName': 'Regular',
-    'uniqueFontIdentifier': '1.001;RZNT;SulfurSymbol-Regular',
-    'fullName': 'Sulfur Symbol Regular', 'version': 'Version 1.001', 'psName': 'SulfurSymbol-Regular',
+    'uniqueFontIdentifier': '1.002;RZNT;SulfurSymbol-Regular',
+    'fullName': 'Sulfur Symbol Regular', 'version': 'Version 1.002', 'psName': 'SulfurSymbol-Regular',
     'manufacturer': 'Rizonetech / Impossible OS (based on work by Tiro Typeworks Ltd)',
     'designer': 'Ross Mills, John Hudson & Paul Hanslow, Tiro Typeworks Ltd; with prior portions MicroPress Inc., and Coen Hoffman. Modifications: Rizonetech / Impossible OS.',
     'description': 'Symbol font for Impossible OS with Greek letters and mathematical signs in the same slots. Based on an OFL-licensed math font from the STIX Fonts Project.',
@@ -319,7 +319,7 @@ t1.cmap = {i: '.notdef' for i in range(256)}
 for s in slots: t1.cmap[s['code']] = s['name']
 c.tables = [t1, t3]
 f['cmap'] = c
-f['head'].fontRevision = 1.001
+f['head'].fontRevision = 1.002
 f['head'].created = f['head'].modified = 3880180800  # 15 Dec 2026, fixed for reproducible builds
 gasp = newTable('gasp'); gasp.version = 1; gasp.gaspRange = {0xFFFF: 0x000F}; f['gasp'] = gasp
 f.save(a.out)

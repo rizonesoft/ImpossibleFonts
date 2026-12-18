@@ -36,7 +36,8 @@ class Publish(Tree):
         self.env = dict(GITHUB_EVENT_NAME="push", GITHUB_EVENT_PATH=str(self.event), GITHUB_SHA=self.head,
                         GITHUB_REF=self.payload["ref"], GITHUB_REPOSITORY=publisher.REPO, GITHUB_RUN_ID="10")
         for file, names in [("pack.yml", ["check", "site-label", "remaining", "fontforge", "measured (11)",
-                                          "measured (42)", "registry", "archives"]),
+                                          "measured (42)", "registry", "archives",
+                                          *[f"quality ({i})" for i in range(6)]]),
                             ("pre-commit-commits.yml", ["pre-commit checks on every commit"])]:
             self.runs[file] = []
             for ref in ("heads/main", "tags/"+tag):

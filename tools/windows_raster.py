@@ -317,7 +317,7 @@ def locked(path, data, original):
 def supervise(packet):
     font = base64.b64decode(packet.pop("font"), validate=True)
     digest = hashlib.sha256(font).hexdigest()
-    check(digest == "f7a3666ee7bc8544974c279443abb7785e2981e714e24f2dc4102084868b01e1",
+    check(digest == "89e1270b3c83aee3a5ff2b2343e83df48594e76e4d1f1f313cc63817f6bf3057",
           "unrecognized Bismuth.fon")
     # Windows Python 3.13+ applies a user and administrators only ACL for mode 0700.
     root = local() / "Temp"
@@ -547,7 +547,7 @@ def main():
         check(path.name == "Bismuth.fon" and path.parent.name.startswith("ImpossibleBismuth-")
               and path.parent.parent == local() / "Temp" and path.resolve() == path
               and hashlib.sha256(path.read_bytes()).hexdigest() ==
-              "f7a3666ee7bc8544974c279443abb7785e2981e714e24f2dc4102084868b01e1", "registration path")
+              "89e1270b3c83aee3a5ff2b2343e83df48594e76e4d1f1f313cc63817f6bf3057", "registration path")
         if sys.argv[1] == "registered":
             return registered(packet)
         if fonts("Bismuth"):

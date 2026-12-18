@@ -8,6 +8,10 @@ Index page with a tile for every family, live samples, a type tester and the sub
 
 `ImpossibleOS-Fonts-2.000-repo.zip` holds the same collection laid out as a GitHub repository (fonts, docs, sources, the site in `docs/`, substitution files, changelog, licences and a release workflow). The 35 family zips for a GitHub release are in `ImpossibleOS-Fonts-2.000-release-assets.zip`, kept apart because one file may not exceed 500 MB here. `ImpossibleOS-Fonts-2.000.zip` is this folder without the family zips.
 
+## Current checks
+
+All 35 families now have [installed pack reports](../rebuild.md#checking-the-installed-pack), including [Terbium](../quality/terbium.md), [Thallium](../quality/thallium.md) and [Lutetium Mono](../quality/lutetium-mono.md). The [width audit](../widths.md) supersedes the original width estimates below. Each current family guide links its report.
+
 ## The families
 
 | # | Family | Replaces | Built from | Widths | Version | Licence | Folder | Specimen |
@@ -84,7 +88,6 @@ These are waiting on a decision or a test. Each family's `docs/README.md` has it
 
 **Not yet tested:**
 - Sulfur Symbol and Manganese Math have not been tried in Word or Excel on Windows.
-- fontbakery was not run on Terbium or Lutetium Mono (only the OpenType Sanitizer).
 
 **Known gaps:**
 - Francium has no Book style, because Franklin Gothic Book was not among the uploaded files, so nothing maps Franklin Gothic Book.

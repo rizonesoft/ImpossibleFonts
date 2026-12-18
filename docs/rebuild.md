@@ -30,7 +30,7 @@ The reference inventory is every file in families/SLUG/fonts at v2.004. Every pa
 | Argon Rounded | 1.001 | 4 | 0 | 4 | 70 |
 | Vanadium | 1.101 | 9 | 0 | 9 | 33 |
 | Thallium | 1.001 | 4 | 0 | 4 | 16 |
-| Terbium | 1.001 | 18 | 0 | 18 | 77 |
+| Terbium | 1.002 | 18 | 0 | 18 | 77 |
 | Barium | 1.001 | 15 | 0 | 15 | 65 |
 | Francium | 1.001 | 8 | 2 | 10 | 108 |
 | Iridium | 1.001 | 1 | 0 | 1 | 52 |
@@ -205,7 +205,7 @@ For a cache mismatch, move the affected digest file out of build/tools for inspe
 
 The sorted inventory of 69 font paths is pinned in tests/test_rebuild.py. The four Liberation Sans Narrow SFDs, small_figures.pe, five bitmap bases and the Terminus, X11 and Liberation attribution and licence files remain unchanged. Two successive builds gave identical bytes across all outputs.
 
-- Argon Narrow 1.001 has four TTFs and four WOFF2s. Bismuth 1.001 has ten TTFs and ten WOFF2s. For all 28 files the name changes are limited to the unique ID, version and design description (3, 5 and 10). Both generators now describe their own typefaces. The head revision and checksum adjustment changed, as did the modified date in the four Narrow TTFs and all 14 web fonts. All other tables match, including drawings, components, hinting, positioning, mappings and style links.
+- Argon Narrow 1.001 has four TTFs and four WOFF2s. Bismuth 1.002 has ten TTFs and ten WOFF2s. For all 28 files the name changes are limited to the unique ID, version and design description (3, 5 and 10). Both generators now describe their own typefaces. The head revision and checksum adjustment changed, as did the modified date in the four Narrow TTFs and all 14 web fonts. All other tables match, including drawings, components, hinting, positioning, mappings and style links.
 - Each of the ten Bismuth OTBs comes from the newly generated BDF. The embedded BDF version and name IDs 3 and 5 changed. The unique ID now uses the version, vendor and PostScript name. The generator removes the variable FFTM timestamp table and sets both head dates to 16 December 2026. The revision and checksum changed. EBLC, EBDT and all remaining tables match.
 - The ten BDFs, ten decompressed PCFs and one FON differ only in the version string. The ten compressed PSFs are byte-identical. The CP437 mapping CSV uses LF throughout, with no changed mapping.
 
@@ -246,3 +246,20 @@ Keep a copy of the prior outputs in a separate directory. Build a second full ca
 From the checkout run `python tools/iodine.py publish PRIOR CANDIDATE`. The prior tree and current checkout must match, including absence of the new sources table in a 1.001 upgrade. Publication holds the directory lock used by pack builds. It journals both versions under `build/iodine-recovery.json`, retires the actual prior files into private folders under build and installs into vacant paths only. A failed publication rolls back. If interrupted, retain both trees and use `python tools/iodine.py recover`. A competing save blocks recovery until the edit has been preserved and reconciled. Check the retired files for late edits by applications with open handles.
 
 After the green stamp run `python tools/os_sync.py release 2.016 "Iodine 1.002 with approved SDK symbols" --adopt` and verify the tag, system tree, release assets and OS adoption request. A notification failure is retried by repeating the command at the same commit. The tag and message keys are stable.
+
+## Checking the installed pack
+
+Use Linux x86-64 with bubblewrap and uv. The checker has its own environment because FontBakery requires a different FreeType binding from the pack builder.
+
+~~~sh
+uv run --no-project --python 3.13 --with-requirements tools/requirements-quality.txt python tools/quality.py --check
+uv run --no-project --python 3.13 --with-requirements tools/requirements-quality.txt python tests/quality_checks.py
+~~~
+
+To refresh the reports, inspect each new finding privately, update the relevant cause in tools/quality-notes.json and replace --check with --write. Review the [ledger](quality/ledger.json) and family report changes before committing. Never publish raw checker output. The ledger records the input file hash and index, family and per-face outcomes in the order of [the pinned profile](../tools/quality-profile.json). P, S, I, W and F mean pass, skip, information, warning and failure. Each failure also carries a SHA-256 digest over the complete sorted multiset of diagnostic messages, including codes. A substitution or extra occurrence changes the digest. A checker error, incomplete report, failed XML conversion or OTS rejection cannot be accepted as an explanation.
+
+FontBakery checks sibling styles together. OTS checks each desktop outline file and each separately extracted TTC face. The collection also goes through OTS as a container. Neither outline checker accepts Windows bitmap libraries, so each Bismuth FON strike is decoded and compared to the BDF source across all 256 CP437 slots. The FontBakery 1.1 workarounds read Windows symbol maps when there is no Unicode map, treat absent optional MATH coverage as empty in the reachability check and enumerate the CFF glyph order for the monospace width check. No font bytes change. FreeType separately renders every mapped symbol with the symbol map selected.
+
+In CI, shard 0 handles standalone fonts, container checks and FON. Shards 1 through 5 handle Japanese, Korean, Simplified Chinese, Traditional Chinese and Hong Kong TTC faces respectively. All six jobs must pass. Only the full command can write reports.
+
+Publication locks the checkout, stages and verifies the complete directory and exchanges it atomically. After an interruption rerun --write to recover the previous tree before regenerating. If either tree was edited, preserve both docs/quality and build/quality-publication and reconcile the changed files with the pending record first. Check mode does not perform recovery or write reports.

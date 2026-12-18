@@ -1,0 +1,217 @@
+{
+  "argon": {
+    "base_has_width": "The Arimo design retains zero-advance characters classified as bases by this check, including U+A717.",
+    "family/vertical_metrics": "Argon retains separate line settings for its styles. The checker expects a single set across the family.",
+    "family/win_ascent_and_descent": "The Argon Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Argon. Making them equal would change layout in applications that read one of the two tables.",
+    "tabular_kerning": "Kerning pairs involving equal-width figures can change their spacing. Disable kerning for strictly aligned digit columns."
+  },
+  "argon-narrow": {
+    "family/vertical_metrics": "Argon Narrow retains separate line settings for its styles. The checker expects a single set across the family.",
+    "family/win_ascent_and_descent": "The Argon Narrow Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "opentype/family/underline_thickness": "Underline thickness varies across the Liberation Sans Narrow styles. A single family value would change stroke weight in underlined text.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Argon Narrow. Making them equal would change layout in applications that read one of the two tables.",
+    "tabular_kerning": "Kerning pairs involving equal-width figures can change their spacing. Disable kerning for strictly aligned digit columns.",
+    "whitespace_widths": "Space and no-break space have separate advances in the compatibility spacing. Equalizing them would change line lengths."
+  },
+  "argon-rounded": {
+    "base_has_width": "The Argon 1.101 design retains zero-advance characters classified as bases by this check, including U+A717.",
+    "family/win_ascent_and_descent": "The Argon Rounded Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "opentype/fsselection": "The Bold file is the Regular style of the separately named Argon Rounded Bold family for Windows substitution. The checker infers a linked bold style from the filename.",
+    "opentype/mac_style": "The Bold file is the Regular style of the separately named Argon Rounded Bold family for Windows substitution. The checker infers a linked bold style from the filename.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Argon Rounded. Making them equal would change layout in applications that read one of the two tables.",
+    "tabular_kerning": "Kerning pairs involving equal-width figures can change their spacing. Disable kerning for strictly aligned digit columns."
+  },
+  "barium": {
+    "case_mapping": "The repertoire from Barlow lacks some Unicode case partners, including the counterpart of U+012D.",
+    "family/win_ascent_and_descent": "The Barium Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "nested_components": "The Barlow outlines reuse composites inside other composites. These nested references are supported by the installed TrueType format."
+  },
+  "bismuth": {
+    "case_mapping": "The repertoire from Terminus and X11 misc-fixed lacks some Unicode case partners, including the counterpart of U+018E."
+  },
+  "boron": {
+    "case_mapping": "The repertoire from TeX Gyre Bonum lacks some Unicode case partners, including the counterpart of U+0259.",
+    "family/vertical_metrics": "Boron retains separate line settings for its styles. The checker expects a single set across the family.",
+    "family/win_ascent_and_descent": "The Boron Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Boron. Making them equal would change layout in applications that read one of the two tables.",
+    "whitespace_widths": "Space and no-break space have separate advances in the compatibility spacing. Equalizing them would change line lengths."
+  },
+  "calcium": {
+    "nested_components": "The Caladea outlines reuse composites inside other composites. These nested references are supported by the installed TrueType format.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Calcium. Making them equal would change layout in applications that read one of the two tables."
+  },
+  "carbon": {
+    "base_has_width": "The Carlito design retains zero-advance characters classified as bases by this check, including U+2669.",
+    "case_mapping": "The repertoire from Carlito lacks some Unicode case partners, including the counterpart of U+0265.",
+    "family/win_ascent_and_descent": "The Carbon Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Carbon. Making them equal would change layout in applications that read one of the two tables."
+  },
+  "cerium": {
+    "case_mapping": "The repertoire from TeX Gyre Schola lacks some Unicode case partners, including the counterpart of U+0259.",
+    "family/vertical_metrics": "Cerium retains separate line settings for its styles. The checker expects a single set across the family.",
+    "family/win_ascent_and_descent": "The Cerium Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "opentype/family/underline_thickness": "Underline thickness varies across the TeX Gyre Schola styles. A single family value would change stroke weight in underlined text.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Cerium. Making them equal would change layout in applications that read one of the two tables.",
+    "whitespace_widths": "Space and no-break space have separate advances in the compatibility spacing. Equalizing them would change line lengths."
+  },
+  "cesium": {
+    "case_mapping": "The repertoire from TeX Gyre Adventor lacks some Unicode case partners, including the counterpart of U+0259.",
+    "family/vertical_metrics": "Cesium retains separate line settings for its styles. The checker expects a single set across the family.",
+    "family/win_ascent_and_descent": "The Cesium Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "opentype/family/underline_thickness": "Underline thickness varies across the TeX Gyre Adventor styles. A single family value would change stroke weight in underlined text.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Cesium. Making them equal would change layout in applications that read one of the two tables.",
+    "whitespace_widths": "Space and no-break space have separate advances in the compatibility spacing. Equalizing them would change line lengths."
+  },
+  "cobalt-mono": {
+    "base_has_width": "The Cousine design retains zero-advance characters classified as bases by this check, including U+0374.",
+    "case_mapping": "The repertoire from Cousine lacks some Unicode case partners, including the counterpart of U+0265.",
+    "family/win_ascent_and_descent": "The Cobalt Mono Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "opentype/STAT/ital_axis": "The static Cobalt Mono faces use style names and selection bits for italic linking. They lack the STAT italic axis expected by this check.",
+    "opentype/family/underline_thickness": "Underline thickness varies across the Cousine styles. A single family value would change stroke weight in underlined text."
+  },
+  "copper": {
+    "family/win_ascent_and_descent": "The Copper Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Copper. Making them equal would change layout in applications that read one of the two tables.",
+    "whitespace_widths": "Space and no-break space have separate advances in the compatibility spacing. Equalizing them would change line lengths."
+  },
+  "francium": {
+    "family/win_ascent_and_descent": "The Francium Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Francium. Making them equal would change layout in applications that read one of the two tables."
+  },
+  "germanium": {
+    "base_has_width": "The Gelasio design retains zero-advance characters classified as bases by this check, including U+02CB.",
+    "case_mapping": "The repertoire from Gelasio lacks some Unicode case partners, including the counterpart of U+0265.",
+    "family/win_ascent_and_descent": "The Germanium Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Germanium. Making them equal would change layout in applications that read one of the two tables."
+  },
+  "gold": {
+    "case_mapping": "The repertoire from EB Garamond lacks some Unicode case partners, including the counterpart of U+026A.",
+    "family/win_ascent_and_descent": "The Gold Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks."
+  },
+  "indium": {
+    "base_has_width": "The Inter design retains zero-advance characters classified as bases by this check, including U+0488.",
+    "case_mapping": "The repertoire from Inter lacks some Unicode case partners, including the counterpart of U+01C6.",
+    "opentype/family/underline_thickness": "Underline thickness varies across the Inter styles. A single family value would change stroke weight in underlined text."
+  },
+  "iodine": {
+    "name/trailing_spaces": "Name ID 13 preserves the ending newline in the licence text. Family and style names have no trailing whitespace."
+  },
+  "iridium": {
+    "case_mapping": "The repertoire from Anton lacks some Unicode case partners, including the counterpart of U+03A3.",
+    "family/win_ascent_and_descent": "The Iridium Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Iridium. Making them equal would change layout in applications that read one of the two tables.",
+    "smallcaps_before_ligatures": "The base orders small caps and ligatures differently from the recommended sequence. Combined feature use can affect substitutions."
+  },
+  "lutetium-mono": {
+    "case_mapping": "The repertoire from DejaVu Sans Mono lacks some Unicode case partners, including the counterpart of U+01BF.",
+    "contour_count": "The DejaVu object replacement glyph U+FFFC has an atypical contour count. It is a layout placeholder.",
+    "family/win_ascent_and_descent": "The Lutetium Mono Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "name/trailing_spaces": "Name ID 13 preserves the ending newline in the licence text. Family and style names have no trailing whitespace.",
+    "nested_components": "The DejaVu Sans Mono outlines reuse composites inside other composites. These nested references are supported by the installed TrueType format.",
+    "opentype/STAT/ital_axis": "The static Lutetium Mono faces use style names and selection bits for italic linking. They lack the STAT italic axis expected by this check.",
+    "opentype/glyf_non_transformed_duplicate_components": "The DejaVu composites reuse components at the same position. Duplicate references can add work for a rasterizer.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Lutetium Mono. Making them equal would change layout in applications that read one of the two tables.",
+    "smart_dropout": "The DejaVu Sans Mono instructions lack the smart dropout settings requested for monochrome rasterization. Fine details may drop out at small sizes.",
+    "transformed_components": "DejaVu Sans Mono uses transformed composite components. Legacy rasterizers can position these differently."
+  },
+  "manganese-math": {
+    "base_has_width": "The STIX Two Math design retains zero-advance characters classified as bases by this check, including U+20DD.",
+    "case_mapping": "The repertoire from STIX Two Math lacks some Unicode case partners, including the counterpart of U+0180.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Manganese Math. Making them equal would change layout in applications that read one of the two tables."
+  },
+  "molybdenum": {
+    "freetype_rasterizer": "The probe asks FreeType to load a Unicode check mark without selecting the Windows symbol map. FreeType returns invalid argument. Explicit symbol-map rendering is checked separately.",
+    "whitespace_glyphs": "The Windows symbol slots do not define both Unicode space characters. Use the text font for spaces."
+  },
+  "neodymium": {
+    "base_has_width": "The Noto Sans CJK design retains zero-advance characters classified as bases by this check, including U+20DD.",
+    "file_size": "The extracted regional CJK face carries the shared Noto outlines as a standalone font. The installed collection shares those outlines across regions.",
+    "opentype/monospace": "The Noto CJK Mono design mixes narrow Latin and full-width CJK cells. It keeps the base PANOSE classification instead of claiming one fixed advance across scripts.",
+    "opentype/name/postscript_vs_cff": "All regions share one CFF outline table with the internal name NeodymiumJP. The other faces retain distinct public PostScript names for selection.",
+    "opentype/fsselection": "The Light collection keeps the Noto Sans CJK static Light selection bits. FontBakery expects the Regular bit for an upright weight in a separate legacy family."
+  },
+  "neon": {
+    "opentype/monospace": "Many symbols share an advance, triggering the text monospace heuristic. This symbol repertoire does not promise a fixed text cell."
+  },
+  "nickel-mono": {
+    "case_mapping": "The repertoire from Inconsolata lacks some Unicode case partners, including the counterpart of U+0198.",
+    "family/win_ascent_and_descent": "The Nickel Mono Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "opentype/family/underline_thickness": "Underline thickness varies across the Inconsolata styles. A single family value would change stroke weight in underlined text."
+  },
+  "platinum": {
+    "case_mapping": "The repertoire from TeX Gyre Pagella lacks some Unicode case partners, including the counterpart of U+0259.",
+    "family/win_ascent_and_descent": "The Platinum Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks."
+  },
+  "rhodium-web": {
+    "freetype_rasterizer": "The probe asks FreeType to load a Unicode check mark without selecting the Windows symbol map. FreeType returns invalid argument. Explicit symbol-map rendering is checked separately.",
+    "opentype/monospace": "Many symbols share an advance, triggering the text monospace heuristic. This symbol repertoire does not promise a fixed text cell.",
+    "whitespace_ink": "Slots interpreted as Unicode whitespace are mapped symbols in the legacy Windows encoding and deliberately contain ink.",
+    "whitespace_widths": "The two byte slots read as spaces have independent symbol advances in the Windows map."
+  },
+  "selenium-ui": {
+    "family/vertical_metrics": "Selenium UI retains separate line settings for its styles. The checker expects a single set across the family.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Selenium UI. Making them equal would change layout in applications that read one of the two tables."
+  },
+  "silicon": {
+    "case_mapping": "The repertoire from Source Serif 4 lacks some Unicode case partners, including the counterpart of U+03D7.",
+    "family/win_ascent_and_descent": "The Silicon Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks."
+  },
+  "sulfur-symbol": {
+    "family/win_ascent_and_descent": "The Sulfur Symbol Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "freetype_rasterizer": "The probe asks FreeType to load a Unicode check mark without selecting the Windows symbol map. FreeType returns invalid argument. Explicit symbol-map rendering is checked separately.",
+    "opentype/monospace": "Many symbols share an advance, triggering the text monospace heuristic. This symbol repertoire does not promise a fixed text cell.",
+    "whitespace_glyphs": "The Windows symbol slots do not define both Unicode space characters. Use the text font for spaces."
+  },
+  "tellurium-mono": {
+    "arabic_high_hamza": "U+0674 is treated as a combining mark in the base, with a small outline. The checker expects a spacing high hamza.",
+    "case_mapping": "The repertoire from Cascadia Code lacks some Unicode case partners, including the counterpart of U+023A.",
+    "family/win_ascent_and_descent": "The Tellurium Mono Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "nested_components": "The Cascadia Code outlines reuse composites inside other composites. These nested references are supported by the installed TrueType format.",
+    "smart_dropout": "The Cascadia Code instructions lack the smart dropout settings requested for monochrome rasterization. Fine details may drop out at small sizes."
+  },
+  "terbium": {
+    "family/win_ascent_and_descent": "The Terbium Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "opentype/STAT/ital_axis": "The static Terbium faces use style names and selection bits for italic linking. They lack the STAT italic axis expected by this check.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Terbium. Making them equal would change layout in applications that read one of the two tables.",
+    "whitespace_widths": "Space and no-break space have separate advances in the compatibility spacing. Equalizing them would change line lengths."
+  },
+  "thallium": {
+    "base_has_width": "The DejaVu Sans Condensed design retains zero-advance characters classified as bases by this check, including U+0488.",
+    "case_mapping": "The repertoire from DejaVu Sans Condensed lacks some Unicode case partners, including the counterpart of U+026A.",
+    "contour_count": "The DejaVu object replacement glyph U+FFFC has an atypical contour count. It is a layout placeholder.",
+    "family/win_ascent_and_descent": "The Thallium Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "nested_components": "The DejaVu Sans Condensed outlines reuse composites inside other composites. These nested references are supported by the installed TrueType format.",
+    "opentype/STAT/ital_axis": "The static Thallium faces use style names and selection bits for italic linking. They lack the STAT italic axis expected by this check.",
+    "opentype/glyf_non_transformed_duplicate_components": "The DejaVu composites reuse components at the same position. Duplicate references can add work for a rasterizer.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Thallium. Making them equal would change layout in applications that read one of the two tables.",
+    "smart_dropout": "The DejaVu Sans Condensed instructions lack the smart dropout settings requested for monochrome rasterization. Fine details may drop out at small sizes."
+  },
+  "titanium": {
+    "base_has_width": "The Tinos design retains zero-advance characters classified as bases by this check, including U+0488.",
+    "case_mapping": "The repertoire from Tinos lacks some Unicode case partners, including the counterpart of U+1D8E.",
+    "family/vertical_metrics": "Titanium retains separate line settings for its styles. The checker expects a single set across the family.",
+    "family/win_ascent_and_descent": "The Titanium Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "opentype/family/underline_thickness": "Underline thickness varies across the Tinos styles. A single family value would change stroke weight in underlined text.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Titanium. Making them equal would change layout in applications that read one of the two tables."
+  },
+  "tungsten-dings": {
+    "case_mapping": "The Windows symbol map mirrors byte positions into the low range. Treating those slots as Latin letters creates case pairs unrelated to the icons.",
+    "freetype_rasterizer": "The probe asks FreeType to load a Unicode check mark without selecting the Windows symbol map. FreeType returns invalid argument. Explicit symbol-map rendering is checked separately.",
+    "whitespace_ink": "Slots interpreted as Unicode whitespace are mapped symbols in the legacy Windows encoding and deliberately contain ink.",
+    "whitespace_widths": "The two byte slots read as spaces have independent symbol advances in the Windows map."
+  },
+  "vanadium": {
+    "base_has_width": "The DejaVu Sans design retains zero-advance characters classified as bases by this check, including U+FFFC.",
+    "case_mapping": "The repertoire from DejaVu Sans lacks some Unicode case partners, including the counterpart of U+026A.",
+    "contour_count": "The DejaVu object replacement glyph U+FFFC has an atypical contour count. It is a layout placeholder.",
+    "family/vertical_metrics": "Vanadium retains separate line settings for its styles. The checker expects a single set across the family.",
+    "family/win_ascent_and_descent": "The Vanadium Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
+    "name/trailing_spaces": "Name ID 13 preserves the ending newline in the licence text. Family and style names have no trailing whitespace.",
+    "nested_components": "The DejaVu Sans outlines reuse composites inside other composites. These nested references are supported by the installed TrueType format.",
+    "opentype/STAT/ital_axis": "The static Vanadium faces use style names and selection bits for italic linking. They lack the STAT italic axis expected by this check.",
+    "opentype/glyf_non_transformed_duplicate_components": "The DejaVu composites reuse components at the same position. Duplicate references can add work for a rasterizer.",
+    "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Vanadium. Making them equal would change layout in applications that read one of the two tables.",
+    "smart_dropout": "The DejaVu Sans instructions lack the smart dropout settings requested for monochrome rasterization. Fine details may drop out at small sizes."
+  }
+}

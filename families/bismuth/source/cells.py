@@ -85,6 +85,13 @@ def drawn(W,H,u):
     raise KeyError(u)
 
 # Hand-drawn 4x6 glyphs for characters the 4x6 base lacks (row 0 = top)
+# X11 5x8 encodes both Cyrillic I with grave letters as empty cells.
+# Use the corresponding short I bodies with a two-row descending accent.
+GRAVE5x8 = {
+    0x040D: (".#...", "..#..", "#..#.", "#.##.", "##.#.", "#..#.", "#..#.", "....."),
+    0x045D: (".....", ".#...", "..#..", "#..#.", "#.##.", "##.#.", "#..#.", "....."),
+}
+
 HAND4x6={
 0x263A:["....","#.#.","....","#.#.",".#..","...."],
 0x263B:["###.",".#..","###.",".#..","#.#.","...."],
@@ -188,6 +195,10 @@ def build_cell(W,H,repertoire='cp437'):
         P,c=place(g,asc,W,H+0,dx) if not (W==5 and name=='ter-u12n') else place(g,asc,6,H,dx)
         if W==5 and name=='ter-u12n' and any(x==5 for x,y in P): P=squeeze(P, 3 if u in (0x263A,0x263B) else None); c=0
         elif W==5 and name=='ter-u12n': c=0
+        if name == '5x8' and u in GRAVE5x8:
+            P = {(x + dx, y) for y, row in enumerate(GRAVE5x8[u])
+                 for x, pixel in enumerate(row) if pixel == '#'}
+            hand.append(u)
         if tr=='bold': P=embolden(P,W)
         if any(x>=W for x,y in P): P={p for p in P if p[0]<W}; c+=1
         if c: clipped[u]=c

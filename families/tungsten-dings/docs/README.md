@@ -1,4 +1,8 @@
-# Tungsten Dings 1.001
+# Tungsten Dings 1.002
+
+[Current pack checks](../../../docs/quality/tungsten-dings.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
+The Windows symbol character map now has matching symbol name records. Windows GDI accepts the font in memory. The drawings, slots and advances are unchanged.
 
 [Measured widths](../../../docs/widths.md). 208 to 223 shared slots match in width per style across 3 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
 
@@ -15,7 +19,7 @@ puts a matching symbol in the same slot as each Wingdings font, so those documen
 
 WOFF2 copies are in `fonts/woff2/`.
 
-- Version: 1.001 (16 December 2026).
+- Version: 1.002 (18 December 2026).
 - Bases: **Noto Sans Symbols 2** 2.008 (most symbols), **Noto Sans Symbols** 2.003, **Noto Sans Math** 3.000,
   **Noto Sans** 2.015 and **Noto Emoji** 3.002 (the monochrome emoji font), from the google/fonts repository.
   Variable bases were fixed at weight 400 with overlaps removed. One symbol is a new drawing (below).

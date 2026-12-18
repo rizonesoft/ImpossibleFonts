@@ -1,5 +1,7 @@
 # Calcium 1.100
 
+[Current pack checks](../../../docs/quality/calcium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 [Measured widths](../../../docs/widths.md). 601 to 611 shared characters match in width per style across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
 
 Calcium is a document serif for files that ask for **Cambria**. The direct comparisons cover Regular, Italic, Bold and Bold Italic.

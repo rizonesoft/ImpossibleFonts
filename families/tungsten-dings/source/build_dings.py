@@ -179,6 +179,10 @@ def build(fam, args, bases, metrics, overrides, version):
         'licenseInfoURL': 'https://openfontlicense.org',
     }
     fb.setupNameTable(names, mac=False)
+    # Windows needs names for the same encoding as the symbol cmap.
+    for record in list(fb.font["name"].names):
+        if record.platformID == 3 and record.platEncID == 1:
+            fb.font["name"].setName(record.toUnicode(), record.nameID, 3, 0, record.langID)
     fb.setupOS2(version=4, achVendID=VENDOR, usWeightClass=400, usWidthClass=5, fsType=0, fsSelection=0x40,
                 sTypoAscender=M['hhea'][0], sTypoDescender=M['hhea'][1], sTypoLineGap=0,
                 usWinAscent=M['win'][0], usWinDescent=M['win'][1],
@@ -218,7 +222,7 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     report = {}
     for fam in metrics:
-        font, rows = build(fam, a, bases, metrics, overrides, "1.001")
+        font, rows = build(fam, a, bases, metrics, overrides, "1.002")
         if any(row["status"] == "gap" for row in rows):
             raise ValueError("missing public drawing")
         fn = os.path.join(a.out, FAMILIES[fam]['ps'] + '.ttf'); font.save(fn)

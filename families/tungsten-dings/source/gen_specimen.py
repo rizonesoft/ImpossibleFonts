@@ -125,7 +125,7 @@ footer{{border-top:1px solid var(--line)}}
 </main>
 <footer class="band" id="about"><div class="wrap">
 <h2>About</h2>
-<p>Version 1.001. Drawings from {sources}, all under the SIL Open Font License 1.1, placed and sized for each slot by Rizonetech / Impossible OS. No Microsoft outlines are used. The slot list comes from Unicode's published Wingdings and Webdings mappings.</p>
+<p>Version 1.002. Drawings from {sources}, all under the SIL Open Font License 1.1, placed and sized for each slot by Rizonetech / Impossible OS. No Microsoft outlines are used. The slot list comes from Unicode's published Wingdings and Webdings mappings.</p>
 <p class="note">Licence: SIL Open Font License 1.1. Vendor RZNT.</p>
 </div></footer>
 <script>

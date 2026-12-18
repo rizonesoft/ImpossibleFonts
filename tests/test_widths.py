@@ -666,6 +666,10 @@ class Claims(unittest.TestCase):
         with patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
             Claims("test_public_ledger").test_public_ledger()
 
+    def test_symbol_specimen_generators_agree(self):
+        files = [ROOT / "families" / slug / "source/gen_specimen.py" for slug in ("sulfur-symbol", "molybdenum")]
+        self.assertEqual(files[0].read_bytes(), files[1].read_bytes())
+
     def test_sulfur_guidance(self):
         home = ROOT / "families/sulfur-symbol"
         version = w.catalogue(ROOT)["sulfur-symbol"]["version"]

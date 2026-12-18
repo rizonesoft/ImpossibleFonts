@@ -1,5 +1,7 @@
 # Cobalt Mono 1.001
 
+[Current pack checks](../../../docs/quality/cobalt-mono.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 [Measured widths](../../../docs/widths.md). 2054 of 2256 shared characters match in width across 4 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
 
 Version 1.001 removes replacement font names from the name table. The drawings, advances and layout tables match version 1.000.

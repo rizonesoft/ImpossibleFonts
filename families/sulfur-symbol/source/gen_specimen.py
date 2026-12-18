@@ -126,10 +126,10 @@ if which == 'sulfur':
 <div><h3>Install</h3><p><b>Impossible OS and Linux:</b> copy SulfurSymbol-Regular.ttf to ~/.local/share/fonts and run fc-cache -f.<br><b>Windows:</b> right-click the TTF and choose Install for all users.<br><b>Web:</b> load the WOFF2 with @font-face and set text in "Sulfur Symbol".</p>
 <h3>Fontconfig rule</h3><p>Answers for "Symbol" only where Symbol isn't installed. <button type="button" data-copy="c1">Copy</button></p><div role="status" id="c1-feedback"></div><pre id="c1" tabindex="0">{html.escape(conf)}</pre></div>
 <div><h3>Windows substitute</h3><p>Windows applies a substitute even when Symbol is installed, so add this only where it isn't. <button type="button" data-copy="c2">Copy</button></p><div role="status" id="c2-feedback"></div><pre id="c2" tabindex="0">{html.escape(reg)}</pre>
-<h3>What's in it</h3><p>Drawings from STIX Two Math 2.12 (SIL Open Font License 1.1). Slots and widths from Adobe's published Symbol font metrics. No outlines from Symbol. Version 1.001, Rizonetech / Impossible OS.</p></div>
+<h3>What's in it</h3><p>Drawings from STIX Two Math 2.12 (SIL Open Font License 1.1). Slots and widths from Adobe's published Symbol font metrics. No outlines from Symbol. Version 1.002, Rizonetech / Impossible OS.</p></div>
 </div></section>
 </main>
-<footer class="band"><div class="wrap"><p>Sulfur Symbol 1.001 is part of the Impossible OS font collection by Rizonetech. Licence: SIL Open Font License 1.1; the page text uses Inter and Outfit, also OFL. Everything on this page loads from the page itself.</p></div></footer>"""
+<footer class="band"><div class="wrap"><p>Sulfur Symbol 1.002 is part of the Impossible OS font collection by Rizonetech. Licence: SIL Open Font License 1.1; the page text uses Inter and Outfit, also OFL. Everything on this page loads from the page itself.</p></div></footer>"""
     css_extra = '<style>.pieces{display:flex;flex-wrap:wrap;gap:28px;font-size:56px;line-height:1}.stack{display:inline-block;line-height:1.225}</style>'
     body = body.replace('<nav>', css_extra + '<nav>', 1)
     script = COPY + f"""
@@ -158,7 +158,7 @@ else:
     window = f"""<div class="win" id="win"><div class="title"><span>Molybdenum</span><span class="caps">{btn('0','Minimise')}{btn('1','Maximise')}{btn('r','Close')}</span></div>
 <div class="body"><p><label class="opt">{checkbox(True)} Show the toolbar</label></p><p><label class="opt">{checkbox(False)} Start minimised</label></p>
 <p><label class="opt">{radio(True)} Small icons</label> <label class="opt">{radio(False)} Large icons</label></p>
-<p class="menu"><span>{L('a')} Word wrap</span><span>Recent files {L('8')}</span></p><span class="grip">{L('o','hi2')}{L('p','sh2')}</span></div></div>"""
+<p class="menu"><span><i class="s">{PUA('a')}</i> Word wrap</span><span>Recent files <i class="s">{PUA('8')}</i></span></p><span class="grip">{L('o','hi2')}{L('p','sh2')}</span></div></div>"""
     body = f"""<header class="band hero"><div class="wrap">
 <div><p class="tag">Impossible OS interface font · stands in for Marlett</p>
 <h1>Molybdenum</h1><p class="lede">Windows programs draw window buttons, scroll arrows, menu check marks, classic check boxes and radio buttons with a tiny font called Marlett, asking for each picture by a letter. Molybdenum answers with the same pictures in the same slots, all drawn new, so those programs keep their buttons where Marlett is missing.</p>
@@ -178,26 +178,26 @@ else:
 <div class="ctl"><label style="flex:1 1 300px">Search by key or name<input id="f" placeholder="close, r, radio"></label>
 <label>Size <span id="isv">36 px</span><input id="is" type="range" min="11" max="72" value="36"></label></div>
 <p class="note" id="cnt"></p><div class="tiles" id="t"></div>
-<p class="note">Slot list from public descriptions of Marlett; every drawing is new. W is a plain window, where Marlett has the old Windows logo.</p>
+<p class="note">At 13 and 16 px, Windows GDI placed the edges of all 36 drawings within one pixel of Marlett. W is a plain window, where Marlett has the old Windows logo.</p>
 </div></section>
 <section class="band" id="use"><div class="wrap cols">
 <div><h3>Install</h3><p><b>Impossible OS and Linux:</b> copy Molybdenum-Regular.ttf to ~/.local/share/fonts and run fc-cache -f.<br><b>Web:</b> load the WOFF2 with @font-face and type the key letters in an element set in "Molybdenum".</p>
 <h3>Fontconfig rule</h3><p>Answers for "Marlett" only where Marlett isn't installed. <button type="button" data-copy="c1">Copy</button></p><div role="status" id="c1-feedback"></div><pre id="c1" tabindex="0">{html.escape(conf)}</pre></div>
 <div><h3>Windows substitute</h3><p>Windows draws its own window frames with Marlett, so never add this where Marlett is installed. <button type="button" data-copy="c2">Copy</button></p><div role="status" id="c2-feedback"></div><pre id="c2" tabindex="0">{html.escape(reg)}</pre>
-<h3>What's in it</h3><p>36 new drawings by Rizonetech / Impossible OS, version 1.000, under the SIL Open Font License 1.1.</p></div>
+<h3>What's in it</h3><p>36 new drawings by Rizonetech / Impossible OS, version 1.001, under the SIL Open Font License 1.1.</p></div>
 </div></section>
 </main>
-<footer class="band"><div class="wrap"><p>Molybdenum 1.000 is part of the Impossible OS font collection by Rizonetech. Licence: SIL Open Font License 1.1; the page text uses Inter and Outfit, also OFL. Everything on this page loads from the page itself.</p></div></footer>"""
+<footer class="band"><div class="wrap"><p>Molybdenum 1.001 is part of the Impossible OS font collection by Rizonetech. Licence: SIL Open Font License 1.1; the page text uses Inter and Outfit, also OFL. Everything on this page loads from the page itself.</p></div></footer>"""
     css_extra = """<style>
-.ctrlx{position:relative;display:inline-block;width:1em;height:1em;font-size:var(--c,16px);vertical-align:-.15em;cursor:pointer}
+.ctrlx{position:relative;flex:none;display:inline-block;width:1em;height:1em;font-size:var(--c,16px);vertical-align:-.15em;cursor:pointer}
 .ly{position:absolute;left:0;bottom:0;line-height:1;font-style:normal}
 .face{color:#ffffff}.sh{color:#808080}.hi{color:#ffffff}.dk{color:#404040}.lt{color:#d4d0c8}.mk{color:#000000}.hi2{color:#ffffff}.sh2{color:#808080}
-.win{background:#d4d0c8;color:#000;border:2px outset #f0f0f0;max-width:420px;margin:0 auto;font:var(--c,16px)/1.4 Inter,sans-serif;font-size:max(14px,var(--c,16px))}
-.title{display:flex;justify-content:space-between;align-items:center;background:#0a246a;color:#fff;padding:3px 4px 3px 8px;font-weight:600}
+.win{background:#d4d0c8;color:#000;border:2px outset #f0f0f0;width:100%;max-width:420px;margin:0 auto;font:clamp(14px,var(--c,16px),18px)/1.4 Inter,sans-serif}
+.title{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between;align-items:center;background:#0a246a;color:#fff;padding:3px 4px 3px 8px;font-weight:600}
 .caps{display:flex;gap:2px}.cap{display:inline-grid;place-items:center;width:calc(var(--c,16px)*1.15);height:var(--c,16px);background:#d4d0c8;border:1px outset #fff;font-size:var(--c,16px)}
 .cap .ly{position:static}.cap .s{color:#000;line-height:1}
-.body{position:relative;padding:12px 14px 22px}.body p{margin:0 0 10px}.opt{display:inline-flex;align-items:center;gap:8px;margin-right:16px;cursor:pointer}
-.menu{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #808080;padding:6px 8px;max-width:220px}.menu span{display:flex;justify-content:space-between;gap:10px}.menu .s{font-size:var(--c,16px)}
+.body{position:relative;padding:12px 14px max(22px,var(--c,16px))}.body p{margin:0 0 10px}.opt{display:inline-flex;align-items:center;gap:8px;margin-right:16px;cursor:pointer}
+.menu{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #808080;padding:6px 8px;max-width:220px}.menu span{display:flex;align-items:center;justify-content:space-between;gap:10px}.menu .s{line-height:1;font-size:var(--c,16px)}
 .grip{position:absolute;right:2px;bottom:2px;width:var(--c,16px);height:var(--c,16px);font-size:var(--c,16px)}
 .layerdemo{display:flex;flex-wrap:wrap;gap:20px;align-items:end}.layerdemo figure{margin:0;text-align:center}.layerdemo .big2{--c:64px;background:#d4d0c8;outline:8px solid #d4d0c8}
 .layerdemo figcaption{font-size:13px;color:var(--mute);margin-top:12px}

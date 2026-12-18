@@ -1,5 +1,7 @@
 # Thallium 1.001
 
+[Current pack checks](../../../docs/quality/thallium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 [Measured widths](../../../docs/widths.md). 2978 to 2980 of 2989 shared characters match in width across 2 directly compared styles. Some line fields differ. Only Regular and Bold have counterparts. Shaping and fallback can change line breaks.
 
 Corrected the embedded names and version at source. Preserved licence and copyright records while removing reserved names from descriptive and vendor fields. See [the reproducible build](../source/README.md).
@@ -98,7 +100,7 @@ Kept from DejaVu: `kern`, `mark`, `mkmk`, `ccmp`, `liga`, `dlig`, `hlig`, `locl`
 - Widths, outlines, mark placement and kerned spacing against Tahoma by script (`checks/metric-check.txt`).
 - Every added glyph drawn to sheets in all four styles and looked over (`checks/added-glyphs-*.png`).
 - Sample text in Regular and Bold at 9, 11, 13 and 16 px, hinted (`checks/small-sizes.png`), and at 14 and 40 px.
-- OTS (the browser font sanitiser): all 4 TTF and 4 WOFF2 files pass (`checks/ots.txt`). fontbakery was not run.
+- OTS (the browser font sanitiser): all 4 TTF and 4 WOFF2 files pass (`checks/ots.txt`). The original run covered OTS only.
 - What each build step did per style is in `checks/build-log.txt`.
 
 ## Install

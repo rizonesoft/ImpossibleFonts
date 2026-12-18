@@ -1,0 +1,278 @@
+"""Run in the isolated quality environment, including real pack mutants."""
+import copy
+import errno
+from contextlib import redirect_stderr, redirect_stdout
+from io import BytesIO, StringIO
+import json
+import os
+from pathlib import Path
+import shutil
+import struct
+import sys
+import tempfile
+import time
+import unittest
+import warnings
+from unittest.mock import patch
+
+from fontTools.ttLib import TTFont
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import quality as q
+import quality_publish as pub
+
+
+class Publication(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.folder = self.root / "docs/quality"
+        self.folder.mkdir(parents=True)
+        self.live = self.folder / "a.md"
+        self.live.write_bytes(b"previous")
+        self.new = {"a.md": b"new", "b.md": b"another"}
+        self.old = pub.fingerprint(self.folder)
+
+    def write(self, verify=lambda: None):
+        with pub.locked(self.root, True) as old:
+            pub.publish(self.root, old, self.new, verify)
+
+    def test_competing_publish_and_io_errors(self):
+        with pub.locked(self.root, True):
+            with self.assertRaises(BlockingIOError):
+                self.write()
+        for target, code in [(pub.molybdenum.replace, errno.ENOSPC), (pub.exchange, errno.EACCES)]:
+            with patch.object(sys.modules[target.__module__], target.__name__, side_effect=OSError(code, "fault")):
+                with self.assertRaises(OSError):
+                    self.write()
+            self.assertEqual(pub.fingerprint(self.folder), self.old)
+        self.write()
+        self.assertEqual(self.live.read_bytes(), b"new")
+
+    def test_interrupted_exchange(self):
+        def check():
+            if self.live.read_bytes() == b"new":
+                raise KeyboardInterrupt
+
+        with self.assertRaises(KeyboardInterrupt):
+            self.write(check)
+        self.assertEqual(pub.fingerprint(self.folder), self.old)
+        # Simulate death before the finally block by exiting the publishing process.
+        pid = os.fork()
+        if not pid:
+            try:
+                self.write(lambda: os._exit(42) if self.live.read_bytes() == b"new" else None)
+            finally:
+                os._exit(1)
+        self.assertEqual(os.waitpid(pid, 0)[1], 42 << 8)
+        self.live.write_bytes(b"edit")
+        with self.assertRaises(ValueError):
+            pub.recover(self.root)
+        self.assertEqual(self.live.read_bytes(), b"edit")
+        self.live.write_bytes(b"new")
+        pub.recover(self.root)
+        self.assertEqual(pub.fingerprint(self.folder), self.old)
+        self.write()
+        self.assertEqual(set(self.new), {p.name for p in self.folder.iterdir()})
+
+
+class Worker(unittest.TestCase):
+    def test_bitmap_reader_closes_source(self):
+        with warnings.catch_warnings(record=True) as recorded:
+            warnings.simplefilter("always", ResourceWarning)
+            self.assertEqual(len(q.strikes(ROOT / "system/Bismuth.fon")), 10)
+        self.assertFalse(any(w.category is ResourceWarning for w in recorded))
+
+    def test_cff_width_iteration(self):
+        from quality_worker import CFFMetrics
+        with TTFont(ROOT / "system/Neodymium-Regular.ttc", fontNumber=5, lazy=True) as font:
+            self.assertIn("CFF ", font)
+            view = CFFMetrics(font)
+            order = view["glyf"].glyphs
+            self.assertEqual(len(order), len(set(order)))
+            self.assertEqual(set(order), set(font["hmtx"].metrics))
+            self.assertIs(view["hmtx"], font["hmtx"])
+
+    def test_optional_math_and_symbol_maps(self):
+        from quality_worker import PackFont, reachability_copy
+        with PackFont(ROOT / "system/Thallium-Regular.ttf") as font:
+            copy = reachability_copy(font)
+            self.assertIsNone(font["MATH"].table.MathGlyphInfo.MathTopAccentAttachment)
+            self.assertEqual(copy["MATH"].table.MathGlyphInfo.MathTopAccentAttachment.TopAccentCoverage.glyphs, [])
+        with PackFont(ROOT / "system/Molybdenum-Regular.ttf") as font:
+            self.assertEqual(font.getBestCmap(), font["cmap"].getcmap(3, 0).cmap)
+            self.assertIsNone(font.getBestCmap(((3, 1),)))
+
+    def test_isolation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            def execute(script, seconds=10):
+                return q.sandbox(folder, [sys.executable, "-I", "-c", script], seconds)
+
+            self.assertEqual(execute("import socket; assert socket.if_nameindex() == [(1, 'lo')]"), 0)
+            self.assertNotEqual(execute("import socket; socket.create_connection(('192.0.2.1', 443), 1)"), 0)
+            with self.assertRaisesRegex(q.Refusal, "timed out"):
+                execute("""import os, time
+if not os.fork():
+    os.setsid()
+    open('started', 'w').close()
+    time.sleep(2)
+    open('escaped', 'w').close()
+time.sleep(4)""", 1)
+            self.assertTrue((folder / "started").exists())
+            time.sleep(1.5)
+            self.assertFalse((folder / "escaped").exists())
+
+    def test_report_size_and_confidentiality(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            manifest = json.loads((ROOT / "system/manifest.json").read_bytes())
+            entries = q.groups(manifest)["iodine", "Iodine"]
+
+            def oversized(folder, argv, *args):
+                if "/worker.py" in argv:
+                    with (folder / "report.json").open("wb") as stream:
+                        stream.write(b"secret diagnostic")
+                        stream.truncate(64 * 1024**2)
+                return 0
+
+            with patch.object(q, "sandbox", oversized), self.assertRaises(q.Refusal) as caught:
+                q.inspect_group(folder, entries)
+            self.assertNotIn("secret diagnostic", str(caught.exception))
+
+    def test_finding_identity_and_completion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = json.loads((ROOT / "system/manifest.json").read_bytes())
+            status, names, report = q.inspect_group(Path(tmp), q.groups(manifest)["iodine", "Iodine"])
+            original = q.results(status, names, report)
+            bad = next(c for s in report["sections"] for c in s["checks"] if c["result"] == "FAIL")
+            log = next(e for e in bad["logs"] if e["status"] == "FAIL")
+            bad["logs"].append(copy.deepcopy(log))
+            self.assertNotEqual(original, q.results(status, names, report))
+            bad["logs"].pop()
+            log["message"]["message"] = "never publish this diagnostic"
+            self.assertNotEqual(original, q.results(status, names, report))
+            self.assertNotIn("never publish", str(q.results(status, names, report)))
+            for fault in ("ERROR", "FATAL", "unexpected"):
+                log["status"] = fault
+                with self.assertRaises(q.Refusal):
+                    q.results(status, names, report)
+            log["status"] = "FAIL"
+            checks = report["sections"][0]["checks"]
+            checks.append(checks[0])
+            with self.assertRaises(q.Refusal):
+                q.results(status, names, report)
+            del checks[:2]
+            with self.assertRaises(q.Refusal):
+                q.results(status, names, report)
+
+class Guides(unittest.TestCase):
+    def test_reports_and_sources(self):
+        manifest = json.loads((ROOT / "system/manifest.json").read_bytes())
+        for family in manifest["families"]:
+            slug = family["slug"]
+            guide = ROOT / "families" / slug / "docs/README.md"
+            link = f"../../../docs/quality/{slug}.md"
+            self.assertIn(f"[Current pack checks]({link})", guide.read_text())
+            self.assertTrue((guide.parent / link).read_text().startswith(
+                f"# {family['name']} {family['version']}\n"))
+        overview = (ROOT / "docs/collection/README.md").read_text()
+        for slug in ("thallium", "lutetium-mono", "terbium"):
+            self.assertIn(f"(../quality/{slug}.md)", overview)
+        self.assertNotIn("fontbakery was not run", overview.lower())
+
+
+class Mutants(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.root = Path(tmp.name)
+        for source in q.pack.inputs(ROOT):
+            target = cls.root / source.relative_to(ROOT)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+        for rel in ("docs/quality", "families/bismuth/fonts/bdf"):
+            shutil.copytree(ROOT / rel, cls.root / rel)
+        for source in (ROOT / "tools").glob("quality*"):
+            (cls.root / "tools").mkdir(exist_ok=True)
+            shutil.copyfile(source, cls.root / "tools" / source.name)
+        shutil.copyfile(ROOT / "tools/requirements-quality.txt", cls.root / "tools/requirements-quality.txt")
+        q.pack.main(["build"], cls.root)
+
+    def command(self, reason):
+        stream = StringIO()
+        with patch.object(q, "ROOT", self.root), patch.object(sys, "argv", ["quality.py", "--check"]), \
+                redirect_stderr(stream), redirect_stdout(stream):
+            self.assertEqual(q.main(), 1)
+        self.assertIn(reason, stream.getvalue())
+
+    def mutate(self, name, transform, reason):
+        target, = (self.root / "families").rglob(name)
+        original = target.read_bytes()
+        start = pub.fingerprint(self.root / "docs/quality")
+        try:
+            target.write_bytes(transform(original))
+            q.pack.main(["build"], self.root)
+            q.pack.main(["check"], self.root)
+            before = q.pack.inventory(self.root / "system")
+            self.command(reason)
+            self.assertEqual(q.pack.inventory(self.root / "system"), before)
+            self.assertEqual(pub.fingerprint(self.root / "docs/quality"), start)
+        finally:
+            target.write_bytes(original)
+            q.pack.main(["build"], self.root)
+            q.pack.main(["check"], self.root)
+            self.assertEqual(q.pack.inventory(self.root / "system"), q.pack.inventory(ROOT / "system"))
+
+    def test_ots_and_later_member(self):
+        def corrupt(data, index):
+            with TTFont(BytesIO(data), fontNumber=index, lazy=True) as font:
+                pos = font.reader.tables["head"].offset + 12
+            return data[:pos] + bytes(4) + data[pos+4:]
+
+        self.mutate("Argon-Bold.ttf", lambda data: corrupt(data, 0), "OTS rejected Argon-Bold.ttf")
+        self.mutate("Neodymium-Regular.ttc", lambda data: corrupt(data, 5), "OTS rejected Neodymium-Regular-5.ttf")
+
+    def test_siblings(self):
+        def drift(data):
+            with TTFont(BytesIO(data), recalcTimestamp=False) as font:
+                font["post"].underlineThickness += 17
+                stream = BytesIO()
+                font.save(stream)
+                return stream.getvalue()
+
+        self.mutate("Calcium-Bold.ttf", drift, "Calcium family opentype/family/underline_thickness")
+
+    def test_bitmap(self):
+        def damage(data):
+            from verify_bismuth import fon_fonts
+            strike = fon_fonts(self.root / "system/Bismuth.fon")[-1]
+            offset = data.index(strike) + struct.unpack_from("<H", strike, 120 + 4 * 65)[0]
+            return data[:offset] + bytes([data[offset] ^ 128]) + data[offset+1:]
+
+        q.strikes(ROOT / "system/Bismuth.fon")
+        self.mutate("Bismuth.fon", damage, "Bismuth FON pixels differ")
+
+    def test_unsafe_and_changing(self):
+        path = self.root / "system/extra.ttf"
+        for create in (lambda: path.symlink_to("manifest.json"),
+                       lambda: os.link(path.parent / "manifest.json", path),
+                       lambda: os.mkfifo(path), lambda: path.write_bytes(b"unexpected")):
+            create()
+            try:
+                self.command("pack differs" if path.is_file() and not path.is_symlink()
+                             and path.stat().st_nlink == 1 else "invalid input")
+            finally:
+                path.unlink()
+        with patch.object(q, "ROOT", self.root), q.pack.publication_watch(self.root, q.inputs()) as watch:
+            path.write_bytes(b"changed")
+            path.unlink()
+            with self.assertRaises(q.pack.PackError):
+                q.pack.require_quiet(watch)
+
+
+if __name__ == "__main__":
+    unittest.main()

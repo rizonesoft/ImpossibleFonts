@@ -271,7 +271,7 @@ def build(path, family, st2, typo, typo_family, ps, weight, desc, version="1.000
     sel = o.fsSelection & ~(1 | 32 | 64)
     if 'Italic' in st2: sel |= 1
     if 'Bold' in st2: sel |= 32
-    if st2 == 'Regular' and family == typo_family: sel |= 64
+    if st2 == 'Regular': sel |= 64
     o.fsSelection = sel
     f['head'].macStyle = (1 if 'Bold' in st2 else 0) | (2 if 'Italic' in st2 else 0)
     f['head'].fontRevision = float(version)

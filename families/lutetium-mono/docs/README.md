@@ -1,4 +1,8 @@
-# Lutetium Mono 1.001
+# Lutetium Mono 1.002
+
+[Current pack checks](../../../docs/quality/lutetium-mono.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
+The Oblique style now draws modifier capital OU (U+1D3D). DejaVu Sans Mono Oblique 2.37 mapped it to an empty outline. The new glyph uses DejaVu Sans 2.37 scaled and slanted to match modifier capital O. All advances are unchanged.
 
 [Measured widths](../../../docs/widths.md). 643 of 644 shared characters match in width across 1 directly compared style. Some line fields differ. Shaping and fallback can change line breaks.
 
@@ -26,7 +30,8 @@ Lutetium Mono is a monospaced face for terminals and code that ask for **Lucida 
 | Base | DejaVu Sans Mono 2.37, the four Mono styles from the official `dejavu-fonts-ttf-2.37` release |
 | Base licence | Bitstream Vera Fonts licence (Bitstream outlines), DejaVu changes in the public domain. Full text in `../LICENSE` and in each font. |
 | What the licence asks, and how Lutetium Mono meets it | A modified font must not carry the names "Bitstream" or "Vera" (Lutetium Mono's names don't, and "DejaVu" was removed too); the copyright and licence notice stays with the fonts (kept in every font and in `LICENSE`); the fonts may not be sold by themselves (they ship with Impossible OS and are given away). |
-| This font | Copyright lines kept, "Modifications (c) 2026 Rizonetech / Impossible OS." added. Vendor `RZNT`, version 1.001, unique ID `1.001;RZNT;LutetiumMono-Regular` (and so on per style). Embedding: installable (fsType 0). |
+| This font | Copyright lines kept, "Modifications (c) 2026 Rizonetech / Impossible OS." added. |
+| Identity | Vendor `RZNT`, version 1.002, unique ID `1.002;RZNT;LutetiumMono-Regular`. Embedding: installable (fsType 0). |
 | Name check | No typeface called "Lutetium" or "Lutetium Mono" was found in a web search. **Lutetia** (Jan van Krimpen, 1925, now also Lutetia Nova) is an existing serif with a similar name; the names differ and the designs are unrelated, so the name was kept as agreed for the collection, and is noted here. |
 
 ## Matching Lucida Console
@@ -84,7 +89,7 @@ Kept from DejaVu: `ccmp`, `mark`, `mkmk`, `liga`, `dlig`, `locl`, `case`, `rtbd`
   rearranged without moving any point).
 - Every added glyph drawn to sheets in all four styles and looked over (`checks/added-glyphs-*.png`).
 - Sample text and code at 9, 11, 13 and 16 px, hinted (`checks/small-sizes.png`, `checks/code-sample-sizes.png`), and at 40 px.
-- OTS (the browser font sanitiser): all 4 TTF and 4 WOFF2 files pass (`checks/ots.txt`). fontbakery was not run.
+- OTS (the browser font sanitiser): all 4 TTF and 4 WOFF2 files pass (`checks/ots.txt`). The original run covered OTS only.
 - What each build step did per style is in `checks/build-log.txt`.
 
 ## Install

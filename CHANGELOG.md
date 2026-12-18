@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.017 (18 December 2026)
+
+- Terbium 1.002 requests integer pixel sizes for hinting and sets the Regular flag for each separately named upright weight.
+- Tungsten Dings, Rhodium Web and Sulfur Symbol 1.002 register as Windows symbol fonts. Lutetium Mono 1.002 fills the empty modifier capital OU in Oblique. All advances stay unchanged.
+- Bismuth 1.002 draws Cyrillic Ѝ and ѝ in the three eight-pixel Unicode sizes and removes redundant Macintosh names from the outlines. The CP437 drawings stay unchanged.
+
 ## 2.016 (18 December 2026)
 
 - Iodine 1.002 imports 199 approved Impossible SDK symbols, including CalculatorBackspace at U+E94F. It fills four gaps and adds 13 legacy aliases. All other Fluent assignments and advances stay unchanged.

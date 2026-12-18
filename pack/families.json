@@ -549,7 +549,7 @@
       "replaces": "Wingdings, Wingdings 2, Wingdings 3",
       "base": "Noto Sans Symbols 2 and other Noto fonts",
       "widths": "208 to 223 shared slots match in width per style across 3 directly compared styles. Some line fields differ.",
-      "version": "1.001",
+      "version": "1.002",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -569,7 +569,7 @@
       "replaces": "Webdings",
       "base": "Noto Sans Symbols 2 and other Noto fonts",
       "widths": "223 of 223 shared slots match in width across 1 directly compared style. All line fields match.",
-      "version": "1.001",
+      "version": "1.002",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -589,7 +589,7 @@
       "replaces": "Symbol",
       "base": "STIX Two Math",
       "widths": "188 of 188 shared slots match in width across 1 directly compared style. Some line fields differ. The added Euro has no counterpart.",
-      "version": "1.001",
+      "version": "1.002",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -641,7 +641,7 @@
     {
       "slug": "terbium",
       "width_claim": "exact",
-      "layout_sha256": "a3b3f0c5d19599f137b9f574ae6404c0bcf3ebf31855d1c21c815382c11ed771",
+      "layout_sha256": "d2061b16e5f912822751403c286de396bd666a52c2bf60cdde7b5ef02ecf093d",
       "build": [["python3", "-I", "/recipe.py", "terbium"]],
       "measured_from": {
         "Terbium-Black": null,
@@ -669,7 +669,7 @@
       "replaces": "Trebuchet MS",
       "base": "Fira Sans",
       "widths": "603 of 603 shared characters match in width across 4 directly compared styles. Some line fields differ.",
-      "version": "1.001",
+      "version": "1.002",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -692,7 +692,7 @@
       "replaces": "Lucida Console",
       "base": "DejaVu Sans Mono",
       "widths": "643 of 644 shared characters match in width across 1 directly compared style. Some line fields differ.",
-      "version": "1.001",
+      "version": "1.002",
       "licence": "Bitstream-Vera",
       "licence_files": [
         "LICENSE"
@@ -929,7 +929,7 @@
       "replaces": "Terminal (bitmap)",
       "base": "Terminus and X11 misc-fixed",
       "widths": "Bitmap in Terminal's ten pixel cells, all 256 code page 437 characters",
-      "version": "1.001",
+      "version": "1.002",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"

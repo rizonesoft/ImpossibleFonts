@@ -1,5 +1,7 @@
 # Silicon 1.001
 
+[Current pack checks](../../../docs/quality/silicon.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 [Measured widths](../../../docs/widths.md). 14 to 22 of 708 shared characters match in width across 38 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
 
 Silicon is a serif for long documents and e-books that ask for **Sitka**. The six optical sizes retain Source Serif 4’s advances.

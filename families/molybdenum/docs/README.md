@@ -1,5 +1,7 @@
 # Molybdenum 1.001
 
+[Current pack checks](../../../docs/quality/molybdenum.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 Molybdenum is the Impossible OS stand-in for Microsoft's **Marlett**. Marlett is the small symbol font Windows and
 older Windows programs use to draw parts of the interface: the minimise, maximise, restore and close buttons, scroll
 and drop-down arrows, menu check marks and bullets, the layers of classic check boxes and radio buttons, and the size

@@ -1,5 +1,7 @@
 # Iodine 1.002
 
+[Current pack checks](../../../docs/quality/iodine.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 Iodine is the Impossible OS icon font. It stands in for **Segoe Fluent Icons** (Windows 11) and **Segoe MDL2
 Assets** (Windows 10). Apps written for Windows draw their toolbar, menu and title-bar icons by asking one of
 those fonts for a private-use code point, such as U+E713 for Settings or U+E8BB for Close. Iodine puts an

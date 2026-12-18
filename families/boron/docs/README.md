@@ -1,5 +1,7 @@
 # Boron 1.001
 
+[Current pack checks](../../../docs/quality/boron.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 [Measured widths](../../../docs/widths.md). 552 to 555 of 558 shared characters match in width across 4 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
 
 Boron is a sturdy old-style serif for headings, school documents and posters that ask for **Bookman Old Style**.

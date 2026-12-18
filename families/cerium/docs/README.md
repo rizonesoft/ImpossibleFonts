@@ -1,5 +1,7 @@
 # Cerium 1.001
 
+[Current pack checks](../../../docs/quality/cerium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 [Measured widths](../../../docs/widths.md). 542 to 554 of 558 shared characters match in width across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
 
 Cerium is a text serif with generous proportions for schoolbooks and long reading. It substitutes for **Century Schoolbook**.

@@ -1,5 +1,7 @@
 # Tellurium Mono 1.000
 
+[Current pack checks](../../../docs/quality/tellurium-mono.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 Tellurium Mono is the outline face for the console, shell and code editors. Built on Cascadia Code, it keeps ligatures off by default, fits block characters to the line and includes Powerline and prompt symbols.
 
 - Weights: ExtraLight 200, Light 300, Regular 400, SemiBold 600, Bold 700, each with an Italic,

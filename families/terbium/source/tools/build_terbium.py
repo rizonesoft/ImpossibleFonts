@@ -7,7 +7,7 @@ from fontTools.ttLib import TTFont
 import ttfautohint
 
 FIRA, OUT = sys.argv[1:3]
-VERSION = "1.001"
+VERSION = "1.002"
 DESC = "Terbium is a humanist sans derived from Fira Sans with additional currency signs and keyboard symbols."
 WEIGHTS = [("Thin", 100), ("ExtraLight", 200), ("Light", 300), ("Regular", 400), ("Medium", 500),
            ("SemiBold", 600), ("Bold", 700), ("ExtraBold", 800), ("Black", 900)]
@@ -124,4 +124,6 @@ if __name__ == "__main__":
         f.save(f"{OUT}/unhinted/{ps}.ttf")
         data = ttfautohint.ttfautohint(in_file=f"{OUT}/unhinted/{ps}.ttf", windows_compatibility=True,
                                        hint_composites=True, no_info=True)
-        open(f"{OUT}/ttf/{ps}.ttf", "wb").write(data)
+        with TTFont(io.BytesIO(data), recalcTimestamp=False) as hinted:
+            hinted["head"].flags |= 1 << 3
+            hinted.save(f"{OUT}/ttf/{ps}.ttf")

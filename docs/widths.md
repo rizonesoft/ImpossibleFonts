@@ -269,7 +269,7 @@ Public layout SHA-256 `2e944e8391f510f780c7a98479c8eda9ed60083511c84ee63a160a45c
 | --- | --- | ---: | ---: | ---: | --- |
 | ManganeseMath-Regular | direct | 90 | 3479 | 213281/256000 | !!!!!!!!= |
 
-## Tungsten Dings 1.001 (exact)
+## Tungsten Dings 1.002 (exact)
 
 Public layout SHA-256 `6512d85f0e58675ab0e3e7de8f9761b1a95d292b6afe1df328be08d68e0839bf`
 
@@ -279,7 +279,7 @@ Public layout SHA-256 `6512d85f0e58675ab0e3e7de8f9761b1a95d292b6afe1df328be08d68
 | TungstenDings2-Regular | direct | 217 | 0 | 0 | ===!!!=== |
 | TungstenDings3-Regular | direct | 208 | 0 | 0 | ===!!!=== |
 
-## Rhodium Web 1.001 (exact)
+## Rhodium Web 1.002 (exact)
 
 Public layout SHA-256 `9cf1566f44942835fd75af383e4db69f6a6441d19b645e025aca063fc8baec9c`
 
@@ -287,7 +287,7 @@ Public layout SHA-256 `9cf1566f44942835fd75af383e4db69f6a6441d19b645e025aca063fc
 | --- | --- | ---: | ---: | ---: | --- |
 | RhodiumWeb-Regular | direct | 223 | 0 | 0 | ========= |
 
-## Sulfur Symbol 1.001 (exact)
+## Sulfur Symbol 1.002 (exact)
 
 Public layout SHA-256 `d942a7aaf1f8be89a9a0c2eb5bc381899e4b873bb11b7588f54032ae491e6ffa`
 
@@ -306,9 +306,9 @@ Public layout SHA-256 `9bc8cbd0964b22b55676c362d108424cd75af1ac97ad2937d9db7e86d
 | Thallium-Oblique | unpaired | null | null | null | null |
 | Thallium-Regular | direct | 2978 | 11 | 1 | ======!!= |
 
-## Terbium 1.001 (exact)
+## Terbium 1.002 (exact)
 
-Public layout SHA-256 `a3b3f0c5d19599f137b9f574ae6404c0bcf3ebf31855d1c21c815382c11ed771`
+Public layout SHA-256 `d2061b16e5f912822751403c286de396bd666a52c2bf60cdde7b5ef02ecf093d`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -331,7 +331,7 @@ Public layout SHA-256 `a3b3f0c5d19599f137b9f574ae6404c0bcf3ebf31855d1c21c815382c
 | Terbium-Thin | unpaired | null | null | null | null |
 | Terbium-ThinItalic | unpaired | null | null | null | null |
 
-## Lutetium Mono 1.001 (partial)
+## Lutetium Mono 1.002 (partial)
 
 Public layout SHA-256 `9cb9aa2cdc7394f2b50e79fbb2fd60aab864175fdcbe5f35936461e5ee728b82`
 

@@ -1,4 +1,4 @@
-"""Build Bismuth 1.001: every cell size in BDF, PCF, PSF2, one Windows .FON, pixel-outline TTF and WOFF2.
+"""Build Bismuth 1.002: every cell size in BDF, PCF, PSF2, one Windows .FON, pixel-outline TTF and WOFF2.
 Usage: python3 build_bismuth.py OUT INPUTS BDFTOPCF"""
 import os, sys, subprocess, gzip, shutil, json
 here=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,here)

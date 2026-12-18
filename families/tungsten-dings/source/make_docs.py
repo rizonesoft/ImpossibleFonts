@@ -65,7 +65,7 @@ with publication(root) as root:
         # coverage + gaps
         missing = [s for s in origslots if s not in filled and s != 0x20]
         with open(os.path.join(docs, f'{slug}-coverage.txt'), 'w') as f:
-            f.write(f'{fam} 1.001 against {orig}\n')
+            f.write(f'{fam} 1.002 against {orig}\n')
             f.write(f'Slots that hold a glyph in {orig}: {len(origslots)} (including the space)\n')
             f.write(f'Filled in {fam}: {len(filled) + 1} (including the space)\n')
             f.write(f'Gaps: {len(missing)}\n')
@@ -83,7 +83,7 @@ with publication(root) as root:
             chunk = rows[page * per:(page + 1) * per]
             nrows = (len(chunk) + cols - 1) // cols
             im = Image.new('RGB', (cols * cw, 40 + nrows * ch_), 'white'); d = ImageDraw.Draw(im)
-            d.text((10, 8), f'{fam} 1.001, review sheet {page + 1}', font=LABB, fill='black')
+            d.text((10, 8), f'{fam} 1.002, review sheet {page + 1}', font=LABB, fill='black')
             for i, r in enumerate(chunk):
                 s = int(r['slot'], 16); x = (i % cols) * cw; y = 40 + (i // cols) * ch_
                 d.rectangle([x, y, x + cw - 1, y + ch_ - 1], outline='#ccc')

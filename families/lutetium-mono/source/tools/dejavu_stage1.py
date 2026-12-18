@@ -100,6 +100,20 @@ def build(SRC, cfg, srcfile, outname, upfile, family, st2, typo, weight, version
         add(f"uni{c:04X}", [c], (glyph_from(lambda pen, cs=cs: draw_contours(pen, cs)), adv(f, cm[base])), "Microsoft-font coverage")
     # ---------- 3. keys
     ref = load(os.path.join(SRC, "DejaVuSans.ttf")); kb = bounds(ref, 'uni2318'); kad = adv(ref, 'uni2318')
+    # Mono Oblique alone maps modifier capital OU to an empty glyph.
+    if mono and 0x1D3D in cm and not f["glyf"][cm[0x1D3D]].numberOfContours:
+        name = cm[0x1D3D]
+        source = ref.getBestCmap()[0x1D3D]
+        left, bottom, right, top = bounds(ref, source)
+        x0, y0, x1, y1 = bounds(f, cm[0x1D3C], un)
+        a, _, b, _ = bounds(ref, ref.getBestCmap()[0x1D3C])
+        sx, sy = (x1 - x0) / (b - a), (y1 - y0) / (top - bottom)
+        dx = (x0 + x1 - sx * (left + right)) / 2
+        transform = Transform(1, 0, sl, 1, 0, 0).translate(dx, y0 - sy * bottom).scale(sx, sy)
+        glyph = glyph_from(lambda pen: copy_outline(ref, source, pen, transform))
+        glyph.recalcBounds(f["glyf"])
+        f["glyf"][name] = glyph
+        f["hmtx"][name] = (cell, glyph.xMin)
     P = dict(key_t=max(40, round(bar * 0.9)), key_x0=kb[0], key_x1=kb[2], key_y0=kb[1], key_y1=kb[3], key_adv=kad)
     if condensed:
         k = adv(f, 'H') / adv(ref, 'H'); P.update(key_x0=kb[0]*k, key_x1=kb[2]*k, key_adv=kad*k)

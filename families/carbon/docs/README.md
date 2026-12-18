@@ -1,5 +1,7 @@
 # Carbon 1.000
 
+[Current pack checks](../../../docs/quality/carbon.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
+
 [Measured widths](../../../docs/widths.md). 2112 to 2114 of 2120 shared characters match in width across 4 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
 
 Carbon is a document sans serif for files that ask for **Calibri**. Its base is Carlito.

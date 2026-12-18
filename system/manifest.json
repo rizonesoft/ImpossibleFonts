@@ -965,7 +965,7 @@
    "name": "Bismuth",
    "role": "console",
    "replaces": "Terminal (bitmap)",
-   "version": "1.001",
+   "version": "1.002",
    "licence": "OFL-1.1",
    "protected": true
   },
@@ -1091,7 +1091,7 @@
    "name": "Lutetium Mono",
    "role": "document",
    "replaces": "Lucida Console",
-   "version": "1.001",
+   "version": "1.002",
    "licence": "Bitstream-Vera",
    "protected": false
   },
@@ -1154,7 +1154,7 @@
    "name": "Rhodium Web",
    "role": "symbols",
    "replaces": "Webdings",
-   "version": "1.001",
+   "version": "1.002",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1181,7 +1181,7 @@
    "name": "Sulfur Symbol",
    "role": "symbols",
    "replaces": "Symbol",
-   "version": "1.001",
+   "version": "1.002",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1199,7 +1199,7 @@
    "name": "Terbium",
    "role": "document",
    "replaces": "Trebuchet MS",
-   "version": "1.001",
+   "version": "1.002",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1226,7 +1226,7 @@
    "name": "Tungsten Dings",
    "role": "symbols",
    "replaces": "Wingdings, Wingdings 2, Wingdings 3",
-   "version": "1.001",
+   "version": "1.002",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -4668,7 +4668,7 @@
    "file": "Bismuth.fon",
    "slug": "bismuth",
    "bytes": 55872,
-   "sha256": "f7a3666ee7bc8544974c279443abb7785e2981e714e24f2dc4102084868b01e1",
+   "sha256": "89e1270b3c83aee3a5ff2b2343e83df48594e76e4d1f1f313cc63817f6bf3057",
    "faces": [
     {
      "encoding": "cp437",
@@ -5016,8 +5016,8 @@
   {
    "file": "Bismuth10x18-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 119536,
-   "sha256": "9f3fb2660509bd52e99ebee139962af42b662729e6e3c05010cf1fa077d5f9fc",
+   "bytes": 118740,
+   "sha256": "d0c2eb097f4560683075b8cbb38328582c2d1384459d64ffbaec7221a95e6824",
    "faces": [
     {
      "family": "Bismuth 10x18",
@@ -5091,8 +5091,8 @@
   {
    "file": "Bismuth12x16-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 113420,
-   "sha256": "80a592f1bd92b619808ae761af64c7b4747fc26216bdc3d1240b4196a34aa59e",
+   "bytes": 112624,
+   "sha256": "37d034d0b97be96d2c260bb205c504a9c3b7354127776a8f7a82e7129b97c855",
    "faces": [
     {
      "family": "Bismuth 12x16",
@@ -5166,8 +5166,8 @@
   {
    "file": "Bismuth16x12-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 103340,
-   "sha256": "6ffd0f12eeb6a738f99b62bc27e54aec2db94da6117a28b85c73506c27141667",
+   "bytes": 102544,
+   "sha256": "cfbacfad0388bf5237facfd0d361b77d52324e44650f4609195b026d73a9d5da",
    "faces": [
     {
      "family": "Bismuth 16x12",
@@ -5241,8 +5241,8 @@
   {
    "file": "Bismuth16x8-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 101224,
-   "sha256": "e2abe5edfd7bc3fb4c1c48062c1c6a0b57ec7fe0e3ea73f1088a2850c7ba84bc",
+   "bytes": 100568,
+   "sha256": "b1f12cab36e320a2038654c487b6bcae59c4301fa5cae3ce3423bbb9c5252608",
    "faces": [
     {
      "family": "Bismuth 16x8",
@@ -5307,8 +5307,8 @@
   {
    "file": "Bismuth4x6-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 58476,
-   "sha256": "90c30ba63bd65eccbf83912f46ab2683c1f6b26a86a495f7cefea36f338e7b0e",
+   "bytes": 57688,
+   "sha256": "30ab86fd82a024c0282767f643a937e6b6114a50d085d58997162447d3320989",
    "faces": [
     {
      "family": "Bismuth 4x6",
@@ -5372,8 +5372,8 @@
   {
    "file": "Bismuth5x12-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 104184,
-   "sha256": "beddb45754b27a60da84abf275c1237573d6908b7ab4f742b74e1b36284b02a3",
+   "bytes": 103388,
+   "sha256": "35a00e0a659ff91e1f050a39c0f6faabaf32cfad9f679172b60329685b0c0f66",
    "faces": [
     {
      "family": "Bismuth 5x12",
@@ -5447,8 +5447,8 @@
   {
    "file": "Bismuth6x8-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 96676,
-   "sha256": "2efd5d0441b2d6285e90684fbd3c58055bd64278e3fa442e00179f5c71aa4312",
+   "bytes": 96020,
+   "sha256": "32edfce65b368489aea00c56a1316b31e706de64f02dead2cbb4405b78c33c24",
    "faces": [
     {
      "family": "Bismuth 6x8",
@@ -5513,8 +5513,8 @@
   {
    "file": "Bismuth7x12-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 106252,
-   "sha256": "02533c9d3802bc15e53094b0f40994fdfefd23de6cc1bf6706bc31ef5f5b924b",
+   "bytes": 105456,
+   "sha256": "668bc96055b109e23aec045d92a85169ff8f50cf33d1573abc71636ab0a98644",
    "faces": [
     {
      "family": "Bismuth 7x12",
@@ -5588,8 +5588,8 @@
   {
    "file": "Bismuth8x12-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 99352,
-   "sha256": "232d336651a3174dbb134ada2323d778ef50f182eeeb8ebb7cf55f9c2755f37f",
+   "bytes": 98556,
+   "sha256": "fcb52b503a128c667d7e15eed16da783c20bfcd1441ced043c08b0afe19b6a2f",
    "faces": [
     {
      "family": "Bismuth 8x12",
@@ -5663,8 +5663,8 @@
   {
    "file": "Bismuth8x8-Regular.ttf",
    "slug": "bismuth",
-   "bytes": 98300,
-   "sha256": "3c8928edd91611bfaeccc51a96eb793ce3b33ca11ab17dbdebb046874d54c07c",
+   "bytes": 97652,
+   "sha256": "7fac2980606e0211220ec066093f27558fe49c5e7870d488e6fb698e54b08d18",
    "faces": [
     {
      "family": "Bismuth 8x8",
@@ -14139,7 +14139,7 @@
    "file": "LutetiumMono-Bold.ttf",
    "slug": "lutetium-mono",
    "bytes": 326308,
-   "sha256": "dbc470b07400b36d3501185c46983eaccb0d5c2c463a28e17b51a6f321b7cbd2",
+   "sha256": "e9a1df2c4940d8238e26df3247b5605408b4d25839d9e39a6cda1fceadcd4a56",
    "faces": [
     {
      "family": "Lutetium Mono",
@@ -14290,7 +14290,7 @@
    "file": "LutetiumMono-BoldOblique.ttf",
    "slug": "lutetium-mono",
    "bytes": 308136,
-   "sha256": "5470f834e6b4e61c2d7e5971bc6ff8da38d71e8583af9d7f032825acb9832505",
+   "sha256": "32d24b9a2530f1f52537ab4699cdbcbad0d3d1cf0e19501d610c365ca757f1d4",
    "faces": [
     {
      "family": "Lutetium Mono",
@@ -14431,8 +14431,8 @@
   {
    "file": "LutetiumMono-Oblique.ttf",
    "slug": "lutetium-mono",
-   "bytes": 312244,
-   "sha256": "da61eca9063bf52ef3f0f3bb5072fb0f2914a1dc8b41c43b5b9368bf73923651",
+   "bytes": 312448,
+   "sha256": "2d20149d3b1b25e3e78a95d3bd7699fc575db460d37a6c9692a3e9ec50a3ca4e",
    "faces": [
     {
      "family": "Lutetium Mono",
@@ -14574,7 +14574,7 @@
    "file": "LutetiumMono-Regular.ttf",
    "slug": "lutetium-mono",
    "bytes": 330952,
-   "sha256": "359b7d7d13506d402c73c3a41df49a2850c4373bcd334f825d638c6aee587212",
+   "sha256": "5f60c4f9fdd2e4b19c904ef8e576dff502e4cb5df7c8dc81a477abcdb663fa2a",
    "faces": [
     {
      "family": "Lutetium Mono",
@@ -21502,8 +21502,8 @@
   {
    "file": "RhodiumWeb-Regular.ttf",
    "slug": "rhodium-web",
-   "bytes": 101488,
-   "sha256": "6330455175378a9fda28130f589cce23743bc649cbd4a972ed479f6f3c3d51ab",
+   "bytes": 101656,
+   "sha256": "5ac99421eeab99df7f66cdbc37859eeb224d1ba51d16110aaf53718d42a92954",
    "faces": [
     {
      "family": "Rhodium Web",
@@ -25045,8 +25045,8 @@
   {
    "file": "SulfurSymbol-Regular.ttf",
    "slug": "sulfur-symbol",
-   "bytes": 40140,
-   "sha256": "b85c22cb1a64b1632f5aa9d1cb8576a3605043892ae1dc02db438608d3181f12",
+   "bytes": 40264,
+   "sha256": "cedd56029fa3e0b5a722d88ee07ff46253d2e843b6b152752cb92284ad06bfcd",
    "faces": [
     {
      "family": "Sulfur Symbol",
@@ -26079,7 +26079,7 @@
    "file": "Terbium-Black.ttf",
    "slug": "terbium",
    "bytes": 939548,
-   "sha256": "a15541ee74ac4aa0db6c7861a7522b626235d88a348206ad45ee3b809cd21a2e",
+   "sha256": "728f9231d48d1dddbd7f9fa3e42ec6c636ccdb10827b62fb11781289db3f62e2",
    "faces": [
     {
      "family": "Terbium",
@@ -26179,7 +26179,7 @@
    "file": "Terbium-BlackItalic.ttf",
    "slug": "terbium",
    "bytes": 989736,
-   "sha256": "938ff48646f9b5e5547d3af98e07c7ca30287779dffa3a60590133b67f493825",
+   "sha256": "8fe03ef99ead5ff3b2c185984955b3b1b1d6b6d24230561bd6d9082b6df792a2",
    "faces": [
     {
      "family": "Terbium",
@@ -26279,7 +26279,7 @@
    "file": "Terbium-Bold.ttf",
    "slug": "terbium",
    "bytes": 891024,
-   "sha256": "c9b60f77f4ac9487306cc3697aa356ab8e7957733f376006c607d6a7b6ec810e",
+   "sha256": "1e24566e8c48f05d27f0ed3abb3533a4e3c15a77660d1a3998fe2976f47e834e",
    "faces": [
     {
      "family": "Terbium",
@@ -26379,7 +26379,7 @@
    "file": "Terbium-BoldItalic.ttf",
    "slug": "terbium",
    "bytes": 942416,
-   "sha256": "0717dfc349012281f05ddbd04241bfcbe666447af546a6b851834c2dd8b8c111",
+   "sha256": "5fdad3491bac63a57e787d84974bbf0245f9a2bb807f026af8d94bf64ac9c106",
    "faces": [
     {
      "family": "Terbium",
@@ -26479,7 +26479,7 @@
    "file": "Terbium-ExtraBold.ttf",
    "slug": "terbium",
    "bytes": 911636,
-   "sha256": "38529eb12eb3e9023cd3c63eaa07431418083a2761fd88824a003ee444aaf874",
+   "sha256": "f4b3866501efe04db16337cc2a1dc1317a241b470a2c2ace0f9202997ec49727",
    "faces": [
     {
      "family": "Terbium",
@@ -26579,7 +26579,7 @@
    "file": "Terbium-ExtraBoldItalic.ttf",
    "slug": "terbium",
    "bytes": 997628,
-   "sha256": "94c243b620d931d6fad7b43611ba9e873c49652cbdc26ac67b98f860ccf6e313",
+   "sha256": "650289abcfd4fdfa54b0cdbc46663dae1002a1220fd00b3ef04caf4e7d8dd0c0",
    "faces": [
     {
      "family": "Terbium",
@@ -26679,7 +26679,7 @@
    "file": "Terbium-ExtraLight.ttf",
    "slug": "terbium",
    "bytes": 791144,
-   "sha256": "eaac828d80374323e15c93dfd632dd520c0b0bc22d9b9b8b3c7feb068fd86ea9",
+   "sha256": "a2da324f7d9426125c7064584c5c7ca13af798b39c1bfe86a2e14ee9af12c465",
    "faces": [
     {
      "family": "Terbium",
@@ -26779,7 +26779,7 @@
    "file": "Terbium-ExtraLightItalic.ttf",
    "slug": "terbium",
    "bytes": 834248,
-   "sha256": "5454890cbf650dd512c31add21df2fb7b41de7c8caf188262da0ac8cde235fea",
+   "sha256": "13a942ab9d2aca941e6034798e26e7dec52b36ea1317cb50bc9d52dc95222a03",
    "faces": [
     {
      "family": "Terbium",
@@ -26879,7 +26879,7 @@
    "file": "Terbium-Italic.ttf",
    "slug": "terbium",
    "bytes": 856940,
-   "sha256": "0df850bfca2ef58e0c1c784fe41fabdf24d597490c4edcfd95c1abdf5ec9b1aa",
+   "sha256": "d0519518c7e25d1d15888b6a93f07de5fc842e469d756d0b49a6827f176e430c",
    "faces": [
     {
      "family": "Terbium",
@@ -26979,7 +26979,7 @@
    "file": "Terbium-Light.ttf",
    "slug": "terbium",
    "bytes": 806392,
-   "sha256": "7855307f28af207a660512975367187a068761a6b61ad1abea73f7c656b465a5",
+   "sha256": "d4be047dc0a0d2da9639307ef24adb1ed0b70fc8c0ea9e10d4cb0859c45e9b0e",
    "faces": [
     {
      "family": "Terbium",
@@ -27079,7 +27079,7 @@
    "file": "Terbium-LightItalic.ttf",
    "slug": "terbium",
    "bytes": 847324,
-   "sha256": "77cb82d5182a049b2e3ca1cd9e25a26bc966a42efe46986a301195eef4b80b54",
+   "sha256": "de0709ebb9914bf1c7f7e6023db9cc57f23082c462ba9d8a8993592c1a089b95",
    "faces": [
     {
      "family": "Terbium",
@@ -27179,7 +27179,7 @@
    "file": "Terbium-Medium.ttf",
    "slug": "terbium",
    "bytes": 829044,
-   "sha256": "59babb1fa7c7d25c0042e1d6c6e0a9ac51215c766f62fc49bb4a80e0f8452f57",
+   "sha256": "bfd19afcc3d4f24de15a22694586f30acb8fc1121c2a7d8724813de972efbe9b",
    "faces": [
     {
      "family": "Terbium",
@@ -27279,7 +27279,7 @@
    "file": "Terbium-MediumItalic.ttf",
    "slug": "terbium",
    "bytes": 871884,
-   "sha256": "2a089bfd4bd18150349e5ebbf731130096253cf8e2725a55d6cc51c7aac7ff50",
+   "sha256": "da5e5841f4c3f86eb7101b4c10c8303514fbaa9e0fe8b8b6ddd4b8ccdf6e2496",
    "faces": [
     {
      "family": "Terbium",
@@ -27379,7 +27379,7 @@
    "file": "Terbium-Regular.ttf",
    "slug": "terbium",
    "bytes": 822460,
-   "sha256": "d957b9fc5a68be3fe4209406e303ece4f3b00f8d51b823d835070e9226d76e6b",
+   "sha256": "4df111123b068f60b354d73c2d93ff89267f696e98b15cb99e279b2ac3385c00",
    "faces": [
     {
      "family": "Terbium",
@@ -27479,7 +27479,7 @@
    "file": "Terbium-SemiBold.ttf",
    "slug": "terbium",
    "bytes": 891632,
-   "sha256": "a931b7365f0235fb6c15b2155a4927910249b1ea8e46f810ae68df11754fc73e",
+   "sha256": "df85a2b8184e370c53d5b18429f5978a6e5f5439db2894bd835e0ca42e6dc359",
    "faces": [
     {
      "family": "Terbium",
@@ -27579,7 +27579,7 @@
    "file": "Terbium-SemiBoldItalic.ttf",
    "slug": "terbium",
    "bytes": 928664,
-   "sha256": "a76f15c381483efc7ed2923267f74cc8516f4592fd8fd497c610c03d2d80c065",
+   "sha256": "0f18135d8da6f52829232523c581a2ef9f54be46e4d79341400cc368d4f661ad",
    "faces": [
     {
      "family": "Terbium",
@@ -27679,7 +27679,7 @@
    "file": "Terbium-Thin.ttf",
    "slug": "terbium",
    "bytes": 775148,
-   "sha256": "74a822d1c1ea6dba44b13425c533122341a7da1318cc596cf0a454346142e253",
+   "sha256": "66fbbae0097e345c127e2312b06604c2cbef1cabd4f7d41e7f1165abd8f1d5bc",
    "faces": [
     {
      "family": "Terbium",
@@ -27779,7 +27779,7 @@
    "file": "Terbium-ThinItalic.ttf",
    "slug": "terbium",
    "bytes": 810320,
-   "sha256": "1675dfd17c3b1b6f665f282875d5f1ea30fe4d067bde0f870908b334e931b4c6",
+   "sha256": "4fc8337fa763c04f3c9cdf3b7deb9515a95b28b79da49468664595559581ec85",
    "faces": [
     {
      "family": "Terbium",
@@ -29538,8 +29538,8 @@
   {
    "file": "TungstenDings-Regular.ttf",
    "slug": "tungsten-dings",
-   "bytes": 62700,
-   "sha256": "cb84ad15b72917eb6c0a23ac6a3a266b145febfa8048fa8d5c9288f5906e84cb",
+   "bytes": 62868,
+   "sha256": "c16579b17c5aeb9d2067ffbf08983c2295f85037d14810587543e5b9ebc9bdcb",
    "faces": [
     {
      "family": "Tungsten Dings",
@@ -29571,8 +29571,8 @@
   {
    "file": "TungstenDings2-Regular.ttf",
    "slug": "tungsten-dings",
-   "bytes": 47376,
-   "sha256": "27e356326a757a5fbf3615d51b3bc2db1e24bc7a2485f5e132bb1775068cc5b1",
+   "bytes": 47544,
+   "sha256": "136390b443be19a126262ab21cf31c1efb074ba79dfca4105b1d842c4a6092ac",
    "faces": [
     {
      "family": "Tungsten Dings 2",
@@ -29604,8 +29604,8 @@
   {
    "file": "TungstenDings3-Regular.ttf",
    "slug": "tungsten-dings",
-   "bytes": 15772,
-   "sha256": "2715459fac3e906698e33e9359c44679f192915fdb126e93095316da22be3ab8",
+   "bytes": 15940,
+   "sha256": "c72081dcafb84dc9b73bfe39d318138e503bd1130c35ea2dbcb7a9f824470d99",
    "faces": [
     {
      "family": "Tungsten Dings 3",
