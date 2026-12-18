@@ -372,7 +372,9 @@ Old programs place window buttons by the size of Marlett's glyphs. Molybdenum wa
 
 ## 8. Iodine built from the approved symbols
 
-Iodine has 1,017 icons from Fluent UI System Icons today, and 199 of the SDK's 203 share their code points.
+> **Started:** 2026-12-18T08:57Z
+
+**Corrected 2026-12-18:** Iodine 1.001 maps 1,017 Fluent slots. Of the 204 reviewed SDK symbols, 200 already have a drawing here. The 199 approvals replace 195 drawings and fill four gaps. Five refusals keep Fluent. The 13 legacy aliases are additional slots.
 
 **Phase:** 2
 **Needs:** none
@@ -380,7 +382,11 @@ Iodine has 1,017 icons from Fluent UI System Icons today, and 199 of the SDK's 2
 
 **Requested-by:** impossible/main 1797448269334050-3d5bd4
 
-Impossible SDK owns the symbols, names, drawing code and controls. Iodine carries the approved symbols at their Segoe code points. Judge them beside Selenium UI. Impossible Brand owns program identities. Keep the Fluent Backspace drawing at E94F, E750, E925, E926 and EB96 until the SDK ships an approved CalculatorBackspace. Import that drawing through this section only for the code points the SDK names and mark those rows SDK in `families/iodine/docs/sources.csv`. Verify the other entries keep their existing source. Do not draw a replacement here.
+Impossible SDK owns the symbols, names, drawing code and controls. Iodine carries the approved symbols at their Segoe code points. Judge them beside Selenium UI. Impossible Brand owns program identities. Import the approved CalculatorBackspace only at E94F. Keep E750, E925, E926 and EB96 Fluent. Assign separate glyphs only to approved manifest entries and their explicit aliases. Mark those rows SDK in `families/iodine/docs/sources.csv`. Verify the other entries keep their existing source. Do not draw a replacement here.
+
+**Threat model:** Build offline in isolation from the two pinned Fluent fonts and verified MIT SDK inputs vendored under the family source. Bind approvals to exact entries and SVG hashes. Reject unsafe paths, links, duplicates and missing or changed inputs. Parse only the required drawing primitives without external resources. Never write to SDK or OS. Stage the full publication separately, lock promotion, verify prior and new bytes, exercise contention, sharing denial, disk failure, interruption, recovery and retry without losing intervening edits. Publish only reviewed, licensed material.
+
+Compute the optical scale from the full Fluent selection before substitutions. Compare all surviving outlines and advances with 1.001. Expand strokes and subtract masks at 20 px before quadratic conversion. Check scalable outlines separately from exact 20 px coverage using the pinned SDK renderer and FreeType. Verify desktop, web and pack files. Refresh coverage, gaps, catalogue, specimens, site, version and release together.
 
 **Build order:**
 
@@ -390,7 +396,7 @@ Impossible SDK owns the symbols, names, drawing code and controls. Iodine carrie
 - [ ] Convert the 20 px drawings to outlines on Iodine's grid in `families/iodine/source/`, keeping each advance width. Done when: a rendered glyph at 20 px equals the SDK's own rendering pixel for pixel, for all of them. Cheaper substitute: the 16 px drawing scaled.
 - [ ] Take only symbols with an approval for their present drawing. Done when: a test plants an unapproved one and the build keeps the Fluent drawing. Cheaper substitute: taking what the pin has.
 - [ ] Give the 13 older code points of `icons/legacy-aliases.json` the same glyphs. Done when: a test draws each pair alike. Cheaper substitute: leaving them empty.
-- [ ] Write the source of every code point to `families/iodine/docs/sources.csv`: SDK, Fluent or empty. Done when: the three counts add up to the 1,578 documented code points. Cheaper substitute: a count.
+- [ ] Write the source of every code point to `families/iodine/docs/sources.csv`: SDK, Fluent or empty. Done when: the base inventory has 199 SDK, 822 Fluent and 557 empty slots. Count 13 more SDK aliases separately for 1,591 total, excluding spaces. Retain the Fluent baseline for comparison. Cheaper substitute: a count.
 - [ ] State both MIT notices in the font, `LICENSE.txt` and `LICENSES.md`. Done when: both are there. Cheaper substitute: one notice.
 - [ ] Look at the finished font at 16, 20 and 48 px, all SDK glyphs, in GDI or FreeType. Done when: the sheets are in the review. Cheaper substitute: the cards of section 3.
 - [ ] Commit: `iodine: drawn by Impossible SDK`
@@ -407,7 +413,7 @@ The OS copy of the pack is compared with its pin every day. The symbols need the
 
 **Requested-by:** impossible/main 1797448269334050-3d5bd4
 
-Watch for CalculatorBackspace through `behind`. Until the comparison exists, a shipment message from the SDK also triggers the section 8 approval and import checks. Route program requests for symbols to `impossible/apps` with the original message ID. Check the SDK manifest, roadmap and Heliograph log before requesting missing work. Include the meaning, program, control, sizes, styles, known Segoe code points and a picture. Record the request ID on the owning roadmap. Programs consume their pinned SDK through Impossible UI. A preview stand-in is removed when the SDK pin advances and the rendered result is checked.
+Watch for subsequent CalculatorBackspace changes through `behind`. Until the comparison exists, a shipment message from the SDK also triggers the section 8 approval and import checks. Route program requests for symbols to `impossible/apps` with the original message ID. Check the SDK manifest, roadmap and Heliograph log before requesting missing work. Include the meaning, program, control, sizes, styles, known Segoe code points and a picture. Record the request ID on the owning roadmap. Programs consume their pinned SDK through Impossible UI. A preview stand-in is removed when the SDK pin advances and the rendered result is checked.
 
 **Build order:**
 
