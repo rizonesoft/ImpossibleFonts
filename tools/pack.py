@@ -395,7 +395,9 @@ def recover(root):
         current, backup = inventory(system), inventory(retired)
         if backup is not None and backup != old:
             raise PackError("intervening edit to retired pack")
-        if current not in (None, old, new) and directory_id(system) == staged:
+        if current is not None and directory_id(system) == staged:
+            # The journal is still live, so final input verification never committed.
+            # Roll back even byte-perfect output when source stability is unknown.
             # Only move our own staged directory. Keep the edited bytes for inspection.
             saved = Path(tempfile.mkdtemp(prefix="pack-conflict-", dir=work.parent))
             os.replace(system, saved)
@@ -456,9 +458,14 @@ def replace(root, holds, old, new, snapshot):
         if old is not None and inventory(system) is None and inventory(retired) == old:
             os.replace(retired, system)
         raise
-    if inventory(system) != new:
+    try:
+        if inventory(system) != new:
+            raise PackError("intervening edit after pack exchange")
+        if inputs(root) != snapshot:
+            raise PackError("pack inputs changed during exchange")
+    except BaseException:
         recover(root)
-        raise PackError("intervening edit after pack exchange")
+        raise
     discard(work)
 
 

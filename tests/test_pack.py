@@ -261,6 +261,25 @@ class Pack(unittest.TestCase):
         self.run_pack("build")
         self.run_pack("check")
 
+    def test_edit_after_exchange(self):
+        self.run_pack("build")
+        system = self.root / "system"
+        previous = pack.listing(system)
+        self.registry.write_text(self.registry.read_text() + "\n")
+        rename = os.replace
+
+        def late(src, dst):
+            rename(src, dst)
+            if src.name == "new":
+                self.registry.write_text('"Symbol"="Selenium UI"\n')
+
+        with mock.patch.object(os, "replace", late):
+            self.refused("changed")
+        self.assertEqual(pack.listing(system), previous)
+        self.assertEqual(self.registry.read_text(), '"Symbol"="Selenium UI"\n')
+        self.run_pack("build")
+        self.run_pack("check")
+
     def test_pack_restart(self):
         self.run_pack("build")
         system = self.root / "system"
