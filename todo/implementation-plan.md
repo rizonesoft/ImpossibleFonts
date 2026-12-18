@@ -32,7 +32,7 @@ Sections: 17 | Checklist items: 121
 
 ### Phase 2: Font quality
 
-Sections: 21 | Checklist items: 124
+Sections: 21 | Checklist items: 125
 
 | Status | Reference   | Deliverable                                     | Needs                         | Items |
 | ------ | ----------- | ----------------------------------------------- | ----------------------------- | ----- |
@@ -41,7 +41,7 @@ Sections: 21 | Checklist items: 124
 | [x]    | D02 T01 §3  | SDK symbols judged one by one                   | none                          | 7     |
 | [x]    | D02 T01 §4  | Bismuth on a real Windows console               | windows-host, display-session | 5     |
 | [x]    | D02 T01 §5  | Cyrillic in Selenium UI                         | windows-host                  | 7     |
-| [ ]    | D02 T01 §6  | Drawn italic for Selenium UI                    | none                          | 6     |
+| [ ]    | D02 T01 §6  | Drawn italic for Selenium UI                    | windows-host                  | 7     |
 | [x]    | D02 T01 §7  | Molybdenum measured against Marlett             | windows-host                  | 6     |
 | [ ]    | D02 T01 §8  | Iodine built from the approved symbols          | none                          | 7     |
 | [ ]    | D02 T01 §9  | Sync and drift detection with the SDK's symbols | none                          | 8     |
@@ -60,4 +60,4 @@ Sections: 21 | Checklist items: 124
 
 Progress: 21/38 verified sections, 1 withdrawn, 8 ready to run now.
 
-Checklist: 152/245 items completed (includes Commit items).
+Checklist: 152/246 items completed (includes Commit items).

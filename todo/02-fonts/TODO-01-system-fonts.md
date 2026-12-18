@@ -278,25 +278,32 @@ The same as section 2, for Russian, Ukrainian, Belarusian, Bulgarian, Serbian an
 
 ## 6. Drawn italic for Selenium UI
 
-The owner asked for it on 2026-12-15, after the interface and language work. The italics are slanted uprights apart from the family of a and the letter ae.
+> **Started:** 2026-12-18T04:13Z
+
+The owner asked for drawn italics on 2026-12-15 after the interface and language work.
 
 **Phase:** 2
-**Needs:** none
+**Needs:** windows-host
 **Surface:** no
+
+**Threat model:** WSL Python builds from pinned open sources in the isolated recipe. The licensed Windows host supplies only the approved private numeric selection. Keep reference files, measurements and selection identity out of the checkout and logs. Reject links, special files, changed inputs and competing writers. Lock measurements, rebuild and pack publication. Stage outputs with verified prior and candidate copies, refuse intervening edits, restore after interrupted or failed replacement and verify a clean retry. Never publish mixed output. Leave OS installation and system settings to their owning lane.
+
+**Corrected 2026-12-18:** Section 5 already supplied drawn Cyrillic and regional forms. Compare those shapes with two open italic families and keep the approved drawings unless the comparison demonstrates a defect. Use Source Sans 3 Italic, already pinned for Cyrillic, and Selawik geometry for the eight Latin letters. Fit to the existing x-height and slant in the generated UFO masters before building ligatures and accented forms. Preserve the Greek obliques from section 2, whose note set the order of the italic work. This section specifies Latin and Cyrillic. Keep the Greek limitation explicit.
 
 **Build order:**
 
-1. Draw the letters that differ in a true italic. Done when: the proof shows them.
-2. Build every style from them. Done when: all six italics have them.
+1. Draw and compare. Done when: the prior release fails the new checks and the new forms pass.
+2. Build every style. Done when: all five static italics and the variable italic agree in both formats.
 
-- [ ] Draw e, f, k, v, w, x, y and z in their italic forms in the masters of `families/selenium-ui/source/`. Done when: the old and the new are side by side in the review. Cheaper substitute: slanting further.
-- [ ] Draw the cursive Cyrillic forms that readers expect, such as those of de, te and pe. Done when: each is compared with two open italics in the review. Cheaper substitute: the upright forms.
-- [ ] Keep every advance width. Done when: `tools/widths.py` gives the same counts as before. Cheaper substitute: re-spacing the style.
-- [ ] Join ae in Light Italic and centre the line under the ordinals, the two faults its docs name. Done when: both are gone at 200 px. Cheaper substitute: leaving them listed.
-- [ ] Kern the new letters and look at them at interface sizes with `tools/ramp.py`. Done when: no pair touches and the pictures are in the review. Cheaper substitute: the old kerning.
+- [ ] Draw e, f, k, v, w, x, y and z in `families/selenium-ui/source/prep.py`. Done when: compare 1.103 and the candidate side by side, reject plain slants and check dependent accented letters, marks and ligatures at all named weights. Cheaper substitute: slanting further.
+- [ ] Check cursive Cyrillic д, т and п and the regional alternatives in `tools/ramp.py`. Done when: show each beside two open italics and verify shaping in all six languages. Cheaper substitute: the upright forms.
+- [ ] Keep every advance width in `tools/widths.py`. Done when: compare every mapped character directly with 1.103 in all desktop, web and named variable styles and reproduce the previous ledger counts. Cheaper substitute: re-spacing the style.
+- [ ] Join æ in Light Italic and centre the lines under ª and º in `families/selenium-ui/source/prep.py`. Done when: verify both at 200 px with rendered comparisons and failing controls. Cheaper substitute: leaving the faults listed.
+- [ ] Kern the changed letters and look at them at interface sizes with `tools/ramp.py`. Done when: the proof shows the affected pairs at UI sizes without touching, with negative controls for collisions. Cheaper substitute: the old kerning.
+- [ ] Publish Selenium UI 1.104 in `pack/families.json`. Done when: verify the 24 font files, docs, both specimens, pack and site, reproduce all 35 families and retire the selection with clean retry. Release after the green stamp. Cheaper substitute: replacing only the desktop italic.
 - [ ] Commit: `selenium-ui: a drawn italic`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0. Test on released 1.103 first. Retain visual comparisons in the review and run the full suite, site audit and real build. On errors stop promotion, preserve unrelated changes, verify recovery from full disk, interrupted rollback and sharing denial, then retry from a clean verified set.
 
 ## 7. Molybdenum measured against Marlett
 
