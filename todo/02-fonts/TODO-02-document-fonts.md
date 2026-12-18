@@ -31,7 +31,7 @@ title: "TODO-02 -- Document Fonts"
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | One checker run over all 35 families | D01 T02 §7 | [ ] |
+| 1 | §1 | One checker run over all 35 families | D01 T02 §7 | [x] |
 | 2 | §2 | Greek and Cyrillic in Calcium | §1, D01 T02 §4 | [ ] |
 | 3 | §3 | Symbols and equations in Word | D01 T02 §1, D01 T02 §5 | [ ] |
 | 4 | §4 | Names checked before the first stable release | -- | [-] |
@@ -84,6 +84,9 @@ The families were checked one by one, with different tools and versions.
 - [x] Commit: `fonts: one quality run over the whole pack`
 
 **Test checkpoint:** `uv run --no-project --python 3.13 --with-requirements tools/requirements-quality.txt python tools/quality.py --check` exits 0, and exits 1 for a font with a planted fault.
+
+> **Verified:** 2026-12-19 | §1 | 2ff1222f86847a0e469ef79b1089fc7e0d373794
+> **Review:** `docs/reviews/d02-t02-s1.json`
 
 ## 2. Greek and Cyrillic in Calcium
 
