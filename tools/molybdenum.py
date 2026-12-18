@@ -81,7 +81,13 @@ def recover(root):
     if not isinstance(records, dict) or not records or not records.keys() <= OUTPUTS:
         raise ValueError("invalid recovery file")
     original = {}
-    for name, (encoded, before, after) in records.items():
+    for name, record in records.items():
+        if not isinstance(record, list) or len(record) not in (3, 4) or not all(isinstance(v, str) for v in record):
+            raise ValueError("invalid recovery entry")
+        encoded, before, after = record[:3]
+        # A journal from the first publisher has only the candidate digest.
+        if len(record) == 4 and digest(base64.b64decode(record[3], validate=True)) != after:
+            raise ValueError(f"damaged candidate copy for {name}")
         original[name] = base64.b64decode(encoded, validate=True)
         if digest(original[name]) != before or digest(read(root, name)) not in (before, after):
             raise ValueError(f"intervening change to {name}")
@@ -100,9 +106,13 @@ def publish(root, original, candidate):
         raise ValueError("invalid publication or recovery pending")
     if not original:
         return
-    records = {name: [base64.b64encode(data).decode(), digest(data), digest(candidate[name])]
+    records = {name: [base64.b64encode(data).decode(), digest(data), digest(candidate[name]),
+                      base64.b64encode(candidate[name]).decode()]
                for name, data in original.items()}
-    replace(journal, json.dumps(records).encode())
+    payload = json.dumps(records).encode()
+    replace(journal, payload)
+    if read(root, JOURNAL) != payload:
+        raise ValueError("recovery journal readback failed")
     try:
         for name, data in candidate.items():
             if read(root, name) != original[name]:

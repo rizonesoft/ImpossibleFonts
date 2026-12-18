@@ -1,4 +1,6 @@
 """Exercise recovery without changing a tracked file."""
+import base64
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -42,6 +44,16 @@ class Publication(TestCase):
             self.publish()
         with self.assertRaises(ValueError):
             self.publish()
+        journal = self.root / publication.JOURNAL
+        record = json.loads(journal.read_bytes())
+        for name in self.files:
+            self.assertEqual(base64.b64decode(record[name][3]), self.next[name])
+        saved = journal.read_bytes()
+        record[self.files[1]][3] = base64.b64encode(b"damaged").decode()
+        journal.write_text(json.dumps(record))
+        with self.assertRaisesRegex(ValueError, "damaged candidate"):
+            publication.recover(self.root)
+        journal.write_bytes(saved)
         changed = self.root / self.files[0]
         self.assertEqual(changed.read_bytes(), b"after")
         changed.write_bytes(b"intervening edit")
@@ -53,6 +65,22 @@ class Publication(TestCase):
                         "import molybdenum as m; m.recover(m.Path.cwd())"], cwd=self.root, check=True,
                        env={"PYTHONPATH": str(ROOT / "tools")})
         self.assertEqual(changed.read_bytes(), b"before")
+        self.publish()
+        self.assertTrue(all((self.root / name).read_bytes() == b"after" for name in self.files))
+
+    def test_denied_replacement(self):
+        original = Path.replace
+
+        def locked(tmp, target):
+            if target.suffix == ".woff2":
+                self.assertEqual((self.root / self.files[0]).read_bytes(), b"after")
+                raise PermissionError("sharing denial")
+            return original(tmp, target)
+
+        with mock.patch.object(Path, "replace", locked), self.assertRaises(PermissionError):
+            self.publish()
+        self.assertTrue(all((self.root / name).read_bytes() == b"before" for name in self.files))
+        self.assertFalse((self.root / publication.JOURNAL).exists())
         self.publish()
         self.assertTrue(all((self.root / name).read_bytes() == b"after" for name in self.files))
 

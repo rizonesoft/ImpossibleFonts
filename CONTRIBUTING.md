@@ -38,7 +38,7 @@ check_fonts tools/site.py check
 check_fonts tools/pack.py check
 ```
 
-The publisher holds the checkout lock and runs the recipe in a disposable copy under `build/`. It runs `build_molybdenum.py`, ttfautohint and `finish.py` before regenerating the mapping, samples and specimen with `make_docs.py`, `sheet_molyb.py`, `sheet.py` and `gen_specimen.py`. It runs `tools/site.py build` and `tools/pack.py build` there, then checks both. It replaces only verified Molybdenum outputs and records the prior bytes in `build/molybdenum-recovery.json` until verification finishes.
+The publisher holds the checkout lock and runs the recipe in a disposable copy under `build/`. It runs `build_molybdenum.py`, ttfautohint and `finish.py` before regenerating the mapping, samples and specimen with `make_docs.py`, `sheet_molyb.py`, `sheet.py` and `gen_specimen.py`. It runs `tools/site.py build` and `tools/pack.py build` there, then checks both. It replaces only verified Molybdenum outputs and records both the prior and candidate bytes with their hashes in `build/molybdenum-recovery.json` until verification finishes.
 
 If publication fails, release any file lock or free disk space. If the recovery file remains, run `python3 tools/molybdenum.py recover` before retrying the build. Recovery refuses to overwrite intervening edits. Preserve those edits separately and reconcile them with the recorded versions before retrying. Never commit or release a mixed set.
 
