@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import io
+import json
 import os
 import re
 import sys
@@ -897,7 +898,13 @@ shutil.copyfile = fail
             with (ROOT / "families/iodine/docs/codepoints.csv").open(newline="") as stream:
                 expected = {int(row["codepoint"], 16): row["iodine_glyph"]
                             for row in csv.DictReader(stream) if row["iodine_glyph"]}
-            self.assertEqual(len(expected), 1017)
+            with TTFont(ROOT / "tests/fixtures/symbols/Iodine-Regular.ttf") as old:
+                self.assertEqual(len(old.getBestCmap()) - 2, 1017)
+            self.assertEqual(len(expected), 1021)
+            aliases = json.loads((ROOT / "families/iodine/source/sdk/icons/legacy-aliases.json").read_text())
+            self.assertEqual(len(aliases), 13)
+            self.assertFalse(expected.keys() & {int(cp[2:], 16) for cp in aliases})
+            expected.update({int(cp[2:], 16): "sdk." + name for cp, name in aliases.items()})
             self.assertEqual(cmap, {**expected, 32: "space", 160: "space"})
             for cp, name in cmap.items():
                 advance, margin = font["hmtx"][name]

@@ -210,3 +210,154 @@ class Symbols(unittest.TestCase):
                 self.assertEqual(len(s.install(draft)), 199)
             for name in names:
                 self.assertEqual((s.SOURCE / name).read_bytes(), (draft / name).read_bytes())
+
+
+class ImportedSymbols(unittest.TestCase):
+    def test_sdk_pixels_and_outlines(self):
+        self.check_ink(s.ft.Face(str(ROOT / "system/Iodine-Regular.ttf")))
+
+    def test_changed_scalable_outline_under_correct_bitmap(self):
+        from fontTools.ttLib import TTFont
+        font = TTFont(ROOT / "system/Iodine-Regular.ttf")
+        font["glyf"]["sdk.Add"] = font["glyf"]["sdk.Cancel"]
+        data = io.BytesIO()
+        font.save(data)
+        data.seek(0)
+        with self.assertRaisesRegex(AssertionError, "Add"):
+            self.check_ink(s.ft.Face(data))
+
+    def check_ink(self, face):
+        from PIL import ImageChops
+        records = s.decode(s.input_file(s.SOURCE / "approvals.json"))
+        for name, record in records.items():
+            if record["verdict"] != "approve":
+                continue
+            svg = s.input_file(s.SOURCE / "sdk" / s.drawing(name))
+            point = record["entry"]["codepoint"]
+            face.set_pixel_sizes(0, 20)
+            face.load_char(int(point[2:], 16), s.ft.FT_LOAD_RENDER)
+            slot = face.glyph
+            self.assertEqual((slot.bitmap_left, slot.bitmap_top, slot.bitmap.pitch, slot.bitmap.rows),
+                             (0, 20, 20, 20), name)
+            self.assertEqual(bytes(slot.bitmap.buffer), s.svg_mask(svg, 20).tobytes(), name)
+            face.set_pixel_sizes(0, 200)
+            face.load_char(int(point[2:], 16), s.ft.FT_LOAD_RENDER | s.ft.FT_LOAD_NO_BITMAP | s.ft.FT_LOAD_NO_HINTING)
+            bitmap = slot.bitmap
+            ink = Image.frombytes("L", (bitmap.width, bitmap.rows), bytes(bitmap.buffer), "raw", "L", bitmap.pitch)
+            cell = Image.new("L", (200, 200))
+            cell.paste(ink, (slot.bitmap_left, 200-slot.bitmap_top))
+            self.assertEqual(sum(cell.tobytes()), sum(ink.tobytes()), name)
+            target = s.svg_mask(svg, 200)
+            difference = sum(ImageChops.difference(target, cell).tobytes()) / sum(target.tobytes())
+            self.assertLess(difference, 0.025, name)
+
+    def test_all_assignments_and_copies(self):
+        import csv
+        from fontTools.ttLib import TTFont
+        home = s.SOURCE.parent
+        old = TTFont(FIX / "Iodine-Regular.ttf")
+        approved = s.decode(s.input_file(s.SOURCE / "approvals.json"))
+        mappings = {int(r["entry"]["codepoint"][2:], 16): "sdk." + name for name, r in approved.items()
+                    if r["verdict"] == "approve"}
+        aliases = s.decode(s.input_file(s.SOURCE / "sdk/icons/legacy-aliases.json"))
+        legacy = {int(k[2:], 16): "sdk." + v for k, v in aliases.items()}
+        self.assertEqual(mappings[0xE94F], "sdk.CalculatorBackspace")
+        self.assertFalse(mappings.keys() & {0xE750, 0xE925, 0xE926, 0xEB96})
+        expected = old.getBestCmap() | mappings | legacy
+        self.assertEqual(len(expected), 1036)
+        with (home / "docs/sources.csv").open() as stream:
+            rows = list(csv.DictReader(stream))
+        points = set()
+        for path in (s.SOURCE / "data").glob("segoe-*.csv"):
+            with path.open() as stream:
+                points.update(int(r["codepoint"], 16) for r in csv.DictReader(stream))
+        self.assertEqual(len(points), 1578)
+        self.assertEqual(len(rows), 1591)
+        self.assertEqual({int(r["codepoint"], 16) for r in rows}, points | legacy.keys())
+        for r in rows:
+            cp = int(r["codepoint"], 16)
+            name = expected.get(cp, "")
+            self.assertEqual(r["iodine_glyph"], name)
+            self.assertEqual(r["inventory"], "alias" if cp in legacy else "base")
+            self.assertEqual(r["source"], "SDK" if name.startswith("sdk.") else "Fluent" if name else "empty")
+            if name.startswith("sdk."):
+                self.assertEqual(r["drawing"], name[4:])
+        desktop = home / "fonts/ttf/Iodine-Regular.ttf"
+        web = home / "fonts/woff2/Iodine-Regular.woff2"
+        for copy in (ROOT / "system/Iodine-Regular.ttf", home / "specimen/f/Iodine-Regular.woff2",
+                     ROOT / "site/iodine/f/Iodine-Regular.woff2", ROOT / "site/assets/fonts/Iodine-Regular.woff2"):
+            self.assertEqual(copy.read_bytes(), (desktop if copy.suffix == ".ttf" else web).read_bytes(), copy)
+        base = TTFont(desktop)
+        for font in (base, TTFont(web)):
+            self.assertEqual(font.getBestCmap(), expected)
+            self.assertEqual(font["name"].getDebugName(5), "Version 1.002")
+            for notice in ("Copyright (c) 2020 Microsoft Corporation", "Copyright (c) 2026 Rizonesoft"):
+                for field in (0, 13):
+                    self.assertIn(notice, font["name"].getDebugName(field))
+                for copy in (home / "LICENSE.txt", ROOT / "system/licences/iodine/LICENSE.txt",
+                             ROOT / "site/iodine/LICENSE.txt", ROOT / "site/assets/fonts/licences/Iodine-LICENSE.txt",
+                             home / "specimen/f/LICENSE-Iodine.txt", ROOT / "site/iodine/f/LICENSE-Iodine.txt"):
+                    self.assertIn(notice, copy.read_text(), copy)
+            for cp, name in expected.items():
+                source = base if name.startswith("sdk.") else old
+                self.assertEqual(font["hmtx"][name], source["hmtx"][name], name)
+                self.assertEqual(font["glyf"][name].getCoordinates(font["glyf"]),
+                                 source["glyf"][name].getCoordinates(source["glyf"]), name)
+                if cp in old.getBestCmap():
+                    self.assertEqual(font["hmtx"][name][0], old["hmtx"][old.getBestCmap()[cp]][0])
+            for name in mappings.values():
+                self.assertEqual(font["EBDT"].strikeData[0][name].imageData,
+                                 base["EBDT"].strikeData[0][name].imageData)
+
+    def test_specimen_coverage(self):
+        import csv
+        home = s.SOURCE.parent
+        with (home / "docs/codepoints.csv").open() as f:
+            slots = {r["codepoint"]: r for r in csv.DictReader(f)}
+        with (home / "docs/gaps.csv").open() as f:
+            gaps = {r["codepoint"] for r in csv.DictReader(f)}
+        self.assertEqual(len(slots), 1578)
+        self.assertEqual(len(gaps), 557)
+        self.assertEqual(gaps, {k for k, v in slots.items() if not v["iodine_glyph"]})
+        with (home / "docs/sources.csv").open() as f:
+            rows = {int(r["codepoint"], 16): r for r in csv.DictReader(f)}
+        mapping = json.loads((home / "docs/iodine-map.json").read_text())
+        self.assertEqual(set(mapping), {r["codepoint"] for r in rows.values() if r["source"] != "empty"})
+        for r in rows.values():
+            code = r["codepoint"]
+            if code in slots:
+                self.assertEqual(slots[code]["iodine_glyph"], r["iodine_glyph"])
+            if code in mapping:
+                self.assertEqual(mapping[code]["source"], r["drawing"])
+                self.assertEqual(mapping[code]["glyph"], r["iodine_glyph"])
+        for page in (home / "specimen/index.html", ROOT / "site/iodine/index.html"):
+            text = page.read_text()
+            self.assertIn("1,021", text)
+            self.assertIn("1,578", text)
+            data, _ = json.JSONDecoder().raw_decode(text.split("const D=", 1)[1])
+            self.assertEqual(len(data), len(rows))
+            self.assertEqual({r[0] for r in data}, rows.keys())
+            for cp, _, _, present, _, label in data:
+                self.assertEqual(bool(present), bool(rows[cp]["iodine_glyph"]))
+                if present:
+                    self.assertIn(rows[cp]["source"], label)
+                    self.assertIn(rows[cp]["drawing"], label)
+
+    def test_specimen_search(self):
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as api:
+            browser = api.chromium.launch(args=["--allow-file-access-from-files"])
+            try:
+                for path in (s.SOURCE.parent / "specimen/index.html", ROOT / "site/iodine/index.html"):
+                    page = browser.new_page(viewport={"width": 360, "height": 800}, offline=True)
+                    page.goto(path.as_uri())
+                    page.evaluate("document.fonts.ready")
+                    self.assertTrue(page.locator("nav .scroll").evaluate("e=>e.scrollWidth<=e.clientWidth"))
+                    for query, label in (("CalculatorBackspace", "SDK CalculatorBackspace"),
+                                         ("E001", "SDK legacy alias CheckMark"), ("E750", "Fluent")):
+                        page.fill("#q", query)
+                        self.assertEqual(page.locator("#count").inner_text(), "1 code point")
+                        self.assertIn(label, page.locator("#tiles .tile").get_attribute("title"))
+                    page.close()
+            finally:
+                browser.close()

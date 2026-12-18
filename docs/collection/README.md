@@ -29,7 +29,7 @@ Index page with a tile for every family, live samples, a type tester and the sub
 | 15 | Cesium | Century Gothic | TeX Gyre Adventor | Line spacing, and widths for 98.8 to 99.7% of shared characters, Cyrillic included | 2.000 | GUST Font License | `cesium/` | `site/cesium/` |
 | 16 | Copper | Comic Sans MS, Comic Sans | Comic Neue | Line spacing, and widths for about 97 to 98% of shared characters | 1.000 | OFL 1.1 | `copper/` | `site/copper/` |
 | 17 | Manganese Math | Cambria Math | STIX Two Math | Line spacing and 40 of 56 math constants; STIX widths | 1.000 | OFL 1.1 | `manganese-math/` | `site/manganese-math/` |
-| 18 | Iodine | Segoe Fluent Icons, Segoe MDL2 Assets | Fluent UI System Icons | Same 2048 unit icon box and line metrics | 1.000 | MIT | `iodine/` | `site/iodine/` |
+| 18 | Iodine | Segoe Fluent Icons, MDL2 Assets | SDK, Fluent | 1 em | 1.002 | MIT | `iodine/` | `site/iodine/` |
 | 19 | Neon | Segoe UI Emoji | Noto Color Emoji | Not a width match (Noto emoji advances) | 1.000 | OFL 1.1 | `neon/` | `site/neon/` |
 | 20 | Neodymium | Microsoft YaHei, DengXian, JhengHei, Meiryo, Yu Gothic, Malgun Gothic, MS Gothic and 8 more CJK fonts | Noto Sans CJK | Not a width match outside ideographs, kana and hangul | 1.000 | OFL 1.1 | `neodymium/` | `site/neodymium/` |
 | 21 | Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3 | Wingdings, Wingdings 2, Wingdings 3 | Noto Sans Symbols 2 and other Noto fonts | Width match | 1.000 | OFL 1.1 | `tungsten-dings/` | `site/tungsten-dings/` |
@@ -80,7 +80,7 @@ These are waiting on a decision or a test. Each family's `docs/README.md` has it
 3. **Uploaded Microsoft font files:** whether to archive the Microsoft font files uploaded for width measuring. They are not in any folder, zip or release here.
 4. **Molybdenum:** slots x and y (right to left size grips) need a decision; 0x60 and other unlisted slots are left empty; OFL 1.1 was chosen for him.
 5. **Name clashes kept, reported not renamed:** Argon (Monaspace Argon and others), Nickel (DJR), Platinum, Gold, Cesium (Hoefler&Co), Copper, Manganese (Comicraft), Neon, Tungsten (Hoefler&Co), Rhodium (Rhodium Libre), Terbium, Lutetium (near Lutetia), Iridium (Iridium LT), Boron (Typodermic), Silicon (near Silicone), Bismuth (URTD). Worth checking before any public release.
-6. **Iodine:** whether to draw the 561 icons it doesn't cover yet. **Neodymium:** whether to add Thin, DemiLight, Medium and Black (about 80 MB more).
+6. **Iodine:** whether to draw the 557 icons it doesn't cover yet. **Neodymium:** whether to add Thin, DemiLight, Medium and Black (about 80 MB more).
 
 **Not yet tested:**
 - Sulfur Symbol and Manganese Math have not been tried in Word or Excel on Windows.

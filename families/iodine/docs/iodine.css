@@ -464,6 +464,7 @@
 .iodine-BidiLtr::before{content:"\e9aa"}
 .iodine-BidiRtl::before{content:"\e9ab"}
 .iodine-ForwardSm::before{content:"\e9ac"}
+.iodine-DashKey::before{content:"\e9ae"}
 .iodine-RightDoubleQuote::before{content:"\e9b1"}
 .iodine-LeftDoubleQuote::before{content:"\e9b2"}
 .iodine-Frigid::before{content:"\e9ca"}
@@ -680,6 +681,7 @@
 .iodine-MicOff::before{content:"\ec54"}
 .iodine-MicSleep::before{content:"\ec55"}
 .iodine-MicError::before{content:"\ec56"}
+.iodine-PlaybackRate1x::before{content:"\ec57"}
 .iodine-BarcodeScanner::before{content:"\ec5a"}
 .iodine-ReceiptPrinter::before{content:"\ec5b"}
 .iodine-CompletedSolid::before{content:"\ec61"}
@@ -718,6 +720,7 @@
 .iodine-Feedback::before{content:"\ed15"}
 .iodine-Hide::before{content:"\ed1a"}
 .iodine-Subtitles::before{content:"\ed1e"}
+.iodine-SubtitlesAudio::before{content:"\ed1f"}
 .iodine-RestartUpdate2::before{content:"\ed21"}
 .iodine-OpenFolderHorizontal::before{content:"\ed25"}
 .iodine-CalendarMirrored::before{content:"\ed28"}
@@ -870,6 +873,7 @@
 .iodine-MicrophoneListening::before{content:"\f12e"}
 .iodine-Video360::before{content:"\f131"}
 .iodine-GiftboxOpen::before{content:"\f133"}
+.iodine-StatusCircleOuter::before{content:"\f136"}
 .iodine-StatusTriangleExclamation::before{content:"\f13b"}
 .iodine-StatusCircleExclamation::before{content:"\f13c"}
 .iodine-StatusCircleErrorX::before{content:"\f13d"}

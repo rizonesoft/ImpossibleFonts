@@ -474,16 +474,15 @@
       "slug": "iodine",
       "width_claim": "none",
       "build": [
-        ["python3", "-I", "source/build_iodine.py", "source/data/auto_map.json", "fonts/ttf/Iodine-Regular.ttf", "base", "docs/iodine-map.json"],
-        ["python3", "-I", "-m", "fontTools.ttLib.woff2", "compress", "-q", "fonts/ttf/Iodine-Regular.ttf", "-o", "fonts/woff2/Iodine-Regular.woff2"]
+        ["python3", "-I", "/recipe.py", "iodine"]
       ],
       "protected": true,
       "name": "Iodine",
       "role": "icons",
       "replaces": "Segoe Fluent Icons, Segoe MDL2 Assets",
-      "base": "Fluent UI System Icons",
+      "base": "Impossible SDK and Fluent UI System Icons",
       "widths": "One em per icon with ink inside the cell",
-      "version": "1.001",
+      "version": "1.002",
       "licence": "MIT",
       "licence_files": [
         "LICENSE.txt"

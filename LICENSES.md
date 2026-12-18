@@ -20,7 +20,7 @@ Every font in this repository is under an open licence. No proprietary font file
 - **Argon Narrow (GPL-2.0 with the font exception):** documents that embed the font are not covered by the GPL. The build sources ship with the family because the GPL asks for them.
 - **Platinum, Boron, Cerium, Cesium (GUST Font License):** a modified version should be renamed, which they are, and say what changed, which each family's `CHANGES-<Family>.txt` does. Embedding in documents and serving as web fonts are not limited.
 - **Vanadium, Thallium, Lutetium Mono (Bitstream Vera and Arev):** modified fonts may not use the names Bitstream, Vera, Arev or DejaVu and may not be sold by themselves.
-- **Iodine (MIT):** the Fluent UI System Icons licence; keep the copyright notice.
+- Iodine uses Fluent UI System Icons (Copyright (c) 2020 Microsoft Corporation) and Impossible SDK (Copyright (c) 2026 Rizonesoft). Retain both MIT notices in [LICENSE.txt](families/iodine/LICENSE.txt).
 
 ## Reserved Font Names
 

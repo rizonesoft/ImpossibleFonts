@@ -61,24 +61,24 @@ def replace(path, data):
             stream.flush()
             os.fsync(stream.fileno())
             stream.close()
-            tmp.chmod(0o644 if path.name != Path(JOURNAL).name else 0o600)
+            tmp.chmod(0o644 if not path.name.endswith("-recovery.json") else 0o600)
             tmp.replace(path)
             sync(path.parent)
         finally:
             tmp.unlink(missing_ok=True)
 
 
-def complete(root, expected):
+def complete(root, expected, journal_name):
     for name, data in expected.items():
         if read(root, name) != data:
             raise ValueError(f"verification failed for {name}")
-    (root / JOURNAL).unlink()
+    (root / journal_name).unlink()
     sync(root / "build")
 
 
-def recover(root):
-    records = json.loads(read(root, JOURNAL))
-    if not isinstance(records, dict) or not records or not records.keys() <= OUTPUTS:
+def recover(root, journal_name=JOURNAL, outputs=OUTPUTS):
+    records = json.loads(read(root, journal_name))
+    if not isinstance(records, dict) or not records or not records.keys() <= outputs:
         raise ValueError("invalid recovery file")
     original = {}
     for name, record in records.items():
@@ -97,12 +97,12 @@ def recover(root):
             if digest(current) != records[name][2]:
                 raise ValueError(f"intervening change to {name}")
             replace(root / name, data)
-    complete(root, original)
+    complete(root, original, journal_name)
 
 
-def publish(root, original, candidate):
-    journal = rebuild.child(root, JOURNAL)
-    if journal.exists() or not original.keys() <= OUTPUTS or original.keys() != candidate.keys():
+def publish(root, original, candidate, journal_name=JOURNAL, outputs=OUTPUTS):
+    journal = rebuild.child(root, journal_name)
+    if journal.exists() or not original.keys() <= outputs or original.keys() != candidate.keys():
         raise ValueError("invalid publication or recovery pending")
     if not original:
         return
@@ -111,17 +111,17 @@ def publish(root, original, candidate):
                for name, data in original.items()}
     payload = json.dumps(records).encode()
     replace(journal, payload)
-    if read(root, JOURNAL) != payload:
+    if read(root, journal_name) != payload:
         raise ValueError("recovery journal readback failed")
     try:
         for name, data in candidate.items():
             if read(root, name) != original[name]:
                 raise ValueError(f"changed during build: {name}")
             replace(root / name, data)
-        complete(root, candidate)
+        complete(root, candidate, journal_name)
     except BaseException:
         if journal.exists():
-            recover(root)
+            recover(root, journal_name, outputs)
         raise
 
 

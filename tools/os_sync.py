@@ -117,6 +117,9 @@ def release(version, changes):
     commit = git(ROOT, "rev-parse", "HEAD")
 
     def still():
+        pending = ROOT / "build/iodine-recovery.json"
+        if pending.is_symlink() or pending.exists():
+            raise SyncError("Iodine recovery pending, run python3 tools/iodine.py recover")
         pending = ROOT / "build/molybdenum-recovery.json"
         if pending.is_symlink() or pending.exists():
             raise SyncError("Molybdenum recovery pending, run python3 tools/molybdenum.py recover")

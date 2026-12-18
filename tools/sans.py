@@ -49,7 +49,11 @@ def build(slug, records):
             for path in folder.iterdir():
                 transfer(path, Path("fonts", folder.name, path.name))
         return
-    if slug == "indium":
+    if slug == "iodine":
+        Path("build/ttf").mkdir()
+        script("build_iodine", "source/data/auto_map.json", "build/ttf/Iodine-Regular.ttf",
+               "base", "docs/iodine-map.json")
+    elif slug == "indium":
         for folder in ("ttf", "variable"):
             Path("build", folder).mkdir()
         for font in sorted(Path("base").glob("Inter*.ttf")):

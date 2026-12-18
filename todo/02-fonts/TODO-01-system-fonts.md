@@ -405,13 +405,13 @@ Compute the optical scale from the full Fluent selection before substitutions. C
 1. Convert the drawings. Done when: one symbol in the font equals its SVG.
 2. Build the font. Done when: every approved symbol is in it.
 
-- [ ] Convert the 20 px drawings to outlines on Iodine's grid in `families/iodine/source/`, keeping each advance width. Done when: a rendered glyph at 20 px equals the SDK's own rendering pixel for pixel, for all of them. Cheaper substitute: the 16 px drawing scaled.
-- [ ] Take only symbols with an approval for their present drawing. Done when: a test plants an unapproved one and the build keeps the Fluent drawing. Cheaper substitute: taking what the pin has.
-- [ ] Give the 13 older code points of `icons/legacy-aliases.json` the same glyphs. Done when: a test draws each pair alike. Cheaper substitute: leaving them empty.
-- [ ] Write the source of every code point to `families/iodine/docs/sources.csv`: SDK, Fluent or empty. Done when: the base inventory has 199 SDK, 822 Fluent and 557 empty slots. Count 13 more SDK aliases separately for 1,591 total, excluding spaces. Retain the Fluent baseline for comparison. Cheaper substitute: a count.
-- [ ] State both MIT notices in the font, `LICENSE.txt` and `LICENSES.md`. Done when: both are there. Cheaper substitute: one notice.
-- [ ] Look at the finished font at 16, 20 and 48 px, all SDK glyphs, in GDI or FreeType. Done when: the sheets are in the review. Cheaper substitute: the cards of section 3.
-- [ ] Commit: `iodine: drawn by Impossible SDK`
+- [x] Convert the 20 px drawings to outlines on Iodine's grid in `families/iodine/source/`, keeping each advance width. Done when: a rendered glyph at 20 px equals the SDK's own rendering pixel for pixel, for all of them. Cheaper substitute: the 16 px drawing scaled.
+- [x] Take only symbols with an approval for their present drawing. Done when: a test plants an unapproved one and the build keeps the Fluent drawing. Cheaper substitute: taking what the pin has.
+- [x] Give the 13 older code points of `icons/legacy-aliases.json` the same glyphs. Done when: a test draws each pair alike. Cheaper substitute: leaving them empty.
+- [x] Write the source of every code point to `families/iodine/docs/sources.csv`: SDK, Fluent or empty. Done when: the base inventory has 199 SDK, 822 Fluent and 557 empty slots. Count 13 more SDK aliases separately for 1,591 total, excluding spaces. Retain the Fluent baseline for comparison. Cheaper substitute: a count.
+- [x] State both MIT notices in the font, `LICENSE.txt` and `LICENSES.md`. Done when: both are there. Cheaper substitute: one notice.
+- [x] Look at the finished font at 16, 20 and 48 px, all SDK glyphs, in GDI or FreeType. Done when: the sheets are in the review. Cheaper substitute: the cards of section 3.
+- [x] Commit: `iodine: drawn by Impossible SDK`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and `tests/test_symbols.py` fails when one approved symbol still shows its Fluent drawing.
 

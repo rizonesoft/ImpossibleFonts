@@ -108,7 +108,7 @@ MEASURED = SANS.union(
     "manganese-math sulfur-symbol nickel-mono lutetium-mono tungsten-dings rhodium-web".split(),
 )
 WIDTH_FAMILIES = MEASURED | {"carbon", "cobalt-mono", "titanium"}
-ISOLATED = MEASURED | {"indium", "bismuth"}
+ISOLATED = MEASURED | {"indium", "bismuth", "iodine"}
 DONORS = {
     "argon-rounded": ("Regular", "Medium", "SemiBold", "Bold"),
     "barium": ("Regular", "Medium", "SemiBold", "Bold"),
@@ -680,6 +680,11 @@ def rebuild(root, slug, steps, items):
         for path in tree(src):
             if path.suffix != ".py" and not (
                 slug == "argon-narrow" and path == src / "tools/small_figures.pe"
+                or slug == "iodine" and (
+                    path.parent == src / "data" and path.suffix in (".json", ".csv")
+                    or path in (src / "symbols.json", src / "approvals.json")
+                    or src / "sdk" in path.parents and (path.suffix in (".svg", ".json") or path.name == "LICENSE")
+                )
                 or slug == "bismuth" and path == src / "COPYRIGHT.txt"
                 or slug == "sulfur-symbol" and path == src / "symbol-slots.csv"
                 or slug in ("tungsten-dings", "rhodium-web") and path.parent == src / "data"
@@ -689,6 +694,8 @@ def rebuild(root, slug, steps, items):
             target = work / "source" / path.relative_to(src)
             target.parent.mkdir(parents=True, exist_ok=True)
             stage(path, target, "source")
+        if slug == "iodine":
+            stage(child(root, "docs/reviews/02-fonts/iodine/receipts.json"), work / "source/receipts.json", "receipts")
         if slug in ("tungsten-dings", "rhodium-web", "sulfur-symbol"):
             stage(child(root, "tools/measure.py"), work / "source/measure.py", "map reader")
     else:

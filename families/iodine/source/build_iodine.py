@@ -10,7 +10,7 @@ from fontTools.pens.boundsPen import ControlBoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 SRC=sys.argv[3]
 MAP=sys.argv[1]; OUT=sys.argv[2]
-VERSION='1.001'
+VERSION='1.002'
 UPM=2048
 B=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','fluent_bases.json')))
 fonts={s:TTFont(os.path.join(SRC,'FluentSystemIcons-%s.ttf'%s)) for s in ('Regular','Filled')}
@@ -69,7 +69,35 @@ for cp,e in sorted(m.items(), key=lambda kv:int(kv[0],16)):
         glyphs[n]=pen.glyph(); order.append(n)
     cmap[int(cp,16)]=n
     info[cp]=dict(segoe=e['segoe'],mdl2=e['mdl2'],glyph=n,source='%s%d%s'%(e['fluent'],sz,st),transform=e['xf'] or '',how=e['how'])
+# Complete Fluent selection first, so replacements cannot change the
+# median, shared outlines or assignments of surviving siblings.
+from pathlib import Path
+source = Path(__file__).resolve().parent
+sys.path.insert(0, str(source))
+import iodine_inputs as sdk
+from iodine_shapes import outline, strike
+
+files, rows, approved, aliases = sdk.load(source, SLOTS)
+masks = {}
+for name in approved:
+    data = files[sdk.drawing(name)]
+    glyph = 'sdk.' + name
+    masks[glyph] = sdk.svg_mask(data, 20).tobytes()
+    glyphs[glyph] = outline(data, UPM)
+    order.append(glyph)
+    cp = int(rows[name]['codepoint'][2:], 16)
+    cmap[cp] = glyph
+    segoe, mdl2 = SLOTS[cp]
+    info[f'{cp:04X}'] = dict(segoe=segoe, mdl2=mdl2, glyph=glyph, source=name, transform='', how='SDK')
+for point, name in aliases.items():
+    if name in approved:
+        cp = int(point[2:], 16)
+        cmap[cp] = 'sdk.' + name
+        info[point[2:]] = dict(segoe=None, mdl2=None, glyph=cmap[cp], source=name, transform='', how='alias')
+used = set(cmap.values()) | {'.notdef'}
+order = [n for n in order if n in used]
 fb=FontBuilder(UPM,isTTF=True)
+strike(fb.font, masks)
 fb.setupGlyphOrder(order)
 fb.setupCharacterMap(cmap)
 g={}
@@ -82,16 +110,16 @@ for n in order:
 fb.setupGlyf(g)
 fb.setupHorizontalMetrics({n:(UPM if n!='space' else 512,getattr(g[n],'xMin',0)) for n in order})
 fb.setupHorizontalHeader(ascent=UPM,descent=0,lineGap=0)
-cr='Copyright (c) 2020 Microsoft Corporation (Fluent UI System Icons, MIT License). Modifications (c) 2026 Rizonetech / Impossible OS.'
+cr='Copyright (c) 2020 Microsoft Corporation (Fluent UI System Icons, MIT License). Copyright (c) 2026 Rizonesoft (Impossible SDK, MIT License). Modifications (c) 2026 Rizonetech / Impossible OS.'
 fb.setupNameTable({'copyright':cr,'familyName':'Iodine','styleName':'Regular','uniqueFontIdentifier':'%s;RZNT;Iodine-Regular'%VERSION,
   'fullName':'Iodine Regular','version':'Version %s'%VERSION,'psName':'Iodine-Regular','manufacturer':'Rizonetech / Impossible OS',
-  'designer':'Microsoft Corporation (icon designs); Rizonetech / Impossible OS (mapping and font)','description':'Icon font for Impossible OS. Private-use symbols drawn from Fluent UI System Icons.',
-  'vendorURL':'https://rizonetech.com','licenseDescription':'Licensed under the MIT License. See LICENSE.txt.','licenseInfoURL':'https://opensource.org/license/mit'},mac=False)
+  'designer':'Rizonesoft and Microsoft Corporation (icon designs); Rizonetech / Impossible OS (mapping and font)','description':'Icon font for Impossible OS. Private-use symbols from Impossible SDK and Fluent UI System Icons.',
+  'vendorURL':'https://rizonetech.com','licenseDescription':files['LICENSE'].decode().replace('Copyright (c) 2026 Rizonesoft', cr),'licenseInfoURL':'https://opensource.org/license/mit'},mac=False)
 fb.setupOS2(achVendID='RZNT',usWeightClass=400,usWidthClass=5,fsType=0,fsSelection=0x40,sTypoAscender=UPM,sTypoDescender=0,sTypoLineGap=0,
   usWinAscent=UPM,usWinDescent=0,sxHeight=UPM,sCapHeight=UPM,ulCodePageRange1=1,ulCodePageRange2=0,version=4,usDefaultChar=0,usBreakChar=32,
   ulUnicodeRange1=1,ulUnicodeRange2=0x10000000,ulUnicodeRange3=0,ulUnicodeRange4=0)
 fb.setupPost(keepGlyphNames=True,isFixedPitch=1)
-fb.setupHead(unitsPerEm=UPM,fontRevision=float(VERSION),created=timestampFromString('Tue Dec 15 12:00:00 2026'),modified=timestampFromString('Tue Dec 15 12:00:00 2026'))
+fb.setupHead(unitsPerEm=UPM,fontRevision=float(VERSION),created=timestampFromString('Fri Dec 18 12:00:00 2026'),modified=timestampFromString('Fri Dec 18 12:00:00 2026'))
 fb.font['head'].flags=0x000B
 gasp=newTable('gasp'); gasp.version=1; gasp.gaspRange={0xFFFF:0x000A}; fb.font['gasp']=gasp
 from fontTools.ttLib.tables import ttProgram

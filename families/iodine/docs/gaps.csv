@@ -109,7 +109,6 @@ E98F,ConstructionCone,ConstructionCone,Other Windows-specific
 E998,WifiAttentionOverlay,WifiAttentionOverlay,"Signal, network and SIM"
 E9A1,TapAndSend,TapAndSend,Other Windows-specific
 E9AD,CommaKey,CommaKey,IME and keyboard keys
-E9AE,DashKey,DashKey,IME and keyboard keys
 E9AF,DullSoundKey,DullSoundKey,IME and keyboard keys
 E9B0,HalfDullSound,HalfDullSound,Other Windows-specific
 E9B3,PuncKeyRightBottom,PuncKeyRightBottom,IME and keyboard keys
@@ -196,7 +195,6 @@ EC24,InsiderHubApp,InsiderHubApp,Other Windows-specific
 EC45,LanguageJpn,LanguageJpn,IME and keyboard keys
 EC48,SpeedOff,SpeedOff,Other Windows-specific
 EC52,LeftArrowKeyTime0,LeftArrowKeyTime0,IME and keyboard keys
-EC57,PlaybackRate1x,PlaybackRate1x,Media and playback
 EC58,PlaybackRateOther,PlaybackRateOther,Media and playback
 EC59,CashDrawer,CashDrawer,Other Windows-specific
 EC5C,MagStripeReader,MagStripeReader,Other Windows-specific
@@ -226,7 +224,6 @@ ECE7,ScrollMode,ScrollMode,Other Windows-specific
 ECE8,ZoomMode,ZoomMode,Other Windows-specific
 ECE9,PanMode,PanMode,Other Windows-specific
 ECF6,ClearClipboard,,Other Windows-specific
-ED1F,SubtitlesAudio,SubtitlesAudio,Media and playback
 ED2A,MobeSIM,MobeSIM,"Signal, network and SIM"
 ED2B,MobeSIMNoProfile,MobeSIMNoProfile,"Signal, network and SIM"
 ED2C,MobeSIMLocked,MobeSIMLocked,"Signal, network and SIM"
@@ -327,7 +324,6 @@ F11B,CtrlSpatialRight,CtrlSpatialRight,Other Windows-specific
 F126,PaginationDotOutline10,PaginationDotOutline10,Other Windows-specific
 F127,PaginationDotSolid10,PaginationDotSolid10,Other Windows-specific
 F12F,StatusExclamationCircle7,StatusExclamationCircle7,Status overlays and badges
-F136,StatusCircleOuter,StatusCircleOuter,Status overlays and badges
 F137,StatusCircleInner,StatusCircleInner,Status overlays and badges
 F138,StatusCircleRing,StatusCircleRing,Status overlays and badges
 F139,StatusTriangleOuter,StatusTriangleOuter,Status overlays and badges

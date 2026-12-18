@@ -1073,7 +1073,7 @@
    "name": "Iodine",
    "role": "icons",
    "replaces": "Segoe Fluent Icons, Segoe MDL2 Assets",
-   "version": "1.001",
+   "version": "1.002",
    "licence": "MIT",
    "protected": true
   },
@@ -14038,8 +14038,8 @@
   {
    "file": "Iodine-Regular.ttf",
    "slug": "iodine",
-   "bytes": 146888,
-   "sha256": "01e669f19f3af70b8062ecf2354ff9481ea85cf6c4ef753abf0ad1fdc6aa5978",
+   "bytes": 281880,
+   "sha256": "bbf9a4821f572505c6ce3494fb7097d488b8a65a2425ae32a07ba981fd0f0cde",
    "faces": [
     {
      "family": "Iodine",
@@ -14061,7 +14061,7 @@
      ],
      "scripts": [],
      "blocks": [],
-     "characters": 1019,
+     "characters": 1036,
      "embedding": 0,
      "index": 0
     }

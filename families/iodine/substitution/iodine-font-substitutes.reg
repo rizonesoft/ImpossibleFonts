@@ -1,6 +1,6 @@
 Windows Registry Editor Version 5.00
 
-; Iodine 1.000: FontSubstitutes entries (15 December 2026).
+; Iodine 1.002: FontSubstitutes entries (18 December 2026).
 ; Windows applies a substitute even when the original is installed, so import this only
 ; where Segoe Fluent Icons, Segoe MDL2 Assets are NOT installed (such as Impossible OS). Install Iodine first,
 ; then sign out and back in. The collection file impossible-os-font-substitutes.reg holds these lines too.

@@ -2,26 +2,26 @@
  "E700": {
   "segoe": "GlobalNavButton",
   "mdl2": "GlobalNavigationButton",
-  "glyph": "Navigation.regular",
-  "source": "Navigation20Regular",
+  "glyph": "sdk.GlobalNavButton",
+  "source": "GlobalNavButton",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E701": {
   "segoe": "Wifi",
   "mdl2": "Wifi",
-  "glyph": "Wifi1.regular",
-  "source": "Wifi120Regular",
+  "glyph": "sdk.Wifi",
+  "source": "Wifi",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E702": {
   "segoe": "Bluetooth",
   "mdl2": "Bluetooth",
-  "glyph": "Bluetooth.regular",
-  "source": "Bluetooth20Regular",
+  "glyph": "sdk.Bluetooth",
+  "source": "Bluetooth",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E703": {
   "segoe": "Connect",
@@ -50,34 +50,34 @@
  "E706": {
   "segoe": "Brightness",
   "mdl2": "Brightness",
-  "glyph": "BrightnessHigh.regular",
-  "source": "BrightnessHigh20Regular",
+  "glyph": "sdk.Brightness",
+  "source": "Brightness",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E707": {
   "segoe": "MapPin",
   "mdl2": "MapPin",
-  "glyph": "Location.regular",
-  "source": "Location20Regular",
+  "glyph": "sdk.MapPin",
+  "source": "MapPin",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E708": {
   "segoe": "QuietHours",
   "mdl2": "QuietHours",
-  "glyph": "WeatherMoon.regular",
-  "source": "WeatherMoon20Regular",
+  "glyph": "sdk.QuietHours",
+  "source": "QuietHours",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E709": {
   "segoe": "Airplane",
   "mdl2": "Airplane",
-  "glyph": "Airplane.regular",
-  "source": "Airplane20Regular",
+  "glyph": "sdk.Airplane",
+  "source": "Airplane",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E70A": {
   "segoe": "Tablet",
@@ -98,82 +98,82 @@
  "E70D": {
   "segoe": "ChevronDown",
   "mdl2": "ChevronDown",
-  "glyph": "ChevronDown.regular",
-  "source": "ChevronDown20Regular",
+  "glyph": "sdk.ChevronDown",
+  "source": "ChevronDown",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "E70E": {
   "segoe": "ChevronUp",
   "mdl2": "ChevronUp",
-  "glyph": "ChevronUp.regular",
-  "source": "ChevronUp20Regular",
+  "glyph": "sdk.ChevronUp",
+  "source": "ChevronUp",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "E70F": {
   "segoe": "Edit",
   "mdl2": "Edit",
-  "glyph": "Edit.regular",
-  "source": "Edit20Regular",
+  "glyph": "sdk.Edit",
+  "source": "Edit",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E710": {
   "segoe": "Add",
   "mdl2": "Add",
-  "glyph": "Add.regular",
-  "source": "Add20Regular",
+  "glyph": "sdk.Add",
+  "source": "Add",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E711": {
   "segoe": "Cancel",
   "mdl2": "Cancel",
-  "glyph": "Dismiss.regular",
-  "source": "Dismiss20Regular",
+  "glyph": "sdk.Cancel",
+  "source": "Cancel",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E712": {
   "segoe": "More",
   "mdl2": "More",
-  "glyph": "MoreHorizontal.regular",
-  "source": "MoreHorizontal20Regular",
+  "glyph": "sdk.More",
+  "source": "More",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E713": {
   "segoe": "Settings",
   "mdl2": "Setting",
-  "glyph": "Settings.regular",
-  "source": "Settings20Regular",
+  "glyph": "sdk.Settings",
+  "source": "Settings",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E714": {
   "segoe": "Video",
   "mdl2": "Video",
-  "glyph": "Video.regular",
-  "source": "Video20Regular",
+  "glyph": "sdk.Video",
+  "source": "Video",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E715": {
   "segoe": "Mail",
   "mdl2": "Mail",
-  "glyph": "Mail.regular",
-  "source": "Mail20Regular",
+  "glyph": "sdk.Mail",
+  "source": "Mail",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E716": {
   "segoe": "People",
   "mdl2": "People",
-  "glyph": "People.regular",
-  "source": "People20Regular",
+  "glyph": "sdk.People",
+  "source": "People",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E717": {
   "segoe": "Phone",
@@ -186,50 +186,50 @@
  "E718": {
   "segoe": "Pin",
   "mdl2": "Pin",
-  "glyph": "Pin.regular",
-  "source": "Pin20Regular",
+  "glyph": "sdk.Pin",
+  "source": "Pin",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E719": {
   "segoe": "Shop",
   "mdl2": "Shop",
-  "glyph": "ShoppingBag.regular",
-  "source": "ShoppingBag20Regular",
+  "glyph": "sdk.Shop",
+  "source": "Shop",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E71A": {
   "segoe": "Stop",
   "mdl2": "Stop",
-  "glyph": "Stop.regular",
-  "source": "Stop20Regular",
+  "glyph": "sdk.Stop",
+  "source": "Stop",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E71B": {
   "segoe": "Link",
   "mdl2": "Link",
-  "glyph": "Link.regular",
-  "source": "Link20Regular",
+  "glyph": "sdk.Link",
+  "source": "Link",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E71C": {
   "segoe": "Filter",
   "mdl2": "Filter",
-  "glyph": "Filter.regular",
-  "source": "Filter20Regular",
+  "glyph": "sdk.Filter",
+  "source": "Filter",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E71D": {
   "segoe": "AllApps",
   "mdl2": "AllApps",
-  "glyph": "Apps.regular",
-  "source": "Apps20Regular",
+  "glyph": "sdk.AllApps",
+  "source": "AllApps",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E71E": {
   "segoe": "Zoom",
@@ -242,50 +242,50 @@
  "E71F": {
   "segoe": "ZoomOut",
   "mdl2": "ZoomOut",
-  "glyph": "ZoomOut.regular",
-  "source": "ZoomOut20Regular",
+  "glyph": "sdk.ZoomOut",
+  "source": "ZoomOut",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E720": {
   "segoe": "Microphone",
   "mdl2": "Microphone",
-  "glyph": "Mic.regular",
-  "source": "Mic20Regular",
+  "glyph": "sdk.Microphone",
+  "source": "Microphone",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E721": {
   "segoe": "Search",
   "mdl2": "Search",
-  "glyph": "Search.regular",
-  "source": "Search20Regular",
+  "glyph": "sdk.Search",
+  "source": "Search",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E722": {
   "segoe": "Camera",
   "mdl2": "Camera",
-  "glyph": "Camera.regular",
-  "source": "Camera20Regular",
+  "glyph": "sdk.Camera",
+  "source": "Camera",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E723": {
   "segoe": "Attach",
   "mdl2": "Attach",
-  "glyph": "Attach.regular",
-  "source": "Attach20Regular",
+  "glyph": "sdk.Attach",
+  "source": "Attach",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E724": {
   "segoe": "Send",
   "mdl2": "Send",
-  "glyph": "Send.regular",
-  "source": "Send20Regular",
+  "glyph": "sdk.Send",
+  "source": "Send",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E725": {
   "segoe": "SendFill",
@@ -330,42 +330,42 @@
  "E72A": {
   "segoe": "Forward",
   "mdl2": "Forward",
-  "glyph": "ArrowRight.regular",
-  "source": "ArrowRight20Regular",
+  "glyph": "sdk.Forward",
+  "source": "Forward",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E72B": {
   "segoe": "Back",
   "mdl2": "Back",
-  "glyph": "ArrowLeft.regular",
-  "source": "ArrowLeft20Regular",
+  "glyph": "sdk.Back",
+  "source": "Back",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E72C": {
   "segoe": "Refresh",
   "mdl2": "Refresh",
-  "glyph": "ArrowClockwise.regular",
-  "source": "ArrowClockwise20Regular",
+  "glyph": "sdk.Refresh",
+  "source": "Refresh",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E72D": {
   "segoe": "Share",
   "mdl2": "Share",
-  "glyph": "Share.regular",
-  "source": "Share20Regular",
+  "glyph": "sdk.Share",
+  "source": "Share",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E72E": {
   "segoe": "Lock",
   "mdl2": "Lock",
-  "glyph": "LockClosed.regular",
-  "source": "LockClosed20Regular",
+  "glyph": "sdk.Lock",
+  "source": "Lock",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E733": {
   "segoe": "Blocked",
@@ -378,18 +378,18 @@
  "E734": {
   "segoe": "FavoriteStar",
   "mdl2": "FavoriteStar",
-  "glyph": "Star.regular",
-  "source": "Star20Regular",
+  "glyph": "sdk.FavoriteStar",
+  "source": "FavoriteStar",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E735": {
   "segoe": "FavoriteStarFill",
   "mdl2": "FavoriteStarFill",
-  "glyph": "Star.filled",
-  "source": "Star20Filled",
+  "glyph": "sdk.FavoriteStarFill",
+  "source": "FavoriteStarFill",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E736": {
   "segoe": "ReadingMode",
@@ -410,10 +410,10 @@
  "E738": {
   "segoe": "Remove",
   "mdl2": "Remove",
-  "glyph": "Subtract.regular",
-  "source": "Subtract20Regular",
+  "glyph": "sdk.Remove",
+  "source": "Remove",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E739": {
   "segoe": "Checkbox",
@@ -442,10 +442,10 @@
  "E73C": {
   "segoe": "CheckboxIndeterminate",
   "mdl2": "CheckboxIndeterminate",
-  "glyph": "CheckboxIndeterminate.regular",
-  "source": "CheckboxIndeterminate20Regular",
+  "glyph": "sdk.CheckboxIndeterminate",
+  "source": "CheckboxIndeterminate",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E73D": {
   "segoe": "CheckboxCompositeReversed",
@@ -458,26 +458,26 @@
  "E73E": {
   "segoe": "CheckMark",
   "mdl2": "CheckMark",
-  "glyph": "Checkmark.regular",
-  "source": "Checkmark20Regular",
+  "glyph": "sdk.CheckMark",
+  "source": "CheckMark",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E73F": {
   "segoe": "BackToWindow",
   "mdl2": "BackToWindow",
-  "glyph": "FullScreenMinimize.regular",
-  "source": "FullScreenMinimize20Regular",
+  "glyph": "sdk.BackToWindow",
+  "source": "BackToWindow",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E740": {
   "segoe": "FullScreen",
   "mdl2": "FullScreen",
-  "glyph": "FullScreenMaximize.regular",
-  "source": "FullScreenMaximize20Regular",
+  "glyph": "sdk.FullScreen",
+  "source": "FullScreen",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E748": {
   "segoe": "SwitchUser",
@@ -490,50 +490,50 @@
  "E749": {
   "segoe": "Print",
   "mdl2": "Print",
-  "glyph": "Print.regular",
-  "source": "Print20Regular",
+  "glyph": "sdk.Print",
+  "source": "Print",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E74A": {
   "segoe": "Up",
   "mdl2": "Up",
-  "glyph": "ArrowUp.regular",
-  "source": "ArrowUp20Regular",
+  "glyph": "sdk.Up",
+  "source": "Up",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E74B": {
   "segoe": "Down",
   "mdl2": "Down",
-  "glyph": "ArrowDown.regular",
-  "source": "ArrowDown20Regular",
+  "glyph": "sdk.Down",
+  "source": "Down",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E74D": {
   "segoe": "Delete",
   "mdl2": "Delete",
-  "glyph": "Delete.regular",
-  "source": "Delete20Regular",
+  "glyph": "sdk.Delete",
+  "source": "Delete",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E74E": {
   "segoe": "Save",
   "mdl2": "Save",
-  "glyph": "Save.regular",
-  "source": "Save20Regular",
+  "glyph": "sdk.Save",
+  "source": "Save",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E74F": {
   "segoe": "Mute",
   "mdl2": "Mute",
-  "glyph": "SpeakerMute.regular",
-  "source": "SpeakerMute20Regular",
+  "glyph": "sdk.Mute",
+  "source": "Mute",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E750": {
   "segoe": "BackSpaceQWERTY",
@@ -562,10 +562,10 @@
  "E753": {
   "segoe": "Cloud",
   "mdl2": "Cloud",
-  "glyph": "Cloud.regular",
-  "source": "Cloud20Regular",
+  "glyph": "sdk.Cloud",
+  "source": "Cloud",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E754": {
   "segoe": "Flashlight",
@@ -642,10 +642,10 @@
  "E765": {
   "segoe": "KeyboardClassic",
   "mdl2": "KeyboardClassic",
-  "glyph": "Keyboard.regular",
-  "source": "Keyboard20Regular",
+  "glyph": "sdk.KeyboardClassic",
+  "source": "KeyboardClassic",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E766": {
   "segoe": "KeyboardSplit",
@@ -658,42 +658,42 @@
  "E767": {
   "segoe": "Volume",
   "mdl2": "Volume",
-  "glyph": "Speaker2.regular",
-  "source": "Speaker220Regular",
+  "glyph": "sdk.Volume",
+  "source": "Volume",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E768": {
   "segoe": "Play",
   "mdl2": "Play",
-  "glyph": "Play.regular",
-  "source": "Play20Regular",
+  "glyph": "sdk.Play",
+  "source": "Play",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E769": {
   "segoe": "Pause",
   "mdl2": "Pause",
-  "glyph": "Pause.regular",
-  "source": "Pause20Regular",
+  "glyph": "sdk.Pause",
+  "source": "Pause",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E76B": {
   "segoe": "ChevronLeft",
   "mdl2": "ChevronLeft",
-  "glyph": "ChevronLeft.regular",
-  "source": "ChevronLeft20Regular",
+  "glyph": "sdk.ChevronLeft",
+  "source": "ChevronLeft",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "E76C": {
   "segoe": "ChevronRight",
   "mdl2": "ChevronRight",
-  "glyph": "ChevronRight.regular",
-  "source": "ChevronRight20Regular",
+  "glyph": "sdk.ChevronRight",
+  "source": "ChevronRight",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "E76D": {
   "segoe": "InkingTool",
@@ -722,58 +722,58 @@
  "E770": {
   "segoe": "System",
   "mdl2": "System",
-  "glyph": "System.regular",
-  "source": "System20Regular",
+  "glyph": "sdk.System",
+  "source": "System",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "E771": {
   "segoe": "Personalize",
   "mdl2": "Personalize",
-  "glyph": "PaintBrush.regular",
-  "source": "PaintBrush20Regular",
+  "glyph": "sdk.Personalize",
+  "source": "Personalize",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E772": {
   "segoe": "Devices",
   "mdl2": "Devices",
-  "glyph": "Phone.regular",
-  "source": "Phone20Regular",
+  "glyph": "sdk.Devices",
+  "source": "Devices",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E774": {
   "segoe": "Globe",
   "mdl2": "Globe",
-  "glyph": "Globe.regular",
-  "source": "Globe20Regular",
+  "glyph": "sdk.Globe",
+  "source": "Globe",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E775": {
   "segoe": "TimeLanguage",
   "mdl2": "TimeLanguage",
-  "glyph": "LocalLanguage.regular",
-  "source": "LocalLanguage20Regular",
+  "glyph": "sdk.TimeLanguage",
+  "source": "TimeLanguage",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E776": {
   "segoe": "EaseOfAccess",
   "mdl2": "EaseOfAccess",
-  "glyph": "Accessibility.regular",
-  "source": "Accessibility20Regular",
+  "glyph": "sdk.EaseOfAccess",
+  "source": "EaseOfAccess",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E777": {
   "segoe": "UpdateRestore",
   "mdl2": "UpdateRestore",
-  "glyph": "ArrowRepeatAll.regular",
-  "source": "ArrowRepeatAll20Regular",
+  "glyph": "sdk.UpdateRestore",
+  "source": "UpdateRestore",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E778": {
   "segoe": "HangUp",
@@ -794,18 +794,18 @@
  "E77A": {
   "segoe": "Unpin",
   "mdl2": "Unpin",
-  "glyph": "PinOff.regular",
-  "source": "PinOff20Regular",
+  "glyph": "sdk.Unpin",
+  "source": "Unpin",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E77B": {
   "segoe": "Contact",
   "mdl2": "Contact",
-  "glyph": "Person.regular",
-  "source": "Person20Regular",
+  "glyph": "sdk.Contact",
+  "source": "Contact",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E77C": {
   "segoe": "Memo",
@@ -826,10 +826,10 @@
  "E77F": {
   "segoe": "Paste",
   "mdl2": "Paste",
-  "glyph": "ClipboardPaste.regular",
-  "source": "ClipboardPaste20Regular",
+  "glyph": "sdk.Paste",
+  "source": "Paste",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E780": {
   "segoe": "PhoneBook",
@@ -850,10 +850,10 @@
  "E783": {
   "segoe": "Error",
   "mdl2": "Error",
-  "glyph": "ErrorCircle.regular",
-  "source": "ErrorCircle20Regular",
+  "glyph": "sdk.Error",
+  "source": "Error",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E784": {
   "segoe": "GripperBarVertical",
@@ -866,10 +866,10 @@
  "E785": {
   "segoe": "Unlock",
   "mdl2": "Unlock",
-  "glyph": "LockOpen.regular",
-  "source": "LockOpen20Regular",
+  "glyph": "sdk.Unlock",
+  "source": "Unlock",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E786": {
   "segoe": "Slideshow",
@@ -882,10 +882,10 @@
  "E787": {
   "segoe": "Calendar",
   "mdl2": "Calendar",
-  "glyph": "Calendar.regular",
-  "source": "Calendar20Regular",
+  "glyph": "sdk.Calendar",
+  "source": "Calendar",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E788": {
   "segoe": "GripperResize",
@@ -914,10 +914,10 @@
  "E78B": {
   "segoe": "NewWindow",
   "mdl2": "NewWindow",
-  "glyph": "WindowNew.regular",
-  "source": "WindowNew20Regular",
+  "glyph": "sdk.NewWindow",
+  "source": "NewWindow",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E78C": {
   "segoe": "SaveLocal",
@@ -946,10 +946,10 @@
  "E792": {
   "segoe": "SaveAs",
   "mdl2": "SaveAs",
-  "glyph": "SaveEdit.regular",
-  "source": "SaveEdit20Regular",
+  "glyph": "sdk.SaveAs",
+  "source": "SaveAs",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E793": {
   "segoe": "Light",
@@ -970,10 +970,10 @@
  "E799": {
   "segoe": "AspectRatio",
   "mdl2": "AspectRatio",
-  "glyph": "RatioOneToOne.regular",
-  "source": "RatioOneToOne20Regular",
+  "glyph": "sdk.AspectRatio",
+  "source": "AspectRatio",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E7A1": {
   "segoe": "Contrast",
@@ -986,18 +986,18 @@
  "E7A6": {
   "segoe": "Redo",
   "mdl2": "Redo",
-  "glyph": "ArrowRedo.regular",
-  "source": "ArrowRedo20Regular",
+  "glyph": "sdk.Redo",
+  "source": "Redo",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E7A7": {
   "segoe": "Undo",
   "mdl2": "Undo",
-  "glyph": "ArrowUndo.regular",
-  "source": "ArrowUndo20Regular",
+  "glyph": "sdk.Undo",
+  "source": "Undo",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E7A8": {
   "segoe": "Crop",
@@ -1018,10 +1018,10 @@
  "E7AC": {
   "segoe": "OpenWith",
   "mdl2": "OpenWith",
-  "glyph": "Open.regular",
-  "source": "Open20Regular",
+  "glyph": "sdk.OpenWith",
+  "source": "OpenWith",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E7AD": {
   "segoe": "Rotate",
@@ -1058,10 +1058,10 @@
  "E7BA": {
   "segoe": "Warning",
   "mdl2": "Warning",
-  "glyph": "Warning.regular",
-  "source": "Warning20Regular",
+  "glyph": "sdk.Warning",
+  "source": "Warning",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E7BC": {
   "segoe": "ReadingList",
@@ -1098,10 +1098,10 @@
  "E7C1": {
   "segoe": "Flag",
   "mdl2": "Flag",
-  "glyph": "Flag.regular",
-  "source": "Flag20Regular",
+  "glyph": "sdk.Flag",
+  "source": "Flag",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E7C2": {
   "segoe": "Move",
@@ -1114,18 +1114,18 @@
  "E7C3": {
   "segoe": "Page",
   "mdl2": "Page",
-  "glyph": "Document.regular",
-  "source": "Document20Regular",
+  "glyph": "sdk.Page",
+  "source": "Page",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E7C4": {
   "segoe": "TaskView",
   "mdl2": "TaskView",
-  "glyph": "TaskListSquareLtr.regular",
-  "source": "TaskListSquareLtr20Regular",
+  "glyph": "sdk.TaskView",
+  "source": "TaskView",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E7C5": {
   "segoe": "BrowsePhotos",
@@ -1178,10 +1178,10 @@
  "E7E6": {
   "segoe": "Highlight",
   "mdl2": "Highlight",
-  "glyph": "Highlight.regular",
-  "source": "Highlight20Regular",
+  "glyph": "sdk.Highlight",
+  "source": "Highlight",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E7E7": {
   "segoe": "ActionCenterNotification",
@@ -1194,10 +1194,10 @@
  "E7E8": {
   "segoe": "PowerButton",
   "mdl2": "PowerButton",
-  "glyph": "Power.regular",
-  "source": "Power20Regular",
+  "glyph": "sdk.PowerButton",
+  "source": "PowerButton",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E7EC": {
   "segoe": "DrivingMode",
@@ -1258,26 +1258,26 @@
  "E7F4": {
   "segoe": "TVMonitor",
   "mdl2": "TVMonitor",
-  "glyph": "Tv.regular",
-  "source": "Tv20Regular",
+  "glyph": "sdk.TVMonitor",
+  "source": "TVMonitor",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E7F5": {
   "segoe": "Speakers",
   "mdl2": "Speakers",
-  "glyph": "Speaker2.regular",
-  "source": "Speaker220Regular",
+  "glyph": "sdk.Speakers",
+  "source": "Speakers",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E7F6": {
   "segoe": "Headphone",
   "mdl2": "Headphone",
-  "glyph": "Headphones.regular",
-  "source": "Headphones20Regular",
+  "glyph": "sdk.Headphone",
+  "source": "Headphone",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E7F7": {
   "segoe": "DeviceLaptopPic",
@@ -1322,10 +1322,10 @@
  "E7FC": {
   "segoe": "Game",
   "mdl2": "Game",
-  "glyph": "Games.regular",
-  "source": "Games20Regular",
+  "glyph": "sdk.Game",
+  "source": "Game",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E7FD": {
   "segoe": "HorizontalTabKey",
@@ -1386,10 +1386,10 @@
  "E80F": {
   "segoe": "Home",
   "mdl2": "Home",
-  "glyph": "Home.regular",
-  "source": "Home20Regular",
+  "glyph": "sdk.Home",
+  "source": "Home",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E811": {
   "segoe": "ParkingLocation",
@@ -1450,10 +1450,10 @@
  "E81C": {
   "segoe": "History",
   "mdl2": "History",
-  "glyph": "History.regular",
-  "source": "History20Regular",
+  "glyph": "sdk.History",
+  "source": "History",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E81D": {
   "segoe": "Location",
@@ -1498,10 +1498,10 @@
  "E823": {
   "segoe": "Recent",
   "mdl2": "Recent",
-  "glyph": "History.regular",
-  "source": "History20Regular",
+  "glyph": "sdk.Recent",
+  "source": "Recent",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E825": {
   "segoe": "Bank",
@@ -1554,10 +1554,10 @@
  "E830": {
   "segoe": "ChromeBack",
   "mdl2": "ChromeBack",
-  "glyph": "ArrowLeft.regular",
-  "source": "ArrowLeft20Regular",
+  "glyph": "sdk.ChromeBack",
+  "source": "ChromeBack",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E833": {
   "segoe": "SemanticZoom",
@@ -1594,18 +1594,18 @@
  "E83E": {
   "segoe": "BatteryCharging9",
   "mdl2": "BatteryCharging9",
-  "glyph": "BatteryCharge9.regular",
-  "source": "BatteryCharge920Regular",
+  "glyph": "sdk.BatteryCharging9",
+  "source": "BatteryCharging9",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E83F": {
   "segoe": "Battery10",
   "mdl2": "Battery10",
-  "glyph": "Battery10.regular",
-  "source": "Battery1020Regular",
+  "glyph": "sdk.Battery10",
+  "source": "Battery10",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E840": {
   "segoe": "Pinned",
@@ -1986,10 +1986,10 @@
  "E88E": {
   "segoe": "USB",
   "mdl2": "USB",
-  "glyph": "Usb.regular",
-  "source": "Usb20Regular",
+  "glyph": "sdk.USB",
+  "source": "USB",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "E88F": {
   "segoe": "InkingToolFill",
@@ -2002,10 +2002,10 @@
  "E890": {
   "segoe": "View",
   "mdl2": "View",
-  "glyph": "Eye.regular",
-  "source": "Eye20Regular",
+  "glyph": "sdk.View",
+  "source": "View",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E891": {
   "segoe": "HighlightFill",
@@ -2018,66 +2018,66 @@
  "E892": {
   "segoe": "Previous",
   "mdl2": "Previous",
-  "glyph": "Previous.regular",
-  "source": "Previous20Regular",
+  "glyph": "sdk.Previous",
+  "source": "Previous",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E893": {
   "segoe": "Next",
   "mdl2": "Next",
-  "glyph": "Next.regular",
-  "source": "Next20Regular",
+  "glyph": "sdk.Next",
+  "source": "Next",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E894": {
   "segoe": "Clear",
   "mdl2": "Clear",
-  "glyph": "Dismiss.regular",
-  "source": "Dismiss20Regular",
+  "glyph": "sdk.Clear",
+  "source": "Clear",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E895": {
   "segoe": "Sync",
   "mdl2": "Sync",
-  "glyph": "ArrowSync.regular",
-  "source": "ArrowSync20Regular",
+  "glyph": "sdk.Sync",
+  "source": "Sync",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E896": {
   "segoe": "Download",
   "mdl2": "Download",
-  "glyph": "ArrowDownload.regular",
-  "source": "ArrowDownload20Regular",
+  "glyph": "sdk.Download",
+  "source": "Download",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E897": {
   "segoe": "Help",
   "mdl2": "Help",
-  "glyph": "QuestionCircle.regular",
-  "source": "QuestionCircle20Regular",
+  "glyph": "sdk.Help",
+  "source": "Help",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E898": {
   "segoe": "Upload",
   "mdl2": "Upload",
-  "glyph": "ArrowUpload.regular",
-  "source": "ArrowUpload20Regular",
+  "glyph": "sdk.Upload",
+  "source": "Upload",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E899": {
   "segoe": "Emoji",
   "mdl2": "Emoji",
-  "glyph": "Emoji.regular",
-  "source": "Emoji20Regular",
+  "glyph": "sdk.Emoji",
+  "source": "Emoji",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E89A": {
   "segoe": "TwoPage",
@@ -2130,10 +2130,10 @@
  "E8A1": {
   "segoe": "PreviewLink",
   "mdl2": "PreviewLink",
-  "glyph": "PreviewLink.regular",
-  "source": "PreviewLink20Regular",
+  "glyph": "sdk.PreviewLink",
+  "source": "PreviewLink",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "E8A2": {
   "segoe": "AttachCamera",
@@ -2146,10 +2146,10 @@
  "E8A3": {
   "segoe": "ZoomIn",
   "mdl2": "ZoomIn",
-  "glyph": "ZoomIn.regular",
-  "source": "ZoomIn20Regular",
+  "glyph": "sdk.ZoomIn",
+  "source": "ZoomIn",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8A4": {
   "segoe": "Bookmarks",
@@ -2162,10 +2162,10 @@
  "E8A5": {
   "segoe": "Document",
   "mdl2": "Document",
-  "glyph": "Document.regular",
-  "source": "Document20Regular",
+  "glyph": "sdk.Document",
+  "source": "Document",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8A6": {
   "segoe": "ProtectedDocument",
@@ -2178,10 +2178,10 @@
  "E8A7": {
   "segoe": "OpenInNewWindow",
   "mdl2": "OpenInNewWindow",
-  "glyph": "Open.regular",
-  "source": "Open20Regular",
+  "glyph": "sdk.OpenInNewWindow",
+  "source": "OpenInNewWindow",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8A8": {
   "segoe": "MailFill",
@@ -2194,10 +2194,10 @@
  "E8A9": {
   "segoe": "ViewAll",
   "mdl2": "ViewAll",
-  "glyph": "Grid.regular",
-  "source": "Grid20Regular",
+  "glyph": "sdk.ViewAll",
+  "source": "ViewAll",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8AA": {
   "segoe": "VideoChat",
@@ -2218,10 +2218,10 @@
  "E8AC": {
   "segoe": "Rename",
   "mdl2": "Rename",
-  "glyph": "Rename.regular",
-  "source": "Rename20Regular",
+  "glyph": "sdk.Rename",
+  "source": "Rename",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "E8AD": {
   "segoe": "Go",
@@ -2258,10 +2258,10 @@
  "E8B1": {
   "segoe": "Shuffle",
   "mdl2": "Shuffle",
-  "glyph": "ArrowShuffle.regular",
-  "source": "ArrowShuffle20Regular",
+  "glyph": "sdk.Shuffle",
+  "source": "Shuffle",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8B2": {
   "segoe": "Movies",
@@ -2274,10 +2274,10 @@
  "E8B3": {
   "segoe": "SelectAll",
   "mdl2": "SelectAll",
-  "glyph": "SelectAllOn.regular",
-  "source": "SelectAllOn20Regular",
+  "glyph": "sdk.SelectAll",
+  "source": "SelectAll",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8B4": {
   "segoe": "Orientation",
@@ -2306,10 +2306,10 @@
  "E8B7": {
   "segoe": "Folder",
   "mdl2": "Folder",
-  "glyph": "Folder.regular",
-  "source": "Folder20Regular",
+  "glyph": "sdk.Folder",
+  "source": "Folder",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8B8": {
   "segoe": "Webcam",
@@ -2322,10 +2322,10 @@
  "E8B9": {
   "segoe": "Picture",
   "mdl2": "Picture",
-  "glyph": "Image.regular",
-  "source": "Image20Regular",
+  "glyph": "sdk.Picture",
+  "source": "Picture",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8BA": {
   "segoe": "Caption",
@@ -2338,10 +2338,10 @@
  "E8BB": {
   "segoe": "ChromeClose",
   "mdl2": "ChromeClose",
-  "glyph": "Dismiss.regular",
-  "source": "Dismiss20Regular",
+  "glyph": "sdk.ChromeClose",
+  "source": "ChromeClose",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8BD": {
   "segoe": "Message",
@@ -2378,10 +2378,10 @@
  "E8C1": {
   "segoe": "Characters",
   "mdl2": "Characters",
-  "glyph": "TextT.regular",
-  "source": "TextT20Regular",
+  "glyph": "sdk.Characters",
+  "source": "Characters",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8C2": {
   "segoe": "MailReplyAll",
@@ -2418,10 +2418,10 @@
  "E8C6": {
   "segoe": "Cut",
   "mdl2": "Cut",
-  "glyph": "Cut.regular",
-  "source": "Cut20Regular",
+  "glyph": "sdk.Cut",
+  "source": "Cut",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8C7": {
   "segoe": "PaymentCard",
@@ -2434,10 +2434,10 @@
  "E8C8": {
   "segoe": "Copy",
   "mdl2": "Copy",
-  "glyph": "Copy.regular",
-  "source": "Copy20Regular",
+  "glyph": "sdk.Copy",
+  "source": "Copy",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8C9": {
   "segoe": "Important",
@@ -2458,10 +2458,10 @@
  "E8CB": {
   "segoe": "Sort",
   "mdl2": "Sort",
-  "glyph": "ArrowSort.regular",
-  "source": "ArrowSort20Regular",
+  "glyph": "sdk.Sort",
+  "source": "Sort",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8CC": {
   "segoe": "MobileTablet",
@@ -2514,10 +2514,10 @@
  "E8D2": {
   "segoe": "Font",
   "mdl2": "Font",
-  "glyph": "TextFont.regular",
-  "source": "TextFont20Regular",
+  "glyph": "sdk.Font",
+  "source": "Font",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8D3": {
   "segoe": "FontColor",
@@ -2554,10 +2554,10 @@
  "E8D7": {
   "segoe": "Permissions",
   "mdl2": "Permissions",
-  "glyph": "ShieldKeyhole.regular",
-  "source": "ShieldKeyhole20Regular",
+  "glyph": "sdk.Permissions",
+  "source": "Permissions",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8D8": {
   "segoe": "DisableUpdates",
@@ -2586,34 +2586,34 @@
  "E8DB": {
   "segoe": "Italic",
   "mdl2": "Italic",
-  "glyph": "TextItalic.regular",
-  "source": "TextItalic20Regular",
+  "glyph": "sdk.Italic",
+  "source": "Italic",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8DC": {
   "segoe": "Underline",
   "mdl2": "Underline",
-  "glyph": "TextUnderline.regular",
-  "source": "TextUnderline20Regular",
+  "glyph": "sdk.Underline",
+  "source": "Underline",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8DD": {
   "segoe": "Bold",
   "mdl2": "Bold",
-  "glyph": "TextBold.regular",
-  "source": "TextBold20Regular",
+  "glyph": "sdk.Bold",
+  "source": "Bold",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8DE": {
   "segoe": "MoveToFolder",
   "mdl2": "MoveToFolder",
-  "glyph": "FolderArrowRight.regular",
-  "source": "FolderArrowRight20Regular",
+  "glyph": "sdk.MoveToFolder",
+  "source": "MoveToFolder",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8DF": {
   "segoe": "LikeDislike",
@@ -2634,34 +2634,34 @@
  "E8E1": {
   "segoe": "Like",
   "mdl2": "Like",
-  "glyph": "ThumbLike.regular",
-  "source": "ThumbLike20Regular",
+  "glyph": "sdk.Like",
+  "source": "Like",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8E2": {
   "segoe": "AlignRight",
   "mdl2": "AlignRight",
-  "glyph": "TextAlignRight.regular",
-  "source": "TextAlignRight20Regular",
+  "glyph": "sdk.AlignRight",
+  "source": "AlignRight",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8E3": {
   "segoe": "AlignCenter",
   "mdl2": "AlignCenter",
-  "glyph": "TextAlignCenter.regular",
-  "source": "TextAlignCenter20Regular",
+  "glyph": "sdk.AlignCenter",
+  "source": "AlignCenter",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8E4": {
   "segoe": "AlignLeft",
   "mdl2": "AlignLeft",
-  "glyph": "TextAlignLeft.regular",
-  "source": "TextAlignLeft20Regular",
+  "glyph": "sdk.AlignLeft",
+  "source": "AlignLeft",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8E5": {
   "segoe": "OpenFile",
@@ -2674,10 +2674,10 @@
  "E8E6": {
   "segoe": "ClearSelection",
   "mdl2": "ClearSelection",
-  "glyph": "SelectAllOff.regular",
-  "source": "SelectAllOff20Regular",
+  "glyph": "sdk.ClearSelection",
+  "source": "ClearSelection",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8E7": {
   "segoe": "FontDecrease",
@@ -2698,18 +2698,18 @@
  "E8E9": {
   "segoe": "FontSize",
   "mdl2": "FontSize",
-  "glyph": "TextFontSize.regular",
-  "source": "TextFontSize20Regular",
+  "glyph": "sdk.FontSize",
+  "source": "FontSize",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8EA": {
   "segoe": "CellPhone",
   "mdl2": "CellPhone",
-  "glyph": "Phone.regular",
-  "source": "Phone20Regular",
+  "glyph": "sdk.CellPhone",
+  "source": "CellPhone",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8EB": {
   "segoe": "Reshare",
@@ -2722,10 +2722,10 @@
  "E8EC": {
   "segoe": "Tag",
   "mdl2": "Tag",
-  "glyph": "Tag.regular",
-  "source": "Tag20Regular",
+  "glyph": "sdk.Tag",
+  "source": "Tag",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8ED": {
   "segoe": "RepeatOne",
@@ -2738,18 +2738,18 @@
  "E8EE": {
   "segoe": "RepeatAll",
   "mdl2": "RepeatAll",
-  "glyph": "ArrowRepeatAll.regular",
-  "source": "ArrowRepeatAll20Regular",
+  "glyph": "sdk.RepeatAll",
+  "source": "RepeatAll",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8EF": {
   "segoe": "Calculator",
   "mdl2": "Calculator",
-  "glyph": "Calculator.regular",
-  "source": "Calculator20Regular",
+  "glyph": "sdk.Calculator",
+  "source": "Calculator",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8F0": {
   "segoe": "Directions",
@@ -2762,10 +2762,10 @@
  "E8F1": {
   "segoe": "Library",
   "mdl2": "Library",
-  "glyph": "Library.regular",
-  "source": "Library20Regular",
+  "glyph": "sdk.Library",
+  "source": "Library",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8F2": {
   "segoe": "ChatBubbles",
@@ -2786,10 +2786,10 @@
  "E8F4": {
   "segoe": "NewFolder",
   "mdl2": "NewFolder",
-  "glyph": "FolderAdd.regular",
-  "source": "FolderAdd20Regular",
+  "glyph": "sdk.NewFolder",
+  "source": "NewFolder",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8F5": {
   "segoe": "CalendarReply",
@@ -2842,10 +2842,10 @@
  "E8FB": {
   "segoe": "Accept",
   "mdl2": "Accept",
-  "glyph": "Checkmark.regular",
-  "source": "Checkmark20Regular",
+  "glyph": "sdk.Accept",
+  "source": "Accept",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8FC": {
   "segoe": "GoToStart",
@@ -2858,10 +2858,10 @@
  "E8FD": {
   "segoe": "BulletedList",
   "mdl2": "BulletedList",
-  "glyph": "TextBulletList.regular",
-  "source": "TextBulletList20Regular",
+  "glyph": "sdk.BulletedList",
+  "source": "BulletedList",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8FE": {
   "segoe": "Scan",
@@ -2978,10 +2978,10 @@
  "E90F": {
   "segoe": "Repair",
   "mdl2": "Repair",
-  "glyph": "Wrench.regular",
-  "source": "Wrench20Regular",
+  "glyph": "sdk.Repair",
+  "source": "Repair",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E910": {
   "segoe": "Accounts",
@@ -3018,10 +3018,10 @@
  "E915": {
   "segoe": "RadioBullet",
   "mdl2": "RadioBullet",
-  "glyph": "Circle.regular",
-  "source": "Circle20Regular",
+  "glyph": "sdk.RadioBullet",
+  "source": "RadioBullet",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E916": {
   "segoe": "Stopwatch",
@@ -3034,10 +3034,10 @@
  "E917": {
   "segoe": "Clock",
   "mdl2": null,
-  "glyph": "Clock.regular",
-  "source": "Clock20Regular",
+  "glyph": "sdk.Clock",
+  "source": "Clock",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E91B": {
   "segoe": "Photo",
@@ -3050,10 +3050,10 @@
  "E91C": {
   "segoe": "ActionCenter",
   "mdl2": "ActionCenter",
-  "glyph": "Alert.regular",
-  "source": "Alert20Regular",
+  "glyph": "sdk.ActionCenter",
+  "source": "ActionCenter",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E91F": {
   "segoe": "FullCircleMask",
@@ -3066,26 +3066,26 @@
  "E921": {
   "segoe": "ChromeMinimize",
   "mdl2": "ChromeMinimize",
-  "glyph": "Subtract.regular",
-  "source": "Subtract20Regular",
+  "glyph": "sdk.ChromeMinimize",
+  "source": "ChromeMinimize",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E922": {
   "segoe": "ChromeMaximize",
   "mdl2": "ChromeMaximize",
-  "glyph": "Maximize.regular",
-  "source": "Maximize20Regular",
+  "glyph": "sdk.ChromeMaximize",
+  "source": "ChromeMaximize",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E923": {
   "segoe": "ChromeRestore",
   "mdl2": "ChromeRestore",
-  "glyph": "SquareMultiple.regular",
-  "source": "SquareMultiple20Regular",
+  "glyph": "sdk.ChromeRestore",
+  "source": "ChromeRestore",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E924": {
   "segoe": "Annotation",
@@ -3170,10 +3170,10 @@
  "E930": {
   "segoe": "Completed",
   "mdl2": "Completed",
-  "glyph": "CheckmarkCircle.regular",
-  "source": "CheckmarkCircle20Regular",
+  "glyph": "sdk.Completed",
+  "source": "Completed",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E932": {
   "segoe": "Label",
@@ -3242,10 +3242,10 @@
  "E946": {
   "segoe": "Info",
   "mdl2": "Info",
-  "glyph": "Info.regular",
-  "source": "Info20Regular",
+  "glyph": "sdk.Info",
+  "source": "Info",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E947": {
   "segoe": "CalculatorMultiply",
@@ -3290,10 +3290,10 @@
  "E94F": {
   "segoe": "CalculatorBackspace",
   "mdl2": "CalculatorBackspace",
-  "glyph": "Backspace.regular",
-  "source": "Backspace20Regular",
+  "glyph": "sdk.CalculatorBackspace",
+  "source": "CalculatorBackspace",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E950": {
   "segoe": "Component",
@@ -3386,10 +3386,10 @@
  "E962": {
   "segoe": "Mouse",
   "mdl2": "Mouse",
-  "glyph": "Cursor.regular",
-  "source": "Cursor20Regular",
+  "glyph": "sdk.Mouse",
+  "source": "Mouse",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E963": {
   "segoe": "Smartcard",
@@ -3434,10 +3434,10 @@
  "E968": {
   "segoe": "Network",
   "mdl2": "Network",
-  "glyph": "Globe.regular",
-  "source": "Globe20Regular",
+  "glyph": "sdk.Network",
+  "source": "Network",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E969": {
   "segoe": "StorageNetworkWireless",
@@ -3450,66 +3450,66 @@
  "E96D": {
   "segoe": "ChevronUpSmall",
   "mdl2": "ChevronUpSmall",
-  "glyph": "ChevronUp.regular",
-  "source": "ChevronUp20Regular",
+  "glyph": "sdk.ChevronUpSmall",
+  "source": "ChevronUpSmall",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "E96E": {
   "segoe": "ChevronDownSmall",
   "mdl2": "ChevronDownSmall",
-  "glyph": "ChevronDown.regular",
-  "source": "ChevronDown20Regular",
+  "glyph": "sdk.ChevronDownSmall",
+  "source": "ChevronDownSmall",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "E96F": {
   "segoe": "ChevronLeftSmall",
   "mdl2": "ChevronLeftSmall",
-  "glyph": "ChevronLeft.regular",
-  "source": "ChevronLeft20Regular",
+  "glyph": "sdk.ChevronLeftSmall",
+  "source": "ChevronLeftSmall",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "E970": {
   "segoe": "ChevronRightSmall",
   "mdl2": "ChevronRightSmall",
-  "glyph": "ChevronRight.regular",
-  "source": "ChevronRight20Regular",
+  "glyph": "sdk.ChevronRightSmall",
+  "source": "ChevronRightSmall",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "E971": {
   "segoe": "ChevronUpMed",
   "mdl2": "ChevronUpMed",
-  "glyph": "ChevronUp.regular",
-  "source": "ChevronUp20Regular",
+  "glyph": "sdk.ChevronUpMed",
+  "source": "ChevronUpMed",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "E972": {
   "segoe": "ChevronDownMed",
   "mdl2": "ChevronDownMed",
-  "glyph": "ChevronDown.regular",
-  "source": "ChevronDown20Regular",
+  "glyph": "sdk.ChevronDownMed",
+  "source": "ChevronDownMed",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "E973": {
   "segoe": "ChevronLeftMed",
   "mdl2": "ChevronLeftMed",
-  "glyph": "ChevronLeft.regular",
-  "source": "ChevronLeft20Regular",
+  "glyph": "sdk.ChevronLeftMed",
+  "source": "ChevronLeftMed",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "E974": {
   "segoe": "ChevronRightMed",
   "mdl2": "ChevronRightMed",
-  "glyph": "ChevronRight.regular",
-  "source": "ChevronRight20Regular",
+  "glyph": "sdk.ChevronRightMed",
+  "source": "ChevronRightMed",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "E975": {
   "segoe": "Devices2",
@@ -3554,18 +3554,18 @@
  "E992": {
   "segoe": "Volume0",
   "mdl2": "Volume0",
-  "glyph": "Speaker0.regular",
-  "source": "Speaker020Regular",
+  "glyph": "sdk.Volume0",
+  "source": "Volume0",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E993": {
   "segoe": "Volume1",
   "mdl2": "Volume1",
-  "glyph": "Speaker1.regular",
-  "source": "Speaker120Regular",
+  "glyph": "sdk.Volume1",
+  "source": "Volume1",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E994": {
   "segoe": "Volume2",
@@ -3698,10 +3698,10 @@
  "E9CE": {
   "segoe": "Unknown",
   "mdl2": "Unknown",
-  "glyph": "Question.regular",
-  "source": "Question20Regular",
+  "glyph": "sdk.Unknown",
+  "source": "Unknown",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E9D2": {
   "segoe": "AreaChart",
@@ -3722,10 +3722,10 @@
  "E9D9": {
   "segoe": "Diagnostic",
   "mdl2": "Diagnostic",
-  "glyph": "Stethoscope.regular",
-  "source": "Stethoscope20Regular",
+  "glyph": "sdk.Diagnostic",
+  "source": "Diagnostic",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E9E3": {
   "segoe": "ArrowExpand",
@@ -3794,10 +3794,10 @@
  "EA18": {
   "segoe": "Shield",
   "mdl2": "Shield",
-  "glyph": "Shield.regular",
-  "source": "Shield20Regular",
+  "glyph": "sdk.Shield",
+  "source": "Shield",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "EA1A": {
   "segoe": "PageAdd",
@@ -3834,18 +3834,18 @@
  "EA37": {
   "segoe": "List",
   "mdl2": "List",
-  "glyph": "List.regular",
-  "source": "List20Regular",
+  "glyph": "sdk.List",
+  "source": "List",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "EA38": {
   "segoe": "Asterisk",
   "mdl2": "Asterisk",
-  "glyph": "TextAsterisk.regular",
-  "source": "TextAsterisk20Regular",
+  "glyph": "sdk.Asterisk",
+  "source": "Asterisk",
   "transform": "",
-  "how": "prefix"
+  "how": "SDK"
  },
  "EA39": {
   "segoe": "ErrorBadge",
@@ -3866,10 +3866,10 @@
  "EA3B": {
   "segoe": "CircleFill",
   "mdl2": "CircleFill",
-  "glyph": "Circle.filled",
-  "source": "Circle20Filled",
+  "glyph": "sdk.CircleFill",
+  "source": "CircleFill",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "EA3C": {
   "segoe": "MergeCall",
@@ -4130,10 +4130,10 @@
  "EA80": {
   "segoe": "Lightbulb",
   "mdl2": "Lightbulb",
-  "glyph": "Lightbulb.regular",
-  "source": "Lightbulb20Regular",
+  "glyph": "sdk.Lightbulb",
+  "source": "Lightbulb",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "EA81": {
   "segoe": "StatusCircle",
@@ -4234,10 +4234,10 @@
  "EA8F": {
   "segoe": "Ringer",
   "mdl2": "Ringer",
-  "glyph": "Alert.regular",
-  "source": "Alert20Regular",
+  "glyph": "sdk.Ringer",
+  "source": "Ringer",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "EA90": {
   "segoe": "PDF",
@@ -4538,18 +4538,18 @@
  "EB51": {
   "segoe": "Heart",
   "mdl2": "Heart",
-  "glyph": "Heart.regular",
-  "source": "Heart20Regular",
+  "glyph": "sdk.Heart",
+  "source": "Heart",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "EB52": {
   "segoe": "HeartFill",
   "mdl2": "HeartFill",
-  "glyph": "Heart.filled",
-  "source": "Heart20Filled",
+  "glyph": "sdk.HeartFill",
+  "source": "HeartFill",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "EB55": {
   "segoe": "EthernetError",
@@ -4722,18 +4722,18 @@
  "EB9D": {
   "segoe": "FastForward",
   "mdl2": "FastForward",
-  "glyph": "FastForward.regular",
-  "source": "FastForward20Regular",
+  "glyph": "sdk.FastForward",
+  "source": "FastForward",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "EB9E": {
   "segoe": "Rewind",
   "mdl2": "Rewind",
-  "glyph": "Rewind.regular",
-  "source": "Rewind20Regular",
+  "glyph": "sdk.Rewind",
+  "source": "Rewind",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "EB9F": {
   "segoe": "Photo2",
@@ -5010,10 +5010,10 @@
  "EBC6": {
   "segoe": "Project",
   "mdl2": "Project",
-  "glyph": "Cast.regular",
-  "source": "Cast20Regular",
+  "glyph": "sdk.Project",
+  "source": "Project",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "EBD3": {
   "segoe": "CloudDownload",
@@ -5122,10 +5122,10 @@
  "EC15": {
   "segoe": "MiracastLogoSmall",
   "mdl2": "MiracastLogoSmall",
-  "glyph": "Cast.regular",
-  "source": "Cast20Regular",
+  "glyph": "sdk.MiracastLogoSmall",
+  "source": "MiracastLogoSmall",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "EC16": {
   "segoe": "MiracastLogoLarge",
@@ -5354,10 +5354,10 @@
  "EC4F": {
   "segoe": "MusicNote",
   "mdl2": "MusicNote",
-  "glyph": "MusicNote1.regular",
-  "source": "MusicNote120Regular",
+  "glyph": "sdk.MusicNote",
+  "source": "MusicNote",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "EC50": {
   "segoe": "FileExplorer",
@@ -5434,10 +5434,10 @@
  "EC7A": {
   "segoe": "DeveloperTools",
   "mdl2": "DeveloperTools",
-  "glyph": "WindowDevTools.regular",
-  "source": "WindowDevTools20Regular",
+  "glyph": "sdk.DeveloperTools",
+  "source": "DeveloperTools",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "EC7E": {
   "segoe": "MobCallForwarding",
@@ -5490,10 +5490,10 @@
  "EC8F": {
   "segoe": "ScrollUpDown",
   "mdl2": "ScrollUpDown",
-  "glyph": "ArrowSort.regular",
-  "source": "ArrowSort20Regular",
+  "glyph": "sdk.ScrollUpDown",
+  "source": "ScrollUpDown",
   "transform": "",
-  "how": "hand"
+  "how": "SDK"
  },
  "EC91": {
   "segoe": "Uninstall",
@@ -5530,10 +5530,10 @@
  "ECA5": {
   "segoe": "Tiles",
   "mdl2": "Tiles",
-  "glyph": "Grid.regular",
-  "source": "Grid20Regular",
+  "glyph": "sdk.Tiles",
+  "source": "Tiles",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "ECAA": {
   "segoe": "AppIconDefault",
@@ -5682,26 +5682,26 @@
  "ED15": {
   "segoe": "Feedback",
   "mdl2": "Feedback",
-  "glyph": "PersonFeedback.regular",
-  "source": "PersonFeedback20Regular",
+  "glyph": "sdk.Feedback",
+  "source": "Feedback",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "ED1A": {
   "segoe": "Hide",
   "mdl2": null,
-  "glyph": "EyeOff.regular",
-  "source": "EyeOff20Regular",
+  "glyph": "sdk.Hide",
+  "source": "Hide",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "ED1E": {
   "segoe": "Subtitles",
   "mdl2": "Subtitles",
-  "glyph": "Subtitles.regular",
-  "source": "Subtitles20Regular",
+  "glyph": "sdk.Subtitles",
+  "source": "Subtitles",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "ED21": {
   "segoe": "RestartUpdate2",
@@ -5714,10 +5714,10 @@
  "ED25": {
   "segoe": "OpenFolderHorizontal",
   "mdl2": "OpenFolderHorizontal",
-  "glyph": "FolderOpen.regular",
-  "source": "FolderOpen20Regular",
+  "glyph": "sdk.OpenFolderHorizontal",
+  "source": "OpenFolderHorizontal",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "ED28": {
   "segoe": "CalendarMirrored",
@@ -6154,34 +6154,34 @@
  "EDD9": {
   "segoe": "CaretLeftSolid8",
   "mdl2": "CaretLeftSolid8",
-  "glyph": "CaretLeft.filled",
-  "source": "CaretLeft20Filled",
+  "glyph": "sdk.CaretLeftSolid8",
+  "source": "CaretLeftSolid8",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "EDDA": {
   "segoe": "CaretRightSolid8",
   "mdl2": "CaretRightSolid8",
-  "glyph": "CaretRight.filled",
-  "source": "CaretRight20Filled",
+  "glyph": "sdk.CaretRightSolid8",
+  "source": "CaretRightSolid8",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "EDDB": {
   "segoe": "CaretUpSolid8",
   "mdl2": "CaretUpSolid8",
-  "glyph": "CaretUp.filled",
-  "source": "CaretUp20Filled",
+  "glyph": "sdk.CaretUpSolid8",
+  "source": "CaretUpSolid8",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "EDDC": {
   "segoe": "CaretDownSolid8",
   "mdl2": "CaretDownSolid8",
-  "glyph": "CaretDown.filled",
-  "source": "CaretDown20Filled",
+  "glyph": "sdk.CaretDownSolid8",
+  "source": "CaretDownSolid8",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "EDE0": {
   "segoe": "Strikethrough",
@@ -6538,10 +6538,10 @@
  "F012": {
   "segoe": "ZipFolder",
   "mdl2": null,
-  "glyph": "FolderZip.regular",
-  "source": "FolderZip20Regular",
+  "glyph": "sdk.ZipFolder",
+  "source": "ZipFolder",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "F034": {
   "segoe": "Widget",
@@ -6754,10 +6754,10 @@
  "F0E2": {
   "segoe": "GridView",
   "mdl2": "GridView",
-  "glyph": "Grid.regular",
-  "source": "Grid20Regular",
+  "glyph": "sdk.GridView",
+  "source": "GridView",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "F0E3": {
   "segoe": "ClipboardList",
@@ -6922,34 +6922,34 @@
  "F13C": {
   "segoe": "StatusCircleExclamation",
   "mdl2": "StatusCircleExclamation",
-  "glyph": "ErrorCircle.regular",
-  "source": "ErrorCircle20Regular",
+  "glyph": "sdk.StatusCircleExclamation",
+  "source": "StatusCircleExclamation",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "F13D": {
   "segoe": "StatusCircleErrorX",
   "mdl2": "StatusCircleErrorX",
-  "glyph": "DismissCircle.regular",
-  "source": "DismissCircle20Regular",
+  "glyph": "sdk.StatusCircleErrorX",
+  "source": "StatusCircleErrorX",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "F13E": {
   "segoe": "StatusCircleCheckmark",
   "mdl2": "StatusCircleCheckmark",
-  "glyph": "CheckmarkCircle.regular",
-  "source": "CheckmarkCircle20Regular",
+  "glyph": "sdk.StatusCircleCheckmark",
+  "source": "StatusCircleCheckmark",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "F13F": {
   "segoe": "StatusCircleInfo",
   "mdl2": "StatusCircleInfo",
-  "glyph": "Info.regular",
-  "source": "Info20Regular",
+  "glyph": "sdk.StatusCircleInfo",
+  "source": "StatusCircleInfo",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "F140": {
   "segoe": "StatusCircleBlock",
@@ -7274,10 +7274,10 @@
  "F2B7": {
   "segoe": "LocaleLanguage",
   "mdl2": "LocaleLanguage",
-  "glyph": "LocalLanguage.regular",
-  "source": "LocalLanguage20Regular",
+  "glyph": "sdk.LocaleLanguage",
+  "source": "LocaleLanguage",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "F2C1": {
   "segoe": "CameraArrowUp",
@@ -7362,10 +7362,10 @@
  "F3B1": {
   "segoe": "SignOut",
   "mdl2": "SignOut",
-  "glyph": "SignOut.regular",
-  "source": "SignOut20Regular",
+  "glyph": "sdk.SignOut",
+  "source": "SignOut",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "F3BF": {
   "segoe": "LikeSolid",
@@ -7626,10 +7626,10 @@
  "F5B0": {
   "segoe": "PlaySolid",
   "mdl2": "PlaySolid",
-  "glyph": "Play.filled",
-  "source": "Play20Filled",
+  "glyph": "sdk.PlaySolid",
+  "source": "PlaySolid",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "F5B4": {
   "segoe": "ShieldLock",
@@ -7978,10 +7978,10 @@
  "F78D": {
   "segoe": "RevealPasswordMedium",
   "mdl2": "RevealPasswordMedium",
-  "glyph": "Eye.regular",
-  "source": "Eye20Regular",
+  "glyph": "sdk.RevealPasswordMedium",
+  "source": "RevealPasswordMedium",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "F7AF": {
   "segoe": "DeleteLines",
@@ -8082,26 +8082,26 @@
  "F8AC": {
   "segoe": "BackSolidBold",
   "mdl2": "BackSolidBold",
-  "glyph": "ArrowLeft.filled",
-  "source": "ArrowLeft20Filled",
+  "glyph": "sdk.BackSolidBold",
+  "source": "BackSolidBold",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "F8AD": {
   "segoe": "ForwardSolidBold",
   "mdl2": "ForwardSolidBold",
-  "glyph": "ArrowRight.filled",
-  "source": "ArrowRight20Filled",
+  "glyph": "sdk.ForwardSolidBold",
+  "source": "ForwardSolidBold",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "F8AE": {
   "segoe": "PauseBold",
   "mdl2": "PauseBold",
-  "glyph": "Pause.regular",
-  "source": "Pause20Regular",
+  "glyph": "sdk.PauseBold",
+  "source": "PauseBold",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "F8AF": {
   "segoe": "ClickSolid",
@@ -8134,5 +8134,141 @@
   "source": "Mic20Filled",
   "transform": "",
   "how": "whole"
+ },
+ "E9AE": {
+  "segoe": "DashKey",
+  "mdl2": "DashKey",
+  "glyph": "sdk.DashKey",
+  "source": "DashKey",
+  "transform": "",
+  "how": "SDK"
+ },
+ "EC57": {
+  "segoe": "PlaybackRate1x",
+  "mdl2": "PlaybackRate1x",
+  "glyph": "sdk.PlaybackRate1x",
+  "source": "PlaybackRate1x",
+  "transform": "",
+  "how": "SDK"
+ },
+ "ED1F": {
+  "segoe": "SubtitlesAudio",
+  "mdl2": "SubtitlesAudio",
+  "glyph": "sdk.SubtitlesAudio",
+  "source": "SubtitlesAudio",
+  "transform": "",
+  "how": "SDK"
+ },
+ "F136": {
+  "segoe": "StatusCircleOuter",
+  "mdl2": "StatusCircleOuter",
+  "glyph": "sdk.StatusCircleOuter",
+  "source": "StatusCircleOuter",
+  "transform": "",
+  "how": "SDK"
+ },
+ "E001": {
+  "segoe": null,
+  "mdl2": null,
+  "glyph": "sdk.CheckMark",
+  "source": "CheckMark",
+  "transform": "",
+  "how": "alias"
+ },
+ "E052": {
+  "segoe": null,
+  "mdl2": null,
+  "glyph": "sdk.CheckboxIndeterminate",
+  "source": "CheckboxIndeterminate",
+  "transform": "",
+  "how": "alias"
+ },
+ "E0B8": {
+  "segoe": null,
+  "mdl2": null,
+  "glyph": "sdk.Remove",
+  "source": "Remove",
+  "transform": "",
+  "how": "alias"
+ },
+ "E0E2": {
+  "segoe": null,
+  "mdl2": null,
+  "glyph": "sdk.ChevronLeft",
+  "source": "ChevronLeft",
+  "transform": "",
+  "how": "alias"
+ },
+ "E0E3": {
+  "segoe": null,
+  "mdl2": null,
+  "glyph": "sdk.ChevronRight",
+  "source": "ChevronRight",
+  "transform": "",
+  "how": "alias"
+ },
+ "E0E4": {
+  "segoe": null,
+  "mdl2": null,
+  "glyph": "sdk.ChevronUp",
+  "source": "ChevronUp",
+  "transform": "",
+  "how": "alias"
+ },
+ "E0E5": {
+  "segoe": null,
+  "mdl2": null,
+  "glyph": "sdk.ChevronDown",
+  "source": "ChevronDown",
+  "transform": "",
+  "how": "alias"
+ },
+ "E0E7": {
+  "segoe": null,
+  "mdl2": null,
+  "glyph": "sdk.CheckMark",
+  "source": "CheckMark",
+  "transform": "",
+  "how": "alias"
+ },
+ "E10A": {
+  "segoe": null,
+  "mdl2": null,
+  "glyph": "sdk.Cancel",
+  "source": "Cancel",
+  "transform": "",
+  "how": "alias"
+ },
+ "E10C": {
+  "segoe": null,
+  "mdl2": null,
+  "glyph": "sdk.More",
+  "source": "More",
+  "transform": "",
+  "how": "alias"
+ },
+ "E11A": {
+  "segoe": null,
+  "mdl2": null,
+  "glyph": "sdk.Search",
+  "source": "Search",
+  "transform": "",
+  "how": "alias"
+ },
+ "E627": {
+  "segoe": null,
+  "mdl2": null,
+  "glyph": "sdk.Rewind",
+  "source": "Rewind",
+  "transform": "",
+  "how": "alias"
+ },
+ "E628": {
+  "segoe": null,
+  "mdl2": null,
+  "glyph": "sdk.FastForward",
+  "source": "FastForward",
+  "transform": "",
+  "how": "alias"
  }
 }

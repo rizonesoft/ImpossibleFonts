@@ -367,6 +367,38 @@ def check_indium(work):
 
 
 class OpenRemaining(unittest.TestCase):
+    def test_iodine_recipe(self):
+        recipes, bases = rb.catalogue(ROOT)
+        self.assertIn("iodine", rb.ISOLATED)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for folder in ("families/iodine", "docs/reviews/02-fonts/iodine"):
+                copy_inputs(ROOT, folder, root)
+            (root / "tools").mkdir()
+            rb.stage(ROOT / "tools/sans.py", root / "tools/sans.py", "recipe")
+            rb.rebuild(root, "iodine", recipes["iodine"], bases["iodine"])
+            work = root / "build/rebuild/iodine"
+            self.assertEqual((work / "docs/iodine-map.json").read_bytes(),
+                             (ROOT / "families/iodine/docs/iodine-map.json").read_bytes())
+            before = (work / "fonts/ttf/Iodine-Regular.ttf").read_bytes()
+            for relative in ("sdk/icons/manifest.json", "sdk/icons/regular/Settings.20.svg",
+                             "sdk/icons/legacy-aliases.json", "approvals.json", "receipts.json"):
+                path = work / "source" / relative
+                data = path.read_bytes()
+                with self.subTest(path=relative):
+                    if relative == "approvals.json":
+                        records = json.loads(data)
+                        records["Important"]["verdict"] = "approve"
+                        path.write_text(json.dumps(records))
+                    elif relative == "receipts.json":
+                        path.unlink()
+                    else:
+                        path.write_bytes(data + b" ")
+                    with self.assertRaises(ValueError):
+                        rb.measured(root, "iodine", work, recipes["iodine"][0])
+                    self.assertEqual((work / "fonts/ttf/Iodine-Regular.ttf").read_bytes(), before)
+                    path.write_bytes(data)
+
     def test_launcher_recovery(self):
         slug = "rhodium-web"
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.016 (18 December 2026)
+
+- Iodine 1.002 imports 199 approved Impossible SDK symbols, including CalculatorBackspace at U+E94F. It fills four gaps and adds 13 legacy aliases. All other Fluent assignments and advances stay unchanged.
+
 ## 2.015 (18 December 2026)
 
 - Selenium UI 1.104 adds drawn Latin italics, joins æ in Light Italic and centres both ordinal lines. Named advances are unchanged.
