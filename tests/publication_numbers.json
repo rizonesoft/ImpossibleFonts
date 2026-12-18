@@ -83,7 +83,7 @@
   "families/manganese-math/source/specimen_template.html": "b8add0ccb732f785beeb1c12ed429f508bc348b8f84b80007ea9d91a3f65bb68",
   "families/manganese-math/specimen/index.html": "1c68ff9437241cd55cf2fd83de01f129208acfe156cd4998ebc224bb4a8bd45c",
   "families/manganese-math/substitution/46-impossible-os-manganese-math.conf": "3916dc349d4dbb221e61cf5f1cb636ab0bfa4fc72fcf54ed44aaf49714273452",
-  "families/molybdenum/source/gen_specimen.py": "8b27333710d8fba6f172864c6935d31d30c0b85c79327c45a386b5556afb1e7b",
+  "families/molybdenum/source/gen_specimen.py": "4914447de2e2219af68641d7fc071bcbfeab9bfe0e15841067c11e00b6171ff5",
   "families/neodymium/source/make_specimen.py": "5362971e0beeb0107cd2a3d3fcefc2caceeb27ce559d1aa589fdfa5d24d85421",
   "families/neon/source/make_specimen.py": "99f557b8f6422f09e9d8f578851bb3c89a7935e505fc1cd7cbcbad522608e3d6",
   "families/nickel-mono/config/45-nickel-mono.conf": "83bff79e96f079b5e3e8d38b4808da8a40710b3d3e2ca6e2d0adff1ee577899a",
@@ -146,7 +146,7 @@
   "site/francium/index.html": "05c2c448238e9d50d4a87bb5570de33fd6bc26e39047fdd205c3659c6fbdb8a2",
   "site/germanium/index.html": "48f881eb2ffdda6d3c7932f3996c989f616dadda96615562594d9c40d7de467f",
   "site/gold/index.html": "23e038d613471ce9a35524953177c9c0aae8e9efc88870fc0467c376ecccde34",
-  "site/index.html": "c2da3d046698f91695eaeb091003907614d5520fe89625ebb356db7759f7c571",
+  "site/index.html": "459d76fa55b02a3dde57e7b98bdc4c70f556070acde3ce0e07e23e7866c9d69c",
   "site/iridium/index.html": "14aded67ff1e24d298c17b0da981a41a6cbba3f8edd5398d85df429881074762",
   "site/lutetium-mono/index.html": "c8b37a685da4365049b3f7ae8cfb28b936f401d60939432f9812fd060364e9fb",
   "site/manganese-math/index.html": "ad2649f14c9d0b1139b398dfe4d9f3771551512d2364835424f47ca13cff531b",
@@ -161,7 +161,7 @@
   "site/titanium/index.html": "31ed24fab0fb7c6da9845d5c0d020868d61192cd2be3194dc396c49e517fddf4",
   "site/tungsten-dings/index.html": "b23f33e3ea15d15bfbfffe833f61159eb524476533d688da66bd0e0ace121bcc",
   "site/vanadium/index.html": "d696aa9475e7c771f7adc0fdae0bff7f68ecd3ba6187dc35bb43a9fda9bc7413",
-  "substitution/45-impossible-os-fonts.conf": "cf201844ed9aaecbe2f512ca241ff386310657b225382ed29a82674213455cb1",
+  "substitution/45-impossible-os-fonts.conf": "6396f7d43930b9e84b7edfa504706abed36ba2144b55a8f8501ad0d5072e1cd1",
   "substitution/impossible-os-font-substitutes.reg": "55b10b0db173c4f34b844bf6442b392c580678b57fec274b1d72fb5baa7eb29c",
   "system/impossible-os-font-substitutes.reg": "55b10b0db173c4f34b844bf6442b392c580678b57fec274b1d72fb5baa7eb29c"
 }

@@ -1109,7 +1109,7 @@
    "name": "Molybdenum",
    "role": "window-symbols",
    "replaces": "Marlett",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -14837,8 +14837,8 @@
   {
    "file": "Molybdenum-Regular.ttf",
    "slug": "molybdenum",
-   "bytes": 9572,
-   "sha256": "1ced8e998be95ee8c5c003e8d1b864bdd56e7dcae5c4ce2507986237afe6280e",
+   "bytes": 9540,
+   "sha256": "54216b2690cf9a9f6627fef454582c4664867d5fde01b9fb162e668b1d868d2b",
    "faces": [
     {
      "family": "Molybdenum",

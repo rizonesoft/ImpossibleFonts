@@ -296,6 +296,29 @@ export async function exercise(page, slug, scan, evaluate, report) {
       }
     } else if (['molybdenum','sulfur-symbol'].includes(slug)) {
       if (slug === 'molybdenum') {
+        testing('symbol-font','#t .tile .s');
+        const session = await page.context().newCDPSession(page);
+        try {
+          await session.send('DOM.enable');
+          await session.send('CSS.enable');
+          const {root} = await session.send('DOM.getDocument');
+          const {nodeIds} = await session.send('DOM.querySelectorAll', {
+            nodeId:root.nodeId, selector:'#t .tile .s, .cap .s, .menu .s'
+          });
+          assert.equal(nodeIds.length,41);
+          for (const nodeId of nodeIds) {
+            const {fonts} = await session.send('CSS.getPlatformFontsForNode',{nodeId});
+            assert.equal(fonts.length,1);
+            assert(fonts[0].isCustomFont && fonts[0].familyName === 'Molybdenum');
+          }
+        } finally {
+          await session.detach();
+        }
+        testing('menu-alignment','.menu .s');
+        assert(await evaluate(() => [...document.querySelectorAll('.menu .s')].every(icon => {
+          const box = icon.getBoundingClientRect(), row = icon.parentElement.getBoundingClientRect();
+          return box.top >= row.top && box.bottom <= row.bottom && box.left >= row.left && box.right <= row.right;
+        })));
         const before = (await read('.cb')).checked;
         await change('.cb','Space');
         testing('toggle','.cb');

@@ -1,4 +1,4 @@
-"""Compare real Windows Bismuth rasters with the open BDF strikes from WSL."""
+"""Check Bismuth bitmap strikes and Molybdenum window controls through Windows GDI from WSL."""
 import argparse
 import base64
 import hashlib
@@ -104,12 +104,93 @@ def invoke(argv, payload):
     return json.loads(output)
 
 
+def stable(root, relative):
+    path = source(root, relative)
+    before = path.lstat()
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+        opened = os.fstat(stream.fileno())
+        require(os.path.samestat(before, opened) and opened.st_nlink == 1, "replaced input")
+        data = stream.read(2**22)
+    after = source(root, relative).lstat()
+    require(os.path.samestat(before, after) and before.st_ctime_ns == after.st_ctime_ns
+            and 0 < len(data) == before.st_size, "unstable input")
+    return data
+
+
+def symbol_inputs(root):
+    name = "Molybdenum-Regular.ttf"
+    manifest = json.loads(stable(root, "system/manifest.json"))
+    record, = [r for r in manifest["fonts"] if r["file"] == name]
+    font = stable(root, "system/" + name)
+    require(record["slug"] == "molybdenum" and len(font) == record["bytes"]
+            and hashlib.sha256(font).hexdigest() == record["sha256"]
+            and font == stable(root, "families/molybdenum/fonts/ttf/" + name), "Molybdenum integrity failure")
+    return font
+
+
+def check_join(layers, keys, size):
+    points = set()
+    for key in keys:
+        require(not points.intersection(layers[key]), f"{keys} overlap")
+        points.update(layers[key])
+    for y in range(size):
+        xs = [x for x, row in points if row == y]
+        require(xs and len(xs) == max(xs) - min(xs) + 1, f"{keys} gap")
+        if keys == "efcdg":
+            require(len(xs) == size, "check box edge")
+
+
+def check_symbols(report):
+    require(isinstance(report, dict) and set(report) == {"13", "16"}, "missing sizes")
+    for label, result in report.items():
+        require(isinstance(result, dict) and result.get("failed") == [], f"{label} px symbol mismatch")
+        size = int(label)
+        raw = result["layers"]
+        require(isinstance(raw, dict) and set(raw) == set("bcdefgijklmnopxy"), "missing layers")
+        layers = {}
+        for ch, pairs in raw.items():
+            require(isinstance(pairs, list) and 0 < len(pairs) <= size**2 and
+                    all(isinstance(p, list) and len(p) == 2 and
+                        all(type(i) is int and 0 <= i < size for i in p) for p in pairs), "invalid coordinates")
+            layers[ch] = set(map(tuple, pairs))
+            require(len(layers[ch]) == len(pairs), "duplicate pixel")
+        check_join(layers, "efcdg", size)
+        check_join(layers, "jklmn", size)
+        for face, mark in ("gb", "ni"):
+            require(layers[mark] < layers[face], "mark outside face")
+        for top, bottom in ("ef", "cd", "jk", "lm"):
+            require(min(x + y for x, y in layers[top]) < min(x + y for x, y in layers[bottom]), "reversed edges")
+        for light, shadow in ("op", "xy"):
+            require(layers[light].isdisjoint(layers[shadow]) and
+                    min(y for _, y in layers[light]) < min(y for _, y in layers[shadow]), "grip shading")
+
+
+def molybdenum(control):
+    require(control in (None, "shift", "hang", "competitor"), "invalid symbol control")
+    python = shutil.which("python.exe")
+    translate = shutil.which("wslpath")
+    require(python and translate, "WSL and Windows Python required")
+    font = symbol_inputs(ROOT)
+    helper = source(ROOT, "tools/windows_raster.py")
+    path = subprocess.check_output([translate, "-w", str(helper)], text=True).strip()
+    payload = json.dumps(dict(font=base64.b64encode(font).decode(), control=control)).encode()
+    result = invoke([python, "-I", "-B", path, "molybdenum"], payload)
+    require(symbol_inputs(ROOT) == font, "changed Molybdenum input")
+    check_symbols(result)
+    print("36 slots at 13 and 16 px within one pixel, space blank, assembled controls and RTL grips verified")
+    print("DrawFrameControl unchanged between selections, explicit GDI captions distinct")
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["bismuth"])
-    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang", "stall", "sharing"])
+    parser.add_argument("action", choices=["bismuth", "molybdenum"])
+    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang", "stall", "sharing", "shift", "competitor"])
     args = parser.parse_args(argv)
     try:
+        if args.action == "molybdenum":
+            return molybdenum(args.control)
+        require(args.control not in ("shift", "competitor"), "invalid bitmap control")
         font, strikes = inputs(ROOT)
         report = windows(font, args.control)
         require(report["restored"] is True, "Windows state not restored")
@@ -126,7 +207,7 @@ def main(argv=None):
             print(f"{renderer}: 10 strikes, 2560 cells, zero differing pixels")
         return 0
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as exc:
-        print(f"bismuth: {exc}", file=sys.stderr)
+        print(f"{args.action}: {exc}", file=sys.stderr)
         return 1
 
 

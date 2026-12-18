@@ -1,4 +1,4 @@
-"""Native Windows supervisor and short-lived classic console renderer for windows_fonts.py."""
+"""Native Windows supervisor and GDI and console renderers for windows_fonts.py."""
 import base64
 import ctypes as c
 from ctypes import wintypes as w
@@ -376,9 +376,151 @@ def guard(packet):
     return report
 
 
+@contextmanager
+def selected(dc, name, data, size):
+    font = w.HANDLE(g.CreateFontW(-size, 0, 0, 0, 400, 0, 0, 0, 2, 0, 0, 3, 0, name))
+    check(font, "symbol font")
+    previous = w.HANDLE(g.SelectObject(dc, font))
+    try:
+        label = c.create_unicode_buffer(64)
+        check(previous and g.GetTextFaceW(dc, 64, label) and label.value == name, f"{name} selection")
+        length = g.GetFontData(dc, 0, 0, None, 0)
+        check(length == len(data), f"{name} length")
+        buf = c.create_string_buffer(length)
+        check(g.GetFontData(dc, 0, 0, buf, length) == length and buf.raw == data, f"{name} identity")
+        yield
+    finally:
+        g.SelectObject(dc, previous)
+        g.DeleteObject(font)
+
+
+def symbols(name, data, size):
+    result = {}
+    width = size * 3
+    with surface(width, width) as (dc, pixels), selected(dc, name, data, size):
+        for ch in ' 0123456789Wabcdefghijklmnopqrstuvwxy':
+            code = chr(0xf000 + ord(ch))
+            index = w.WORD()
+            extent = w.SIZE()
+            check(g.GetGlyphIndicesW(dc, code, 1, c.byref(index), 1) == 1, "slot lookup")
+            if ch == " " and name == "Marlett" and index.value in (0, 65535):
+                continue  # The installed reference need not encode a space.
+            check(index.value not in (0, 65535), f"{name} missing {ch}")
+            check(g.GetTextExtentPoint32W(dc, code, 1, c.byref(extent)), "extent")
+            c.memset(pixels, 255, c.sizeof(pixels))
+            check(g.TextOutW(dc, size, size, code, 1) and g.GdiFlush(), "text")
+            ink = {(i % width - size, i // width - size) for i, value in enumerate(pixels) if value & 0xffffff != 0xffffff}
+            check(bool(ink) == (ch != ' '), f"{name} ink {ch}")
+            result[ch] = (extent.cx, ink)
+    return result
+
+
+def box(row):
+    advance, ink = row
+    if not ink:
+        return [advance]
+    x, y = zip(*ink)
+    return [advance, min(x), min(y), max(x), max(y)]
+
+
+def reference():
+    directory = c.create_unicode_buffer(32768)
+    check(0 < k.GetSystemWindowsDirectoryW(directory, len(directory)) < len(directory), "Windows directory")
+    root = Path(directory.value)
+    path = root / "Fonts" / "marlett.ttf"
+    return read_reference(root, path)
+
+
+def read_reference(root, path):
+    check(path == root / "Fonts" / "marlett.ttf", "misplaced reference")
+    for part in (root, path.parent, path):
+        check(not part.lstat().st_file_attributes & 0x400, "reference reparse point")
+    info = path.stat()
+    check(path.is_file() and 0 < info.st_size < 2**22, "Marlett reference")
+    # Only the system-managed file at this exact location can have hard links.
+    with path.open("rb") as stream:
+        check(os.path.samestat(info, os.fstat(stream.fileno())), "reference replaced")
+        data = stream.read(info.st_size + 1)
+    check(len(data) == info.st_size and os.path.samestat(info, path.stat()), "reference changed")
+    return data
+
+
+def controls(name, data, size):
+    # DFC_CAPTION and DFC_SCROLL. Draw the same buttons via explicit text too.
+    width = size * 5
+    with surface(width, size) as (dc, pixels), selected(dc, name, data, size):
+        def grab():
+            check(g.GdiFlush(), "flush")
+            return tuple(v & 0xffffff for v in pixels)
+
+        c.memset(pixels, 255, c.sizeof(pixels))
+        for i, style in enumerate((1, 2, 3, 0, 4)):
+            rect = w.RECT(i * size, 0, (i + 1) * size, size)
+            check(u.DrawFrameControl(dc, c.byref(rect), 1, style), "caption control")
+        frame = grab()
+        c.memset(pixels, 255, c.sizeof(pixels))
+        for i, ch in enumerate("012rs"):
+            check(g.TextOutW(dc, i * size, 0, chr(0xf000 + ord(ch)), 1), "caption text")
+        text = grab()
+        grips = []
+        for style in (8, 16):
+            c.memset(pixels, 255, c.sizeof(pixels))
+            rect = w.RECT(0, 0, size, size)
+            check(u.DrawFrameControl(dc, c.byref(rect), 3, style), "size grip")
+            grips.append(grab())
+        check(all(len(set(image)) > 1 for image in (frame, text, *grips)), "empty control")
+        check(grips[0] != grips[1], "RTL grip indistinguishable")
+        return frame, text, grips
+
+
+def molybdenum(packet):
+    font = base64.b64decode(packet["font"], validate=True)
+    ref = reference()
+    g.AddFontMemResourceEx.restype = w.HANDLE
+    count = w.DWORD()
+    token = w.HANDLE(g.AddFontMemResourceEx(c.create_string_buffer(font), len(font), None, c.byref(count)))
+    check(token, "Molybdenum registration")
+    try:
+        check(count.value == 1, "expected one face")
+        if packet["control"] == "hang":
+            time.sleep(10)
+        if packet["control"] == "competitor":
+            # Simulate Windows resolving the supplied family to a different revision.
+            font = font[:-1] + bytes([font[-1] ^ 1])
+        result = {}
+        for size in (13, 16):
+            base = symbols("Marlett", ref, size)
+            ours = symbols("Molybdenum", font, size)
+            check(ours[" "][0] == size and not ours[" "][1], "blank cell")
+            for slots in (base, ours):
+                for left, right in zip("xy", "op"):
+                    check(slots[left][1] == {(size - 1 - x, y) for x, y in slots[right][1]}, "RTL reflection")
+            failed = []
+            for ch in base:
+                original = box(base[ch])
+                current = box(ours[ch])
+                if packet["control"] == "shift" and ch == "1":
+                    current[1] = original[1] + 2
+                if any(abs(a - b) > 1 for a, b in zip(original, current, strict=True)):
+                    failed.append(ch)
+            a, b, grips = controls("Marlett", ref, size)
+            x, y, rtl = controls("Molybdenum", font, size)
+            check(a == x and b != y and grips == rtl, "unexpected Windows control behavior")
+            # Only open layers leave this process. No reference pixels or raw metrics.
+            result[str(size)] = dict(failed=failed, layers={ch: sorted(ours[ch][1]) for ch in "bcdefgijklmnopxy"})
+        check(reference() == ref, "Marlett changed")
+        return result
+    finally:
+        check(g.RemoveFontMemResourceEx(token), "Molybdenum removal")
+
+
 def main():
     check(sys.version_info >= (3, 13), "Windows Python 3.13 or later required")
     packet = json.load(sys.stdin)
+    if sys.argv[1:] == ["molybdenum"]:
+        return worker(packet, "symbols", 2 if packet["control"] == "hang" else 45)
+    if sys.argv[1:] == ["symbols"]:
+        return molybdenum(packet)
     if sys.argv[1:] == ["supervise"]:
         return supervise(packet)
     if sys.argv[1:] == ["snapshot"]:

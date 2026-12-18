@@ -1,4 +1,4 @@
-# Molybdenum 1.000
+# Molybdenum 1.001
 
 Molybdenum is the Impossible OS stand-in for Microsoft's **Marlett**. Marlett is the small symbol font Windows and
 older Windows programs use to draw parts of the interface: the minimise, maximise, restore and close buttons, scroll
@@ -10,9 +10,9 @@ the close button. Molybdenum puts a matching picture in each of those slots.
 |-------|------|
 | Regular | `fonts/ttf/Molybdenum-Regular.ttf` (and `fonts/woff2/Molybdenum-Regular.woff2`) |
 
-- Version: 1.000 (15 December 2026).
+- Version: 1.001 (18 December 2026).
 - Base: none. **Every drawing is new**, built in `source/build_molybdenum.py` from rectangles, triangles, circles
-  and strokes. Nothing comes from Marlett, and we never had a copy of it.
+  and strokes. Only the positioning check uses installed Marlett. No reference drawing or measurement file is a build input.
 - Licence: SIL Open Font License 1.1 (`../OFL.txt`), copyright Rizonetech / Impossible OS, no Reserved Font Name.
   This matches the rest of the collection; it is the one licence choice in this family that was made for Derick
   rather than by him.
@@ -23,19 +23,15 @@ the close button. Molybdenum puts a matching picture in each of those slots.
 Microsoft documents only that Marlett draws window buttons, menu glyphs and radio buttons, not which letter is which.
 The slot list here comes from the public table of Marlett's characters in Wikipedia's "Marlett" article, which gives
 each slot and the nearest Unicode character. ReactOS's wiki has a similar list but could not be read from here.
-Two slots need a decision (see "Known rough edges").
+The Windows check below also verifies both right-to-left grip slots.
 
 ## Metric compatibility with Marlett
 
-Marlett is drawn to fill a square: Windows picks a Marlett size equal to the button's height, so each picture fills
-its button. Molybdenum is built the same way: 2048 units per em, every glyph exactly one em wide, ascent one em,
-descent zero, no line gap. A 13 px Molybdenum glyph covers a 13 x 13 px button with its picture placed where
-Windows expects it. Marlett's exact outline positions are not known (no copy), so a picture can sit a pixel or two
-off where Marlett's sits.
+Each glyph advances one em on a 2048-unit grid. The ascent is one em, with zero descent and line gap. On the tested Windows host, at both 13 and 16 px, the advance and all four visible edges of each of the 36 symbols matched Marlett within one pixel. The extra space is blank and advances one em. Marlett has no mapped space on this host.
 
-The check box and radio button layers line up with each other on a fixed grid (13 units for the check box frames,
-12 for the radio rings), so a program that paints them on top of each other in different colours builds a whole
-control (`../samples/molybdenum-controls.png`).
+From WSL run `python3 tools/windows_fonts.py molybdenum` with Windows Python 3.13 or newer available as python.exe. It loads the font privately and verifies both selected faces against their files. It compares monochrome GDI renders at the two sizes. In each face x is the horizontal reflection of o (light) and y reflects p (shadow). Windows draws distinct left and right grips through DrawFrameControl. Changing the selected font leaves that API's controls unchanged. Direct text in the same caption rectangles shows the two faces independently.
+
+The check box uses a 15-unit grid and the radio rings use a 12-unit grid. Their shared edges stay together because the layers use common coordinates without independent stem snapping or dropout pixels. See the [assembled controls](../samples/molybdenum-controls.png).
 
 Character map: the Windows symbol map at U+F0xx and the Mac map at 0x00 to 0xFF, with the symbol character set
 flag, as Marlett has.
@@ -83,13 +79,8 @@ No font called "Molybdenum" was found. (Mark Molybdn is a type designer's name, 
 
 ## Known rough edges
 
-- No copy of Marlett was available, so positions and stroke weights are Molybdenum's own, not measured.
-  Interfaces will look right but not pixel-identical to Windows.
-- **x and y** (right-to-left size grips): public listings give both as the lower-left grip and footnote y as "bold".
-  Molybdenum makes x the light lines and y the shadow lines, the same pairing as o and p.
-- **0x60** and the rest of the unlisted slots are empty. If a program asks for one of them it gets nothing, which is
-  what the public listing implies.
-- Not tested with a real Windows program here (no Windows on this system).
+- Other sizes, smoothing modes and Windows versions can rasterize these strokes differently. The two-size check covers placement. It does not require identical drawings.
+- The neutral window at W deliberately differs from the original logo. Unlisted symbols have no mapping.
 
 ## Specimen
 
@@ -102,8 +93,7 @@ Claude page, linked from `../specimen/README.md`. Sample text and pictures are i
   `/usr/share/fonts/`), then run `fc-cache -f`. Add the substitution rule below.
 - **Windows:** right-click `Molybdenum-Regular.ttf` and choose Install for all users. Windows already has Marlett,
   so this is only useful for testing.
-- **Web:** `@font-face{font-family:"Molybdenum";src:url(Molybdenum-Regular.woff2) format("woff2")}`, then type the
-  key letters in an element set in Molybdenum.
+- **Web:** `@font-face{font-family:"Molybdenum";src:url(Molybdenum-Regular.woff2) format("woff2")}`, then use the U+F0xx codes from the mapping table.
 
 ## Substitution rule
 

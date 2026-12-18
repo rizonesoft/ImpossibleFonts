@@ -609,8 +609,8 @@
       "role": "window-symbols",
       "replaces": "Marlett",
       "base": "None (all new drawings)",
-      "widths": "One em glyphs like Marlett; not measured against it",
-      "version": "1.000",
+      "widths": "One em cells. Windows GDI advances and ink edges within one pixel at 13 and 16 px",
+      "version": "1.001",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"

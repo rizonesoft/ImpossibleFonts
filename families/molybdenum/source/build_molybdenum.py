@@ -5,7 +5,7 @@ buttons, menu checks, radio buttons, check boxes and scroll arrows with).
 Usage: python3 -I build_molybdenum.py OUT.ttf [glyph-table.csv]
 
 Every drawing is new and made here from rectangles, triangles and circles; nothing comes from
-Marlett (we never had the file). The slot list is from public listings of Marlett's characters
+Marlett. Placement is checked separately with Windows GDI. The slot list is from public listings of Marlett's characters
 (see ../docs/README.md). Each glyph fills a square em, so a font sized to a button's height
 fills the button as Marlett does. Cmap: Windows symbol (3,0) at U+F0xx and the Mac (1,0)
 mirror at 0xxx, as symbol fonts are built.
@@ -62,57 +62,55 @@ def stroke(points, w, cap=False):
 
 def tri(a, b, c): return poly(a, b, c)
 CX = CY = 0.5
-HALF_TL = poly((CX - 2, CY - 2), (CX + 2, CY + 2), (CX - 2, CY + 2))   # above the / diagonal
-HALF_BR = poly((CX - 2, CY - 2), (CX + 2, CY - 2), (CX + 2, CY + 2))   # below it
 
 G = {}   # code -> (glyph name, Unicode look-alike or '', description, path)
 def add(ch, name, uni, desc, path): G[ord(ch)] = (name, uni, desc, path)
 
 # --- caption (title-bar) buttons ------------------------------------------------
-add('0', 'minimize', 'U+1F5D5', 'Minimize button', rect(0.24, 0.22, 0.62, 0.34))
+add('0', 'minimize', 'U+1F5D5', 'Minimize button', rect(0.15, 0.12, 0.62, 0.24))
 add('1', 'maximize', 'U+1F5D6', 'Maximize button',
-    op(rect(0.20, 0.18, 0.80, 0.80), rect(0.28, 0.26, 0.72, 0.65), D))
-back = op(rect(0.36, 0.40, 0.80, 0.80), rect(0.43, 0.47, 0.73, 0.67), D)
-front_outer = rect(0.20, 0.18, 0.64, 0.58)
-front = op(front_outer, rect(0.27, 0.25, 0.57, 0.45), D)
+    op(rect(0.09, 0.18, 0.86, 0.86), rect(0.17, 0.26, 0.78, 0.71), D))
+back = op(rect(0.32, 0.40, 0.86, 0.86), rect(0.39, 0.47, 0.79, 0.73), D)
+front_outer = rect(0.09, 0.18, 0.63, 0.58)
+front = op(front_outer, rect(0.16, 0.25, 0.56, 0.45), D)
 add('2', 'restore', 'U+1F5D7', 'Restore button', union(op(back, front_outer, D), front))
 add('r', 'close', 'U+1F5D9', 'Close button',
-    op(union(stroke([(0.20, 0.20), (0.80, 0.80)], 0.125), stroke([(0.20, 0.80), (0.80, 0.20)], 0.125)),
-       rect(0.23, 0.23, 0.77, 0.77), I))
+    op(union(stroke([(0.14, 0.14), (0.83, 0.83)], 0.125), stroke([(0.14, 0.83), (0.83, 0.14)], 0.125)),
+       rect(0.14, 0.14, 0.83, 0.83), I))
 # help: question mark built from a ring, a neck and a dot
-qr = ring(0.5, 0.63, 0.20, 0.105)
+qr = ring(0.5, 0.63, 0.27, 0.15)
 qtop = op(qr, rect(0, 0.63, 1, 1), I)
 qright = op(qr, rect(0.5, 0.50, 1, 0.63), I)
 neck = poly((0.455, 0.38), (0.545, 0.38), (0.545, 0.445), (0.67, 0.53), (0.60, 0.585), (0.455, 0.49))
-add('s', 'help', 'U+2753', 'Help (?) button', union(qtop, qright, neck, rect(0.455, 0.19, 0.545, 0.29)))
+add('s', 'help', 'U+2753', 'Help (?) button', union(qtop, qright, neck, rect(0.44, 0.07, 0.56, 0.20)))
 
 # --- arrows ---------------------------------------------------------------------------
-add('3', 'arrowleft', 'U+23F4', 'Scroll arrow left', tri((0.37, 0.50), (0.63, 0.24), (0.63, 0.76)))
+add('3', 'arrowleft', 'U+23F4', 'Scroll arrow left', tri((0.26, 0.50), (0.56, 0.24), (0.56, 0.76)))
 add('4', 'arrowright', 'U+23F5', 'Scroll arrow right', tri((0.63, 0.50), (0.37, 0.24), (0.37, 0.76)))
 add('5', 'arrowup', 'U+23F6', 'Scroll arrow up', tri((0.50, 0.63), (0.24, 0.37), (0.76, 0.37)))
 add('6', 'arrowdown', 'U+23F7', 'Scroll arrow down / drop-down', tri((0.50, 0.37), (0.24, 0.63), (0.76, 0.63)))
 add('7', 'arrowdownbar', 'U+2B73', 'Down arrow to bar',
-    union(tri((0.50, 0.40), (0.27, 0.66), (0.73, 0.66)), rect(0.27, 0.26, 0.73, 0.33)))
+    union(tri((0.50, 0.40), (0.21, 0.76), (0.79, 0.76)), rect(0.27, 0.26, 0.73, 0.33)))
 add('8', 'submenuright', 'U+1F782', 'Small right arrow (submenu)', tri((0.40, 0.29), (0.40, 0.71), (0.61, 0.50)))
 add('9', 'smalldown', 'U+1F783', 'Small down arrow', tri((0.29, 0.60), (0.71, 0.60), (0.50, 0.39)))
 add('w', 'submenuleft', 'U+1F780', 'Small left arrow (submenu, right-to-left)', tri((0.60, 0.29), (0.60, 0.71), (0.39, 0.50)))
-add('t', 'spinup', 'U+2BC5', 'Spin button up', tri((0.30, 0.40), (0.70, 0.40), (0.50, 0.60)))
-add('u', 'spindown', 'U+2BC6', 'Spin button down', tri((0.30, 0.60), (0.70, 0.60), (0.50, 0.40)))
+add('t', 'spinup', 'U+2BC5', 'Spin button up', tri((0.18, 0.40), (0.76, 0.40), (0.47, 0.72)))
+add('u', 'spindown', 'U+2BC6', 'Spin button down', tri((0.18, 0.54), (0.76, 0.54), (0.47, 0.24)))
 add('v', 'arrowupdown', 'U+2B0D', 'Up-down arrow',
-    union(tri((0.29, 0.60), (0.71, 0.60), (0.50, 0.84)), tri((0.29, 0.40), (0.71, 0.40), (0.50, 0.16)),
+    union(tri((0.18, 0.60), (0.78, 0.60), (0.48, 0.89)), tri((0.18, 0.40), (0.78, 0.40), (0.48, 0.16)),
           rect(0.45, 0.39, 0.55, 0.61)))
 
 # --- window picture (a plain window, not any company's logo) ------------------------------
 add('W', 'window', 'U+1FA9F', 'Window picture',
-    op(union(op(rect(0.14, 0.18, 0.86, 0.82), rect(0.205, 0.245, 0.795, 0.68), D), rect(0.14, 0.68, 0.86, 0.82)),
-       union(rect(0.20, 0.725, 0.50, 0.775), rect(0.70, 0.725, 0.75, 0.775), rect(0.62, 0.725, 0.67, 0.775)), D))
+    op(union(op(rect(0.10, 0.03, 0.90, 0.69), rect(0.165, 0.095, 0.835, 0.54), D), rect(0.10, 0.54, 0.90, 0.69)),
+       union(rect(0.20, 0.57, 0.50, 0.66), rect(0.70, 0.57, 0.76, 0.66), rect(0.62, 0.57, 0.68, 0.66)), D))
 
 # --- check marks -------------------------------------------------------------------------
-add('a', 'checkheavy', 'U+2714', 'Menu check mark', stroke([(0.22, 0.52), (0.40, 0.33), (0.78, 0.71)], 0.15))
+add('a', 'checkheavy', 'U+2714', 'Menu check mark', stroke([(0.22, 0.52), (0.40, 0.33), (0.70, 0.67)], 0.15))
 add('b', 'check', 'U+2713', 'Check box check mark', stroke([(0.27, 0.52), (0.42, 0.37), (0.73, 0.68)], 0.10))
 
-# --- check box frame: 13-unit grid; e/f outer ring, c/d inner ring, g face -------------
-t = 1 / 13
+# --- check box frame: 15-unit grid; e/f outer ring, c/d inner ring, g face -------------
+t = 1 / 15
 add('e', 'boxoutertl', 'U+23BE', 'Check box outer frame, top and left',
     union(rect(0, 1 - t, 1 - t, 1), rect(0, t, t, 1)))
 add('f', 'boxouterbr', 'U+23CC', 'Check box outer frame, bottom and right',
@@ -125,17 +123,27 @@ add('g', 'boxface', 'U+2B1B', 'Check box face', rect(2 * t, 2 * t, 1 - 2 * t, 1 
 
 # --- radio button: 12-unit grid; j/k outer ring halves, l/m inner ring halves, n face, i dot ---
 s = 1 / 12
-add('j', 'radioouterTL', 'U+25DC', 'Radio button outer ring, top-left half', op(ring(CX, CY, 0.5, 0.5 - s), HALF_TL, I))
-add('k', 'radioouterBR', 'U+25DE', 'Radio button outer ring, bottom-right half', op(ring(CX, CY, 0.5, 0.5 - s), HALF_BR, I))
-add('l', 'radioinnerTL', 'U+25DC', 'Radio button inner ring, top-left half', op(ring(CX, CY, 0.5 - s, 0.5 - 2 * s), HALF_TL, I))
-add('m', 'radioinnerBR', 'U+25DE', 'Radio button inner ring, bottom-right half', op(ring(CX, CY, 0.5 - s, 0.5 - 2 * s), HALF_BR, I))
+
+def bezel(outer, inner, top):
+    # Identical vertices on each shared edge, including the diagonal split.
+    def arc(radius):
+        start = 8 if top else 40
+        return [(CX + radius * math.cos((i + 0.35) * math.pi / 32),
+                 CY + radius * math.sin((i + 0.35) * math.pi / 32))
+                for i in range(start, start + 33)]
+    return poly(*arc(outer), *reversed(arc(inner)))
+
+add('j', 'radioouterTL', 'U+25DC', 'Radio button outer ring, top-left half', bezel(0.5, 0.5 - s, True))
+add('k', 'radioouterBR', 'U+25DE', 'Radio button outer ring, bottom-right half', bezel(0.5, 0.5 - s, False))
+add('l', 'radioinnerTL', 'U+25DC', 'Radio button inner ring, top-left half', bezel(0.5 - s, 0.5 - 2 * s, True))
+add('m', 'radioinnerBR', 'U+25DE', 'Radio button inner ring, bottom-right half', bezel(0.5 - s, 0.5 - 2 * s, False))
 add('n', 'radioface', 'U+2B24', 'Radio button face', disk(CX, CY, 0.5 - 2 * s))
 add('i', 'radiodot', 'U+25CF', 'Radio button dot (selected)', disk(CX, CY, 2 * s))
-add('h', 'menubullet', 'U+2022', 'Menu radio bullet', disk(CX, CY, 0.11))
+add('h', 'menubullet', 'U+2022', 'Menu radio bullet', disk(CX, CY, 0.20))
 
 # --- size grip: three ridges in the corner; o light lines, p shadow lines; x/y mirrored -----
 def grip(light, mirror):
-    out = pathops.Path(); g = 1 / 12
+    out = pathops.Path(); g = 1 / 17
     for k in range(3):
         lo, hi = ((4 * k + 3) * g, (4 * k + 4) * g) if light else ((4 * k + 1) * g, (4 * k + 3) * g)
         # band between the lines (1-x)+y = lo and = hi, i.e. distance from the bottom-right corner
@@ -150,7 +158,7 @@ add('p', 'gripshadow', 'U+1FB9E', 'Size grip, shadow lines', grip(False, False))
 add('x', 'griplightrtl', 'U+1FB9F', 'Size grip for right-to-left windows, light lines', grip(True, True))
 add('y', 'gripshadowrtl', 'U+1FB9F', 'Size grip for right-to-left windows, shadow lines', grip(False, True))
 
-add('q', 'line', 'U+2500', 'Horizontal line', rect(0, 0.465, 1, 0.535))
+add('q', 'line', 'U+2500', 'Horizontal line', rect(0.33, 0.465, 0.61, 0.535))
 
 # ---------------------------------------------------------------------------------------
 def to_glyph(p):
@@ -170,8 +178,8 @@ fb.setupGlyphOrder(order); fb.setupCharacterMap({}); fb.setupGlyf(glyf); fb.setu
 fb.setupHorizontalHeader(ascent=E, descent=0, lineGap=0)
 fb.setupNameTable({
     'copyright': 'Copyright 2026 Rizonetech / Impossible OS.',
-    'familyName': 'Molybdenum', 'styleName': 'Regular', 'uniqueFontIdentifier': '1.000;RZNT;Molybdenum-Regular',
-    'fullName': 'Molybdenum Regular', 'version': 'Version 1.000', 'psName': 'Molybdenum-Regular',
+    'familyName': 'Molybdenum', 'styleName': 'Regular', 'uniqueFontIdentifier': '1.001;RZNT;Molybdenum-Regular',
+    'fullName': 'Molybdenum Regular', 'version': 'Version 1.001', 'psName': 'Molybdenum-Regular',
     'manufacturer': 'Rizonetech / Impossible OS', 'designer': 'Rizonetech / Impossible OS',
     'description': 'Interface symbol font for Impossible OS, standing in for Marlett: window buttons, menu checks, radio buttons, check boxes, scroll arrows and size grips in the same slots. All drawings are new.',
     'vendorURL': 'https://rizonetech.com', 'designerURL': 'https://rizonetech.com',
@@ -197,7 +205,7 @@ t1 = cmap_format_0(0); t1.platformID, t1.platEncID, t1.language = 1, 0, 0
 t1.cmap = {i: '.notdef' for i in range(256)}; t1.cmap[0x20] = 'space'
 for k in G: t1.cmap[k] = G[k][0]
 c.tables = [t1, t3]; f['cmap'] = c
-f['head'].fontRevision = 1.0; f['head'].created = f['head'].modified = 3880180800
+f['head'].fontRevision = 1.001; f['head'].created = f['head'].modified = 3880180800
 gasp = newTable('gasp'); gasp.version = 1; gasp.gaspRange = {0xFFFF: 0x000F}; f['gasp'] = gasp
 f.save(sys.argv[1])
 if len(sys.argv) > 2:

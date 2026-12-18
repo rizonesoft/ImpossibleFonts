@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.014 (18 December 2026)
+
+- Molybdenum 1.001 registers as a Windows symbol font. Its 36 drawings match Marlett advances and ink bounds within one pixel at 13 and 16 px in Windows GDI. The check box and radio layers share aligned edges.
+
 ## 2.013 (17 December 2026)
 
 - Selenium UI 1.103 adds Cyrillic for six languages and explicit tabular digits in all styles. The previous default advances and proportional figure widths remain unchanged at the named weights.
