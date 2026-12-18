@@ -241,7 +241,21 @@ class Mutants(unittest.TestCase):
             self.assertEqual(q.main(), 1)
         self.assertIn(reason, stream.getvalue())
 
-    def mutate(self, name, transform, reason):
+    def test_shard_counts_only_scanned_groups(self):
+        stream = StringIO()
+        previous = json.loads((self.root / "docs/quality/ledger.json").read_bytes())
+
+        def replay(key, entries, collections):
+            return previous["checks"][key[0]][key[1]]
+
+        with patch.object(q, "ROOT", self.root), patch.object(q, "scan", side_effect=replay) as scan, \
+                patch.object(sys, "argv", ["quality.py", "--check", "--shard", "1"]), redirect_stdout(stream):
+            self.assertEqual(q.main(), 0)
+        self.assertEqual(scan.call_count, 3)
+        self.assertEqual(sum(len(call.args[1]) for call in scan.call_args_list), 8)
+        self.assertEqual(stream.getvalue().strip(), "Verified 3 groups (8 outline faces) on shard 1")
+
+    def mutate(self, name, transform, reason, group):
         target, = (self.root / "families").rglob(name)
         original = target.read_bytes()
         start = pub.fingerprint(self.root / "docs/quality")
@@ -259,14 +273,22 @@ class Mutants(unittest.TestCase):
             q.pack.main(["check"], self.root)
             self.assertEqual(q.pack.inventory(self.root / "system"), q.pack.inventory(ROOT / "system"))
 
+        stream = StringIO()
+        with patch.object(q, "ROOT", self.root), patch.object(sys, "argv", ["quality.py", "--check", "--group", group]), \
+                redirect_stdout(stream):
+            self.assertEqual(q.main(), 0)
+        self.assertIn(f"Verified {group} and containers", stream.getvalue())
+        self.assertEqual(pub.fingerprint(self.root / "docs/quality"), start)
+
     def test_ots_and_later_member(self):
         def corrupt(data, index):
             with TTFont(BytesIO(data), fontNumber=index, lazy=True) as font:
                 pos = font.reader.tables["head"].offset + 12
             return data[:pos] + bytes(4) + data[pos+4:]
 
-        self.mutate("Argon-Bold.ttf", lambda data: corrupt(data, 0), "OTS rejected Argon-Bold.ttf")
-        self.mutate("Neodymium-Regular.ttc", lambda data: corrupt(data, 5), "OTS rejected Neodymium-Regular-5.ttf")
+        self.mutate("Argon-Bold.ttf", lambda data: corrupt(data, 0), "OTS rejected Argon-Bold.ttf", "Argon")
+        self.mutate("Neodymium-Regular.ttc", lambda data: corrupt(data, 5), "OTS rejected Neodymium-Regular-5.ttf",
+                    "Neodymium Mono JP")
 
     def test_siblings(self):
         def drift(data):
@@ -276,7 +298,7 @@ class Mutants(unittest.TestCase):
                 font.save(stream)
                 return stream.getvalue()
 
-        self.mutate("Calcium-Bold.ttf", drift, "Calcium family opentype/family/underline_thickness")
+        self.mutate("Calcium-Bold.ttf", drift, "Calcium family opentype/family/underline_thickness", "Calcium")
 
     def test_bitmap(self):
         def damage(data):
@@ -286,7 +308,7 @@ class Mutants(unittest.TestCase):
             return data[:offset] + bytes([data[offset] ^ 128]) + data[offset+1:]
 
         q.strikes(ROOT / "system/Bismuth.fon")
-        self.mutate("Bismuth.fon", damage, "Bismuth FON pixels differ")
+        self.mutate("Bismuth.fon", damage, "Bismuth FON pixels differ", "Bismuth 10x18")
 
     def test_duplicate_catalogue(self):
         path = self.root / "pack/families.json"
@@ -334,10 +356,10 @@ class Mutants(unittest.TestCase):
                 path.unlink()
         baseline = pub.fingerprint(self.root / "docs/quality")
 
-        def mutate(manifest, shard, previous):
+        def mutate(manifest, shard, previous, selected):
             path.write_bytes(b"changed")
             path.unlink()
-            return previous["checks"], previous["containers"]
+            return previous["checks"], previous["containers"], "unexpected success"
 
         with patch.object(q, "evaluate", mutate):
             self.command("invalid input or failed check (PackError)")

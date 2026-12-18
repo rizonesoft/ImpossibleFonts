@@ -267,13 +267,26 @@ def shard_for(key):
     return 0
 
 
-def evaluate(manifest, shard, previous):
+def evaluate(manifest, shard, previous, selected):
     grouped = groups(manifest)
+    active = [key for key in grouped if (shard is None or shard_for(key) == shard)
+              and (selected is None or key[1] == selected)]
+    require(active, "empty checker selection")
+    if selected is not None:
+        require(len(active) == 1, "ambiguous checker group")
+        summary = f"Verified {selected} and containers"
+    elif shard is not None:
+        faces = sum(len(grouped[key]) for key in active)
+        summary = f"Verified {len(active)} groups ({faces} outline faces) on shard {shard}"
+        if shard == 0:
+            summary += " and containers"
+    else:
+        summary = f"Verified {len(manifest['families'])} family reports"
     records = defaultdict(dict)
-    if shard is not None:
+    if shard is not None or selected is not None:
         require(previous is not None, "missing quality ledger")
         for key in grouped:
-            if shard_for(key) != shard:
+            if key not in active:
                 records[key[0]][key[1]] = previous["checks"][key[0]][key[1]]
     extra = containers(manifest) if shard in (None, 0) else previous["containers"]
 
@@ -291,8 +304,6 @@ def evaluate(manifest, shard, previous):
                     require(signature == old.get("failures", {}).get(cid), f"new finding {key[1]} {label} {cid}")
         return key, group
 
-    active = [key for key in grouped if shard is None or shard_for(key) == shard]
-    require(active, "empty checker shard")
     # Verify changed inputs first, before scheduling unaffected families.
     if previous:
         known = {face["sha256"] for family in previous["checks"].values()
@@ -307,7 +318,7 @@ def evaluate(manifest, shard, previous):
     for key in active:
         if key[0] == "neodymium":
             records[key[0]][key[1]] = run(key)[1]
-    return {slug: dict(sorted(groups.items())) for slug, groups in records.items()}, extra
+    return {slug: dict(sorted(groups.items())) for slug, groups in records.items()}, extra, summary
 
 
 def inputs():
@@ -323,7 +334,7 @@ def inputs():
     return snapshot
 
 
-def run(write, shard):
+def run(write, shard, selected):
     require(sys.version_info[:2] == (3, 13), "use Python 3.13")
     folder = ROOT / "docs/quality"
     with quality_publish.locked(ROOT, write) as old:
@@ -347,7 +358,7 @@ def run(write, shard):
             verify()
             previous = None if write else json.loads((folder / "ledger.json").read_bytes(),
                                                       object_pairs_hook=rebuild.unique)
-            records, extra = evaluate(manifest, shard, previous)
+            records, extra, summary = evaluate(manifest, shard, previous, selected)
             notes = json.loads((ROOT / "tools/quality-notes.json").read_bytes(), object_pairs_hook=rebuild.unique)
             reports = render(manifest, records, extra, notes)
             verify()
@@ -357,7 +368,7 @@ def run(write, shard):
                 require(old == quality_publish.fingerprint(folder)
                         and old[1] == {k: digest(v) for k, v in reports.items()}, "quality reports differ")
                 verify()
-            print(f"Verified {len(records)} family reports" + (f" on shard {shard}" if shard is not None else ""))
+            print(summary)
 
 
 def main():
@@ -365,12 +376,14 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--write", action="store_true")
-    parser.add_argument("--shard", type=int, choices=range(6))
+    subset = parser.add_mutually_exclusive_group()
+    subset.add_argument("--shard", type=int, choices=range(6))
+    subset.add_argument("--group", help="recheck one exact family group and all containers against the ledger")
     args = parser.parse_args()
-    if args.write and args.shard is not None:
+    if args.write and (args.shard is not None or args.group is not None):
         parser.error("only a full run can write reports")
     try:
-        run(args.write, args.shard)
+        run(args.write, args.shard, args.group)
     except Refusal as exc:
         print(f"quality: {exc}", file=sys.stderr)
         return 1
