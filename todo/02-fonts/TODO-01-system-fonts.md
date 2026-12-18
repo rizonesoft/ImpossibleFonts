@@ -37,7 +37,7 @@ title: "TODO-01 -- System Fonts"
 | 3 | §3 | SDK symbols judged one by one | D01 T02 §1 | [x] |
 | 4 | §4 | Bismuth on a real Windows console | D01 T02 §1 | [x] |
 | 5 | §5 | Cyrillic in Selenium UI | §2 | [x] |
-| 6 | §6 | Drawn italic for Selenium UI | §5 | [ ] |
+| 6 | §6 | Drawn italic for Selenium UI | §5 | [x] |
 | 7 | §7 | Molybdenum measured against Marlett | D01 T02 §2 | [x] |
 | 8 | §8 | Iodine built from the approved symbols | §3 | [ ] |
 | 9 | §9 | Sync and drift detection with the SDK's symbols | §8 | [ ] |
@@ -312,9 +312,12 @@ The owner asked for drawn italics on 2026-12-15 after the interface and language
 - [x] Join æ in Light Italic and centre the lines under ª and º in `families/selenium-ui/source/prep.py`. Done when: verify both at 200 px with rendered comparisons and failing controls. Cheaper substitute: leaving the faults listed.
 - [x] Kern the changed letters and look at them at interface sizes with `tools/ramp.py`. Done when: the proof shows the affected pairs at UI sizes without touching, with negative controls for collisions. Cheaper substitute: the old kerning.
 - [x] Publish Selenium UI 1.104 in `pack/families.json`. Done when: verify the 24 font files, docs, both specimens, pack and site, reproduce all 35 families and retire the selection with clean retry. Release after the green stamp. Cheaper substitute: replacing only the desktop italic.
-- [ ] Commit: `selenium-ui: a drawn italic`
+- [x] Commit: `selenium-ui: a drawn italic`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0. Test on released 1.103 first. Retain visual comparisons in the review and run the full suite, site audit and real build. On errors stop promotion, preserve unrelated changes, verify recovery from full disk, interrupted rollback and sharing denial, then retry from a clean verified set.
+
+> **Verified:** 2026-12-18 | §6 | 75593f3a6121712b1d09a0e26a42274c45417efd
+> **Review:** `docs/reviews/d02-t01-s6.json`
 
 ## 7. Molybdenum measured against Marlett
 
