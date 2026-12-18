@@ -440,45 +440,50 @@ def publication_watch(root, snapshot):
     fd = libc.inotify_init1(os.O_NONBLOCK | os.O_CLOEXEC)
     if fd < 0:
         raise OSError(ctypes.get_errno(), "cannot monitor pack inputs")
-    try:
-        # Include the ancestor directories for rename-based saves and the files
-        # themselves for direct writes. Exclude the checkout root we publish into.
-        paths = set(snapshot)
-        for path in snapshot:
-            parent = path.parent
-            while parent != root:
-                paths.add(parent)
-                parent = parent.parent
-        # MODIFY, ATTRIB, CLOSE_WRITE, MOVE, CREATE, DELETE, DELETE_SELF, MOVE_SELF.
-        changes = 0x002 | 0x004 | 0x008 | 0x0C0 | 0x100 | 0x200 | 0x400 | 0x800
-        for path in paths:
-            if libc.inotify_add_watch(fd, os.fsencode(path), changes | 0x02000000) < 0:  # IN_DONT_FOLLOW
-                raise OSError(ctypes.get_errno(), "cannot monitor pack input", str(path))
-        # A writable shared mapping may dirty pages without any notification.
-        # Hold read leases before parsing and until the publication is committed.
-        with ExitStack() as stack:
-            leases = []
-            for path, identity in snapshot.items():
-                handle = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-                stack.callback(os.close, handle)
-                info = os.fstat(handle)
-                if not stat.S_ISREG(info.st_mode) or (info.st_dev, info.st_ino) != identity[:2]:
-                    raise PackError(f"changed pack input {path.name}")
-                # SIGURG is ignored by default. Check break requests synchronously
-                # with F_GETLEASE without changing the process signal handlers.
-                fcntl.fcntl(handle, fcntl.F_SETSIG, signal.SIGURG)
-                try:
-                    fcntl.fcntl(handle, fcntl.F_SETLEASE, fcntl.F_RDLCK)
-                except BlockingIOError as exc:
-                    raise PackError(f"active writer for pack input {path.name}") from exc
-                leases.append(handle)
-            yield fd, leases
-    finally:
-        os.close(fd)
+    with ExitStack() as stack:
+        stack.callback(os.close, fd)
+        watch = fd, [], stack
+        protect(root, snapshot, watch)
+        yield watch
+
+
+def protect(root, snapshot, watch):
+    """Use the same notification queue and read leases for both sides of the exchange."""
+    fd, leases, stack = watch
+    libc = ctypes.CDLL(None, use_errno=True)
+    # Include the ancestor directories for rename-based saves and the files
+    # themselves for direct writes. Exclude the checkout root we publish into.
+    paths = set(snapshot)
+    for path in snapshot:
+        parent = path.parent
+        while parent != root:
+            paths.add(parent)
+            parent = parent.parent
+    # MODIFY, ATTRIB, CLOSE_WRITE, MOVE, CREATE, DELETE, DELETE_SELF, MOVE_SELF.
+    changes = 0x002 | 0x004 | 0x008 | 0x0C0 | 0x100 | 0x200 | 0x400 | 0x800
+    for path in paths:
+        if libc.inotify_add_watch(fd, os.fsencode(path), changes | 0x02000000) < 0:  # IN_DONT_FOLLOW
+            raise OSError(ctypes.get_errno(), "cannot monitor pack input", str(path))
+    # Shared mappings can dirty pages without notifications. Acquire leases
+    # before inspecting the protected bytes and keep them until acceptance.
+    for path, identity in snapshot.items():
+        handle = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        stack.callback(os.close, handle)
+        info = os.fstat(handle)
+        if not stat.S_ISREG(info.st_mode) or (info.st_dev, info.st_ino) != identity[:2]:
+            raise PackError(f"changed pack input {path.name}")
+        # SIGURG is ignored by default. Check break requests synchronously
+        # with F_GETLEASE without changing the process signal handlers.
+        fcntl.fcntl(handle, fcntl.F_SETSIG, signal.SIGURG)
+        try:
+            fcntl.fcntl(handle, fcntl.F_SETLEASE, fcntl.F_RDLCK)
+        except BlockingIOError as exc:
+            raise PackError(f"active writer for pack input {path.name}") from exc
+        leases.append(handle)
 
 
 def require_quiet(watch):
-    fd, leases = watch
+    fd, leases, _ = watch
     if any(fcntl.fcntl(handle, fcntl.F_GETLEASE) != fcntl.F_RDLCK for handle in leases):
         raise PackError("competing writer for pack input")
     # The empty nonblocking read commits the snapshot. Any notification,
@@ -487,7 +492,7 @@ def require_quiet(watch):
         os.read(fd, 4096)
     except BlockingIOError:
         return
-    raise PackError("pack inputs changed during publication")
+    raise PackError("pack files changed during publication")
 
 
 def replace(root, holds, old, new, snapshot, watch):
@@ -519,6 +524,14 @@ def replace(root, holds, old, new, snapshot, watch):
             os.replace(retired, system)
         raise
     try:
+        # Start protecting the installed files before reading their bytes.
+        # A rename anywhere under system/ then invalidates the same final read.
+        installed = {}
+        for name in new:
+            path = plain(system / name)
+            info = path.stat()
+            installed[path] = info.st_dev, info.st_ino
+        protect(root, installed, watch)
         if inventory(system) != new:
             raise PackError("intervening edit after pack exchange")
         if inputs(root) != snapshot:

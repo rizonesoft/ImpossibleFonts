@@ -346,6 +346,26 @@ class Pack(unittest.TestCase):
         self.run_pack("build")
         self.run_pack("check")
 
+    def test_installed_edit_during_final_scan(self):
+        self.run_pack("build")
+        system = self.root / "system"
+        previous = pack.listing(system)
+        self.registry.write_text(self.registry.read_text() + "\n")
+        scan = pack.inputs
+
+        def save(root):
+            if (root / "build/pack/old").exists() and system.exists():
+                self.save_input(system / pack.REGISTRY, "intervening output")
+            return scan(root)
+
+        with mock.patch.object(pack, "inputs", save):
+            self.refused("changed")
+        self.assertEqual(previous, pack.listing(system))
+        saved, = (self.root / "build").glob("pack-conflict-*")
+        self.assertEqual((saved / pack.REGISTRY).read_text(), "intervening output")
+        self.run_pack("build")
+        self.run_pack("check")
+
     def test_pack_restart(self):
         self.run_pack("build")
         system = self.root / "system"
