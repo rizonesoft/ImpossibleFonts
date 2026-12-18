@@ -400,16 +400,22 @@ def recover(root):
     if not work.exists():
         return
     if journal.exists():
-        old, new, staged, key = json.loads(plain(journal).read_bytes())
-        saved = rollback_slot(work, key)
+        record = json.loads(plain(journal).read_bytes())
+        if not isinstance(record, list) or len(record) not in (2, 3, 4):
+            raise PackError("unknown pack recovery record")
+        old, new = record[:2]
+        # The earliest records contain only hashes. Later publishers added
+        # directory identity, then the reserved rollback destination.
+        staged = record[2] if len(record) >= 3 else None
+        saved = rollback_slot(work, record[3] if len(record) == 4 else uuid.uuid4().hex)
         current, backup = inventory(system), inventory(retired)
         if backup is not None and backup != old:
             raise PackError("intervening edit to retired pack")
-        if current is not None and directory_id(system) == staged:
+        if current is not None and directory_id(system) == staged and (backup is not None or old is None):
             # The journal is still live, so final input verification never committed.
             # Roll back even byte-perfect output when source stability is unknown.
             # Only move our own staged directory. Keep the edited bytes for inspection.
-            # The empty destination was reserved before moving the prior directory.
+            # Current publishers reserve the empty destination before retirement.
             os.replace(system, saved)
             current = None
         if current is None and backup is not None:
@@ -420,7 +426,12 @@ def recover(root):
         if saved.exists() and directory_id(saved) != staged:
             saved.rmdir()
     elif inventory(retired) is not None:
-        raise PackError("retired pack without recovery record")
+        # Pre-journal builds moved system/ to old/ first. Restore a missing
+        # installation and retain all unverified bytes outside the exchange.
+        if inventory(system) is None:
+            os.replace(retired, system)
+        os.replace(work, work.parent / f"pack-legacy-{uuid.uuid4().hex}")
+        return
     discard(work)
 
 

@@ -422,6 +422,29 @@ class Pack(unittest.TestCase):
         self.run_pack("build")
         self.run_pack("check")
 
+    def test_previous_publication_formats(self):
+        self.run_pack("build")
+        system = self.root / "system"
+        expected = pack.listing(system)
+        work = self.root / "build/pack"
+        for fields in (3, 2, 0):
+            for installed in (False, True):
+                with self.subTest(fields=fields, installed=installed):
+                    work.mkdir()
+                    candidate = work / "new"
+                    shutil.copytree(system, candidate)
+                    (candidate / pack.REGISTRY).write_text("previous staged candidate")
+                    record = [expected, pack.listing(candidate), pack.directory_id(candidate)]
+                    if fields:
+                        (work / "exchange.json").write_text(json.dumps(record[:fields]))
+                    system.replace(work / "old")
+                    if installed:
+                        candidate.replace(system)
+                    self.run_pack("build")
+                    self.assertEqual(pack.listing(system), expected)
+                    self.assertFalse(work.exists())
+                    self.run_pack("check")
+
     def test_pack_restart(self):
         self.run_pack("build")
         system = self.root / "system"
