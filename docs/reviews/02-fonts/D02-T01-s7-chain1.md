@@ -48,3 +48,8 @@ OVERALL: needs-attention
 - OTS accepted both formats. The universal FontBakery profile exited 1 with 18 errors and a failed Unicode raster test. The family check summary records why. Direct FreeType rendering with the symbol map passed 2016 slot and size combinations.
 - The staged publication verified 877 files before and after replacing 16. Injected interruption and disk exhaustion restored the prior set. Simulated sharing denial followed by interrupted rollback left a mixed scratch tree. Recovery in a fresh process rejected an intervening edit. After removing only that test edit, recovery restored the prior inventory and a clean retry reproduced the candidate. No mixed tree was released.
 - The isolated Molybdenum rebuild reproduced the TTF and WOFF2. The pack and site checks passed with 35 families and 443 references. The full suite passed 311 tests, the browser suite passed seven tests including the wrong-face control, and the audit passed 144 combinations.
+- Planned: gap 1 installed hard links in 54046a7f6e3f8df810ed46dc76910bd017e80910
+- Planned: gap 2 selected font identity in 54046a7f6e3f8df810ed46dc76910bd017e80910
+- Planned: gap 3 layer composition in 54046a7f6e3f8df810ed46dc76910bd017e80910
+- Planned: gap 4 web rendering in 54046a7f6e3f8df810ed46dc76910bd017e80910
+- Planned: gap 5 publication recovery in 54046a7f6e3f8df810ed46dc76910bd017e80910

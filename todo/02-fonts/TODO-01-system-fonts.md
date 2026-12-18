@@ -300,7 +300,11 @@ The owner asked for it on 2026-12-15, after the interface and language work. The
 
 ## 7. Molybdenum measured against Marlett
 
-> **Started:** 2026-12-17T23:55Z
+> **Started:** 2026-12-18T00:25Z
+
+**Corrected 2026-12-18:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-17T23:55Z; its review chain is kept as `docs/reviews/02-fonts/D02-T01-s7-chain1.md`.
+
+**Corrected 2026-12-18:** The first plan review required an exception only for the installed Windows reference. Recheck all five items under that revised threat model. The released 1.000 fails registration. A test copy with only the symbol names restored must fail on bounds. Marlett lacks a mapped space here, so verify the extra blank separately. Open drawings remain the sole source of geometry.
 
 Old programs place window buttons by the size of Marlett's glyphs. Molybdenum was drawn without one to measure, and one is on this PC.
 
@@ -317,11 +321,11 @@ Old programs place window buttons by the size of Marlett's glyphs. Molybdenum wa
 1. Measure the current slots on Windows. Done when: the old font fails the comparison.
 2. Adjust the original geometry. Done when: the installed and web faces pass.
 
-- [x] Measure every used slot with `tools/windows_fonts.py molybdenum`. Done when: native GDI supplies the advance and visible bounds at 13 and 16 px, including a blank-space check, against installed Marlett. Cheaper substitute: looking at it.
-- [x] Place and scale the original drawings in `families/molybdenum/source/build_molybdenum.py`. Done when: every edge and advance agrees within one pixel at each size, with all layers checked together, without private build inputs. Cheaper substitute: the centre of the cell.
-- [x] Resolve x and y in `families/molybdenum/docs/README.md`. Done when: individual slot renders, their relation to o and p and a right-to-left size grip control establish the assignment and document any Windows rendering limitation. Cheaper substitute: the public list.
-- [x] Compare caption bars in `tools/windows_fonts.py`. Done when: the review records both DrawFrameControl selections, both explicit GDI renders and their interpretation. Cheaper substitute: a web page.
-- [x] Publish Molybdenum 1.001 in `pack/families.json`. Done when: source, mapping, docs, samples, both specimens, catalogue and generated pack agree, the independent build reproduces the fonts and the verified stamp is followed by release. Cheaper substitute: only replacing the TTF.
+- [ ] Measure every used slot with `tools/windows_fonts.py molybdenum`. Done when: native GDI supplies the advance and visible bounds at 13 and 16 px, including a blank-space check, against installed Marlett. Cheaper substitute: looking at it.
+- [ ] Place and scale the original drawings in `families/molybdenum/source/build_molybdenum.py`. Done when: every edge and advance agrees within one pixel at each size, with all layers checked together, without private build inputs. Cheaper substitute: the centre of the cell.
+- [ ] Resolve x and y in `families/molybdenum/docs/README.md`. Done when: individual slot renders, their relation to o and p and a right-to-left size grip control establish the assignment and document any Windows rendering limitation. Cheaper substitute: the public list.
+- [ ] Compare caption bars in `tools/windows_fonts.py`. Done when: the review records both DrawFrameControl selections, both explicit GDI renders and their interpretation. Cheaper substitute: a web page.
+- [ ] Publish Molybdenum 1.001 in `pack/families.json`. Done when: source, mapping, docs, samples, both specimens, catalogue and generated pack agree, the independent build reproduces the fonts and the verified stamp is followed by release. Cheaper substitute: only replacing the TTF.
 - [ ] Commit: `molybdenum: where Marlett draws`
 
 **Corrected 2026-12-18 after plan review:** The following five checks govern the comparison and publication.
