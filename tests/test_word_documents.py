@@ -108,3 +108,31 @@ class Fixtures(unittest.TestCase):
             if index == 1:
                 codes.append(255)  # Separate framed window in the build recipe.
             self.assertEqual(codes, word.slots(index, True))
+
+
+class PageChecks(unittest.TestCase):
+    def test_words_without_equations(self):
+        import pymupdf
+        from word_pages import wrapping
+        with pymupdf.open() as doc:
+            page = doc.new_page()
+            for i in range(13):
+                page.insert_text((40, 40+50*i), 'Proof')
+                page.insert_text((180, 40+50*i+24*(i < 2)), 'ending')
+            with self.assertRaisesRegex(ValueError, 'inline content'):
+                wrapping(doc, 0)
+
+    def test_lost_rule(self):
+        from word_pages import construct
+        with self.assertRaisesRegex(ValueError, 'rule'):
+            construct(0, '𝑥𝑦', [])
+
+    def test_swapped_pack(self):
+        from word_pages import approved_drawings
+        from fontTools.ttLib import TTFont
+        for face, data in word.inputs().items():
+            if face == word.MATH:
+                continue
+            approved_drawings(face, TTFont(io.BytesIO(data)))
+            with self.assertRaisesRegex(ValueError, 'approved'):
+                approved_drawings(face, TTFont(io.BytesIO(word.mutant(data, 'swap'))))

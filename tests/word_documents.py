@@ -277,7 +277,7 @@ def windows(command, packet):
         if 'ModuleNotFoundError' in error:
             raise RuntimeError('Windows requires python.exe -m pip install pywin32==312')
         raise RuntimeError('Windows Word probe failed: '+error[-1200:])
-    if err.decode().splitlines() != ['recovered '+name for name in ('partial', 'crash', 'removal', 'hang')]:
+    if err.decode().splitlines() != ['recovered '+name for name in ('contention', 'restart', 'partial', 'crash', 'removal', 'hang')]:
         raise RuntimeError('incomplete Windows recovery checks')
     return {name: base64.b64decode(data, validate=True) for name, data in json.loads(out).items()}
 
@@ -296,7 +296,7 @@ def main():
     fonts = inputs()
     documents = windows(command, payload(fonts))
     verify(documents, fonts)
-    print('Word passed both document pairs, seven rendered controls and four recovery checks')
+    print('Word passed both document pairs, seven rendered controls and six recovery checks')
 
 
 if __name__ == '__main__':

@@ -27,6 +27,10 @@ from windows_raster import check, fonts, inventory, local, locked, write_owned, 
 
 PINS = json.loads(Path(__file__).with_name("documents").joinpath("word.json").read_bytes())
 FACE = "Manganese Math"
+SESSION = ctypes.c_ulong()
+check(ctypes.windll.kernel32.ProcessIdToSessionId(os.getpid(), ctypes.byref(SESSION)), "session identity")
+PREFIX = f"ImpossibleWord-{SESSION.value}-"
+MUTEX = r"Local\ImpossibleWordProof"
 
 
 def windows(pid):
@@ -73,7 +77,7 @@ def render(folder, names, test):
             app.Visible = False
             app.DisplayAlerts = 0
             app.AutomationSecurity = 3
-            if test:
+            if test == 'hang':
                 (folder / "ready").touch(exist_ok=False)
                 time.sleep(60)
                 raise RuntimeError('hang')
@@ -114,7 +118,7 @@ def child(folder, action, names, test, timeout):
                               creationflags=subprocess.CREATE_NO_WINDOW)
     try:
         win32job.AssignProcessToJobObject(job, int(worker._handle))
-        packet = json.dumps([str(folder), names, test]).encode()
+        packet = json.dumps(names if action == 'controller' else [str(folder), names, test]).encode()
         if action == 'render' and test == 'hang':
             worker.stdin.write(packet)
             worker.stdin.close()
@@ -142,6 +146,10 @@ def child(folder, action, names, test, timeout):
         job.Close()
 
 
+class RemovalError(RuntimeError):
+    pass
+
+
 def register(folder, names, test):
     font = folder/'math.ttf'
     verify(font, 'math')
@@ -152,11 +160,14 @@ def register(folder, names, test):
     try:
         check(fonts(FACE), 'math enumeration')
         if test == 'removal':
-            return 73
+            return 0
         return child(folder, 'render', names, test, 300)
     finally:
-        if test != 'removal':
-            check(g.RemoveFontResourceExW(str(font), 0, None), 'math removal')
+        # Exercise the same teardown failure path with a real unregistered resource.
+        target = folder/'absent.ttf' if test == 'removal' else font
+        if not g.RemoveFontResourceExW(str(target), 0, None):
+            raise RemovalError('math removal refused')
+        check(test != 'removal', 'failed removal control unexpectedly succeeded')
 
 
 def recover(folder):
@@ -168,21 +179,46 @@ def recover(folder):
         verify(font, 'math')
         record = json.loads(marker.read_bytes())
         check(record['file'] == str(font) and record['sha256'] == PINS['math'], 'registration record')
+        erase(folder, record['names'])
         if fonts(FACE):
             check(g.RemoveFontResourceExW(str(font), 0, None), 'unconfirmed removal')
         check(not fonts(FACE) and inventory() == record['before'], 'Windows state changed')
         marker.unlink()
 
 
+def erase(folder, names):
+    check(folder.resolve() == folder and all(n in PINS and n != 'math' for n in names), 'scratch ownership')
+    owned = {'registration.tmp', 'ready', *(n+'.docx' for n in names), *(n+'.pdf' for n in names)}
+    for path in folder.iterdir():
+        if path.name in ('math.ttf', 'registration.json'):
+            continue
+        check(path.name in owned and path.resolve() == path and path.is_file()
+              and path.stat().st_nlink == 1, 'unexpected scratch file')
+        path.unlink()
+
+
+def cleanup(folder, names):
+    recover(folder)
+    erase(folder, names)
+    font = folder/'math.ttf'
+    if font.exists():
+        check(font.resolve() == font and font.is_file() and font.stat().st_nlink == 1, 'temporary font path')
+        font.unlink()
+    folder.rmdir()
+
+
 def session(packet, test):
     root = local()/'Temp'
     check(root.resolve() == root and root.is_dir(), 'local scratch')
-    for prior in root.glob('ImpossibleWord-*/registration.json'):
-        recover(prior.parent)
+    for prior in root.glob(PREFIX+'*/registration.json'):
+        cleanup(prior.parent, [])
+    if test == 'restart':
+        check(not list(root.glob(PREFIX+'*/registration.json')), 'stale recovery record')
+        return {}
     before = inventory()
     check(not any(fonts(face) for face in (FACE, 'Sulfur Symbol', 'Tungsten Dings', 'Tungsten Dings 2',
                                           'Tungsten Dings 3', 'Rhodium Web')), 'installed name collision')
-    folder = Path(tempfile.mkdtemp(dir=root, prefix='ImpossibleWord-'))
+    folder = Path(tempfile.mkdtemp(dir=root, prefix=PREFIX))
     owned = {}
     marker = folder/'registration.json'
     names = [key for key in packet if key != 'math']
@@ -200,24 +236,21 @@ def session(packet, test):
                 if test == 'partial':
                     stream.write(b'{')
                     return {}
-                stream.write(json.dumps(dict(file=str(folder/'math.ttf'), sha256=PINS['math'], before=before)).encode())
+                stream.write(json.dumps(dict(file=str(folder/'math.ttf'), sha256=PINS['math'], before=before, names=names)).encode())
                 stream.flush()
                 os.fsync(stream.fileno())
             win32api.MoveFileEx(str(draft), str(marker), 8)
             result = child(folder, 'register', names, test, 340)
+            if test == 'interrupt':
+                check(result == 0 and (folder/'equations-reference.pdf').stat().st_size > 0, 'restart export')
+                os._exit(74)
             check(result == {'crash': 71, 'hang': 72, 'removal': 73, None: 0}[test], 'Word supervisor exit '+str(result))
             if test:
                 return {}
             return {key: base64.b64encode((folder/(key+'.pdf')).read_bytes()).decode() for key in names}
     finally:
-        recover(folder)
+        cleanup(folder, names)
         check(inventory() == before, 'Windows inventory')
-        for path in folder.iterdir():
-            check(path.resolve() == path and path.is_file() and path.stat().st_nlink == 1 and
-                  path.name in {'math.ttf', 'registration.tmp', 'ready', *(n+'.docx' for n in names),
-                                *(n+'.pdf' for n in names)}, 'unexpected scratch file')
-            path.unlink()
-        folder.rmdir()
 
 
 def existing_windows():
@@ -234,21 +267,50 @@ def existing_windows():
 
 def main():
     check(sys.version_info >= (3, 13), 'Windows Python 3.13 or later required')
+    if sys.argv[1:] == ['contend']:
+        lock = win32event.CreateMutex(None, False, MUTEX)
+        try:
+            sys.exit(75 if win32api.GetLastError() == 183 else 1)
+        finally:
+            lock.Close()
+    if sys.argv[1:] == ['controller']:
+        packet = json.load(sys.stdin)
+        if not packet:
+            session({}, 'restart')
+            return
+        session(packet, 'interrupt')
+        raise RuntimeError('missing controller interruption')
     if sys.argv[1:]:
         name, keys, fault = json.load(sys.stdin)
         folder = Path(name)
-        check(folder.parent == local()/'Temp' and folder.name.startswith('ImpossibleWord-')
+        check(folder.parent == local()/'Temp' and folder.name.startswith(PREFIX)
               and folder.resolve() == folder and all(key in PINS and key != 'math' for key in keys), 'worker input')
         if sys.argv[1] == 'register':
-            sys.exit(register(folder, keys, fault))
+            try:
+                sys.exit(register(folder, keys, fault))
+            except RemovalError:
+                if fault == 'removal':
+                    sys.exit(73)
+                raise
         render(folder, keys, fault)
         return
-    mutex = win32event.CreateMutex(None, False, r'Local\ImpossibleWordProof')
+    mutex = win32event.CreateMutex(None, False, MUTEX)
     try:
         check(win32api.GetLastError() != 183, 'another Word proof is active')
         packet = json.load(sys.stdin)
         check(set(packet) == set(PINS), 'incomplete Word cases')
         initial = existing_windows()
+        session({}, 'restart')
+        before = inventory()
+        previous = set((local()/'Temp').glob(PREFIX+'*'))
+        check(child(local(), 'contend', [], None, 15) == 75, 'mutex contention')
+        print('recovered contention', file=sys.stderr)
+        probe = {key: packet[key] for key in ('math', 'equations-reference')}
+        check(child(local(), 'controller', probe, None, 150) == 74, 'controller interruption')
+        check(any((local()/'Temp').glob(PREFIX+'*/equations-reference.pdf')), 'missing interrupted export')
+        check(child(local(), 'controller', {}, None, 30) == 0, 'fresh controller recovery')
+        check(previous == set((local()/'Temp').glob(PREFIX+'*')) and before == inventory(), 'restart cleanup')
+        print('recovered restart', file=sys.stderr)
         for fault in ('partial', 'crash', 'removal', 'hang'):
             session({'math': packet['math']}, fault)
             check(initial == existing_windows(), 'existing Word windows changed')

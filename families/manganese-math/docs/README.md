@@ -35,9 +35,7 @@ read from Derick's licensed copy (metrics only, nothing else), and STIX's own va
 
 - Forty of 56 layout values match. These cover script sizes and shifts, limits, stacks, fractions, bars and roots. See `checks/cambria-math-match.txt`.
 - The normalized line fields differ from Cambria Math. The math axis, accent heights and rule thickness follow the STIX drawings. The Windows clipping heights accommodate large delimiters.
-  - Advance widths of letters and symbols are STIX's. An equation is about as wide as in Cambria Math but
-    not exactly; this doesn't move text around it the way a body font would, because equations sit on
-    their own line or inline as a block.
+- Letters and symbols retain STIX's advances. An inline equation can move the next word to a different line, as it did at 115 points in the Word test.
 
 ## What changed from STIX Two Math
 

@@ -1,5 +1,6 @@
 """Check Word's fixed pages, including the actual embedded PDF glyphs."""
 from functools import lru_cache
+import hashlib
 import io
 
 from fontTools.ttLib import TTFont
@@ -21,6 +22,23 @@ def drawing(font, gid):
     glyph = font['glyf'][font.getGlyphName(gid)]
     points, ends, flags = glyph.getCoordinates(font['glyf'])
     return tuple(points), tuple(ends), tuple(flag & 1 for flag in flags)
+
+
+# Reviewed drawings from 43e9c0b, independent of package pins and rebuilt fonts.
+APPROVED = {
+    'Sulfur Symbol': 'ceae50a90dd596b772f46c51e51ff841679cb160fd010323dae1b1eab5346bea',
+    'Tungsten Dings': 'c428adbfdbd95f74e34d46cd807003deaf336c4671bc7c5ed03965b3bf1159a8',
+    'Tungsten Dings 2': '2dcfca73020cba624a0dd1fccd771cc2e77f164c4d0905eabcf5b2b83870638f',
+    'Tungsten Dings 3': '8490fa2cb6223f70e9c24e12196a03d110325657fd507c592b36bd32403d8adc',
+    'Rhodium Web': '5f5204c2696f6dcf3d4d2ef011c700ccd84badba151d211a410ca8ab3bebfd23',
+}
+
+
+def approved_drawings(name, font):
+    cmap = font['cmap'].getcmap(3, 0).cmap
+    ordered = [(code, drawing(font, font.getGlyphID(glyph)))
+               for code, glyph in sorted(cmap.items()) if code >= 0xf000]
+    require(hashlib.sha256(repr(ordered).encode()).hexdigest() == APPROVED[name], name+' unapproved slot drawings')
 
 
 def raster(page, scale=3):
@@ -54,6 +72,9 @@ def grid_check(doc, sources):
     ours = bool(sources)
     require(len(doc) == 18, 'symbol pagination')
     glyphs = {}
+    for face in FACES.values():
+        if sources:
+            approved_drawings(face, sources[face])
     for i, (name, mode, codes) in enumerate(grids(ours)):
         page = doc[i]
         source = sources.get(name)
@@ -76,7 +97,28 @@ def grid_check(doc, sources):
         require(not bad, f'{name} {mode} wrong drawing ' + ','.join(bad))
 
 
-def wrapping(doc, start):
+def wrapping(doc, start, source=None):
+    math = start == 7
+    expected = '𝑎𝑏𝑐𝑑𝑥𝑦𝑧' if math else '\uf041'*5
+    for page in list(doc)[start:]:
+        content = ''.join(chr(c[0]) for span in page.get_texttrace() for c in span['chars'] if c[0] != 32)
+        require(content == ('Proof' + expected + 'ending')*content.count('Proof') and 'Proof' in content,
+                'missing inline content')
+        label = ('ManganeseMath-Regular' if source else 'CambriaMath') if math else (
+            '___WRD_EMBED_SUB_' if source else 'SymbolMT')
+        targets = [f for f in page.get_fonts() if f[3].split('+')[-1].startswith(label)]
+        require(len(targets) == 1, 'inline content fallback')
+        if source:
+            rendered = TTFont(io.BytesIO(page.parent.extract_font(targets[0][0])[3]))
+        for span in page.get_texttrace():
+            for u, gid, *_ in span['chars']:
+                if chr(u) not in expected:
+                    continue
+                require(gid and span['font'] == targets[0][3].split('+')[-1], 'inline content fallback')
+                if source:
+                    cmap = source.getBestCmap() if math else source['cmap'].getcmap(3, 0).cmap
+                    require(drawing(rendered, gid) == drawing(source, source.getGlyphID(cmap[u])),
+                            'inline content drawing')
     markers = [(word[4], page.number, round(word[1])) for page in list(doc)[start:]
                for word in page.get_text('words') if word[4] in ('Proof', 'ending')]
     require([m[0] for m in markers] == ['Proof', 'ending']*13, 'mixed text markers')
@@ -143,6 +185,13 @@ def stretch(source, chars, index, previous):
     return right-left
 
 
+def construct(index, text, rules):
+    expected = ('𝑥𝑦', '√𝑥𝑦3', '∫𝑥𝑦10', '(𝑥𝑦𝑦𝑥)')
+    require(text == expected[index], f'incomplete construct {index}')
+    require(len(rules) == (1, 2, 1, 0)[index] and all(rect.width > 5 and rect.height > 0 for rect in rules),
+            f'missing rule {index}')
+
+
 def math_check(doc, sources):
     require(len(doc) == 8, 'math pagination')
     source = sources.get(MATH)
@@ -166,6 +215,10 @@ def math_check(doc, sources):
             group = [(u, g, x, s['size']) for s in page.get_texttrace() if s['font'] != 'Aptos'
                      for u, g, (x, y), _ in s['chars'] if top <= y < top+160]
             require(len(group) >= 2, f'empty construct {index}')
+            if not i:
+                text = ''.join(chr(u) for u, *_ in group if u != 32)
+                rules = [path['rect'] for path in page.get_drawings() if top <= path['rect'].y0 < top+160]
+                construct(index, text, rules)
             if source and i:
                 previous = stretch(source, group, index, previous)
 
@@ -181,8 +234,8 @@ def rejected(reason, function, *args):
     raise ValueError(f'missed control {reason}')
 
 
-def symbol_wrap(doc, reference):
-    require(wrapping(doc, 17) == wrapping(reference, 17), 'symbol wrap changed')
+def symbol_wrap(doc, reference, font):
+    require(len(doc) == len(reference) and wrapping(doc, 17, font) == wrapping(reference, 17), 'symbol wrap changed')
 
 
 def verify(documents, fonts):
@@ -192,18 +245,26 @@ def verify(documents, fonts):
         grid_check(docs['symbols'+suffix], inputs)
         joins(docs['symbols'+suffix], inputs)
         math_check(docs['equations'+suffix], inputs)
-    symbol_wrap(docs['symbols'], docs['symbols-reference'])
-    for title in ('symbols', 'equations', 'equations-reference'):
-        _, flags = wrapping(docs[title], 17 if title == 'symbols' else 7)
-        require(any(flags) and not all(flags) and flags == sorted(flags, reverse=True), title+' wrap boundary')
-    compare = wrapping(docs['equations'], 7)[1]
-    reference = wrapping(docs['equations-reference'], 7)[1]
-    delta = [110+5*i for i, pair in enumerate(zip(compare, reference)) if pair[0] != pair[1]]
+    symbol_wrap(docs['symbols'], docs['symbols-reference'], sources['Sulfur Symbol'])
+    results = {}
+    for title, start, threshold, face in [('symbols', 17, 7, 'Sulfur Symbol'), ('equations', 7, 1, MATH),
+                                          ('equations-reference', 7, 2, None)]:
+        locations, flags = wrapping(docs[title], start, sources.get(face))
+        results[title] = flags
+        require(flags == [i < threshold for i in range(13)], title+' wrap boundary')
+        line = locations[0][1]
+        for i, wrap in enumerate(flags):
+            require(locations[2*i] == (start, line), title+' paragraph position')
+            line += 24 * wrap
+            require(locations[2*i+1] == (start, line), title+' trailing position')
+            line += 24
+    delta = [110+5*i for i, pair in enumerate(zip(results['equations'], results['equations-reference']))
+             if pair[0] != pair[1]]
     print('Math wrap differences at test widths (points)', delta)
     rejected('wrong drawing 41,42', grid_check, docs['swap'], sources)
     rejected('Sulfur Symbol fallback page 3', grid_check, docs['fallback'], sources)
     rejected('Sulfur Symbol version', grid_check, docs['version'], sources)
-    rejected('symbol wrap changed', symbol_wrap, docs['advance'], docs['symbols-reference'])
+    rejected('symbol wrap changed', symbol_wrap, docs['advance'], docs['symbols-reference'], sources['Sulfur Symbol'])
     rejected('broken join E9', joins, docs['join'], sources)
     rejected('math clipping', math_check, docs['clip'], sources)
     rejected('^ insufficient extension', math_check, docs['short'], sources)
