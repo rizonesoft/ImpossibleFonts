@@ -95,7 +95,9 @@ The families were checked one by one, with different tools and versions.
 **Groomed 2026-12-15:** this section held ten families. The others are in sections 8 to 11. Calcium stands in for Cambria, the heading font of many Word documents.
 
 **Phase:** 2
-**Needs:** windows-host
+**Needs:** windows-host, third-party
+
+**Parked 2026-12-19:** The Conclave reviewer kit must accept reconciliation after a CI repair following a complete pass. Request 1797691178773947-8501be was forwarded to conclave-sdk/main per 1797692089117623-6870de. The reviewed ee6f929 failed the remaining job. The corrected 9644eeb passed all 14 pack jobs in 50500047803. The dispatcher refused another pass at scripts/review-dispatch.py:2718. Once the corrected kit lands, restore the original Needs, rerun gates and reconcile the new candidate against completion 40d2f3a and last pass ee6f929 before stamping and releasing.
 **Surface:** no
 
 **Threat model:** WSL and Linux CI with pinned Python 3.13 recipes. Only the licensed Windows reader handles original measurements. Never publish private inputs, identifiers, widths or outlines. Reject missing, malformed, linked, duplicate, oversized, special or changing inputs. Verify pinned open fonts, paths and licences. Isolate builds offline with bounded child lifetimes. Stage the complete publication, guard competing writers, preserve edits, read back writes and recover after full disks, interruptions and partial promotion.
