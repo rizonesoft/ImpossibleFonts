@@ -65,13 +65,18 @@ def fetch(pin):
 
     def download(address, sha, name):
         require(re.fullmatch("[0-9a-f]{64}", sha), f"{name}: invalid hash")
-        return rebuild.base(cache, dict(address=address, sha256=sha, name=name), ROOT)
+        path = rebuild.base(cache, dict(address=address, sha256=sha, name=name), ROOT)
+        # Verify exactly the immutable bytes consumed by ZIP and FreeType.
+        limit = sdk_history.LIMIT if name == "SDK" else 2**21
+        data = transaction.read(ROOT, path.relative_to(ROOT).as_posix(), limit=limit)
+        require(digest(data) == sha, f"{name}: changed cache hash")
+        return data
 
     archive = download(f"https://codeload.github.com/rizonesoft/ImpossibleSDK/zip/{revision}",
                        pin["archive_sha256"], "SDK")
     baseline = download(f"https://raw.githubusercontent.com/rizonesoft/ImpossibleFonts/{old['commit']}/{old['path']}",
                         old["sha256"], "Iodine")
-    return archive, baseline
+    return io.BytesIO(archive), baseline
 
 
 def sources(pin, archive):
@@ -264,7 +269,7 @@ def render_draft(draft, action, output):
     require(pin["baseline"] == old["baseline"], "unexpected comparison baseline")
     files, rows, artists, baseline = proposed_inputs(pin)
     if action == "draft-cards":
-        face = ft.Face(str(baseline))
+        face = ft.Face(io.BytesIO(baseline))
         images = {n + ".png": card(rows[n], files[drawing(n)], face) for n in rows}
     else:
         records = load(draft / "approvals.json")
@@ -297,7 +302,7 @@ def install(draft):
         evidence[name] = reviewed(name)
         return evidence[name]
 
-    approved = accepted(pin, files, rows, artists, ft.Face(str(baseline)), records, receipts, proof)
+    approved = accepted(pin, files, rows, artists, ft.Face(io.BytesIO(baseline)), records, receipts, proof)
     for name in (METADATA - {"icons/README.md"}) | {drawing(n) for n in rows}:
         proposed["sdk/" + name] = files[name]
     after = {"families/iodine/source/" + k: v for k, v in proposed.items()}
@@ -498,7 +503,7 @@ def main(argv=None):
         archive, baseline = fetch(pin)
         files = sources(pin, archive)
         rows, artists = inventory(files)
-        face = ft.Face(str(baseline))
+        face = ft.Face(io.BytesIO(baseline))
         if args.action == "card":
             names = rows if args.name == "all" else [args.name]
             result = {n + ".png": card(rows[n], files[drawing(n)], face) for n in names}

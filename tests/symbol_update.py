@@ -81,7 +81,7 @@ def exercise(test, root, work, step):
         test.assertIn(label, stream.getvalue())
 
     with patch.multiple(s, ROOT=root, SOURCE=src, RECEIPTS=review / "receipts.json", REVIEW=review), \
-            patch.object(s.sdk_history, "REMOTE", repo.as_uri()), patch.object(s, "fetch", return_value=(arc, baseline)), \
+            patch.object(s.sdk_history, "REMOTE", repo.as_uri()), patch.object(s, "fetch", return_value=(arc, baseline.read_bytes())), \
             patch.object(s, "archive_digest", side_effect=lambda current: archives[current["sdk"]]):
         snapshot()
         shutil.copyfile(draft / "symbols.json", src / "symbols.json")

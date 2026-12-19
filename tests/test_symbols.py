@@ -142,6 +142,45 @@ class Symbols(unittest.TestCase):
             blind = s.grid([self.svg])
         self.assertFalse(Image.open(io.BytesIO(blind)).info)
 
+    def test_draft_baseline_snapshot(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            draft = root / "build/draft"
+            draft.mkdir(parents=True)
+            pin = dict(self.pin, files={s.drawing("Settings"): s.digest(self.svg), "icons/legacy-aliases.json": s.digest(b"{}")})
+            archive = root / "build/source.zip"
+            with zipfile.ZipFile(archive, "w") as z:
+                z.writestr(f"ImpossibleSDK-{pin['sdk']}/{s.drawing('Settings')}", self.svg)
+                z.writestr(f"ImpossibleSDK-{pin['sdk']}/icons/legacy-aliases.json", b"{}")
+            pin["archive_sha256"] = s.digest(archive.read_bytes())
+            (draft / "symbols.json").write_text(json.dumps(pin))
+            baseline = root / "build/history.ttf"
+            historical = (FIX / "Iodine-Regular.ttf").read_bytes()
+            baseline.write_bytes(historical)
+            row = self.rows["Settings"]
+            expected = s.card(row, self.svg, self.face)
+            files = {s.drawing("Settings"): self.svg, "icons/legacy-aliases.json": b"{}"}
+            read = s.sources
+
+            def replace_baseline(*args):
+                baseline.write_bytes(b"replaced after verification")
+                return read(*args)
+
+            with (patch.multiple(s, ROOT=root, SOURCE=draft),
+                  patch.object(s.ramp, "ROOT", root),
+                  patch.object(s.rebuild, "base", side_effect=[archive, baseline]),
+                  patch.object(s.sdk_history, "compare", return_value=(files, files, pin["sdk"])),
+                  patch.object(s, "sources", replace_baseline), patch.object(s, "population"),
+                  patch.object(s, "inventory", return_value=({"Settings": row}, {})),
+                  patch.object(s, "check_slots")):
+                args = ["draft-cards", str(draft), "--output", str(root / "build/cards")]
+                self.assertEqual(s.main(args), 0)
+                self.assertEqual((root / "build/cards/Settings.png").read_bytes(), expected)
+            with (patch.multiple(s, ROOT=root, SOURCE=draft),
+                  patch.object(s.rebuild, "base", side_effect=[archive, baseline]),
+                  self.assertRaisesRegex(ValueError, "Iodine.*hash")):
+                s.fetch(pin)
+
     def test_changed_drawing_cli(self):
         path = s.drawing("Settings")
         with tempfile.TemporaryDirectory() as folder:
