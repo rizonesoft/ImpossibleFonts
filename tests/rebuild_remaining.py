@@ -581,7 +581,15 @@ def directory():
             driver.write_text(original)
             tool = root / "tools/rebuild.py"
             saved = tool.read_text()
-            tool.write_text(saved.replace("        shutil.copyfile(src, dest)", '        dest.write_bytes(b"partial")'))
+            # Inject a short write in the fixture interpreter regardless of
+            # whether the source is a pathname or a verified descriptor.
+            tool.write_text(saved + """
+def partial_copy(src, dest):
+    Path(dest).write_bytes(b"partial")
+    return dest
+
+shutil.copyfile = partial_copy
+""")
             invoke(1, "source transfer failed")
             tool.write_text(saved)
             assert old == snapshot()
