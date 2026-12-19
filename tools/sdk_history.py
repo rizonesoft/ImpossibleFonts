@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 import re
 import resource
-import signal
+import rebuild
 import subprocess
 import tempfile
 
@@ -27,22 +27,22 @@ def git(folder, *args, data=b"", seconds=120):
                GIT_ALLOW_PROTOCOL="https" if REMOTE.startswith("https://") else "file")
     command = ["git", "-c", "core.hooksPath=/dev/null", "-c", "credential.helper=",
                "-c", "gc.auto=0", "-c", "maintenance.auto=false", *args]
-    with tempfile.TemporaryFile(dir=folder) as output, subprocess.Popen(
-            command, cwd=folder, env=env, stdin=subprocess.PIPE, stdout=output, stderr=subprocess.DEVNULL,
-            start_new_session=True, preexec_fn=limits) as child:
+    with tempfile.TemporaryFile(dir=folder) as output, tempfile.TemporaryFile(dir=folder) as request:
+        request.write(data)
+        request.seek(0)
         try:
-            child.communicate(data, timeout=seconds)
-        except subprocess.TimeoutExpired:
-            raise Unavailable(f"SDK git {args[0]} timed out") from None
-        finally:
-            try:
-                os.killpg(child.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-        if child.returncode or output.tell() >= LIMIT:
-            raise Unavailable(f"SDK git {args[0]} failed or exceeded size limit")
+            rebuild.command(command, folder, seconds, label=f"SDK git {args[0]}", stdin=request,
+                            stdout=output, stderr=subprocess.DEVNULL, env=env, preexec_fn=limits)
+        except (ValueError, OSError) as exc:
+            raise Unavailable(str(exc)) from exc
+        if output.tell() >= LIMIT:
+            raise Unavailable("SDK output exceeded size limit")
         output.seek(0)
         return output.read()
+
+
+def maximum(path):
+    return 2**21 if path in METADATA else 131072
 
 
 def tree(root, commit):
@@ -50,7 +50,10 @@ def tree(root, commit):
     for entry in git(root, "ls-tree", "-rz", commit, "--", "icons", "LICENSE").split(b"\0")[:-1]:
         header, path = entry.split(b"\t", 1)
         mode, kind, oid = header.split()
-        name = path.decode()
+        try:
+            name = path.decode()
+        except UnicodeDecodeError:
+            raise Unavailable("invalid SDK path encoding") from None
         if mode != b"100644" or kind != b"blob" or name in paths or not re.fullmatch(
                 r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", name) or {".", ".."} & set(name.split("/")):
             raise Unavailable("unsafe SDK path or object")
@@ -82,9 +85,12 @@ def compare(pin):
             key, kind, size = result[pos:end].split()
             pos = end + 1
             end = pos + int(size)
-            if key != oid or kind != b"blob" or end-pos > 131072 or result[end:end+1] != b"\n":
+            if key != oid or kind != b"blob" or end-pos > 2**21 or result[end:end+1] != b"\n":
                 raise Unavailable("invalid or oversized SDK blob")
             blobs[key] = result[pos:end]
             pos = end + 1
+        for paths in (old, new):
+            if any(len(blobs[oid]) > maximum(name) for name, oid in paths.items()):
+                raise Unavailable("oversized SDK input")
         return ({name: blobs[key] for name, key in old.items()},
                 {name: blobs[key] for name, key in new.items()}, tip)

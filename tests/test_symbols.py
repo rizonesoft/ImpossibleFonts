@@ -26,7 +26,7 @@ class Symbols(unittest.TestCase):
         self.receipts = s.decode(s.input_file(s.RECEIPTS))
         self.rows = {n: r["entry"].copy() for n, r in self.records.items()}
         self.artists = {n: r["artist"] for n, r in self.records.items()}
-        self.svg = (FIX / "Settings.20.svg").read_bytes()
+        self.svg = (s.SOURCE / "sdk" / s.drawing("Settings")).read_bytes()
         self.face = s.ft.Face(str(FIX / "Iodine-Regular.ttf"))
 
     def approved(self):
@@ -36,7 +36,11 @@ class Symbols(unittest.TestCase):
         hashes = self.pin["files"]
         # SDK writes these two inputs with one space of indentation and a final LF.
         for path, value in (("manifest.json", list(self.rows.values())), ("review/artists.json", self.artists)):
-            self.assertEqual(s.digest((json.dumps(value, indent=1) + "\n").encode()), hashes["icons/" + path])
+            raw = (s.SOURCE / "sdk/icons" / path).read_bytes()
+            self.assertEqual(s.decode(raw), value)
+            self.assertEqual(s.digest(raw), hashes["icons/" + path])
+            if self.pin["sdk"] == FIRST_PIN:
+                self.assertEqual(raw, (json.dumps(value, indent=1) + "\n").encode())
         if self.pin["sdk"] == FIRST_PIN:
             self.assertEqual(len(self.rows), 204)
             self.assertEqual(len(self.approved()), 199)
@@ -47,7 +51,9 @@ class Symbols(unittest.TestCase):
                      for style in row["styles"] for suffix in ("", ".20")}
         self.assertEqual(set(hashes), svg_paths | s.METADATA)
         self.assertEqual(s.digest((FIX / "LICENSE-SDK.txt").read_bytes()), hashes["LICENSE"])
-        self.assertEqual(s.digest(self.svg), hashes[s.drawing("Settings")])
+        if self.pin["sdk"] == FIRST_PIN:
+            self.assertEqual(s.digest((FIX / "Settings.20.svg").read_bytes()), hashes[s.drawing("Settings")])
+        self.assertEqual(s.digest((s.SOURCE / "sdk" / s.drawing("Settings")).read_bytes()), hashes[s.drawing("Settings")])
         self.assertEqual(s.digest((FIX / "Iodine-Regular.ttf").read_bytes()), self.pin["baseline"]["sha256"])
 
     def test_binding(self):
@@ -102,9 +108,12 @@ class Symbols(unittest.TestCase):
 
     def test_settings_and_empty_cells(self):
         missing = {n for n, row in self.rows.items() if not self.face.get_char_index(int(row["codepoint"][2:], 16))}
-        self.assertEqual(missing, {"DashKey", "PlaybackRate1x", "SubtitlesAudio", "StatusCircleOuter"})
+        if self.pin["sdk"] == FIRST_PIN:
+            self.assertEqual(missing, {"DashKey", "PlaybackRate1x", "SubtitlesAudio", "StatusCircleOuter"})
         for name in missing:
-            svg = (FIX / f"{name}.20.svg").read_bytes()
+            svg = (s.SOURCE / "sdk" / s.drawing(name)).read_bytes()
+            if self.pin["sdk"] == FIRST_PIN:
+                self.assertEqual(svg, (FIX / f"{name}.20.svg").read_bytes())
             self.assertEqual(s.digest(svg), self.pin["files"][s.drawing(name)])
             with patch.object(s.ImageDraw.ImageDraw, "text", autospec=True,
                               side_effect=s.ImageDraw.ImageDraw.text) as draw:
@@ -226,6 +235,27 @@ class Symbols(unittest.TestCase):
                 self.assertEqual(current.read_bytes(), b"editor")
                 current.write_bytes(saved)
                 s.recover()
+                self.assertEqual(before, s.installed())
+                def full(path, data):
+                    if path.name == "symbols.json" and data == proposed["families/iodine/source/symbols.json"]:
+                        self.assertTrue((root / s.JOURNAL).exists())
+                        self.assertNotEqual((src / "approvals.json").read_bytes(), before["families/iodine/source/approvals.json"])
+                        raise OSError("disk full")
+                    put(path, data)
+
+                with patch.object(s.transaction, "replace", full), self.assertRaisesRegex(OSError, "disk full"):
+                    s.publish(before, proposed)
+                self.assertEqual(before, s.installed())
+                fixed = src / "sdk/icons/regular/Add.20.svg"
+                def intervene(path, data):
+                    put(path, data)
+                    if path.name == "symbols.json" and data == proposed["families/iodine/source/symbols.json"]:
+                        fixed.write_bytes(b"editor")
+
+                with patch.object(s.transaction, "replace", intervene), self.assertRaisesRegex(ValueError, "changed"):
+                    s.publish(before, proposed)
+                self.assertEqual(fixed.read_bytes(), b"editor")
+                fixed.write_bytes(before[fixed.relative_to(root).as_posix()])
                 self.assertEqual(before, s.installed())
                 s.publish(before, proposed)
                 self.assertEqual(proposed, s.installed())
@@ -532,8 +562,29 @@ class Sync(unittest.TestCase):
                 self.assertFalse((folder / "seen").exists())
                 self.assertEqual(sdk.git(folder, "config", "--get", "core.hooksPath"), b"/dev/null\n")
                 self.assertEqual(sdk.git(folder, "config", "--get", "credential.helper"), b"\n")
-            with self.assertRaisesRegex(sdk.Unavailable, "timed out"):
-                sdk.git(folder, "-c", "alias.stall=!sleep 4 && touch seen", "stall", seconds=0.1)
+            import select
+            for cancel in (False, True):
+                import threading
+                import signal
+                handler = threading.Timer(0.5, os.kill, args=(os.getpid(), signal.SIGTERM))
+                if cancel:
+                    handler.start()
+                try:
+                    with self.assertRaisesRegex(sdk.Unavailable, "cancelled" if cancel else "timed out"):
+                        sdk.git(folder, "-c", "alias.stall=!sleep 15 & echo $! > pid; wait", "stall",
+                                seconds=3 if cancel else 0.5)
+                finally:
+                    handler.cancel()
+                pid = int((folder / "pid").read_text())
+                (folder / "pid").unlink()
+                try:
+                    fd = os.pidfd_open(pid)
+                except ProcessLookupError:
+                    continue
+                try:
+                    self.assertTrue(select.select([fd], [], [], 1)[0])
+                finally:
+                    os.close(fd)
             with patch.object(sdk, "LIMIT", 8), self.assertRaises(sdk.Unavailable):
                 sdk.git(folder, "version")
             self.assertIn(b"git version", sdk.git(folder, "version"))
@@ -582,7 +633,8 @@ class Sync(unittest.TestCase):
 
             from contextlib import redirect_stdout
             stream = io.StringIO()
-            with patch.multiple(s, ROOT=root, SOURCE=src, RECEIPTS=receipts), redirect_stderr(stream), redirect_stdout(stream):
+            with patch.multiple(s, ROOT=root, SOURCE=src, RECEIPTS=receipts), redirect_stderr(stream), \
+                    redirect_stdout(stream), patch.object(s, "archive_digest", return_value=pin["archive_sha256"]):
                 with patch.object(s.sdk_history, "compare", side_effect=compete):
                     self.assertEqual(s.main(["status"]), 1)
                 self.assertIn("changed during publication", stream.getvalue())
@@ -594,3 +646,27 @@ class Sync(unittest.TestCase):
                     (src / "approvals.json").write_text(json.dumps(records))
                     self.assertEqual(s.main(["status"]), 1)
                     self.assertIn("missing or unexpected verdict", stream.getvalue())
+
+    def test_large_population_and_provenance(self):
+        import resource
+        sdk = s.sdk_history
+        soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+        with s.descriptors(1204):
+            self.assertGreater(resource.getrlimit(resource.RLIMIT_NOFILE)[0], 1204)
+        self.assertEqual(resource.getrlimit(resource.RLIMIT_NOFILE), (soft, hard))
+        pin = s.decode((s.SOURCE / "symbols.json").read_bytes())
+        path = "icons/manifest.json"
+        data = b" " * 195596
+        self.assertGreaterEqual(sdk.maximum(path), len(data))
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "test.zip"
+            with zipfile.ZipFile(archive, "w") as z:
+                z.writestr(f"ImpossibleSDK-{pin['sdk']}/{path}", data)
+            self.assertEqual(s.sources(dict(pin, files={path: s.digest(data)}), archive)[path], data)
+        with patch.object(s, "archive_digest", return_value=pin["archive_sha256"]):
+            for changed in (dict(pin, archive_sha256="0"*64), dict(pin, baseline=dict(pin["baseline"], sha256="0"*64))):
+                with self.assertRaises(ValueError):
+                    s.provenance(changed)
+        with patch.object(sdk, "git", return_value=b"100644 blob abcd\ticons/\xff.svg\0"):
+            with self.assertRaisesRegex(sdk.Unavailable, "encoding"):
+                sdk.tree(ROOT, "main")

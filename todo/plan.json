@@ -19,9 +19,18 @@
     "third-party",
     "operator",
     "impossible-os-import",
-    "impossible-os-links"
+    "impossible-os-links",
+    "sdk-runner-instruction"
   ],
   "probes": {
+    "sdk-runner-instruction": [
+      "git",
+      "grep",
+      "-qF",
+      "tools/symbols.py status",
+      "--",
+      "docs/codex-runner-prompt.md"
+    ],
     "impossible-os-import": [
       "python3",
       "tools/os_sync.py",

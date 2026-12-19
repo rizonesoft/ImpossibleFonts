@@ -425,7 +425,9 @@ Compute the optical scale from the full Fluent selection before substitutions. C
 The OS copy of the pack is compared with its pin every day. The symbols need the same in the other direction: the SDK will add more than a thousand, and correct old ones.
 
 **Phase:** 2
-**Needs:** none
+**Needs:** sdk-runner-instruction
+
+**Parked 2026-12-19:** The owner of the protected Codex brief must add the between-row SDK status instruction and reference the response procedure in docs/unattended-prompt.md. Requested from impossible/main in 1797644306930477-7c0231. Verify the instruction covers all outcomes before completing review.
 **Surface:** no
 
 **Requested-by:** impossible/main 1797448269334050-3d5bd4

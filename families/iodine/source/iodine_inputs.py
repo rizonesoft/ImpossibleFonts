@@ -47,7 +47,7 @@ def drawing(name):
     return f"icons/regular/{name}.20.svg"
 
 
-def inventory(files, *, offline=False, upstream=False):
+def inventory(files, *, offline=False):
     manifest = decode(files["icons/manifest.json"])
     artists = decode(files["icons/review/artists.json"])
     aliases = decode(files["icons/legacy-aliases.json"])
@@ -69,8 +69,7 @@ def inventory(files, *, offline=False, upstream=False):
             isinstance(row["meaning"], str)
             and row["meaning"].strip()
             and type(row["mirror"]) is bool
-            and isinstance(artists[name], str) and artists[name].strip()
-            and (upstream or artists[name] == "Claude Opus"),
+            and isinstance(artists[name], str) and artists[name].strip() == artists[name] and artists[name],
             f"unreviewed metadata {name}",
         )
         styles = row["styles"]
@@ -175,7 +174,7 @@ def decisions(pin, rows, artists, records, receipts):
         r = records[name]
         require(r["entry"] == row and r["sha256"] == pin["files"][drawing(name)], f"stale verdict {name}")
         require(
-            r["artist"] == artists[name] == "Claude Opus" and r["judge"] == "Codex",
+            r["artist"] == artists[name] and r["judge"] == ("Codex" if re.search(r"\bclaude\b", artists[name], re.I) else "Claude"),
             f"wrong artist or judge for {name}",
         )
         require(
@@ -245,6 +244,10 @@ def load(source, slots):
     rows, artists = inventory(files, offline=True)
     approved = decisions(pin, rows, artists, decode(read("approvals.json")), decode(read("receipts.json")))
     aliases = decode(files["icons/legacy-aliases.json"])
+    check_slots(rows, aliases, slots)
+    return files, rows, approved, aliases
+
+
+def check_slots(rows, aliases, slots):
     require(all(int(row["codepoint"][2:], 16) in slots for row in rows.values()), "undocumented target")
     require(all(int(cp[2:], 16) not in slots for cp in aliases), "alias collision")
-    return files, rows, approved, aliases

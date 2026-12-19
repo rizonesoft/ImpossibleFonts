@@ -40,6 +40,8 @@ def exercise(test, root, work, step):
         image = files[s.drawing(Path(path).name.split(".")[0])]
         files[path] = image if ".20." in path else image.replace(b"0 0 20 20", b"0 0 16 16")
 
+    archives = {}
+
     def snapshot():
         for name, data in files.items():
             target = repo / name
@@ -51,7 +53,7 @@ def exercise(test, root, work, step):
         with zipfile.ZipFile(arc, "w") as z:
             for path, data in files.items():
                 z.writestr(f"ImpossibleSDK-{pin['sdk']}/{path}", data)
-        pin["archive_sha256"] = s.digest(arc.read_bytes())
+        pin["archive_sha256"] = archives[pin["sdk"]] = s.digest(arc.read_bytes())
         (draft / "symbols.json").write_text(json.dumps(pin))
 
     def build():
@@ -77,7 +79,8 @@ def exercise(test, root, work, step):
         test.assertIn(label, stream.getvalue())
 
     with patch.multiple(s, ROOT=root, SOURCE=src, RECEIPTS=review / "receipts.json", REVIEW=review), \
-            patch.object(s.sdk_history, "REMOTE", repo.as_uri()), patch.object(s, "fetch", return_value=(arc, baseline)):
+            patch.object(s.sdk_history, "REMOTE", repo.as_uri()), patch.object(s, "fetch", return_value=(arc, baseline)), \
+            patch.object(s, "archive_digest", side_effect=lambda current: archives[current["sdk"]]):
         snapshot()
         shutil.copyfile(draft / "symbols.json", src / "symbols.json")
         (root / "system").mkdir()
@@ -85,6 +88,16 @@ def exercise(test, root, work, step):
         status("current 0")
         original = (root / "system/Iodine-Regular.ttf").read_bytes()
         previous = s.installed()
+        alias = "icons/legacy-aliases.json"
+        for key, damage, reason in [(alias, json.dumps(dict(s.decode(files[alias]), **{"U+E70C": "Add"})).encode(),
+                                     "alias collision"), ("icons/regular/Add.svg", b"<!DOCTYPE svg>", "declaration")]:
+            saved = files[key]
+            files[key] = damage
+            snapshot()
+            with test.assertRaisesRegex(ValueError, reason):
+                s.install(draft)
+            test.assertEqual(previous, s.installed())
+            files[key] = saved
         files[s.drawing("Add")] += b" "
         snapshot()
         status("changed (1): Add")
@@ -112,7 +125,7 @@ def exercise(test, root, work, step):
         files[s.drawing("FixtureSecond")] = image
         files["icons/regular/FixtureSecond.svg"] = image.replace(b"0 0 20 20", b"0 0 16 16")
         card = s.card(row, image, s.ft.Face(str(baseline)))
-        records["FixtureSecond"] = dict(old, entry=row, sha256=s.digest(image),
+        records["FixtureSecond"] = dict(old, entry=row, sha256=s.digest(image), artist="Codex", judge="Claude",
                                          card_sha256=s.digest(card), reason="Fixture second addition")
         rows = {k: r["entry"] for k, r in records.items()}
         files["icons/manifest.json"] = json.dumps(list(rows.values())).encode()
@@ -140,7 +153,34 @@ def exercise(test, root, work, step):
             s.install(draft)
         test.assertEqual(s.installed(), previous)
         sheet.write_bytes(saved)
+        read = s.input_file
+
+        def edit_draft(path):
+            if path == draft / "blind.png":
+                sheet.write_bytes(b"editor")
+            return read(path)
+
+        with patch.object(s, "input_file", edit_draft), test.assertRaisesRegex(ValueError, "draft changed"):
+            s.install(draft)
+        sheet.write_bytes(saved)
+        test.assertEqual(previous, s.installed())
+        replace = s.transaction.replace
+
+        def full(path, data):
+            if path == src / "symbols.json" and data == (draft / "symbols.json").read_bytes():
+                raise OSError("disk full")
+            replace(path, data)
+
+        with patch.object(s.transaction, "replace", full), test.assertRaisesRegex(OSError, "disk full"):
+            s.install(draft)
+        test.assertEqual(s.installed(), previous)
+        build()
+        test.assertEqual((root / "system/Iodine-Regular.ttf").read_bytes(), original)
         test.assertEqual(s.install(draft), approved)
+        from test_symbols import Symbols
+        population = Symbols("test_pinned_population")
+        population.setUp()
+        population.test_pinned_population()
         test.assertEqual(len(s.decode((src / "approvals.json").read_bytes())), len(s.decode(previous[
             "families/iodine/source/approvals.json"])) + 1)
         build()

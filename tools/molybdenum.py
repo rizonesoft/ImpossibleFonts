@@ -32,9 +32,11 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def read(root, name):
+def read(root, name, *, limit=None):
     path = rebuild.child(root, name)
     before = path.lstat()
+    if limit is not None and before.st_size > limit:
+        raise ValueError(f"oversized input {name}")
     with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
         if not os.path.samestat(before, os.fstat(stream.fileno())):
             raise ValueError(f"replaced input {name}")
@@ -102,10 +104,12 @@ def retire(root, name, expected, destination):
         raise ValueError(f"intervening change to {name}")
 
 
-def complete(root, expected, journal_name):
+def complete(root, expected, journal_name, verify=None):
     for name, data in expected.items():
         if optional(root, name) != data:
             raise ValueError(f"verification failed for {name}")
+    if verify:
+        verify()
     (root / journal_name).unlink()
     sync(root / "build")
 
@@ -150,7 +154,7 @@ def recover(root, journal_name=JOURNAL, outputs=OUTPUTS):
     complete(root, original, journal_name)
 
 
-def publish(root, original, candidate, journal_name=JOURNAL, outputs=OUTPUTS):
+def publish(root, original, candidate, journal_name=JOURNAL, outputs=OUTPUTS, verify=None):
     journal = rebuild.child(root, journal_name)
     if journal.exists() or not original.keys() <= outputs or original.keys() != candidate.keys():
         raise ValueError("invalid publication or recovery pending")
@@ -173,7 +177,7 @@ def publish(root, original, candidate, journal_name=JOURNAL, outputs=OUTPUTS):
                 retire(root, name, records[name][1], root / records[name][4])
             if data is not None:
                 replace(root / name, data)
-        complete(root, candidate, journal_name)
+        complete(root, candidate, journal_name, verify)
     except BaseException:
         if journal.exists():
             recover(root, journal_name, outputs)

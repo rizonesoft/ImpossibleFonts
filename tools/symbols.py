@@ -8,6 +8,9 @@ import json
 from pathlib import Path
 import re
 import fcntl
+import resource
+import tempfile
+import subprocess
 import stat
 import sys
 from contextlib import contextmanager
@@ -33,7 +36,8 @@ SIZES = (16, 20, 24, 32, 48, 80)
 THEMES = (("#F3F3F3", "#1B1B1B"), ("#202020", "#FFFFFF"))
 sys.path.insert(0, str(SOURCE))
 from iodine_inputs import (METADATA, QUESTIONS, decisions, decode, digest, drawing, finding,
-                           inventory, reconcile, require, svg_mask, validate_svg)
+                           inventory, reconcile, require, svg_mask, validate_svg, check_slots)
+from names import slots
 import sdk_history
 import molybdenum as transaction
 import pack
@@ -44,7 +48,7 @@ from fontTools.ttLib import TTFont
 def input_file(path):
     path = rebuild.child(ROOT, path.relative_to(ROOT).as_posix())
     require(path.is_file() and path.stat().st_size <= 2**21, f"missing or oversized {path}")
-    return path.read_bytes()
+    return transaction.read(ROOT, path.relative_to(ROOT).as_posix(), limit=2**21)
 
 
 def fetch(pin):
@@ -76,7 +80,7 @@ def sources(pin, archive):
         for path, expected in pin["files"].items():
             rebuild.relative(path)
             entry = entries.get(path)
-            require(entry and not entry.is_dir() and entry.file_size <= 131072 and
+            require(entry and not entry.is_dir() and entry.file_size <= sdk_history.maximum(path) and
                     stat.S_IFMT(entry.external_attr >> 16) in (0, stat.S_IFREG), f"bad SDK member {path}")
             data = z.read(entry)
             require(digest(data) == expected, f"wrong hash for {path}")
@@ -208,9 +212,12 @@ def publish(before, after):
     with exclusive():
         require(installed() == before, "symbol inputs changed during review")
         changed = sorted(k for k in keys if before.get(k) != after.get(k))
+        def verified():
+            require(installed() == after, "symbol inputs changed during publication")
+
         transaction.publish(ROOT, {k: before.get(k) for k in changed}, {k: after.get(k) for k in changed},
-                            JOURNAL, keys)
-        require(installed() == after, "symbol inputs changed during publication")
+                            JOURNAL, keys, verify=verified)
+        verified()
 
 
 def dispositions(previous, records, pin):
@@ -231,7 +238,13 @@ def install(draft):
     """Commit the reviewed records, evidence and exact offline recipe inputs together."""
     require(draft.parent == ROOT / "build" and draft.name != "..", "expected build subdirectory")
     before = installed()
-    proposed = {n: input_file(draft / n) for n in ("symbols.json", "approvals.json", "receipts.json")}
+    initial = {}
+    def reviewed(name):
+        data = input_file(draft / name)
+        initial[name] = data
+        return data
+
+    proposed = {n: reviewed(n) for n in ("symbols.json", "approvals.json", "receipts.json")}
     pin, records, receipts = (decode(data) for data in proposed.values())
     old = decode(before["families/iodine/source/symbols.json"])
     require(pin["baseline"] == old["baseline"], "unexpected comparison baseline")
@@ -240,11 +253,13 @@ def install(draft):
     require(pin["files"] == {k: digest(v) for k, v in files.items()}, "wrong pinned hashes")
     archive, baseline = fetch(pin)
     require(sources(pin, archive) == files, "archive differs from Git")
+    population(files)
     rows, artists = inventory(files)
+    check_slots(rows, decode(files["icons/legacy-aliases.json"]), slots)
     evidence = {"receipts.json": proposed.pop("receipts.json")}
 
     def proof(name):
-        evidence[name] = input_file(draft / name)
+        evidence[name] = reviewed(name)
         return evidence[name]
 
     approved = accepted(pin, files, rows, artists, ft.Face(str(baseline)), records, receipts, proof)
@@ -252,12 +267,13 @@ def install(draft):
         proposed["sdk/" + name] = files[name]
     after = {"families/iodine/source/" + k: v for k, v in proposed.items()}
     after.update({"docs/reviews/02-fonts/iodine/" + k: v for k, v in evidence.items()})
+    require(all(input_file(draft / name) == data for name, data in initial.items()), "draft changed during review")
     publish(before, after)
     return approved
 
 
 def population(files):
-    rows, artists = inventory(files, upstream=True)
+    rows, artists = inventory(files)
     aliases = decode(files["icons/legacy-aliases.json"])
     require(not set(aliases).intersection(row["codepoint"] for row in rows.values()), "alias collision")
     groups = {name: [row, artists[name], [], {}] for name, row in rows.items()}
@@ -327,6 +343,43 @@ def verify_assignments(files, rows, approved, table, data):
             check_ink(face, name, int(rows[name]["codepoint"][2:], 16), svg)
 
 
+@contextmanager
+def descriptors(count):
+    soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+    needed = count + len(os.listdir("/proc/self/fd")) + 32
+    if needed > hard:
+        raise sdk_history.Unavailable(f"need {needed} file descriptors")
+    try:
+        if soft < needed:
+            resource.setrlimit(resource.RLIMIT_NOFILE, (needed, hard))
+        yield
+    finally:
+        if soft < needed:
+            resource.setrlimit(resource.RLIMIT_NOFILE, (soft, hard))
+
+
+def archive_digest(pin):
+    url = "https://codeload.github.com/rizonesoft/ImpossibleSDK/zip/" + pin["sdk"]
+    with tempfile.TemporaryDirectory() as tmp:
+        file = Path(tmp) / "archive.zip"
+        try:
+            rebuild.command(["curl", "-q", "--fail", "--silent", "--max-filesize", str(sdk_history.LIMIT),
+                             "-o", str(file), url], tmp, 180, label="SDK archive", env={"PATH": os.defpath},
+                            stdin=subprocess.DEVNULL, preexec_fn=sdk_history.limits)
+            with file.open("rb") as stream:
+                return hashlib.file_digest(stream, "sha256").hexdigest()
+        except (ValueError, OSError) as exc:
+            raise sdk_history.Unavailable(str(exc)) from exc
+
+
+def provenance(pin):
+    require(pin["baseline"] == dict(commit="b5ed8bfd8c37f6c32cd62e39b572db10f0def258",
+                                    path="system/Iodine-Regular.ttf",
+                                    sha256="01e669f19f3af70b8062ecf2354ff9481ea85cf6c4ef753abf0ad1fdc6aa5978"),
+            "wrong historical baseline")
+    require(pin["archive_sha256"] == archive_digest(pin), "wrong SDK archive digest")
+
+
 def status():
     try:
         require(not rebuild.child(ROOT, JOURNAL).exists(), "pending symbol recovery")
@@ -338,15 +391,18 @@ def status():
             info = rebuild.child(ROOT, path.relative_to(ROOT).as_posix()).lstat()
             require(stat.S_ISREG(info.st_mode) and info.st_size <= 2**21, "bad local input")
             snapshot[path] = (info.st_dev, info.st_ino)
-        with pack.publication_watch(ROOT, snapshot) as watch:
+        with descriptors(len(snapshot)), pack.publication_watch(ROOT, snapshot) as watch:
             def read(path):
-                return transaction.read(ROOT, path.relative_to(ROOT).as_posix())
+                return transaction.read(ROOT, path.relative_to(ROOT).as_posix(), limit=2**21)
 
+            require(set(rebuild.tree(sdk)) == set(paths[5:]), "vendored inputs changed")
             pin = decode(read(paths[0]))
             old, main, tip = sdk_history.compare(pin["sdk"])
             require({key: digest(data) for key, data in old.items()} == pin["files"], "wrong pinned hashes")
+            provenance(pin)
             files = {p.relative_to(sdk).as_posix(): read(p) for p in paths[5:]}
             rows, artists = inventory(files, offline=True)
+            check_slots(rows, decode(files["icons/legacy-aliases.json"]), slots)
             require(all(data == old[key] for key, data in files.items()), "vendored SDK differs")
             approved = decisions(pin, rows, artists, decode(read(paths[1])), decode(read(paths[2])))
             verify_assignments(files, rows, approved, read(paths[3]), read(paths[4]))
