@@ -7,3 +7,9 @@ Use WSL with a licensed Windows installation, bubblewrap, uv in ~/.local/bin and
 Run `command -p python3 -I tools/rebuild.py calcium` from the repository root. A standalone run took about 7 seconds with local or cached inputs. The launcher verifies the pins and private selection, runs offline after fetching the bases and compares every file in build/rebuild/calcium/fonts. Expect `calcium: equal` and exit 0. Remeasure a stale selection before retrying. See [rebuild checks](../../../docs/rebuild.md) for comparisons and recovery.
 
 From families/calcium, run `uv run --no-project --with-requirements ../../tools/requirements-build.txt python -I source/gen.py specimen` to regenerate the specimen from its local fonts. Use tools/site.py build from the repository root to refresh the published copy and web fonts.
+
+## Complete publication and recovery
+
+Save a byte-for-byte prior tree of the 42 paths in tools/calcium.py OUTPUTS before rebuilding. Build in a separate staging directory with the same layout and the repository tools. Regenerate the specimen there with the command above, then run the site, pack, widths and quality tools. Review all differences and record the SHA-256 of each checked candidate file by relative path in docs/reviews/02-fonts/calcium/publication.json in the writer checkout. Keep measurements outside both trees.
+
+From the repository root run `python3 tools/calcium.py publish PRIOR CANDIDATE` with those two directories. The publisher locks the root, checks the reviewed bytes and prior files, and reads back the entire inventory. For an interrupted specimen or full publication run `python3 tools/calcium.py recover` in the affected root. Preserve any intervening edits before reconciling them. Retry only after recovery and validation.

@@ -35,7 +35,7 @@ def sample(delta):
                 widths = {str(c): font["hmtx"][g][0] for c, g in font.getBestCmap().items() if 32 <= c < 127 or slug in ("boron", "cerium", "cesium")}
                 if slug == "calcium":
                     for point, glyph in font.getBestCmap().items():
-                        if 0x370 <= point < 0x500:
+                        if point == 0x02BC or 0x370 <= point < 0x500:
                             widths[str(point)] = font["hmtx"][glyph][0] + shift
                 widths["65"] += shift
                 scale = 2 if slug in LINE_ONLY else 1

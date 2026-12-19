@@ -4,7 +4,14 @@ import sys
 import json, unicodedata as ud
 from fontTools.ttLib import TTFont
 
-OUT = Path(sys.argv[1])
+from io import BytesIO
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools"))
+import calcium
+import molybdenum as transaction
+
+OUT = Path("families/calcium/specimen")
 FAM = {
  "calcium": dict(
   name="Calcium", base="Caladea", replaces="Cambria", kind="serif",
@@ -42,8 +49,9 @@ GROUPS = [
 ]
 SKIP = {"Cc", "Cf", "Zs", "Zl", "Zp", "Mn", "Me", "Co", "Cn"}
 
-def charset(path):
-    return {c for c in TTFont(path).getBestCmap()}
+def charset(data):
+    with TTFont(BytesIO(data)) as font:
+        return set(font.getBestCmap())
 
 def groups(new, base):
     out = []
@@ -53,22 +61,46 @@ def groups(new, base):
             out.append([title, [[c, int(c not in base)] for c in cs]])
     return out
 
-import os, sys
-HERE = os.path.dirname(os.path.abspath(__file__))
-TPL = open(os.path.join(HERE, "template.html")).read()
 DEF = dict(wtitle="%NAME% and %BASE%", wtext="%BASE% in orange with %NAME% printed on top. You see a single line of text because every existing letter has the same width, outline and spacing, so the base letters align in this sample. Calibri documents can reflow. A script checked all four styles: 0 width changes.", charsnote="The rest come from %BASE% unchanged.", zip="%NAME%-1.000.zip")
-for key, d in FAM.items():
-    d = {**DEF, **d}
-    new, base = charset(d["ttf"]), charset(d["basettf"])
-    data = dict(name=d["name"], base=d["base"], groups=groups(new, base))
-    facts = "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in d["facts"])
-    imps = "".join(
-        f'<article><h3>{t}</h3><p>{p}</p><div class="ba"><div><small>{d["base"]}</small><div class="s b" style="font-feature-settings:{"&quot;"+f+"&quot;" if f else "normal"}">{s}</div></div>'
-        f'<div><small>{d["name"]}</small><div class="s n" style="font-feature-settings:{"&quot;"+f+"&quot;" if f else "normal"}">{s}</div></div></div></article>'
-        for t, p, s, f in d["improvements"])
-    html = (TPL.replace("%WTITLE%", d["wtitle"]).replace("%WTEXT%", d["wtext"]).replace("%CHARSNOTE%", d["charsnote"]).replace("%NAME%", d["name"]).replace("%BASE%", d["base"]).replace("%REPL%", d["replaces"])
-            .replace("%KIND%", d["kind"]).replace("%HERO%", d["hero"]).replace("%LEDE%", d["lede"])
-            .replace("%FACTS%", facts).replace("%IMPS%", imps).replace("%PANGRAM%", d["pangram"])
-            .replace("%METRIC%", d["metric"]).replace("%TRY%", d["sample"]).replace("%DATA%", json.dumps(data, ensure_ascii=False)))
-    (OUT / "index.html").write_text(html)
-    print(key, len(new), sum(1 for c in new if c not in base), len(html))
+
+
+def generate(root):
+    with calcium.locked(root):
+        inputs = {}
+
+        def load(path):
+            data = calcium.read(root, str(path))
+            inputs[str(path)] = data
+            return data
+
+        def verify():
+            for path, original in inputs.items():
+                if calcium.read(root, path) != original:
+                    raise ValueError(f"changed specimen input {path}")
+
+        target = str(OUT / "index.html")
+        old = transaction.optional(root, target)
+        TPL = load("families/calcium/source/template.html").decode()
+        for key, d in FAM.items():
+            d = {**DEF, **d}
+            new, base = charset(load(d["ttf"])), charset(load(d["basettf"]))
+            data = dict(name=d["name"], base=d["base"], groups=groups(new, base))
+            facts = "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in d["facts"])
+            imps = "".join(
+                f'<article><h3>{t}</h3><p>{p}</p><div class="ba"><div><small>{d["base"]}</small><div class="s b" style="font-feature-settings:{"&quot;"+f+"&quot;" if f else "normal"}">{s}</div></div>'
+                f'<div><small>{d["name"]}</small><div class="s n" style="font-feature-settings:{"&quot;"+f+"&quot;" if f else "normal"}">{s}</div></div></div></article>'
+                for t, p, s, f in d["improvements"])
+            html = (TPL.replace("%WTITLE%", d["wtitle"]).replace("%WTEXT%", d["wtext"]).replace("%CHARSNOTE%", d["charsnote"]).replace("%NAME%", d["name"]).replace("%BASE%", d["base"]).replace("%REPL%", d["replaces"])
+                    .replace("%KIND%", d["kind"]).replace("%HERO%", d["hero"]).replace("%LEDE%", d["lede"])
+                    .replace("%FACTS%", facts).replace("%IMPS%", imps).replace("%PANGRAM%", d["pangram"])
+                    .replace("%METRIC%", d["metric"]).replace("%TRY%", d["sample"]).replace("%DATA%", json.dumps(data, ensure_ascii=False)))
+            verify()
+            transaction.publish(root, {target: old}, {target: html.encode()},
+                                calcium.JOURNAL, calcium.OUTPUTS, verify)
+            print(key, len(new), len(new - base), len(html))
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] != ["specimen"]:
+        sys.exit("usage: python -I source/gen.py specimen")
+    generate(ROOT)

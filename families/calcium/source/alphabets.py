@@ -1,4 +1,5 @@
 """Fit the open donor's text cut to Calcium and retain language-specific forms."""
+from copy import deepcopy
 from pathlib import Path
 from itertools import product
 
@@ -47,17 +48,23 @@ def register(table, script, feature, subtables, language=None):
         record = ot.ScriptRecord()
         record.ScriptTag = script
         target = record.Script = ot.Script()
-        target.DefaultLangSys = None
+        fallback = next(r.Script.DefaultLangSys for r in scripts.ScriptRecord if r.ScriptTag == "DFLT")
+        target.DefaultLangSys = deepcopy(fallback)
         target.LangSysRecord = []
         target.LangSysCount = 0
         scripts.ScriptRecord.append(record)
         scripts.ScriptRecord.sort(key=lambda r: r.ScriptTag)
         scripts.ScriptCount += 1
-    lang = ot.LangSys()
-    lang.LookupOrder = None
-    lang.ReqFeatureIndex = 65535
-    lang.FeatureIndex = [position]
-    lang.FeatureCount = 1
+    # A script or language record replaces the fallback rather than augmenting it.
+    lang = deepcopy(target.DefaultLangSys)
+    for i in lang.FeatureIndex.copy():
+        previous = features.FeatureRecord[i]
+        if previous.FeatureTag == feature:
+            item.Feature.LookupListIndex[:0] = previous.Feature.LookupListIndex
+            item.Feature.LookupCount = len(item.Feature.LookupListIndex)
+            lang.FeatureIndex.remove(i)
+    lang.FeatureIndex = sorted([*lang.FeatureIndex, position])
+    lang.FeatureCount = len(lang.FeatureIndex)
     if language:
         record = ot.LangSysRecord()
         record.LangSysTag, record.LangSys = language, lang
@@ -69,6 +76,8 @@ def register(table, script, feature, subtables, language=None):
 
 
 def extend(font, ref, style):
+    if any(str(ord(c)) not in ref["widths"] for c in GREEK + CYRILLIC + PUNCT):
+        raise ValueError("incomplete script measurements")
     suffix = "-Italic" if "Italic" in style else ""
     path = Path("base") / f"SourceSerif4{suffix}[opsz,wght].ttf"
     location = {"opsz": 12, "wght": 700 if "Bold" in style else 400}
@@ -94,7 +103,6 @@ def extend(font, ref, style):
         return [(donor.getGlyphName(i.codepoint), p.x_advance) for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
 
     drawings = {}
-    advances = {}
     factors = {}
 
     def add(c, original, suffix=""):
@@ -111,7 +119,7 @@ def extend(font, ref, style):
         left, bottom, right, top = bounds.bounds
         sy = scales["x" if c.islower() else "H"]
         width = source[original].width
-        advance = advances.setdefault(c, ref["widths"].get(str(cp), otRound(sy * width)))
+        advance = ref["widths"][str(cp)]
         # Preserve the donor's optical centre and cap compression at the ink boundary.
         sx = min(sy, (advance - 92) / (right - left))
         offset = (advance - width * sx) / 2

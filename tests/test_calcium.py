@@ -4,6 +4,9 @@ import hashlib
 import io
 import unicodedata
 import unittest
+import sys
+from unittest import mock
+import tempfile
 
 from fontTools.ttLib import TTFont
 import uharfbuzz as hb
@@ -86,6 +89,14 @@ class Calcium(unittest.TestCase):
         for feature in ({}, {"tnum": True}, {"pnum": True}):
             text = "AV office 0123456789 Tiếng Việt"
             self.assertEqual(shape(font, text, "en", **feature), shape(old, text, "en", **feature))
+        for lang, prefix in (("el", "Α"), ("ru", "А"), ("bg", "Б"), ("mk", "б"), ("sr", "б")):
+            for tag in ("pnum", "frac", "case", "sups", "tnum"):
+                sample = "123/45()"
+                for enabled in (True, False):
+                    features = {tag: enabled}
+                    self.assertEqual(shape(font, prefix + sample, lang, **features)[1:],
+                                     shape(old, sample, "en", **features), (lang, tag))
+        localized = {}
         for lang, chars, local in (("el", GREEK, ""), ("ru", CYRILLIC, ""),
                                    ("bg", CYRILLIC, "ИЙЛФЍвджзклфю" if italic else "ИЙЛФЍвгджзийклнптфцчшщъьюѝ"),
                                    ("sr", CYRILLIC, "бгдпт" if italic else "б"),
@@ -103,32 +114,50 @@ class Calcium(unittest.TestCase):
                     a, b = (glyf[tt.getGlyphName(r[0][0])] for r in (active, normal))
                     self.assertGreater(a.numberOfContours, 0, c)
                     self.assertNotEqual(a.getCoordinates(glyf), b.getCoordinates(glyf))
+                    coordinates, ends, flags = a.getCoordinates(glyf)
+                    localized[lang + c] = [list(coordinates), list(ends), [flag & 1 for flag in flags]]
+            if local:
+                text = "АИ" if lang == "bg" else "Аб"
+                self.assertNotEqual(shape(font, text, lang), shape(font, text, lang, locl=False))
+                self.assertNotEqual(shape(font, text, lang), shape(font, text, lang, kern=False))
             pair = "ΑΥ" if lang == "el" else "ТА"
             self.assertNotEqual(shape(font, pair, lang), shape(font, pair, lang, kern=False), lang)
 
+        import json
+        expected = json.loads((OLD / "localized.json").read_text())
+        key = tt["name"].getDebugName(6)
+        digest = hashlib.sha256(json.dumps(localized, sort_keys=True).encode()).hexdigest()
+        self.assertEqual(expected[key], digest, key)
+
+    def test_missing_measurements(self):
+        import runpy
+        extend = runpy.run_path(str(HOME / "source/alphabets.py"))["extend"]
+        for c in CHARS:
+            widths = {str(ord(x)): 1000 for x in CHARS if x != c}
+            with self.assertRaisesRegex(ValueError, "incomplete script"):
+                extend(None, {"widths": widths}, "Regular")
+
     def test_private_audit_contract(self):
-        import sys
         sys.path.insert(0, str(ROOT / "tools"))
         import widths
-        with TTFont(HOME / "fonts/ttf/Calcium-Regular.ttf") as tt:
-            layout = widths.layout(tt)
-        control = dict(layout, widths=layout["widths"].copy())
-        for fn, chars in ((widths.greek_count, GREEK), (widths.cyrillic_count, CYRILLIC)):
-            self.assertEqual(fn(layout, control), len(chars))
-            for c in chars:
-                key = str(ord(c))
-                control["widths"][key] += 1
+        for style in STYLES:
+            with TTFont(HOME / f"fonts/ttf/Calcium-{style}.ttf") as tt:
+                layout = widths.layout(tt)
+            control = dict(layout, widths=layout["widths"].copy())
+            for fn, chars in ((widths.greek_count, GREEK), (widths.cyrillic_count, CYRILLIC)):
+                self.assertEqual(fn(layout, control), len(chars))
+                for c in chars:
+                    key = str(ord(c))
+                    control["widths"][key] += 1
+                    with self.assertRaises(ValueError):
+                        fn(layout, control)
+                    control["widths"][key] -= 1
+                absent = dict(layout, widths=layout["widths"].copy())
+                del absent["widths"][str(ord(chars[0]))]
                 with self.assertRaises(ValueError):
-                    fn(layout, control)
-                control["widths"][key] -= 1
-            absent = dict(layout, widths=layout["widths"].copy())
-            del absent["widths"][str(ord(chars[0]))]
-            with self.assertRaises(ValueError):
-                fn(absent, control)
+                    fn(absent, control)
 
     def test_verified_donors(self):
-        import sys
-        import tempfile
         sys.path.insert(0, str(ROOT / "tools"))
         import rebuild
         bases = rebuild.catalogue(ROOT)[1]
@@ -136,43 +165,109 @@ class Calcium(unittest.TestCase):
         self.assertEqual(len(donors), 2)
         self.assertEqual(donors, bases["silicon"])
         with tempfile.TemporaryDirectory() as folder:
+            scratch = Path(folder)
+            for sub in ("build", "families/calcium/source", "families/calcium/fonts"):
+                (scratch / sub).mkdir(parents=True)
             for item in donors:
-                scratch = Path(folder)
                 path = scratch / item["address"]
                 path.parent.mkdir(parents=True, exist_ok=True)
-                with self.assertRaises(FileNotFoundError):
-                    rebuild.base(scratch, item, scratch)
-                path.write_bytes(b"damaged")
-                with self.assertRaisesRegex(ValueError, "wrong sha256"):
-                    rebuild.base(scratch, item, scratch)
-                path.write_bytes((ROOT / item["address"]).read_bytes())
-                self.assertEqual(rebuild.base(scratch, item, scratch), path)
 
-    def test_publication(self):
-        import sys
-        import tempfile
-        from unittest import mock
-        sys.path.insert(0, str(ROOT / "tools"))
-        import molybdenum as transaction
+                def transfer():
+                    rebuild.rebuild(scratch, "calcium", [], [item])
 
-        paths = ["families/calcium/fonts/ttf/Calcium-Regular.ttf", "families/calcium/specimen/index.html",
-                 "site/calcium/index.html", "pack/families.json", "docs/widths.md", "docs/quality/ledger.json",
-                 "system/Calcium-Regular.ttf", "system/manifest.json"]
-        journal = "build/calcium-recovery.json"
-        before = dict.fromkeys(paths, b"original")
-        after = dict.fromkeys(paths, b"candidate")
+                with mock.patch.object(rebuild, "compare_family") as compare:
+                    with self.assertRaisesRegex(ValueError, "No such file"):
+                        transfer()
+                    path.write_bytes(b"damaged")
+                    with self.assertRaisesRegex(ValueError, "wrong sha256"):
+                        transfer()
+                    source = ROOT / item["address"]
+                    path.write_bytes(source.read_bytes())
+                    stage = rebuild.stage
+
+                    def swap(*args):
+                        path.unlink()
+                        path.symlink_to(source)
+                        stage(*args)
+
+                    with mock.patch.object(rebuild, "stage", swap), self.assertRaises(ValueError):
+                        transfer()
+                    self.assertFalse(compare.called)
+                    path.unlink()
+                    path.write_bytes(source.read_bytes())
+                    transfer()
+                    compare.assert_called_once()
+                    staged = scratch / "build/rebuild/calcium/base" / item["name"]
+                    self.assertEqual(staged.read_bytes(), source.read_bytes())
+
+    def test_specimen_safety(self):
+        import runpy
+        generate = runpy.run_path(str(HOME / "source/gen.py"))["generate"]
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            (root / "build").mkdir()
+            for suffix in ("specimen/f/Calcium-Regular.woff2", "specimen/f/Caladea-Regular.woff2",
+                           "source/template.html", "specimen/index.html"):
+                path = root / "families/calcium" / suffix
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((HOME / suffix).read_bytes())
+            for path in list((root / "families/calcium").rglob("*")):
+                if path.is_dir():
+                    continue
+                data = path.read_bytes()
+                outside = root / "other"
+                path.rename(outside)
+                path.symlink_to(outside)
+                with self.assertRaises(ValueError):
+                    generate(root)
+                self.assertEqual(outside.read_bytes(), data)
+                path.unlink()
+                outside.rename(path)
+            target = root / "families/calcium/specimen/index.html"
+            target.write_bytes(b"previous")
+            generate(root)
+            self.assertEqual(target.read_bytes(), (HOME / "specimen/index.html").read_bytes())
+
+    def test_publication(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import calcium
+        import molybdenum as transaction
+        import json
+
+        paths = sorted(calcium.OUTPUTS)
+        self.assertEqual(len(paths), 42)
+        reviewed = json.loads((ROOT / calcium.PROOF).read_bytes())
+        self.assertEqual(set(paths), set(reviewed))
+        after = {key: (ROOT / key).read_bytes() for key in paths}
+        before = {key: b"previous " + key.encode() for key in paths}
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            prior = root / "prior"
+            stage = root / "checked"
+            proof = root / calcium.PROOF
+            proof.parent.mkdir(parents=True)
+            proof.write_text(json.dumps({key: transaction.digest(data) for key, data in after.items()}))
             for name in paths:
-                (root / name).parent.mkdir(parents=True, exist_ok=True)
-                (root / name).write_bytes(before[name])
+                if "calcium" in name.lower():
+                    self.assertEqual(transaction.digest(after[name]), reviewed[name])
+                for directory, blob in ((root, before), (prior, before), (stage, after)):
+                    target = directory / name
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(blob[name])
 
             def publish():
-                transaction.publish(root, before, after, journal, set(paths))
+                calcium.run(root, prior, stage)
 
+            with calcium.locked(root), self.assertRaises(BlockingIOError):
+                publish()
+            sample = "site/calcium/f/Calcium-BoldItalic.woff2"
+            (stage / sample).write_bytes(b"unreviewed")
+            with self.assertRaisesRegex(ValueError, "unreviewed"):
+                publish()
+            (stage / sample).write_bytes(after[sample])
             replace = transaction.replace
-            for name in paths:
+            for name in ("families/calcium/fonts/ttf/Calcium-Regular.ttf", "families/calcium/specimen/index.html",
+                         sample, "pack/families.json", "docs/widths.md", "docs/quality/ledger.json",
+                         "system/Calcium-Regular.ttf", "system/manifest.json"):
                 def fail(path, data):
                     if path == root / name and data == after[name]:
                         raise OSError(28, "disk full")
@@ -183,7 +278,7 @@ class Calcium(unittest.TestCase):
                 self.assertEqual({p: transaction.read(root, p) for p in paths}, before)
 
             def interrupt(path, data):
-                if path == root / paths[-1] or data == b"original":
+                if path == root / paths[-1] or data.startswith(b"previous "):
                     raise KeyboardInterrupt
                 replace(path, data)
 
@@ -192,14 +287,14 @@ class Calcium(unittest.TestCase):
             edited = root / paths[0]
             edited.write_bytes(b"concurrent edit")
             with self.assertRaisesRegex(ValueError, "intervening change"):
-                transaction.recover(root, journal, set(paths))
+                calcium.run(root)
             self.assertEqual(edited.read_bytes(), b"concurrent edit")
             edited.write_bytes(after[paths[0]])
-            transaction.recover(root, journal, set(paths))
+            calcium.run(root)
             self.assertEqual({p: transaction.read(root, p) for p in paths}, before)
             publish()
             self.assertEqual({p: transaction.read(root, p) for p in paths}, after)
-            self.assertFalse((root / journal).exists())
+            self.assertFalse((root / calcium.JOURNAL).exists())
 
     def test_publication_text(self):
         for p in (HOME / "docs/README.md", HOME / "specimen/index.html", ROOT / "site/calcium/index.html"):

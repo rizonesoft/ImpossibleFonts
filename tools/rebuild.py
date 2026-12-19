@@ -226,10 +226,26 @@ def catalogue(root):
     return recipes, bases
 
 
+@contextmanager
+def stable_input(path, expected=None):
+    """Keep the same single-link file open through hashing or transfer."""
+    before = safe(path).lstat()
+    if not stat.S_ISREG(before.st_mode) or before.st_size > LIMIT:
+        raise ValueError(f"{path.name}: size limit exceeded or invalid input")
+    if expected and (not os.path.samestat(before, expected) or before.st_ctime_ns != expected.st_ctime_ns):
+        raise ValueError(f"changed input {path}")
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+        for current in (os.fstat(stream.fileno()), safe(path).lstat()):
+            if not os.path.samestat(before, current) or before.st_ctime_ns != current.st_ctime_ns:
+                raise ValueError(f"changed input {path}")
+        yield stream
+        after = safe(path).lstat()
+        if not os.path.samestat(before, after) or before.st_ctime_ns != after.st_ctime_ns:
+            raise ValueError(f"changed input {path}")
+
+
 def verify(path, digest, name):
-    if safe(path).stat().st_size > LIMIT:
-        raise ValueError(f"{name}: size limit exceeded")
-    with path.open("rb") as stream:
+    with stable_input(path) as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
             raise ValueError(f"{name}: wrong sha256 at {path}")
     return path
@@ -649,14 +665,14 @@ def compare_family(home, work, slug):
     print(f"{slug}: equal")
 
 
-def stage(src, dest, kind, digest=None):
+def stage(src, dest, kind, digest=None, expected=None):
     """Never start a consumer on a partial copy, even after a silent short write."""
     try:
-        if digest is None:
-            with src.open("rb") as stream:
+        with stable_input(src, expected) as stream:
+            if digest is None:
                 digest = hashlib.file_digest(stream, "sha256").hexdigest()
-        shutil.copyfile(src, dest)
-        verify(dest, digest, dest.name)
+            shutil.copyfile(Path(f"/proc/self/fd/{stream.fileno()}"), dest)
+            verify(dest, digest, dest.name)
     except (ValueError, OSError) as exc:
         raise ValueError(f"{kind} transfer failed for {dest.name}: {exc}") from exc
 
@@ -703,11 +719,14 @@ def rebuild(root, slug, steps, items):
     with Archives() as archives:
         for item in items:
             try:
+                address = item["address"]
+                expected = None if address.startswith("https://") else child(root, address).lstat()
                 stage(
                     base(cache, item, root, archives),
                     work / "base" / item["name"],
                     "base",
                     item["sha256"],
+                    expected,
                 )
             except Exception as e:
                 raise ValueError(f"{item['name']}: {e}") from e
