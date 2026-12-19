@@ -136,22 +136,27 @@ The families were checked one by one, with different tools and versions.
 Sulfur Symbol and Manganese Math were never opened in Word, which has its own way of reading both.
 
 **Phase:** 2
-**Needs:** office
+**Needs:** windows-host, office
 **Surface:** no
+**Threat model:** Linux CI and WSL Python validate trusted repository recipes and pinned open font inputs. Only the licensed interactive Windows host runs Python with pywin32 and desktop Word. Use fresh private local scratch, generated macro-free packages only, no external relationships, user documents, registry edits or persistent installation. Trust the OS, Office installation and user profile, exclude malicious same-account code, refuse linked, special, escaping, stale or changed inputs before use. Serialize concurrent probes, isolate temporary fonts and bound the owned process tree. Preserve other sessions and clean up even on failure. Keep original renderings, private metrics and temporary exports off git.
+
+**Corrected 2026-12-19:** Five symbol faces share one document and two math faces use the other. Opening only the original names would exercise the installed Microsoft fonts. Keep those fixtures and explicitly select the replacements in separate copies. Include the Windows measurement host for any repairs.
 
 **Build order:**
 
-1. Make one document per font with the original names. Done when: both are in `tests/documents/`.
-2. Open them with the replacements. Done when: pictures are in the review.
+1. Generate deterministic original-name fixtures and matching temporary copies from one recipe. Done when: validate the exact packages before opening them.
+2. Make only checked pack fonts available temporarily to a fresh hidden Word. Disable macros, prompts, links and saving changes. Done when: export fixed pages, verify actual font use and inspect both sets privately. Publish only pictures drawn with our fonts.
+3. On any I/O, lock, timeout, Word or comparison failure, exit nonzero naming the stage and affected face, slot or construct where known. Done when: release temporary registrations, owned processes and scratch. Preserve fixtures and unrelated windows. Exercise contention, interruption and a clean retry.
 
-- [ ] Make `tests/documents/symbols.docx`, which uses Symbol, Wingdings 1 to 3 and Webdings. Done when: every used slot of the four is in it. Cheaper substitute: ten characters.
-- [ ] Open it in Word with our fonts in `tests/word_documents.py`. Done when: every character shows the meant symbol. Cheaper substitute: checking the character map.
-- [ ] Make `tests/documents/equations.docx` with fractions, roots, integrals, matrices and stretched accents. Done when: each of them is in it. Cheaper substitute: one fraction.
-- [ ] Open it with Manganese Math and with Cambria Math. Done when: none is clipped or misplaced against the other. Cheaper substitute: one picture.
-- [ ] Correct what differs in the build sources. Done when: a second opening is clean. Cheaper substitute: a note.
+- [ ] Generate `tests/documents/symbols.docx` from the reviewed Symbol and Dings tables (family source data). Done when: Symbol, Wingdings, Wingdings 2, Wingdings 3 and Webdings cover 188, 223, 217, 208 and 223 shared slots respectively as explicit `w:sym` and text runs, plus Sulfur's separate Euro in the replacement. Cheaper substitute: ten characters.
+- [ ] Check actual Word output per slot in `tests/word_documents.py` against independent reviewed drawings and the originals (family review sheets and mapping notes). Done when: correct font and intended ink or space are verified, including documented variants, and swapping two mappings in a temporary font fails. Cheaper substitute: inspecting cmap.
+- [ ] Generate `tests/documents/equations.docx` with editable fractions, roots, integrals, matrices and stretched accents (Manganese Math family notes). Done when: all five constructs are verified and both math settings and runs select the intended face in each copy. Cheaper substitute: one fraction.
+- [ ] Compare Cambria Math and Manganese Math in `tests/word_documents.py` (Manganese Math family notes). Done when: actual font and ink boundaries pass, planted clipping fails, and the review checks placement, joins and spacing for every construct. Cheaper substitute: one screenshot.
+- [ ] Repair any demonstrated defects in `families/` build sources per AGENTS.md. Done when: regressions fail before and pass after, changed fonts are versioned, rebuilt with both specimens, WOFF2, docs, measurements, quality reports and pack, and a repeat opening passes. Cheaper substitute: a note.
+- [ ] Record the evidence under `docs/reviews/02-fonts/` and update family and collection claims per docs/private-metrics.md. Done when: public sheets show only our faces and the scope distinguishes Word from Excel and OS substitution. Cheaper substitute: a claim without pictures.
 - [ ] Commit: `fonts: symbols and equations proved in Word`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tests/word_documents.py` opens both documents in Word, exits 0, and fails when one symbol is mapped to the wrong slot.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tests/word_documents.py` must open both pairs in desktop Word, reject swapped slots, fallback and clipping and exit 0 on two clean runs. Run Linux fixture and failure tests, full unittest discovery and pack check. For font repairs also run isolated rebuilds, widths, quality check and site gates.
 
 ## 4. Names checked before the first stable release
 
