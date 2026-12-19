@@ -93,22 +93,27 @@ The families were checked one by one, with different tools and versions.
 **Groomed 2026-12-15:** this section held ten families. The others are in sections 8 to 11. Calcium stands in for Cambria, the heading font of many Word documents.
 
 **Phase:** 2
-**Needs:** none
+**Needs:** windows-host
 **Surface:** no
+
+**Threat model:** WSL and Linux CI with pinned Python 3.13 recipes. Only the licensed Windows reader handles original measurements. Never publish private inputs, identifiers, widths or outlines. Reject missing, malformed, linked, duplicate, oversized, special or changing inputs. Verify pinned open fonts, paths and licences. Isolate builds offline with bounded child lifetimes. Stage the complete publication, guard competing writers, preserve edits, read back writes and recover after full disks, interruptions and partial promotion.
+
+**Corrected 2026-12-19:** The old pack-only checkpoint could pass without the alphabets. Caladea supplies none of the required Greek and Cyrillic. Use the existing OFL Source Serif 4 upright and italic pins under families/silicon/source/base with credit and licence. Public script tags and code pages define the documented scope. Keep Armenian and the wider code pages distinct from the letters added here. Require the Windows host for licensed measurements.
 
 **Build order:**
 
-1. Record what the original covers. Done when: the list has its public source.
-2. Draw one style, then the others. Done when: all are whole.
+1. Set an independent letter inventory and negative control. Done when: the four 1.100 fonts fail specifically on absent letters.
+2. Fit Regular and then Bold, Italic and Bold Italic to Calcium. Done when: outlines, spacing, accent placement, regional forms and kerning pass in both formats.
+3. Refresh and release the complete family. Done when: the width audit, isolated rebuild, quality checks, installed pack and both specimens agree.
 
-- [ ] List the scripts and letters the original of `calcium` covers, from its public documentation, in the family docs. Done when: each has its source. Cheaper substitute: memory.
-- [ ] Add monotonic Greek and the Russian, Ukrainian, Bulgarian, Serbian and Macedonian alphabets in all four styles. Done when: a test finds every letter of each alphabet in every style. Cheaper substitute: Regular only.
-- [ ] Match the widths of the original with the private measurements. Done when: `tools/widths.py` counts the new letters as equal. Cheaper substitute: the widths of the base.
-- [ ] Place accents and kern the new letters, and look at them at 9 to 16 px and large. Done when: the pictures are in the review. Cheaper substitute: default spacing.
-- [ ] Say in the docs that no native reader has reviewed them. Done when: the sentence is on the specimen page too. Cheaper substitute: silence.
+- [ ] Cite [Cambria](https://learn.microsoft.com/en-us/typography/font-list/cambria), [Greek](https://www.unicode.org/Public/MAPPINGS/VENDORS/MICSFT/WINDOWS/CP1253.TXT) and [Cyrillic](https://www.unicode.org/Public/MAPPINGS/VENDORS/MICSFT/WINDOWS/CP1251.TXT) in `families/calcium/docs/README.md`. Done when: public scripts, code pages and the new letter lists are distinguished and the obsolete fallback advice is corrected. Cheaper substitute: memory.
+- [ ] Add monotonic Greek and Russian, Ukrainian, Bulgarian, Serbian and Macedonian Cyrillic to `families/calcium/source/build_calcium_1100.py` (D02 T01 sections 2 and 5). Done when: independent tests verify all 69 Greek and 96 Cyrillic letters including final sigma, accented forms, I grave and both cases, plus Greek punctuation and the Ukrainian apostrophe in all four desktop and web styles. Check the donor's language-specific forms with HarfBuzz. Cheaper substitute: Regular only.
+- [ ] Audit every style in `tools/widths.py` (D01 T02 section 7). Done when: all new letters match Cambria by direct private comparison, all 624 existing mappings and advances, line metrics and figure features survive and a one-unit error fails. Cheaper substitute: shared totals only.
+- [ ] Place accents and kern new letters in the Calcium recipe (D02 T01 sections 2 and 5). Done when: NFC and NFD, accents, language variants, shaping pairs and clipping are tested and rendered sheets in `docs/reviews/02-fonts/calcium/` show each style at 9 to 16 px and large. Cheaper substitute: default spacing.
+- [ ] State the lack of native-reader review in `families/calcium/docs/README.md` and both specimens (collection open points). Done when: both rendered pages and guide show it, the donor licence ships, all versions, widths and reports agree and recovery tests cover failed publication. Cheaper substitute: silence.
 - [ ] Commit: `calcium: Greek and Cyrillic`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_calcium.py` rejects the previous fonts on coverage and passes the new family. Verify the private width audit, isolated rebuild, OTS, quality reports, site, browser checks and full tests. Run `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` on the rebuilt pack.
 
 ## 3. Symbols and equations in Word
 

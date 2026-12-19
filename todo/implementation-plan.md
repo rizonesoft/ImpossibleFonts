@@ -46,7 +46,7 @@ Sections: 21 | Checklist items: 127
 | [x]    | D02 T01 §8  | Iodine built from the approved symbols          | none                          | 7     |
 | [ ]    | D02 T01 §9  | Sync and drift detection with the SDK's symbols | sdk-runner-instruction        | 8     |
 | [x]    | D02 T02 §1  | One checker run over all 35 families            | none                          | 7     |
-| [ ]    | D02 T02 §2  | Greek and Cyrillic in Calcium                   | none                          | 6     |
+| [ ]    | D02 T02 §2  | Greek and Cyrillic in Calcium                   | windows-host                  | 6     |
 | [ ]    | D02 T02 §3  | Symbols and equations in Word                   | office                        | 6     |
 | [-]    | D02 T02 §4  | Names checked before the first stable release   | none                          | 2     |
 | [ ]    | D02 T02 §5  | Variable fonts with names of their own          | none                          | 5     |
