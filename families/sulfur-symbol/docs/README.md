@@ -87,8 +87,7 @@ called **Sulphur** exist, spelled with "ph". TypeType uses "sulfur" only as a ta
 - When ↑ or ↓ (0xAD, 0xAF) is stacked with the vertical extender (0xBD) one per line, a small gap shows where they
   meet. The arrows keep their normal length so they look right on their own, which is how they are almost always used.
 - The fraction slash (0xA4) reaches under its neighbours on both sides, as it is designed to.
-- Nothing was tested in Word or Excel on Windows here (no Windows on this system); the character map follows the
-  layout Windows' own symbol fonts use.
+- [Desktop Word](../../../docs/reviews/02-fonts/word/README.md) rendered all shared slots, the additional Euro and the tested assemblies. The vertical arrow gap above remains. Excel is untested.
 
 ## Specimen
 

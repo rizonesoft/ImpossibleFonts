@@ -87,7 +87,7 @@ These are waiting on a decision or a test. Each family's `docs/README.md` has it
 6. **Iodine:** whether to draw the 557 icons it doesn't cover yet. **Neodymium:** whether to add Thin, DemiLight, Medium and Black (about 80 MB more).
 
 **Not yet tested:**
-- Sulfur Symbol and Manganese Math have not been tried in Word or Excel on Windows.
+- Excel remains untested for Sulfur Symbol and Manganese Math. [Desktop Word results](../reviews/02-fonts/word/README.md) cover explicit font choices, including the Tungsten Dings and Rhodium Web symbols.
 
 **Known gaps:**
 - Francium has no Book style, because Franklin Gothic Book was not among the uploaded files, so nothing maps Franklin Gothic Book.

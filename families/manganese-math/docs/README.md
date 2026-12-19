@@ -133,8 +133,7 @@ both under similar names.
 
 - Glyph widths are STIX's, so an equation's width differs slightly from Cambria Math (see above).
 - The stretchy ⇌ and ⇋ use STIX's harpoon heads, which are a little lighter than Cambria Math's.
-- Typed ^ ~ ˇ size variants are untested in Word itself (no Word on this system); they follow the
-  same data as the combining accents, which works.
+- [Desktop Word](../../../docs/reviews/02-fonts/word/README.md) widened the five typed accent forms and all six paired arrows. Word needed the math font available at startup. Embedding it in the document alone produced blank equations on this host. Inline equations can wrap differently from Cambria Math.
 - The 17 missing math-range characters listed under Coverage.
 
 ## Specimen

@@ -6,6 +6,8 @@ The Windows symbol character map now has matching symbol name records. Windows G
 
 [Measured widths](../../../docs/widths.md). 208 to 223 shared slots match in width per style across 3 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
 
+[Desktop Word results](../../../docs/reviews/02-fonts/word/README.md) cover every mapped slot in explicit symbol and private-use runs, plus ordinary printable ASCII.
+
 Tungsten Dings is the Impossible OS stand-in for Microsoft's **Wingdings**, **Wingdings 2** and **Wingdings 3**.
 Those are symbol fonts: a document types an ordinary letter, such as J, and the font shows a picture in its place
 (in Wingdings, J is a smiling face). Old letters, forms, bullet lists and check boxes depend on that. Tungsten Dings
