@@ -142,6 +142,29 @@ class Symbols(unittest.TestCase):
             blind = s.grid([self.svg])
         self.assertFalse(Image.open(io.BytesIO(blind)).info)
 
+    def test_matching_forged_baselines(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            draft = root / "build/draft"
+            draft.mkdir(parents=True)
+            source = root / "installed"
+            source.mkdir()
+            bad = dict(self.pin["baseline"], commit="a"*40,
+                       sha256=s.digest((ROOT / "system/Iodine-Regular.ttf").read_bytes()))
+            data = json.dumps(dict(self.pin, baseline=bad)).encode()
+            for directory in (draft, source):
+                (directory / "symbols.json").write_bytes(data)
+            with (patch.multiple(s, ROOT=root, SOURCE=source),
+                  patch.object(s.sdk_history, "compare", side_effect=AssertionError("unexpected Git access")),
+                  patch.object(s.rebuild, "base", side_effect=AssertionError("unexpected download"))):
+                for action in ("draft-pin", "draft-cards", "draft-sheets", "card"):
+                    name = self.pin["sdk"] if action == "draft-pin" else "all" if action == "card" else str(draft)
+                    errors = io.StringIO()
+                    with self.subTest(action=action), redirect_stderr(errors):
+                        self.assertEqual(s.main([action, name, "--output", str(root / "build/out")]), 1)
+                        self.assertIn("wrong historical baseline", errors.getvalue())
+                        self.assertFalse((root / "build/out").exists())
+
     def test_draft_baseline_snapshot(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

@@ -54,12 +54,18 @@ def input_file(path):
     return transaction.read(ROOT, path.relative_to(ROOT).as_posix(), limit=2**21)
 
 
+def historical_baseline(pin):
+    require(pin["baseline"] == dict(commit="b5ed8bfd8c37f6c32cd62e39b572db10f0def258",
+                                    path="system/Iodine-Regular.ttf",
+                                    sha256="01e669f19f3af70b8062ecf2354ff9481ea85cf6c4ef753abf0ad1fdc6aa5978"),
+            "wrong historical baseline")
+    return pin["baseline"]
+
+
 def fetch(pin):
     revision = pin["sdk"]
-    old = pin["baseline"]
-    require(old["path"] == "system/Iodine-Regular.ttf", "wrong comparison path")
-    for commit in (revision, old["commit"]):
-        require(re.fullmatch("[0-9a-f]{40}", commit), "expected exact commit")
+    old = historical_baseline(pin)
+    require(re.fullmatch("[0-9a-f]{40}", revision), "expected exact commit")
     cache = rebuild.child(ROOT, "build/symbols")
     cache.mkdir(parents=True, exist_ok=True)
 
@@ -266,7 +272,8 @@ def render_draft(draft, action, output):
 
     pin = load(draft / "symbols.json")
     old = load(SOURCE / "symbols.json")
-    require(pin["baseline"] == old["baseline"], "unexpected comparison baseline")
+    historical_baseline(old)
+    historical_baseline(pin)
     files, rows, artists, baseline = proposed_inputs(pin)
     if action == "draft-cards":
         face = ft.Face(io.BytesIO(baseline))
@@ -293,7 +300,8 @@ def install(draft):
     proposed = {n: reviewed(n) for n in ("symbols.json", "approvals.json", "receipts.json")}
     pin, records, receipts = (decode(data) for data in proposed.values())
     old = decode(before["families/iodine/source/symbols.json"])
-    require(pin["baseline"] == old["baseline"], "unexpected comparison baseline")
+    historical_baseline(old)
+    historical_baseline(pin)
     dispositions(decode(before["families/iodine/source/approvals.json"]), records, pin)
     files, rows, artists, baseline = proposed_inputs(pin)
     evidence = {"receipts.json": proposed.pop("receipts.json")}
@@ -413,10 +421,7 @@ def archive_digest(pin):
 
 
 def provenance(pin):
-    require(pin["baseline"] == dict(commit="b5ed8bfd8c37f6c32cd62e39b572db10f0def258",
-                                    path="system/Iodine-Regular.ttf",
-                                    sha256="01e669f19f3af70b8062ecf2354ff9481ea85cf6c4ef753abf0ad1fdc6aa5978"),
-            "wrong historical baseline")
+    historical_baseline(pin)
     require(pin["archive_sha256"] == archive_digest(pin), "wrong SDK archive digest")
 
 
@@ -481,10 +486,11 @@ def main(argv=None):
             return 0
         if args.action == "draft-pin":
             require(args.name and args.output, "supply the SDK commit and --output build/<fresh>")
+            baseline = historical_baseline(decode(input_file(SOURCE / "symbols.json")))
             files, _, _ = sdk_history.compare(args.name)
             population(files)
             pin = {"sdk": args.name, "files": {k: digest(v) for k, v in files.items()},
-                   "baseline": decode(input_file(SOURCE / "symbols.json"))["baseline"]}
+                   "baseline": baseline}
             pin["archive_sha256"] = archive_digest(pin)
             archive, _ = fetch(pin)
             require(sources(pin, archive) == files, "archive differs from Git")
