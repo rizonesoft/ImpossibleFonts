@@ -44,7 +44,7 @@ Sections: 21 | Checklist items: 127
 | [x]    | D02 T01 §6  | Drawn italic for Selenium UI                    | windows-host                  | 7     |
 | [x]    | D02 T01 §7  | Molybdenum measured against Marlett             | windows-host                  | 6     |
 | [x]    | D02 T01 §8  | Iodine built from the approved symbols          | none                          | 7     |
-| [ ]    | D02 T01 §9  | Sync and drift detection with the SDK's symbols | none                          | 8     |
+| [x]    | D02 T01 §9  | Sync and drift detection with the SDK's symbols | none                          | 8     |
 | [x]    | D02 T02 §1  | One checker run over all 35 families            | none                          | 7     |
 | [ ]    | D02 T02 §2  | Greek and Cyrillic in Calcium                   | windows-host, third-party     | 6     |
 | [ ]    | D02 T02 §3  | Symbols and equations in Word                   | office                        | 6     |
@@ -58,6 +58,6 @@ Sections: 21 | Checklist items: 127
 | [ ]    | D02 T02 §11 | Greek and Cyrillic in the display families      | none                          | 6     |
 | [ ]    | D02 T02 §12 | Every remaining open point answered             | none                          | 6     |
 
-Progress: 24/38 verified sections, 1 withdrawn, 10 ready to run now.
+Progress: 25/38 verified sections, 1 withdrawn, 9 ready to run now.
 
-Checklist: 185/248 items completed (includes Commit items).
+Checklist: 186/248 items completed (includes Commit items).

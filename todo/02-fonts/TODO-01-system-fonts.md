@@ -2,7 +2,7 @@
 schema_version: 1
 id: system-fonts
 domain: 02-fonts
-status: active
+status: done
 title: "TODO-01 -- System Fonts"
 ---
 
@@ -40,7 +40,7 @@ title: "TODO-01 -- System Fonts"
 | 6 | §6 | Drawn italic for Selenium UI | §5 | [x] |
 | 7 | §7 | Molybdenum measured against Marlett | D01 T02 §2 | [x] |
 | 8 | §8 | Iodine built from the approved symbols | §3 | [x] |
-| 9 | §9 | Sync and drift detection with the SDK's symbols | §8 | [ ] |
+| 9 | §9 | Sync and drift detection with the SDK's symbols | §8 | [x] |
 
 ## 1. Selenium UI at interface sizes
 
@@ -462,9 +462,12 @@ Watch for subsequent CalculatorBackspace changes through `behind`. Until the com
 - [x] Run the command in `.github/workflows/pack.yml` beside OS status including daily runs (design § Who draws the icons?). Done when: the same CLI against a planted drift returns 1 and the workflow propagates failure. Cheaper substitute: relying on a separate test to fail.
 - [x] Document the response to behind in `docs/unattended-prompt.md` and verify the owner instruction in `docs/codex-runner-prompt.md` (sections 3 and 8). Done when: runners can advance the SDK pin, vendor inputs, judge changes, record refusals, verify the build, release and route requests without further instructions. Cheaper substitute: a shipment message alone.
 - [x] Preserve the approved drawing through `tools/symbols.py` and the Iodine recipe (section 8). Done when: changing a drawing without approval leaves the prior pin and drawing intact and a successful rebuild still renders the previous SDK glyph. Cheaper substitute: a failed build or a Fluent replacement.
-- [ ] Commit: `iodine: in step with the SDK`
+- [x] Commit: `iodine: in step with the SDK`
 
 **Test checkpoint:** `python3 tools/symbols.py status` exits 0 against SDK main. Exercise current, behind, drift and operational failure in `tests/test_symbols.py` using real history plus a damaged installed glyph. Verify recovery and the previous approved drawing after a successful isolated build.
+
+> **Verified:** 2026-12-19 | §9 | 1ae132a6bde648986b11ed0c555b7161633b2aa4
+> **Review:** `docs/reviews/d02-t01-s9.json`
 
 ## Verification
 
