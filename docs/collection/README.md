@@ -21,7 +21,7 @@ All 35 families now have [installed pack reports](../rebuild.md#checking-the-ins
 | 3 | Cobalt Mono | Courier New, Courier | Cousine | Width match | 1.000 | OFL 1.1 | `cobalt-mono/` | `site/cobalt-mono/` |
 | 4 | Tellurium Mono | Console | Cascadia | Mono | 1.000 | OFL 1.1 | `tellurium-mono/` | `site/tellurium-mono/` |
 | 5 | Carbon | Calibri | Carlito | Width match | 1.000 | OFL 1.1 | `carbon/` | `site/carbon/` |
-| 6 | Calcium | Cambria | Caladea | Width match | 1.100 | OFL 1.1 | `calcium/` | `site/calcium/` |
+| 6 | Calcium | Cambria | Caladea + Source Serif 4 | Width match | 1.101 | OFL 1.1 | `calcium/` | `site/calcium/` |
 | 7 | Germanium | Georgia | Gelasio | Width match | 1.100 | OFL 1.1 | `germanium/` | `site/germanium/` |
 | 8 | Vanadium | Verdana | DejaVu Sans | Verdana: width and line-spacing match (4 styles). Tahoma now goes to Thallium | 1.100 | Bitstream Vera and Arev | `vanadium/` | `site/vanadium/` |
 | 9 | Selenium UI | Segoe UI | Selawik + 2 | Partial | 1.104 | OFL 1.1 | `selenium-ui/` | `site/selenium-ui/` |
@@ -92,9 +92,10 @@ These are waiting on a decision or a test. Each family's `docs/README.md` has it
 **Known gaps:**
 - Francium has no Book style, because Franklin Gothic Book was not among the uploaded files, so nothing maps Franklin Gothic Book.
 - Barium is built on Barlow, not the planned D-DIN, because the only D-DIN copy available reserved its names and had 231 characters.
-- Calcium 1.100 now has Cambria's exact widths and line spacing in all four styles (it had Caladea's in 1.000, which differed for 430 of 611 characters).
+- Calcium 1.101 has Cambria's exact widths and line spacing in all four styles (it had Caladea's in 1.000, which differed for 430 of 611 characters).
 - Silicon and Gold keep their bases' widths on purpose, so documents set in Sitka or Garamond rewrap.
-- No Greek or Cyrillic in Calcium, Germanium, Iridium, Barium, Copper; no Cyrillic in Platinum, Boron, Cerium, Nickel Mono; no Greek in Francium.
+- Calcium needs native-reader review of Greek and Cyrillic.
+- No Greek or Cyrillic in Germanium, Iridium, Barium, Copper; no Cyrillic in Platinum, Boron, Cerium, Nickel Mono; no Greek in Francium.
 - Argon's README names Helvetica Neue as an optional stand-in, but no rule maps it.
 
 **Left as is from 1.100:**

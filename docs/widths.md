@@ -1,6 +1,6 @@
 # Widths and line metrics
 
-Measured on 2026-12-17.
+Measured on 2026-12-19.
 
 11 families match every shared advance across directly compared styles. The counts cover the listed desktop and web pairs. Variable files use the default instance. A match does not guarantee the same line breaks. Kerning, shaping and fallback also affect layout.
 
@@ -8,7 +8,7 @@ Exact means every shared advance matches. Partial means at least one differs. Un
 
 Max em is the largest absolute advance difference as a fraction of an em. The nine line indicators use = for agreement and ! for a difference. Read them as hhea ascent, descent and gap, then typographic ascent, descent and gap, Windows ascent and descent, then the useTypoMetrics flag.
 
-Shared character coverage SHA-256 `97753d473affbd09c8cc615ab7044b913ddb23abd21da4c792b4bc6f3f102f51`
+Shared character coverage SHA-256 `0338a9f5f8c110cdec8efc6b1bfaac078d589281618d1b66638d775de0be89f3`
 
 ## Argon 1.101 (exact)
 
@@ -60,16 +60,32 @@ Public layout SHA-256 `c3c13f4c1e76afcef17b45f03571cdee433250623d7e1cf298ae33bb5
 | Carbon-Italic | direct | 2112 | 8 | 395/2048 | !!!====== |
 | Carbon-Regular | direct | 2114 | 6 | 395/2048 | !!!====== |
 
-## Calcium 1.100 (exact)
+## Calcium 1.101 (exact)
 
-Public layout SHA-256 `cab5b5692369ba2bc5c51b87782218aa75e28b605ffa407faea430db4fbad971`
+Public layout SHA-256 `ddc23fc4b6419fc541f7a3f5281c069e4f261a745a5ff62f9290d0bf3549140a`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
-| Calcium-Bold | direct | 601 | 0 | 0 | ========= |
-| Calcium-BoldItalic | direct | 601 | 0 | 0 | ========= |
-| Calcium-Italic | direct | 601 | 0 | 0 | ========= |
-| Calcium-Regular | direct | 611 | 0 | 0 | ========= |
+| Calcium-Bold | direct | 771 | 0 | 0 | ========= |
+| Calcium-BoldItalic | direct | 771 | 0 | 0 | ========= |
+| Calcium-Italic | direct | 771 | 0 | 0 | ========= |
+| Calcium-Regular | direct | 781 | 0 | 0 | ========= |
+
+Calcium-Bold matches all 69 monotonic Greek letters.
+
+Calcium-Bold matches all 96 Cyrillic letters.
+
+Calcium-BoldItalic matches all 69 monotonic Greek letters.
+
+Calcium-BoldItalic matches all 96 Cyrillic letters.
+
+Calcium-Italic matches all 69 monotonic Greek letters.
+
+Calcium-Italic matches all 96 Cyrillic letters.
+
+Calcium-Regular matches all 69 monotonic Greek letters.
+
+Calcium-Regular matches all 96 Cyrillic letters.
 
 ## Germanium 1.101 (partial)
 

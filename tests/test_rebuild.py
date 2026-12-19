@@ -1098,6 +1098,7 @@ shutil.copyfile = fail
                 family + "-" + s + ".ttf"
                 for s in ("Regular", "Italic", "Bold", "BoldItalic")
             }
+        expected["calcium"].update({"SourceSerif4[opsz,wght].ttf", "SourceSerif4-Italic[opsz,wght].ttf"})
         for slug, entries in bases.items():
             local = {
                 p.name

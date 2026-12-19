@@ -158,7 +158,7 @@
     {
       "slug": "calcium",
       "width_claim": "exact",
-      "layout_sha256": "cab5b5692369ba2bc5c51b87782218aa75e28b605ffa407faea430db4fbad971",
+      "layout_sha256": "ddc23fc4b6419fc541f7a3f5281c069e4f261a745a5ff62f9290d0bf3549140a",
       "build": [["python3", "-I", "/recipe.py", "calcium"]],
       "measured_from": {
         "Calcium-Bold": {"file": "cambriab.ttf"},
@@ -170,9 +170,9 @@
       "name": "Calcium",
       "role": "document",
       "replaces": "Cambria",
-      "base": "Caladea",
-      "widths": "601 to 611 shared characters match in width per style across 4 directly compared styles. All line fields match.",
-      "version": "1.100",
+      "base": "Caladea and Source Serif 4",
+      "widths": "771 to 781 shared characters match in width per style across 4 directly compared styles. All line fields match.",
+      "version": "1.101",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"

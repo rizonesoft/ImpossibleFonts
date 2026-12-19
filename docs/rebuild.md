@@ -67,7 +67,7 @@ command -p python3 -I tools/rebuild.py calcium germanium platinum boron cerium c
 
 Each family also builds on its own. The source README lists inputs and a measured runtime. Gold and Silicon keep the advances of their open bases. Gold uses Regular for upright weights other than the directly measured Bold, and Italic for slanted weights. Its modern line box uses the selected horizontal header metrics, with extra room for descenders in GDI. Silicon uses its own mapped record for each size and weight and both variable defaults. The two published variable web files retain the VF suffix.
 
-Calcium builds the original styles from Caladea before fitting and hinting each. Germanium uses Regular and Bold advances for each slope and follows Gelasio’s weight mapping for the intermediate styles. The vertical metrics follow the default master of the same slope. Copper Light and Light Italic take their measurements from Regular and Italic. Platinum, Boron, Cerium and Cesium each use four direct records. The Boron and Cesium Windows line boxes move down where needed to fit basic descenders while keeping the same height.
+Calcium builds the original styles from Caladea. It adds Greek and Cyrillic from Silicon’s pinned Source Serif 4 sources before hinting each style. Germanium uses Regular and Bold advances for each slope and follows Gelasio’s weight mapping for the intermediate styles. The vertical metrics follow the default master of the same slope. Copper Light and Light Italic take their measurements from Regular and Italic. Platinum, Boron, Cerium and Cesium each use four direct records. The Boron and Cesium Windows line boxes move down where needed to fit basic descenders while keeping the same height.
 
 ### Comparison against v2.005
 
@@ -75,7 +75,7 @@ The reference is the sorted list of font paths in the nine family folders at v2.
 
 | Family | Files | Version | Changed fields |
 | --- | ---: | --- | --- |
-| Calcium | 8 | 1.100 | None |
+| Calcium | 8 | 1.101 | None |
 | Germanium | 20 | 1.101 | head.fontRevision and names 3, 5, 10 |
 | Platinum | 8 | 1.001 | head.fontRevision and names 3, 5, 10 |
 | Boron | 8 | 1.001 | head.fontRevision and names 3, 5, 10 |

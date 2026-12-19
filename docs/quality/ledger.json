@@ -609,7 +609,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPPPPSSSPWPPPPPSSPSPPISPSPSWSPWPPPSPPFPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPPISPSPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "7e58f762f92e68af4be11bd4cea8d7057f3bc66aed60da53f5327aa3b4494a32"
+            "sha256": "eb338fa180ec24f33bf5e0f15952329e91c2341e4f59d920491f7d09b7aaefb8"
           },
           "Calcium-BoldItalic.ttf#0": {
             "failures": {
@@ -618,7 +618,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPPPPSSSPWPPPPPSSPSPPISPSPPWSPWPPPPPPFPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPPISPSPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "486d57137cc72292a304e654835ff29c191b6ae3ebd6f275d472e81c8efc76ff"
+            "sha256": "43aa63b704663c528a1e6d8aa13be1508e17df15d60301f9683d0c9c2d41e7a3"
           },
           "Calcium-Italic.ttf#0": {
             "failures": {
@@ -627,7 +627,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPPPPSSSPWPPPPPSSPSPPISPSPPWSPWPPPPPPFPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPPISPSPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "a6303ba81dccb6c26ac8676883c888be48c3c8e9894d65511d4df1ace9ded375"
+            "sha256": "de08c70754420cc0d7e3d1dc15eb683a382ff9eb119cfd9250e2f86cbd6aa9a7"
           },
           "Calcium-Regular.ttf#0": {
             "failures": {
@@ -636,7 +636,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPPPPSSSPWPPPPPSSPSPPISPSPSWSPWPPPSPPFPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPPISPSPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "7e88c87528924619ddc0557aaa3746c4146b324ea2544e162da3fe0c446eee69"
+            "sha256": "0613c7f14cb4e97e18f8699976ada901a61ae50190968ea15c3ed28e03120cc0"
           }
         },
         "family": {

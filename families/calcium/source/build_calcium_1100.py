@@ -9,8 +9,9 @@ from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 from fontTools.misc.timeTools import timestampNow
 import ttfautohint
 import respace as R
+import alphabets
 
-VERSION = "1.100"
+VERSION = "1.101"
 UPM = 2048
 STYLES = ("Regular", "Bold", "Italic", "BoldItalic")
 DIGITS = "zero one two three four five six seven eight nine".split()
@@ -389,6 +390,8 @@ def build_style(src, metrics, out, style, log):
     R.set_vertical(f, ref)
     log.append("  Applied reference line metrics")
     fit_tall(f, ref['win'][0], log)
+    alphabets.extend(f, ref, style)
+    set_name(f, 0, f["name"].getDebugName(0) + ". Greek and Cyrillic derived from Source Serif 4. Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif). © 2014 - 2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name ‘Source’.")
     # names and version
     set_name(f, 3, f"{VERSION};RZNT;{psn}")
     set_name(f, 5, f"Version {VERSION}")

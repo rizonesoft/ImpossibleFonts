@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.018 (19 December 2026)
+
+- Calcium 1.101 adds monotonic Greek and six Cyrillic alphabets to all four styles. The original 624 advances and line metrics stay unchanged.
+
 ## 2.017 (18 December 2026)
 
 - Terbium 1.002 requests integer pixel sizes for hinting and sets the Regular flag for each separately named upright weight.

@@ -983,7 +983,7 @@
    "name": "Calcium",
    "role": "document",
    "replaces": "Cambria",
-   "version": "1.100",
+   "version": "1.101",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -5997,8 +5997,8 @@
   {
    "file": "Calcium-Bold.ttf",
    "slug": "calcium",
-   "bytes": 164480,
-   "sha256": "7e58f762f92e68af4be11bd4cea8d7057f3bc66aed60da53f5327aa3b4494a32",
+   "bytes": 263776,
+   "sha256": "eb338fa180ec24f33bf5e0f15952329e91c2341e4f59d920491f7d09b7aaefb8",
    "faces": [
     {
      "family": "Calcium",
@@ -6018,11 +6018,14 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -6031,6 +6034,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -6043,7 +6051,7 @@
        "assigned": 65
       }
      ],
-     "characters": 624,
+     "characters": 794,
      "embedding": 0,
      "index": 0
     }
@@ -6053,8 +6061,8 @@
   {
    "file": "Calcium-BoldItalic.ttf",
    "slug": "calcium",
-   "bytes": 165468,
-   "sha256": "486d57137cc72292a304e654835ff29c191b6ae3ebd6f275d472e81c8efc76ff",
+   "bytes": 266756,
+   "sha256": "43aa63b704663c528a1e6d8aa13be1508e17df15d60301f9683d0c9c2d41e7a3",
    "faces": [
     {
      "family": "Calcium",
@@ -6074,11 +6082,14 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -6087,6 +6098,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -6099,7 +6115,7 @@
        "assigned": 65
       }
      ],
-     "characters": 624,
+     "characters": 794,
      "embedding": 0,
      "index": 0
     }
@@ -6109,8 +6125,8 @@
   {
    "file": "Calcium-Italic.ttf",
    "slug": "calcium",
-   "bytes": 152196,
-   "sha256": "a6303ba81dccb6c26ac8676883c888be48c3c8e9894d65511d4df1ace9ded375",
+   "bytes": 244432,
+   "sha256": "de08c70754420cc0d7e3d1dc15eb683a382ff9eb119cfd9250e2f86cbd6aa9a7",
    "faces": [
     {
      "family": "Calcium",
@@ -6130,11 +6146,14 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -6143,6 +6162,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -6155,7 +6179,7 @@
        "assigned": 65
       }
      ],
-     "characters": 624,
+     "characters": 794,
      "embedding": 0,
      "index": 0
     }
@@ -6165,8 +6189,8 @@
   {
    "file": "Calcium-Regular.ttf",
    "slug": "calcium",
-   "bytes": 149824,
-   "sha256": "7e88c87528924619ddc0557aaa3746c4146b324ea2544e162da3fe0c446eee69",
+   "bytes": 245272,
+   "sha256": "0613c7f14cb4e97e18f8699976ada901a61ae50190968ea15c3ed28e03120cc0",
    "faces": [
     {
      "family": "Calcium",
@@ -6186,11 +6210,14 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -6199,6 +6226,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -6211,7 +6243,7 @@
        "assigned": 65
       }
      ],
-     "characters": 624,
+     "characters": 794,
      "embedding": 0,
      "index": 0
     }

@@ -138,10 +138,13 @@ def letter_counts(face, ref, script_code):
 
 
 def greek_count(face, reference):
+    # The legacy ohm sign is also classified Grek. Verify its width, but
+    # never let it replace one of the required monotonic letters in the count.
+    required = {str(ord(c)) for c in "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρςστυφχψωΆΈΉΊΌΎΏάέήίόύώΪΫϊϋΐΰ"}
     equal, total = letter_counts(face, reference, "Grek")
-    if (equal, total) != (69, 69):
+    if equal != total or not required <= face["widths"].keys() & reference["widths"].keys():
         raise Discrepancy("incomplete monotonic Greek match")
-    return total
+    return len(required)
 
 
 def cyrillic_count(face, reference):
@@ -218,7 +221,7 @@ def report(root, records, day):
         digest = fingerprint(faces)
         if family["width_claim"] != claim or family["widths"] != text or family["layout_sha256"] != digest:
             errors.append(slug)
-        if slug == "selenium-ui":
+        if slug in ("selenium-ui", "calcium"):
             for style, face in faces.items():
                 if family["measured_from"][style] is not None:
                     total = greek_count(face, records[style])

@@ -47,7 +47,7 @@ The 35 system font families of [Impossible OS](https://github.com/rizonesoft/imp
 | [Cobalt Mono](families/cobalt-mono/docs/README.md) | Courier New, Courier | Cousine | OFL-1.1 |
 | [Tellurium Mono](families/tellurium-mono/docs/README.md) | Terminal fallback and others | Cascadia Code | OFL-1.1 |
 | [Carbon](families/carbon/docs/README.md) | Calibri | Carlito | OFL-1.1 |
-| [Calcium](families/calcium/docs/README.md) | Cambria | Caladea | OFL-1.1 |
+| [Calcium](families/calcium/docs/README.md) | Cambria | Caladea and Source Serif 4 | OFL-1.1 |
 | [Germanium](families/germanium/docs/README.md) | Georgia | Gelasio | OFL-1.1 |
 | [Vanadium](families/vanadium/docs/README.md) | Verdana | DejaVu Sans | Bitstream-Vera |
 | [Indium](families/indium/docs/README.md) | Inter (and the default sans-serif) | Inter | OFL-1.1 |

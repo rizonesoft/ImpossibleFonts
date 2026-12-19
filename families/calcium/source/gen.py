@@ -12,12 +12,12 @@ FAM = {
   basettf=OUT / "f/Caladea-Regular.woff2",
   hero="Việt H₂O ☑",
   sample="Tiếng Việt có dấu · H₂O · x⁵ · ☑ Approved · ₫ 50 000",
-  lede="Calcium is the Impossible OS document serif. All four styles match Cambria’s advances for shared characters and the measured line metrics. Kerning can still change breaks. It is Caladea, respaced to Cambria, with Vietnamese, real superscripts, subscripts and fractions, capital-height punctuation and the symbols documents use.",
-  facts=[("4","styles with Bold and Italic linking"),("624","characters, 189 to 194 more than Caladea"),("All","shared characters at Cambria's width, in every style"),("Latin","Western, Central and Eastern European, Vietnamese, Pinyin")],
+  lede="Calcium is the Impossible OS document serif. All four styles match Cambria’s advances for shared characters and the measured line metrics. Kerning can still change breaks. It is Caladea, respaced to Cambria, with monotonic Greek, Cyrillic, Vietnamese, real superscripts, subscripts and fractions, capital-height punctuation and the symbols documents use.",
+  facts=[("4","styles with Bold and Italic linking"),("794","characters in each style"),("All","shared characters at Cambria's width, in every style"),("Latin","Western, Central and Eastern European, Vietnamese, Pinyin")],
   pangram="Sphinx of black quartz, judge my vow. 0123456789",
   metric="The quarterly report is attached. Revenue rose 12% on the prior year, driven by new contracts in the Western Cape and Gauteng, while costs held steady at R4.2 million.",
   wtitle="Cambria's widths, not Caladea's",
-  wtext="Caladea in orange with Calcium printed on top. Caladea was sold as matching Cambria, but measured against Cambria 6.99 it differs in 296 of the 434 characters they share, so Calcium was respaced: every character Calcium shares with Cambria now has Cambria's exact width (611 in Regular, 601 in each of Bold, Italic and Bold Italic), and lines are spaced like Cambria's. The letter shapes are Caladea's; only the space around them moved, apart from a few symbols narrowed to fit.",
+  wtext="Caladea in orange with Calcium printed on top. Caladea was sold as matching Cambria, but measured against Cambria 6.99 it differs in 296 of the 434 characters they share, so Calcium was respaced: every character Calcium shares with Cambria now has Cambria's exact width (781 in Regular, 771 in each of Bold, Italic and Bold Italic), and lines are spaced like Cambria's. Caladea supplies Latin and Source Serif 4 supplies Greek and Cyrillic.",
   charsnote="The rest are Caladea's letters, respaced to Cambria's widths in all four styles.",
   improvements=[
    ("Cambria's widths and line spacing", "All four styles match the shared advances and line fields. Layout can still depend on shaping.", "The quarterly report is attached. Revenue rose 12%.", ""),
@@ -26,7 +26,7 @@ FAM = {
    ("More European and Pinyin letters", "Pinyin tones on ǎ ǐ ǒ ǔ ǖ, T with cedilla, schwa, and Romanian ș ț and Latvian ļ in the italics.", "nǚ lǜ ǎ ǐ ǒ ǔ  Ţ ţ  Ə ə  <i>ș ț Ș ļ</i>", ""),
    ("Superscripts, subscripts and fractions", "Caladea stopped at ⁴. Calcium has the full sets, and the fraction feature works for any fraction you type.", "x² + y⁵ = z⁹  H₂O  CO₂  27/32  3/16", "frac"),
    ("Tabular nine", "With tabular figures on, Caladea's 9 kept its normal width, so columns of numbers with 9s didn't line up. Here is a column with tabular figures on.", "1 191.90<br>4 999.99<br>2 184.15<br>9 919.09", "tnum"),
-   ("Punctuation for capitals", "With the case feature on, dashes, brackets, guillemets and ¡ ¿ @ sit on the capitals instead of the lowercase.", "(SALE – 50%) [NEW] «PARIS» ¿QUÉ? ¡HOLA! @ROME", "case"),
+   ("Punctuation for capitals", "With the case feature on, dashes, brackets, guillemets and ¡ ¿ @ sit on the capitals instead of the lowercase.", "(SALE - 50%) [NEW] «PARIS» ¿QUÉ? ¡HOLA! @ROME", "case"),
    ("Symbols and currency", "Checklist boxes, ticks, shapes and stars at one size and weight, and the ruble, peso, naira, won, tenge, bitcoin, lira and dong signs.", "☐ ☑ ☒ ✓ ✗ ▲ ▼ ► ★ ☆ ● ○ ■ □  ₽ ₱ ₦ ₩ ₸ ₿ ₺ ₫", ""),
   ]),
 }
@@ -43,7 +43,7 @@ GROUPS = [
 SKIP = {"Cc", "Cf", "Zs", "Zl", "Zp", "Mn", "Me", "Co", "Cn"}
 
 def charset(path):
-    return {c for c in TTFont(path).getBestCmap() if c > 0x1F}
+    return {c for c in TTFont(path).getBestCmap()}
 
 def groups(new, base):
     out = []
@@ -63,8 +63,8 @@ for key, d in FAM.items():
     data = dict(name=d["name"], base=d["base"], groups=groups(new, base))
     facts = "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in d["facts"])
     imps = "".join(
-        f'<article><h3>{t}</h3><p>{p}</p><div class="ba"><div><small>{d["base"]}</small><div class="s b" style="font-feature-settings:{chr(34)+f+chr(34) if f else "normal"}">{s}</div></div>'
-        f'<div><small>{d["name"]}</small><div class="s n" style="font-feature-settings:{chr(34)+f+chr(34) if f else "normal"}">{s}</div></div></div></article>'
+        f'<article><h3>{t}</h3><p>{p}</p><div class="ba"><div><small>{d["base"]}</small><div class="s b" style="font-feature-settings:{"&quot;"+f+"&quot;" if f else "normal"}">{s}</div></div>'
+        f'<div><small>{d["name"]}</small><div class="s n" style="font-feature-settings:{"&quot;"+f+"&quot;" if f else "normal"}">{s}</div></div></div></article>'
         for t, p, s, f in d["improvements"])
     html = (TPL.replace("%WTITLE%", d["wtitle"]).replace("%WTEXT%", d["wtext"]).replace("%CHARSNOTE%", d["charsnote"]).replace("%NAME%", d["name"]).replace("%BASE%", d["base"]).replace("%REPL%", d["replaces"])
             .replace("%KIND%", d["kind"]).replace("%HERO%", d["hero"]).replace("%LEDE%", d["lede"])

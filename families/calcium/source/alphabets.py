@@ -1,0 +1,177 @@
+"""Fit the open donor's text cut to Calcium and retain language-specific forms."""
+from pathlib import Path
+from itertools import product
+
+from fontTools.misc.roundTools import otRound
+from fontTools.otlLib.builder import buildLookup, buildPairPosGlyphs, buildSingleSubstSubtable, buildValue
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables import otTables as ot
+import uharfbuzz as hb
+
+GREEK = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρςστυφχψωΆΈΉΊΌΎΏάέήίόύώΪΫϊϋΐΰ"
+UPPER = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯЂЃЄЅІЇЈЉЊЋЌЍЎЏҐ"
+CYRILLIC = UPPER + UPPER.lower()
+PUNCT = ";΄΅·ʼ"
+
+
+def register(table, script, feature, subtables, language=None):
+    """Add a self-contained lookup without rebuilding existing Latin layout."""
+    index = table.LookupList.LookupCount
+    table.LookupList.Lookup.append(buildLookup(subtables))
+    table.LookupList.LookupCount += 1
+    item = ot.FeatureRecord()
+    item.FeatureTag = feature
+    item.Feature = ot.Feature()
+    item.Feature.FeatureParams = None
+    item.Feature.LookupCount = 1
+    item.Feature.LookupListIndex = [index]
+    features = table.FeatureList
+    position = sum(r.FeatureTag <= feature for r in features.FeatureRecord)
+    features.FeatureRecord.insert(position, item)
+    features.FeatureCount += 1
+    scripts = table.ScriptList
+    target = None
+    for record in scripts.ScriptRecord:
+        if record.ScriptTag == script:
+            target = record.Script
+        for lang in [record.Script.DefaultLangSys, *(r.LangSys for r in record.Script.LangSysRecord)]:
+            if lang:
+                lang.FeatureIndex = [i + (i >= position) for i in lang.FeatureIndex]
+                if position <= lang.ReqFeatureIndex < 65535:
+                    lang.ReqFeatureIndex += 1
+    if target is None:
+        record = ot.ScriptRecord()
+        record.ScriptTag = script
+        target = record.Script = ot.Script()
+        target.DefaultLangSys = None
+        target.LangSysRecord = []
+        target.LangSysCount = 0
+        scripts.ScriptRecord.append(record)
+        scripts.ScriptRecord.sort(key=lambda r: r.ScriptTag)
+        scripts.ScriptCount += 1
+    lang = ot.LangSys()
+    lang.LookupOrder = None
+    lang.ReqFeatureIndex = 65535
+    lang.FeatureIndex = [position]
+    lang.FeatureCount = 1
+    if language:
+        record = ot.LangSysRecord()
+        record.LangSysTag, record.LangSys = language, lang
+        target.LangSysRecord.append(record)
+        target.LangSysRecord.sort(key=lambda r: r.LangSysTag)
+        target.LangSysCount += 1
+    else:
+        target.DefaultLangSys = lang
+
+
+def extend(font, ref, style):
+    suffix = "-Italic" if "Italic" in style else ""
+    path = Path("base") / f"SourceSerif4{suffix}[opsz,wght].ttf"
+    location = {"opsz": 12, "wght": 700 if "Bold" in style else 400}
+    shaper = hb.Font(hb.Face(path.read_bytes()))
+    shaper.set_variations(location)
+    donor = TTFont(path)
+    source = donor.getGlyphSet(location=location)
+    mapping = donor.getBestCmap()
+    glyf = font["glyf"]
+    metrics = font["hmtx"].metrics
+    scales = {}
+    for sample in ("H", "x"):
+        pen = BoundsPen(source)
+        source[mapping[ord(sample)]].draw(pen)
+        scales[sample] = glyf[sample].yMax / pen.bounds[3]
+
+    def shape(text, lang):
+        buf = hb.Buffer()
+        buf.add_str(text)
+        buf.guess_segment_properties()
+        buf.language = lang
+        hb.shape(shaper, buf, {"liga": False})
+        return [(donor.getGlyphName(i.codepoint), p.x_advance) for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
+
+    drawings = {}
+    advances = {}
+    factors = {}
+
+    def add(c, original, suffix=""):
+        cp = ord(c)
+        if (c, original) in drawings:
+            return drawings[c, original]
+        name = f"uni{cp:04X}" + suffix
+        if name in metrics:
+            raise ValueError(f"duplicate glyph {name}")
+        outlines = DecomposingRecordingPen(source)
+        source[original].draw(outlines)
+        bounds = BoundsPen(None)
+        outlines.replay(bounds)
+        left, bottom, right, top = bounds.bounds
+        sy = scales["x" if c.islower() else "H"]
+        width = source[original].width
+        advance = advances.setdefault(c, ref["widths"].get(str(cp), otRound(sy * width)))
+        # Preserve the donor's optical centre and cap compression at the ink boundary.
+        sx = min(sy, (advance - 92) / (right - left))
+        offset = (advance - width * sx) / 2
+        offset = max(46 - left*sx, min(offset, advance - 46 - right*sx))
+        pen = TTGlyphPen(None)
+        outlines.replay(TransformPen(pen, (sx, 0, 0, sy, offset, 0)))
+        glyph = pen.glyph()
+        # Shorten only the part above the cap line or below the baseline.
+        # This keeps accented bases and descenders on the same x-height.
+        high, low = ref["win"][0] - 2, -ref["win"][1] + 2
+        cap = glyf["H"].yMax
+        if top * sy > high or bottom * sy < low:
+            for index, (x, y) in enumerate(glyph.coordinates):
+                if y > cap and top * sy > high:
+                    y = cap + otRound((y-cap) * (high-cap) / (top*sy-cap))
+                elif y < 0 and bottom * sy < low:
+                    y = otRound(y * low / (bottom*sy))
+                glyph.coordinates[index] = x, y
+        glyph.recalcBounds(glyf)
+        glyf[name] = glyph
+        metrics[name] = advance, glyph.xMin
+        drawings[c, original] = name
+        factors[name] = sx
+        if not suffix:
+            for sub in font["cmap"].tables:
+                if sub.isUnicode():
+                    sub.cmap[cp] = name
+        return name
+
+    defaults = {c: add(c, mapping[ord(c)]) for c in GREEK + CYRILLIC + PUNCT}
+    variants = {}
+    for lang, tag in (("bg", "BGR "), ("mk", "MKD "), ("sr", "SRB ")):
+        substitutions = {}
+        for c in CYRILLIC:
+            [(alt, _)] = shape(c, lang)
+            if alt != mapping[ord(c)]:
+                name = add(c, alt, ".locl" + tag.strip())
+                substitutions[defaults[c]] = name
+        variants[lang] = substitutions
+        register(font["GSUB"].table, "cyrl", "locl", [buildSingleSubstSubtable(substitutions)], tag)
+
+    font.setGlyphOrder(glyf.glyphOrder)
+    font["post"].extraNames = []
+    for script, chars, languages in (("grek", GREEK, ("el",)), ("cyrl", CYRILLIC, ("ru", "bg", "mk", "sr"))):
+        pairs = {}
+        for lang in languages:
+            plain = {c: shape(c, lang)[0][1] for c in chars}
+            for a, b in product(chars, repeat=2):
+                left, right = (variants.get(lang, {}).get(defaults[c], defaults[c]) for c in (a, b))
+                if lang in variants and left == defaults[a] and right == defaults[b]:
+                    continue
+                pair = shape(a + b, lang)
+                if len(pair) != 2:
+                    continue
+                delta = otRound((pair[0][1] - plain[a]) * min(factors[left], factors[right]))
+                # Leave ink space even at the tightest pair.
+                gap = metrics[left][0] - glyf[left].xMax + glyf[right].xMin
+                delta = max(56 - gap, delta)
+                if delta:
+                    pairs[left, right] = buildValue({"XAdvance": delta}), None
+        register(font["GPOS"].table, script, "kern", buildPairPosGlyphs(pairs, font.getReverseGlyphMap()))
+    font["OS/2"].recalcUnicodeRanges(font)
+    font["OS/2"].ulCodePageRange1 |= (1 << 2) | (1 << 3)
