@@ -231,31 +231,64 @@ def render(system, references):
     return files
 
 
-def install_directory(source, destination):
+def install_directory(source, destination, *, source_fd, destination_fd):
     """Publish the complete study atomically, even when another writer wins."""
     libc = ctypes.CDLL(None, use_errno=True)
     if not hasattr(libc, "renameat2"):
         raise OSError(f"{destination}: Linux renameat2 required")
-    at_fdcwd, noreplace = -100, 1
-    if libc.renameat2(at_fdcwd, os.fsencode(source), at_fdcwd, os.fsencode(destination), noreplace):
+    noreplace = 1
+    if libc.renameat2(source_fd, os.fsencode(source), destination_fd, os.fsencode(destination), noreplace):
         code = ctypes.get_errno()
         raise OSError(code, os.strerror(code), destination)
+
+
+def write_result(directory, name, data):
+    if Path(name).name != name or name in ("", ".", ".."):
+        raise ValueError("invalid study filename")
+    fd = os.open(name, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o644, dir_fd=directory)
+    with os.fdopen(fd, "w+b") as stream:
+        count = stream.write(data)
+        stream.seek(0)
+        if count != len(data) or stream.read(len(data) + 1) != data:
+            raise OSError(f"{name}: incomplete write")
 
 
 def publish(destination, files):
     build = ROOT / "build"
     if destination.absolute().parent != build or destination.name == ".." or not real_directory(build):
         raise ValueError(f"{destination}: use a fresh directory directly under {build}")
-    if destination.exists() or destination.is_symlink():
-        raise FileExistsError(f"{destination}: choose a fresh directory")
-    with tempfile.TemporaryDirectory(dir=destination.parent) as stage:
-        ready = Path(stage) / "ramp"
-        ready.mkdir()
-        for name, data in files.items():
-            path = ready / name
-            if path.write_bytes(data) != len(data) or path.read_bytes() != data:
-                raise OSError(f"{path}: incomplete write")
-        install_directory(ready, destination)
+    expected = build.lstat()
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    parent = os.open(build, flags)
+    try:
+        def check():
+            if not os.path.samestat(expected, os.fstat(parent)) or not os.path.samestat(expected, build.lstat()):
+                raise ValueError("study directory changed")
+
+        check()
+        # Keep temporary creation and cleanup relative to the same open parent.
+        with tempfile.TemporaryDirectory(dir=f"/proc/self/fd/{parent}") as stage:
+            check()
+            temporary = os.open(Path(stage).name, flags, dir_fd=parent)
+            try:
+                os.mkdir("ramp", dir_fd=temporary)
+                ready = os.open("ramp", flags, dir_fd=temporary)
+                try:
+                    for name, data in files.items():
+                        write_result(ready, name, data)
+                    check()
+                    if not os.path.samestat(os.fstat(ready), os.stat("ramp", dir_fd=temporary, follow_symlinks=False)):
+                        raise ValueError("staging directory changed")
+                    install_directory("ramp", destination.name, source_fd=temporary, destination_fd=parent)
+                    check()
+                    if not os.path.samestat(os.fstat(ready), destination.lstat()):
+                        raise ValueError("published directory changed")
+                finally:
+                    os.close(ready)
+            finally:
+                os.close(temporary)
+    finally:
+        os.close(parent)
 
 
 GREEK = ("ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ", "αβγδεζηθικλμνξοπρςστυφχψω",

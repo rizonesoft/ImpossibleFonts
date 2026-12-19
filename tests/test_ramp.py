@@ -99,6 +99,37 @@ class Ramp(unittest.TestCase):
             with patch.object(ramp, "font_bytes", replace), self.assertRaisesRegex(ValueError, "manifest"):
                 ramp.selenium_faces(system)
 
+    def test_publish_directory_replacement(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(ramp, "ROOT", Path(folder)):
+            root = Path(folder)
+            build, saved, outside = (root / name for name in ("build", "saved", "outside"))
+            outside.mkdir()
+            build.mkdir()
+            create = tempfile.TemporaryDirectory
+            install = ramp.install_directory
+
+            def swap():
+                build.rename(saved)
+                build.symlink_to(outside, target_is_directory=True)
+
+            def stage(*args, **kwargs):
+                swap()
+                return create(*args, **kwargs)
+
+            def commit(*args, **kwargs):
+                swap()
+                return install(*args, **kwargs)
+
+            for owner, name, callback in ((tempfile, "TemporaryDirectory", stage),
+                                           (ramp, "install_directory", commit)):
+                with self.subTest(step=name), patch.object(owner, name, callback):
+                    with self.assertRaises((ValueError, OSError)):
+                        ramp.publish(build / "proposal", {"symbols.json": b"draft"})
+                    self.assertFalse(list(outside.iterdir()))
+                    build.unlink()
+                    saved.rename(build)
+            self.assertEqual((build / "proposal/symbols.json").read_bytes(), b"draft")
+
     def test_partial_delivery(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(ramp, "ROOT", Path(folder)):
             folder = Path(folder) / "build"
@@ -110,13 +141,13 @@ class Ramp(unittest.TestCase):
             ramp.publish(prior, files)
             with self.assertRaises(FileExistsError):
                 ramp.publish(prior, files)
-            write = Path.write_bytes
+            write = ramp.write_result
             for error in (OSError("disk full"), KeyboardInterrupt()):
-                def interrupt(path, data):
-                    if path.name == "second":
+                def interrupt(directory, name, data):
+                    if name == "second":
                         raise error
-                    return write(path, data)
-                with patch.object(Path, "write_bytes", interrupt), self.assertRaises(type(error)):
+                    return write(directory, name, data)
+                with patch.object(ramp, "write_result", interrupt), self.assertRaises(type(error)):
                     ramp.publish(target, files)
                 self.assertEqual(list(root.iterdir()), [prior])
                 self.assertEqual((prior / "second").read_bytes(), b"two")
@@ -127,7 +158,11 @@ class Ramp(unittest.TestCase):
                 occupied = root / "occupied"
                 occupied.mkdir()
                 with self.assertRaises(FileExistsError):
-                    ramp.install_directory(Path(other), occupied)
+                    fd = ramp.os.open(root, ramp.os.O_DIRECTORY)
+                    try:
+                        ramp.install_directory(Path(other).name, occupied.name, source_fd=fd, destination_fd=fd)
+                    finally:
+                        ramp.os.close(fd)
             ramp.publish(target, files)
             self.assertEqual((target / "second").read_bytes(), b"two")
 

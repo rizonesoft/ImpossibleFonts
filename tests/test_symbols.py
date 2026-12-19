@@ -234,7 +234,7 @@ class Symbols(unittest.TestCase):
             build.mkdir()
             output = build / "cards"
             for error in (OSError("disk full"), KeyboardInterrupt()):
-                with patch.object(Path, "write_bytes", side_effect=error), self.assertRaises(type(error)):
+                with patch.object(s.ramp, "write_result", side_effect=error), self.assertRaises(type(error)):
                     s.ramp.publish(output, {"Settings.png": b"partial"})
                 self.assertFalse(output.exists())
             s.ramp.publish(output, {"Settings.png": s.card(self.rows["Settings"], self.svg, self.face)})
