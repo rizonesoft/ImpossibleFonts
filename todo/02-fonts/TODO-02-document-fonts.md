@@ -150,6 +150,8 @@ Sulfur Symbol and Manganese Math were never opened in Word, which has its own wa
 
 **Corrected 2026-12-19:** Word exported 14 blank equations with embedded Manganese Math. A hidden GDI registration rendered ordinary text but selected Cambria Math for the equations. A temporary enumerable registration rendered all 14 correctly. Follow the Bismuth session pattern with the checked Manganese Math bytes only, no broadcast or registry changes. Reject collisions before registration. Other applications in this session can see that face briefly. Use an independent supervisor, locked private copy, recovery record and post-removal inventory comparison, including after killing a hung worker. Fail closed on incomplete recovery. Preserve evidence for manual recovery after host loss.
 
+**Corrected 2026-12-19:** Publish a durable record before registration and reconcile any interrupted session before the next probe. Exercise interrupted writes, supervisor termination and failed removal on Windows, checking unrelated state and successful retry. Include vertical braces with middles and integrals at two heights, plus short and long labels over ⇄ ⇆ ⇉ ⇇ ⇌ ⇋. Inspect alignment, joins and extension. Compare mixed text at wrap boundaries for both documents by line and page, documenting any unavoidable math-width differences.
+
 **Controls:** Derive separate negative fixtures in memory from validated originals, verify exactly the intended modification and never accept arbitrary input. Require successful export before diagnosing both swapped slots, a fallback face, clipped ink and an unstretched accent at their respective output checks. A package or startup refusal does not count.
 
 **Build order:**
@@ -166,7 +168,7 @@ Sulfur Symbol and Manganese Math were never opened in Word, which has its own wa
 - [ ] Record the evidence under `docs/reviews/02-fonts/` and update family and collection claims per docs/private-metrics.md. Done when: public sheets show only our faces and the scope distinguishes Word from Excel and OS substitution. Cheaper substitute: a claim without pictures.
 - [ ] Commit: `fonts: symbols and equations proved in Word`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tests/word_documents.py` must open both pairs in desktop Word, reject swapped slots, fallback and clipping and exit 0 on two clean runs. Run Linux fixture and failure tests, full unittest discovery and pack check. For font repairs also run isolated rebuilds, widths, quality check and site gates.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tests/word_documents.py` must open both pairs in desktop Word, reject exported swapped slots, fallback, clipping, insufficient accent extension, a broken join and changed wrapping from an altered advance and exit 0 on two clean runs. Run Linux fixture and failure tests, full unittest discovery and pack check. For font repairs also run isolated rebuilds, widths, quality check and site gates.
 
 ## 4. Names checked before the first stable release
 
