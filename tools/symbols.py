@@ -3,6 +3,7 @@ import argparse
 import csv
 import os
 import hashlib
+from importlib.util import find_spec
 import io
 import json
 from pathlib import Path
@@ -19,9 +20,11 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 # The standalone status command uses the same dependencies as CI.
-if __name__ == "__main__" and sys.argv[1:] == ["status"] and sys.prefix == sys.base_prefix:
+if (__name__ == "__main__" and sys.argv[1:] == ["status"] and sys.prefix == sys.base_prefix
+        and any(find_spec(name) is None for name in ("freetype", "fontTools", "PIL", "resvg_py", "uharfbuzz",
+                                                     "pathops", "unicodedata2"))):
     requirements = Path(__file__).resolve().with_name("requirements.txt")
-    os.execvp("uv", ["uv", "run", "--no-project", "--with-requirements", str(requirements),
+    os.execvp("uv", ["uv", "run", "--isolated", "--no-project", "--with-requirements", str(requirements),
                     "python", __file__, "status"])
 
 import freetype as ft

@@ -13,7 +13,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import symbols as s
+sys.path.insert(0, str(ROOT))
+from tools import symbols as s
 
 FIX = ROOT / "tests/fixtures/symbols"
 FIRST_PIN = "55dea45c526cdeac8a91323e231ab57f182d2fc2"
@@ -670,3 +671,17 @@ class Sync(unittest.TestCase):
         with patch.object(sdk, "git", return_value=b"100644 blob abcd\ticons/\xff.svg\0"):
             with self.assertRaisesRegex(sdk.Unavailable, "encoding"):
                 sdk.tree(ROOT, "main")
+
+    def test_standalone_with_installed_dependencies(self):
+        import runpy
+        from unittest.mock import Mock
+        # Hosted Python already has the pinned imports in its base environment.
+        with patch.object(sys, "prefix", sys.base_prefix), patch.object(sys, "argv", ["symbols.py", "status"]), \
+                patch("os.execvp", side_effect=AssertionError("recursive launch")), \
+                patch.object(s.sdk_history, "compare", side_effect=s.sdk_history.Unavailable("fixture")), \
+                redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as result:
+            runpy.run_path(str(ROOT / "tools/symbols.py"), run_name="__main__")
+        self.assertEqual(result.exception.code, 2)
+        with patch.dict(sys.modules, {"symbols": Mock()}):
+            module = runpy.run_path(str(ROOT / "tests/symbol_update.py"))
+            self.assertEqual(Path(module["s"].__file__), ROOT / "tools/symbols.py")

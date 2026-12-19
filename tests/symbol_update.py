@@ -5,13 +5,15 @@ import json
 from pathlib import Path
 import runpy
 import shutil
+import sys
 import subprocess
 import tempfile
 from unittest.mock import patch
 import zipfile
 
 from fontTools.ttLib import TTFont
-import symbols as s
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools import symbols as s
 
 
 def exercise(test, root, work, step):

@@ -114,7 +114,10 @@ def check_variable(path, slug, records, work):
 
 def copy_inputs(source, name, root):
     folder = rb.child(source, name)
-    for item in rb.tree(folder):
+    # Stage the isolated recipe runtime. Site dependencies have their own build.
+    inputs = ("rebuild.py", "measure.py", "sans.py", "widths.py", "requirements-build.txt")
+    files = (rb.child(folder, key) for key in inputs) if name == "tools" else rb.tree(folder)
+    for item in files:
         target = root / item.relative_to(source)
         target.parent.mkdir(parents=True, exist_ok=True)
         rb.stage(item, target, "fixture")
