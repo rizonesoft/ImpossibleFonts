@@ -136,3 +136,41 @@ class PageChecks(unittest.TestCase):
             approved_drawings(face, TTFont(io.BytesIO(data)))
             with self.assertRaisesRegex(ValueError, 'approved'):
                 approved_drawings(face, TTFont(io.BytesIO(word.mutant(data, 'swap'))))
+
+    def test_wrong_reference_ink(self):
+        from word_pages import reference_ink
+        from fontTools.ttLib import TTFont
+        import copy
+        data = word.inputs()['Sulfur Symbol']
+        source = TTFont(io.BytesIO(data))
+        rendered = copy.deepcopy(source)
+        glyphs = rendered['glyf']
+        cmap = rendered['cmap'].getcmap(3, 0).cmap
+        a, b = cmap[0xf041], cmap[0xf042]
+        glyphs[a], glyphs[b] = glyphs[b], glyphs[a]
+        with self.assertRaisesRegex(ValueError, 'original drawing'):
+            reference_ink('Symbol', 65, rendered, rendered.getGlyphID(a), source)
+
+
+@unittest.skipUnless(hasattr(word.signal, 'pthread_sigmask'), 'WSL controller only')
+class Shutdown(unittest.TestCase):
+    def test_termination_waits_for_controller(self):
+        from unittest.mock import patch
+        sig = word.signal.SIGTERM
+        events = []
+        previous = word.signal.signal(sig, lambda *_: events.append('terminated'))
+
+        def finish(*args, **kwargs):
+            word.signal.raise_signal(sig)
+            events.append('clean')
+            return b'', b''
+
+        try:
+            with patch.object(word.subprocess, 'Popen') as process:
+                process.return_value.communicate.side_effect = finish
+                process.return_value.returncode = 1
+                with self.assertRaises(RuntimeError):
+                    word.windows([], b'')
+        finally:
+            word.signal.signal(sig, previous)
+        self.assertEqual(events, ['clean', 'terminated'])

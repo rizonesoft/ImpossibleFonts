@@ -68,10 +68,34 @@ def face_output(page, name, source):
     return rendered, chars
 
 
+def installed_face(name):
+    import measure
+    slug = ('sulfur-symbol' if name == 'Symbol' else 'rhodium-web' if name == 'Webdings'
+            else 'tungsten-dings')
+    stem = FACES[name].replace(' ', '')+'-Regular'
+    record = measure.inventory()[slug][stem]
+    path = measure.INSTALLED_FONTS/record['file']
+    measure.regular_input(path, reference=(0, None, measure.expected_name(slug, stem)))
+    before = path.stat()
+    face = TTFont(io.BytesIO(path.read_bytes()))
+    after = path.stat()
+    require((before.st_ino, before.st_size, before.st_mtime_ns) ==
+            (after.st_ino, after.st_size, after.st_mtime_ns) and
+            face['name'].getDebugName(1) == name, name+' original identity')
+    return face
+
+
+def reference_ink(name, code, rendered, gid, installed):
+    cmap = installed['cmap'].getcmap(3, 0).cmap
+    expected = installed.getGlyphID(cmap[0xf000+code])
+    require(drawing(rendered, gid) == drawing(installed, expected), f'{name} {code:02X} original drawing')
+
+
 def grid_check(doc, sources):
     ours = bool(sources)
     require(len(doc) == 18, 'symbol pagination')
     glyphs = {}
+    references = {} if ours else {name: installed_face(name) for name in FACES}
     for face in FACES.values():
         if sources:
             approved_drawings(face, sources[face])
@@ -79,6 +103,9 @@ def grid_check(doc, sources):
         page = doc[i]
         source = sources.get(name)
         font, chars = face_output(page, name if ours else ORIGINAL[i//3], source)
+        if not ours:
+            record, = [f for f in page.get_fonts() if f[3].split('+')[-1] == ORIGINAL[i//3]]
+            font = TTFont(io.BytesIO(doc.extract_font(record[0])[3]))
         require(len(chars) == len(codes), f'{name} {mode} slot count')
         image = raster(page)
         bad = []
@@ -94,6 +121,8 @@ def grid_check(doc, sources):
                 expected = source.getGlyphID(source['cmap'].getcmap(3, 0).cmap[uni])
                 if drawing(font, gid) != drawing(source, expected):
                     bad.append(f'{code:02X}')
+            else:
+                reference_ink(name, code, font, gid, references[name])
         require(not bad, f'{name} {mode} wrong drawing ' + ','.join(bad))
 
 

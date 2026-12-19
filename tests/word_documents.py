@@ -264,20 +264,25 @@ def bridge():
 
 
 def windows(command, packet):
-    process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                               start_new_session=True)
+    # WSL termination must not abandon an active Windows registration.
+    previous = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM, signal.SIGINT})
     try:
-        out, err = process.communicate(packet, timeout=640)
+        process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                   start_new_session=True)
+        try:
+            out, err = process.communicate(packet, timeout=960)
+        finally:
+            if process.poll() is None:
+                os.killpg(process.pid, signal.SIGKILL)
+                process.wait()
     finally:
-        if process.poll() is None:
-            os.killpg(process.pid, signal.SIGKILL)
-            process.wait()
+        signal.pthread_sigmask(signal.SIG_SETMASK, previous)
     if process.returncode:
         error = err.decode(errors='replace')
         if 'ModuleNotFoundError' in error:
             raise RuntimeError('Windows requires python.exe -m pip install pywin32==312')
         raise RuntimeError('Windows Word probe failed: '+error[-1200:])
-    if err.decode().splitlines() != ['recovered '+name for name in ('contention', 'restart', 'partial', 'crash', 'removal', 'hang')]:
+    if err.decode().splitlines() != ['recovered '+name for name in ('contention', 'sharing', 'restart', 'partial', 'crash', 'removal', 'hang')]:
         raise RuntimeError('incomplete Windows recovery checks')
     return {name: base64.b64decode(data, validate=True) for name, data in json.loads(out).items()}
 
@@ -296,7 +301,7 @@ def main():
     fonts = inputs()
     documents = windows(command, payload(fonts))
     verify(documents, fonts)
-    print('Word passed both document pairs, seven rendered controls and six recovery checks')
+    print('Word passed both document pairs, seven rendered controls and seven recovery checks')
 
 
 if __name__ == '__main__':
