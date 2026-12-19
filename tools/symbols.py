@@ -155,6 +155,13 @@ def ordered(rows, names):
     return sorted(names, key=lambda n: (rows[n]["meaning"].casefold(), n))
 
 
+def review_sheets(files, rows, records, approved):
+    initial = approved + [n for n, r in records.items() if r["reopened"]]
+    sheets = {"initial": ordered(rows, initial), "approved": ordered(rows, approved),
+              "blind": sorted(rows, key=lambda n: digest(files[drawing(n)]))}
+    return {name + ".png": grid([files[drawing(n)] for n in names]) for name, names in sheets.items()}
+
+
 def accepted(pin, files, rows, artists, face, records, receipts=None, proof=None):
     if proof is None:
         def proof(name):
@@ -165,12 +172,8 @@ def accepted(pin, files, rows, artists, face, records, receipts=None, proof=None
         require(digest(generated) == records[name]["card_sha256"], f"changed review card {name}")
         if name not in approved:
             require(generated == proof(name + ".png"), f"wrong refusal card {name}")
-    initial = approved + [n for n, r in records.items() if r["reopened"]]
-    sheets = {"initial": ordered(rows, initial), "approved": ordered(rows, approved),
-              "blind": sorted(rows, key=lambda n: digest(files[drawing(n)]))}
-    for name, names in sheets.items():
-        image = grid([files[drawing(n)] for n in names])
-        require(proof(name + ".png") == image, f"changed {name} sheet")
+    for name, image in review_sheets(files, rows, records, approved).items():
+        require(proof(name) == image, f"changed {Path(name).stem} sheet")
     return approved
 
 
@@ -237,6 +240,41 @@ def dispositions(previous, records, pin):
                 and isinstance(r["reason"], str) and r["reason"].strip(), f"invalid removal {name}")
 
 
+def proposed_inputs(pin):
+    files, _, _ = sdk_history.compare(pin["sdk"])
+    require(pin["files"] == {k: digest(v) for k, v in files.items()}, "wrong pinned hashes")
+    archive, baseline = fetch(pin)
+    require(sources(pin, archive) == files, "archive differs from Git")
+    population(files)
+    rows, artists = inventory(files)
+    check_slots(rows, decode(files["icons/legacy-aliases.json"]), slots)
+    return files, rows, artists, baseline
+
+
+def render_draft(draft, action, output):
+    require(draft.parent == ROOT / "build" and draft.name != "..", "expected build subdirectory")
+    inputs = {}
+
+    def load(path):
+        inputs[path] = input_file(path)
+        return decode(inputs[path])
+
+    pin = load(draft / "symbols.json")
+    old = load(SOURCE / "symbols.json")
+    require(pin["baseline"] == old["baseline"], "unexpected comparison baseline")
+    files, rows, artists, baseline = proposed_inputs(pin)
+    if action == "draft-cards":
+        face = ft.Face(str(baseline))
+        images = {n + ".png": card(rows[n], files[drawing(n)], face) for n in rows}
+    else:
+        records = load(draft / "approvals.json")
+        receipts = load(draft / "receipts.json")
+        approved = decisions(pin, rows, artists, records, receipts)
+        images = review_sheets(files, rows, records, approved)
+    require(all(input_file(path) == data for path, data in inputs.items()), "draft changed during review")
+    ramp.publish(output, images)
+
+
 def install(draft):
     """Commit the reviewed records, evidence and exact offline recipe inputs together."""
     require(draft.parent == ROOT / "build" and draft.name != "..", "expected build subdirectory")
@@ -252,13 +290,7 @@ def install(draft):
     old = decode(before["families/iodine/source/symbols.json"])
     require(pin["baseline"] == old["baseline"], "unexpected comparison baseline")
     dispositions(decode(before["families/iodine/source/approvals.json"]), records, pin)
-    files, _, _ = sdk_history.compare(pin["sdk"])
-    require(pin["files"] == {k: digest(v) for k, v in files.items()}, "wrong pinned hashes")
-    archive, baseline = fetch(pin)
-    require(sources(pin, archive) == files, "archive differs from Git")
-    population(files)
-    rows, artists = inventory(files)
-    check_slots(rows, decode(files["icons/legacy-aliases.json"]), slots)
+    files, rows, artists, baseline = proposed_inputs(pin)
     evidence = {"receipts.json": proposed.pop("receipts.json")}
 
     def proof(name):
@@ -430,8 +462,8 @@ def status():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("card", "blind", "approvals", "group", "install", "status", "recover"))
-    parser.add_argument("name", nargs="?", help="one symbol or all for card, build subdirectory for install")
+    parser.add_argument("action", choices=("draft-pin", "draft-cards", "draft-sheets", "card", "blind", "approvals", "group", "install", "status", "recover"))
+    parser.add_argument("name", nargs="?", help="symbol, SDK commit or draft directory")
     parser.add_argument("--output", type=Path, help="fresh direct child of build")
     args = parser.parse_args(argv)
     try:
@@ -441,6 +473,21 @@ def main(argv=None):
         if args.action == "recover":
             require(not args.name and not args.output, "use symbols.py recover")
             recover()
+            return 0
+        if args.action == "draft-pin":
+            require(args.name and args.output, "supply the SDK commit and --output build/<fresh>")
+            files, _, _ = sdk_history.compare(args.name)
+            population(files)
+            pin = {"sdk": args.name, "files": {k: digest(v) for k, v in files.items()},
+                   "baseline": decode(input_file(SOURCE / "symbols.json"))["baseline"]}
+            pin["archive_sha256"] = archive_digest(pin)
+            archive, _ = fetch(pin)
+            require(sources(pin, archive) == files, "archive differs from Git")
+            ramp.publish(args.output, {"symbols.json": (json.dumps(pin, indent=2) + "\n").encode()})
+            return 0
+        if args.action in ("draft-cards", "draft-sheets"):
+            require(args.name and args.output, "supply build/<draft> and --output build/<fresh>")
+            render_draft(Path(args.name).absolute(), args.action, args.output)
             return 0
         if args.action == "install":
             require(args.name and not args.output, "use install build/<draft>")

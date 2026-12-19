@@ -45,9 +45,20 @@ Run `python3 tools/symbols.py status` to compare this pack with SDK main. On WSL
 
 ### Installing a reviewed pin
 
-Use an empty direct child of build such as `build/draft`. Keep the current baseline in `symbols.json`, set sdk to the full reviewed commit, archive_sha256 to the SHA-256 of its GitHub codeload ZIP and files to the SHA-256 map of the Git blobs returned by `sdk_history.compare(commit)[0]` in tools/symbols.py's environment. Use the same metadata and published styles as the current record. Compare the downloaded bytes to these objects before accepting an archive change.
+Use the `symbols` shell function above. Set `SDK_COMMIT` to the full SDK main commit reported by status. Use fresh output directories immediately under build for each run. The first command saves the proposed pin with the historical baseline, Git file hashes and verified codeload archive digest. The second renders the proposed Regular 20 px drawings, including new names that the installed pin lacks.
 
-Put the completed `approvals.json`, `receipts.json`, refusal cards named for each refused symbol and the initial, approved and blind PNG sheets in the draft beside the pin. Generate cards with `card` and sheets with `grid` from tools/symbols.py. Use the historical baseline face, the new regular drawings and the ordering in `accepted`. The initial sheet includes reopened decisions. Check each card and the group before recording verdicts. Keep the previous pin when a replacement is pending or refused. For an approved removal include a removals list on the new pin with one object per removed approval. Record name, previous (prior SVG SHA-256), sdk (new commit), judge (Codex), verdict (remove) and the reason. Review aliases and slot dispositions as part of the change.
+```sh
+symbols draft-pin "$SDK_COMMIT" --output build/draft
+symbols draft-cards build/draft --output build/review-cards
+```
+
+Review every card with the five questions used in approvals.json. Start from the installed approval records and receipts in docs/reviews/02-fonts/iodine/receipts.json, keeping the originals untouched. Save the complete new approvals.json and receipts.json under build/draft. Bind each entry to its artist, independent judge, proposed SDK entry and drawing digest and the SHA-256 of its generated card. Preserve reopened judgments. Record every refusal with its delivery receipt and copy that card into build/draft under its exact name. A pending or refused replacement keeps the previous installation. For an approved removal include a removals list on the proposed pin with one object per removed approval. Record name, previous (prior SVG SHA-256), sdk (new commit), judge (Codex), verdict (remove) and the reason. Review aliases and slot dispositions too.
+
+```sh
+symbols draft-sheets build/draft --output build/review-sheets
+```
+
+Inspect initial.png, approved.png and blind.png in build/review-sheets. The initial sheet includes reopened decisions, the approved sheet reflects current judgments and the blind sheet orders all drawings by digest. If a decision changes, update the records and render fresh sheets before copying those three PNGs into build/draft. These commands do not install or approve a symbol. Check SDK status again before installation and reconcile any intervening changes.
 
 Run `symbols install build/draft`. It checks main ancestry, the ZIP against Git, the complete evidence and the prior approvals. It vendors metadata, the SDK licence and regular drawings as part of the same locked installation. Run `symbols approvals` after installation. If interrupted and build/symbols-recovery.json exists, run `symbols recover` before retrying. If recovery detects an intervening edit, preserve the edit and the journal, reconcile against the two recorded versions and retry recovery. Retired originals remain under build. A clean recovery restores the previous inputs. Rebuild and verify the installed pack before committing.
 

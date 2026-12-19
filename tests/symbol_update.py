@@ -90,6 +90,35 @@ def exercise(test, root, work, step):
         status("current 0")
         original = (root / "system/Iodine-Regular.ttf").read_bytes()
         previous = s.installed()
+        system = root / "system/Iodine-Regular.ttf"
+        with patch.object(tempfile, "tempdir", str(root)):
+            offline = root / "offline"
+            repo.rename(offline)
+            try:
+                error = io.StringIO()
+                with contextlib.redirect_stderr(error):
+                    test.assertEqual(s.main(["status"]), 2)
+                test.assertIn("unavailable", error.getvalue())
+                test.assertFalse(list(root.glob("sdk-history-*")))
+            finally:
+                offline.rename(repo)
+            status("current 0")
+            test.assertFalse(list(root.glob("sdk-history-*")))
+        for damage in ("bitmap", "outline"):
+            with TTFont(io.BytesIO(original)) as font:
+                if damage == "bitmap":
+                    test.assertTrue(any(font["EBDT"].strikeData[0]["sdk.Add"].imageData))
+                    font["EBDT"].strikeData[0]["sdk.Add"].imageData = bytes(400)
+                else:
+                    font["glyf"]["sdk.Add"].coordinates[0] = (1, 1)
+                font.save(system)
+            error = io.StringIO()
+            with contextlib.redirect_stderr(error):
+                test.assertEqual(s.main(["status"]), 1)
+            test.assertIn(f"changed {damage} Add", error.getvalue())
+            system.write_bytes(original)
+        status("current 0")
+        test.assertEqual(s.installed(), previous)
         alias = "icons/legacy-aliases.json"
         for key, damage, reason in [(alias, json.dumps(dict(s.decode(files[alias]), **{"U+E70C": "Add"})).encode(),
                                      "alias collision"), ("icons/regular/Add.svg", b"<!DOCTYPE svg>", "declaration")]:
@@ -142,12 +171,26 @@ def exercise(test, root, work, step):
                                 verdict="remove", reason="Fixture removal")]
         (draft / "symbols.json").write_text(json.dumps(pin))
         approved = [n for n, r in records.items() if r["verdict"] == "approve"]
-        initial = approved + [n for n, r in records.items() if r["reopened"]]
-        for name, names in (("initial", s.ordered(rows, initial)), ("approved", s.ordered(rows, approved)),
-                            ("blind", sorted(rows, key=lambda n: s.digest(files[s.drawing(n)])))):
-            (draft / (name+".png")).write_bytes(s.grid([files[s.drawing(n)] for n in names]))
-        for name in records.keys() - set(approved):
-            shutil.copyfile(review / (name+".png"), draft / (name+".png"))
+        cards = root / "build/review-cards"
+        sheets = root / "build/review-sheets"
+        with patch.object(s.ramp, "ROOT", root):
+            fresh = root / "build/proposal"
+            test.assertEqual(s.main(["draft-pin", pin["sdk"], "--output", str(fresh)]), 0)
+            test.assertEqual(s.decode((fresh / "symbols.json").read_bytes()),
+                             {k: v for k, v in pin.items() if k != "removals"})
+            for command, output in (("draft-cards", cards), ("draft-sheets", sheets)):
+                test.assertEqual(s.main([command, str(draft), "--output", str(output)]), 0)
+        test.assertEqual(set(p.stem for p in cards.glob("*.png")), records.keys())
+        test.assertFalse((cards / "Add.png").exists())
+        for name, record in records.items():
+            path = cards / (name + ".png")
+            test.assertEqual(s.digest(path.read_bytes()), record["card_sha256"])
+            if name not in approved:
+                shutil.copyfile(path, draft / path.name)
+        test.assertEqual(set(p.name for p in sheets.iterdir()), {"initial.png", "approved.png", "blind.png"})
+        for sheet in sheets.iterdir():
+            shutil.copyfile(sheet, draft / sheet.name)
+        test.assertEqual(s.installed(), previous)
         sheet = draft / "approved.png"
         saved = sheet.read_bytes()
         sheet.write_bytes(b"bad")
