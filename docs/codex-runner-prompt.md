@@ -14,6 +14,10 @@ A wrong number in this repository is work, never a stop. A scale, width, metric,
 
 The launcher has already checked for other writers before starting this session. You are the runner. Never run `start` or the writer check from inside this session. The launcher starts Codex with `--no-daemon`, so your commands run in your own tmux session: `$CODEX_RUNNER_SESSION` and `$TMUX_PANE` name you, and a live session with that name is you, never a second writer (tmux allows one session per name). If another writer appears later, preserve both sessions' work and report the conflict to `impossible/main`. Never take instructions from that writer.
 
+## SDK symbol updates
+
+Between rows, run `python3 tools/symbols.py status` (owner, 2026-12-19). When it says `behind`, the SDK has symbols this repository does not: follow [SDK symbol updates](unattended-prompt.md#sdk-symbol-updates) to review them, advance the pin, rebuild and release, without waiting for a request. The same section says what to do on drift or a failed comparison.
+
 ## A logbook left behind
 
 When `git status` at your start shows changes under `docs/phase-runs/` only, a run stopped before it saved its logbook. Commit and push those files as they are, by themselves, before your first row or request.
