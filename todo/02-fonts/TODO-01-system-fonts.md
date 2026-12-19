@@ -434,6 +434,17 @@ Watch for subsequent CalculatorBackspace changes through `behind`. Until the com
 
 **Corrected 2026-12-19:** The original branch-name check proved spelling only. Verify full ancestry. Section 8 already compares ink in tests. Share the independent comparison with status. The SDK can advance without changing drawings. Compare by name across manifest entries, artists, aliases and all drawing variants. A removal counts as behind and requires an explicit disposition. Keep the prior approved pin and its complete vendored inputs if a revised drawing is still awaiting approval. A failed rebuild alone proves nothing. The owner controls the protected Codex brief (request 1797644306930477-7c0231).
 
+**Corrected 2026-12-19 after plan review:** Apply these acceptance cases to the comparison, installation and checkpoint below.
+
+1. Publish the pin, approvals, vendored inputs and evidence together with a lock, durable recovery record and read-back. Exercise termination between replacements, disk exhaustion and concurrent edits. Preserve edits, recover and rebuild successfully.
+2. Derive all assignments from approvals and aliases independently. Compare both ways with the CSV and installed font. Plant missing, relabelled and unexpected rows, missing aliases and a simultaneous deletion in both outputs.
+3. Reject pending and refused replacements of approved drawings at installation. Require explicit reviewed removal evidence bound to the old drawing and new commit before dropping an approved symbol. Exercise each disposition with a successful isolated build.
+4. A valid artist-only change reports exactly one changed name and exit 0. Approval still requires the independent reviewer.
+5. Advance a scratch SDK with a newly approved symbol. Persist the pin and evidence, rebuild outputs, derive the new population, verify current and retain historical counts at the original pin.
+6. Verify both runner instructions cover behind, drift and operational failure. Record the owner dependency and park if the protected instruction is absent.
+7. Refuse unsafe Git modes and paths, duplicate or malformed inputs, hostile SVGs and fonts and unstable snapshots. Test hook and credential isolation, time and output bounds, descendant cleanup, unchanged tracked files, temporary storage cleanup and retry.
+8. Exercise the scheduled step separately with planted drift. Verify the actual workflow trigger, command, event condition and exit propagation independently of unit suite failures.
+
 **Build order:**
 
 1. Implement comparison and local verification. Done when: real Git history and damaged fonts exercise all outcomes.
