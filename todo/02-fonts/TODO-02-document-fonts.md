@@ -133,16 +133,22 @@ The families were checked one by one, with different tools and versions.
 
 ## 3. Symbols and equations in Word
 
+> **Started:** 2026-12-19T20:47Z
+
+**Corrected 2026-12-19:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-19T20:40Z; its review chain is kept as `docs/reviews/02-fonts/D02-T02-s3-chain1.md`.
+
 Sulfur Symbol and Manganese Math were never opened in Word, which has its own way of reading both.
 
 **Phase:** 2
 **Needs:** windows-host, office
 **Surface:** no
-**Threat model:** Linux CI and WSL Python validate trusted repository recipes and pinned open font inputs. Only the licensed interactive Windows host runs Python with pywin32 and desktop Word. Use fresh private local scratch, generated macro-free packages only, no external relationships, user documents, registry edits or persistent installation. Trust the OS, Office installation and user profile, exclude malicious same-account code, refuse linked, special, escaping, stale or changed inputs before use. Serialize concurrent probes, isolate temporary fonts and bound the owned process tree. Preserve other sessions and clean up even on failure. Keep original renderings, private metrics and temporary exports off git.
+**Threat model:** Linux CI and WSL Python validate trusted repository recipes and pinned open font inputs. Only the licensed interactive Windows host runs Python with pywin32 and desktop Word. Use fresh private local scratch, generated macro-free packages only, no external relationships, user documents, registry edits or persistent installation. Trust the OS, Office installation and user profile, exclude malicious same-account code, refuse linked, special, escaping, stale or changed inputs before use. Serialize concurrent probes, embed only symbol fonts in disposable copies, allow one temporary session-visible Manganese Math registration and bound the owned process tree. Preserve other sessions and clean up even on failure. Keep original renderings, private metrics and temporary exports off git.
 
 **Corrected 2026-12-19:** Five symbol faces share one document and two math faces use the other. Opening only the original names would exercise the installed Microsoft fonts. Keep those fixtures and explicitly select the replacements in separate copies. Include the Windows measurement host for any repairs.
 
-**Corrected 2026-12-19:** Run from WSL through `wslpath` and `python.exe -I -B` (Windows Python 3.13 or later, provision with `python.exe -m pip install pywin32==312`). Require the display-session probe at execution. Test refusal without the interpreter, modules, signed-in desktop or Word. Embed verified open fonts in private DOCX copies only. Reject installed name collisions, wrong embedded bytes and wrong output even at the same family name. Exercise a different version under that name. Start Word inside an owned Windows kill-on-close job, bind only by that process ID and supervise COM independently. Force a worker hang on Windows and prove cleanup, preservation of unrelated sessions and a successful retry.
+**Corrected 2026-12-19:** Run from WSL through `wslpath` and `python.exe -I -B` (Windows Python 3.13 or later, provision with `python.exe -m pip install pywin32==312`). Require the display-session probe at execution. Test refusal without the interpreter, modules, signed-in desktop or Word. Embed verified open symbol fonts in private DOCX copies only. Reject installed name collisions, wrong embedded bytes and wrong output even at the same family name. Exercise a different version under that name. Start Word inside an owned Windows kill-on-close job, bind only by that process ID and supervise COM independently. Force a worker hang on Windows and prove cleanup, preservation of unrelated sessions and a successful retry.
+
+**Corrected 2026-12-19:** Word exported 14 blank equations with embedded Manganese Math. A hidden GDI registration rendered ordinary text but selected Cambria Math for the equations. A temporary enumerable registration rendered all 14 correctly. Follow the Bismuth session pattern with the checked Manganese Math bytes only, no broadcast or registry changes. Reject collisions before registration. Other applications in this session can see that face briefly. Use an independent supervisor, locked private copy, recovery record and post-removal inventory comparison, including after killing a hung worker. Fail closed on incomplete recovery. Preserve evidence for manual recovery after host loss.
 
 **Controls:** Derive separate negative fixtures in memory from validated originals, verify exactly the intended modification and never accept arbitrary input. Require successful export before diagnosing both swapped slots, a fallback face, clipped ink and an unstretched accent at their respective output checks. A package or startup refusal does not count.
 

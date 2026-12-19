@@ -45,3 +45,11 @@ LENS plan: findings
 HIGHEST: P1
 PLAN: gaps
 OVERALL: needs-attention
+
+- Planned: gap 1 in db8e184
+- Planned: gap 2 in db8e184
+- Planned: gap 3 in db8e184
+- Planned: gap 4 in db8e184
+- Planned: gap 5 in db8e184
+- Planned: gap 6 in db8e184
+- Planned: gap 7 in db8e184
