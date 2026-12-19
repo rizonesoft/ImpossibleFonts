@@ -425,9 +425,10 @@ Compute the optical scale from the full Fluent selection before substitutions. C
 The OS copy of the pack is compared with its pin every day. The symbols need the same in the other direction: the SDK will add more than a thousand, and correct old ones.
 
 **Phase:** 2
-**Needs:** sdk-runner-instruction
+**Needs:** none
 
-**Parked 2026-12-19:** The owner of the protected Codex brief must add the between-row SDK status instruction and reference the response procedure in docs/unattended-prompt.md. Requested from impossible/main in 1797644306930477-7c0231. Verify the instruction covers all outcomes before completing review.
+**Resumed 2026-12-19:** Owner commit e41aebb added the between-row SDK status instruction and the link to the update procedure. The live check reported current with zero changes at c7f9531ac78154756152f010ffab958eb6515f92.
+
 **Surface:** no
 
 **Requested-by:** impossible/main 1797448269334050-3d5bd4
@@ -459,7 +460,7 @@ Watch for subsequent CalculatorBackspace changes through `behind`. Until the com
 - [x] Verify `families/iodine/source/symbols.json` against SDK main history (section 3). Done when: branch names, unreachable full hashes, changed pinned files or false provenance produce drift and exit 1. Cheaper substitute: checking hash syntax.
 - [x] Classify `tools/symbols.py status` outcomes (owner 1797448269334050-3d5bd4). Done when: current and behind return 0, unrelated commits stay current and malformed remote inputs, unavailable history or timeout give an actionable nonzero error with cleanup and successful retry. Cheaper substitute: always returning behind.
 - [x] Run the command in `.github/workflows/pack.yml` beside OS status including daily runs (design § Who draws the icons?). Done when: the same CLI against a planted drift returns 1 and the workflow propagates failure. Cheaper substitute: relying on a separate test to fail.
-- [ ] Document the response to behind in `docs/unattended-prompt.md` and verify the owner instruction in `docs/codex-runner-prompt.md` (sections 3 and 8). Done when: runners can advance the SDK pin, vendor inputs, judge changes, record refusals, verify the build, release and route requests without further instructions. Cheaper substitute: a shipment message alone.
+- [x] Document the response to behind in `docs/unattended-prompt.md` and verify the owner instruction in `docs/codex-runner-prompt.md` (sections 3 and 8). Done when: runners can advance the SDK pin, vendor inputs, judge changes, record refusals, verify the build, release and route requests without further instructions. Cheaper substitute: a shipment message alone.
 - [x] Preserve the approved drawing through `tools/symbols.py` and the Iodine recipe (section 8). Done when: changing a drawing without approval leaves the prior pin and drawing intact and a successful rebuild still renders the previous SDK glyph. Cheaper substitute: a failed build or a Fluent replacement.
 - [ ] Commit: `iodine: in step with the SDK`
 
