@@ -175,66 +175,56 @@ def register(folder, names, test):
         check(test != 'removal', 'failed removal control unexpectedly succeeded')
 
 
-def recover(folder):
-    marker = folder/'registration.json'
+def owned_folder(path):
+    # Both mkdtemp and UUID names are complete at mkdir. A later write,
+    # including the obsolete owner file, can be interrupted at any byte.
+    suffix = r'(?:[a-z0-9_]{8}|v2-[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15})'
+    return re.fullmatch(re.escape(PREFIX)+suffix, path.name)
+
+
+def cleanup(folder):
+    check(owned_folder(folder) and folder.parent == local()/'Temp' and folder.is_dir()
+          and folder.resolve() == folder and not folder.is_junction(), 'scratch path')
+    font, marker = folder/'math.ttf', folder/'registration.json'
+    names = set(PINS) - {'math'}
     if marker.exists():
-        font = folder/'math.ttf'
-        check(folder.resolve() == folder and marker.resolve() == marker and marker.stat().st_nlink == 1,
-              'recovery path')
+        check(marker.resolve() == marker and marker.is_file() and marker.stat().st_nlink == 1, 'recovery path')
         verify(font, 'math')
         record = json.loads(marker.read_bytes())
         check(record['file'] == str(font) and record['sha256'] == PINS['math'], 'registration record')
         if fonts(FACE):
             check(g.RemoveFontResourceExW(str(font), 0, None), 'unconfirmed removal')
         check(not fonts(FACE) and inventory() == record['before'], 'Windows state changed')
-        erase(folder, record['names'])
-        marker.unlink()
+        check(set(record['names']) <= names, 'registration inputs')
+        names = set(record['names'])
 
-
-def erase(folder, names):
-    check(folder.resolve() == folder and all(n in PINS and n != 'math' for n in names), 'scratch ownership')
-    owned = {'registration.tmp', 'ready', *(n+'.docx' for n in names), *(n+'.pdf' for n in names)}
-    for path in folder.iterdir():
-        if path.name in ('math.ttf', 'registration.json', 'owner.json'):
-            continue
-        check(path.name in owned and path.resolve() == path and path.is_file()
+    # Only an atomically published registration authorizes GDI removal.
+    # Validate the entire scratch inventory before deleting any part of it.
+    allowed = {'math.ttf', 'registration.tmp', 'registration.json', 'ready',
+               *(key+'.docx' for key in names), *(key+'.pdf' for key in names)}
+    if not folder.name.startswith(PREFIX+'v2-'):
+        allowed.add('owner.json')
+    files = list(folder.iterdir())
+    for path in files:
+        check(path.name in allowed and path.resolve() == path and path.is_file()
               and path.stat().st_nlink == 1, 'unexpected scratch file')
-        path.unlink()
-
-
-def cleanup(folder, names):
-    check(folder.is_dir() and folder.resolve() == folder and not folder.is_junction(), 'scratch path')
-    recover(folder)
-    erase(folder, names)
-    font = folder/'math.ttf'
-    if font.exists():
-        check(font.resolve() == font and font.is_file() and font.stat().st_nlink == 1, 'temporary font path')
-        font.unlink()
-    if not owned_folder(folder) and (folder/'owner.json').exists():
-        (folder/'owner.json').unlink()
+    for path in files:
+        if path != marker and path != font:
+            path.unlink()
+    marker.unlink(missing_ok=True)
+    font.unlink(missing_ok=True)
     folder.rmdir()
 
 
-def owned_folder(path):
-    # Directory creation publishes the complete session-scoped recovery key.
-    return re.fullmatch(re.escape(PREFIX)+r'v2-[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}', path.name)
-
-
-def earlier(folder):
-    # The first release used mkdtemp and a registration record. The second
-    # also wrote a separate owner record before staging the input files.
-    marker, owner = folder/'registration.json', folder/'owner.json'
-    if not marker.exists() and not owner.exists():
-        return
-    check(re.fullmatch(re.escape(PREFIX)+r'[a-z0-9_]{8}', folder.name)
-          and folder.resolve() == folder and not folder.is_junction(), 'earlier probe directory')
-    names = []
-    if owner.exists():
-        check(owner.resolve() == owner and owner.is_file() and owner.stat().st_nlink == 1, 'earlier owner')
-        record = json.loads(owner.read_bytes())
-        check(record['folder'] == str(folder) and record['math'] == PINS['math'], 'earlier ownership')
-        names = record['names']
-    cleanup(folder, names)
+def legacy_interruption():
+    # Reproduce all earlier pre-publication states in private session folders.
+    root = local()/'Temp'
+    for entry, partial in [(None, None), ('owner.json', b''), ('owner.json', b'{"fold'),
+                           ('math.ttf', b'\x00'), ('symbols.docx', b'PK'), ('registration.tmp', b'{')]:
+        folder = Path(tempfile.mkdtemp(dir=root, prefix=PREFIX))
+        if entry:
+            (folder/entry).write_bytes(partial)
+    os._exit(80)
 
 
 def upgrade(data, with_owner):
@@ -269,9 +259,7 @@ def session(packet, test):
     check(root.resolve() == root and root.is_dir(), 'local scratch')
     for prior in root.glob(PREFIX+'*'):
         if owned_folder(prior):
-            cleanup(prior, [key for key in PINS if key != 'math'])
-        else:
-            earlier(prior)
+            cleanup(prior)
     if test == 'restart':
         check(not any(owned_folder(p) for p in root.glob(PREFIX+'*')), 'stale probe directory')
         return {}
@@ -320,7 +308,7 @@ def session(packet, test):
                 return {}
             return {key: base64.b64encode((folder/(key+'.pdf')).read_bytes()).decode() for key in names}
     finally:
-        cleanup(folder, names)
+        cleanup(folder)
         check(inventory() == before, 'Windows inventory')
 
 
@@ -346,6 +334,8 @@ def main():
             lock.Close()
     if sys.argv[1:] == ['controller']:
         packet, test = json.load(sys.stdin)
+        if test == 'legacy':
+            legacy_interruption()
         if not packet:
             session({}, 'restart')
             return
@@ -376,6 +366,12 @@ def main():
         previous = set((local()/'Temp').glob(PREFIX+'*'))
         check(child(local(), 'contend', [], None, 15) == 75, 'mutex contention')
         print('recovered contention', file=sys.stderr)
+        check(child(local(), 'controller', {}, 'legacy', 30) == 80, 'legacy interruption')
+        abandoned = set((local()/'Temp').glob(PREFIX+'*')) - previous
+        check(len(abandoned) == 6, 'legacy control folders')
+        check(child(local(), 'controller', {}, None, 30) == 0, 'legacy controller restart')
+        check(previous == set((local()/'Temp').glob(PREFIX+'*')) and inventory() == before, 'legacy cleanup')
+        print('recovered legacy', file=sys.stderr)
         for with_owner in (False, True):
             upgrade(packet['math'], with_owner)
         print('recovered upgrade', file=sys.stderr)
