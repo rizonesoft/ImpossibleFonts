@@ -12,6 +12,7 @@ import sys
 import re
 import uuid
 import time
+import tempfile
 import winreg
 
 import pythoncom
@@ -194,7 +195,7 @@ def erase(folder, names):
     check(folder.resolve() == folder and all(n in PINS and n != 'math' for n in names), 'scratch ownership')
     owned = {'registration.tmp', 'ready', *(n+'.docx' for n in names), *(n+'.pdf' for n in names)}
     for path in folder.iterdir():
-        if path.name in ('math.ttf', 'registration.json'):
+        if path.name in ('math.ttf', 'registration.json', 'owner.json'):
             continue
         check(path.name in owned and path.resolve() == path and path.is_file()
               and path.stat().st_nlink == 1, 'unexpected scratch file')
@@ -209,6 +210,8 @@ def cleanup(folder, names):
     if font.exists():
         check(font.resolve() == font and font.is_file() and font.stat().st_nlink == 1, 'temporary font path')
         font.unlink()
+    if not owned_folder(folder) and (folder/'owner.json').exists():
+        (folder/'owner.json').unlink()
     folder.rmdir()
 
 
@@ -217,14 +220,58 @@ def owned_folder(path):
     return re.fullmatch(re.escape(PREFIX)+r'v2-[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}', path.name)
 
 
+def earlier(folder):
+    # The first release used mkdtemp and a registration record. The second
+    # also wrote a separate owner record before staging the input files.
+    marker, owner = folder/'registration.json', folder/'owner.json'
+    if not marker.exists() and not owner.exists():
+        return
+    check(re.fullmatch(re.escape(PREFIX)+r'[a-z0-9_]{8}', folder.name)
+          and folder.resolve() == folder and not folder.is_junction(), 'earlier probe directory')
+    names = []
+    if owner.exists():
+        check(owner.resolve() == owner and owner.is_file() and owner.stat().st_nlink == 1, 'earlier owner')
+        record = json.loads(owner.read_bytes())
+        check(record['folder'] == str(folder) and record['math'] == PINS['math'], 'earlier ownership')
+        names = record['names']
+    cleanup(folder, names)
+
+
+def upgrade(data, with_owner):
+    folder = Path(tempfile.mkdtemp(dir=local()/'Temp', prefix=PREFIX))
+    font = folder/'math.ttf'
+    marker = folder/'registration.json'
+    before = inventory()
+    try:
+        if with_owner:
+            (folder/'owner.json').write_text(json.dumps(dict(folder=str(folder), math=PINS['math'], names=[])))
+        font.write_bytes(base64.b64decode(data, validate=True))
+        verify(font, 'math')
+        with marker.open('xb') as stream:
+            stream.write(json.dumps(dict(file=str(font), sha256=PINS['math'], before=before, names=[])).encode())
+            stream.flush()
+            os.fsync(stream.fileno())
+        check(not fonts(FACE) and g.AddFontResourceExW(str(font), 0, None) == 1, 'upgrade registration')
+        check(fonts(FACE), 'upgrade enumeration')
+        check(child(local(), 'controller', {}, None, 30) == 0, 'upgrade retry')
+        check(not folder.exists() and not fonts(FACE) and inventory() == before, 'upgrade cleanup')
+    finally:
+        if folder.exists():
+            if marker.exists() and fonts(FACE):
+                check(g.RemoveFontResourceExW(str(font), 0, None), 'upgrade fallback removal')
+            for name in ('registration.json', 'math.ttf', 'owner.json'):
+                (folder/name).unlink(missing_ok=True)
+            folder.rmdir()
+
+
 def session(packet, test):
     root = local()/'Temp'
     check(root.resolve() == root and root.is_dir(), 'local scratch')
     for prior in root.glob(PREFIX+'*'):
         if owned_folder(prior):
             cleanup(prior, [key for key in PINS if key != 'math'])
-        elif (prior/'registration.json').exists():
-            raise RuntimeError('inspect earlier probe registration before continuing')
+        else:
+            earlier(prior)
     if test == 'restart':
         check(not any(owned_folder(p) for p in root.glob(PREFIX+'*')), 'stale probe directory')
         return {}
@@ -329,6 +376,9 @@ def main():
         previous = set((local()/'Temp').glob(PREFIX+'*'))
         check(child(local(), 'contend', [], None, 15) == 75, 'mutex contention')
         print('recovered contention', file=sys.stderr)
+        for with_owner in (False, True):
+            upgrade(packet['math'], with_owner)
+        print('recovered upgrade', file=sys.stderr)
         probe = {key: packet[key] for key in ('math', 'equations-reference')}
         check(child(local(), 'controller', probe, 'interrupt', 150) == 74, 'controller interruption')
         artifact, = (local()/'Temp').glob(PREFIX+'*/equations-reference.pdf')
