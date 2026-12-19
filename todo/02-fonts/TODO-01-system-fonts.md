@@ -430,21 +430,25 @@ The OS copy of the pack is compared with its pin every day. The symbols need the
 
 Watch for subsequent CalculatorBackspace changes through `behind`. Until the comparison exists, a shipment message from the SDK also triggers the section 8 approval and import checks. Route program requests for symbols to `impossible/apps` with the original message ID. Check the SDK manifest, roadmap and Heliograph log before requesting missing work. Include the meaning, program, control, sizes, styles, known Segoe code points and a picture. Record the request ID on the owning roadmap. Programs consume their pinned SDK through Impossible UI. A preview stand-in is removed when the SDK pin advances and the rendered result is checked.
 
+**Threat model:** Python 3 on WSL and Linux CI. Treat remote Git objects, paths, metadata, SVGs, fonts, local records and concurrent changes as untrusted. Check file types, links, containment, size, duplicate keys, encodings, identities and stable snapshots before trusting content. Use a fixed public SDK origin and one main snapshot, no credentials, checkout, hooks or fetched code. Bound subprocess trees, time and bytes. Use private temporary storage with cleanup on refusal. Status never writes tracked files. Protect pin changes against unsafe objects, concurrent edits, partial writes and interrupted publication.
+
+**Corrected 2026-12-19:** The original branch-name check proved spelling only. Verify full ancestry. Section 8 already compares ink in tests. Share the independent comparison with status. The SDK can advance without changing drawings. Compare by name across manifest entries, artists, aliases and all drawing variants. A removal counts as behind and requires an explicit disposition. Keep the prior approved pin and its complete vendored inputs if a revised drawing is still awaiting approval. A failed rebuild alone proves nothing. The owner controls the protected Codex brief (request 1797644306930477-7c0231).
+
 **Build order:**
 
-1. Write the comparison. Done when: each state has a test.
-2. Run it daily. Done when: the workflow shows it.
+1. Implement comparison and local verification. Done when: real Git history and damaged fonts exercise all outcomes.
+2. Connect the scheduled job and document the complete update path. Done when: a checkout can repeat the comparison and rebuild the last approved pin.
 
-- [ ] Compare the pin with the main branch of Impossible SDK in `tools/symbols.py status`, symbol by symbol. Done when: it lists the new, the changed and the removed ones by name. Cheaper substitute: comparing commits.
-- [ ] Report `drift` when a glyph of Iodine that `sources.csv` gives to the SDK is not the drawing at the pin, or has no approval. Done when: a glyph edited in the font file is found, and the exit code is 1. Cheaper substitute: trusting the build.
-- [ ] Report `drift` when a pin is no full commit id on the SDK's main. Done when: a branch name is refused. Cheaper substitute: accepting any name.
-- [ ] Report `behind`, with exit code 0, when the SDK has newer drawings. Done when: the names and the number are printed. Cheaper substitute: failing the run.
-- [ ] Run it daily in `.github/workflows/pack.yml`, beside the comparison with the OS. Done when: a planted drift turns the run red. Cheaper substitute: running it by hand.
-- [ ] Add to `docs/unattended-prompt.md` and `docs/codex-runner-prompt.md` what a runner does with `behind`: move the pin, judge the new and changed symbols as section 3 says, build, release. Done when: a run that finds `behind` needs no further words. Cheaper substitute: leaving it to the message.
-- [ ] Keep the old drawing for a changed symbol until the new one is approved. Done when: a test changes one drawing and the font stays as it was. Cheaper substitute: an empty box.
+- [ ] Compare the pinned SDK with a single snapshot of main in `tools/symbols.py status` (design § Who draws the icons?). Done when: changes to names, entries, aliases, styles, artist or drawing bytes appear once per affected name, grouped and counted as new, changed or removed. Cheaper substitute: comparing commits.
+- [ ] Verify the SDK rows in `families/iodine/docs/sources.csv` against approved pinned drawings and installed Iodine (section 8). Done when: changed outline or bitmap, missing approval, altered mapping or source attribution produces drift and exit 1 even with newer SDK drawings. Cheaper substitute: trusting the build.
+- [ ] Verify `families/iodine/source/symbols.json` against SDK main history (section 3). Done when: branch names, unreachable full hashes, changed pinned files or false provenance produce drift and exit 1. Cheaper substitute: checking hash syntax.
+- [ ] Classify `tools/symbols.py status` outcomes (owner 1797448269334050-3d5bd4). Done when: current and behind return 0, unrelated commits stay current and malformed remote inputs, unavailable history or timeout give an actionable nonzero error with cleanup and successful retry. Cheaper substitute: always returning behind.
+- [ ] Run the command in `.github/workflows/pack.yml` beside OS status including daily runs (design § Who draws the icons?). Done when: the same CLI against a planted drift returns 1 and the workflow propagates failure. Cheaper substitute: relying on a separate test to fail.
+- [ ] Document the response to behind in `docs/unattended-prompt.md` and verify the owner instruction in `docs/codex-runner-prompt.md` (sections 3 and 8). Done when: runners can advance the SDK pin, vendor inputs, judge changes, record refusals, verify the build, release and route requests without further instructions. Cheaper substitute: a shipment message alone.
+- [ ] Preserve the approved drawing through `tools/symbols.py` and the Iodine recipe (section 8). Done when: changing a drawing without approval leaves the prior pin and drawing intact and a successful rebuild still renders the previous SDK glyph. Cheaper substitute: a failed build or a Fluent replacement.
 - [ ] Commit: `iodine: in step with the SDK`
 
-**Test checkpoint:** `python3 tools/symbols.py status` exits 0, and `tests/test_symbols.py` fails when one state is judged wrongly.
+**Test checkpoint:** `python3 tools/symbols.py status` exits 0 against SDK main. Exercise current, behind, drift and operational failure in `tests/test_symbols.py` using real history plus a damaged installed glyph. Verify recovery and the previous approved drawing after a successful isolated build.
 
 ## Verification
 
