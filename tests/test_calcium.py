@@ -1,6 +1,7 @@
 """Calcium script coverage against v2.017 and the public alphabet inventory."""
 from pathlib import Path
 import hashlib
+import json
 import io
 import unicodedata
 import unittest
@@ -52,6 +53,50 @@ class Calcium(unittest.TestCase):
         self.assertEqual(f["OS/2"].ulCodePageRange1 & 12, 12)
         self.assertTrue({7, 9} <= f["OS/2"].getUnicodeRanges())
 
+    def accents(self, font, style):
+        # The reviewed 40 px sheets fix the contour positions independently
+        # of the recipe. Include the base contours to detect relative shifts.
+        expected = json.loads((OLD / "accent-bounds.json").read_text())[style]
+        letters = {c for c in GREEK + CYRILLIC if len(unicodedata.normalize("NFD", c)) > 1}
+        self.assertEqual(set(expected), letters)
+        for c in letters:
+            glyph = font["glyf"][font.getBestCmap()[ord(c)]]
+            boxes = []
+            first = 0
+            for end in glyph.endPtsOfContours:
+                xs, ys = zip(*glyph.coordinates[first:end + 1])
+                boxes.append([min(xs), min(ys), max(xs), max(ys)])
+                first = end + 1
+            self.assertEqual(sorted(boxes), expected[c], (style, c))
+
+    def metadata(self, font, prior):
+        current, old = font["OS/2"], prior["OS/2"]
+        self.assertEqual(current.getUnicodeRanges(), old.getUnicodeRanges() | {7, 9})
+        self.assertEqual(current.getCodePageRanges(), old.getCodePageRanges() | {2, 3})
+
+    def test_shifted_accent_and_incorrect_flags(self):
+        name = "Calcium-Regular.ttf"
+        with TTFont(HOME / "fonts/ttf" / name) as font, TTFont(OLD / name) as prior:
+            glyph = font["glyf"][font.getBestCmap()[ord("ά")]]
+            first = 0
+            for end in glyph.endPtsOfContours:
+                segment = glyph.coordinates[first:end + 1]
+                if min(y for x, y in segment) > 0:
+                    for i in range(first, end + 1):
+                        x, y = glyph.coordinates[i]
+                        glyph.coordinates[i] = x + 32, y
+                first = end + 1
+            with self.assertRaises(AssertionError):
+                self.accents(font, "Regular")
+            flags = font["OS/2"]
+            flags.setUnicodeRanges(flags.getUnicodeRanges() | {10})
+            with self.assertRaises(AssertionError):
+                self.metadata(font, prior)
+            flags.setUnicodeRanges(prior["OS/2"].getUnicodeRanges() | {7, 9})
+            flags.setCodePageRanges(flags.getCodePageRanges() - {0})
+            with self.assertRaises(AssertionError):
+                self.metadata(font, prior)
+
     def test_previous(self):
         rows = (OLD / "SHA256SUMS").read_text().splitlines()
         self.assertEqual(len(rows), 4)
@@ -72,6 +117,8 @@ class Calcium(unittest.TestCase):
                 for path in (installed, HOME / "fonts/woff2" / (name + ".woff2")):
                     with self.subTest(path=path.name), TTFont(path) as font:
                         self.coverage(font)
+                        self.accents(font, style)
+                        self.metadata(font, prior)
                         self.assertEqual(len(font.getBestCmap()), 794)
                         self.assertTrue(prior.getBestCmap().items() <= font.getBestCmap().items())
                         for glyph in prior.getBestCmap().values():
@@ -123,7 +170,6 @@ class Calcium(unittest.TestCase):
             pair = "ΑΥ" if lang == "el" else "ТА"
             self.assertNotEqual(shape(font, pair, lang), shape(font, pair, lang, kern=False), lang)
 
-        import json
         expected = json.loads((OLD / "localized.json").read_text())
         key = tt["name"].getDebugName(6)
         digest = hashlib.sha256(json.dumps(localized, sort_keys=True).encode()).hexdigest()
@@ -231,7 +277,6 @@ class Calcium(unittest.TestCase):
         sys.path.insert(0, str(ROOT / "tools"))
         import calcium
         import molybdenum as transaction
-        import json
 
         paths = sorted(calcium.OUTPUTS)
         self.assertEqual(len(paths), 42)
@@ -245,10 +290,9 @@ class Calcium(unittest.TestCase):
             stage = root / "checked"
             proof = root / calcium.PROOF
             proof.parent.mkdir(parents=True)
-            proof.write_text(json.dumps({key: transaction.digest(data) for key, data in after.items()}))
+            proof.write_bytes((ROOT / calcium.PROOF).read_bytes())
             for name in paths:
-                if "calcium" in name.lower():
-                    self.assertEqual(transaction.digest(after[name]), reviewed[name])
+                self.assertEqual(transaction.digest(after[name]), reviewed[name], name)
                 for directory, blob in ((root, before), (prior, before), (stage, after)):
                     target = directory / name
                     target.parent.mkdir(parents=True, exist_ok=True)
@@ -264,6 +308,11 @@ class Calcium(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "unreviewed"):
                 publish()
             (stage / sample).write_bytes(after[sample])
+            for shared in ("pack/families.json", "system/manifest.json", "docs/widths.md"):
+                (stage / shared).write_bytes(before[shared])
+                with self.assertRaisesRegex(ValueError, "unreviewed"):
+                    publish()
+                (stage / shared).write_bytes(after[shared])
             replace = transaction.replace
             for name in ("families/calcium/fonts/ttf/Calcium-Regular.ttf", "families/calcium/specimen/index.html",
                          sample, "pack/families.json", "docs/widths.md", "docs/quality/ledger.json",

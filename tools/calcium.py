@@ -55,7 +55,7 @@ def run(root, before=None, stage=None):
         for key in sorted(OUTPUTS):
             prior = read(before, key)
             data = read(stage, key)
-            if transaction.digest(data) != proof[key] and (prior != data or "calcium" in key.lower()):
+            if transaction.digest(data) != proof[key]:
                 raise ValueError(f"unreviewed output {key}")
             if read(root, key) != prior:
                 raise ValueError(f"changed during build {key}")
