@@ -119,7 +119,7 @@ def recover(root, journal_name=JOURNAL, outputs=OUTPUTS):
         if not isinstance(record, list) or len(record) not in (3, 4, 5):
             raise ValueError("invalid recovery entry")
         encoded, before, after = record[:3]
-        if len(record) >= 4 and digest(base64.b64decode(record[3], validate=True)) != after:
+        if len(record) >= 4 and (None if record[3] is None else digest(base64.b64decode(record[3], validate=True))) != after:
             raise ValueError(f"damaged candidate copy for {name}")
         original[name] = None if encoded is None else base64.b64decode(encoded, validate=True)
         if fingerprint(original[name]) != before:
@@ -158,7 +158,7 @@ def publish(root, original, candidate, journal_name=JOURNAL, outputs=OUTPUTS):
         return
     saved = Path(tempfile.mkdtemp(dir=root / "build", prefix="retired-"))
     records = {name: [None if data is None else base64.b64encode(data).decode(), fingerprint(data),
-                      digest(candidate[name]), base64.b64encode(candidate[name]).decode(),
+                      fingerprint(candidate[name]), None if candidate[name] is None else base64.b64encode(candidate[name]).decode(),
                       str((saved / str(i)).relative_to(root))]
                for i, (name, data) in enumerate(original.items())}
     payload = json.dumps(records).encode()
@@ -171,7 +171,8 @@ def publish(root, original, candidate, journal_name=JOURNAL, outputs=OUTPUTS):
                 raise ValueError(f"changed during build: {name}")
             if original[name] is not None:
                 retire(root, name, records[name][1], root / records[name][4])
-            replace(root / name, data)
+            if data is not None:
+                replace(root / name, data)
         complete(root, candidate, journal_name)
     except BaseException:
         if journal.exists():

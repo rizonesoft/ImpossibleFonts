@@ -47,7 +47,7 @@ def drawing(name):
     return f"icons/regular/{name}.20.svg"
 
 
-def inventory(files, *, offline=False):
+def inventory(files, *, offline=False, upstream=False):
     manifest = decode(files["icons/manifest.json"])
     artists = decode(files["icons/review/artists.json"])
     aliases = decode(files["icons/legacy-aliases.json"])
@@ -69,7 +69,8 @@ def inventory(files, *, offline=False):
             isinstance(row["meaning"], str)
             and row["meaning"].strip()
             and type(row["mirror"]) is bool
-            and artists[name] == "Claude Opus",
+            and isinstance(artists[name], str) and artists[name].strip()
+            and (upstream or artists[name] == "Claude Opus"),
             f"unreviewed metadata {name}",
         )
         styles = row["styles"]
@@ -91,11 +92,11 @@ def inventory(files, *, offline=False):
     return records, artists
 
 
-def svg_mask(data, size):
+def validate_svg(data, grid=20, *, accent=False):
     require(b"<!" not in data and b"<?" not in data, "unexpected SVG declaration")
-    node = ET.fromstring(data)
+    node = ET.fromstring(data.decode("utf-8"))
     ns = "{http://www.w3.org/2000/svg}"
-    require(node.tag == ns + "svg" and node.get("viewBox") == "0 0 20 20", "wrong SVG grid")
+    require(node.tag == ns + "svg" and node.get("viewBox") == f"0 0 {grid} {grid}", "wrong SVG grid")
     allowed = {
         "viewBox",
         "width",
@@ -112,6 +113,8 @@ def svg_mask(data, size):
         "id",
         "mask",
     }
+    if accent:
+        allowed.add("data-layer")
     for element in node.iter():
         require(
             element.tag in {ns + tag for tag in ("svg", "path", "g", "mask", "defs", "rect")}
@@ -122,6 +125,10 @@ def svg_mask(data, size):
             require(element.get(key) in (None, "currentColor", "#fff", "#000", "none"), "unexpected paint")
         if "mask" in element.attrib:
             require(re.fullmatch(r"url\(#[A-Za-z0-9]+\)", element.get("mask")), "external mask")
+
+
+def svg_mask(data, size):
+    validate_svg(data)
     png = resvg_py.svg_to_bytes(svg_string=data.decode(), width=size, height=size, skip_system_fonts=True)
     alpha = Image.open(io.BytesIO(bytes(png))).getchannel("A")
     require(alpha.size == (size, size) and alpha.getbbox(), "wrong or blank raster")

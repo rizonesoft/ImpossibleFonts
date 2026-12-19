@@ -40,6 +40,8 @@ jobs:
       - run: node --test tools/site/audit.test.mjs
       - run: node tools/site/audit.mjs site
       - run: python3 tools/pack.py check
+      - if: github.event_name != 'pull_request'
+        run: python3 tools/symbols.py status
       - run: python3 -m unittest discover -s tests
       - run: $HOME/.local/bin/uv run --no-project --python 3.13 --with-requirements tools/requirements-build.txt python tests/rebuild_sans.py
       - run: python3 .claude/skills/font-family-builder/scripts/check_site.py site

@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import symbols as s
 
 FIX = ROOT / "tests/fixtures/symbols"
+FIRST_PIN = "55dea45c526cdeac8a91323e231ab57f182d2fc2"
 
 
 class Symbols(unittest.TestCase):
@@ -36,10 +37,12 @@ class Symbols(unittest.TestCase):
         # SDK writes these two inputs with one space of indentation and a final LF.
         for path, value in (("manifest.json", list(self.rows.values())), ("review/artists.json", self.artists)):
             self.assertEqual(s.digest((json.dumps(value, indent=1) + "\n").encode()), hashes["icons/" + path])
-        self.assertEqual(len(self.rows), 204)
-        self.assertEqual(len(self.approved()), 199)
-        self.assertEqual(len(self.receipts), 5)
-        self.assertEqual(len(set(r["reason"] for r in self.records.values())), 204)
+        if self.pin["sdk"] == FIRST_PIN:
+            self.assertEqual(len(self.rows), 204)
+            self.assertEqual(len(self.approved()), 199)
+            self.assertEqual(len(self.receipts), 5)
+        self.assertEqual(len(self.approved()) + len(self.receipts), len(self.rows))
+        self.assertEqual(len(set(r["reason"] for r in self.records.values())), len(self.rows))
         svg_paths = {f"icons/{style}/{n}{suffix}.svg" for n, row in self.rows.items()
                      for style in row["styles"] for suffix in ("", ".20")}
         self.assertEqual(set(hashes), svg_paths | s.METADATA)
@@ -168,48 +171,80 @@ class Symbols(unittest.TestCase):
             self.assertEqual(s.digest((output / "Settings.png").read_bytes()), self.records["Settings"]["card_sha256"])
 
     def test_review_replacement(self):
-        with tempfile.TemporaryDirectory() as folder, patch.object(s, "ROOT", Path(folder)), patch.object(
-                s, "SOURCE", Path(folder) / "source"):
-            s.SOURCE.mkdir()
-            draft = s.ROOT / "build" / "draft"
-            draft.mkdir(parents=True)
-            names = ("symbols.json", "approvals.json")
-            for name, data in zip(names, (self.pin, self.records)):
-                (s.SOURCE / name).write_bytes(b"{}")
-                (draft / name).write_text(json.dumps(data))
+        import shutil
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "build").mkdir()
+            src = root / "families/iodine/source"
+            review = root / "docs/reviews/02-fonts/iodine"
+            shutil.copytree(s.SOURCE / "sdk", src / "sdk")
+            shutil.copytree(s.REVIEW, review)
+            for name in ("symbols.json", "approvals.json"):
+                shutil.copyfile(s.SOURCE / name, src / name)
+            with patch.object(s, "ROOT", root), patch.object(s, "SOURCE", src), patch.object(s, "REVIEW", review):
+                before = s.installed()
+                proposed = dict(before)
+                extra = "families/iodine/source/sdk/icons/regular/Example.20.svg"
+                proposed[extra] = self.svg
+                removed = "families/iodine/source/sdk/icons/regular/Settings.20.svg"
+                del proposed[removed]
+                for path in ("families/iodine/source/approvals.json", "families/iodine/source/symbols.json",
+                             "docs/reviews/02-fonts/iodine/receipts.json"):
+                    proposed[path] += b"\n"
+                put = s.transaction.replace
 
-            def unchanged():
-                self.assertEqual(set(s.SOURCE.iterdir()), {s.SOURCE / n for n in names})
-                for n in names:
-                    self.assertEqual((s.SOURCE / n).read_bytes(), b"{}")
+                def stop(path, data):
+                    if path.name == "symbols.json" and data == proposed["families/iodine/source/symbols.json"]:
+                        raise KeyboardInterrupt()
+                    put(path, data)
 
-            with self.assertRaisesRegex(ValueError, "wrong hash"):
-                with patch.object(s, "validate", side_effect=ValueError("wrong hash")):
-                    s.install(draft)
-            unchanged()
+                with patch.object(s.transaction, "replace", side_effect=OSError("disk full")), self.assertRaises(OSError):
+                    s.publish(before, proposed)
+                self.assertEqual(before, s.installed())
+                with patch.object(s.transaction, "replace", stop), self.assertRaises(KeyboardInterrupt):
+                    s.publish(before, proposed)
+                self.assertEqual(before, s.installed())
+                import os
+                pid = os.fork()
+                if pid == 0:
+                    def kill(path, data):
+                        if path.name == "symbols.json":
+                            os._exit(42)
+                        put(path, data)
+                    try:
+                        with patch.object(s.transaction, "replace", kill):
+                            s.publish(before, proposed)
+                    finally:
+                        os._exit(1)
+                self.assertEqual(os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]), 42)
+                self.assertFalse((src / "symbols.json").exists())
+                current = src / "approvals.json"
+                saved = current.read_bytes()
+                current.write_bytes(b"editor")
+                with self.assertRaisesRegex(ValueError, "intervening"):
+                    s.recover()
+                self.assertEqual(current.read_bytes(), b"editor")
+                current.write_bytes(saved)
+                s.recover()
+                self.assertEqual(before, s.installed())
+                s.publish(before, proposed)
+                self.assertEqual(proposed, s.installed())
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    s.publish(before, proposed)
 
-            def validate(pin, records):
-                self.assertEqual(pin, self.pin)
-                self.assertEqual(records, self.records)
-                return s.decisions(pin, self.rows, self.artists, records, self.receipts)
-
-            replace = Path.replace
-
-            def interrupt(path, target):
-                if path.name == "approvals.json":
-                    raise KeyboardInterrupt()
-                return replace(path, target)
-
-            with patch.object(s, "validate", validate):
-                with patch.object(Path, "write_bytes", side_effect=OSError("disk full")), self.assertRaises(OSError):
-                    s.install(draft)
-                unchanged()
-                with patch.object(Path, "replace", interrupt), self.assertRaises(KeyboardInterrupt):
-                    s.install(draft)
-                unchanged()
-                self.assertEqual(len(s.install(draft)), 199)
-            for name in names:
-                self.assertEqual((s.SOURCE / name).read_bytes(), (draft / name).read_bytes())
+    def test_pin_dispositions(self):
+        old = {"Add": self.records["Add"]}
+        new = dict(old, Add=dict(old["Add"], verdict="refuse"))
+        for proposed in (new, {}, {"Add": {}}):
+            with self.assertRaises(ValueError):
+                s.dispositions(old, proposed, self.pin)
+        receipt = dict(name="Add", previous=old["Add"]["sha256"], sdk=self.pin["sdk"],
+                       judge="Codex", reason="Removed in fixture", verdict="remove")
+        s.dispositions(old, {}, dict(self.pin, removals=[receipt]))
+        for key in receipt:
+            with self.assertRaises(ValueError):
+                s.dispositions(old, {}, dict(self.pin, removals=[dict(receipt, **{key: ""})]))
+        s.dispositions(old, old, self.pin)
 
 
 class ImportedSymbols(unittest.TestCase):
@@ -223,33 +258,15 @@ class ImportedSymbols(unittest.TestCase):
         data = io.BytesIO()
         font.save(data)
         data.seek(0)
-        with self.assertRaisesRegex(AssertionError, "Add"):
+        with self.assertRaisesRegex(ValueError, "Add"):
             self.check_ink(s.ft.Face(data))
 
     def check_ink(self, face):
-        from PIL import ImageChops
         records = s.decode(s.input_file(s.SOURCE / "approvals.json"))
         for name, record in records.items():
-            if record["verdict"] != "approve":
-                continue
-            svg = s.input_file(s.SOURCE / "sdk" / s.drawing(name))
-            point = record["entry"]["codepoint"]
-            face.set_pixel_sizes(0, 20)
-            face.load_char(int(point[2:], 16), s.ft.FT_LOAD_RENDER)
-            slot = face.glyph
-            self.assertEqual((slot.bitmap_left, slot.bitmap_top, slot.bitmap.pitch, slot.bitmap.rows),
-                             (0, 20, 20, 20), name)
-            self.assertEqual(bytes(slot.bitmap.buffer), s.svg_mask(svg, 20).tobytes(), name)
-            face.set_pixel_sizes(0, 200)
-            face.load_char(int(point[2:], 16), s.ft.FT_LOAD_RENDER | s.ft.FT_LOAD_NO_BITMAP | s.ft.FT_LOAD_NO_HINTING)
-            bitmap = slot.bitmap
-            ink = Image.frombytes("L", (bitmap.width, bitmap.rows), bytes(bitmap.buffer), "raw", "L", bitmap.pitch)
-            cell = Image.new("L", (200, 200))
-            cell.paste(ink, (slot.bitmap_left, 200-slot.bitmap_top))
-            self.assertEqual(sum(cell.tobytes()), sum(ink.tobytes()), name)
-            target = s.svg_mask(svg, 200)
-            difference = sum(ImageChops.difference(target, cell).tobytes()) / sum(target.tobytes())
-            self.assertLess(difference, 0.025, name)
+            if record["verdict"] == "approve":
+                svg = s.input_file(s.SOURCE / "sdk" / s.drawing(name))
+                s.check_ink(face, name, int(record["entry"]["codepoint"][2:], 16), svg)
 
     def test_all_assignments_and_copies(self):
         import csv
@@ -260,11 +277,12 @@ class ImportedSymbols(unittest.TestCase):
         mappings = {int(r["entry"]["codepoint"][2:], 16): "sdk." + name for name, r in approved.items()
                     if r["verdict"] == "approve"}
         aliases = s.decode(s.input_file(s.SOURCE / "sdk/icons/legacy-aliases.json"))
-        legacy = {int(k[2:], 16): "sdk." + v for k, v in aliases.items()}
+        legacy = {int(k[2:], 16): "sdk." + v for k, v in aliases.items() if approved[v]["verdict"] == "approve"}
         self.assertEqual(mappings[0xE94F], "sdk.CalculatorBackspace")
         self.assertFalse(mappings.keys() & {0xE750, 0xE925, 0xE926, 0xEB96})
         expected = old.getBestCmap() | mappings | legacy
-        self.assertEqual(len(expected), 1036)
+        if s.decode((s.SOURCE / "symbols.json").read_bytes())["sdk"] == FIRST_PIN:
+            self.assertEqual(len(expected), 1036)
         with (home / "docs/sources.csv").open() as stream:
             rows = list(csv.DictReader(stream))
         points = set()
@@ -272,7 +290,7 @@ class ImportedSymbols(unittest.TestCase):
             with path.open() as stream:
                 points.update(int(r["codepoint"], 16) for r in csv.DictReader(stream))
         self.assertEqual(len(points), 1578)
-        self.assertEqual(len(rows), 1591)
+        self.assertEqual(len(rows), 1578 + len(legacy))
         self.assertEqual({int(r["codepoint"], 16) for r in rows}, points | legacy.keys())
         for r in rows:
             cp = int(r["codepoint"], 16)
@@ -317,7 +335,8 @@ class ImportedSymbols(unittest.TestCase):
         with (home / "docs/gaps.csv").open() as f:
             gaps = {r["codepoint"] for r in csv.DictReader(f)}
         self.assertEqual(len(slots), 1578)
-        self.assertEqual(len(gaps), 557)
+        if s.decode((s.SOURCE / "symbols.json").read_bytes())["sdk"] == FIRST_PIN:
+            self.assertEqual(len(gaps), 557)
         self.assertEqual(gaps, {k for k, v in slots.items() if not v["iodine_glyph"]})
         with (home / "docs/sources.csv").open() as f:
             rows = {int(r["codepoint"], 16): r for r in csv.DictReader(f)}
@@ -332,7 +351,7 @@ class ImportedSymbols(unittest.TestCase):
                 self.assertEqual(mapping[code]["glyph"], r["iodine_glyph"])
         for page in (home / "specimen/index.html", ROOT / "site/iodine/index.html"):
             text = page.read_text()
-            self.assertIn("1,021", text)
+            self.assertIn(f"{len(slots) - len(gaps):,}", text)
             self.assertIn("1,578", text)
             data, _ = json.JSONDecoder().raw_decode(text.split("const D=", 1)[1])
             self.assertEqual(len(data), len(rows))
@@ -368,6 +387,8 @@ class ImportedSymbols(unittest.TestCase):
         import shutil
         mapping = json.loads((s.SOURCE.parent / "docs/iodine-map.json").read_text())
         returned = {"E9AE", "EC57", "ED1F", "F136"}
+        with (s.SOURCE.parent / "docs/codepoints.csv").open() as stream:
+            s_points = {int(r["codepoint"], 16) for r in csv.DictReader(stream)}
         for cp in returned:
             del mapping[cp]
         with tempfile.TemporaryDirectory() as tmp:
@@ -377,7 +398,199 @@ class ImportedSymbols(unittest.TestCase):
             runpy.run_path(str(s.SOURCE / "icon_coverage.py"))["generate"](folder, mapping)
             with (folder / "gaps.csv").open() as stream:
                 gaps = {r["codepoint"]: r["group"] for r in csv.DictReader(stream)}
-            self.assertEqual(len(gaps), 561)
+            self.assertEqual(len(gaps), 1578 - sum(int(code, 16) in s_points for code in mapping))
             self.assertEqual(gaps["E9AE"], "IME and keyboard keys")
             self.assertEqual(gaps["F136"], "Status overlays and badges")
             self.assertEqual(gaps["ED1F"], gaps["EC57"])
+
+class Sync(unittest.TestCase):
+    def test_status_and_real_history(self):
+        import sdk_history as sdk
+        import subprocess
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+
+            def git(*args):
+                return subprocess.check_output(["git", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                                                *args], cwd=root).decode().strip()
+
+            git("init", "-q", "-b", "main")
+            for path in s.METADATA | {"icons/regular/Add.svg", "icons/regular/Add.20.svg"}:
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b"{}")
+            git("add", ".")
+            git("commit", "-qm", "old")
+            pin = git("rev-parse", "HEAD")
+            git("commit", "--allow-empty", "-qm", "same")
+            with patch.object(sdk, "REMOTE", root.as_uri()):
+                old, main, tip = sdk.compare(pin)
+                self.assertEqual(old, main)
+                self.assertNotEqual(tip, pin)
+                for bad in ("main", "a"*40):
+                    with self.assertRaisesRegex(ValueError, "SDK main"):
+                        sdk.compare(bad)
+                (root / "icons/regular/Add.20.svg").write_bytes(b"new")
+                git("commit", "-qam", "change")
+                old, main, tip = sdk.compare(pin)
+                self.assertEqual(main["icons/regular/Add.20.svg"], b"new")
+                self.assertEqual(old["icons/regular/Add.20.svg"], b"{}")
+                (root / "icons/regular/Add.svg").unlink()
+                (root / "icons/regular/Add.svg").symlink_to("Add.20.svg")
+                git("commit", "-qam", "link")
+                with self.assertRaisesRegex(sdk.Unavailable, "unsafe"):
+                    sdk.compare(pin)
+
+
+    def test_scheduled_drift(self):
+        import os
+        import shutil
+        import subprocess
+        import yaml
+        workflow = yaml.load((ROOT / ".github/workflows/pack.yml").read_text(), Loader=yaml.BaseLoader)
+        self.assertIn({"cron": "17 4 * * *"}, workflow["on"]["schedule"])
+        steps = workflow["jobs"]["check"]["steps"]
+        step, = [item for item in steps if "tools/symbols.py status" in item.get("run", "")]
+        self.assertEqual(step, {"if": "github.event_name != 'pull_request'", "run": "python3 tools/symbols.py status"})
+        self.assertLess(steps.index(step), next(i for i, item in enumerate(steps) if "unittest" in item.get("run", "")))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(ROOT / "tools", root / "tools", ignore=shutil.ignore_patterns("node_modules", "__pycache__"))
+            for name in ("families/iodine", "docs/reviews/02-fonts/iodine"):
+                shutil.copytree(ROOT / name, root / name)
+            (root / "system").mkdir()
+            shutil.copyfile(ROOT / "system/Iodine-Regular.ttf", root / "system/Iodine-Regular.ttf")
+            pin = root / "families/iodine/source/symbols.json"
+            pin.write_text('{"sdk":"main"}')
+            result = subprocess.run(["bash", "-e", "-c", step["run"]], cwd=root,
+                                    env=dict(os.environ, GITHUB_EVENT_NAME="schedule"), capture_output=True)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn(b"drift: 'expected full commit on SDK main'", result.stderr)
+
+    def test_assignment_drift(self):
+        from fontTools.ttLib import TTFont
+        pin = s.decode((s.SOURCE / "symbols.json").read_bytes())
+        records = s.decode((s.SOURCE / "approvals.json").read_bytes())
+        files = {path: (s.SOURCE / "sdk" / path).read_bytes() for path in pin["files"]
+                 if (s.SOURCE / "sdk" / path).is_file()}
+        rows, artists = s.inventory(files, offline=True)
+        approved = s.decisions(pin, rows, artists, records, s.decode(s.RECEIPTS.read_bytes()))
+        table = (s.SOURCE.parent / "docs/sources.csv").read_bytes()
+        ttf = (ROOT / "system/Iodine-Regular.ttf").read_bytes()
+        line, = [r for r in table.splitlines(keepends=True) if r.startswith(b"E94F,")]
+        for bad in (table.replace(line, b""), table.replace(line, line.replace(b"SDK", b"Fluent")),
+                    table.replace(b"E001,SDK,", b"E001,empty,"), table+b"0000,SDK,sdk.Add,Add,alias\n"):
+            with self.assertRaisesRegex(ValueError, "SDK row"):
+                s.verify_assignments(files, rows, approved, bad, ttf)
+        with self.assertRaises(Exception):
+            s.verify_assignments(files, rows, approved, table, b"bad")
+        for fault in ("alias", "extra", "both", "bitmap", "outline"):
+            font = TTFont(io.BytesIO(ttf))
+            if fault == "bitmap":
+                self.assertTrue(any(font["EBDT"].strikeData[0]["sdk.Add"].imageData))
+                font["EBDT"].strikeData[0]["sdk.Add"].imageData = bytes(400)
+            elif fault == "outline":
+                font["glyf"]["sdk.Add"].coordinates[0] = (1, 1)
+            else:
+                for sub in font["cmap"].tables:
+                    if sub.isUnicode():
+                        if fault == "extra":
+                            sub.cmap[0x0101] = "sdk.Add"
+                        else:
+                            sub.cmap.pop(0xE001 if fault == "alias" else 0xE94F, None)
+            stream = io.BytesIO()
+            font.save(stream)
+            with self.subTest(fault=fault), self.assertRaises(ValueError):
+                s.verify_assignments(files, rows, approved, table.replace(line, b"") if fault == "both" else table,
+                                     stream.getvalue())
+
+    def test_drawing_changes_and_transport(self):
+        import os
+        sdk = s.sdk_history
+        files = {name: (s.SOURCE / "sdk" / name).read_bytes() for name in s.METADATA - {"icons/README.md"}}
+        row = dict(s.decode(files["icons/manifest.json"])[0], styles=["regular"])
+        key = "icons/review/artists.json"
+        files.update({"icons/README.md": b"", "icons/manifest.json": json.dumps([row]).encode(),
+                      key: b'{"Add":"Claude Opus"}', "icons/legacy-aliases.json": b"{}"})
+        svg = (s.SOURCE / "sdk" / s.drawing("Add")).read_bytes()
+        files["icons/regular/Add.svg"] = svg.replace(b"0 0 20 20", b"0 0 16 16")
+        files[s.drawing("Add")] = svg
+        for path, data in ((key, b'{"Add":"Other"}'), ("icons/legacy-aliases.json", b'{"U+E001":"Add"}'),
+                           ("icons/regular/Add.svg", files["icons/regular/Add.svg"]+b" ")):
+            self.assertEqual(s.changes(files, dict(files, **{path: data})),
+                             {"changed": ["Add"], "new": [], "removed": []})
+        for path, data in ((key, b'{"Add":"a","Add":"b"}'), (key, b"\xff"),
+                           (s.drawing("Add"), b"<!DOCTYPE svg>" + svg)):
+            with self.assertRaises(ValueError):
+                s.changes(files, dict(files, **{path: data}))
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            with patch.dict(os.environ, GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="alias.untrusted",
+                            GIT_CONFIG_VALUE_0="!touch seen"):
+                with self.assertRaises(sdk.Unavailable):
+                    sdk.git(folder, "untrusted")
+                self.assertFalse((folder / "seen").exists())
+                self.assertEqual(sdk.git(folder, "config", "--get", "core.hooksPath"), b"/dev/null\n")
+                self.assertEqual(sdk.git(folder, "config", "--get", "credential.helper"), b"\n")
+            with self.assertRaisesRegex(sdk.Unavailable, "timed out"):
+                sdk.git(folder, "-c", "alias.stall=!sleep 4 && touch seen", "stall", seconds=0.1)
+            with patch.object(sdk, "LIMIT", 8), self.assertRaises(sdk.Unavailable):
+                sdk.git(folder, "version")
+            self.assertIn(b"git version", sdk.git(folder, "version"))
+            self.assertFalse(list(folder.iterdir()))
+        stream = io.StringIO()
+        with redirect_stderr(stream), patch.object(sdk, "compare", side_effect=sdk.Unavailable("test")):
+            self.assertEqual(s.main(["status"]), 2)
+        self.assertIn("unavailable", stream.getvalue())
+
+    def test_snapshot_change_and_retry(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src = root / "families/iodine/source"
+            shutil.copytree(s.SOURCE / "sdk", src / "sdk")
+            for name in ("symbols.json", "approvals.json"):
+                shutil.copyfile(s.SOURCE / name, src / name)
+            (root / "system").mkdir()
+            (src.parent / "docs").mkdir()
+            shutil.copyfile(s.SOURCE.parent / "docs/sources.csv", src.parent / "docs/sources.csv")
+            shutil.copyfile(ROOT / "system/Iodine-Regular.ttf", root / "system/Iodine-Regular.ttf")
+            receipts = root / "receipts.json"
+            shutil.copyfile(s.RECEIPTS, receipts)
+            pin = s.decode((src / "symbols.json").read_bytes())
+            files = {}
+            for path in pin["files"]:
+                local = src / "sdk" / path
+                if local.exists():
+                    files[path] = local.read_bytes()
+                elif path.endswith(".svg"):
+                    data = (src / "sdk" / s.drawing(Path(path).name.split(".")[0])).read_bytes()
+                    files[path] = data if ".20." in path else data.replace(b"0 0 20 20", b"0 0 16 16")
+                else:
+                    files[path] = b"fixture"
+            pin["files"] = {k: s.digest(v) for k, v in files.items()}
+            (src / "symbols.json").write_text(json.dumps(pin))
+            artists = "icons/review/artists.json"
+            main = dict(files)
+            main[artists] = json.dumps(dict(s.decode(files[artists]), Add="Other")).encode()
+
+            def compete(commit):
+                path = src / "approvals.json"
+                path.rename(src / "saved")
+                (src / "saved").rename(path)
+                return files, main, commit
+
+            from contextlib import redirect_stdout
+            stream = io.StringIO()
+            with patch.multiple(s, ROOT=root, SOURCE=src, RECEIPTS=receipts), redirect_stderr(stream), redirect_stdout(stream):
+                with patch.object(s.sdk_history, "compare", side_effect=compete):
+                    self.assertEqual(s.main(["status"]), 1)
+                self.assertIn("changed during publication", stream.getvalue())
+                with patch.object(s.sdk_history, "compare", return_value=(files, main, pin["sdk"])):
+                    self.assertEqual(s.main(["status"]), 0)
+                    self.assertIn("changed (1): Add", stream.getvalue())
+                    records = s.decode((src / "approvals.json").read_bytes())
+                    records.pop("Add")
+                    (src / "approvals.json").write_text(json.dumps(records))
+                    self.assertEqual(s.main(["status"]), 1)
+                    self.assertIn("missing or unexpected verdict", stream.getvalue())

@@ -1,0 +1,151 @@
+"""Exercise an SDK update entirely in the disposable isolated Iodine recipe."""
+import contextlib
+import io
+import json
+from pathlib import Path
+import runpy
+import shutil
+import subprocess
+import tempfile
+from unittest.mock import patch
+import zipfile
+
+from fontTools.ttLib import TTFont
+import symbols as s
+
+
+def exercise(test, root, work, step):
+    src = root / "families/iodine/source"
+    review = root / "docs/reviews/02-fonts/iodine"
+    draft = root / "build/draft"
+    draft.mkdir()
+    for name in ("symbols.json", "approvals.json"):
+        shutil.copyfile(src / name, draft / name)
+    shutil.copyfile(review / "receipts.json", draft / "receipts.json")
+    pin = s.decode((draft / "symbols.json").read_bytes())
+    records = s.decode((src / "approvals.json").read_bytes())
+    baseline = Path(__file__).parent / "fixtures/symbols/Iodine-Regular.ttf"
+    arc = root / "sdk.zip"
+    repo = root / "upstream"
+    repo.mkdir()
+
+    def git(*args):
+        return subprocess.check_output(["git", "-c", "user.name=Fixture", "-c", "user.email=test@example.invalid",
+                                        *args], cwd=repo).decode().strip()
+
+    git("init", "-q", "-b", "main")
+    files = {p.relative_to(src / "sdk").as_posix(): p.read_bytes() for p in (src / "sdk").rglob("*") if p.is_file()}
+    files["icons/README.md"] = b"fixture"
+    for path in pin["files"].keys() - files.keys():
+        image = files[s.drawing(Path(path).name.split(".")[0])]
+        files[path] = image if ".20." in path else image.replace(b"0 0 20 20", b"0 0 16 16")
+
+    def snapshot():
+        for name, data in files.items():
+            target = repo / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        git("add", ".")
+        git("commit", "-qm", "fixture")
+        pin.update(sdk=git("rev-parse", "HEAD"), files={k: s.digest(v) for k, v in files.items()})
+        with zipfile.ZipFile(arc, "w") as z:
+            for path, data in files.items():
+                z.writestr(f"ImpossibleSDK-{pin['sdk']}/{path}", data)
+        pin["archive_sha256"] = s.digest(arc.read_bytes())
+        (draft / "symbols.json").write_text(json.dumps(pin))
+
+    def build():
+        with tempfile.TemporaryDirectory(dir=root) as folder:
+            trial = Path(folder)
+            shutil.copytree(work / "base", trial / "base")
+            shutil.copytree(src, trial / "source")
+            shutil.copyfile(review / "receipts.json", trial / "source/receipts.json")
+            for name in ("build", "docs", "fonts/ttf", "fonts/woff2"):
+                (trial / name).mkdir(parents=True)
+            s.rebuild.measured(root, "iodine", trial, step)
+            shutil.copyfile(trial / "fonts/ttf/Iodine-Regular.ttf", root / "system/Iodine-Regular.ttf")
+            generate = runpy.run_path(str(src / "icon_coverage.py"))["generate"]
+            generate(src.parent / "docs", json.loads((trial / "docs/iodine-map.json").read_bytes()))
+            for ext in ("ttf", "woff2"):
+                with TTFont(trial / f"fonts/{ext}/Iodine-Regular.{ext}") as font:
+                    test.assertEqual(font.getBestCmap(), TTFont(root / "system/Iodine-Regular.ttf").getBestCmap())
+
+    def status(label):
+        stream = io.StringIO()
+        with contextlib.redirect_stdout(stream):
+            test.assertEqual(s.main(["status"]), 0)
+        test.assertIn(label, stream.getvalue())
+
+    with patch.multiple(s, ROOT=root, SOURCE=src, RECEIPTS=review / "receipts.json", REVIEW=review), \
+            patch.object(s.sdk_history, "REMOTE", repo.as_uri()), patch.object(s, "fetch", return_value=(arc, baseline)):
+        snapshot()
+        shutil.copyfile(draft / "symbols.json", src / "symbols.json")
+        (root / "system").mkdir()
+        build()
+        status("current 0")
+        original = (root / "system/Iodine-Regular.ttf").read_bytes()
+        previous = s.installed()
+        files[s.drawing("Add")] += b" "
+        snapshot()
+        status("changed (1): Add")
+        for verdict in ("pending", "refuse"):
+            revised = dict(records, Add=dict(records["Add"], verdict=verdict))
+            (draft / "approvals.json").write_text(json.dumps(revised))
+            with test.assertRaisesRegex(ValueError, "retain prior"):
+                s.install(draft)
+            test.assertEqual(previous, s.installed())
+            build()
+            test.assertEqual((root / "system/Iodine-Regular.ttf").read_bytes(), original)
+
+        old = records.pop("Add")
+        for path in list(files):
+            if "/Add." in path:
+                files.pop(path)
+                (repo / path).unlink()
+        row = dict(old["entry"], name="FixturePlus", codepoint="U+E70C", styles=["regular"])
+        files[s.drawing("FixturePlus")] = (src / "sdk" / s.drawing("Add")).read_bytes()
+        files["icons/regular/FixturePlus.svg"] = files[s.drawing("FixturePlus")].replace(b"0 0 20 20", b"0 0 16 16")
+        card = s.card(row, files[s.drawing("FixturePlus")], s.ft.Face(str(baseline)))
+        records["FixturePlus"] = dict(old, entry=row, card_sha256=s.digest(card), reason="Fixture addition")
+        row = dict(row, name="FixtureSecond", codepoint="U+E730")
+        image = files[s.drawing("Settings")]
+        files[s.drawing("FixtureSecond")] = image
+        files["icons/regular/FixtureSecond.svg"] = image.replace(b"0 0 20 20", b"0 0 16 16")
+        card = s.card(row, image, s.ft.Face(str(baseline)))
+        records["FixtureSecond"] = dict(old, entry=row, sha256=s.digest(image),
+                                         card_sha256=s.digest(card), reason="Fixture second addition")
+        rows = {k: r["entry"] for k, r in records.items()}
+        files["icons/manifest.json"] = json.dumps(list(rows.values())).encode()
+        files["icons/review/artists.json"] = json.dumps({k: r["artist"] for k, r in records.items()}).encode()
+        snapshot()
+        status("new (2): FixturePlus, FixtureSecond")
+        status("removed (1): Add")
+        (draft / "approvals.json").write_text(json.dumps(records))
+        with test.assertRaisesRegex(ValueError, "removal"):
+            s.install(draft)
+        pin["removals"] = [dict(name="Add", sdk=pin["sdk"], previous=old["sha256"], judge="Codex",
+                                verdict="remove", reason="Fixture removal")]
+        (draft / "symbols.json").write_text(json.dumps(pin))
+        approved = [n for n, r in records.items() if r["verdict"] == "approve"]
+        initial = approved + [n for n, r in records.items() if r["reopened"]]
+        for name, names in (("initial", s.ordered(rows, initial)), ("approved", s.ordered(rows, approved)),
+                            ("blind", sorted(rows, key=lambda n: s.digest(files[s.drawing(n)])))):
+            (draft / (name+".png")).write_bytes(s.grid([files[s.drawing(n)] for n in names]))
+        for name in records.keys() - set(approved):
+            shutil.copyfile(review / (name+".png"), draft / (name+".png"))
+        sheet = draft / "approved.png"
+        saved = sheet.read_bytes()
+        sheet.write_bytes(b"bad")
+        with test.assertRaisesRegex(ValueError, "changed approved sheet"):
+            s.install(draft)
+        test.assertEqual(s.installed(), previous)
+        sheet.write_bytes(saved)
+        test.assertEqual(s.install(draft), approved)
+        test.assertEqual(len(s.decode((src / "approvals.json").read_bytes())), len(s.decode(previous[
+            "families/iodine/source/approvals.json"])) + 1)
+        build()
+        status("current 0")
+        with TTFont(root / "system/Iodine-Regular.ttf") as font:
+            test.assertEqual(font.getBestCmap()[0xE70C], "sdk.FixturePlus")
+            test.assertEqual(font.getBestCmap()[0xE730], "sdk.FixtureSecond")
+            test.assertNotIn("sdk.Add", font.getGlyphOrder())

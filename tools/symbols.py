@@ -1,17 +1,25 @@
 """Review the pinned Regular 20 px SDK drawings before importing any into Iodine."""
 import argparse
+import csv
+import os
 import hashlib
 import io
 import json
 from pathlib import Path
 import re
-import shutil
+import fcntl
 import stat
 import sys
-import tempfile
+from contextlib import contextmanager
 import textwrap
 import xml.etree.ElementTree as ET
 import zipfile
+
+# The standalone status command uses the same dependencies as CI.
+if __name__ == "__main__" and sys.argv[1:] == ["status"] and sys.prefix == sys.base_prefix:
+    requirements = Path(__file__).resolve().with_name("requirements.txt")
+    os.execvp("uv", ["uv", "run", "--no-project", "--with-requirements", str(requirements),
+                    "python", __file__, "status"])
 
 import freetype as ft
 from PIL import Image, ImageDraw, ImageFont
@@ -25,7 +33,12 @@ SIZES = (16, 20, 24, 32, 48, 80)
 THEMES = (("#F3F3F3", "#1B1B1B"), ("#202020", "#FFFFFF"))
 sys.path.insert(0, str(SOURCE))
 from iodine_inputs import (METADATA, QUESTIONS, decisions, decode, digest, drawing, finding,
-                           inventory, reconcile, require, svg_mask)
+                           inventory, reconcile, require, svg_mask, validate_svg)
+import sdk_history
+import molybdenum as transaction
+import pack
+from iodine_shapes import outline
+from fontTools.ttLib import TTFont
 
 
 def input_file(path):
@@ -135,69 +148,241 @@ def ordered(rows, names):
     return sorted(names, key=lambda n: (rows[n]["meaning"].casefold(), n))
 
 
-def accepted(pin, files, rows, artists, face, records):
-    approved = decisions(pin, rows, artists, records, decode(input_file(RECEIPTS)))
+def accepted(pin, files, rows, artists, face, records, receipts=None, proof=None):
+    if proof is None:
+        def proof(name):
+            return input_file(REVIEW / name)
+    approved = decisions(pin, rows, artists, records, decode(input_file(RECEIPTS)) if receipts is None else receipts)
     for name, row in rows.items():
         generated = card(row, files[drawing(name)], face)
         require(digest(generated) == records[name]["card_sha256"], f"changed review card {name}")
         if name not in approved:
-            require(generated == input_file(REVIEW / (name + ".png")), f"wrong refusal card {name}")
+            require(generated == proof(name + ".png"), f"wrong refusal card {name}")
     initial = approved + [n for n, r in records.items() if r["reopened"]]
     sheets = {"initial": ordered(rows, initial), "approved": ordered(rows, approved),
               "blind": sorted(rows, key=lambda n: digest(files[drawing(n)]))}
     for name, names in sheets.items():
         image = grid([files[drawing(n)] for n in names])
-        require(input_file(REVIEW / (name + ".png")) == image, f"changed {name} sheet")
+        require(proof(name + ".png") == image, f"changed {name} sheet")
     return approved
 
 
-def validate(pin, records):
-    archive, baseline = fetch(pin)
-    files = sources(pin, archive)
-    return accepted(pin, files, *inventory(files), ft.Face(str(baseline)), records)
+@contextmanager
+def exclusive():
+    lock = os.open(ROOT, os.O_DIRECTORY)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+    finally:
+        os.close(lock)
+
+
+JOURNAL = "build/symbols-recovery.json"
+
+
+def installed():
+    paths = [SOURCE / "symbols.json", SOURCE / "approvals.json", REVIEW / "receipts.json",
+             *rebuild.tree(rebuild.child(ROOT, "families/iodine/source/sdk"))]
+    paths += [p for p in REVIEW.glob("*.png") if p.name not in {"icons16.png", "icons20.png", "icons48.png"}]
+    return {p.relative_to(ROOT).as_posix(): input_file(p) for p in sorted(paths)}
+
+
+def allowed(keys):
+    for name in keys:
+        require(re.fullmatch(
+            r"families/iodine/source/(?:symbols\.json|approvals\.json|sdk/(?:LICENSE|icons/"
+            r"(?:manifest\.json|legacy-aliases\.json|review/artists\.json|regular/[A-Za-z][A-Za-z0-9]*\.20\.svg)))"
+            r"|docs/reviews/02-fonts/iodine/(?:receipts\.json|[A-Za-z][A-Za-z0-9]*\.png)", name)
+            and Path(name).name not in {"icons16.png", "icons20.png", "icons48.png"}, "unexpected publication path")
+    return set(keys)
+
+
+def recover():
+    with exclusive():
+        keys = allowed(decode(transaction.read(ROOT, JOURNAL)).keys())
+        transaction.recover(ROOT, JOURNAL, keys)
+
+
+def publish(before, after):
+    keys = allowed(before.keys() | after.keys())
+    with exclusive():
+        require(installed() == before, "symbol inputs changed during review")
+        changed = sorted(k for k in keys if before.get(k) != after.get(k))
+        transaction.publish(ROOT, {k: before.get(k) for k in changed}, {k: after.get(k) for k in changed},
+                            JOURNAL, keys)
+        require(installed() == after, "symbol inputs changed during publication")
+
+
+def dispositions(previous, records, pin):
+    removed = {name for name, old in previous.items() if old["verdict"] == "approve"
+               and name not in records}
+    for name, old in previous.items():
+        if old["verdict"] == "approve" and name in records:
+            require(records[name].get("verdict") == "approve", f"retain prior approved drawing for {name}")
+    receipts = rebuild.unique((r["name"], r) for r in pin.get("removals", []))
+    require(receipts.keys() == removed, "missing or unexpected removal decisions")
+    for name, r in receipts.items():
+        require(r["previous"] == previous[name]["sha256"] and r["sdk"] == pin["sdk"]
+                and r["judge"] == "Codex" and r["verdict"] == "remove"
+                and isinstance(r["reason"], str) and r["reason"].strip(), f"invalid removal {name}")
 
 
 def install(draft):
-    """Validate both proposed records before replacing either tracked file."""
+    """Commit the reviewed records, evidence and exact offline recipe inputs together."""
     require(draft.parent == ROOT / "build" and draft.name != "..", "expected build subdirectory")
-    names = ("symbols.json", "approvals.json")
-    proposed = {n: input_file(draft / n) for n in names}
-    approved = validate(*(decode(proposed[n]) for n in names))
-    previous = {n: input_file(SOURCE / n) for n in names}
-    stage = Path(tempfile.mkdtemp(dir=SOURCE))
-    keep = False
-    try:
-        for name in names:
-            for path, data in ((stage / name, proposed[name]), (stage / ("old-" + name), previous[name])):
-                if path.write_bytes(data) != len(data) or path.read_bytes() != data:
-                    raise OSError(f"{path}: incomplete write")
-                path.chmod(stat.S_IMODE((SOURCE / name).stat().st_mode))
-        try:
-            for name in names:
-                (stage / name).replace(SOURCE / name)
-        except (OSError, KeyboardInterrupt):
-            keep = True
-            try:
-                for name in names:
-                    if not (stage / name).exists():
-                        (stage / ("old-" + name)).replace(SOURCE / name)
-            except (OSError, KeyboardInterrupt) as exc:
-                raise OSError(f"recover previous records from {stage}") from exc
-            keep = False
-            raise
-    finally:
-        if not keep:
-            shutil.rmtree(stage)
+    before = installed()
+    proposed = {n: input_file(draft / n) for n in ("symbols.json", "approvals.json", "receipts.json")}
+    pin, records, receipts = (decode(data) for data in proposed.values())
+    old = decode(before["families/iodine/source/symbols.json"])
+    require(pin["baseline"] == old["baseline"], "unexpected comparison baseline")
+    dispositions(decode(before["families/iodine/source/approvals.json"]), records, pin)
+    files, _, _ = sdk_history.compare(pin["sdk"])
+    require(pin["files"] == {k: digest(v) for k, v in files.items()}, "wrong pinned hashes")
+    archive, baseline = fetch(pin)
+    require(sources(pin, archive) == files, "archive differs from Git")
+    rows, artists = inventory(files)
+    evidence = {"receipts.json": proposed.pop("receipts.json")}
+
+    def proof(name):
+        evidence[name] = input_file(draft / name)
+        return evidence[name]
+
+    approved = accepted(pin, files, rows, artists, ft.Face(str(baseline)), records, receipts, proof)
+    for name in (METADATA - {"icons/README.md"}) | {drawing(n) for n in rows}:
+        proposed["sdk/" + name] = files[name]
+    after = {"families/iodine/source/" + k: v for k, v in proposed.items()}
+    after.update({"docs/reviews/02-fonts/iodine/" + k: v for k, v in evidence.items()})
+    publish(before, after)
     return approved
+
+
+def population(files):
+    rows, artists = inventory(files, upstream=True)
+    aliases = decode(files["icons/legacy-aliases.json"])
+    require(not set(aliases).intersection(row["codepoint"] for row in rows.values()), "alias collision")
+    groups = {name: [row, artists[name], [], {}] for name, row in rows.items()}
+    for point, name in sorted(aliases.items()):
+        groups[name][2].append(point)
+    for path, data in files.items():
+        if path.endswith(".svg"):
+            validate_svg(data, 20 if path.endswith(".20.svg") else 16, accent=path.startswith("icons/accent/"))
+            groups[Path(path).name.split(".")[0]][3][path] = digest(data)
+    return groups
+
+
+def changes(old, main):
+    before, after = population(old), population(main)
+    return {"new": sorted(after.keys() - before.keys()),
+            "changed": sorted(name for name in before.keys() & after.keys() if before[name] != after[name]),
+            "removed": sorted(before.keys() - after.keys())}
+
+
+def check_ink(face, name, point, svg):
+    from PIL import ImageChops
+    face.set_pixel_sizes(0, 20)
+    face.load_char(point, ft.FT_LOAD_RENDER)
+    slot = face.glyph
+    require((slot.bitmap_left, slot.bitmap_top, slot.bitmap.pitch, slot.bitmap.rows) == (0, 20, 20, 20)
+            and bytes(slot.bitmap.buffer) == svg_mask(svg, 20).tobytes(), f"changed bitmap {name}")
+    face.set_pixel_sizes(0, 200)
+    face.load_char(point, ft.FT_LOAD_RENDER | ft.FT_LOAD_NO_BITMAP | ft.FT_LOAD_NO_HINTING)
+    bitmap = slot.bitmap
+    ink = Image.frombytes("L", (bitmap.width, bitmap.rows), bytes(bitmap.buffer), "raw", "L", bitmap.pitch)
+    cell = Image.new("L", (200, 200))
+    cell.paste(ink, (slot.bitmap_left, 200-slot.bitmap_top))
+    target = svg_mask(svg, 200)
+    require(sum(cell.tobytes()) == sum(ink.tobytes()) and
+            sum(ImageChops.difference(target, cell).tobytes()) < 0.025 * sum(target.tobytes()),
+            f"changed outline {name}")
+
+
+def verify_assignments(files, rows, approved, table, data):
+    expected = {int(rows[n]["codepoint"][2:], 16): n for n in approved}
+    aliases = {int(p[2:], 16): n for p, n in decode(files["icons/legacy-aliases.json"]).items() if n in approved}
+    expected.update(aliases)
+    seen = set()
+    for row in csv.DictReader(io.StringIO(table.decode())):
+        point = int(row["codepoint"], 16)
+        require(point not in seen, "duplicate CSV point")
+        seen.add(point)
+        if point in expected:
+            name = expected[point]
+            require(row == dict(codepoint=f"{point:04X}", source="SDK", iodine_glyph="sdk."+name,
+                                drawing=name, inventory="alias" if point in aliases else "base"),
+                    f"changed SDK row {name}")
+        else:
+            require(row["source"] != "SDK" and not row["iodine_glyph"].startswith("sdk."), "extra SDK row")
+    require(expected.keys() <= seen, "missing SDK row")
+    with TTFont(io.BytesIO(data)) as font:
+        cmap = font.getBestCmap()
+        require({p: n[4:] for p, n in cmap.items() if n.startswith("sdk.")} == expected, "SDK cmap mismatch")
+        require(font["head"].unitsPerEm == 2048, "wrong em")
+        face = ft.Face(io.BytesIO(data))
+        for name in approved:
+            glyph = "sdk." + name
+            svg = files[drawing(name)]
+            glyf = font["glyf"]
+            require(glyf[glyph].compile(glyf) == outline(svg, 2048).compile(glyf), f"changed outline {name}")
+            require(font["hmtx"][glyph] == (2048, glyf[glyph].xMin), f"changed metrics {name}")
+            check_ink(face, name, int(rows[name]["codepoint"][2:], 16), svg)
+
+
+def status():
+    try:
+        require(not rebuild.child(ROOT, JOURNAL).exists(), "pending symbol recovery")
+        sdk = rebuild.child(ROOT, "families/iodine/source/sdk")
+        paths = [SOURCE / "symbols.json", SOURCE / "approvals.json", RECEIPTS,
+                 SOURCE.parent / "docs/sources.csv", ROOT / "system/Iodine-Regular.ttf", *rebuild.tree(sdk)]
+        snapshot = {}
+        for path in paths:
+            info = rebuild.child(ROOT, path.relative_to(ROOT).as_posix()).lstat()
+            require(stat.S_ISREG(info.st_mode) and info.st_size <= 2**21, "bad local input")
+            snapshot[path] = (info.st_dev, info.st_ino)
+        with pack.publication_watch(ROOT, snapshot) as watch:
+            def read(path):
+                return transaction.read(ROOT, path.relative_to(ROOT).as_posix())
+
+            pin = decode(read(paths[0]))
+            old, main, tip = sdk_history.compare(pin["sdk"])
+            require({key: digest(data) for key, data in old.items()} == pin["files"], "wrong pinned hashes")
+            files = {p.relative_to(sdk).as_posix(): read(p) for p in paths[5:]}
+            rows, artists = inventory(files, offline=True)
+            require(all(data == old[key] for key, data in files.items()), "vendored SDK differs")
+            approved = decisions(pin, rows, artists, decode(read(paths[1])), decode(read(paths[2])))
+            verify_assignments(files, rows, approved, read(paths[3]), read(paths[4]))
+            try:
+                delta = changes(old, main)
+            except Exception as exc:
+                raise sdk_history.Unavailable("invalid SDK main inventory") from exc
+            pack.require_quiet(watch)
+    except sdk_history.Unavailable as exc:
+        print(f"unavailable: {exc}. Retry SDK status.", file=sys.stderr)
+        return 2
+    except Exception as exc:
+        print(f"drift: {str(exc)[:180]!r}", file=sys.stderr)
+        return 1
+    count = sum(map(len, delta.values()))
+    print("behind" if count else "current", f"{count} symbol changes at {tip}")
+    for kind, names in delta.items():
+        if names:
+            print(f"{kind} ({len(names)}):", ", ".join(names))
+    return 0
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("card", "blind", "approvals", "group", "install"))
+    parser.add_argument("action", choices=("card", "blind", "approvals", "group", "install", "status", "recover"))
     parser.add_argument("name", nargs="?", help="one symbol or all for card, build subdirectory for install")
     parser.add_argument("--output", type=Path, help="fresh direct child of build")
     args = parser.parse_args(argv)
     try:
+        if args.action == "status":
+            require(not args.name and not args.output, "use symbols.py status")
+            return status()
+        if args.action == "recover":
+            require(not args.name and not args.output, "use symbols.py recover")
+            recover()
+            return 0
         if args.action == "install":
             require(args.name and not args.output, "use install build/<draft>")
             approved = install(Path(args.name).absolute())
@@ -225,7 +410,7 @@ def main(argv=None):
     except KeyboardInterrupt:
         print("symbols: interrupted, retry with a fresh destination", file=sys.stderr)
         return 130
-    except (OSError, ValueError, KeyError, TypeError, AttributeError, ET.ParseError, zipfile.BadZipFile, ft.FT_Exception) as exc:
+    except (sdk_history.Unavailable, OSError, ValueError, KeyError, TypeError, AttributeError, ET.ParseError, zipfile.BadZipFile, ft.FT_Exception) as exc:
         print(f"symbols: {exc}", file=sys.stderr)
         return 1
     return 0
