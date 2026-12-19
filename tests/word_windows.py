@@ -182,6 +182,22 @@ def owned_folder(path):
     return re.fullmatch(re.escape(PREFIX)+suffix, path.name)
 
 
+def journal(font, before, names):
+    return json.dumps(dict(file=str(font), sha256=PINS['math'], before=before, names=names)).encode()
+
+
+def publish(folder, before, names, interrupt=None):
+    draft = folder/'registration.tmp'
+    data = journal(folder/'math.ttf', before, names)
+    with draft.open('xb') as stream:
+        stream.write(data[:1] if interrupt else data)
+        stream.flush()
+        os.fsync(stream.fileno())
+        if interrupt:
+            os._exit(interrupt)
+    win32api.MoveFileEx(str(draft), str(folder/'registration.json'), 8)
+
+
 def cleanup(folder):
     check(owned_folder(folder) and folder.parent == local()/'Temp' and folder.is_dir()
           and folder.resolve() == folder and not folder.is_junction(), 'scratch path')
@@ -190,9 +206,21 @@ def cleanup(folder):
     if marker.exists():
         check(marker.resolve() == marker and marker.is_file() and marker.stat().st_nlink == 1, 'recovery path')
         verify(font, 'math')
-        record = json.loads(marker.read_bytes())
+        raw = marker.read_bytes()
+        published = True
+        try:
+            record = json.loads(raw)
+        except json.JSONDecodeError:
+            # Earlier upgrade controls could die during a direct journal write.
+            # Only an exact incomplete prefix for an unregistered, verified
+            # test font in the older directory format is disposable.
+            before = inventory()
+            check(not folder.name.startswith(PREFIX+'v2-') and not fonts(FACE)
+                  and journal(font, before, []).startswith(raw), 'invalid registration journal')
+            published = False
+            record = dict(file=str(font), sha256=PINS['math'], before=before, names=[])
         check(record['file'] == str(font) and record['sha256'] == PINS['math'], 'registration record')
-        if fonts(FACE):
+        if published and fonts(FACE):
             check(g.RemoveFontResourceExW(str(font), 0, None), 'unconfirmed removal')
         check(not fonts(FACE) and inventory() == record['before'], 'Windows state changed')
         check(set(record['names']) <= names, 'registration inputs')
@@ -227,31 +255,23 @@ def legacy_interruption():
     os._exit(80)
 
 
-def upgrade(data, with_owner):
+def upgrade(data, with_owner, interrupt=False):
     folder = Path(tempfile.mkdtemp(dir=local()/'Temp', prefix=PREFIX))
     font = folder/'math.ttf'
-    marker = folder/'registration.json'
     before = inventory()
     try:
         if with_owner:
             (folder/'owner.json').write_text(json.dumps(dict(folder=str(folder), math=PINS['math'], names=[])))
         font.write_bytes(base64.b64decode(data, validate=True))
         verify(font, 'math')
-        with marker.open('xb') as stream:
-            stream.write(json.dumps(dict(file=str(font), sha256=PINS['math'], before=before, names=[])).encode())
-            stream.flush()
-            os.fsync(stream.fileno())
+        publish(folder, before, [], 81 if interrupt else None)
         check(not fonts(FACE) and g.AddFontResourceExW(str(font), 0, None) == 1, 'upgrade registration')
         check(fonts(FACE), 'upgrade enumeration')
         check(child(local(), 'controller', {}, None, 30) == 0, 'upgrade retry')
         check(not folder.exists() and not fonts(FACE) and inventory() == before, 'upgrade cleanup')
     finally:
         if folder.exists():
-            if marker.exists() and fonts(FACE):
-                check(g.RemoveFontResourceExW(str(font), 0, None), 'upgrade fallback removal')
-            for name in ('registration.json', 'math.ttf', 'owner.json'):
-                (folder/name).unlink(missing_ok=True)
-            folder.rmdir()
+            cleanup(folder)
 
 
 def session(packet, test):
@@ -271,7 +291,6 @@ def session(packet, test):
     if test == 'created':
         os._exit(78)
     owned = {}
-    marker = folder/'registration.json'
     names = [key for key in packet if key != 'math']
     try:
         if test == 'first-write':
@@ -288,17 +307,7 @@ def session(packet, test):
                 write_owned(path, data, owned)
                 stack.enter_context(locked(path, data, owned[path]))
                 verify(path, key)
-            draft = folder/'registration.tmp'
-            with draft.open('xb') as stream:
-                if test == 'partial':
-                    stream.write(b'{')
-                    stream.flush()
-                    os.fsync(stream.fileno())
-                    os._exit(77)
-                stream.write(json.dumps(dict(file=str(folder/'math.ttf'), sha256=PINS['math'], before=before, names=names)).encode())
-                stream.flush()
-                os.fsync(stream.fileno())
-            win32api.MoveFileEx(str(draft), str(marker), 8)
+            publish(folder, before, names, 77 if test == 'partial' else None)
             result = child(folder, 'register', names, test, 340 if not test else 120)
             if test == 'interrupt':
                 check(result == 76 and (folder/'equations-reference.pdf').stat().st_size > 0, 'restart export')
@@ -334,6 +343,9 @@ def main():
             lock.Close()
     if sys.argv[1:] == ['controller']:
         packet, test = json.load(sys.stdin)
+        if test == 'upgrade-draft':
+            upgrade(packet['math'], True, interrupt=True)
+            raise RuntimeError('missed interrupted upgrade')
         if test == 'legacy':
             legacy_interruption()
         if not packet:
@@ -372,6 +384,14 @@ def main():
         check(child(local(), 'controller', {}, None, 30) == 0, 'legacy controller restart')
         check(previous == set((local()/'Temp').glob(PREFIX+'*')) and inventory() == before, 'legacy cleanup')
         print('recovered legacy', file=sys.stderr)
+        check(child(local(), 'controller', {'math': packet['math']}, 'upgrade-draft', 30) == 81,
+              'upgrade publication interruption')
+        upgrade_dir, = set((local()/'Temp').glob(PREFIX+'*')) - previous
+        check((upgrade_dir/'registration.tmp').read_bytes() == b'{' and
+              not (upgrade_dir/'registration.json').exists(), 'premature publication')
+        check(child(local(), 'controller', {}, None, 30) == 0 and not upgrade_dir.exists()
+              and before == inventory(), 'upgrade draft recovery')
+        print('recovered upgrade-draft', file=sys.stderr)
         for with_owner in (False, True):
             upgrade(packet['math'], with_owner)
         print('recovered upgrade', file=sys.stderr)
