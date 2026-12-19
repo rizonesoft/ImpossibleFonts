@@ -9,7 +9,8 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-import tempfile
+import re
+import uuid
 import time
 import winreg
 
@@ -118,7 +119,7 @@ def child(folder, action, names, test, timeout):
                               creationflags=subprocess.CREATE_NO_WINDOW)
     try:
         win32job.AssignProcessToJobObject(job, int(worker._handle))
-        packet = json.dumps(names if action == 'controller' else [str(folder), names, test]).encode()
+        packet = json.dumps([names, test] if action == 'controller' else [str(folder), names, test]).encode()
         if action == 'render' and test == 'hang':
             worker.stdin.write(packet)
             worker.stdin.close()
@@ -193,7 +194,7 @@ def erase(folder, names):
     check(folder.resolve() == folder and all(n in PINS and n != 'math' for n in names), 'scratch ownership')
     owned = {'registration.tmp', 'ready', *(n+'.docx' for n in names), *(n+'.pdf' for n in names)}
     for path in folder.iterdir():
-        if path.name in ('math.ttf', 'registration.json', 'owner.json'):
+        if path.name in ('math.ttf', 'registration.json'):
             continue
         check(path.name in owned and path.resolve() == path and path.is_file()
               and path.stat().st_nlink == 1, 'unexpected scratch file')
@@ -201,46 +202,49 @@ def erase(folder, names):
 
 
 def cleanup(folder, names):
+    check(folder.is_dir() and folder.resolve() == folder and not folder.is_junction(), 'scratch path')
     recover(folder)
     erase(folder, names)
     font = folder/'math.ttf'
     if font.exists():
         check(font.resolve() == font and font.is_file() and font.stat().st_nlink == 1, 'temporary font path')
         font.unlink()
-    owner = folder/'owner.json'
-    if owner.exists():
-        owner.unlink()
     folder.rmdir()
+
+
+def owned_folder(path):
+    # Directory creation publishes the complete session-scoped recovery key.
+    return re.fullmatch(re.escape(PREFIX)+r'v2-[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}', path.name)
 
 
 def session(packet, test):
     root = local()/'Temp'
     check(root.resolve() == root and root.is_dir(), 'local scratch')
     for prior in root.glob(PREFIX+'*'):
-        owner = prior/'owner.json'
-        if owner.exists():
-            check(owner.resolve() == owner and owner.is_file() and owner.stat().st_nlink == 1, 'owner path')
-            record = json.loads(owner.read_bytes())
-            check(record['folder'] == str(prior) and record['math'] == PINS['math'], 'scratch owner')
-            cleanup(prior, record['names'])
+        if owned_folder(prior):
+            cleanup(prior, [key for key in PINS if key != 'math'])
         elif (prior/'registration.json').exists():
-            cleanup(prior, [])
+            raise RuntimeError('inspect earlier probe registration before continuing')
     if test == 'restart':
-        check(not list(root.glob(PREFIX+'*/registration.json')), 'stale recovery record')
+        check(not any(owned_folder(p) for p in root.glob(PREFIX+'*')), 'stale probe directory')
         return {}
     before = inventory()
     check(not any(fonts(face) for face in (FACE, 'Sulfur Symbol', 'Tungsten Dings', 'Tungsten Dings 2',
                                           'Tungsten Dings 3', 'Rhodium Web')), 'installed name collision')
-    folder = Path(tempfile.mkdtemp(dir=root, prefix=PREFIX))
+    folder = root/(PREFIX+'v2-'+uuid.uuid4().hex)
+    folder.mkdir(mode=0o700)
+    if test == 'created':
+        os._exit(78)
     owned = {}
     marker = folder/'registration.json'
     names = [key for key in packet if key != 'math']
     try:
-        # Publish ownership before any documents or font bytes are written.
-        with (folder/'owner.json').open('xb') as stream:
-            stream.write(json.dumps(dict(folder=str(folder), math=PINS['math'], names=names)).encode())
-            stream.flush()
-            os.fsync(stream.fileno())
+        if test == 'first-write':
+            with (folder/'math.ttf').open('xb') as stream:
+                stream.write(b'\x00')
+                stream.flush()
+                os.fsync(stream.fileno())
+                os._exit(79)
         with ExitStack() as stack:
             for key, encoded in packet.items():
                 check(key in PINS, 'unexpected input')
@@ -294,16 +298,16 @@ def main():
         finally:
             lock.Close()
     if sys.argv[1:] == ['controller']:
-        packet = json.load(sys.stdin)
+        packet, test = json.load(sys.stdin)
         if not packet:
             session({}, 'restart')
             return
-        session(packet, 'partial' if list(packet) == ['math'] else 'interrupt')
+        session(packet, test)
         raise RuntimeError('missing controller interruption')
     if sys.argv[1:]:
         name, keys, fault = json.load(sys.stdin)
         folder = Path(name)
-        check(folder.parent == local()/'Temp' and folder.name.startswith(PREFIX)
+        check(folder.parent == local()/'Temp' and owned_folder(folder)
               and folder.resolve() == folder and all(key in PINS and key != 'math' for key in keys), 'worker input')
         if sys.argv[1] == 'register':
             try:
@@ -326,7 +330,7 @@ def main():
         check(child(local(), 'contend', [], None, 15) == 75, 'mutex contention')
         print('recovered contention', file=sys.stderr)
         probe = {key: packet[key] for key in ('math', 'equations-reference')}
-        check(child(local(), 'controller', probe, None, 150) == 74, 'controller interruption')
+        check(child(local(), 'controller', probe, 'interrupt', 150) == 74, 'controller interruption')
         artifact, = (local()/'Temp').glob(PREFIX+'*/equations-reference.pdf')
         check(fonts(FACE), 'interrupted registration missing')
         with locked(artifact, artifact.read_bytes(), artifact.stat()):
@@ -341,11 +345,18 @@ def main():
         check(child(local(), 'controller', {}, None, 30) == 0, 'fresh controller recovery')
         check(previous == set((local()/'Temp').glob(PREFIX+'*')) and before == inventory(), 'restart cleanup')
         print('recovered restart', file=sys.stderr)
-        check(child(local(), 'controller', {'math': packet['math']}, None, 30) == 77, 'partial interruption')
-        check(any((local()/'Temp').glob(PREFIX+'*/registration.tmp')), 'missing incomplete journal')
-        check(child(local(), 'controller', {}, None, 30) == 0, 'partial recovery')
-        check(previous == set((local()/'Temp').glob(PREFIX+'*')) and before == inventory(), 'partial cleanup')
-        print('recovered partial', file=sys.stderr)
+        for fault, code in [('created', 78), ('first-write', 79), ('partial', 77)]:
+            check(child(local(), 'controller', {'math': packet['math']}, fault, 30) == code, fault+' interruption')
+            abandoned, = set((local()/'Temp').glob(PREFIX+'*')) - previous
+            if fault == 'created':
+                check(not list(abandoned.iterdir()), 'expected empty folder')
+            elif fault == 'first-write':
+                check((abandoned/'math.ttf').read_bytes() == b'\x00', 'expected interrupted font write')
+            else:
+                check((abandoned/'registration.tmp').read_bytes() == b'{', 'missing incomplete journal')
+            check(child(local(), 'controller', {}, None, 30) == 0, fault+' recovery')
+            check(previous == set((local()/'Temp').glob(PREFIX+'*')) and before == inventory(), fault+' cleanup')
+            print('recovered ' + fault, file=sys.stderr)
         for fault in ('crash', 'removal', 'hang'):
             session({'math': packet['math']}, fault)
             check(initial == existing_windows(), 'existing Word windows changed')
