@@ -19,6 +19,7 @@ import pythoncom
 import win32api
 import win32com.client.dynamic
 import win32event
+import win32file
 import win32gui
 import win32job
 import win32process
@@ -209,34 +210,43 @@ def publish(folder, before, names, interrupt=None):
     win32api.MoveFileEx(str(draft), str(folder/'registration.json'), 8)
 
 
-def cleanup(folder):
+def reconcile(folder):
     check(owned_folder(folder) and folder.parent == local()/'Temp' and folder.is_dir()
           and folder.resolve() == folder and not folder.is_junction(), 'scratch path')
     font, marker = folder/'math.ttf', folder/'registration.json'
     names = set(PINS) - {'math'}
     if marker.exists():
         check(marker.resolve() == marker and marker.is_file() and marker.stat().st_nlink == 1, 'recovery path')
+        original = font.stat()
         verify(font, 'math')
-        raw = marker.read_bytes()
-        published = True
-        try:
-            record = json.loads(raw)
-        except json.JSONDecodeError:
-            # Earlier upgrade controls could die during a direct journal write.
-            # Only an exact incomplete prefix for an unregistered, verified
-            # test font in the older directory format is disposable.
-            before = inventory()
-            check(not folder.name.startswith(PREFIX+'v2-') and not fonts(FACE)
-                  and journal(font, before, []).startswith(raw), 'invalid registration journal')
-            published = False
-            record = dict(file=str(font), sha256=PINS['math'], before=before, names=[])
-        check(record['file'] == str(font) and record['sha256'] == PINS['math'], 'registration record')
-        if published and fonts(FACE):
-            check(g.RemoveFontResourceExW(str(font), 0, None), 'unconfirmed removal')
-        check(not fonts(FACE) and inventory() == record['before'], 'Windows state changed')
-        check(set(record['names']) <= names, 'registration inputs')
-        names = set(record['names'])
+        with locked(font, font.read_bytes(), original):
+            verify(font, 'math')
+            raw = marker.read_bytes()
+            published = True
+            try:
+                record = json.loads(raw)
+            except json.JSONDecodeError:
+                # Earlier upgrade controls could die during a direct journal write.
+                # Only an exact incomplete prefix for an unregistered, verified
+                # test font in the older directory format is disposable.
+                before = inventory()
+                check(not folder.name.startswith(PREFIX+'v2-') and not fonts(FACE)
+                      and journal(font, before, []).startswith(raw), 'invalid registration journal')
+                published = False
+                record = dict(file=str(font), sha256=PINS['math'], before=before, names=[])
+            check(record['file'] == str(font) and record['sha256'] == PINS['math'], 'registration record')
+            if published and fonts(FACE):
+                check(g.RemoveFontResourceExW(str(font), 0, None), 'unconfirmed removal')
+            check(not fonts(FACE) and inventory() == record['before'], 'Windows state changed')
+            check(set(record['names']) <= names, 'registration inputs')
+            names = set(record['names'])
 
+    return names
+
+
+def cleanup(folder):
+    names = reconcile(folder)
+    font, marker = folder/'math.ttf', folder/'registration.json'
     # Only an atomically published registration authorizes GDI removal.
     # Validate the entire scratch inventory before deleting any part of it.
     allowed = {'math.ttf', 'registration.tmp', 'registration.json', 'ready',
@@ -266,27 +276,52 @@ def legacy_interruption():
     os._exit(80)
 
 
+def protected_copy(stack, folder, key, encoded):
+    path = folder/('math.ttf' if key == 'math' else key+'.docx')
+    data = base64.b64decode(encoded, validate=True)
+    owned = {}
+    write_owned(path, data, owned)
+    stack.enter_context(locked(path, data, owned[path]))
+    verify(path, key)
+    return path
+
+
+def check_locked(font):
+    try:
+        handle = win32file.CreateFile(str(font), 0x40000000, 7, None, 3, 0, None)
+    except win32api.error as error:
+        check(error.winerror == 32, 'expected write sharing violation')
+    else:
+        handle.Close()
+        raise RuntimeError('upgrade font writable')
+
+
 def upgrade(data, with_owner, interrupt=False):
     reject_collisions()
     folder = Path(tempfile.mkdtemp(dir=local()/'Temp', prefix=PREFIX))
-    font = folder/'math.ttf'
     before = inventory()
     try:
         if with_owner:
             (folder/'owner.json').write_text(json.dumps(dict(folder=str(folder), math=PINS['math'], names=[])))
-        font.write_bytes(base64.b64decode(data, validate=True))
-        verify(font, 'math')
-        publish(folder, before, [], 81 if interrupt else None)
-        check(not fonts(FACE) and g.AddFontResourceExW(str(font), 0, None) == 1, 'upgrade registration')
-        check(fonts(FACE), 'upgrade enumeration')
-        # This checked registration provides the real same-name collision.
-        active = set(folder.parent.glob(PREFIX+'*'))
-        try:
-            upgrade(data, with_owner, interrupt=True)
-        except InstalledFace:
-            check(set(folder.parent.glob(PREFIX+'*')) == active and fonts(FACE), 'collision changed state')
-        else:
-            raise RuntimeError('missing upgrade collision refusal')
+        with ExitStack() as stack:
+            font = protected_copy(stack, folder, 'math', data)
+            check_locked(font)
+            publish(folder, before, [], 81 if interrupt else None)
+            stack.callback(reconcile, folder)
+            check(not fonts(FACE) and g.AddFontResourceExW(str(font), 0, None) == 1, 'upgrade registration')
+            check(fonts(FACE), 'upgrade enumeration')
+            check_locked(font)
+            # This checked registration provides the real same-name collision.
+            active = set(folder.parent.glob(PREFIX+'*'))
+            try:
+                upgrade(data, with_owner, interrupt=True)
+            except InstalledFace:
+                check(set(folder.parent.glob(PREFIX+'*')) == active and fonts(FACE), 'collision changed state')
+            else:
+                raise RuntimeError('missing upgrade collision refusal')
+            check(child(folder, 'release', [], None, 30) == 0, 'upgrade recovery')
+            check(not fonts(FACE) and inventory() == before, 'upgrade removal')
+            check_locked(font)
         check(child(local(), 'controller', {}, None, 30) == 0, 'upgrade retry')
         check(not folder.exists() and not fonts(FACE) and inventory() == before, 'upgrade cleanup')
     finally:
@@ -309,7 +344,6 @@ def session(packet, test):
     folder.mkdir(mode=0o700)
     if test == 'created':
         os._exit(78)
-    owned = {}
     names = [key for key in packet if key != 'math']
     try:
         if test == 'first-write':
@@ -321,12 +355,9 @@ def session(packet, test):
         with ExitStack() as stack:
             for key, encoded in packet.items():
                 check(key in PINS, 'unexpected input')
-                path = folder/('math.ttf' if key == 'math' else key+'.docx')
-                data = base64.b64decode(encoded, validate=True)
-                write_owned(path, data, owned)
-                stack.enter_context(locked(path, data, owned[path]))
-                verify(path, key)
+                protected_copy(stack, folder, key, encoded)
             publish(folder, before, names, 77 if test == 'partial' else None)
+            stack.callback(reconcile, folder)
             result = child(folder, 'register', names, test, 340 if not test else 120)
             if test == 'interrupt':
                 check(result == 76 and (folder/'equations-reference.pdf').stat().st_size > 0, 'restart export')
@@ -377,6 +408,9 @@ def main():
         folder = Path(name)
         check(folder.parent == local()/'Temp' and owned_folder(folder)
               and folder.resolve() == folder and all(key in PINS and key != 'math' for key in keys), 'worker input')
+        if sys.argv[1] == 'release':
+            reconcile(folder)
+            return
         if sys.argv[1] == 'register':
             try:
                 sys.exit(register(folder, keys, fault))
