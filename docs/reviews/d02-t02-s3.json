@@ -1,0 +1,128 @@
+{
+  "ref": "D02 T02 \u00a73",
+  "title": "Symbols and equations in Word",
+  "implementation_sha": "f1279c7199e953240e29238822765c05d6de9d46",
+  "date": "2026-12-20",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/02-fonts/D02-T02-s3.md",
+      "verdict": "fixed",
+      "writer_model": "gpt-6"
+    }
+  ],
+  "checks": [
+    "Desktop Word -> passed two runs, seven rendered controls and thirteen recovery checks. 393 unit tests and 443 references passed.",
+    "pack.yml -> green check, archives, measured (11), measured (42), remaining, fontforge, site-label, quality (0 through 5) and registry https://github.com/rizonesoft/ImpossibleFonts/actions/runs/50561294815"
+  ],
+  "completion": {
+    "report": "docs/reviews/02-fonts/D02-T02-s3.md",
+    "verdict": "capped",
+    "candidate": "8360ada7b5b7af99969fb323a7ae72b1ecf33589",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "filed": [],
+    "writer_model": "gpt-6"
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/02-fonts/D02-T02-s3.md",
+    "candidate": "cd82ac370cc5cafbc42480626217c03844f9ff17",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ],
+    "writer_model": "gpt-6"
+  },
+  "schedule_sha": "cd82ac370cc5cafbc42480626217c03844f9ff17",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "finding_classes": true,
+    "recurrence_cap": 3,
+    "replan_cap": 2,
+    "threat_model": true,
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 9,
+  "pass_cap": 33,
+  "writer_model": "gpt-6",
+  "reconciliations": [
+    {
+      "run": "2026-12-19T22:38:01Z",
+      "candidate": "1df7b35d3b7364557372e667ccf6a4ace48c9fab",
+      "writer_model": "gpt-6"
+    },
+    {
+      "run": "2026-12-19T23:00:23Z",
+      "candidate": "c279188f963e42491b4e7252fefe1cc53375b8d6",
+      "writer_model": "gpt-6"
+    },
+    {
+      "run": "2026-12-19T23:17:13Z",
+      "candidate": "db7b1ccb552f45ae5ed86db9cf3a1ca7ecfd46df",
+      "writer_model": "gpt-6"
+    },
+    {
+      "run": "2026-12-19T23:34:32Z",
+      "candidate": "d771f750e9a9adbbb9fb41500ad670e615a5cfdb",
+      "writer_model": "gpt-6"
+    },
+    {
+      "run": "2026-12-19T23:55:27Z",
+      "candidate": "552684e8291f8a13235457deb7b9b6ceff610c02",
+      "writer_model": "gpt-6"
+    },
+    {
+      "run": "2026-12-20T00:18:20Z",
+      "candidate": "8360ada7b5b7af99969fb323a7ae72b1ecf33589",
+      "writer_model": "gpt-6"
+    }
+  ]
+}

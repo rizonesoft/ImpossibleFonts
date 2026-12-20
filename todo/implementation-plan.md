@@ -47,7 +47,7 @@ Sections: 21 | Checklist items: 128
 | [x]    | D02 T01 §9  | Sync and drift detection with the SDK's symbols | none                          | 8     |
 | [x]    | D02 T02 §1  | One checker run over all 35 families            | none                          | 7     |
 | [ ]    | D02 T02 §2  | Greek and Cyrillic in Calcium                   | windows-host, third-party     | 6     |
-| [ ]    | D02 T02 §3  | Symbols and equations in Word                   | windows-host, office          | 7     |
+| [x]    | D02 T02 §3  | Symbols and equations in Word                   | windows-host, office          | 7     |
 | [-]    | D02 T02 §4  | Names checked before the first stable release   | none                          | 2     |
 | [ ]    | D02 T02 §5  | Variable fonts with names of their own          | none                          | 5     |
 | [ ]    | D02 T02 §6  | Francium Book                                   | windows-host                  | 5     |
@@ -58,6 +58,6 @@ Sections: 21 | Checklist items: 128
 | [ ]    | D02 T02 §11 | Greek and Cyrillic in the display families      | none                          | 6     |
 | [ ]    | D02 T02 §12 | Every remaining open point answered             | none                          | 6     |
 
-Progress: 25/38 verified sections, 1 withdrawn, 9 ready to run now.
+Progress: 26/38 verified sections, 1 withdrawn, 8 ready to run now.
 
-Checklist: 192/249 items completed (includes Commit items).
+Checklist: 193/249 items completed (includes Commit items).

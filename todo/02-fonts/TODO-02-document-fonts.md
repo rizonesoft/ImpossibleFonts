@@ -33,7 +33,7 @@ title: "TODO-02 -- Document Fonts"
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | One checker run over all 35 families | D01 T02 §7 | [x] |
 | 2 | §2 | Greek and Cyrillic in Calcium | §1, D01 T02 §4 | [ ] |
-| 3 | §3 | Symbols and equations in Word | D01 T02 §1, D01 T02 §5 | [ ] |
+| 3 | §3 | Symbols and equations in Word | D01 T02 §1, D01 T02 §5 | [x] |
 | 4 | §4 | Names checked before the first stable release | -- | [-] |
 | 5 | §5 | Variable fonts with names of their own | D01 T02 §3, D01 T02 §4 | [ ] |
 | 6 | §6 | Francium Book | §1, D01 T02 §3 | [ ] |
@@ -166,9 +166,12 @@ Sulfur Symbol and Manganese Math were never opened in Word, which has its own wa
 - [x] Compare Cambria Math and Manganese Math in `tests/word_documents.py` (Manganese Math family notes). Done when: actual font and ink boundaries pass, planted clipping fails, and the review checks placement, joins and spacing for every construct. Cheaper substitute: one screenshot.
 - [x] Repair any demonstrated defects in `families/` build sources per AGENTS.md. Done when: regressions fail before and pass after, changed fonts are versioned, rebuilt with both specimens, WOFF2, docs, measurements, quality reports and pack, and a repeat opening passes. Cheaper substitute: a note.
 - [x] Record the evidence under `docs/reviews/02-fonts/` and update family and collection claims per docs/private-metrics.md. Done when: public sheets show only our faces and the scope distinguishes Word from Excel and OS substitution. Cheaper substitute: a claim without pictures.
-- [ ] Commit: `fonts: symbols and equations proved in Word`
+- [x] Commit: `fonts: symbols and equations proved in Word`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tests/word_documents.py` must open both pairs in desktop Word, reject exported swapped slots, fallback, clipping, insufficient accent extension, a broken join and changed wrapping from an altered advance and exit 0 on two clean runs. Run Linux fixture and failure tests, full unittest discovery and pack check. For font repairs also run isolated rebuilds, widths, quality check and site gates.
+
+> **Verified:** 2026-12-20 | §3 | f1279c7199e953240e29238822765c05d6de9d46
+> **Review:** `docs/reviews/d02-t02-s3.json`
 
 ## 4. Names checked before the first stable release
 
