@@ -243,6 +243,8 @@ Five variable families collide with static faces despite some distinct filenames
 
 ## 6. Francium Book
 
+> **Started:** 2026-12-20T12:20Z
+
 Franklin Gothic Book is a common Office font and nothing replaces it. The collection left it out because there was no copy to measure. This PC has both of its files.
 
 **Phase:** 2

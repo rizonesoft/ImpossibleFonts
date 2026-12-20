@@ -21,7 +21,7 @@ OPEN_FAMILIES = frozenset((
     "Boron|Calcium|Carbon|Cerium|Cesium|Cobalt Mono|Comic Neue|Comic Neue Light|Copper|"
     "Copper Light|DejaVu Sans|DejaVu Sans Condensed|DejaVu Sans Mono|EB Garamond|Fira Sans|"
     "Fira Sans Black|Fira Sans ExtraBold|Fira Sans ExtraLight|Fira Sans Light|Fira Sans Medium|"
-    "Fira Sans SemiBold|Fira Sans Thin|Francium|Francium Demi|Francium Demi Cond|Francium Heavy|"
+    "Fira Sans SemiBold|Fira Sans Thin|Francium|Francium Book|Francium Demi|Francium Demi Cond|Francium Heavy|"
     "Francium Medium|Francium Medium Cond|Francium Variable|Francium Variable Thin|Germanium|"
     "Germanium Medium|Germanium SemiBold|Gold|Gold ExtraBold|Gold Medium|Gold SemiBold|"
     "Inconsolata|Indium|Indium Black|Indium Display|Indium Display Black|"

@@ -887,6 +887,15 @@ class Command(unittest.TestCase):
 
 
 class CommitCheck(unittest.TestCase):
+    def test_book_label(self):
+        private = runpy.run_path(str(ROOT / "scripts/private_fonts.py"))["private"]
+        with TTFont(ROOT / "system/Francium-Medium.ttf") as font:
+            for family in ("Francium Book", "Francium Book Extra"):
+                font["name"].setName(family, 1, 3, 1, 1033)
+                data = io.BytesIO()
+                font.save(data)
+                self.assertEqual(private(data.getvalue()), family != "Francium Book")
+
     def test_open_variable_labels(self):
         private = runpy.run_path(str(ROOT / "scripts/private_fonts.py"))["private"]
         names = ["Argon", "Germanium", "Gold", "Tellurium Mono"]
