@@ -194,24 +194,31 @@ Sixteen family names are also used by other fonts.
 
 ## 5. Variable fonts with names of their own
 
-The variable fonts of Argon, Germanium, Gold and Tellurium Mono carry the family and PostScript names of the static ones, so a person who installs both gets a broken list. Francium, Indium, Nickel Mono and Selenium UI already call theirs Variable.
+Five variable families collide with static faces despite some distinct filenames. All four named TTF pairs and ten Neodymium collection members need distinct installed identities. Silicon's static optical families already differ from its variable family.
 
 **Phase:** 2
-**Needs:** none
+**Needs:** windows-host
 **Surface:** no
+**Threat model:** Linux CI and WSL with pinned Python recipes, reviewed public downloads and the licensed Windows reader for private measurements. Use existing isolated build, publication and rollback controls. Refuse missing, duplicated, linked, special, escaping, malformed or changed inputs and outputs. Keep private data outside git. Serialize publication against other writers, avoid overwriting unrelated changes, test interrupted publication and clean retry. Never change installed fonts on this host.
+
+**Corrected 2026-12-20:** The original four-family list missed the variable TTC and regional WOFF2s. A name clash concerns family, full, unique and PostScript identities including variation prefixes and instances. Style labels and licence strings may repeat. Keep filenames and CSS aliases stable for existing URLs. Document how installed and local font references change. Rebuild static files at the new versions and compare non-name behavior with the previous pack.
 
 **Build order:**
 
-1. Rename them in the build source. Done when: the names differ.
-2. Say it. Done when: the docs and the site name them.
+1. Prove the pre-change collisions and register the new open family labels. Done when: the old fonts fail and a separate registration push passes CI before adding binaries.
+2. Fix family sources, rebuild and publish the complete affected set. Done when: isolated rebuilds agree, web and installed files match the recipes, and previous URLs work.
+3. Verify coverage, compatibility and actual specimens. Done when: the checks below pass, a reverted identity fails, and the release archive and installed pack are consistent.
 
-- [ ] Give the variable fonts of `argon`, `germanium`, `gold` and `tellurium-mono` the family name with the word Variable in their build sources. Done when: no name of a variable font equals one of a static font. Cheaper substitute: a warning in the README.
-- [ ] Refuse such a clash in `tests/test_names.py` over all files under `families/*/fonts/`. Done when: the four old fonts fail it. Cheaper substitute: a list of exceptions.
-- [ ] Raise the version of the four and list the change in `CHANGELOG.md` and their docs. Done when: web pages that used the old name find the new one there. Cheaper substitute: a silent change.
-- [ ] Use the new names in the specimens. Done when: the pages show the same text as before. Cheaper substitute: leaving the old file.
+- [ ] Register the reviewed open labels in `scripts/private_fonts.py` per docs/private-metrics.md. Done when: the range check trusts them before the first font push and still rejects unrelated labels. Cheaper substitute: edit the check alongside the binaries.
+- [ ] Give the variable fonts of `argon`, `germanium`, `gold`, `tellurium-mono` and `neodymium` the family suffix Variable in the respective build recipes (family docs). Done when: all face identities, explicit and derived PostScript names and localized records distinguish them from statics without breaking style linking. Cheaper substitute: a warning.
+- [ ] Refuse clashes in `tests/test_names.py` over every font in `families/*/fonts/` per the section goal. Done when: inventories cover TTC members and WOFF2, the old affected families fail and in-memory reversions of each identity class fail. Cheaper substitute: a list of exceptions.
+- [ ] Raise all five family versions in `pack/families.json` and sources per AGENTS.md. Done when: name versions and head revisions agree, static identities and advances are preserved and all isolated outputs match. Cheaper substitute: change metadata alone.
+- [ ] Document the migration in `CHANGELOG.md` and family docs per AGENTS.md. Done when: a reader can find the new installed names, unchanged filenames and CSS aliases. Cheaper substitute: silent rename.
+- [ ] Refresh both specimen copies and `site/` from the sources per AGENTS.md. Done when: web files and labels are current, sample text and appearance are preserved and real browser checks pass. Cheaper substitute: stale web copies.
+- [ ] Regenerate `system/` and reports per AGENTS.md. Done when: width, quality, pack, archive and reproducibility gates prove the new versions. Cheaper substitute: ship just the variable files.
 - [ ] Commit: `fonts: variable fonts have their own names`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exits 0, and the new test fails when its production change is reverted.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exits 0. Run the name regressions against the old binaries and controlled reversions, isolated builds, width audit, OTS, quality, pack and site checks, and browser audit. Check all release assets and notify the OS on release.
 
 ## 6. Francium Book
 
