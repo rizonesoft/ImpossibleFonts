@@ -32,7 +32,7 @@ Sections: 17 | Checklist items: 121
 
 ### Phase 2: Font quality
 
-Sections: 21 | Checklist items: 131
+Sections: 21 | Checklist items: 135
 
 | Status | Reference   | Deliverable                                     | Needs                         | Items |
 | ------ | ----------- | ----------------------------------------------- | ----------------------------- | ----- |
@@ -49,7 +49,7 @@ Sections: 21 | Checklist items: 131
 | [ ]    | D02 T02 §2  | Greek and Cyrillic in Calcium                   | windows-host, third-party     | 6     |
 | [x]    | D02 T02 §3  | Symbols and equations in Word                   | windows-host, office          | 7     |
 | [-]    | D02 T02 §4  | Names checked before the first stable release   | none                          | 2     |
-| [ ]    | D02 T02 §5  | Variable fonts with names of their own          | windows-host                  | 8     |
+| [ ]    | D02 T02 §5  | Variable fonts with names of their own          | windows-host                  | 12    |
 | [ ]    | D02 T02 §6  | Francium Book                                   | windows-host                  | 5     |
 | [ ]    | D02 T02 §7  | The whole pack in real Windows programs         | windows-host, display-session | 6     |
 | [ ]    | D02 T02 §8  | Greek and Cyrillic in Germanium                 | none                          | 6     |
@@ -60,4 +60,4 @@ Sections: 21 | Checklist items: 131
 
 Progress: 26/38 verified sections, 1 withdrawn, 8 ready to run now.
 
-Checklist: 193/252 items completed (includes Commit items).
+Checklist: 193/256 items completed (includes Commit items).
