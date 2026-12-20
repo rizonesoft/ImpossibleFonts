@@ -21,7 +21,7 @@ CREATED = {'Gold-Bold': 3880186382,
  'Gold-SemiBold': 3880186382,
  'Gold-SemiBoldItalic': 3880186400,
  'Gold[wght]': 3880186382}
-VERSION = "1.001"
+VERSION = "1.002"
 UPM = 1000
 # Windows clipping box: tall enough for Windows-1252 and Latin Extended-A at every weight (measured: 886 / -317)
 WIN_ASC, WIN_DESC = 890, 320
@@ -161,7 +161,11 @@ def rename(f, style_is_italic):
         elif n.nameID == 13:
             n.string = LIC
         elif n.nameID == 3:
-            n.string = f"{VERSION};RZNT;" + s.split(';')[-1].replace('EBGaramond', 'Gold')
+            n.string = f"{VERSION};RZNT;" + s.split(';')[-1].replace('EBGaramond', 'GoldVariable')
+        elif n.nameID in (1, 4, 16):
+            n.string = s.replace('EB Garamond', 'Gold Variable')
+        elif n.nameID in (6, 25) or n.nameID in {i.postscriptNameID for i in f['fvar'].instances}:
+            n.string = s.replace('EBGaramond', 'GoldVariable')
         elif n.nameID == 5:
             n.string = f"Version {VERSION}"
         else:

@@ -5,11 +5,31 @@ import sys
 import freetype
 from types import SimpleNamespace
 
+import fontbakery.checks.conditions  # registers Font.outlines_dict
 import fontbakery.checks.unreachable_glyphs as reachable
 
 from fontbakery import cli, testable
 from fontbakery.checks.opentype.monospace import check_monospace
 from fontTools.ttLib import TTFont
+
+
+class OutlineCache:
+    # WORKAROUND: FontBakery 1.1 retains every CJK outline dictionary until
+    # exit, even on CFF faces. Evaluate the original condition unchanged and
+    # let those dictionaries go when their checks finish.
+    def __init__(self):
+        self.original = testable.Font.outlines_dict
+
+    def __get__(self, face, owner):
+        if face is None:
+            return self
+        cached = self.original
+        if "CFF " in face.ttFont:
+            return cached.func(face)
+        return cached.__get__(face, owner)
+
+
+testable.Font.outlines_dict = OutlineCache()
 
 
 class PackFont(TTFont):

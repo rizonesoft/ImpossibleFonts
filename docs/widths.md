@@ -1,6 +1,6 @@
 # Widths and line metrics
 
-Measured on 2026-12-19.
+Measured on 2026-12-20.
 
 11 families match every shared advance across directly compared styles. The counts cover the listed desktop and web pairs. Variable files use the default instance. A match does not guarantee the same line breaks. Kerning, shaping and fallback also affect layout.
 
@@ -10,7 +10,7 @@ Max em is the largest absolute advance difference as a fraction of an em. The ni
 
 Shared character coverage SHA-256 `0338a9f5f8c110cdec8efc6b1bfaac078d589281618d1b66638d775de0be89f3`
 
-## Argon 1.101 (exact)
+## Argon 1.102 (exact)
 
 Public layout SHA-256 `4f4fff8bc823fdef50a0d8b42f624aacadc2472a6edc9bdcf7d04740c8c0061a`
 
@@ -87,7 +87,7 @@ Calcium-Regular matches all 69 monotonic Greek letters.
 
 Calcium-Regular matches all 96 Cyrillic letters.
 
-## Germanium 1.101 (partial)
+## Germanium 1.102 (partial)
 
 Public layout SHA-256 `d483c6b5df69dfb6cb4071bd2bbe40c519c2df50426ed25200882860c62d1c13`
 
@@ -226,7 +226,7 @@ Public layout SHA-256 `93676e39a05548589075adfd6d22bdff9ad78b8b3dcb19d549b62fa73
 | Platinum-Italic | direct | 663 | 0 | 0 | ========= |
 | Platinum-Regular | direct | 663 | 0 | 0 | ========= |
 
-## Gold 1.001 (partial)
+## Gold 1.002 (partial)
 
 Public layout SHA-256 `b0467373e85f6a37cbfa9ff1ce64c90139f3b8d1e653309660c305e65f540b8a`
 

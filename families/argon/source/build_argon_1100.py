@@ -8,7 +8,7 @@ import ttfautohint
 import respace as R
 
 FAMILY = "Argon"
-VERSION = "1.101"
+VERSION = "1.102"
 VENDOR = "RZNT"
 DESCRIPTION = ("Argon is the Impossible OS document sans serif, derived from Arimo with additional symbols, "
                "fraction and figure features, a slashed zero and alternate forms for I and l.")

@@ -1,4 +1,4 @@
-# Germanium 1.101
+# Germanium 1.102
 
 [Current pack checks](../../../docs/quality/germanium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
@@ -6,7 +6,7 @@
 
 Germanium is a serif for articles, web pages, email and e-books that ask for **Georgia**. It builds on Gelasio.
 
-- Version: 1.101 (16 December 2026). See Version history at the end.
+- Version: 1.102 (20 December 2026). See Version history at the end.
 - Base: **Gelasio** 1.008 (variable, weight 400 to 700) by Eben Sorkin / Sorkin Type, from the official
   Google Fonts repository (github.com/google/fonts, `ofl/gelasio`). Gelasio is designed to be metric compatible with Georgia; checked against Georgia itself, it was off in
   a few places, which 1.100 fixes (see Metric compatibility).
@@ -126,8 +126,9 @@ smcp, subs, sups, tnum, zero, plus kerning and mark positioning from Gelasio.
 
 ## Install
 
-- **Windows**: open `fonts/ttf`, select the eight files, right-click and choose Install. (Or install the
-  two files in `fonts/variable` instead; don't install both sets.)
+Choose Germanium Variable for adjustable weight. Static names stay the same. Replace the previous variable files and update saved family names and CSS local() references. Filenames, specimen aliases and URLs stay the same. Impossible OS installs the static files only.
+
+- **Windows** Select the files in `fonts/ttf` and choose Install. You can also install the variable files.
 - **macOS**: double-click the files in `fonts/ttf` (or `fonts/variable`) and click Install Font.
 - **Linux**: copy the files to `~/.local/share/fonts/` (or `/usr/share/fonts/`) and run `fc-cache -f`.
 - **Web**:
@@ -179,6 +180,8 @@ Changed when the ten families were checked against each other:
 The collection index is `README.md` in the parent `impossible-fonts` folder.
 
 ## Version history
+
+- 1.102 gives variable fonts distinct installed names.
 
 - 1.101 corrects the embedded description and release identifiers without changing glyph drawings or spacing.
 

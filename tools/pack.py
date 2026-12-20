@@ -6,7 +6,7 @@
 
 system/ is what belongs in C:\\Impossible\\Fonts, flat, with the licences beside it. A consumer imports that one
 folder, so git's tree id for it is the pack's identity: an equal id means equal names and equal bytes. Static
-fonts only, because the variable ones share family names with them and only one of the two may be installed.
+fonts only for consistent selection in legacy applications. Optional variable families ship separately.
 Needs fontTools, unicodedata2 and uharfbuzz (tools/requirements.txt).
 """
 import argparse

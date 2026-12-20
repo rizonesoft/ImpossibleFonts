@@ -274,6 +274,15 @@ class Rebuild(unittest.TestCase):
                 self.assertEqual(rb.main(["iodine"]), 1)
                 self.assertRegex(errors.getvalue(), cause)
 
+    def test_open_variable_recipes_are_isolated(self):
+        recipes, _ = rb.catalogue(ROOT)
+        for slug in ("neodymium", "tellurium-mono"):
+            with self.subTest(slug=slug):
+                self.assertNotIn(slug, rb.MEASURED)
+                with self.assertRaisesRegex(ValueError, slug):
+                    rb.validate_recipe(slug, [["python3", "-I", "source/build.py"]])
+                self.assertEqual(recipes[slug], [["python3", "-I", "/recipe.py", slug]])
+
     def test_open_recipes(self):
         recipes, _ = rb.catalogue(ROOT)
         for slug in "iodine neon neodymium cobalt-mono tellurium-mono carbon titanium".split():
@@ -475,7 +484,7 @@ class Rebuild(unittest.TestCase):
         import widths
         with TTFont(ROOT / "families/argon/fonts/ttf/Argon-Bold.ttf") as font:
             digest = widths.fingerprint({"Argon-Bold": widths.layout(font)})
-        return dict(measured_from={"Argon-Bold": None}, layout_sha256=digest, version="1.101")
+        return dict(measured_from={"Argon-Bold": None}, layout_sha256=digest, version="1.102")
 
     def test_interrupted_donor_and_retry(self):
         import json

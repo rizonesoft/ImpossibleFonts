@@ -70,7 +70,7 @@ class Widths(unittest.TestCase):
                     ROOT / "families/argon/fonts/woff2/Argon-Regular.woff2") as font:
                 font["name"].setName("Version 9.999", 5, 3, 1, 0x407)
                 with self.assertRaisesRegex(ValueError, "version"):
-                    w.check_version(font, "1.101", "Argon-Regular")
+                    w.check_version(font, "1.102", "Argon-Regular")
 
     def test_script_counts(self):
         face = example()
@@ -88,16 +88,16 @@ class Widths(unittest.TestCase):
         for kind in ("ttf", "woff2"):
             path = ROOT / "families/argon/fonts" / kind / ("Argon-Regular." + kind)
             with TTFont(path) as font:
-                w.check_version(font, "1.101", "Argon-Regular")
+                w.check_version(font, "1.102", "Argon-Regular")
                 font["head"].fontRevision = 9.999
                 with self.assertRaisesRegex(ValueError, "version"):
-                    w.check_version(font, "1.101", "Argon-Regular")
-                font["head"].fontRevision = 1.101
+                    w.check_version(font, "1.102", "Argon-Regular")
+                font["head"].fontRevision = 1.102
                 for record in font["name"].names:
                     if record.nameID == 5:
-                        record.string = "Version 1.1019".encode(record.getEncoding())
+                        record.string = "Version 1.1029".encode(record.getEncoding())
                 with self.assertRaisesRegex(ValueError, "version"):
-                    w.check_version(font, "1.101", "Argon-Regular")
+                    w.check_version(font, "1.102", "Argon-Regular")
 
     def test_lines(self):
         for pos, (field, index) in enumerate([(k, i) for k in ("hhea", "typo", "win")

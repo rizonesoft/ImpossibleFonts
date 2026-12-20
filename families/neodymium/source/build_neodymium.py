@@ -17,7 +17,7 @@ import re, sys
 from fontTools.ttLib import TTFont, TTCollection
 from fontTools.ttLib.tables.DefaultTable import DefaultTable
 
-VERSION = 1.000
+VERSION = 1.001
 SUFFIX = " Modifications (c) 2026 Rizonetech / Impossible OS."
 UI_ASC, UI_DESC = 1050, -270          # line height 1.32 em (base: 1.448 em)
 LIC = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
@@ -42,12 +42,23 @@ def fix_names(f, ui=False):
     name.names = [r for r in name.names if r.platformID != 1]  # Windows records only, as the static OTCs
     if 'fvar' in f and not f['OS/2'].fsSelection & 0x61:  # variable default is named Regular: set REGULAR
         f['OS/2'].fsSelection |= 0x40
+    if 'fvar' in f:
+        family = rename_str(name.getDebugName(1), ui) + " Variable"
+        prefix = family.replace(" ", "")
+        instances = {i.postscriptNameID for i in f['fvar'].instances}
+        name.setName(prefix, 25, 3, 1, 0x409)
     for r in list(name.names):
         i = r.nameID; s = r.toUnicode()
         if i == 0:
             s = s.rstrip() + ("" if SUFFIX.strip() in s else SUFFIX)
         elif i in (7, 11):
             name.removeNames(nameID=i); continue
+        elif 'fvar' in f and i in (1, 4, 16):
+            s = family
+        elif 'fvar' in f and (i == 6 or i in instances):
+            s = prefix + "-" + s.split("-")[-1]
+        elif 'fvar' in f and i == 3:
+            s = f"{VERSION:.3f};RZNT;{prefix}-Thin"
         elif i == 3:
             ps = rename_str(name.getDebugName(6), ui); s = f"{VERSION:.3f};RZNT;{ps}"
         elif i == 5:

@@ -95,5 +95,5 @@ The folder's git tree id is its identity, as it is for every import of the OS.
 | --- | --- |
 | A separate font manager program | Windows has none; the owner withdrew it on 2026-12-15 |
 | Loading every font at boot | 166 MB of memory for fonts that mostly stay unused |
-| Shipping the variable fonts as well | They share family names with the static ones, and only one may be installed |
+| Shipping the variable fonts as well | Static styles support legacy applications and keep the pack smaller |
 | Showing substitutes in font lists | Windows does not; a document should name the font it really uses |

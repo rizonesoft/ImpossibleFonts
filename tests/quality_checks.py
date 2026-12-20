@@ -100,6 +100,19 @@ class Publication(unittest.TestCase):
 
 
 class Worker(unittest.TestCase):
+    def test_cff_outlines_released_after_use(self):
+        from quality_worker import testable
+        face = testable.Font("Neodymium-Regular-0.ttf")
+        with TTFont(ROOT / "system/Neodymium-Regular.ttc", fontNumber=0, lazy=True) as font:
+            face.ttFont = font
+            glyph = font.getBestCmap()[65]
+            font.getGlyphSet()
+            with patch.object(font, "getGlyphOrder", return_value=[glyph]):
+                outlines = face.outlines_dict
+                self.assertEqual(next(iter(outlines))[0], glyph)
+                self.assertTrue(next(iter(outlines.values())))
+                self.assertNotIn("outlines_dict", vars(face).keys())
+
     def test_bitmap_reader_closes_source(self):
         with warnings.catch_warnings(record=True) as recorded:
             warnings.simplefilter("always", ResourceWarning)

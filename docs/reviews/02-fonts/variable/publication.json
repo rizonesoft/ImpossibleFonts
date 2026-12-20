@@ -1,0 +1,866 @@
+{
+  "CHANGELOG.md": [
+    "25aa889c2f84a43d7625136a883f792934d39d4cd33e09dafde8dd95800feef6",
+    "b11f034adbed214b223f371d60c80bfccb8d2b3e15cb3cd46e052424867c9d07"
+  ],
+  "docs/collection/README.md": [
+    "3650cc8d4bd47e144b525a7a5e734ffba3e769571b84c9da7929f67b5414fa8d",
+    "abcb0cc34cdfbb2d8199e77b36ef3951d9aaab46893103e01b2fcb101a93a98f"
+  ],
+  "docs/quality/argon.md": [
+    "e4cf13e2c0996ce728f40fc06ab57f4623f7b8e926a43d72a87f6a332e7c276d",
+    "1a4bc4636437729c8e9313ff62d52fa59c43224fd61828d8d05b424fdb05fa9a"
+  ],
+  "docs/quality/germanium.md": [
+    "5e5e135fe0353761cae5d2e17039ed2ac8c45b19b9516e0c7975d04c4c12df9d",
+    "c9720a40ba421f8b298302203110cd0c7c1d6d90a00602acc135fbdfdb314106"
+  ],
+  "docs/quality/gold.md": [
+    "367c79eb605b144953a807c049ec9f20169ee4114e3b192d2a67cc56b6b951ed",
+    "491a5b42aaf3ddc27b6b7dd4d089df3cfb2d86492593fd42b86fbb2b2419c9c7"
+  ],
+  "docs/quality/ledger.json": [
+    "2d660dcfc50e33f53e3c3ab59d6f0dbc442fac0d8f63c29285ec6c727bc68104",
+    "98fcdc60487cced3761277c26d6ed15846e351e1df3b5aae0ac7c9b1cf45b759"
+  ],
+  "docs/quality/neodymium.md": [
+    "a15a23e4372e17b446d4d089ccf08815398b7d1b866b3ff8f1bd776c5f005833",
+    "0c32d58906a1fa4973abe9c9c796b0d5646a75eaa366aa58e21d35543d591590"
+  ],
+  "docs/quality/tellurium-mono.md": [
+    "fb1a200ceca676917ef5e8017e23d16cff73e6da2539bcbecfd1b7850251aaf1",
+    "ed3685b1c159ce4d7df53aa3ea74cdfd97d22afa3a0ec81b31eb2430c9e0bc28"
+  ],
+  "docs/specs/2026-12-15-font-system-design.md": [
+    "f08e857d79629690253d7998e3390516918d062449bc4f408313c901d44e686a",
+    "2613cc4517781f4787ad89e4cf6022ddd9f4c64dc1b83cf13e90289fb55a099c"
+  ],
+  "docs/widths.md": [
+    "af9e109db0681c53ef03e8be7cad7ebfcf80d73aa61b71f7d71c17b0393f4174",
+    "48853db91b5496272d3eef467b7e15e7032170cba2f3368e618d8d683f8e881f"
+  ],
+  "families/argon/docs/README.md": [
+    "745a1a48a940b8068a1b35ca4d4d255f24c9a7b2cf504c1e066e75712888e477",
+    "96845260a5ced68f3836440fbd55b67d8b7def768d259036deb3a36ddcfa3e5b"
+  ],
+  "families/argon/fonts/ttf/Argon-Bold.ttf": [
+    "3e8503c4be44c6808f49711aff3bce71b5270af6a459dc0d1c4a2445e6020097",
+    "178fbd9b9b0a40c984ac8cbc02bf6cf7ef40e3172642511fe3bc7e4d7e1b3a84"
+  ],
+  "families/argon/fonts/ttf/Argon-BoldItalic.ttf": [
+    "bb8fe149c11a4189621acee46947f879c00493679361c3e304de05ded8d332cb",
+    "a1abc47dcf72000531e681d1e045964df213a97101251d119d02fc03563cf09b"
+  ],
+  "families/argon/fonts/ttf/Argon-Italic.ttf": [
+    "e8f1bae1e7a98256c64db151409efdf5ebde84ae01aa05dc246a507dc180ed7a",
+    "fdd4a6b76819d81e16a58dc78dbe7be3659ca9a705e3a917a03ec07f8b50c1b9"
+  ],
+  "families/argon/fonts/ttf/Argon-Medium.ttf": [
+    "b75b3604d41cf1bcddab78da85cdf3083f08a2d752612b5df30f74d505118357",
+    "eaeb5cd21422482fcc1efe46fdb7e14f6fa34db8ff682dec4e151828ec7978c8"
+  ],
+  "families/argon/fonts/ttf/Argon-MediumItalic.ttf": [
+    "b77a9d05e5db5db85d8bf3ed10e3ff1a9d33bb69e620a0c7d910c98395713313",
+    "163d21cb82b7c5815935e6aac1a5dff7f5b6a77412ee091f1e912c3e939f4471"
+  ],
+  "families/argon/fonts/ttf/Argon-Regular.ttf": [
+    "bd025c888c8d4c1e1c35804e45c0ff6e43418c4c9a76654840f2bd4f067e181c",
+    "1bb1b51264a8175ac9235435031878ee1246e2d4e9654dde7fe272297de94344"
+  ],
+  "families/argon/fonts/ttf/Argon-SemiBold.ttf": [
+    "3fc964aac85ae61a2624bf0b096429149977ece43fea83124e32629ce31ad608",
+    "34cd83dc559669811136ee455a336121e7df1439587b120ee8975f85f0ece63f"
+  ],
+  "families/argon/fonts/ttf/Argon-SemiBoldItalic.ttf": [
+    "e0972050457d10bdbe564aa6ac358a9c4dbe81339a4e880c74dc7683486cf50f",
+    "6bc89f0ac8eb206de24f744d78ddef50273908ada7992f11c7f642148fceb3d8"
+  ],
+  "families/argon/fonts/variable/Argon-Italic[wght].ttf": [
+    "fb22abcb6eaab53fb9a08b7a8296808156bca7acbe19595375d5b27eea551954",
+    "7d03d134ea757a60855653cb28617dbab4d5adcfc23b28807afe5d976f04c071"
+  ],
+  "families/argon/fonts/variable/Argon[wght].ttf": [
+    "7ad6c44e6dc858eb3a9e152ab0dad717583581c86a5954fbcbbfc715e3312a36",
+    "1ba0b02e3aee228deeb9a456c9f9ad74bf1960feac631a290c90606cf4ffffe0"
+  ],
+  "families/argon/fonts/woff2/Argon-Bold.woff2": [
+    "730aca35d6ce465a175a2f13d0869198f5e46c74e36938dbf003160485472ea0",
+    "7f5ae605aeaf1fa74c3c9150bbe6bb844435896aa990c7ff5aa5f8b7e5a6dd11"
+  ],
+  "families/argon/fonts/woff2/Argon-BoldItalic.woff2": [
+    "05889e0c14e551ed603f9b435b23c653d9c079d699d1689ef62dbb0f96da40b5",
+    "20812b06dd170b3a4b95b629edd54bb6695fc444dc614a177b8bee24fa87e507"
+  ],
+  "families/argon/fonts/woff2/Argon-Italic.woff2": [
+    "20b38c9274541c7b08c688256112fcc4325e35d073016a79417bd1d79b76bc46",
+    "65a121d07649d086c0de49a7cfbdf524af324a87c24568e31b4bf1f2a2502ca0"
+  ],
+  "families/argon/fonts/woff2/Argon-Italic[wght].woff2": [
+    "ce738af3c1e85bccaf4581da0a23ee4c102c8417ea2d18a9979763c911c4fbbe",
+    "15e95a231c3ffc89e389e6f59d8a0b91bf982ffab0bc830ec42c3c286253f73e"
+  ],
+  "families/argon/fonts/woff2/Argon-Medium.woff2": [
+    "ea527f7a3c6d43e7d8f6ca4f2b5c3c56a8b53a1b65e49b3ff5837e010491f06f",
+    "91aaceb4d5e6afe500ea5f403afab12c97371186a047270f466cf8e0ad6432bc"
+  ],
+  "families/argon/fonts/woff2/Argon-MediumItalic.woff2": [
+    "cf5848bd01efa80cc3717daf3b63add22c129bcc2f3a9ad00e87041e11ca6d13",
+    "3319a5460980751572a6012c9ff4e7ae3f6930fcbc0aaee500f58bede74ca4c9"
+  ],
+  "families/argon/fonts/woff2/Argon-Regular.woff2": [
+    "cf58e64cc16c15faeb121eab8f8de2bdcbb634d943bcaf09500f4fc8047513d2",
+    "307b582dc202efcec8ccd0429008b5687742457cafdcd2411524f4ef3b95fa0d"
+  ],
+  "families/argon/fonts/woff2/Argon-SemiBold.woff2": [
+    "eca9e7ddcd74e4a0711f4e982462bf7c0c4ecda34b361a6a818e5084437a123a",
+    "c1c9af5fe5e9615791290d3a16d9da1cedde77a9b937d06804126dd4bba3787f"
+  ],
+  "families/argon/fonts/woff2/Argon-SemiBoldItalic.woff2": [
+    "dd15c8a20f9ee9a6d01cee1d12830530fe0b74bcdb23bbda6b7ca2089d8244bd",
+    "e28081fc7474cb078111c1f98f650005cb702479fd417a065c706258a43148ed"
+  ],
+  "families/argon/fonts/woff2/Argon[wght].woff2": [
+    "6d3b446283bea2e16b6b296369e2949c47625ca5ca19a8a221b22b678ffde9c2",
+    "3d01fc40dd46ecdb629da4022510dbfff69302a09a1f1c8a1dbe38bb16e9b7cf"
+  ],
+  "families/argon/specimen/f/Argon-Italic-VF.woff2": [
+    "ce738af3c1e85bccaf4581da0a23ee4c102c8417ea2d18a9979763c911c4fbbe",
+    "15e95a231c3ffc89e389e6f59d8a0b91bf982ffab0bc830ec42c3c286253f73e"
+  ],
+  "families/argon/specimen/f/Argon-VF.woff2": [
+    "6d3b446283bea2e16b6b296369e2949c47625ca5ca19a8a221b22b678ffde9c2",
+    "3d01fc40dd46ecdb629da4022510dbfff69302a09a1f1c8a1dbe38bb16e9b7cf"
+  ],
+  "families/argon/specimen/index.html": [
+    "05dbdd0d9ed6526c3d98e856d345d666438ac4da08c6f6c05355d13e2bbf388f",
+    "41254f8964e368070042f2e2ad13b37b7937d21e3e2aa185dc96640952edcfed"
+  ],
+  "families/germanium/docs/README.md": [
+    "515ad4c9c756c40e8974ad34abdb0d0e1c767b141ac33954d54701d3af7f8a9e",
+    "b4a62446e45768cb58325ead5518e4427899593c367bb15a04a438e508a78629"
+  ],
+  "families/germanium/fonts/ttf/Germanium-Bold.ttf": [
+    "7e014d1bb58950ddd710941a2a4610401ae2070cb5f06faf1a807904d4cb7919",
+    "e4f75cab286fa96c1883eb440ac859c7385d62291f0ac81d6b1749b6d6d07c85"
+  ],
+  "families/germanium/fonts/ttf/Germanium-BoldItalic.ttf": [
+    "4b5c5593f9ce483ef1c0d3452476f65d1fc21007d357d4bb6eca449b9c691041",
+    "868c533460d5591701dfd2152567d252611d46b6abac2c28a31595fbf7d0974d"
+  ],
+  "families/germanium/fonts/ttf/Germanium-Italic.ttf": [
+    "96eff9f2fadf83fcbdfa6f22d34f6966efd8518b4cbd660e6de9174af805e7fa",
+    "59aebe7e290f9a54c9905d23559b44710f7f1629870f6a88a9ef2260a4da01f1"
+  ],
+  "families/germanium/fonts/ttf/Germanium-Medium.ttf": [
+    "30c08a87565d47ab1fd63b9db9939e452cdf76155dbb20e3069ecad79b7b1b8c",
+    "458271367d05f9a18dbbbec5a26e0650d6922affa03fd85d51106c7e164b36de"
+  ],
+  "families/germanium/fonts/ttf/Germanium-MediumItalic.ttf": [
+    "78b5aa88b0f6838f4da0adff79ac99fc51718151229f62af30d01b40d00407f1",
+    "0c82cf4200e00c0545c00b641b101e1830f1c90b34d2e1334dd3d17834d67a30"
+  ],
+  "families/germanium/fonts/ttf/Germanium-Regular.ttf": [
+    "ae47d327c3491701e636c1b7afdfd1e45c3caa10320a9c7623056a47bc1dcd8f",
+    "e9feef3fe3916b472d00404be99425815cd352297f0272b7bc380a38aef8889e"
+  ],
+  "families/germanium/fonts/ttf/Germanium-SemiBold.ttf": [
+    "09434fa21239e07e4418f31fe49d17b877ee1a78c843d7b928a37155ce0757c1",
+    "35cd323d53d9867d33e435222c1e2ab5c0d55c6001b6d08aae56a72e701f303d"
+  ],
+  "families/germanium/fonts/ttf/Germanium-SemiBoldItalic.ttf": [
+    "27d0001a34cad364d14a5717164309fba08e72f947ae6f2284e67b0732963d3d",
+    "f7d1319eaa0a5484d5f89a1dd56a7f761c7a149359b6ae06427c47a68e8bc130"
+  ],
+  "families/germanium/fonts/variable/Germanium-Italic[wght].ttf": [
+    "4c552200432a7be0b87a74adf15b8628ae7e0bfbd28838a8328f6ef893db7aad",
+    "6300ebd7ed501365eee978ab604e589bd2971e189f3910d903e7d4b0e7cb85a0"
+  ],
+  "families/germanium/fonts/variable/Germanium[wght].ttf": [
+    "761b96386856c70a57cd9d29165f3511ffba29136671c48fe572257d6aae85ed",
+    "336e146c3a41450b4080ae7370fd05e847734a9eff7404441a80e3ba2d47f8a5"
+  ],
+  "families/germanium/fonts/woff2/Germanium-Bold.woff2": [
+    "ef99654d478b4e53f2ba81560307db886f8a4d59b2448558f90837f0ffd334bd",
+    "f94d0978e86e4937a2972767d2c722c8519231ba70dc08e141522ca46d52b4f6"
+  ],
+  "families/germanium/fonts/woff2/Germanium-BoldItalic.woff2": [
+    "0dfe1406c132faef8d912480de56a8c98bad1be34858dad0f1fe08b16bbb0b91",
+    "0baa590ebcae5ecd4dfc3ca780d957cbd98cf2aa8d67e6f8366e122f439446e5"
+  ],
+  "families/germanium/fonts/woff2/Germanium-Italic.woff2": [
+    "d0bc72682336b0dc96a40bd3552557d4a06b6f04b22b06e86375d52e850e6c00",
+    "81dc6a7611a14a47e13bdc8b7cc3f94feab2a4e216fe1b3918fb15da8f5d45a4"
+  ],
+  "families/germanium/fonts/woff2/Germanium-Italic[wght].woff2": [
+    "d9730f8257ade366ad305295e846aca85fb51f4cdc1030f5b32f3fadf8ae9c59",
+    "9553ecdba1a018435d2387a27a54d491fd2b68b16528c698003d3ede0fd09904"
+  ],
+  "families/germanium/fonts/woff2/Germanium-Medium.woff2": [
+    "a68c7ca565fa9c83ee14f7d48c47f3b74e168de7a24e9bc88d46c1f7e9b47e03",
+    "33d7199c85dc229b8ceb47271a771e3499cd58760d485478e327716c222248f8"
+  ],
+  "families/germanium/fonts/woff2/Germanium-MediumItalic.woff2": [
+    "1696b57d26a7eccf9dc1f7793a50e544fd3b40ac2b376f9fc467506343d0b6a8",
+    "b0511cdddb0a7278a282a7422e2c900b2cd62f672eb4f47780851c850b58d7d9"
+  ],
+  "families/germanium/fonts/woff2/Germanium-Regular.woff2": [
+    "f45595bdf8ab5dee3cf419bd12e593d21fc581f8775f7d1837b32fbaf3f47532",
+    "b36e7249a2f5a9d1aef4681211b3cc8a412a6a77a5c9622864f2796bc002868f"
+  ],
+  "families/germanium/fonts/woff2/Germanium-SemiBold.woff2": [
+    "093fa675c578a348816fa2450d4aaa4cf7655bd31fe2092b9fb54d77abdaaed0",
+    "dec8ae2b82f0190fc02a02877319b1c12e2bf937b65208c8d7d67fbc4d0037bc"
+  ],
+  "families/germanium/fonts/woff2/Germanium-SemiBoldItalic.woff2": [
+    "1cb8656b33897daf71a2fa216e09c2674f878159799e7d258a0a7da49b167b01",
+    "edfc599e3a901e89528cfcd577cf4ad4df7789f51bec9a499f74bc4c790a3e7a"
+  ],
+  "families/germanium/fonts/woff2/Germanium[wght].woff2": [
+    "ebbfbd870635682fa08903d16e4578d4644022b4b99e89e8d0d393e24feea8b3",
+    "f7a685f8e255491cbafb838833920433ad41bb8ccb3a08afb892c2e29962e7e5"
+  ],
+  "families/germanium/specimen/f/Germanium-Italic-VF.woff2": [
+    "d9730f8257ade366ad305295e846aca85fb51f4cdc1030f5b32f3fadf8ae9c59",
+    "9553ecdba1a018435d2387a27a54d491fd2b68b16528c698003d3ede0fd09904"
+  ],
+  "families/germanium/specimen/f/Germanium-VF.woff2": [
+    "ebbfbd870635682fa08903d16e4578d4644022b4b99e89e8d0d393e24feea8b3",
+    "f7a685f8e255491cbafb838833920433ad41bb8ccb3a08afb892c2e29962e7e5"
+  ],
+  "families/germanium/specimen/index.html": [
+    "33964b720a4fb64b1e6471f6a5b0ea010f232f689dfada818d7fc0b1c1cdb715",
+    "92332a3c3384dd8f1f577ffae166b902326b7899a630c8fde1b9e42529dd89a8"
+  ],
+  "families/gold/docs/README.md": [
+    "8cb519ac65bdaab21261f0b24269843ca475cb4bb5ad79d8933c6b5324a54131",
+    "07e45d2f2aa69cc829dafc8622fff911af628259abf3d48753abad3423123c61"
+  ],
+  "families/gold/fonts/ttf/Gold-Bold.ttf": [
+    "0c2bf8dd68e59db5902f93b0e69ac39ae7ad8734b47969d74c853d54f2e9e18a",
+    "201b96d94d17687ca43b378123d333be05ad27af4786ecb806e3c7308156232c"
+  ],
+  "families/gold/fonts/ttf/Gold-BoldItalic.ttf": [
+    "062da0da27a6ad23714729c624ea25f0231dd821439ac1fbe1ca0180da95c1e9",
+    "962d427b17e504f73f7a7abdb7979d74463e61124c92a819d2b512f8064d7e5a"
+  ],
+  "families/gold/fonts/ttf/Gold-ExtraBold.ttf": [
+    "995641ada6017f56643d7ec80152a17cac9fe266ff7e4b49eae0b472867dbc24",
+    "792d0ec1a89798047ae51c0deb60df930e382979ac75b963529215e113c510dc"
+  ],
+  "families/gold/fonts/ttf/Gold-ExtraBoldItalic.ttf": [
+    "be66dd9e760b0ad7d1e6ea1ad3e8c444911646f9266174dde63cad706f1a6afa",
+    "0c55fa250b228eeb565d5ebdd0482d8e8daf07a1d6ebfa7050e0e0fc9348a088"
+  ],
+  "families/gold/fonts/ttf/Gold-Italic.ttf": [
+    "0c60ffc96ca77f2b28605f2c09a6f887f2cad8a3a1a13a7e1ecaf964c4054ea1",
+    "82873d2831ef61b608539e3f90374919fb7450a727f29ccbe221b1fb3beaa76c"
+  ],
+  "families/gold/fonts/ttf/Gold-Medium.ttf": [
+    "b085199a4d1c0ebbc6b3f79f0d1c22f1875a9244de6b9d3db43dcf3ec2335120",
+    "9a79de55836e36e69b0bff881b91b2ad29db0592c5b380d8e21a406668d80cfe"
+  ],
+  "families/gold/fonts/ttf/Gold-MediumItalic.ttf": [
+    "c5ea8c4ff96aab58623a0da866d29053c29ac82330756b92d8a1f60b941d9b63",
+    "efa17b5866d4b48196b83d9f9b043e74adefbc9317569b68ec970b2f9a182074"
+  ],
+  "families/gold/fonts/ttf/Gold-Regular.ttf": [
+    "03dc85d924d2c9a360cfc9e1f233a342439ba6dd25601c07e102e02e54b8918e",
+    "35a238990189044a639ae654358be2868ea9762a4fc41f62d4d03e81bc62ffd5"
+  ],
+  "families/gold/fonts/ttf/Gold-SemiBold.ttf": [
+    "c4f0aeee0836ea541cbd82a1b143f13bc2472e254076f6d4dd4f0a52af8e4065",
+    "4ad9e514c28a43aad6de38116d51f0ff56634ba21dd2a6f449977c551ae9ebf8"
+  ],
+  "families/gold/fonts/ttf/Gold-SemiBoldItalic.ttf": [
+    "b0a154af8918e990d97f904a0cb40d0a6cb42f74fdc1d33821dd02feffbb0bc8",
+    "492bc010ad8c2b452b4b68b810955c554d5c65bb21786641dd1430d4433dd1ce"
+  ],
+  "families/gold/fonts/variable/Gold-Italic[wght].ttf": [
+    "66a47a9936a01b763fb565adab6e99ca6a05d0ec25389310bba791f105f35229",
+    "23b911176be5484daee2bcbfe9e47f0f685e44a86e8582a348b671f468ed9031"
+  ],
+  "families/gold/fonts/variable/Gold[wght].ttf": [
+    "bd991e3ed60fd20f973076f05cb78d1497ea45f6f431ece2e6aa06997e29db66",
+    "f86fc8cb67d3a335c3cd6a83421d513709690fe011a179d95f861778e9cabee0"
+  ],
+  "families/gold/fonts/woff2/Gold-Bold.woff2": [
+    "a17a2eb2617b7dd460b7e90aa0ebd94e64debb6c3858d1aaf63374f9a2eb3ac6",
+    "24ef8097e02c1ad682f1225d2c9e460d815452af1de96f8b9fcc66a451c190c9"
+  ],
+  "families/gold/fonts/woff2/Gold-BoldItalic.woff2": [
+    "a8e1e1a22521a9d6ea68b552cd08fbdfd5b76648338924bfa822e42b0aab20a7",
+    "f52bd7569236af9b1fbee4627b5ef167b4886bff8411cab6b3b04d4e0a849248"
+  ],
+  "families/gold/fonts/woff2/Gold-ExtraBold.woff2": [
+    "a756b2bc233be909bd7482ae80c929ad2c07f5823f676f1af08d065ad9e20011",
+    "5692a42ee70310ee837091b0ebbd8752793468f95875e07f56adb538f88330cb"
+  ],
+  "families/gold/fonts/woff2/Gold-ExtraBoldItalic.woff2": [
+    "5923630441434c78c689398aea2a85018c583ebe4695c23b398a589cb08a6d4f",
+    "41c59ffc035cc3d89954b6d127bc9469bc206a1781f6ed53285cd4113bf48006"
+  ],
+  "families/gold/fonts/woff2/Gold-Italic.woff2": [
+    "00a0d9a72e43326d18295328c21bb11318a3e87efb3f21e7966252f09339046e",
+    "97fbe154cd9872f96f552e00453f93a5ed39dd5dffe3c82728ad08808982928d"
+  ],
+  "families/gold/fonts/woff2/Gold-Italic[wght].woff2": [
+    "4cad7918ccc9ac63749c926df308238580c1128d817ac6e835b1bce444d67893",
+    "40a8ddcd1517b8294791a6671031585c15a456a28f760b881367ecb16a9e585e"
+  ],
+  "families/gold/fonts/woff2/Gold-Medium.woff2": [
+    "35cb1f7cbf986c867c7e5285eca6dc25bd880ce153ff35b5a17d209c8daca295",
+    "4f91ba5bd665b84eeab0af43b65e24d0093569eae667e45abb3883ad1fd49d92"
+  ],
+  "families/gold/fonts/woff2/Gold-MediumItalic.woff2": [
+    "554ce1b5f0c2c98899dac84ae48cfa623325d842098581f0bdd4833f0d94ead4",
+    "02f768d541049ded496f1e9f0597b6f91e41a91501b5061afc6b493169f702de"
+  ],
+  "families/gold/fonts/woff2/Gold-Regular.woff2": [
+    "38021d95f4b8aae1a9dd3a9ab004c230c48b61fda8f385db738c0a146b6fad68",
+    "a968d22ce128ab7bcaa1748ff2976c247d6bba5e5c0b7ce4d5ad7ca0550c8481"
+  ],
+  "families/gold/fonts/woff2/Gold-SemiBold.woff2": [
+    "e8982f54d2b3e60307a11da91efba4582af67e5ac82cefa60235308b52c1b607",
+    "a2a04f1d3d45a3e6f78b2f7e48faf5cd54b235fe49416f738357276986ef9acd"
+  ],
+  "families/gold/fonts/woff2/Gold-SemiBoldItalic.woff2": [
+    "cc87ac21112797385d9c2860ddce4ae6a511be85a629bf4530152f8898127cfb",
+    "ec0d96d32fb64ee309720cf5275141eed2c43a5862869f899c67931cab8845f8"
+  ],
+  "families/gold/fonts/woff2/Gold[wght].woff2": [
+    "4a518c68968ccd20e40ff9233704ed78b854589ae7d7b66238d772c94e3c7e93",
+    "500efb199ca9b33f525f9ab70bca0c95b78eae796d2edd8609dfd35390e3a9c0"
+  ],
+  "families/gold/specimen/f/Gold-Italic-VF.woff2": [
+    "4cad7918ccc9ac63749c926df308238580c1128d817ac6e835b1bce444d67893",
+    "40a8ddcd1517b8294791a6671031585c15a456a28f760b881367ecb16a9e585e"
+  ],
+  "families/gold/specimen/f/Gold-VF.woff2": [
+    "4a518c68968ccd20e40ff9233704ed78b854589ae7d7b66238d772c94e3c7e93",
+    "500efb199ca9b33f525f9ab70bca0c95b78eae796d2edd8609dfd35390e3a9c0"
+  ],
+  "families/gold/specimen/index.html": [
+    "ffbf1d9788377247479b1bce7e0a4712eea31762edc27a3f3108eaa08e0fb75f",
+    "216af76f818f2bbc66eddb6780a186ce77b49e93ab50e61c8767c0419251832d"
+  ],
+  "families/neodymium/docs/README.md": [
+    "84726570b6e24330aef312a7bfc0916c00b5041bcc4854f2d0840f639837b547",
+    "7fb2662330bd593f5e190b0e00dd1c4619a21d1003ea80390d6801dcd95d4521"
+  ],
+  "families/neodymium/fonts/otc/Neodymium-Bold.ttc": [
+    "53bc329a38499d612d39d2f1e97ab346f4e4b026d2adc7407ef8defcd62ffe7a",
+    "11434627441d6efb47c2a4b0edfe63d98914ea7479576049e02b92d6e7381751"
+  ],
+  "families/neodymium/fonts/otc/Neodymium-Light.ttc": [
+    "f4df2b7c8ebe21c095fab85cfe0122a75b89523a007945d25c0b17bb7b53f63a",
+    "012e8de1c1ac6780f1aea789cebd0754fe8328274448710e54f45ec4cdf0fc2c"
+  ],
+  "families/neodymium/fonts/otc/Neodymium-Regular.ttc": [
+    "ed6eb3e2f000d28143f7201e208c97ce1e6a8555829545d6ffa25af721a85955",
+    "6e87ebb6e681eef6658af30fc8c66d600eba7c799e5e754c6d55815cada41311"
+  ],
+  "families/neodymium/fonts/variable/Neodymium-VF.ttc": [
+    "cc8ca8605a36f96ce1a0434f9f6440047153c7e64568ce71f438f635980659a2",
+    "f9adb2310a1b512b72fef8c23c31d5469462dd05e5195004060a9385cbfaca53"
+  ],
+  "families/neodymium/fonts/woff2/NeodymiumHK-VF.woff2": [
+    "9657c7fdbcd14a1ee15ec1415f7bb782f4de219ffff4d50bce1e3150779cfcc6",
+    "237a39f6b62fc5c348f966da527fdb7af0759334dcfe323a1459fe4a3de7f317"
+  ],
+  "families/neodymium/fonts/woff2/NeodymiumJP-VF.woff2": [
+    "51b9b673b34cdd6e5aee690e4ad5adcca51a9e11eebf7dbc80cdad6dbf455e5c",
+    "a6e6e685ddda14324ad9862531ab798c0fd2811c193aeccf7e4289acac9adfc4"
+  ],
+  "families/neodymium/fonts/woff2/NeodymiumKR-VF.woff2": [
+    "68083e13ffadfd86c7fc435e0f7d92279b570d9ffc1e9e7ea2ffe7c256b0cf96",
+    "5fb0c7ee639ef9ca1453736a6a9e652e6212ff25feb349593980b5b690bc92c2"
+  ],
+  "families/neodymium/fonts/woff2/NeodymiumSC-VF.woff2": [
+    "f66d485b7abb4c4705d61dc2b53b015eaefac86431f860cb0efe3142542d97a5",
+    "f61244a8b4df1a17f3063203721238bd0d4f3607d945890b2548f37599a9a664"
+  ],
+  "families/neodymium/fonts/woff2/NeodymiumTC-VF.woff2": [
+    "03355a0870729afb32c79d06fef26aaed2a5c6b8f34bb103e0e6f37663863dac",
+    "ee0a1bc855aa3b9b3b7f61b4fbe87b6a24763856c20e4528bd24bfabcfb0cb03"
+  ],
+  "families/neodymium/specimen/f/BaseHK.woff2": [
+    "91220082bf0a63917e2e5dd53a0611f94f897bb346a962696ad620996c43cd45",
+    "4226706e636d91fbaf700f2fe2f12b646bc0a4d9d8aa88c88ed57ac2f1447308"
+  ],
+  "families/neodymium/specimen/f/BaseJP.woff2": [
+    "557712e904e768a456784e810b4ea2d3a4eb6ee081bf09650af6328d7542fe6f",
+    "723378c3f243fd6fc7779dfad6ead3ca3a3acaeb5509c6cacc5d8610ba499580"
+  ],
+  "families/neodymium/specimen/f/BaseKR.woff2": [
+    "b8ce6aeadfd2f6e276e70f69fbf8258d1f360affbfddea754f911880e7a486a9",
+    "27cf31169661d3892c5f9025654ccc738d13c30328b2937112d13dcbdc9a2771"
+  ],
+  "families/neodymium/specimen/f/BaseSC.woff2": [
+    "d26e0cdeb9cba4e699d7a4c18f25b4ab3e75a8326003fb5f81b1031c32bcabbb",
+    "81d238f2429b9abe8720bd5d1fc7cd03a6cc1e857b8ea5ab51aba9295ada3819"
+  ],
+  "families/neodymium/specimen/f/BaseTC.woff2": [
+    "482b903495fb191845788cffec43cb7ee0463719ad4067f009e87a8873fe5b85",
+    "f1648ce4e4bc825153ea20f6ce55a0727b04f994f3a43e689c78489913d70ba0"
+  ],
+  "families/neodymium/specimen/f/NeodymiumHK.woff2": [
+    "027f1b0d2f39c00e3a1e5949ed812168b1a03734645f73e05d4336f2eb4eb6a5",
+    "936fc384ae414cde8f5d962b50e643865a591b8b100e415cddadc189a2c181bb"
+  ],
+  "families/neodymium/specimen/f/NeodymiumJP.woff2": [
+    "140c84dc054c3b0e92139911e2ed93e30347e854b83c732d3616425a7d027808",
+    "a18a8b1c547eca22deff033b0ce659dabb70effd8b3c0bbaa45a50d80f9d6045"
+  ],
+  "families/neodymium/specimen/f/NeodymiumKR.woff2": [
+    "5415f0f334c977e37e6ff6e1acc60578b5a5572e7fa4e7108d804ad58400d4a2",
+    "ea5c18df1523c3c6a6c027a1f504d95f8e1b93131e19a872f6603350f9efba06"
+  ],
+  "families/neodymium/specimen/f/NeodymiumSC.woff2": [
+    "ad04a866a1385bbec49f40259b8306a4ad2f84b743e1c01b5b37c0c62dbb66e9",
+    "786a2b6742deadaf48068364945c723edbcd933b429ce66f6255c8788931f790"
+  ],
+  "families/neodymium/specimen/f/NeodymiumTC.woff2": [
+    "8734ee57b0ed531d2b9a9dd42f89aa54b540fdb418717cc1e20135ecc7340d29",
+    "a2baf7e20ec861cf845c7db956c52ae77df05fad0c0658a082160cf6a7aef057"
+  ],
+  "families/neodymium/specimen/f/NeodymiumUIHK.woff2": [
+    "f37ee5f238ec11537e28b20c08c62ce554deb42726e4facf33f686dcb506e307",
+    "75c0fe1037306b06172c4e1e74c552780b19fb264c6ec11d077302b2ae7aec05"
+  ],
+  "families/neodymium/specimen/f/NeodymiumUIJP.woff2": [
+    "54aa719b4a35d4462e8d6087fbf699e54c56f6efcd7c4ffb20820ce2ed483520",
+    "90e82330fefe40a128a635aa22c63e2866700490207d1f5c8f66b42771e73594"
+  ],
+  "families/neodymium/specimen/f/NeodymiumUIKR.woff2": [
+    "1e7ca05a73995191b4a319904e2645aaf1faad9cbe53c184b9ccdcdbc3fde5da",
+    "74871a2bea9d5274cfd1ec9356fab137e36bf4036d2e7c93ac590eee7d9e7f8f"
+  ],
+  "families/neodymium/specimen/f/NeodymiumUISC.woff2": [
+    "ceb55d9ad3c8d26a228e7a36004d46a94476002d4bc3fb96e1cc61af5990a585",
+    "61dddf7d84a5f42ac4988e3a0f1a083e0991151bfb8f712c47f62c407028a237"
+  ],
+  "families/neodymium/specimen/f/NeodymiumUITC.woff2": [
+    "2684ec383dae4b571b66a33b28a50676bcbf8d290beccffa2a3ce51a8ec27b00",
+    "d65c19121babc8f3c5478e1af1986bb359e07d9585d3e705a1d762eef67de5d5"
+  ],
+  "families/neodymium/specimen/index.html": [
+    "3ca2ee69611acc1ec74bcb3ea535f0b9e0385c3c2bb897a0c6e16b1117299636",
+    "4c303f0025d9769f460d132dfd5d132344f28e6dd0e1277b504360b831cdeb7c"
+  ],
+  "families/tellurium-mono/docs/README.md": [
+    "4f0825dae8baf29ced099f4315c72c85eec7bccba5993319cef5106d84d9ee4d",
+    "8ccbd70fd988a37ba134038b56a5702f783a366bf21d59f512acf7291f8e4d59"
+  ],
+  "families/tellurium-mono/fonts/ttf/TelluriumMono-Bold.ttf": [
+    "e6ba81ec0b74a1dc2d2bd80a569ed1ece3e1a04cda62944b82aac9819bd6f20f",
+    "42848eec93e8185e42d077939dc4bd378698979dde8d7ef0031952db1cc999e2"
+  ],
+  "families/tellurium-mono/fonts/ttf/TelluriumMono-BoldItalic.ttf": [
+    "0596f9046cd4288d7fa74b4742ed1e541faa0d036c02b93b1bf7c64c274b6062",
+    "73f0acb9dd1f4a3d02dc8de86a4439c3f4fa6adacf83dfc16e5755d5126e1585"
+  ],
+  "families/tellurium-mono/fonts/ttf/TelluriumMono-ExtraLight.ttf": [
+    "768bfec67789a150c6018b9865672273a3bac52f23e135f959bed7cad8b2821b",
+    "bed0a1c1b2309d54bb571ecb481b02221fd64af8c5bac30371b0772c62754e24"
+  ],
+  "families/tellurium-mono/fonts/ttf/TelluriumMono-ExtraLightItalic.ttf": [
+    "b3115b49afdf2c9d8bcb4fbe7f04d7f2d56dd596ee4d67b22e921d70d0474d92",
+    "01dc07cd16e477ed17e0af91bec16cecd88632dc039946077610b6cffc4b7365"
+  ],
+  "families/tellurium-mono/fonts/ttf/TelluriumMono-Italic.ttf": [
+    "34702463270c4a409343aa8846a16929e69e96088cf2f6d346a12734bc6fb833",
+    "42b4727d437990c3792217483b827632d51b71a026ad78adaf3e86caf2e463f7"
+  ],
+  "families/tellurium-mono/fonts/ttf/TelluriumMono-Light.ttf": [
+    "b0f1423547b523eadc9fd790e86e61d198bd5eca04e1a56dc1369463770f6e64",
+    "a6839a3b71c1e4993551411f5daed66671ce1519501b3b4c8d892eb451bc7932"
+  ],
+  "families/tellurium-mono/fonts/ttf/TelluriumMono-LightItalic.ttf": [
+    "a6dd44f01c6e7d06e227843852087f02b9a25dfc03d6f6abcd0885846ed71734",
+    "6656f06469baf946471665e6a2e377356d99253ae67a2fc1406678067d53390c"
+  ],
+  "families/tellurium-mono/fonts/ttf/TelluriumMono-Regular.ttf": [
+    "87288432f2bf114d44d8d3902a23fe14062e4b73b44ce724648d71a55e1bf0a0",
+    "3d4d6ed0fee599f8bf63a692bb727afe7192527275d0c5ce42d18ba9c5a9c657"
+  ],
+  "families/tellurium-mono/fonts/ttf/TelluriumMono-SemiBold.ttf": [
+    "947ddc3d01fcda583653966590a51d770584a0efe026afcc783c2ce86e1b7024",
+    "18acb709fbfd0f4989ff3af20b972baaae771e32a62e1adcc627b3bbe7a77fa5"
+  ],
+  "families/tellurium-mono/fonts/ttf/TelluriumMono-SemiBoldItalic.ttf": [
+    "c6a712c004a9c93d9db5bdd75c955f424d35f6729b4627ba61e34082c5604573",
+    "e161c9983c5f209f02db3314b255d969db81afa4c54375d8e88d44f0f57fec9a"
+  ],
+  "families/tellurium-mono/fonts/variable/TelluriumMono-Italic[wght].ttf": [
+    "9f7086d1ecf84e76ee0f0357048d48784a51502281d9ff1406f983c42159b0f1",
+    "be6807af63736988b835b567e5e7eb664ad3401437714e693f1c41d58dc3f3da"
+  ],
+  "families/tellurium-mono/fonts/variable/TelluriumMono[wght].ttf": [
+    "1b06c24c013e98678c5477329a4c5eb663c9b6e1d37fb1cf3591623f6ae8ecba",
+    "a1296585057fdf8e33fe33db10ad47c882a7906e2582b7f56cdad005843a3442"
+  ],
+  "families/tellurium-mono/fonts/woff2/TelluriumMono-Bold.woff2": [
+    "ea14e372dca033fe05a153ec193e35996c2c8a0ab37634e8bff3ef74b19e36fa",
+    "57c381dc64a27ebc203c770d4e624fea84abaf940c55436e30ac3507bd4b707d"
+  ],
+  "families/tellurium-mono/fonts/woff2/TelluriumMono-BoldItalic.woff2": [
+    "9c3283d868808a9b66f3e914b21999682c1bf27a07468fc331c482baf93e9c8b",
+    "706740b98497d6ae795399ab0dd77d5f4d3c887aa6442f153fb9bb0f0b2c5d79"
+  ],
+  "families/tellurium-mono/fonts/woff2/TelluriumMono-ExtraLight.woff2": [
+    "2d30ee76e1bc86b096558214c3f5402edb920c1d706f165165cf6b0e515f0233",
+    "cc1c72d780ce658f0c95610e1cef3daa2508cbf0111992c5c947764f160649d7"
+  ],
+  "families/tellurium-mono/fonts/woff2/TelluriumMono-ExtraLightItalic.woff2": [
+    "06cce75b8f3dd6db0fc5daf97a89609b9b8310728bb18ab3b0757033a816bfd2",
+    "38ae13ad5ceaa4780d52bce4a50b2d8349ddf19469fa60dc46bf2f45767e1142"
+  ],
+  "families/tellurium-mono/fonts/woff2/TelluriumMono-Italic.woff2": [
+    "786866460532882a17c5074476e79b53303a8e0b3a51673dee54b126f31dedac",
+    "21f03b6d86acecb7692254604488c4e6aab7b5a964bc3921c83b1c3258df3214"
+  ],
+  "families/tellurium-mono/fonts/woff2/TelluriumMono-Light.woff2": [
+    "2a6929f11b7f8b76f4128c7215df28cf8e4e4cb01e35d6b158a966ea647df49f",
+    "dbf23d493707c876d4282883a48cbdace7abde86a8ac82a2839f82d173aadcb9"
+  ],
+  "families/tellurium-mono/fonts/woff2/TelluriumMono-LightItalic.woff2": [
+    "0984401988700835329021b4e08d93e52ddb65b8a6fb41bf97a3e7e14f39654b",
+    "22c2a67350555cf896a9c06fd809c5e4b512ef98a988367a82c315884fd52ca3"
+  ],
+  "families/tellurium-mono/fonts/woff2/TelluriumMono-Regular.woff2": [
+    "94aa66c2334a4e54c0bdd7fc22b7573903139cbfe3368c5a34be47a0803beabe",
+    "220fa0f501ea03b3afb7cd026800d806eb62473f8c4618fa65641e381b5f684f"
+  ],
+  "families/tellurium-mono/fonts/woff2/TelluriumMono-SemiBold.woff2": [
+    "26ff4b1722738ce221015deb4cbf633e89bd9b2055ec7990684575b6103a68f9",
+    "91b820ef009518bc854054b6274f821155702c81046f7bbcfd3fdafc9a094d0b"
+  ],
+  "families/tellurium-mono/fonts/woff2/TelluriumMono-SemiBoldItalic.woff2": [
+    "477c88092d88d897a20a899c7ed575457c9fb2224558888d541d73ee240cc724",
+    "c9fe0ce6f370100b44294aa6732a216b7bfbfebe300ec5fe301d3c60d2670b89"
+  ],
+  "families/tellurium-mono/fonts/woff2/TelluriumMono-Variable.woff2": [
+    "901ec94bf453f1dcb66c1fa09d71b1d86bdc0f5a22e8142081cdc99dd4590e63",
+    "0fc56ef82ebe09c1979ff7b1ce1be40bc5deeb8daa2a1beb08f2fcf2971655c6"
+  ],
+  "families/tellurium-mono/fonts/woff2/TelluriumMono-VariableItalic.woff2": [
+    "b00901084427c2eb197b87300959b62262a8e0e5b91dae4c608cfa04c30b4460",
+    "9ccf2e17b48e4677a02f47f289ac12f97729d2004d2527779d0cb842d6ab6b6e"
+  ],
+  "families/tellurium-mono/specimen/fonts/TelluriumMono-Variable.woff2": [
+    "901ec94bf453f1dcb66c1fa09d71b1d86bdc0f5a22e8142081cdc99dd4590e63",
+    "0fc56ef82ebe09c1979ff7b1ce1be40bc5deeb8daa2a1beb08f2fcf2971655c6"
+  ],
+  "families/tellurium-mono/specimen/fonts/TelluriumMono-VariableItalic.woff2": [
+    "b00901084427c2eb197b87300959b62262a8e0e5b91dae4c608cfa04c30b4460",
+    "9ccf2e17b48e4677a02f47f289ac12f97729d2004d2527779d0cb842d6ab6b6e"
+  ],
+  "families/tellurium-mono/specimen/index.html": [
+    "97fb413a539b1a46b575c274b7e5c6e3656e0382d7974e750aa24a28c6e0d705",
+    "f6279997eeac5c7ec4802d10c42aa61bc551d3363413499a2d3c265130ee3df7"
+  ],
+  "pack/families.json": [
+    "040aff9c2f3983a881c737f9736b659ba7f11081d6ccf2b191c31271a2f94b7b",
+    "2fef4db3de273181394e0628a3890bab67b5dcc5756f83845d0316fabc44ffee"
+  ],
+  "site/argon/f/Argon-Italic-VF.woff2": [
+    "ce738af3c1e85bccaf4581da0a23ee4c102c8417ea2d18a9979763c911c4fbbe",
+    "15e95a231c3ffc89e389e6f59d8a0b91bf982ffab0bc830ec42c3c286253f73e"
+  ],
+  "site/argon/f/Argon-VF.woff2": [
+    "6d3b446283bea2e16b6b296369e2949c47625ca5ca19a8a221b22b678ffde9c2",
+    "3d01fc40dd46ecdb629da4022510dbfff69302a09a1f1c8a1dbe38bb16e9b7cf"
+  ],
+  "site/argon/index.html": [
+    "e6950d7fe7d648a50f8c5c577e43b2074cfed19e8307bdbdcee2861e858e2ec7",
+    "d01b7001757ccbf3a2e77b33939dca62581a5f20f95382092f7067df9be5d3a3"
+  ],
+  "site/assets/fonts/Argon-Regular.woff2": [
+    "cf58e64cc16c15faeb121eab8f8de2bdcbb634d943bcaf09500f4fc8047513d2",
+    "307b582dc202efcec8ccd0429008b5687742457cafdcd2411524f4ef3b95fa0d"
+  ],
+  "site/assets/fonts/Germanium-Regular.woff2": [
+    "f45595bdf8ab5dee3cf419bd12e593d21fc581f8775f7d1837b32fbaf3f47532",
+    "b36e7249a2f5a9d1aef4681211b3cc8a412a6a77a5c9622864f2796bc002868f"
+  ],
+  "site/assets/fonts/Gold-Regular.woff2": [
+    "38021d95f4b8aae1a9dd3a9ab004c230c48b61fda8f385db738c0a146b6fad68",
+    "a968d22ce128ab7bcaa1748ff2976c247d6bba5e5c0b7ce4d5ad7ca0550c8481"
+  ],
+  "site/assets/fonts/Neodymium-Regular.woff2": [
+    "ad04a866a1385bbec49f40259b8306a4ad2f84b743e1c01b5b37c0c62dbb66e9",
+    "786a2b6742deadaf48068364945c723edbcd933b429ce66f6255c8788931f790"
+  ],
+  "site/assets/fonts/TelluriumMono-Regular.woff2": [
+    "94aa66c2334a4e54c0bdd7fc22b7573903139cbfe3368c5a34be47a0803beabe",
+    "220fa0f501ea03b3afb7cd026800d806eb62473f8c4618fa65641e381b5f684f"
+  ],
+  "site/germanium/f/Germanium-Italic-VF.woff2": [
+    "d9730f8257ade366ad305295e846aca85fb51f4cdc1030f5b32f3fadf8ae9c59",
+    "9553ecdba1a018435d2387a27a54d491fd2b68b16528c698003d3ede0fd09904"
+  ],
+  "site/germanium/f/Germanium-VF.woff2": [
+    "ebbfbd870635682fa08903d16e4578d4644022b4b99e89e8d0d393e24feea8b3",
+    "f7a685f8e255491cbafb838833920433ad41bb8ccb3a08afb892c2e29962e7e5"
+  ],
+  "site/germanium/index.html": [
+    "76369cafee0422e25de386fec860c84af451e51976983285e3b17954f023a5de",
+    "7b4125cf4f8783a21b4c9592c4da5c337be5ddbd23bcc435baa7517d81d79efb"
+  ],
+  "site/gold/f/Gold-Italic-VF.woff2": [
+    "4cad7918ccc9ac63749c926df308238580c1128d817ac6e835b1bce444d67893",
+    "40a8ddcd1517b8294791a6671031585c15a456a28f760b881367ecb16a9e585e"
+  ],
+  "site/gold/f/Gold-VF.woff2": [
+    "4a518c68968ccd20e40ff9233704ed78b854589ae7d7b66238d772c94e3c7e93",
+    "500efb199ca9b33f525f9ab70bca0c95b78eae796d2edd8609dfd35390e3a9c0"
+  ],
+  "site/gold/index.html": [
+    "060e300a07be3308f0fdab771624edbdb91f6a3a59ca36d1cb2841c1cf4f4f88",
+    "9c058fd3c583a9061509dffebe789280ee5bd125224f561e84ac96f2119580aa"
+  ],
+  "site/index.html": [
+    "318ef07b28ff30d54de3b7c04951ac03933cbd4f7a239c6de70b699003511ade",
+    "85c7b974564d8b8609eea282bf284e079efc6dbc22f6c4992c98b3ed299667a4"
+  ],
+  "site/neodymium/f/BaseHK.woff2": [
+    "91220082bf0a63917e2e5dd53a0611f94f897bb346a962696ad620996c43cd45",
+    "4226706e636d91fbaf700f2fe2f12b646bc0a4d9d8aa88c88ed57ac2f1447308"
+  ],
+  "site/neodymium/f/BaseJP.woff2": [
+    "557712e904e768a456784e810b4ea2d3a4eb6ee081bf09650af6328d7542fe6f",
+    "723378c3f243fd6fc7779dfad6ead3ca3a3acaeb5509c6cacc5d8610ba499580"
+  ],
+  "site/neodymium/f/BaseKR.woff2": [
+    "b8ce6aeadfd2f6e276e70f69fbf8258d1f360affbfddea754f911880e7a486a9",
+    "27cf31169661d3892c5f9025654ccc738d13c30328b2937112d13dcbdc9a2771"
+  ],
+  "site/neodymium/f/BaseSC.woff2": [
+    "d26e0cdeb9cba4e699d7a4c18f25b4ab3e75a8326003fb5f81b1031c32bcabbb",
+    "81d238f2429b9abe8720bd5d1fc7cd03a6cc1e857b8ea5ab51aba9295ada3819"
+  ],
+  "site/neodymium/f/BaseTC.woff2": [
+    "482b903495fb191845788cffec43cb7ee0463719ad4067f009e87a8873fe5b85",
+    "f1648ce4e4bc825153ea20f6ce55a0727b04f994f3a43e689c78489913d70ba0"
+  ],
+  "site/neodymium/f/NeodymiumHK.woff2": [
+    "027f1b0d2f39c00e3a1e5949ed812168b1a03734645f73e05d4336f2eb4eb6a5",
+    "936fc384ae414cde8f5d962b50e643865a591b8b100e415cddadc189a2c181bb"
+  ],
+  "site/neodymium/f/NeodymiumJP.woff2": [
+    "140c84dc054c3b0e92139911e2ed93e30347e854b83c732d3616425a7d027808",
+    "a18a8b1c547eca22deff033b0ce659dabb70effd8b3c0bbaa45a50d80f9d6045"
+  ],
+  "site/neodymium/f/NeodymiumKR.woff2": [
+    "5415f0f334c977e37e6ff6e1acc60578b5a5572e7fa4e7108d804ad58400d4a2",
+    "ea5c18df1523c3c6a6c027a1f504d95f8e1b93131e19a872f6603350f9efba06"
+  ],
+  "site/neodymium/f/NeodymiumSC.woff2": [
+    "ad04a866a1385bbec49f40259b8306a4ad2f84b743e1c01b5b37c0c62dbb66e9",
+    "786a2b6742deadaf48068364945c723edbcd933b429ce66f6255c8788931f790"
+  ],
+  "site/neodymium/f/NeodymiumTC.woff2": [
+    "8734ee57b0ed531d2b9a9dd42f89aa54b540fdb418717cc1e20135ecc7340d29",
+    "a2baf7e20ec861cf845c7db956c52ae77df05fad0c0658a082160cf6a7aef057"
+  ],
+  "site/neodymium/f/NeodymiumUIHK.woff2": [
+    "f37ee5f238ec11537e28b20c08c62ce554deb42726e4facf33f686dcb506e307",
+    "75c0fe1037306b06172c4e1e74c552780b19fb264c6ec11d077302b2ae7aec05"
+  ],
+  "site/neodymium/f/NeodymiumUIJP.woff2": [
+    "54aa719b4a35d4462e8d6087fbf699e54c56f6efcd7c4ffb20820ce2ed483520",
+    "90e82330fefe40a128a635aa22c63e2866700490207d1f5c8f66b42771e73594"
+  ],
+  "site/neodymium/f/NeodymiumUIKR.woff2": [
+    "1e7ca05a73995191b4a319904e2645aaf1faad9cbe53c184b9ccdcdbc3fde5da",
+    "74871a2bea9d5274cfd1ec9356fab137e36bf4036d2e7c93ac590eee7d9e7f8f"
+  ],
+  "site/neodymium/f/NeodymiumUISC.woff2": [
+    "ceb55d9ad3c8d26a228e7a36004d46a94476002d4bc3fb96e1cc61af5990a585",
+    "61dddf7d84a5f42ac4988e3a0f1a083e0991151bfb8f712c47f62c407028a237"
+  ],
+  "site/neodymium/f/NeodymiumUITC.woff2": [
+    "2684ec383dae4b571b66a33b28a50676bcbf8d290beccffa2a3ce51a8ec27b00",
+    "d65c19121babc8f3c5478e1af1986bb359e07d9585d3e705a1d762eef67de5d5"
+  ],
+  "site/neodymium/index.html": [
+    "bd682ad30e356637e01161e36b6cf7d7b9146a01bba71502307acde2855f0c12",
+    "6b752c08282153457fcc3fc61f3495565ccd2a4b31f347e66d9a6cbc81b23ee0"
+  ],
+  "site/tellurium-mono/fonts/TelluriumMono-Variable.woff2": [
+    "901ec94bf453f1dcb66c1fa09d71b1d86bdc0f5a22e8142081cdc99dd4590e63",
+    "0fc56ef82ebe09c1979ff7b1ce1be40bc5deeb8daa2a1beb08f2fcf2971655c6"
+  ],
+  "site/tellurium-mono/fonts/TelluriumMono-VariableItalic.woff2": [
+    "b00901084427c2eb197b87300959b62262a8e0e5b91dae4c608cfa04c30b4460",
+    "9ccf2e17b48e4677a02f47f289ac12f97729d2004d2527779d0cb842d6ab6b6e"
+  ],
+  "site/tellurium-mono/index.html": [
+    "72c82cb5877f5feb2d8a93ec77e07833072a736eac5670341ea4228d98f27cd8",
+    "74ccb01ae74663f7101cb78b09dc6afc19264a23e8f5669af78e7714b98203cb"
+  ],
+  "substitution/45-impossible-os-fonts.conf": [
+    "d5d9d22c42f53a5c93f56d823c1a332ab98f4022f7299041170b80de48637937",
+    "a27c1e995342697cf2b94623c953bb6f8b15d979bc31e3fd1c1758de7d638fbc"
+  ],
+  "system/Argon-Bold.ttf": [
+    "3e8503c4be44c6808f49711aff3bce71b5270af6a459dc0d1c4a2445e6020097",
+    "178fbd9b9b0a40c984ac8cbc02bf6cf7ef40e3172642511fe3bc7e4d7e1b3a84"
+  ],
+  "system/Argon-BoldItalic.ttf": [
+    "bb8fe149c11a4189621acee46947f879c00493679361c3e304de05ded8d332cb",
+    "a1abc47dcf72000531e681d1e045964df213a97101251d119d02fc03563cf09b"
+  ],
+  "system/Argon-Italic.ttf": [
+    "e8f1bae1e7a98256c64db151409efdf5ebde84ae01aa05dc246a507dc180ed7a",
+    "fdd4a6b76819d81e16a58dc78dbe7be3659ca9a705e3a917a03ec07f8b50c1b9"
+  ],
+  "system/Argon-Medium.ttf": [
+    "b75b3604d41cf1bcddab78da85cdf3083f08a2d752612b5df30f74d505118357",
+    "eaeb5cd21422482fcc1efe46fdb7e14f6fa34db8ff682dec4e151828ec7978c8"
+  ],
+  "system/Argon-MediumItalic.ttf": [
+    "b77a9d05e5db5db85d8bf3ed10e3ff1a9d33bb69e620a0c7d910c98395713313",
+    "163d21cb82b7c5815935e6aac1a5dff7f5b6a77412ee091f1e912c3e939f4471"
+  ],
+  "system/Argon-Regular.ttf": [
+    "bd025c888c8d4c1e1c35804e45c0ff6e43418c4c9a76654840f2bd4f067e181c",
+    "1bb1b51264a8175ac9235435031878ee1246e2d4e9654dde7fe272297de94344"
+  ],
+  "system/Argon-SemiBold.ttf": [
+    "3fc964aac85ae61a2624bf0b096429149977ece43fea83124e32629ce31ad608",
+    "34cd83dc559669811136ee455a336121e7df1439587b120ee8975f85f0ece63f"
+  ],
+  "system/Argon-SemiBoldItalic.ttf": [
+    "e0972050457d10bdbe564aa6ac358a9c4dbe81339a4e880c74dc7683486cf50f",
+    "6bc89f0ac8eb206de24f744d78ddef50273908ada7992f11c7f642148fceb3d8"
+  ],
+  "system/Germanium-Bold.ttf": [
+    "7e014d1bb58950ddd710941a2a4610401ae2070cb5f06faf1a807904d4cb7919",
+    "e4f75cab286fa96c1883eb440ac859c7385d62291f0ac81d6b1749b6d6d07c85"
+  ],
+  "system/Germanium-BoldItalic.ttf": [
+    "4b5c5593f9ce483ef1c0d3452476f65d1fc21007d357d4bb6eca449b9c691041",
+    "868c533460d5591701dfd2152567d252611d46b6abac2c28a31595fbf7d0974d"
+  ],
+  "system/Germanium-Italic.ttf": [
+    "96eff9f2fadf83fcbdfa6f22d34f6966efd8518b4cbd660e6de9174af805e7fa",
+    "59aebe7e290f9a54c9905d23559b44710f7f1629870f6a88a9ef2260a4da01f1"
+  ],
+  "system/Germanium-Medium.ttf": [
+    "30c08a87565d47ab1fd63b9db9939e452cdf76155dbb20e3069ecad79b7b1b8c",
+    "458271367d05f9a18dbbbec5a26e0650d6922affa03fd85d51106c7e164b36de"
+  ],
+  "system/Germanium-MediumItalic.ttf": [
+    "78b5aa88b0f6838f4da0adff79ac99fc51718151229f62af30d01b40d00407f1",
+    "0c82cf4200e00c0545c00b641b101e1830f1c90b34d2e1334dd3d17834d67a30"
+  ],
+  "system/Germanium-Regular.ttf": [
+    "ae47d327c3491701e636c1b7afdfd1e45c3caa10320a9c7623056a47bc1dcd8f",
+    "e9feef3fe3916b472d00404be99425815cd352297f0272b7bc380a38aef8889e"
+  ],
+  "system/Germanium-SemiBold.ttf": [
+    "09434fa21239e07e4418f31fe49d17b877ee1a78c843d7b928a37155ce0757c1",
+    "35cd323d53d9867d33e435222c1e2ab5c0d55c6001b6d08aae56a72e701f303d"
+  ],
+  "system/Germanium-SemiBoldItalic.ttf": [
+    "27d0001a34cad364d14a5717164309fba08e72f947ae6f2284e67b0732963d3d",
+    "f7d1319eaa0a5484d5f89a1dd56a7f761c7a149359b6ae06427c47a68e8bc130"
+  ],
+  "system/Gold-Bold.ttf": [
+    "0c2bf8dd68e59db5902f93b0e69ac39ae7ad8734b47969d74c853d54f2e9e18a",
+    "201b96d94d17687ca43b378123d333be05ad27af4786ecb806e3c7308156232c"
+  ],
+  "system/Gold-BoldItalic.ttf": [
+    "062da0da27a6ad23714729c624ea25f0231dd821439ac1fbe1ca0180da95c1e9",
+    "962d427b17e504f73f7a7abdb7979d74463e61124c92a819d2b512f8064d7e5a"
+  ],
+  "system/Gold-ExtraBold.ttf": [
+    "995641ada6017f56643d7ec80152a17cac9fe266ff7e4b49eae0b472867dbc24",
+    "792d0ec1a89798047ae51c0deb60df930e382979ac75b963529215e113c510dc"
+  ],
+  "system/Gold-ExtraBoldItalic.ttf": [
+    "be66dd9e760b0ad7d1e6ea1ad3e8c444911646f9266174dde63cad706f1a6afa",
+    "0c55fa250b228eeb565d5ebdd0482d8e8daf07a1d6ebfa7050e0e0fc9348a088"
+  ],
+  "system/Gold-Italic.ttf": [
+    "0c60ffc96ca77f2b28605f2c09a6f887f2cad8a3a1a13a7e1ecaf964c4054ea1",
+    "82873d2831ef61b608539e3f90374919fb7450a727f29ccbe221b1fb3beaa76c"
+  ],
+  "system/Gold-Medium.ttf": [
+    "b085199a4d1c0ebbc6b3f79f0d1c22f1875a9244de6b9d3db43dcf3ec2335120",
+    "9a79de55836e36e69b0bff881b91b2ad29db0592c5b380d8e21a406668d80cfe"
+  ],
+  "system/Gold-MediumItalic.ttf": [
+    "c5ea8c4ff96aab58623a0da866d29053c29ac82330756b92d8a1f60b941d9b63",
+    "efa17b5866d4b48196b83d9f9b043e74adefbc9317569b68ec970b2f9a182074"
+  ],
+  "system/Gold-Regular.ttf": [
+    "03dc85d924d2c9a360cfc9e1f233a342439ba6dd25601c07e102e02e54b8918e",
+    "35a238990189044a639ae654358be2868ea9762a4fc41f62d4d03e81bc62ffd5"
+  ],
+  "system/Gold-SemiBold.ttf": [
+    "c4f0aeee0836ea541cbd82a1b143f13bc2472e254076f6d4dd4f0a52af8e4065",
+    "4ad9e514c28a43aad6de38116d51f0ff56634ba21dd2a6f449977c551ae9ebf8"
+  ],
+  "system/Gold-SemiBoldItalic.ttf": [
+    "b0a154af8918e990d97f904a0cb40d0a6cb42f74fdc1d33821dd02feffbb0bc8",
+    "492bc010ad8c2b452b4b68b810955c554d5c65bb21786641dd1430d4433dd1ce"
+  ],
+  "system/Neodymium-Bold.ttc": [
+    "53bc329a38499d612d39d2f1e97ab346f4e4b026d2adc7407ef8defcd62ffe7a",
+    "11434627441d6efb47c2a4b0edfe63d98914ea7479576049e02b92d6e7381751"
+  ],
+  "system/Neodymium-Light.ttc": [
+    "f4df2b7c8ebe21c095fab85cfe0122a75b89523a007945d25c0b17bb7b53f63a",
+    "012e8de1c1ac6780f1aea789cebd0754fe8328274448710e54f45ec4cdf0fc2c"
+  ],
+  "system/Neodymium-Regular.ttc": [
+    "ed6eb3e2f000d28143f7201e208c97ce1e6a8555829545d6ffa25af721a85955",
+    "6e87ebb6e681eef6658af30fc8c66d600eba7c799e5e754c6d55815cada41311"
+  ],
+  "system/TelluriumMono-Bold.ttf": [
+    "e6ba81ec0b74a1dc2d2bd80a569ed1ece3e1a04cda62944b82aac9819bd6f20f",
+    "42848eec93e8185e42d077939dc4bd378698979dde8d7ef0031952db1cc999e2"
+  ],
+  "system/TelluriumMono-BoldItalic.ttf": [
+    "0596f9046cd4288d7fa74b4742ed1e541faa0d036c02b93b1bf7c64c274b6062",
+    "73f0acb9dd1f4a3d02dc8de86a4439c3f4fa6adacf83dfc16e5755d5126e1585"
+  ],
+  "system/TelluriumMono-ExtraLight.ttf": [
+    "768bfec67789a150c6018b9865672273a3bac52f23e135f959bed7cad8b2821b",
+    "bed0a1c1b2309d54bb571ecb481b02221fd64af8c5bac30371b0772c62754e24"
+  ],
+  "system/TelluriumMono-ExtraLightItalic.ttf": [
+    "b3115b49afdf2c9d8bcb4fbe7f04d7f2d56dd596ee4d67b22e921d70d0474d92",
+    "01dc07cd16e477ed17e0af91bec16cecd88632dc039946077610b6cffc4b7365"
+  ],
+  "system/TelluriumMono-Italic.ttf": [
+    "34702463270c4a409343aa8846a16929e69e96088cf2f6d346a12734bc6fb833",
+    "42b4727d437990c3792217483b827632d51b71a026ad78adaf3e86caf2e463f7"
+  ],
+  "system/TelluriumMono-Light.ttf": [
+    "b0f1423547b523eadc9fd790e86e61d198bd5eca04e1a56dc1369463770f6e64",
+    "a6839a3b71c1e4993551411f5daed66671ce1519501b3b4c8d892eb451bc7932"
+  ],
+  "system/TelluriumMono-LightItalic.ttf": [
+    "a6dd44f01c6e7d06e227843852087f02b9a25dfc03d6f6abcd0885846ed71734",
+    "6656f06469baf946471665e6a2e377356d99253ae67a2fc1406678067d53390c"
+  ],
+  "system/TelluriumMono-Regular.ttf": [
+    "87288432f2bf114d44d8d3902a23fe14062e4b73b44ce724648d71a55e1bf0a0",
+    "3d4d6ed0fee599f8bf63a692bb727afe7192527275d0c5ce42d18ba9c5a9c657"
+  ],
+  "system/TelluriumMono-SemiBold.ttf": [
+    "947ddc3d01fcda583653966590a51d770584a0efe026afcc783c2ce86e1b7024",
+    "18acb709fbfd0f4989ff3af20b972baaae771e32a62e1adcc627b3bbe7a77fa5"
+  ],
+  "system/TelluriumMono-SemiBoldItalic.ttf": [
+    "c6a712c004a9c93d9db5bdd75c955f424d35f6729b4627ba61e34082c5604573",
+    "e161c9983c5f209f02db3314b255d969db81afa4c54375d8e88d44f0f57fec9a"
+  ],
+  "system/manifest.json": [
+    "8b1590282b79b747a8285a648138c5134606d2509a320e72c83c01370368628d",
+    "3dc10e1f1d06f0916da6c683e1db0d275bd4d66c3ceeddfe2192fd10274e3617"
+  ]
+}

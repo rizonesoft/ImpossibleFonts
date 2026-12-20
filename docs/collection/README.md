@@ -16,26 +16,26 @@ All 35 families now have [installed pack reports](../rebuild.md#checking-the-ins
 
 | # | Family | Replaces | Built from | Widths | Version | Licence | Folder | Specimen |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Argon | Arial, Helvetica | Arimo | Width match | 1.100 | OFL 1.1 | `argon/` | `site/argon/` |
+| 1 | Argon | Arial, Helvetica | Arimo | Width match | 1.102 | OFL 1.1 | `argon/` | `site/argon/` |
 | 2 | Titanium | Times New Roman, Times | Tinos | Width match | 1.000 | OFL 1.1 | `titanium/` | `site/titanium/` |
 | 3 | Cobalt Mono | Courier New, Courier | Cousine | Width match | 1.000 | OFL 1.1 | `cobalt-mono/` | `site/cobalt-mono/` |
-| 4 | Tellurium Mono | Console | Cascadia | Mono | 1.000 | OFL 1.1 | `tellurium-mono/` | `site/tellurium-mono/` |
+| 4 | Tellurium Mono | Console | Cascadia | Mono | 1.001 | OFL 1.1 | `tellurium-mono/` | `site/tellurium-mono/` |
 | 5 | Carbon | Calibri | Carlito | Width match | 1.000 | OFL 1.1 | `carbon/` | `site/carbon/` |
 | 6 | Calcium | Cambria | Caladea + Source Serif 4 | Width match | 1.101 | OFL 1.1 | `calcium/` | `site/calcium/` |
-| 7 | Germanium | Georgia | Gelasio | Width match | 1.100 | OFL 1.1 | `germanium/` | `site/germanium/` |
+| 7 | Germanium | Georgia | Gelasio | Width match | 1.102 | OFL 1.1 | `germanium/` | `site/germanium/` |
 | 8 | Vanadium | Verdana | DejaVu Sans | Verdana: width and line-spacing match (4 styles). Tahoma now goes to Thallium | 1.100 | Bitstream Vera and Arev | `vanadium/` | `site/vanadium/` |
 | 9 | Selenium UI | Segoe UI | Selawik + 2 | Partial | 1.104 | OFL 1.1 | `selenium-ui/` | `site/selenium-ui/` |
 | 10 | Indium | Inter (and the default sans-serif) | Inter | Stands in for no Microsoft font; keeps Inter widths except I, l and some digits | 1.000 | OFL 1.1 | `indium/` | `site/indium/` |
 | 11 | Nickel Mono | Consolas | Inconsolata | Width match | 1.000 | OFL 1.1 | `nickel-mono/` | `site/nickel-mono/` |
 | 12 | Argon Narrow | Arial Narrow | Liberation Sans Narrow | Width match | 1.000 | GPL-2.0 with font exception | `argon-narrow/` | `site/argon-narrow/` |
 | 13 | Platinum | Palatino Linotype, Palatino, Book Antiqua | TeX Gyre Pagella | Width match | 1.000 | GUST Font License | `platinum/` | `site/platinum/` |
-| 14 | Gold | Garamond | EB Garamond | Line spacing only; EB Garamond widths (text set in Garamond rewraps) | 1.000 | OFL 1.1 | `gold/` | `site/gold/` |
+| 14 | Gold | Garamond | EB Garamond | Line spacing only | 1.002 | OFL 1.1 | `gold/` | `site/gold/` |
 | 15 | Cesium | Century Gothic | TeX Gyre Adventor | Line spacing, and widths for 98.8 to 99.7% of shared characters, Cyrillic included | 2.000 | GUST Font License | `cesium/` | `site/cesium/` |
 | 16 | Copper | Comic Sans MS, Comic Sans | Comic Neue | Line spacing, and widths for about 97 to 98% of shared characters | 1.000 | OFL 1.1 | `copper/` | `site/copper/` |
 | 17 | Manganese Math | Cambria Math | STIX Two Math | Line spacing and 40 of 56 math constants; STIX widths | 1.000 | OFL 1.1 | `manganese-math/` | `site/manganese-math/` |
 | 18 | Iodine | Segoe Fluent Icons, MDL2 Assets | SDK, Fluent | 1 em | 1.002 | MIT | `iodine/` | `site/iodine/` |
 | 19 | Neon | Segoe UI Emoji | Noto Color Emoji | Not a width match (Noto emoji advances) | 1.000 | OFL 1.1 | `neon/` | `site/neon/` |
-| 20 | Neodymium | Microsoft YaHei, DengXian, JhengHei, Meiryo, Yu Gothic, Malgun Gothic, MS Gothic and 8 more CJK fonts | Noto Sans CJK | Not a width match outside ideographs, kana and hangul | 1.000 | OFL 1.1 | `neodymium/` | `site/neodymium/` |
+| 20 | Neodymium | 15 CJK fonts | Noto Sans CJK | See below | 1.001 | OFL 1.1 | `neodymium/` | `site/neodymium/` |
 | 21 | Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3 | Wingdings, Wingdings 2, Wingdings 3 | Noto Sans Symbols 2 and other Noto fonts | Width match | 1.000 | OFL 1.1 | `tungsten-dings/` | `site/tungsten-dings/` |
 | 22 | Rhodium Web | Webdings | Noto Sans Symbols 2 and other Noto fonts | Width match | 1.000 | OFL 1.1 | `rhodium-web/` | `site/rhodium-web/` |
 | 23 | Sulfur Symbol | Symbol | STIX Two Math | Width match | 1.000 | OFL 1.1 | `sulfur-symbol/` | `site/sulfur-symbol/` |
@@ -53,6 +53,8 @@ All 35 families now have [installed pack reports](../rebuild.md#checking-the-ins
 | 35 | Bismuth | Terminal | Terminus, misc-fixed | 10 cells, CP437 | 1.001 | OFL 1.1 | `bismuth/` | `site/bismuth/` |
 
 Each family folder holds `fonts/`, `docs/README.md` (what changed, how it was checked, known rough edges), `specimen/`, `source/`, `substitution/`, its licence file and its own zip `<Family>-<version>.zip`. Every family zip was rebuilt from its folder on 15 December 2026 with one top folder named `<Family>-<version>/`.
+
+Gold keeps EB Garamond widths, so text set in Garamond rewraps. Neodymium covers Microsoft YaHei, DengXian, JhengHei, Meiryo, Yu Gothic, Malgun Gothic, MS Gothic and eight other CJK fonts. Widths outside ideographs, kana and hangul can differ.
 
 ## Substitution files
 
@@ -72,7 +74,7 @@ Every fontconfig rule was checked with `fc-match` on 15 December 2026: all 89 re
 - GDI and a classic Windows console matched all 2,560 Bismuth cells at 96 DPI in a temporary session. Choose the face directly in the console. Display scaling can change the selected strike.
 - **Windows:** install the `.ttf` files (Bismuth's `.fon` from `bismuth/fonts/fon/`). Then, only where the originals are absent, import `impossible-os-font-substitutes.reg` and sign out and back in.
 - **macOS:** install the fonts in Font Book and choose them by name; macOS has no system-wide substitution table.
-- **Desktop versus web:** install the static fonts on desktops and use the variable fonts or `.woff2` files on the web.
+- Impossible OS installs static fonts. Optional Argon Variable, Germanium Variable, Gold Variable, Tellurium Mono Variable and regional Neodymium Variable families can coexist with them. Replace previous variable files and update local references. Web URLs and CSS aliases are unchanged.
 
 ## Open points
 
@@ -100,7 +102,7 @@ These are waiting on a decision or a test. Each family's `docs/README.md` has it
 
 **Left as is from 1.100:**
 - Line-gap handling (USE_TYPO_METRICS) is off on Carbon, Titanium, Vanadium and Germanium, as in the fonts they match.
-- The variable fonts of Argon, Germanium and Tellurium Mono share family and PostScript names with their statics; Gold's variable fonts do too. Install either the statics or the variable fonts, not both. Neon's Regular and Bitmap builds also share a family name: install one.
+- Install only one edition of Neon. Regular and Bitmap still share a family name.
 - RZNT is not confirmed as registered with Microsoft. Registering it is optional.
 - Weight names follow each original by design (Selenium UI says Semilight and Semibold; Vanadium and Thallium say Oblique).
 - The font-check reports in some 1.000 families' docs predate the vendor ID change. The glyphs are identical.

@@ -929,7 +929,7 @@
    "name": "Argon",
    "role": "document",
    "replaces": "Arial, Helvetica",
-   "version": "1.101",
+   "version": "1.102",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1046,7 +1046,7 @@
    "name": "Germanium",
    "role": "document",
    "replaces": "Georgia",
-   "version": "1.101",
+   "version": "1.102",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1055,7 +1055,7 @@
    "name": "Gold",
    "role": "document",
    "replaces": "Garamond",
-   "version": "1.001",
+   "version": "1.002",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1118,7 +1118,7 @@
    "name": "Neodymium",
    "role": "cjk",
    "replaces": "Microsoft YaHei, DengXian, JhengHei, Meiryo, Yu Gothic, Malgun Gothic, MS Gothic and 8 more CJK fonts",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "OFL-1.1",
    "protected": true
   },
@@ -1190,7 +1190,7 @@
    "name": "Tellurium Mono",
    "role": "mono",
    "replaces": "Terminal fallback, console, default monospace",
-   "version": "1.000",
+   "version": "1.001",
    "licence": "OFL-1.1",
    "protected": true
   },
@@ -1245,7 +1245,7 @@
    "file": "Argon-Bold.ttf",
    "slug": "argon",
    "bytes": 653664,
-   "sha256": "3e8503c4be44c6808f49711aff3bce71b5270af6a459dc0d1c4a2445e6020097",
+   "sha256": "178fbd9b9b0a40c984ac8cbc02bf6cf7ef40e3172642511fe3bc7e4d7e1b3a84",
    "faces": [
     {
      "family": "Argon",
@@ -1433,7 +1433,7 @@
    "file": "Argon-BoldItalic.ttf",
    "slug": "argon",
    "bytes": 677388,
-   "sha256": "bb8fe149c11a4189621acee46947f879c00493679361c3e304de05ded8d332cb",
+   "sha256": "a1abc47dcf72000531e681d1e045964df213a97101251d119d02fc03563cf09b",
    "faces": [
     {
      "family": "Argon",
@@ -1621,7 +1621,7 @@
    "file": "Argon-Italic.ttf",
    "slug": "argon",
    "bytes": 659784,
-   "sha256": "e8f1bae1e7a98256c64db151409efdf5ebde84ae01aa05dc246a507dc180ed7a",
+   "sha256": "fdd4a6b76819d81e16a58dc78dbe7be3659ca9a705e3a917a03ec07f8b50c1b9",
    "faces": [
     {
      "family": "Argon",
@@ -1809,7 +1809,7 @@
    "file": "Argon-Medium.ttf",
    "slug": "argon",
    "bytes": 632760,
-   "sha256": "b75b3604d41cf1bcddab78da85cdf3083f08a2d752612b5df30f74d505118357",
+   "sha256": "eaeb5cd21422482fcc1efe46fdb7e14f6fa34db8ff682dec4e151828ec7978c8",
    "faces": [
     {
      "family": "Argon",
@@ -1997,7 +1997,7 @@
    "file": "Argon-MediumItalic.ttf",
    "slug": "argon",
    "bytes": 669124,
-   "sha256": "b77a9d05e5db5db85d8bf3ed10e3ff1a9d33bb69e620a0c7d910c98395713313",
+   "sha256": "163d21cb82b7c5815935e6aac1a5dff7f5b6a77412ee091f1e912c3e939f4471",
    "faces": [
     {
      "family": "Argon",
@@ -2185,7 +2185,7 @@
    "file": "Argon-Regular.ttf",
    "slug": "argon",
    "bytes": 642660,
-   "sha256": "bd025c888c8d4c1e1c35804e45c0ff6e43418c4c9a76654840f2bd4f067e181c",
+   "sha256": "1bb1b51264a8175ac9235435031878ee1246e2d4e9654dde7fe272297de94344",
    "faces": [
     {
      "family": "Argon",
@@ -2373,7 +2373,7 @@
    "file": "Argon-SemiBold.ttf",
    "slug": "argon",
    "bytes": 653912,
-   "sha256": "3fc964aac85ae61a2624bf0b096429149977ece43fea83124e32629ce31ad608",
+   "sha256": "34cd83dc559669811136ee455a336121e7df1439587b120ee8975f85f0ece63f",
    "faces": [
     {
      "family": "Argon",
@@ -2561,7 +2561,7 @@
    "file": "Argon-SemiBoldItalic.ttf",
    "slug": "argon",
    "bytes": 674692,
-   "sha256": "e0972050457d10bdbe564aa6ac358a9c4dbe81339a4e880c74dc7683486cf50f",
+   "sha256": "6bc89f0ac8eb206de24f744d78ddef50273908ada7992f11c7f642148fceb3d8",
    "faces": [
     {
      "family": "Argon",
@@ -8766,7 +8766,7 @@
    "file": "Germanium-Bold.ttf",
    "slug": "germanium",
    "bytes": 279464,
-   "sha256": "7e014d1bb58950ddd710941a2a4610401ae2070cb5f06faf1a807904d4cb7919",
+   "sha256": "e4f75cab286fa96c1883eb440ac859c7385d62291f0ac81d6b1749b6d6d07c85",
    "faces": [
     {
      "family": "Germanium",
@@ -8833,7 +8833,7 @@
    "file": "Germanium-BoldItalic.ttf",
    "slug": "germanium",
    "bytes": 297360,
-   "sha256": "4b5c5593f9ce483ef1c0d3452476f65d1fc21007d357d4bb6eca449b9c691041",
+   "sha256": "868c533460d5591701dfd2152567d252611d46b6abac2c28a31595fbf7d0974d",
    "faces": [
     {
      "family": "Germanium",
@@ -8900,7 +8900,7 @@
    "file": "Germanium-Italic.ttf",
    "slug": "germanium",
    "bytes": 300788,
-   "sha256": "96eff9f2fadf83fcbdfa6f22d34f6966efd8518b4cbd660e6de9174af805e7fa",
+   "sha256": "59aebe7e290f9a54c9905d23559b44710f7f1629870f6a88a9ef2260a4da01f1",
    "faces": [
     {
      "family": "Germanium",
@@ -8967,7 +8967,7 @@
    "file": "Germanium-Medium.ttf",
    "slug": "germanium",
    "bytes": 282032,
-   "sha256": "30c08a87565d47ab1fd63b9db9939e452cdf76155dbb20e3069ecad79b7b1b8c",
+   "sha256": "458271367d05f9a18dbbbec5a26e0650d6922affa03fd85d51106c7e164b36de",
    "faces": [
     {
      "family": "Germanium",
@@ -9034,7 +9034,7 @@
    "file": "Germanium-MediumItalic.ttf",
    "slug": "germanium",
    "bytes": 295676,
-   "sha256": "78b5aa88b0f6838f4da0adff79ac99fc51718151229f62af30d01b40d00407f1",
+   "sha256": "0c82cf4200e00c0545c00b641b101e1830f1c90b34d2e1334dd3d17834d67a30",
    "faces": [
     {
      "family": "Germanium",
@@ -9101,7 +9101,7 @@
    "file": "Germanium-Regular.ttf",
    "slug": "germanium",
    "bytes": 281892,
-   "sha256": "ae47d327c3491701e636c1b7afdfd1e45c3caa10320a9c7623056a47bc1dcd8f",
+   "sha256": "e9feef3fe3916b472d00404be99425815cd352297f0272b7bc380a38aef8889e",
    "faces": [
     {
      "family": "Germanium",
@@ -9168,7 +9168,7 @@
    "file": "Germanium-SemiBold.ttf",
    "slug": "germanium",
    "bytes": 282304,
-   "sha256": "09434fa21239e07e4418f31fe49d17b877ee1a78c843d7b928a37155ce0757c1",
+   "sha256": "35cd323d53d9867d33e435222c1e2ab5c0d55c6001b6d08aae56a72e701f303d",
    "faces": [
     {
      "family": "Germanium",
@@ -9235,7 +9235,7 @@
    "file": "Germanium-SemiBoldItalic.ttf",
    "slug": "germanium",
    "bytes": 298500,
-   "sha256": "27d0001a34cad364d14a5717164309fba08e72f947ae6f2284e67b0732963d3d",
+   "sha256": "f7d1319eaa0a5484d5f89a1dd56a7f761c7a149359b6ae06427c47a68e8bc130",
    "faces": [
     {
      "family": "Germanium",
@@ -9302,7 +9302,7 @@
    "file": "Gold-Bold.ttf",
    "slug": "gold",
    "bytes": 703792,
-   "sha256": "0c2bf8dd68e59db5902f93b0e69ac39ae7ad8734b47969d74c853d54f2e9e18a",
+   "sha256": "201b96d94d17687ca43b378123d333be05ad27af4786ecb806e3c7308156232c",
    "faces": [
     {
      "family": "Gold",
@@ -9407,7 +9407,7 @@
    "file": "Gold-BoldItalic.ttf",
    "slug": "gold",
    "bytes": 650936,
-   "sha256": "062da0da27a6ad23714729c624ea25f0231dd821439ac1fbe1ca0180da95c1e9",
+   "sha256": "962d427b17e504f73f7a7abdb7979d74463e61124c92a819d2b512f8064d7e5a",
    "faces": [
     {
      "family": "Gold",
@@ -9507,7 +9507,7 @@
    "file": "Gold-ExtraBold.ttf",
    "slug": "gold",
    "bytes": 712852,
-   "sha256": "995641ada6017f56643d7ec80152a17cac9fe266ff7e4b49eae0b472867dbc24",
+   "sha256": "792d0ec1a89798047ae51c0deb60df930e382979ac75b963529215e113c510dc",
    "faces": [
     {
      "family": "Gold",
@@ -9612,7 +9612,7 @@
    "file": "Gold-ExtraBoldItalic.ttf",
    "slug": "gold",
    "bytes": 649476,
-   "sha256": "be66dd9e760b0ad7d1e6ea1ad3e8c444911646f9266174dde63cad706f1a6afa",
+   "sha256": "0c55fa250b228eeb565d5ebdd0482d8e8daf07a1d6ebfa7050e0e0fc9348a088",
    "faces": [
     {
      "family": "Gold",
@@ -9712,7 +9712,7 @@
    "file": "Gold-Italic.ttf",
    "slug": "gold",
    "bytes": 644984,
-   "sha256": "0c60ffc96ca77f2b28605f2c09a6f887f2cad8a3a1a13a7e1ecaf964c4054ea1",
+   "sha256": "82873d2831ef61b608539e3f90374919fb7450a727f29ccbe221b1fb3beaa76c",
    "faces": [
     {
      "family": "Gold",
@@ -9812,7 +9812,7 @@
    "file": "Gold-Medium.ttf",
    "slug": "gold",
    "bytes": 689692,
-   "sha256": "b085199a4d1c0ebbc6b3f79f0d1c22f1875a9244de6b9d3db43dcf3ec2335120",
+   "sha256": "9a79de55836e36e69b0bff881b91b2ad29db0592c5b380d8e21a406668d80cfe",
    "faces": [
     {
      "family": "Gold",
@@ -9917,7 +9917,7 @@
    "file": "Gold-MediumItalic.ttf",
    "slug": "gold",
    "bytes": 655600,
-   "sha256": "c5ea8c4ff96aab58623a0da866d29053c29ac82330756b92d8a1f60b941d9b63",
+   "sha256": "efa17b5866d4b48196b83d9f9b043e74adefbc9317569b68ec970b2f9a182074",
    "faces": [
     {
      "family": "Gold",
@@ -10017,7 +10017,7 @@
    "file": "Gold-Regular.ttf",
    "slug": "gold",
    "bytes": 697308,
-   "sha256": "03dc85d924d2c9a360cfc9e1f233a342439ba6dd25601c07e102e02e54b8918e",
+   "sha256": "35a238990189044a639ae654358be2868ea9762a4fc41f62d4d03e81bc62ffd5",
    "faces": [
     {
      "family": "Gold",
@@ -10122,7 +10122,7 @@
    "file": "Gold-SemiBold.ttf",
    "slug": "gold",
    "bytes": 702596,
-   "sha256": "c4f0aeee0836ea541cbd82a1b143f13bc2472e254076f6d4dd4f0a52af8e4065",
+   "sha256": "4ad9e514c28a43aad6de38116d51f0ff56634ba21dd2a6f449977c551ae9ebf8",
    "faces": [
     {
      "family": "Gold",
@@ -10227,7 +10227,7 @@
    "file": "Gold-SemiBoldItalic.ttf",
    "slug": "gold",
    "bytes": 646100,
-   "sha256": "b0a154af8918e990d97f904a0cb40d0a6cb42f74fdc1d33821dd02feffbb0bc8",
+   "sha256": "492bc010ad8c2b452b4b68b810955c554d5c65bb21786641dd1430d4433dd1ce",
    "faces": [
     {
      "family": "Gold",
@@ -14903,7 +14903,7 @@
    "file": "Neodymium-Bold.ttc",
    "slug": "neodymium",
    "bytes": 20058772,
-   "sha256": "53bc329a38499d612d39d2f1e97ab346f4e4b026d2adc7407ef8defcd62ffe7a",
+   "sha256": "11434627441d6efb47c2a4b0edfe63d98914ea7479576049e02b92d6e7381751",
    "faces": [
     {
      "family": "Neodymium JP",
@@ -16832,7 +16832,7 @@
    "file": "Neodymium-Light.ttc",
    "slug": "neodymium",
    "bytes": 18170396,
-   "sha256": "f4df2b7c8ebe21c095fab85cfe0122a75b89523a007945d25c0b17bb7b53f63a",
+   "sha256": "012e8de1c1ac6780f1aea789cebd0754fe8328274448710e54f45ec4cdf0fc2c",
    "faces": [
     {
      "family": "Neodymium JP",
@@ -18121,7 +18121,7 @@
    "file": "Neodymium-Regular.ttc",
    "slug": "neodymium",
    "bytes": 19492796,
-   "sha256": "ed6eb3e2f000d28143f7201e208c97ce1e6a8555829545d6ffa25af721a85955",
+   "sha256": "6e87ebb6e681eef6658af30fc8c66d600eba7c799e5e754c6d55815cada41311",
    "faces": [
     {
      "family": "Neodymium JP",
@@ -25111,7 +25111,7 @@
    "file": "TelluriumMono-Bold.ttf",
    "slug": "tellurium-mono",
    "bytes": 486624,
-   "sha256": "e6ba81ec0b74a1dc2d2bd80a569ed1ece3e1a04cda62944b82aac9819bd6f20f",
+   "sha256": "42848eec93e8185e42d077939dc4bd378698979dde8d7ef0031952db1cc999e2",
    "faces": [
     {
      "family": "Tellurium Mono",
@@ -25227,7 +25227,7 @@
    "file": "TelluriumMono-BoldItalic.ttf",
    "slug": "tellurium-mono",
    "bytes": 357336,
-   "sha256": "0596f9046cd4288d7fa74b4742ed1e541faa0d036c02b93b1bf7c64c274b6062",
+   "sha256": "73f0acb9dd1f4a3d02dc8de86a4439c3f4fa6adacf83dfc16e5755d5126e1585",
    "faces": [
     {
      "family": "Tellurium Mono",
@@ -25311,7 +25311,7 @@
    "file": "TelluriumMono-ExtraLight.ttf",
    "slug": "tellurium-mono",
    "bytes": 485224,
-   "sha256": "768bfec67789a150c6018b9865672273a3bac52f23e135f959bed7cad8b2821b",
+   "sha256": "bed0a1c1b2309d54bb571ecb481b02221fd64af8c5bac30371b0772c62754e24",
    "faces": [
     {
      "family": "Tellurium Mono",
@@ -25427,7 +25427,7 @@
    "file": "TelluriumMono-ExtraLightItalic.ttf",
    "slug": "tellurium-mono",
    "bytes": 356344,
-   "sha256": "b3115b49afdf2c9d8bcb4fbe7f04d7f2d56dd596ee4d67b22e921d70d0474d92",
+   "sha256": "01dc07cd16e477ed17e0af91bec16cecd88632dc039946077610b6cffc4b7365",
    "faces": [
     {
      "family": "Tellurium Mono",
@@ -25511,7 +25511,7 @@
    "file": "TelluriumMono-Italic.ttf",
    "slug": "tellurium-mono",
    "bytes": 356116,
-   "sha256": "34702463270c4a409343aa8846a16929e69e96088cf2f6d346a12734bc6fb833",
+   "sha256": "42b4727d437990c3792217483b827632d51b71a026ad78adaf3e86caf2e463f7",
    "faces": [
     {
      "family": "Tellurium Mono",
@@ -25595,7 +25595,7 @@
    "file": "TelluriumMono-Light.ttf",
    "slug": "tellurium-mono",
    "bytes": 485708,
-   "sha256": "b0f1423547b523eadc9fd790e86e61d198bd5eca04e1a56dc1369463770f6e64",
+   "sha256": "a6839a3b71c1e4993551411f5daed66671ce1519501b3b4c8d892eb451bc7932",
    "faces": [
     {
      "family": "Tellurium Mono",
@@ -25711,7 +25711,7 @@
    "file": "TelluriumMono-LightItalic.ttf",
    "slug": "tellurium-mono",
    "bytes": 356592,
-   "sha256": "a6dd44f01c6e7d06e227843852087f02b9a25dfc03d6f6abcd0885846ed71734",
+   "sha256": "6656f06469baf946471665e6a2e377356d99253ae67a2fc1406678067d53390c",
    "faces": [
     {
      "family": "Tellurium Mono",
@@ -25795,7 +25795,7 @@
    "file": "TelluriumMono-Regular.ttf",
    "slug": "tellurium-mono",
    "bytes": 485072,
-   "sha256": "87288432f2bf114d44d8d3902a23fe14062e4b73b44ce724648d71a55e1bf0a0",
+   "sha256": "3d4d6ed0fee599f8bf63a692bb727afe7192527275d0c5ce42d18ba9c5a9c657",
    "faces": [
     {
      "family": "Tellurium Mono",
@@ -25911,7 +25911,7 @@
    "file": "TelluriumMono-SemiBold.ttf",
    "slug": "tellurium-mono",
    "bytes": 485588,
-   "sha256": "947ddc3d01fcda583653966590a51d770584a0efe026afcc783c2ce86e1b7024",
+   "sha256": "18acb709fbfd0f4989ff3af20b972baaae771e32a62e1adcc627b3bbe7a77fa5",
    "faces": [
     {
      "family": "Tellurium Mono",
@@ -26027,7 +26027,7 @@
    "file": "TelluriumMono-SemiBoldItalic.ttf",
    "slug": "tellurium-mono",
    "bytes": 356596,
-   "sha256": "c6a712c004a9c93d9db5bdd75c955f424d35f6729b4627ba61e34082c5604573",
+   "sha256": "e161c9983c5f209f02db3314b255d969db81afa4c54375d8e88d44f0f57fec9a",
    "faces": [
     {
      "family": "Tellurium Mono",

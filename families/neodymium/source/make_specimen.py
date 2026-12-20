@@ -1,5 +1,5 @@
 """Write specimen/index.html for Neodymium, with subset web fonts in specimen/f.
-usage: python3 make_specimen.py <dir with Neodymium-VF.ttc> <dir with the base variable collection Sans_Variable_OTC_NotoSansCJK-VF.otf.ttc> <specimen dir>
+usage: python3 make_specimen.py <dir with Neodymium-VF.ttc> <dir with the base variable collection NotoSansCJK-VF.otf.ttc> <specimen dir>
 Fonts are subset to the characters the page uses, so text typed into the comparison box that isn't on
 the page falls back to the system font."""
 import sys, os, json, subprocess, html as H
@@ -99,7 +99,7 @@ footer{font-size:14px;color:var(--mute)}
 </style></head><body>
 <header class="band"><div class="wrap hero">
 <div><h1>Neodymium</h1><p class="lede">The Impossible OS sans for Chinese, Japanese and Korean. Adobe and Google's Pan-CJK design with all five regional forms, renamed for Impossible OS, plus new UI faces with tighter line spacing for menus, lists and dialogs.</p>
-<p class="lede" style="color:var(--mute);font-size:15px">Stand-in for Microsoft YaHei, JhengHei, Meiryo, Yu Gothic and Malgun Gothic · base Noto Sans CJK 2.004 · SIL Open Font License 1.1 · version 1.000</p>
+<p class="lede" style="color:var(--mute);font-size:15px">Stand-in for Microsoft YaHei, JhengHei, Meiryo, Yu Gothic and Malgun Gothic · base Noto Sans CJK 2.004 · SIL Open Font License 1.1 · version 1.001</p>
 <div class="facts"><div class="fact"><b>44,810</b><span>code points per face</span></div><div class="fact"><b>5</b><span>regions: SC, TC, HK, JP, KR</span></div><div class="fact"><b>1.32 em</b><span>line in the new UI faces, down from 1.448</span></div></div></div>
 <p class="big" lang="ja" aria-label="Neodymium sample">永あ<small>한글 字体 Aa</small></p>
 </div></header>
@@ -153,7 +153,7 @@ __FORMS__
 </ul>
 </div></section>
 </main>
-<footer class="band"><div class="wrap">Neodymium 1.000 · Impossible OS fonts · folder <code>neodymium/</code> · © 2014-2021 Adobe, modifications © 2026 Rizonetech / Impossible OS · SIL Open Font License 1.1 · web fonts on this page are subsets · UI type Hanken Grotesk (OFL).</div></footer>
+<footer class="band"><div class="wrap">Neodymium 1.001 · Impossible OS fonts · folder <code>neodymium/</code> · © 2014-2021 Adobe, modifications © 2026 Rizonetech / Impossible OS · SIL Open Font License 1.1 · web fonts on this page are subsets · UI type Hanken Grotesk (OFL).</div></footer>
 <script>
 {
 const R=__R__,LANG=__LANG__,SAMPLE=__SAMPLE__,CH=__CH__,BASE={SC:'Noto Sans CJK SC',TC:'Noto Sans CJK TC',HK:'Noto Sans CJK HK',JP:'Noto Sans CJK JP',KR:'Noto Sans CJK KR'};
@@ -212,11 +212,11 @@ def sub(src, dst, num=None):
     subprocess.run(cmd, check=True)
 vf = TTCollection(os.path.join(nd, 'Neodymium-VF.ttc'), lazy=True).fonts
 names = [f['name'].getDebugName(1) for f in vf]
-bvf_p = os.path.join(base, 'Sans_Variable_OTC_NotoSansCJK-VF.otf.ttc')
+bvf_p = os.path.join(base, 'NotoSansCJK-VF.otf.ttc')
 bnames = [f['name'].getDebugName(1) for f in TTCollection(bvf_p, lazy=True).fonts]
 for r in R:
-    sub(os.path.join(nd, 'Neodymium-VF.ttc'), f'Neodymium{r}.woff2', names.index(f'Neodymium {r}'))
-    sub(os.path.join(nd, 'Neodymium-VF.ttc'), f'NeodymiumUI{r}.woff2', names.index(f'Neodymium UI {r}'))
+    sub(os.path.join(nd, 'Neodymium-VF.ttc'), f'Neodymium{r}.woff2', names.index(f'Neodymium {r} Variable'))
+    sub(os.path.join(nd, 'Neodymium-VF.ttc'), f'NeodymiumUI{r}.woff2', names.index(f'Neodymium UI {r} Variable'))
     sub(bvf_p, f'Base{r}.woff2', bnames.index(f'Noto Sans CJK {r}'))
     faces += [f'@font-face{{font-family:"Neodymium {r}";src:url(f/Neodymium{r}.woff2) format("woff2");font-weight:100 900}}',
               f'@font-face{{font-family:"Neodymium UI {r}";src:url(f/NeodymiumUI{r}.woff2) format("woff2");font-weight:100 900}}',

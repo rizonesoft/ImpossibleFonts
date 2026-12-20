@@ -32,7 +32,19 @@ def transfer(source, destination):
 
 def build(slug, records):
     phase("generation")
-    if slug in ("argon-narrow", "bismuth"):
+    if slug == "neodymium":
+        for weight in ("Light", "Regular", "Bold"):
+            script("build_neodymium", "otc", f"base/NotoSansCJK-{weight}.ttc",
+                   f"fonts/otc/Neodymium-{weight}.ttc")
+        script("build_neodymium", "otc", "base/NotoSansCJK-VF.otf.ttc", "fonts/variable/Neodymium-VF.ttc")
+        phase("compression")
+        for region in ("JP", "KR", "SC", "TC", "HK"):
+            script("build_neodymium", "otf", f"base/NotoSans{region}-VF.otf",
+                   f"fonts/woff2/Neodymium{region}-VF.woff2", region)
+        return
+    if slug == "tellurium-mono":
+        script("tools/build_tellurium", "base", "build", "build/report.json")
+    elif slug in ("argon-narrow", "bismuth"):
         forge = "/fontforge/AppRun"
         home = Path.cwd()
         if slug == "argon-narrow":
@@ -49,7 +61,7 @@ def build(slug, records):
             for path in folder.iterdir():
                 transfer(path, Path("fonts", folder.name, path.name))
         return
-    if slug == "iodine":
+    elif slug == "iodine":
         Path("build/ttf").mkdir()
         script("build_iodine", "source/data/auto_map.json", "build/ttf/Iodine-Regular.ttf",
                "base", "docs/iodine-map.json")
@@ -118,6 +130,8 @@ def build(slug, records):
             stem = path.stem
             if slug == "silicon" and folder == "variable":
                 stem = stem.removesuffix("[opsz,wght]") + "-VF"
+            if slug == "tellurium-mono" and folder == "variable":
+                stem = "TelluriumMono-Variable" + ("Italic" if "Italic" in stem else "")
             if slug == "nickel-mono" and folder == "variable":
                 stem = "NickelMono-Variable" + ("Italic" if "Italic" in stem else "")
             web = Path("fonts/woff2", stem + ".woff2")

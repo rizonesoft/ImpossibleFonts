@@ -25,7 +25,7 @@ from kit import rect, poly, stroke, union, op
 
 base, out = sys.argv[1], sys.argv[2]
 os.makedirs(os.path.join(out, "variable"), exist_ok=True)
-VERSION = "Version 1.000"
+VERSION = "Version 1.001"
 COPY = ("Copyright (c) 2019 - Present, Microsoft Corporation, with Reserved Font Name Cascadia Code. "
         "Modifications (c) 2026 Rizonetech / Impossible OS.")
 MASTERS = (200, 400, 700)
@@ -258,7 +258,7 @@ def fix_names(f, fam, sub, full, ps, typo_fam=None, typo_sub=None, var_prefix=No
     if var_prefix: f["name"].setName(var_prefix, 25, 3, 1, 0x409)
     for n in f["name"].names:
         assert "ascadia" not in n.toUnicode() or n.nameID in (0, 8, 9, 10), (n.nameID, n.toUnicode())
-    f["head"].fontRevision = 1.0
+    f["head"].fontRevision = float(VERSION.split()[1])
     f["OS/2"].achVendID = "RZNT"
 
 
@@ -267,7 +267,8 @@ all_logs = {}
 for src, italic in ((f"{base}/CascadiaCode[wght].ttf", False), (f"{base}/CascadiaCode-Italic[wght].ttf", True)):
     f, log, newnames = build(src, italic)
     sub = "Italic" if italic else "Regular"
-    fix_names(f, "Tellurium Mono", sub, f"Tellurium Mono {sub}", f"TelluriumMono-{sub}", var_prefix="TelluriumMono" + ("Italic" if italic else "Roman"))
+    fix_names(f, "Tellurium Mono Variable", sub, f"Tellurium Mono Variable {sub}",
+              f"TelluriumMonoVariable-{sub}", var_prefix="TelluriumMonoVariable" + ("Italic" if italic else "Roman"))
     f["OS/2"].recalcUnicodeRanges(f)
     vp = f"{out}/variable/TelluriumMono{'-Italic' if italic else ''}[wght].ttf"
     f.save(vp); variable_files.append(vp)

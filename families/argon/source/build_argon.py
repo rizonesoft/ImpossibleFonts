@@ -219,9 +219,9 @@ def finish_vf(vf, italic):
     o.achVendID = "IMPO"
     vf['head'].fontRevision = float(VERSION)
     style = "Italic" if italic else "Regular"
-    set_names(vf, FAMILY, style, ps=f"{PS}-{style}", version=VERSION, copyright=COPY,
-              extra={10: DESC, 8: "Rizonetech / Impossible OS (modifications); original by Steve Matteson", 25: PS + ("Italic" if italic else "")},
-              replace=(("Arimo", "Argon"),))
+    set_names(vf, FAMILY + " Variable", style, ps=f"{PS}Variable-{style}", version=VERSION, copyright=COPY,
+              extra={10: DESC, 8: "Rizonetech / Impossible OS (modifications); original by Steve Matteson", 25: PS + "Variable" + ("Italic" if italic else "")},
+              replace=(("Arimo-", "ArgonVariable-"), ("Arimo", "Argon")))
     return vf
 
 def static(vf, w, italic):

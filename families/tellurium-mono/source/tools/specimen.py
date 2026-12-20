@@ -114,7 +114,7 @@ F = {
          "the line, Powerline and prompt symbols built in.",
     newfiles=[("TelluriumMono-Variable", "200 700", "normal"), ("TelluriumMono-VariableItalic", "200 700", "italic")],
     basefiles=[("CascadiaCode-VF", "200 700", "normal"), ("CascadiaCode-Italic-VF", "200 700", "italic")],
-    newcmap="work/tellurium/TelluriumMono[wght].ttf", basecmap="base/cascadia/CascadiaCode[wght].ttf",
+    newcmap="fonts/variable/TelluriumMono[wght].ttf", basecmap="specimen/fonts/CascadiaCode-VF.woff2",
     weights=[(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (600, "SemiBold"), (700, "Bold")], variable=True,
     features=[("dlig", "Ligatures (dlig)"), ("zero", "Slashed zero"), ("ss01", "Cursive italic (ss01)"), ("ss20", "Alternate control pictures (ss20)")],
     stats=[("111", "ligature lookups moved to dlig"), ("595", "block glyphs fitted to the line"), ("67", "characters added"), ("0", "widths changed")],
@@ -130,6 +130,7 @@ F = {
  ),
 }[fam]
 
+version = TTFont(F["newcmap"])["name"].getDebugName(5).removeprefix("Version ")
 new = cps(F["newcmap"]); base = set(cps(F["basecmap"]))
 import unicodedata as ud
 glyphs = [[c, 0 if c in base else 1] for c in new
@@ -219,7 +220,7 @@ a{{color:var(--acc)}}
 <header><div class="wrap">
 <h1>{html.escape(F['name'])}</h1>
 <p>{html.escape(F['lede'])}</p>
-<p class="meta">{"" if fam == "tellurium" else "Replaces "}{html.escape(F['replaces'])}. Built on {html.escape(F['built'])}. Version 1.000, SIL Open Font License 1.1.</p>
+<p class="meta">{"" if fam == "tellurium" else "Replaces "}{html.escape(F['replaces'])}. Built on {html.escape(F['built'])}. Version {version}, SIL Open Font License 1.1.</p>
 </div></header>
 <main>
 <section style="border-top:0;padding-top:22px"><div class="wrap">
@@ -236,7 +237,7 @@ a{{color:var(--acc)}}
 <textarea id="own" hidden spellcheck="false" aria-label="Your text"></textarea>
 <div class="panes" style="margin-top:12px">
 <div class="pane"><div class="bar"><b>{html.escape(F['base'])}</b><span>base, unmodified</span></div><div class="scr" tabindex="0"><pre id="pb" style="font-family:'{F['base']} base',monospace"></pre></div></div>
-<div class="pane"><div class="bar"><b>{html.escape(F['name'])}</b><span>1.000</span></div><div class="scr" tabindex="0"><pre id="pn" class="mono"></pre></div></div>
+<div class="pane"><div class="bar"><b>{html.escape(F['name'])}</b><span>{version}</span></div><div class="scr" tabindex="0"><pre id="pn" class="mono"></pre></div></div>
 </div>
 <p class="note">Both panes use the font's own line height, as a terminal does. Characters a font lacks show as a dashed box instead of falling back to another font. Feature switches apply to {html.escape(F['name'])} only.</p>
 </div></section>

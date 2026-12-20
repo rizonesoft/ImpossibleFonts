@@ -1,4 +1,4 @@
-# Neodymium 1.000
+# Neodymium 1.001
 
 [Current pack checks](../../../docs/quality/neodymium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
@@ -7,7 +7,7 @@ CJK fonts (**Microsoft YaHei**, **Microsoft JhengHei**, **Meiryo**, **Yu Gothic*
 and their UI variants) on systems where they are not installed, and it is the CJK fallback for
 every other Impossible OS sans.
 
-- Version: 1.000 (15 December 2026).
+- Version: 1.001 (20 December 2026).
 - Base: **Noto Sans CJK 2.004** by Adobe and Google (the same design as Adobe's Source Han Sans),
   from github.com/notofonts/noto-cjk: the static OpenType collections for Light, Regular and Bold,
   the variable OpenType collection, and the five variable region subsets.
@@ -73,7 +73,7 @@ static weights (Thin, DemiLight, Medium, Black) would add about 80 MB; I can add
 4. **Variable fonts fixed for Windows and fontbakery**: the base's old Mac name records are removed and
    the Regular bit is set in OS/2 (the base leaves it off while naming the face Regular), which
    clears two fontbakery failures the base has.
-5. Vendor ID RZNT, version 1.000 in every face.
+5. Vendor ID RZNT, version 1.001 in every face.
 
 The outlines, kerning, OpenType features and region forms are Adobe's and Google's, unchanged.
 
@@ -158,9 +158,11 @@ and a private preview page: https://claude.ai/artifact/16NxqYcHxXL9dE4WoBtobb
 
 ## Install
 
+Choose Neodymium JP Variable or Neodymium UI JP Variable. Replace JP with KR, SC, TC or HK for other regions. The axis starts at Thin (100). Choose Regular (400) for normal text. Static names stay the same. Replace the previous variable files and update saved family names and CSS local() references. Filenames, specimen aliases and URLs stay the same. Impossible OS installs the static files only.
+
 - **Windows 10/11**: right-click `Neodymium-Light.ttc`, `Neodymium-Regular.ttc` and
   `Neodymium-Bold.ttc` → *Install for all users*. Add `Neodymium-VF.ttc` only for apps that use
-  variable fonts; it shows up as the same families.
+  variable fonts. DirectWrite selects Regular (400) by family name alone. The underlying variation resource defaults to Thin (100).
 - **Linux**: copy the three `.ttc` files (or only `Neodymium-VF.ttc`) to `/usr/share/fonts/neodymium/`,
   then run `fc-cache -f`.
 - **Web**: one `@font-face` per region with its woff2, `font-weight: 100 900`, and `lang` attributes

@@ -1,4 +1,4 @@
-# Argon 1.101
+# Argon 1.102
 
 [Current pack checks](../../../docs/quality/argon.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
@@ -8,7 +8,7 @@ Corrected the embedded names and version at source. See [the reproducible build]
 
 Argon is a sans serif for documents and web pages that ask for **Arial**. It builds on **Arimo 1.341**.
 
-- Version: 1.101 (16 December 2026).
+- Version: 1.102 (20 December 2026).
 
 ![Arimo and Argon compared](images/before-after.png)
 
@@ -168,6 +168,8 @@ A private specimen page (side by side with the base, features, styles, sizes and
 
 ## Install
 
+Choose Argon Variable for adjustable weight. Static names stay the same. Replace the previous variable files and update saved family names and CSS local() references. Filenames, specimen aliases and URLs stay the same. Impossible OS installs the static files only.
+
 - **Windows:** select the TTFs in `fonts/ttf`, right-click, Install for all users.
 - **macOS:** open each TTF and click Install, or copy them to `~/Library/Fonts`.
 - **Linux:** copy `fonts/ttf/*.ttf` (or the variable fonts) to `~/.local/share/fonts/argon/` and run `fc-cache -f`.
@@ -223,6 +225,8 @@ Changed when the ten families were checked against each other:
 The collection index is `README.md` in the parent `impossible-fonts` folder.
 
 ## Version history
+
+- 1.102 gives variable fonts distinct installed names.
 
 - **1.100 (15 December 2026):** spaced to Arial's advance widths and line spacing, checked against Arial itself (see
   Metric compatibility). Name table corrected: the line "Argon is a trademark of Google Inc." (name ID 7) was removed,

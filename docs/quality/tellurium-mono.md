@@ -1,4 +1,4 @@
-# Tellurium Mono 1.000
+# Tellurium Mono 1.001
 
 FontBakery 1.1.0 universal, offline. OTS 9.2.0. Indices start at zero.
 See the [check ledger](ledger.json) and [check order](../../tools/quality-profile.json).

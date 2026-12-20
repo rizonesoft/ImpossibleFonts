@@ -19,3 +19,5 @@ uv run --no-project --with-requirements tools/requirements.txt python tools/rebu
 4. Renames everything to Tellurium Mono and makes the static instances.
 
 `gen.py`, `kit.py` and `common.py` are shared with Cobalt Mono.
+
+From the family directory, run `uv run --no-project --python 3.13 --with-requirements ../../tools/requirements-build.txt python -I source/tools/specimen.py tellurium specimen` after the isolated build. The page reads the release version from the variable font.

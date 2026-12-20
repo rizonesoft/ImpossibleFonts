@@ -1,4 +1,4 @@
-# Tellurium Mono 1.000
+# Tellurium Mono 1.001
 
 [Current pack checks](../../../docs/quality/tellurium-mono.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
@@ -20,7 +20,9 @@ Tellurium Mono is the outline face for the console, shell and code editors. Buil
 | Base | Cascadia Code 2407.024 (Aaron Bell, Mohamad Dakak, Viktoriya Grabowska, Liron Lavi Turkenich; Microsoft), variable fonts from the Google Fonts repository `ofl/cascadiacode` |
 | Base licence | SIL OFL 1.1, "Copyright (c) 2019 - Present, Microsoft Corporation, with Reserved Font Name Cascadia Code." |
 | What the licence requires | A Modified Version may not use the Reserved Font Name. Tellurium Mono does not: the family, full, PostScript, typographic and variation names and every file name say Tellurium Mono. "Cascadia Code" appears only in the copyright notice (which the licence requires us to keep) and in the designer, manufacturer and description credits. A build check fails if the name turns up anywhere else. |
-| This font | OFL 1.1, Microsoft's copyright and Reserved Font Name statement kept, "Modifications (c) 2026 Rizonetech / Impossible OS" added in the font and in `OFL.txt`. Vendor `RZNT`, version 1.000. |
+| This font | OFL 1.1, vendor `RZNT`, version 1.001. |
+
+The font and `OFL.txt` retain Microsoft’s copyright and Reserved Font Name statement and add "Modifications (c) 2026 Rizonetech / Impossible OS".
 
 ## What improved compared with Cascadia Code
 
@@ -148,9 +150,9 @@ A terminal profile that used Cascadia Code at a given size gets the same grid wi
 
 ## Install
 
-- **Windows:** install the four style-linked statics plus any other weights from `fonts/ttf`
-  (right-click, Install for all users). Apps that understand variable fonts can use `fonts/variable`
-  instead; don't install both sets at once, or apps may show duplicate entries.
+Choose Tellurium Mono Variable for adjustable weight. Static names stay the same. Replace the previous variable files and update saved family names and CSS local() references. Filenames, specimen aliases and URLs stay the same. Impossible OS installs the static files only.
+
+- **Windows** Select the files in `fonts/ttf` and choose Install for all users. Apps with variation support can also use the files in `fonts/variable`.
 - **Windows Terminal:** Settings, profile, Appearance, Font face: Tellurium Mono.
 - **Classic console:** add Tellurium Mono to the console font list (below), sign out and in, then
   pick it in the console window's Properties, Font tab.

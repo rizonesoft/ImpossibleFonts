@@ -1,6 +1,8 @@
 # Changelog
 
-## 2.018 (19 December 2026)
+## 2.018 (20 December 2026)
+
+- Argon 1.102, Germanium 1.102, Gold 1.002, Tellurium Mono 1.001 and Neodymium 1.001 add Variable to each installed variable family name, after the region for Neodymium. Replace earlier variable files and update saved family and local() references. Static names, filenames and CSS aliases are unchanged.
 
 - Calcium 1.101 adds monotonic Greek and six Cyrillic alphabets to all four styles. The original 624 advances and line metrics stay unchanged.
 

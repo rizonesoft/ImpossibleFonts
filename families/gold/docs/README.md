@@ -1,4 +1,4 @@
-# Gold 1.001
+# Gold 1.002
 
 [Current pack checks](../../../docs/quality/gold.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
@@ -6,7 +6,7 @@
 
 Gold is a Renaissance old-style serif for books, invitations and certificates that ask for **Garamond**. It keeps EB Garamond’s advances.
 
-- Version: 1.001 (16 December 2026).
+- Version: 1.002 (20 December 2026).
 - Base: **EB Garamond** 1.003 (variable, weight 400 to 800, upright and italic) by Georg Duffner and
   Octavio Pardo, from the official Google Fonts repository (github.com/google/fonts, `ofl/ebgaramond`,
   commit 106a4a6d377987459ae5e68673a4570f13b957fb). The two unmodified files are in `source/base/`.
@@ -126,8 +126,9 @@ kerning and mark positioning from EB Garamond.
 
 ## Install
 
-- **Windows**: open `fonts/ttf`, select the ten files, right-click and choose Install. (Or install the two
-  files in `fonts/variable` instead; don't install both sets.)
+Choose Gold Variable for adjustable weight. Static names stay the same. Replace the previous variable files and update saved family names and CSS local() references. Filenames, specimen aliases and URLs stay the same. Impossible OS installs the static files only.
+
+- **Windows** Select the files in `fonts/ttf` and choose Install. You can also install the variable files.
 - **macOS**: double-click the files in `fonts/ttf` (or `fonts/variable`) and click Install Font.
 - **Linux**: copy the files to `~/.local/share/fonts/` (or `/usr/share/fonts/`) and run `fc-cache -f`.
 - **Web**:
@@ -168,6 +169,8 @@ Windows (only on a system without Garamond): `substitution/gold-font-substitutes
 See [the source instructions](../source/README.md) for the pinned inputs, private selection and isolated rebuild command.
 
 ## Version history
+
+- 1.002 gives variable fonts distinct installed names.
 
 - 1.001 corrects the embedded description and release identifiers without changing glyph drawings or spacing.
 

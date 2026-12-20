@@ -281,17 +281,17 @@ feature c2sc {{ lookup C2SC; lookup C2SC_SS; }} c2sc;
 
     # ---------------------------------------------- names
     style = 'Italic' if italic else 'Regular'
-    psn = f"{FAMILY}-{style}"
+    psn = f"{FAMILY}Variable-{style}"
     for nid in (7, 8, 9, 10, 11, 12, 16, 17, 18, 19, 20, 21, 22, 25):
         set_name(vf, nid, None)
-    set_name(vf, 0, COPYRIGHT); set_name(vf, 1, FAMILY); set_name(vf, 2, style)
-    set_name(vf, 3, f"{VERSION};IMOS;{psn}"); set_name(vf, 4, f"{FAMILY} {style}")
+    set_name(vf, 0, COPYRIGHT); set_name(vf, 1, FAMILY + " Variable"); set_name(vf, 2, style)
+    set_name(vf, 3, f"{VERSION};IMOS;{psn}"); set_name(vf, 4, f"{FAMILY} Variable {style}")
     set_name(vf, 5, f"Version {VERSION}"); set_name(vf, 6, psn)
     set_name(vf, 8, "Rizonetech / Impossible OS (modifications); Sorkin Type (original Gelasio design)")
     set_name(vf, 9, "Eben Sorkin (Gelasio); Impossible OS modifications")
     set_name(vf, 10, DESCRIPTION); set_name(vf, 11, "https://rizonetech.com")
     set_name(vf, 13, LICENSE); set_name(vf, 14, "https://openfontlicense.org")
-    set_name(vf, 25, FAMILY + ('Italic' if italic else ''))
+    set_name(vf, 25, FAMILY + "Variable" + ('Italic' if italic else ''))
     # Mac-platform names and Gelasio strings in the STAT/fvar range stay as Windows names only
     vf['name'].names = [n for n in vf['name'].names if n.platformID == 3]
     vf['head'].fontRevision = float(VERSION)

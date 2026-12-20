@@ -1,4 +1,4 @@
-# Rebuild Argon 1.101
+# Rebuild Argon 1.102
 
 Arimo upright and italic variable fonts. Both 1.000 intermediates are generated before fitting and hinting the eight static styles. See [the input pins](../../../pack/bases.json) for versions, addresses and SHA-256 checksums.
 

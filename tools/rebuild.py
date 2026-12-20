@@ -108,7 +108,7 @@ MEASURED = SANS.union(
     "manganese-math sulfur-symbol nickel-mono lutetium-mono tungsten-dings rhodium-web".split(),
 )
 WIDTH_FAMILIES = MEASURED | {"carbon", "cobalt-mono", "titanium"}
-ISOLATED = MEASURED | {"indium", "bismuth", "iodine"}
+ISOLATED = MEASURED | {"indium", "bismuth", "iodine", "neodymium", "tellurium-mono"}
 DONORS = {
     "argon-rounded": ("Regular", "Medium", "SemiBold", "Bold"),
     "barium": ("Regular", "Medium", "SemiBold", "Bold"),
