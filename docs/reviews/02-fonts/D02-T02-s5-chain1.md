@@ -51,3 +51,12 @@ LENS plan: findings
 HIGHEST: P1
 PLAN: gaps
 OVERALL: needs-attention
+
+- Planned: gap 1 in 8c3df83
+- Planned: gap 2 in 8c3df83
+- Planned: gap 3 in 8c3df83
+- Planned: gap 4 in 8c3df83
+- Planned: gap 5 in 8c3df83
+- Planned: gap 6 in 8c3df83
+- Planned: gap 7 in 8c3df83
+- Planned: gap 8 in 8c3df83

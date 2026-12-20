@@ -194,12 +194,18 @@ Sixteen family names are also used by other fonts.
 
 ## 5. Variable fonts with names of their own
 
+> **Started:** 2026-12-20T02:05Z
+
+**Corrected 2026-12-20:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-20T02:05Z; its review chain is kept as `docs/reviews/02-fonts/D02-T02-s5-chain1.md`.
+
 Five variable families collide with static faces despite some distinct filenames. All four named TTF pairs and ten Neodymium collection members need distinct installed identities. Silicon's static optical families already differ from its variable family.
 
 **Phase:** 2
 **Needs:** windows-host
 **Surface:** no
-**Threat model:** Linux CI and WSL with pinned Python recipes, reviewed public downloads and the licensed Windows reader for private measurements. Use existing isolated build, publication and rollback controls. Refuse missing, duplicated, linked, special, escaping, malformed or changed inputs and outputs. Keep private data outside git. Serialize publication against other writers, avoid overwriting unrelated changes, test interrupted publication and clean retry. Never change installed fonts on this host.
+**Threat model:** Linux CI and WSL with pinned Python recipes, reviewed public downloads and the licensed Windows reader for private measurements. Use existing isolated build, publication and rollback controls. Refuse missing, duplicated, linked, special, escaping, malformed or changed inputs and outputs. Retain only the verified Windows-managed hard-link exception in the licensed measurement reader. Keep private data outside git. Serialize publication against other writers, avoid overwriting unrelated changes, test interrupted publication and clean retry. Never change installed fonts on this host.
+
+**Corrected 2026-12-20:** Preserve the licensed host workflow in tools/measure.py and test refusal of unrelated hard links per docs/private-metrics.md.
 
 **Corrected 2026-12-20:** The original four-family list missed the variable TTC and regional WOFF2s. A name clash concerns family, full, unique and PostScript identities including variation prefixes and instances. Style labels and licence strings may repeat. Keep filenames and CSS aliases stable for existing URLs. Document how installed and local font references change. Rebuild static files at the new versions and compare non-name behavior with the previous pack.
 
