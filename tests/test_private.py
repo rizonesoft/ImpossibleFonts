@@ -887,6 +887,20 @@ class Command(unittest.TestCase):
 
 
 class CommitCheck(unittest.TestCase):
+    def test_open_variable_labels(self):
+        private = runpy.run_path(str(ROOT / "scripts/private_fonts.py"))["private"]
+        names = ["Argon", "Germanium", "Gold", "Tellurium Mono"]
+        names.extend(f"{family} {region}" for family in ("Neodymium", "Neodymium UI")
+                     for region in ("JP", "KR", "SC", "TC", "HK"))
+        with TTFont(ROOT / "system/Iodine-Regular.ttf") as font:
+            for family in names:
+                for suffix in (" Variable", " Variable Extra"):
+                    with self.subTest(family=family, suffix=suffix):
+                        font["name"].setName(family + suffix, 1, 3, 1, 1033)
+                        buffer = io.BytesIO()
+                        font.save(buffer)
+                        self.assertEqual(private(buffer.getvalue()), suffix != " Variable")
+
     def test_open_menu_references(self):
         private = runpy.run_path(str(ROOT / "scripts/private_fonts.py"))["private"]
         for name in ("selawk.ttf", "selawksb.ttf", "selawkb.ttf"):

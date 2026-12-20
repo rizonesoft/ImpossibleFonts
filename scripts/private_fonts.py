@@ -46,7 +46,12 @@ OPEN_FAMILIES = frozenset((
     "Tellurium Mono Light|Tellurium Mono SemiBold|Terbium|Terbium Black|Terbium ExtraBold|"
     "Terbium ExtraLight|Terbium Light|Terbium Medium|Terbium SemiBold|Terbium Thin|Thallium|"
     "Titanium|Tungsten Dings|Tungsten Dings 2|Tungsten Dings 3|Vanadium|Vanadium Condensed|"
-    "Vanadium ExtraLight"
+    "Vanadium ExtraLight|"
+    "Argon Variable|Germanium Variable|Gold Variable|Tellurium Mono Variable|"
+    "Neodymium HK Variable|Neodymium JP Variable|Neodymium KR Variable|"
+    "Neodymium SC Variable|Neodymium TC Variable|Neodymium UI HK Variable|"
+    "Neodymium UI JP Variable|Neodymium UI KR Variable|Neodymium UI SC Variable|"
+    "Neodymium UI TC Variable"
 ).split("|"))
 
 
