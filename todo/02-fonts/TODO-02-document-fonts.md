@@ -35,7 +35,7 @@ title: "TODO-02 -- Document Fonts"
 | 2 | §2 | Greek and Cyrillic in Calcium | §1, D01 T02 §4 | [ ] |
 | 3 | §3 | Symbols and equations in Word | D01 T02 §1, D01 T02 §5 | [x] |
 | 4 | §4 | Names checked before the first stable release | -- | [-] |
-| 5 | §5 | Variable fonts with names of their own | D01 T02 §3, D01 T02 §4 | [ ] |
+| 5 | §5 | Variable fonts with names of their own | D01 T02 §3, D01 T02 §4 | [x] |
 | 6 | §6 | Francium Book | §1, D01 T02 §3 | [ ] |
 | 7 | §7 | The whole pack in real Windows programs | D01 T01 §3 | [ ] |
 | 8 | §8 | Greek and Cyrillic in Germanium | §1, D01 T02 §4 | [ ] |
@@ -234,9 +234,12 @@ Five variable families collide with static faces despite some distinct filenames
 - [x] Refresh both specimen copies and `site/` from the sources per AGENTS.md. Done when: web files and labels are current, sample text and appearance are preserved and a real browser verifies the actual rendered face for each sample, both slants, weight changes and all ten regional and UI selections. Prove a wrong subset or fallback fails. Cheaper substitute: stale web copies.
 - [x] Publish the complete inventory through `tools/variable.py` using the existing transaction primitives per the publication contract. Done when: changed prior bytes, contention, interrupted recovery and a failed write are tested with a successful retry. Cheaper substitute: copy outputs individually.
 - [x] Regenerate `system/` and reports per AGENTS.md. Done when: width, quality, pack, archive and reproducibility gates prove the new versions. Cheaper substitute: ship just the variable files.
-- [ ] Commit: `fonts: variable fonts have their own names`
+- [x] Commit: `fonts: variable fonts have their own names`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exits 0. Run the name regressions against the old binaries and controlled reversions, isolated builds, width audit, OTS, quality, pack and site checks, and browser audit. Check all release assets and notify the OS on release.
+
+> **Verified:** 2026-12-20 | §5 | 2aae8cd397a4312b7d7673fe7db8f4a0894e5f28
+> **Review:** `docs/reviews/d02-t02-s5.json`
 
 ## 6. Francium Book
 
