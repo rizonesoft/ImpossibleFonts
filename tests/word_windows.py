@@ -186,6 +186,16 @@ def journal(font, before, names):
     return json.dumps(dict(file=str(font), sha256=PINS['math'], before=before, names=names)).encode()
 
 
+class InstalledFace(RuntimeError):
+    pass
+
+
+def reject_collisions():
+    for face in (FACE, 'Sulfur Symbol', 'Tungsten Dings', 'Tungsten Dings 2', 'Tungsten Dings 3', 'Rhodium Web'):
+        if fonts(face):
+            raise InstalledFace('installed name collision: '+face)
+
+
 def publish(folder, before, names, interrupt=None):
     draft = folder/'registration.tmp'
     data = journal(folder/'math.ttf', before, names)
@@ -195,6 +205,7 @@ def publish(folder, before, names, interrupt=None):
         os.fsync(stream.fileno())
         if interrupt:
             os._exit(interrupt)
+    reject_collisions()
     win32api.MoveFileEx(str(draft), str(folder/'registration.json'), 8)
 
 
@@ -256,6 +267,7 @@ def legacy_interruption():
 
 
 def upgrade(data, with_owner, interrupt=False):
+    reject_collisions()
     folder = Path(tempfile.mkdtemp(dir=local()/'Temp', prefix=PREFIX))
     font = folder/'math.ttf'
     before = inventory()
@@ -267,6 +279,14 @@ def upgrade(data, with_owner, interrupt=False):
         publish(folder, before, [], 81 if interrupt else None)
         check(not fonts(FACE) and g.AddFontResourceExW(str(font), 0, None) == 1, 'upgrade registration')
         check(fonts(FACE), 'upgrade enumeration')
+        # This checked registration provides the real same-name collision.
+        active = set(folder.parent.glob(PREFIX+'*'))
+        try:
+            upgrade(data, with_owner, interrupt=True)
+        except InstalledFace:
+            check(set(folder.parent.glob(PREFIX+'*')) == active and fonts(FACE), 'collision changed state')
+        else:
+            raise RuntimeError('missing upgrade collision refusal')
         check(child(local(), 'controller', {}, None, 30) == 0, 'upgrade retry')
         check(not folder.exists() and not fonts(FACE) and inventory() == before, 'upgrade cleanup')
     finally:
@@ -284,8 +304,7 @@ def session(packet, test):
         check(not any(owned_folder(p) for p in root.glob(PREFIX+'*')), 'stale probe directory')
         return {}
     before = inventory()
-    check(not any(fonts(face) for face in (FACE, 'Sulfur Symbol', 'Tungsten Dings', 'Tungsten Dings 2',
-                                          'Tungsten Dings 3', 'Rhodium Web')), 'installed name collision')
+    reject_collisions()
     folder = root/(PREFIX+'v2-'+uuid.uuid4().hex)
     folder.mkdir(mode=0o700)
     if test == 'created':
@@ -374,6 +393,7 @@ def main():
         check(set(packet) == set(PINS), 'incomplete Word cases')
         initial = existing_windows()
         session({}, 'restart')
+        reject_collisions()
         before = inventory()
         previous = set((local()/'Temp').glob(PREFIX+'*'))
         check(child(local(), 'contend', [], None, 15) == 75, 'mutex contention')
@@ -394,6 +414,8 @@ def main():
         print('recovered upgrade-draft', file=sys.stderr)
         for with_owner in (False, True):
             upgrade(packet['math'], with_owner)
+        reject_collisions()
+        print('recovered collision', file=sys.stderr)
         print('recovered upgrade', file=sys.stderr)
         probe = {key: packet[key] for key in ('math', 'equations-reference')}
         check(child(local(), 'controller', probe, 'interrupt', 150) == 74, 'controller interruption')
