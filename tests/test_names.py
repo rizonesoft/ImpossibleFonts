@@ -14,10 +14,15 @@ BASELINE = Path(__file__).with_name("variable_baseline.json")
 
 
 def faces(slugs):
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    import rebuild
     for slug in sorted(slugs):
-        for path in sorted((ROOT / "families" / slug / "fonts").rglob("*")):
-            if path.suffix not in {".ttc", ".ttf", ".otf", ".woff2"}:
-                continue
+        for path in sorted(rebuild.tree(rebuild.child(ROOT, f"families/{slug}/fonts"))):
+            if path.suffix not in {".ttc", ".ttf", ".otf", ".woff2", ".otb"}:
+                if slug == "bismuth" and path.name.endswith((".psfu.gz", ".pcf.gz", ".bdf", ".fon")):
+                    continue
+                raise ValueError(f"unexpected font input {path}")
             collection = path.suffix == ".ttc"
             with closing((TTCollection if collection else TTFont)(path, lazy=True)) as source:
                 for index, font in enumerate(source.fonts if collection else [source]):
@@ -101,6 +106,18 @@ class VariableNames(unittest.TestCase):
                         if record.nameID == 25:
                             self.assertTrue(value.startswith(prefix), value)
                     self.assertTrue(names.getDebugName(25))
+                    seen = {}
+                    for item in font["fvar"].instances:
+                        key = item.postscriptNameID
+                        if key == 65535:
+                            continue
+                        instance = names.getDebugName(key)
+                        self.assertTrue(instance)
+                        self.assertTrue(all(r.toUnicode() == instance for r in names.names if r.nameID == key))
+                        coords = tuple(sorted(item.coordinates.items()))
+                        self.assertEqual(seen.setdefault(instance.casefold(), coords), coords)
+                        if instance == ps:
+                            self.assertEqual(dict(coords), {a.axisTag: a.defaultValue for a in font["fvar"].axes})
                     if slug == "neodymium":
                         vf = font["fvar"]
                         self.assertEqual(vf.axes[0].defaultValue, 100)
@@ -110,6 +127,9 @@ class VariableNames(unittest.TestCase):
                                          {"Thin": 100, "Regular": 400})
                 self.assertEqual(names.getDebugName(3), f"{VERSIONS[slug]};RZNT;{ps}")
                 self.assertEqual(names.getDebugName(5), "Version " + VERSIONS[slug])
+                for record in names.names:
+                    if record.nameID in (3, 5, 6):
+                        self.assertEqual(record.toUnicode(), names.getDebugName(record.nameID))
                 self.assertAlmostEqual(font["head"].fontRevision, float(VERSIONS[slug]), places=4)
 
     def test_legal_reuse(self):
@@ -139,22 +159,63 @@ class VariableNames(unittest.TestCase):
                     self.assertTrue(fixed & identities(font))
                     font["name"].removeNames(nameID=key, langID=0x407)
             self.assertFalse(fixed & identities(font))
-            # Perturb the serialized variation data without touching names or advances.
-            from unittest.mock import patch
-            original = type(font.reader).__getitem__
-            def changed(reader, key):
-                data = original(reader, key)
-                if key == "gvar":
-                    return data[:-1] + bytes([data[-1] ^ 1])
-                return data
+            from io import BytesIO
+            from fontTools.varLib.instancer import instantiateVariableFont
+
+            def x_at_midpoint(source):
+                mid = instantiateVariableFont(source, {"wght": 550}, inplace=False)
+                return mid["glyf"]["A"].coordinates[0][0]
+
             before = fingerprint(font)
-            with patch.object(type(font.reader), "__getitem__", changed):
-                self.assertNotEqual(before, fingerprint(font))
+            x = x_at_midpoint(font)
+            delta = font["gvar"].variations["A"][0].coordinates
+            delta[0] = (delta[0][0] + 40, delta[0][1])
+            blob = BytesIO()
+            font.save(blob)
+            with TTFont(blob) as altered:
+                self.assertNotEqual(x_at_midpoint(altered), x)
+                self.assertNotEqual(before, fingerprint(altered))
         with TTFont(ROOT / "families/germanium/fonts/variable/Germanium[wght].ttf") as font, \
                 TTFont(ROOT / "system/Germanium-Regular.ttf") as static:
             self.assertFalse(identities(font) & identities(static))
             font["name"].setName("Germanium", 25, 3, 1, 1033)
             self.assertTrue(identities(font) & identities(static))
+
+    def test_stale_records(self):
+        from unittest.mock import patch
+        for key, value in ((3, "1.001;RZNT;Gold-Regular"), (5, "Version 1.001"),
+                           (260, "GoldVariable-Regular")):
+            with TTFont(ROOT / "families/gold/fonts/variable/Gold[wght].ttf") as font:
+                if key == 260:
+                    key = font["fvar"].instances[1].postscriptNameID
+                font["name"].setName(value, key, 3, 1, 1033 if key >= 256 else 1031)
+                with patch(__name__ + ".faces", return_value=[("gold", "mutant", font)]):
+                    with self.assertRaises(AssertionError):
+                        VariableNames().test_variable_names()
+
+    def test_invalid_inventory(self):
+        from unittest.mock import patch
+        import tempfile
+        import sys
+        sys.path.insert(0, str(ROOT / "tools"))
+        import variable_windows as windows
+        with tempfile.TemporaryDirectory() as folder, patch(__name__ + ".ROOT", Path(folder)):
+            source = ROOT / "families/argon/fonts"
+            source.mkdir(parents=True)
+            linked = source / "link.ttf"
+            from shutil import copyfile
+            target = ROOT / "seed"
+            copyfile(Path(__file__).resolve().parents[1] / "system/Argon-Regular.ttf", target)
+            for link in (linked.symlink_to, linked.hardlink_to):
+                link(target)
+                with self.assertRaises(ValueError):
+                    list(faces(["argon"]))
+                with self.assertRaises(ValueError):
+                    windows.read_input(linked)
+                linked.unlink()
+            (source / "unknown.woff").write_bytes(b"malformed")
+            with self.assertRaises(ValueError):
+                list(faces(["argon"]))
 
     def test_windows_selection(self):
         import sys
@@ -164,9 +225,11 @@ class VariableNames(unittest.TestCase):
         requests = list(windows.cases())
         self.assertEqual(len(set(requests)), 182)
         self.assertEqual(sum(weight is None for _, _, weight, *_ in requests), 10)
-        with patch.object(windows, "select", return_value=(Path("Neodymium-VF.ttc"), 0, True, 100, 0)):
-            with self.assertRaisesRegex(ValueError, "Neodymium JP Variable"):
-                windows.check_selection(None, Path("."), "Neodymium JP Variable", None, False, "Neodymium-VF.ttc", 0)
+        for matched, default in ((100, 100), (400, 400), (400, None)):
+            wrong = (Path("Neodymium-VF.ttc"), 0, True, matched, 0, default)
+            with patch.object(windows, "select", return_value=wrong):
+                with self.assertRaisesRegex(ValueError, "Neodymium JP Variable"):
+                    windows.check_selection(None, Path("."), "Neodymium JP Variable", None, False, "Neodymium-VF.ttc", 0)
 
 
 class Publication(unittest.TestCase):
@@ -238,3 +301,36 @@ class Publication(unittest.TestCase):
                 publish()
                 check(b"after")
                 self.assertFalse((root / v.JOURNAL).exists())
+
+
+class Specimen(unittest.TestCase):
+    def test_linked_destination_and_timeout(self):
+        import runpy
+        import tempfile
+        from unittest.mock import patch
+        module = runpy.run_path(str(ROOT / "families/neodymium/source/make_specimen.py"))
+        build = module["build"]
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            out = folder / "families/neodymium/specimen"
+            (out / "f").mkdir(parents=True)
+            sentinel = folder / "sentinel"
+            sentinel.write_text("untouched")
+            for key in ("f/_chars.txt", "index.html", "f/NeodymiumJP.woff2"):
+                link = out / key
+                link.symlink_to(sentinel)
+                with self.assertRaisesRegex(ValueError, "unsafe"):
+                    build(folder, folder, out)
+                self.assertEqual(sentinel.read_text(), "untouched")
+                link.unlink()
+            for key in ("Neodymium-VF.ttc", "NotoSansCJK-VF.otf.ttc"):
+                (folder / key).write_bytes(b"stand-in for interrupted transfer")
+            (out / "index.html").write_text("previous")
+            with patch.dict(build.__globals__, members=lambda _: ["Neodymium SC Variable"]), \
+                    patch.object(module["rebuild"], "command", side_effect=ValueError("timed out")) as cmd:
+                with self.assertRaisesRegex(ValueError, "timed out"):
+                    build(folder, folder, out)
+                self.assertEqual(cmd.call_args.kwargs["seconds"], 180)
+                self.assertFalse(cmd.call_args.args[1].exists())
+            self.assertEqual((out / "index.html").read_text(), "previous")
+            self.assertEqual(list((out / "f").iterdir()), [])

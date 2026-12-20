@@ -3,7 +3,8 @@ import ctypes as c
 from contextlib import ExitStack
 from pathlib import Path
 import tempfile
-import shutil
+import os
+import stat
 import uuid
 
 P, U = c.c_void_p, c.c_uint32
@@ -55,15 +56,15 @@ def select(collection, family, weight, italic):
         values = (Axis * count)()
         call(face5, 54, c.cast(values, P), U(count))
         coords = {a.tag: a.value for a in values}
+        default = None
         if weight is None:
             resource = acquire(stack, face5, 56)
             count = call(resource, 5, result=U)
             defaults = (Axis * count)()
             call(resource, 6, c.cast(defaults, P), U(count))
-            if {a.tag: a.value for a in defaults}[b"wght"] != 100:
-                raise ValueError(f"wrong Thin resource default for {family}")
+            default = {a.tag: a.value for a in defaults}[b"wght"]
         return (Path(path.value), call(ref, 6, result=U), bool(call(face5, 55, result=U)),
-                coords[b"wght"], coords.get(b"ital", 0))
+                coords[b"wght"], coords.get(b"ital", 0), default)
 
 
 def cases():
@@ -94,9 +95,25 @@ def cases():
 
 def check_selection(collection, folder, name, weight, italic, filename, index):
     actual = select(collection, name, weight, italic)
-    expected = (folder / filename, index, name.endswith(" Variable"), weight or 400, int(italic))
+    expected = (folder / filename, index, name.endswith(" Variable"), weight or 400, int(italic), 100 if weight is None else None)
     if actual != expected:
         raise ValueError(f"{name} {weight} italic={italic}: {actual} expected {expected}")
+
+
+def read_input(path):
+    for part in (*reversed(path.parents), path):
+        info = part.lstat()
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError(f"linked input {part}")
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise ValueError(f"unsafe source {path}")
+    with path.open("rb") as stream:
+        if not os.path.samestat(info, os.fstat(stream.fileno())):
+            raise ValueError(f"replaced source {path}")
+        data = stream.read()
+    if path.lstat() != info or len(data) != info.st_size:
+        raise ValueError(f"changed source {path}")
+    return data
 
 
 def verify(root, folder):
@@ -112,8 +129,10 @@ def verify(root, folder):
             kind = "variable" if "[" in filename or "-VF" in filename else "otc" if filename.endswith(".ttc") else "ttf"
             source = root / "families" / slug / "fonts" / kind / filename
             target = folder / filename
-            shutil.copyfile(source, target)
-            if target.read_bytes() != source.read_bytes():
+            data = read_input(source)
+            with target.open("xb") as stream:
+                stream.write(data)
+            if target.read_bytes() != data:
                 raise ValueError(f"copy changed for {filename}")
             call(builder, 9, c.c_wchar_p(str(target)))
         fonts = acquire(stack, builder, 6)

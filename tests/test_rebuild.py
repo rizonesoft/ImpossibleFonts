@@ -452,8 +452,14 @@ class Rebuild(unittest.TestCase):
             shutil.copytree(source / "specimen/f", target / "web")
             for name in ("specimen_gen.py", "specimen.html"):
                 shutil.copyfile(source / "source" / name, target / name)
-            subprocess.run([sys.executable, "-I", "specimen_gen.py", "web", "index.html"],
-                           check=True, cwd=target)
+            if slug == "argon":
+                shutil.copytree(source / "fonts/woff2", target / "fonts/woff2")
+                for name in ("Argon-VF", "Argon-Italic-VF"):
+                    path = target / "web" / (name + ".woff2")
+                    with TTFont(path) as stale:
+                        stale["head"].fontRevision = 1.0
+                        stale.save(path)
+            rb.command([sys.executable, "-I", "specimen_gen.py", "web", "index.html"], target, seconds=60)
             self.assertTrue((target / "index.html").read_bytes() == (source / "specimen/index.html").read_bytes())
 
     def test_sans_inventory_and_versions(self):

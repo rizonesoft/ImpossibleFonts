@@ -40,7 +40,7 @@ def fix_names(f, ui=False):
             "version of the open-source Pan-CJK sans by Adobe and Google (SIL OFL 1.1)."
             + (" UI: compact line spacing for menus and dialogs." if ui else ""))
     name.names = [r for r in name.names if r.platformID != 1]  # Windows records only, as the static OTCs
-    if 'fvar' in f and not f['OS/2'].fsSelection & 0x61:  # variable default is named Regular: set REGULAR
+    if 'fvar' in f and not f['OS/2'].fsSelection & 0x61:  # legacy Regular link, independent of the Thin axis default
         f['OS/2'].fsSelection |= 0x40
     if 'fvar' in f:
         family = rename_str(name.getDebugName(1), ui) + " Variable"

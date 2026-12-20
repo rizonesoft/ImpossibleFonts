@@ -8,4 +8,4 @@ Run `command -p python3 -I tools/rebuild.py argon` from the same directory. Allo
 
 Corrected the embedded names and version at source.
 
-From this family folder, run `uv run --no-project --with-requirements ../../tools/requirements.txt python source/specimen_gen.py specimen/f specimen/index.html` to rebuild the page from the local comparison and release fonts.
+From this family folder, run `uv run --no-project --with-requirements ../../tools/requirements.txt python source/specimen_gen.py specimen/f specimen/index.html` to rebuild the page from the base comparison fonts in specimen/f and canonical releases in fonts/woff2.

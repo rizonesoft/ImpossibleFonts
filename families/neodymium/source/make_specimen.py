@@ -2,11 +2,17 @@
 usage: python3 make_specimen.py <dir with Neodymium-VF.ttc> <dir with the base variable collection NotoSansCJK-VF.otf.ttc> <specimen dir>
 Fonts are subset to the characters the page uses, so text typed into the comparison box that isn't on
 the page falls back to the system font."""
-import sys, os, json, subprocess, html as H
+import sys, os, json, html as H
+from contextlib import closing
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+import rebuild
+from calcium import locked
+import molybdenum as transaction
 from fontTools.ttLib import TTCollection
 
-nd, base, out = sys.argv[1:4]
-fdir = os.path.join(out, 'f'); os.makedirs(fdir, exist_ok=True)
 R = ['SC', 'TC', 'HK', 'JP', 'KR']
 LANG = {'SC': 'zh-Hans', 'TC': 'zh-Hant-TW', 'HK': 'zh-Hant-HK', 'JP': 'ja', 'KR': 'ko'}
 SAMPLE = {
@@ -203,24 +209,70 @@ page = (page.replace('__ROPTS__', ropts).replace('__MENUSC__', menu).replace('__
 # ---- subset fonts to every character the page uses
 text = set(page) | set('永和九年字体한글あAa')
 text = ''.join(sorted(c for c in text if ord(c) >= 0x20))
-tf = os.path.join(fdir, '_chars.txt'); open(tf, 'w').write(text)
-faces = []
-def sub(src, dst, num=None):
-    cmd = ['pyftsubset', src, f'--text-file={tf}', "--layout-features=*", '--flavor=woff2',
-           f'--output-file={os.path.join(fdir, dst)}', '--name-IDs=*', '--notdef-outline']
-    if num is not None: cmd.append(f'--font-number={num}')
-    subprocess.run(cmd, check=True)
-vf = TTCollection(os.path.join(nd, 'Neodymium-VF.ttc'), lazy=True).fonts
-names = [f['name'].getDebugName(1) for f in vf]
-bvf_p = os.path.join(base, 'NotoSansCJK-VF.otf.ttc')
-bnames = [f['name'].getDebugName(1) for f in TTCollection(bvf_p, lazy=True).fonts]
-for r in R:
-    sub(os.path.join(nd, 'Neodymium-VF.ttc'), f'Neodymium{r}.woff2', names.index(f'Neodymium {r} Variable'))
-    sub(os.path.join(nd, 'Neodymium-VF.ttc'), f'NeodymiumUI{r}.woff2', names.index(f'Neodymium UI {r} Variable'))
-    sub(bvf_p, f'Base{r}.woff2', bnames.index(f'Noto Sans CJK {r}'))
-    faces += [f'@font-face{{font-family:"Neodymium {r}";src:url(f/Neodymium{r}.woff2) format("woff2");font-weight:100 900}}',
-              f'@font-face{{font-family:"Neodymium UI {r}";src:url(f/NeodymiumUI{r}.woff2) format("woff2");font-weight:100 900}}',
-              f'@font-face{{font-family:"Base {r}";src:url(f/Base{r}.woff2) format("woff2");font-weight:100 900}}']
-os.remove(tf)
-open(os.path.join(out, 'index.html'), 'w').write(page.replace('__FACES__', '\n'.join(faces)))
-print('chars', len(text))
+
+
+
+def members(path):
+    with closing(TTCollection(path, lazy=True)) as collection:
+        return [f["name"].getDebugName(1) for f in collection.fonts]
+
+
+def generate(stage, nd, base):
+    tf = stage / "_chars.txt"
+    tf.write_text(text)
+    faces = []
+
+    def sub(src, dst, num):
+        cmd = [sys.executable, "-I", "-m", "fontTools.subset", str(src), f"--text-file={tf}",
+               "--layout-features=*", "--flavor=woff2", f"--output-file={stage / dst}",
+               "--name-IDs=*", "--notdef-outline", f"--font-number={num}"]
+        rebuild.command(cmd, stage, seconds=180, label=dst)
+
+    names = members(nd)
+    bnames = members(base)
+    for r in R:
+        sub(nd, f'Neodymium{r}.woff2', names.index(f'Neodymium {r} Variable'))
+        sub(nd, f'NeodymiumUI{r}.woff2', names.index(f'Neodymium UI {r} Variable'))
+        sub(base, f'Base{r}.woff2', bnames.index(f'Noto Sans CJK {r}'))
+        faces += [f'@font-face{{font-family:"Neodymium {r}";src:url(f/Neodymium{r}.woff2) format("woff2");font-weight:100 900}}',
+                  f'@font-face{{font-family:"Neodymium UI {r}";src:url(f/NeodymiumUI{r}.woff2) format("woff2");font-weight:100 900}}',
+                  f'@font-face{{font-family:"Base {r}";src:url(f/Base{r}.woff2) format("woff2");font-weight:100 900}}']
+    (stage / "index.html").write_text(page.replace("__FACES__", "\n".join(faces)))
+
+
+def checked(path):
+    path = Path(path).absolute()
+    for part in (*reversed(path.parents), path):
+        rebuild.safe(part)
+    return Path(os.path.abspath(path))
+
+
+def build(nd, base, out):
+    folder = checked(out)
+    if folder.parts[-3:] != ("families", "neodymium", "specimen"):
+        raise ValueError("use the candidate families/neodymium/specimen directory")
+    root = folder.parents[2]
+    journal = "build/neodymium-specimen-recovery.json"
+    targets = {f"families/neodymium/specimen/f/{prefix}{r}.woff2"
+               for prefix in ("Neodymium", "NeodymiumUI", "Base") for r in R}
+    targets.add("families/neodymium/specimen/index.html")
+    with locked(root), TemporaryDirectory() as tmp:
+        if rebuild.child(root, journal).exists():
+            transaction.recover(root, journal, targets)
+        list(rebuild.tree(folder))
+        old = {key: transaction.optional(root, key) for key in targets}
+        stage = Path(tmp)
+        inputs = [checked(Path(nd) / "Neodymium-VF.ttc"), checked(Path(base) / "NotoSansCJK-VF.otf.ttc")]
+        for path in inputs:
+            rebuild.stage(path, stage / path.name, "specimen source")
+        generate(stage, *(stage / p.name for p in inputs))
+        for path in inputs:
+            if transaction.read(path.parent, path.name) != transaction.read(stage, path.name):
+                raise ValueError(f"changed specimen source {path}")
+        new = {key: transaction.read(stage, Path(key).name) for key in targets}
+        transaction.publish(root, old, new, journal, targets)
+
+
+if __name__ == "__main__":
+    build(*sys.argv[1:])
+    print("chars", len(text))

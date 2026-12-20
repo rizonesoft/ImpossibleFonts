@@ -9,3 +9,5 @@ uv run --no-project --with-requirements tools/requirements.txt python tools/rebu
 ```
 
 From the family directory, run `uv run --no-project --python 3.13 --with-requirements ../../tools/requirements-build.txt python -I source/make_specimen.py fonts/variable ../../build/rebuild/neodymium/base specimen` after the isolated build. The script selects each Variable member by its installed name and retains the CSS family aliases.
+
+Generate in the candidate tree with its existing specimen folder. The generator rejects linked trees, stages the two inputs and runs each subsetter in its own process group with a 180 second deadline. The original page and subsets stay in place until all fifteen subsets are ready. After an interruption keep build/neodymium-specimen-recovery.json and the corresponding retired files and rerun the same command to recover before rebuilding.

@@ -1,4 +1,4 @@
-"""Build this specimen using only the fonts shipped beside it."""
+"""Build this specimen from the base comparison files and canonical variable fonts."""
 import json
 from pathlib import Path
 import sys
@@ -25,10 +25,11 @@ STYLES = {
     ]
 }
 folder, output = map(Path, sys.argv[1:])
+canonical = Path("fonts/woff2")
 coverage = {}
 versions = set()
 for style, (base, current) in STYLES.items():
-    with TTFont(folder / (base + ".woff2")) as old, TTFont(folder / (current + ".woff2")) as new:
+    with TTFont(folder / (base + ".woff2")) as old, TTFont(canonical / current.replace("-VF", "[wght].woff2")) as new:
         a, b = set(old.getBestCmap()), set(new.getBestCmap())
         coverage[style] = {"b": ranges(a), "n": ranges(b), "new": ranges(b - a)}
         versions.add(f"{new['head'].fontRevision:.3f}")
