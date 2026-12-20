@@ -249,18 +249,28 @@ Franklin Gothic Book is a common Office font and nothing replaces it. The collec
 **Needs:** windows-host
 **Surface:** no
 
+**Threat model:** Use Linux CI and WSL with the pinned Python environments, open Libre Franklin and freshly generated Argon donors. Read the licensed fonts only with tools/measure.py on the Windows host. Retain its verified Windows-managed hard-link exception only, protect and retire private selections and never publish raw values or reference bytes. Reject links, special files, missing or changed inputs, stale selections and unreviewed outputs. Keep isolated builds offline, contain worker process trees and test interruption, concurrent publication, rollback and retry. No system installation or changes to host mappings.
+
+**Corrected 2026-12-20:** The measurement inventory requires real desktop sources. Register the new legacy family in its own green push before introducing binaries. In a disposable candidate tree generate actual upright and italic design instances from verified Libre Franklin inputs before measuring. Never substitute Medium, weaken the assignment pin or add placeholder files. Add both assignments and verify the reference faces independently before updating the inventory pin. The normal isolated rebuild must reproduce the finished faces with a fresh selection.
+
 **Build order:**
 
-1. Measure it. Done when: the private numbers exist.
-2. Build two styles. Done when: they are in the pack.
+1. Register the open name, select and document a Book design from the pinned inputs. Done when: both real initial designs exist and the label registration has green CI.
+2. Measure and fit. Done when: the private audit verifies each new direct comparison and the preceding ten faces retain their behavior.
+3. Publish, check and release. Done when: both substitutions, all versions, pack, reports, both specimens and downloads agree.
 
-- [ ] Measure `FRABK.TTF` and `FRABKIT.TTF` with `tools/measure.py`. Done when: the numbers are in the private folder. Cheaper substitute: the Medium widths.
-- [ ] Build Francium Book and Francium Book Italic from Libre Franklin in `families/francium/source/`. Done when: `tools/widths.py` counts them as equal. Cheaper substitute: a renamed Regular.
-- [ ] Map Franklin Gothic Book to it in `substitution/` for Windows and for fontconfig. Done when: `tools/pack.py build` puts both in `system/` with the mapping. Cheaper substitute: the docs only.
-- [ ] Show it on the specimen and in the docs, and take it off the list of gaps. Done when: no page says it is missing. Cheaper substitute: a changelog line.
+- [ ] Register Francium Book in scripts/private_fonts.py per docs/private-metrics.md. Done when: the prior push passes and tests reject related unregistered labels. Cheaper substitute: allow all Francium prefixes.
+- [ ] Choose both Book designs in families/francium/source/build_francium.py per the Libre Franklin pins in pack/bases.json. Done when: document weight and narrowing choices from real stem and fitting comparisons, inspect a size sheet and prove both slants are lighter than Medium. Cheaper substitute: rename Medium.
+- [ ] Measure FRABK.TTF and FRABKIT.TTF with tools/measure.py per docs/private-metrics.md. Done when: verify the two reference identities and assignments, expand the reviewed inventory and tests/test_private.py, reject exchanged assignments and missing faces and retire the verified selection after a clean build. Cheaper substitute: reuse Medium widths.
+- [ ] Build Francium Book and Book Italic with corrected names, dates, style linking and version 1.002 in families/francium/source/ per family docs. Done when: tools/widths.py reports exact shared advances and line metrics for each new face, all ten existing faces retain outlines, mapping, shaping and spacing, and both formats rebuild exactly. Cheaper substitute: rely on a nominal weight.
+- [ ] Map Franklin Gothic Book to Francium Book in both Windows and fontconfig mappings under substitution/ and families/francium/substitution/ per docs/collection/README.md. Done when: tests/test_francium.py rejects missing, wrong or stale registrations and verifies isolated resolution for regular and italic with original and absent-original cases as appropriate to each platform. Cheaper substitute: check the registry text only.
+- [ ] Refresh both specimens, family, source and collection docs, published claims and changelog per AGENTS.md. Done when: the page lists ten static styles, both Book faces actually render under browser controls, the coverage gap is removed and reviewed numbers agree with docs/widths.md. Cheaper substitute: update the catalogue alone.
+- [ ] Expand pack/families.json and update inventory checks per docs/rebuild.md. Done when: tests verify the exact added identities, versions and mappings, 170 sans outputs, 264 installed files and 310 faces. Update section 7 to consume the manifest count. Cheaper substitute: relax the exact counts.
+- [ ] Publish the staged family and shared outputs together per the recovery contract in docs/rebuild.md. Done when: the root lock protects independently reviewed paths and hashes, tests reject changed prior and staged bytes, incomplete writes and intervening edits, and a documented recovery restores the complete prior inventory before retry. Cheaper substitute: overwrite the output folders.
+- [ ] Rebuild system/ and reports and release per AGENTS.md. Done when: all 35 isolated builds, width, quality including OTS, site, pack and archive checks pass, all new findings are addressed and downloads verified after release. Cheaper substitute: ship unverified files.
 - [ ] Commit: `francium: Book and Book Italic`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0. Run the new tests/test_francium.py against the prior release and controlled reversions. Require refusal. Run the pinned environments for python tools/pack.py check, python tools/site.py check, python -m unittest discover -s tests, the browser audit, actual rendered selection, all six quality shards, isolated verification with retirement and archives. Record exact results and limitations against the candidate. Run the release and verify all downloads after the green stamp.
 
 ## 7. The whole pack in real Windows programs
 
