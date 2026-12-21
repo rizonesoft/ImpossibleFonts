@@ -72,9 +72,14 @@ def cleanup(prefix, packet, *, sharing=False, legacy=False):
             time.sleep(0.2 * (attempt + 1))
     check(not pending and list(directory.glob(stem + "*")) == [receipt], "cleanup incomplete, retry after files close")
     check(json.loads(read_input(receipt)) == ledger, "ownership record changed")
-    receipt.unlink()
     if legacy:
-        directory.rmdir()
+        # Keep the ownership record discoverable until the directory is gone.
+        retiring = directory.with_name(directory.name + ".retiring.json")
+        check(not os.path.lexists(retiring), "legacy retirement already pending")
+        receipt.rename(retiring)
+        finish_legacy(retiring, packet)
+    else:
+        receipt.unlink()
     if sharing:
         check(conflict, "sharing violation not observed")
         raise RuntimeError("sharing violation 32, retry removed owned files")
@@ -89,8 +94,29 @@ def staged(prefix, name):
     return prefix.with_name(prefix.name + name)
 
 
+def finish_legacy(receipt, packet):
+    directory = receipt.with_name(receipt.name.removesuffix(".retiring.json"))
+    check(receipt.parent == wr.local() / "Temp" and receipt.parent.resolve() == receipt.parent,
+          "unexpected retirement location")
+    data = read_input(receipt)
+    ledger = json.loads(data)
+    expected = {r["file"]: r["sha256"] for r in packet["manifest"]["fonts"]}
+    check(set(ledger) == {"files", "folder"} and isinstance(ledger["folder"], list) and
+          len(ledger["folder"]) == 3 and all(type(n) is int for n in ledger["folder"]) and
+          all(name in expected and expected[name] == digest for name, (_, digest) in ledger["files"].items()),
+          "invalid legacy receipt")
+    if os.path.lexists(directory):
+        check(directory.is_dir() and identity(directory) == ledger["folder"], "legacy directory replaced")
+        directory.rmdir()
+    check(read_input(receipt) == data, "retirement record changed")
+    receipt.unlink()
+
+
 def recover(base, packet):
     import re
+    for receipt in base.glob("ImpossiblePack-*.retiring.json"):
+        if re.fullmatch(r"ImpossiblePack-[0-9a-z_]{8}[.]retiring[.]json", receipt.name):
+            finish_legacy(receipt, packet)
     # Earlier verifiers kept the receipt and its files in a private directory.
     # Without a valid receipt an old directory is never ours to remove.
     for directory in base.glob("ImpossiblePack-*"):

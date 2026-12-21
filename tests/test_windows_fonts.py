@@ -159,14 +159,21 @@ class NativeRefusals(unittest.TestCase):
             entry = legacy / "a.ttf"
             receipt = legacy / "owned.json"
             digest = packet["manifest"]["fonts"][0]["sha256"]
-            receipt.write_text(json.dumps({"folder": legacy.name, "files": {entry.name: [entry.name, digest]}}))
+            receipt.write_text(json.dumps({"folder": [1, 2, 3], "files": {entry.name: [entry.name, digest]}}))
             entry.write_bytes(b"replacement")
-            with patch.object(wp, "identity", side_effect=lambda p: p.name):
+            with patch.object(wp, "identity", side_effect=lambda p: [1, 2, 3] if p == legacy else p.name):
                 with self.assertRaisesRegex(RuntimeError, "replaced"):
                     wp.recover(folder, packet)
                 self.assertEqual(entry.read_bytes(), b"replacement")
                 self.assertTrue(receipt.is_file())
                 entry.write_bytes(b"a.ttf")
+                with patch.object(Path, "rmdir", side_effect=InterruptedError), self.assertRaises(InterruptedError):
+                    wp.recover(folder, packet)
+                self.assertTrue(legacy.is_dir())
+                self.assertEqual(list(legacy.iterdir()), [])
+                with patch.object(Path, "unlink", side_effect=InterruptedError), self.assertRaises(InterruptedError):
+                    wp.recover(folder, packet)
+                self.assertFalse(legacy.exists())
                 wp.recover(folder, packet)
             self.assertEqual(list(folder.iterdir()), [unrelated])
 
