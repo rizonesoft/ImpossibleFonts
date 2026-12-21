@@ -374,7 +374,7 @@
     },
     "scripts/campaign-icon.py": {
       "kit": "launchers",
-      "sha256": "43faee0efd7c47781bd932647bc170e92c6bfb941c24e0224f055cdcf3f67517"
+      "sha256": "dc0ef9b695e1b87f989849a0f00e0fe89c1a2c21568dbe9a018a37e699fe7c06"
     },
     "scripts/campaign_guard.py": {
       "kit": "todo",
@@ -450,7 +450,7 @@
     },
     "scripts/tests/test_campaign_icon.py": {
       "kit": "launchers",
-      "sha256": "38dd9ab180d6a0a9134fb6f4773c617a804bd77f940a7b1e37a9d88ccc0836d6"
+      "sha256": "eb64cb3f51484fb14b60f5c1556e698d0fc52ff765aca67d5d5a1f21b3c99e96"
     },
     "scripts/tests/test_design_lint.py": {
       "kit": "base",
