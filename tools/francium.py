@@ -41,6 +41,7 @@ def run(root, before=None, stage=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
     commands = parser.add_subparsers(dest="action", required=True)
     publish = commands.add_parser("publish")
     publish.add_argument("prior", type=Path)
@@ -49,8 +50,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         if args.action == "recover":
-            run(ROOT)
+            run(args.root.absolute())
         else:
-            run(ROOT, args.prior, args.candidate)
+            run(args.root.absolute(), args.prior, args.candidate)
     except (OSError, ValueError) as error:
         sys.exit(f"Francium publication failed: {error}")

@@ -68,20 +68,21 @@ def move_new(src, dest):
 
 
 def replace(path, data):
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
-        tmp = Path(stream.name)
-        try:
-            if stream.write(data) != len(data):
-                raise OSError("incomplete publication write")
-            stream.flush()
-            os.fsync(stream.fileno())
-            stream.close()
-            if read(tmp.parent, tmp.name, limit=len(data)) != data:
-                raise OSError("publication readback failed")
-            tmp.chmod(0o600 if path.name.endswith("-recovery.json") else 0o644)
-            move_new(tmp, path)
-        finally:
-            tmp.unlink(missing_ok=True)
+    # Keep the inode anonymous until it is durable and verified. A killed
+    # publisher cannot leave a partial sibling in a pack or specimen.
+    fd = os.open(path.parent, os.O_TMPFILE | os.O_RDWR, 0o600)
+    with os.fdopen(fd, "w+b") as stream:
+        if stream.write(data) != len(data):
+            raise OSError("incomplete publication write")
+        stream.flush()
+        os.fchmod(fd, 0o600 if path.name.endswith("-recovery.json") else 0o644)
+        os.fsync(fd)
+        stream.seek(0)
+        if stream.read(len(data) + 1) != data:
+            raise OSError("publication readback failed")
+        # linkat follows the open descriptor and refuses an occupied name.
+        os.link(f"/proc/self/fd/{fd}", path, src_dir_fd=fd, follow_symlinks=True)
+        sync(path.parent)
 
 
 def optional(root, name, *, limit=None):

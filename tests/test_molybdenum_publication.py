@@ -69,15 +69,15 @@ class Publication(TestCase):
         self.assertTrue(all((self.root / name).read_bytes() == b"after" for name in self.files))
 
     def test_denied_replacement(self):
-        original = publication.move_new
+        original = publication.os.link
 
-        def locked(tmp, target):
-            if target.suffix == ".woff2" and tmp.read_bytes() == b"after":
+        def locked(tmp, target, **kwargs):
+            if target.suffix == ".woff2" and Path(tmp).read_bytes() == b"after":
                 self.assertEqual((self.root / self.files[0]).read_bytes(), b"after")
                 raise PermissionError("sharing denial")
-            return original(tmp, target)
+            return original(tmp, target, **kwargs)
 
-        with mock.patch.object(publication, "move_new", locked), self.assertRaises(PermissionError):
+        with mock.patch.object(publication.os, "link", locked), self.assertRaises(PermissionError):
             self.publish()
         self.assertTrue(all((self.root / name).read_bytes() == b"before" for name in self.files))
         self.assertFalse((self.root / publication.JOURNAL).exists())

@@ -66,6 +66,33 @@ class Substitutions(unittest.TestCase):
 
 
 class Publication(unittest.TestCase):
+    def test_kill_before_install(self):
+        import molybdenum as tx
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "system").mkdir()
+            (root / "build").mkdir()
+            name = "system/Book.ttf"
+            (root / name).write_bytes(b"old")
+            journal = "build/test-recovery.json"
+            pid = os.fork()
+            if not pid:
+                sync = os.fsync
+
+                def stop(fd):
+                    sync(fd)
+                    if (root / journal).exists() and os.path.isfile(f"/proc/self/fd/{fd}"):
+                        os._exit(42)
+
+                try:
+                    with patch.object(os, "fsync", stop):
+                        tx.publish(root, {name: b"old"}, {name: b"new"}, journal, {name})
+                finally:
+                    os._exit(1)
+            self.assertEqual(os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]), 42)
+            tx.recover(root, journal, {name})
+            self.assertEqual({p.name: p.read_bytes() for p in (root / "system").iterdir()}, {"Book.ttf": b"old"})
+
     def test_recovery(self):
         import francium as f
         import molybdenum as tx
@@ -111,15 +138,17 @@ class Publication(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "unreviewed|changed"):
                         publish()
                     p.write_bytes(saved)
-                temporary = tempfile.NamedTemporaryFile
+                temporary = os.fdopen
 
                 def short(*args, **kwargs):
                     stream = temporary(*args, **kwargs)
+                    if "w" not in args[1]:
+                        return stream
                     write = stream.write
                     stream.write = lambda data: write(data[:-1] if data == b"after" else data)
                     return stream
 
-                with patch.object(tx.tempfile, "NamedTemporaryFile", short), self.assertRaises(OSError):
+                with patch.object(os, "fdopen", short), self.assertRaises(OSError):
                     publish()
                 original()
                 with patch.object(tx, "replace", fail), self.assertRaises(OSError):
@@ -193,7 +222,26 @@ class Designs(unittest.TestCase):
                     with self.assertRaises(AssertionError):
                         self.coverage({**mapping, 65: mapping[66], 66: mapping[65]}, medium)
 
-    def test_timestamp_only_and_compression_changes(self):
+    def test_compression_only(self):
+        import brotli
+        import rebuild
+        from functools import partial
+        with tempfile.TemporaryDirectory() as tmp:
+            home, work = Path(tmp) / "family", Path(tmp) / "work"
+            key = "fonts/Francium-Book.woff2"
+            for folder, quality in ((home, 11), (work, 3)):
+                (folder / "fonts").mkdir(parents=True)
+                with TTFont(HOME / "fonts/ttf/Francium-Book.ttf", recalcTimestamp=False) as font:
+                    font.flavor = "woff2"
+                    with patch.object(brotli, "compress", partial(brotli.compress, quality=quality)):
+                        font.save(folder / key)
+            with TTFont(home / key) as a, TTFont(work / key) as b:
+                self.assertEqual({k: a.reader[k] for k in a.reader.keys()}, {k: b.reader[k] for k in b.reader.keys()})
+            self.assertNotEqual((home / key).read_bytes(), (work / key).read_bytes())
+            with self.assertRaisesRegex(ValueError, "bytes differ"):
+                rebuild.compare_family(home, work, "francium")
+
+    def test_timestamp_only_changes(self):
         import rebuild
         with tempfile.TemporaryDirectory() as tmp:
             home, work = Path(tmp) / "family", Path(tmp) / "work"
@@ -241,7 +289,7 @@ class Layout(unittest.TestCase):
                 self.assertTrue(0.25 * left[1] < centre < 0.85 * left[1], base + accent)
         # With word wrapping, the second word must move below this boundary.
         whole = length("Annual Report")
-        self.assertTrue(12_000 < whole < 12_500)
+        self.assertTrue(12_000 < whole < 12_500, "wrap boundary")
         self.assertLess(max(length("Annual"), length("Report")), 12_000)
 
     def test_layout(self):
@@ -253,6 +301,26 @@ class Layout(unittest.TestCase):
                 self.check_layout(font)
                 with self.assertRaises(AssertionError):
                     self.check_layout(font, kern=False)
+
+    def test_bad_marks_and_changed_wrap(self):
+        import io
+        import uharfbuzz as hb
+        for suffix in ("", "Italic"):
+            path = HOME / f"fonts/ttf/Francium-Book{suffix}.ttf"
+            for change in ("marks", "wrap"):
+                with TTFont(path) as font:
+                    if change == "marks":
+                        for record in font["GPOS"].table.FeatureList.FeatureRecord:
+                            if record.FeatureTag == "mark":
+                                record.Feature.LookupListIndex = []
+                    else:
+                        width, bearing = font["hmtx"]["n"]
+                        font["hmtx"]["n"] = width + 512, bearing
+                    data = io.BytesIO()
+                    font.save(data)
+                with self.subTest(suffix=suffix, change=change), self.assertRaisesRegex(
+                        AssertionError, "b" if change == "marks" else "wrap boundary"):
+                    self.check_layout(hb.Font(hb.Face(data.getvalue())))
 
     def test_clipping(self):
         from PIL import ImageFont

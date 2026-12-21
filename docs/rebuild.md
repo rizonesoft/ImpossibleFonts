@@ -26,7 +26,7 @@ The reference inventory is every file in families/SLUG/fonts at v2.004. Every pa
 
 | Family | Version | Static | Variable | WOFF2 | Seconds |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Argon | 1.101 | 8 | 2 | 10 | 49 |
+| Argon | 1.102 | 8 | 2 | 10 | 49 |
 | Argon Rounded | 1.001 | 4 | 0 | 4 | 70 |
 | Vanadium | 1.101 | 9 | 0 | 9 | 33 |
 | Thallium | 1.001 | 4 | 0 | 4 | 16 |
@@ -34,8 +34,8 @@ The reference inventory is every file in families/SLUG/fonts at v2.004. Every pa
 | Barium | 1.001 | 15 | 0 | 15 | 65 |
 | Francium | 1.002 | 10 | 2 | 12 | 108 |
 | Iridium | 1.001 | 1 | 0 | 1 | 52 |
-| Selenium UI | 1.101 | 10 | 2 | 12 | 65 |
-| Total | | 77 | 6 | 83 | |
+| Selenium UI | 1.104 | 10 | 2 | 12 | 65 |
+| Total | | 79 | 6 | 85 | |
 
 The current sans recipes produce 170 files. In the original migration all 166 files changed head.fontRevision and name IDs 3, 5 and 10. The generators issue a new unique ID and version and describe each family's design without naming the face it replaces. Vanadium and Thallium also change name IDs 8, 11 and 14. The modification vendor and URL replace reserved branding and the obsolete licence URL was removed. Copyright and licence notices in IDs 0 and 13 remain intact.
 
@@ -282,6 +282,21 @@ Run `python.exe tools/variable_windows.py` from WSL with Windows Python 3.14 and
 
 ## Francium publication and recovery
 
-Start from the reviewed pack prior to the change. Retain its complete public files in a separate prior directory. Build and check the candidate in another directory with the same structure. Compare the paths in tools/francium.py and both hashes per entry in docs/reviews/02-fonts/francium/publication.json against the two directories. A null prior hash denotes a new file. Run `python3 tools/francium.py publish PRIOR CANDIDATE` in the checkout with the pinned requirements. The command takes the root lock and checks both sides and the installed result.
+The checkout already contains the promoted result. To reproduce the transaction, run the candidate publisher against a disposable copy of the prior pack on Linux with an ext4 filesystem, /proc and the pinned dependencies. Select the commit containing the Francium publication record and its corresponding output files as CANDIDATE. Use the same prior revision for both the read-only input and the initial destination. From the checkout root run the following in Bash.
 
-If publication is interrupted and build/francium-recovery.json exists, preserve intervening edits separately and run `python3 tools/francium.py recover`. Resolve any reported conflicting path with its owner first. Recovery verifies the journal against the reviewed pairs and restores the complete prior set, including absence of new files. Compare with the retained prior directory before retrying the same command. Keep the reviewed inputs until pack, site, quality, archive and isolated builds have passed.
+~~~sh
+set -euo pipefail
+CANDIDATE=$(git rev-parse HEAD)
+scratch=$(mktemp -d)
+mkdir "$scratch"/{prior,candidate,live}
+git archive fa9bafa | tar -xf - -C "$scratch/prior"
+git archive "$CANDIDATE" | tar -xf - -C "$scratch/candidate"
+cp -a "$scratch/prior/." "$scratch/live/"
+cp -a "$scratch/candidate/docs/reviews/02-fonts/francium" "$scratch/live/docs/reviews/02-fonts/"
+run_publisher() {
+  uv run --no-project --with-requirements "$scratch/candidate/tools/requirements.txt" python "$scratch/candidate/tools/francium.py" --root "$scratch/live" "$@"
+}
+run_publisher publish "$scratch/prior" "$scratch/candidate"
+~~~
+
+The command takes the destination lock and checks both sides and the installed result against docs/reviews/02-fonts/francium/publication.json. A null prior hash denotes a new file. An interrupted write uses an unnamed inode until the bytes are verified. If live/build/francium-recovery.json exists, preserve intervening edits separately, resolve any conflicting path with its owner and run `run_publisher recover` in the same shell. Recovery verifies the reviewed pairs and restores the complete prior set including absence of new files. Compare the reviewed paths with the retained prior directory before retrying. Keep the inputs until pack, site, quality, archive and isolated builds have passed.
