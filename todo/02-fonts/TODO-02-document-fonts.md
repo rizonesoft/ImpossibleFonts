@@ -459,6 +459,8 @@ The font it replaces has these letters, so a document that uses them mixes two d
 
 ## 13. Germanium line breaks at the eight width exceptions
 
+> **Started:** 2026-12-21T20:59Z
+
 The four direct Georgia comparisons still have eight unequal shared advances each. Section 8 preserved the original layout and proved the new letters. Document compatibility at the inherited differences needs a separate comparison.
 
 **Spawned-by:** D02 T02 §8 completion gap 3
@@ -471,6 +473,16 @@ The four direct Georgia comparisons still have eight unequal shared advances eac
 **Corrected 2026-12-21:** The original comparison left shaping and selection recovery unspecified. Section 8 completion gap 3 governs all four items. Keep Germanium 1.103 unchanged. Compare shaped lines, including the ordinary control, on the licensed host using the installed reference through Windows text APIs. The saved advances alone cannot prove wrapping. State the engine, settings, break opportunities and measures so the comparison can be repeated. Use open fixtures for CI.
 
 Keep the private snapshot as the durable retry record. Use the existing `tools/rebuild.py` rebuild lock and `tools/measure.py` selection lock, recheck identity and content under lock and retire only after full read-back and a passing audit. Refuse contention, changed selections, failed checks and interrupted writes with a nonzero exit and private-safe diagnostic. Retry with the preserved selection, or confirm synced absence after unlink. Exercise failure and retry with fixtures. Protect documentation edits with same-directory atomic replacement and read-back.
+
+**Corrected 2026-12-21 after plan review:** Apply the following checks to the four items below.
+
+1. Load the exact open faces privately. Verify the actual selected files and style per run. Reject fallback, simulation, substitution and missing glyphs with negative controls.
+2. Require exactly U+0300, U+0301, U+0302, U+0306, U+0308, U+030B, U+030C and U+0326 per pair. Reject a same-count swap.
+3. Recompute and verify the published comparison inside the locked retirement audit. A stale report immediately before retirement must leave the selection intact.
+4. Publish the changed documents and proof together using the shared lock, expected original bytes, journal and verified read-back. Exercise competing edits, failed writes, interrupted publication and recovery.
+5. Update the README digest in `docs/reviews/02-fonts/germanium/publication.json` and replay the original publication. Preserve every font byte.
+6. Capture `tools/measure.py` output privately as described in `docs/private-metrics.md`, passing only the digest through IMPOSSIBLE_METRICS in memory. Run `uv run --no-project --with-requirements tools/requirements.txt python tools/widths.py` for the licensed comparison, then `command -p python3 -I tools/rebuild.py --all --retire`. Confirm the fresh run, failure and retry without disclosing the identifier.
+7. Check expected break positions at and on both sides of the fit threshold for each pair and control. Include shaping-neutral marks. Exercise the same comparison with deliberately differing open fixtures and reject missing, repeated, swapped and changed results.
 
 **Build order:**
 
