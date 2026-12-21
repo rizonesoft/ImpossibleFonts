@@ -881,7 +881,8 @@ if __name__ == "__main__":
                 "install uv to provide Python 3.13 and the pinned build tools"
             )
         env = {"HOME": str(home), "PATH": trusted, "LANG": "C.UTF-8"}
-        if sys.argv[1:] == ["--all", "--retire"] and (windows := shutil.which("python.exe")):
+        if sys.argv[1:] == ["--all", "--retire"] and (
+                windows := runpy.run_path(str(child(ROOT, "tools/windows_host.py")))["python"]()):
             env["IMPOSSIBLE_WINDOWS_PYTHON"] = str(Path(windows).resolve(strict=True))
         if "IMPOSSIBLE_METRICS" in os.environ:
             env["IMPOSSIBLE_METRICS"] = os.environ["IMPOSSIBLE_METRICS"]

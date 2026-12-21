@@ -6,7 +6,10 @@
     python3 tools/windows_host.py desktop    a signed-in desktop is there to draw on
 
 todo/plan.json names them as probes. The kit's own checks see Windows only when Python runs on it.
+A WSL session can start without the Windows folders on its PATH, so powershell() and python() then ask Windows.
 """
+from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -15,9 +18,38 @@ CHECKS = {"windows": "Test-Path (Join-Path $env:windir 'Fonts\\arial.ttf')",
           "desktop": "[Environment]::UserInteractive -and [bool](Get-Process explorer -ErrorAction SilentlyContinue)"}
 
 
+def ask(argv):
+    done = subprocess.run(argv, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=8)
+    return done.stdout.strip() if done.returncode == 0 else ""
+
+
+def local(path):
+    """The WSL path of a Windows program, or None when nothing is there."""
+    found = ask(["wslpath", "-u", path]) if path else ""
+    return found if found and Path(found).is_file() else None
+
+
+def powershell():
+    return (shutil.which("powershell.exe")
+            or local(r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe") or "powershell.exe")
+
+
+def python():
+    """Windows Python, or None. The Store's placeholder under WindowsApps is not one."""
+    found = shutil.which("python.exe")
+    if found:
+        return found
+    try:
+        return local(ask([powershell(), "-NoLogo", "-NoProfile", "-NonInteractive", "-Command",
+                          "(Get-Command python.exe -All -ErrorAction SilentlyContinue | "
+                          "Where-Object Source -NotLike '*\\WindowsApps\\*' | Select-Object -First 1).Source"]))
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
 def met(name):
     try:
-        done = subprocess.run(["powershell.exe", "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", CHECKS[name]],
+        done = subprocess.run([powershell(), "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", CHECKS[name]],
                               stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=8)
     except (OSError, subprocess.TimeoutExpired):
         return False

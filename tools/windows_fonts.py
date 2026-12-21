@@ -11,9 +11,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "families/bismuth/source"))
+sys.path[:0] = [str(ROOT / "families/bismuth/source"), str(ROOT / "tools")]
 from bdflib import parse_bdf
 from cp437 import CP437
+import windows_host
 
 CELLS = ((4, 6), (6, 8), (8, 8), (16, 8), (5, 12), (7, 12), (8, 12), (16, 12), (12, 16), (10, 18))
 
@@ -71,7 +72,7 @@ def compare(renderer, cell, expected, actual):
 
 
 def windows(font, control=None):
-    python = shutil.which("python.exe")
+    python = windows_host.python()
     translate = shutil.which("wslpath")
     require(python and translate, "WSL and Windows Python required")
     helper = source(ROOT, "tools/windows_raster.py")
@@ -202,7 +203,7 @@ def check_symbols(report):
 
 def molybdenum(control):
     require(control in (None, "shift", "hang", "competitor", "missing"), "invalid symbol control")
-    python = shutil.which("python.exe")
+    python = windows_host.python()
     translate = shutil.which("wslpath")
     require(python and translate, "WSL and Windows Python required")
     font = symbol_inputs(ROOT)
@@ -345,6 +346,8 @@ def verify_clipping(report, expected):
 
 def pack_check(control):
     require(control in (None, "missing", "crash", "hang", "stall", "sharing", "competitor", "supervisor", "copy", "journal", "link", "early", "late"), "invalid pack control")
+    python = windows_host.python()
+    require(python, "Windows Python required")
     baseline = reviewed_clips(ROOT)
     probes = {}
     path = support(["wslpath", "-w", str(source(ROOT, "tools/windows_raster.py"))], text=True).strip()
@@ -352,7 +355,7 @@ def pack_check(control):
     with tempfile.TemporaryDirectory() as tmp:
         manifest = pack_inputs(ROOT, None if control else probes, Path(tmp))
         packet = {"manifest": manifest, "control": control, "samples": probes}
-        report = invoke(["python.exe", "-I", "-B", path, "pack"], json.dumps(packet).encode())
+        report = invoke([python, "-I", "-B", path, "pack"], json.dumps(packet).encode())
     require(manifest == pack_inputs(ROOT), "pack drift")
     originals(report["originals"])
     require(report["restored"] and not control, "incomplete proof")

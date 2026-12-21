@@ -248,12 +248,13 @@ def cases(fonts):
 
 
 def bridge():
-    python = shutil.which('python.exe')
+    sys.path.insert(0, str(ROOT/'tools'))
+    import windows_host
+    from windows_host import met
+    python = windows_host.python()
     translate = shutil.which('wslpath')
     if not python or not translate:
         raise RuntimeError('Word requires WSL and Windows python.exe')
-    sys.path.insert(0, str(ROOT/'tools'))
-    from windows_host import met
     for host in ('windows', 'desktop', 'word'):
         if not met(host):
             raise RuntimeError(f'Windows prerequisite unavailable: {host}')

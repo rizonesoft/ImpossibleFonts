@@ -64,14 +64,14 @@ class Fixtures(unittest.TestCase):
                         self.assertEqual(marks.count(char), 2)
 
     def test_missing_host(self):
+        import sys
         from unittest.mock import patch
-        with patch.object(word.shutil, 'which', return_value=None):
+        sys.path.insert(0, str(word.ROOT/'tools'))
+        with patch('windows_host.python', return_value=None):
             with self.assertRaisesRegex(RuntimeError, 'Windows python'):
                 word.bridge()
         for host in ('windows', 'desktop', 'word'):
             with patch.object(word.shutil, 'which', return_value='unavailable'):
-                import sys
-                sys.path.insert(0, str(word.ROOT/'tools'))
                 with patch('windows_host.met', side_effect=lambda name: name != host):
                     with self.assertRaisesRegex(RuntimeError, 'unavailable: '+host):
                         word.bridge()

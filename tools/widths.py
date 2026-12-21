@@ -292,12 +292,12 @@ def verify_breaks(rows):
 
 def audit_breaks(root):
     import base64
-    import shutil
     import windows_fonts as win
+    import windows_host
     from calcium import read
     from germanium import PROOF
 
-    python = os.environ.get("IMPOSSIBLE_WINDOWS_PYTHON") or shutil.which("python.exe")
+    python = os.environ.get("IMPOSSIBLE_WINDOWS_PYTHON") or windows_host.python()
     if not python:
         raise Discrepancy("Windows Python required for Germanium comparison")
     inventory = measure.inventory()["germanium"]
