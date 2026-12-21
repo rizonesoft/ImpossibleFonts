@@ -533,12 +533,14 @@ def molybdenum(packet):
 def main():
     check(sys.version_info >= (3, 13), "Windows Python 3.13 or later required")
     packet = json.load(sys.stdin)
-    if sys.argv[1:] in (["pack"], ["desktop"], ["pack-snapshot"], ["pack-stage"]):
+    if sys.argv[1:] in (["pack"], ["desktop"], ["pack-snapshot"], ["pack-stage"], ["pack-guard"]):
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import windows_pack
         if sys.argv[1] == "pack-snapshot":
             return windows_pack.inventory()
-        return {"pack": windows_pack.guard, "desktop": windows_pack.desktop,
+        if sys.argv[1] == "pack" and packet["control"] in ("early", "late"):
+            return windows_pack.outer_control(packet)
+        return {"pack": windows_pack.guard, "pack-guard": windows_pack.guard, "desktop": windows_pack.desktop,
                 "pack-stage": windows_pack.supervise}[sys.argv[1]](packet)
     if sys.argv[1:] == ["molybdenum"]:
         return worker(packet, "symbols", 2 if packet["control"] == "hang" else 45)

@@ -4,7 +4,6 @@ import hashlib
 import json
 import os
 import sys
-import tempfile
 import time
 from contextlib import ExitStack
 from ctypes import wintypes as w
@@ -39,23 +38,23 @@ def identity(path):
     return [st.st_dev, st.st_ino, st.st_birthtime_ns]
 
 
-def cleanup(folder, packet, *, sharing=False):
-    receipt = folder / "owned.json"
-    check(folder.parent == wr.local() / "Temp" and folder.name.startswith("ImpossiblePack-")
-          and folder.resolve() == folder and receipt.is_file(), "unrecognized pack temporary directory")
+def cleanup(prefix, packet, *, sharing=False):
+    receipt = staged(prefix, "owned.json")
+    check(prefix.parent == wr.local() / "Temp" and prefix.name.startswith("ImpossiblePack-")
+          and prefix.parent.resolve() == prefix.parent and receipt.is_file(), "unrecognized pack temporary directory")
     ledger = json.loads(read_input(receipt))
-    check(identity(folder) == ledger["folder"], "temporary directory replaced")
+    check(identity(prefix.parent) == ledger["folder"] and prefix.name == ledger["prefix"], "temporary directory replaced")
     expected = {r["file"]: r["sha256"] for r in packet["manifest"]["fonts"]}
     pending = dict(ledger["files"])
     conflict = False
     with ExitStack() as blocker:
         if sharing:
-            first = folder / next(iter(pending))
+            first = staged(prefix, next(iter(pending)))
             blocker.enter_context(wr.locked(first, first.read_bytes(), first.stat()))
         for attempt in range(6):
             for name, (key, digest) in list(pending.items()):
                 check(name in expected and Path(name).name == name and digest == expected[name], "unknown copy")
-                path = folder / name
+                path = staged(prefix, name)
                 try:
                     if path.exists():
                         check(identity(path) == key and hashlib.sha256(read_input(path)).hexdigest() == digest,
@@ -69,13 +68,28 @@ def cleanup(folder, packet, *, sharing=False):
             if not pending:
                 break
             time.sleep(0.2 * (attempt + 1))
-    check(not pending and list(folder.iterdir()) == [receipt], "cleanup incomplete, retry after files close")
+    check(not pending and list(prefix.parent.glob(prefix.name + "*")) == [receipt], "cleanup incomplete, retry after files close")
     check(json.loads(read_input(receipt)) == ledger, "ownership record changed")
     receipt.unlink()
-    folder.rmdir()
     if sharing:
         check(conflict, "sharing violation not observed")
         raise RuntimeError("sharing violation 32, retry removed owned files")
+
+
+def staging_prefix(base):
+    import uuid
+    return base / ("ImpossiblePack-" + uuid.uuid4().hex + "-")
+
+
+def staged(prefix, name):
+    return prefix.with_name(prefix.name + name)
+
+
+def recover(base, packet):
+    import re
+    for path in base.glob("ImpossiblePack-*-owned.json"):
+        if re.fullmatch(r"ImpossiblePack-[0-9a-f]{32}-owned[.]json", path.name):
+            cleanup(path.with_name(path.name.removesuffix("owned.json")), packet)
 
 
 def guard(packet):
@@ -85,25 +99,21 @@ def guard(packet):
         base = wr.local() / "Temp"
         check(base.resolve() == base and base.is_dir(), "unsafe temporary directory")
         before = wr.worker({}, "pack-snapshot", 20)
+        prefix = staging_prefix(base)
         try:
-            for previous in base.glob("ImpossiblePack-*/owned.json"):
-                cleanup(previous.parent, packet)
-            folder = Path(tempfile.mkdtemp(prefix="ImpossiblePack-", dir=base))
-            packet = dict(packet, folder=str(folder), identity=identity(folder))
-            try:
-                result = wr.worker(packet, "pack-stage", 185)
-            finally:
-                if folder.exists():
-                    check(identity(folder) == packet["identity"], "stage replaced")
-                    if (folder / "owned.json").exists():
-                        cleanup(folder, packet)
-                    else:
-                        folder.rmdir()
-                check(not folder.exists(), "staging data left behind")
+            recover(base, packet)
+            packet = {**packet, "prefix": str(prefix), "identity": identity(base)}
+            if packet.get("control") == "early":
+                pending, stream = temporary(prefix, 0, b"interrupted")
+                check(pending.exists() and not stream.closed, "missing temporary file")
+                os._exit(50)
+            result = wr.worker(packet, "pack-stage", 185)
+            if packet.get("control") == "late":
+                os._exit(51)
         finally:
             try:
-                for receipt in base.glob("ImpossiblePack-*/owned.json"):
-                    cleanup(receipt.parent, packet)
+                recover(base, packet)
+                check(not any(base.glob(prefix.name + "*")), "staging data left behind")
             finally:
                 check(wr.worker({}, "pack-snapshot", 20) == before, "Windows inventory drift")
                 print("Windows inventory restored", file=sys.stderr)
@@ -113,10 +123,23 @@ def guard(packet):
             k.CloseHandle(mutex)
 
 
-def temporary(folder, slot, data):
+def outer_control(packet):
+    base = wr.local() / "Temp"
+    before = wr.worker({}, "pack-snapshot", 20)
+    prior = set(base.glob("ImpossiblePack-*"))
+    try:
+        wr.worker(packet, "pack-guard", 100)
+    finally:
+        check(prior == set(base.glob("ImpossiblePack-*")), "unexpected staging entries")
+        check(wr.worker({}, "pack-snapshot", 20) == before, "Windows inventory drift")
+        print("Windows inventory restored", file=sys.stderr)
+    raise RuntimeError("outer interruption absent")
+
+
+def temporary(prefix, slot, data):
     """Unpublished NTFS files disappear when the staging process exits."""
     import msvcrt
-    path = folder / f"pending-{slot}"
+    path = staged(prefix, f"pending-{slot}")
     handle = k.CreateFileW(str(path), 0xc0010000, 7, None, 1, 0x04000000, None)
     check(handle and handle != w.HANDLE(-1).value, "cannot create delete-on-close file")
     try:
@@ -134,17 +157,17 @@ def temporary(folder, slot, data):
         raise
 
 
-def stage(folder, packet, locks):
+def stage(prefix, packet, locks):
     root = Path(__file__).resolve().parents[1]
     pending = {}
-    ledger = {"folder": identity(folder), "files": {}}
+    ledger = {"folder": identity(prefix.parent), "prefix": prefix.name, "files": {}}
     with ExitStack() as handles:
         for i, record in enumerate(packet["manifest"]["fonts"]):
             name = record["file"]
             check(Path(name).name == name and ":" not in name and name not in pending, "invalid filename")
             data = read_input(root / "system" / name)
             check(hashlib.sha256(data).hexdigest() == record["sha256"], "input changed")
-            path, stream = temporary(folder, i, data)
+            path, stream = temporary(prefix, i, data)
             handles.callback(stream.close)
             info = os.fstat(stream.fileno())
             ledger["files"][name] = [[info.st_dev, info.st_ino, info.st_birthtime_ns], record["sha256"]]
@@ -152,14 +175,14 @@ def stage(folder, packet, locks):
             if i == 1 and packet["control"] == "copy":
                 os._exit(47)
         # Publish a single complete receipt before any font acquires its final name.
-        path, stream = temporary(folder, "receipt", json.dumps(ledger).encode())
+        path, stream = temporary(prefix, "receipt", json.dumps(ledger).encode())
         with stream:
             os.fsync(stream.fileno())
             if packet["control"] == "journal":
                 os._exit(48)
-            os.link(path, folder / "owned.json")
+            os.link(path, staged(prefix, "owned.json"))
         for name, (path, stream, info) in pending.items():
-            target = folder / name
+            target = staged(prefix, name)
             os.link(path, target)
             if packet["control"] == "link":
                 os._exit(49)
@@ -181,18 +204,18 @@ def supervise(packet):
     for installed in (local / "Microsoft/Windows/Fonts", Path(os.environ["WINDIR"]) / "Fonts"):
         if installed.exists():
             check(not names.intersection(p.name.casefold() for p in installed.iterdir()), "file collision")
-    folder = Path(packet["folder"])
-    check(folder.parent == local / "Temp" and identity(folder) == packet["identity"], "stage owner")
+    prefix = Path(packet["prefix"])
+    check(prefix.parent == local / "Temp" and identity(prefix.parent) == packet["identity"], "stage owner")
     control = packet["control"]
     registered = False
     try:
         with ExitStack() as locks:
-            stage(folder, packet, locks)
+            stage(prefix, packet, locks)
             if control == "supervisor":
                 os._exit(46)
             if control:
                 record = next(r for r in manifest["fonts"] if r["file"] == "Titanium-Regular.ttf")
-                other = str(folder / record["file"])
+                other = str(staged(prefix, record["file"]))
                 check(g.AddFontResourceExW(other, PRIVATE, None) > 0, "competitor registration")
                 locks.callback(remove, other)
                 gdi_face(record, record["faces"][0], None, request="Titanium")
@@ -214,8 +237,8 @@ def supervise(packet):
             if control == "competitor":
                 raise RuntimeError("competing registration preserved")
     finally:
-        if (folder / "owned.json").exists():
-            cleanup(folder, packet, sharing=control == "sharing" and registered)
+        if (staged(prefix, "owned.json")).exists():
+            cleanup(prefix, packet, sharing=control == "sharing" and registered)
     return dict(result, originals=originals, restored=True)
 
 
@@ -434,7 +457,7 @@ def gdi_face(record, face, sample, *, request=None):
 
 
 def desktop(packet):
-    folder = Path(packet["folder"])
+    prefix = Path(packet["prefix"])
     records = packet["manifest"]["fonts"]
     control = packet["control"]
     result = {"gdi": [], "directwrite": [], "bitmap": {}}
@@ -443,7 +466,7 @@ def desktop(packet):
         if control == "missing":
             records = sorted(records, key=lambda r: r["slug"] != "titanium")
         for i, record in enumerate(records):
-            path = str(folder / record["file"])
+            path = str(staged(prefix, record["file"]))
             if control == "missing" and record["slug"] == "titanium":
                 continue
             count = g.AddFontResourceExW(path, PRIVATE, None)
@@ -453,7 +476,7 @@ def desktop(packet):
                 resources.callback(os._exit, 45)
             if i == 1 and control == "crash":
                 os._exit(44)
-        if control in ("competitor", "sharing"):
+        if control in ("competitor", "sharing", "late"):
             record = next(r for r in records if r["file"] == "Titanium-Regular.ttf")
             gdi_face(record, record["faces"][0], None, request="Titanium")
             return result
@@ -469,7 +492,7 @@ def desktop(packet):
             if control == "missing" and record["slug"] == "titanium":
                 continue
             if not record["file"].endswith(".fon"):
-                call(builder, 9, c.c_wchar_p(str(folder / record["file"])))
+                call(builder, 9, c.c_wchar_p(str(staged(prefix, record["file"]))))
         fonts = acquire(resources, builder, 6)
         collection = acquire(resources, factory, 52, fonts, U(0))
         for record in records:
@@ -495,9 +518,9 @@ def desktop(packet):
                 result["gdi"].append([record["file"], face["index"]])
                 actual = select(collection, face["family"], face["weight"], face["italic"], face["width"], "Oblique" in face["style"],
                                 lambda obj, sample=sample: direct_render(factory, obj, sample))
-                expected = (folder / record["file"], face["index"], False, face["weight"], int(face["italic"]), None)
+                expected = (staged(prefix, record["file"]), face["index"], False, face["weight"], int(face["italic"]), None)
                 check(actual == expected, f"DirectWrite {actual[0].name} {actual[1:]} expected {record['file']}")
-                result["directwrite"].append([expected[0].name, actual[1]])
+                result["directwrite"].append([record["file"], actual[1]])
         result["targets"] = {}
         for original, target in packet["manifest"]["substitutes"].items():
             if target == "Bismuth":

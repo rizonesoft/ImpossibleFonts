@@ -125,31 +125,34 @@ class NativeRefusals(unittest.TestCase):
                 wp.guard({})
             self.assertEqual([a.args[1] for a in wp.wr.worker.call_args_list],
                              ["pack-snapshot", "pack-stage", "pack-snapshot"])
-            folder = base / "Temp/ImpossiblePack-owned"
-            folder.mkdir()
+            folder = base / "Temp"
+            prefix = wp.staging_prefix(folder)
+            self.assertFalse(prefix.exists())
+            unrelated = folder / "ImpossiblePack-unrelated"
+            unrelated.mkdir()
             packet = {"manifest": {"fonts": []}}
-            ledger = {"folder": folder.name, "files": {}}
+            ledger = {"folder": folder.name, "prefix": prefix.name, "files": {}}
             for name in ("a.ttf", "b.ttf"):
                 data = name.encode()
-                (folder / name).write_bytes(data)
+                wp.staged(prefix, name).write_bytes(data)
                 sha = wp.hashlib.sha256(data).hexdigest()
                 packet["manifest"]["fonts"].append({"file": name, "sha256": sha})
-                ledger["files"][name] = [name, sha]
-            (folder / "owned.json").write_text(json.dumps(ledger))
+                ledger["files"][name] = [prefix.name + name, sha]
+            wp.staged(prefix, "owned.json").write_text(json.dumps(ledger))
             unlink = Path.unlink
             calls = []
 
             def locked_once(path):
-                calls.append(path.name)
+                calls.append(path.name.removeprefix(prefix.name))
                 if len(calls) == 1:
                     raise PermissionError("sharing")
                 return unlink(path)
 
             with patch.object(wp, "identity", side_effect=lambda p: p.name), patch.object(
                     Path, "unlink", locked_once), patch.object(wp.time, "sleep"):
-                wp.cleanup(folder, packet)
+                wp.recover(folder, packet)
             self.assertEqual(calls, ["a.ttf", "b.ttf", "a.ttf", "owned.json"])
-            self.assertFalse(folder.exists())
+            self.assertEqual(list(folder.iterdir()), [unrelated])
 
     def test_regional_target(self):
         import json

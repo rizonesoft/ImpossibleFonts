@@ -344,7 +344,7 @@ def verify_clipping(report, expected):
 
 
 def pack_check(control):
-    require(control in (None, "missing", "crash", "hang", "stall", "sharing", "competitor", "supervisor", "copy", "journal", "link"), "invalid pack control")
+    require(control in (None, "missing", "crash", "hang", "stall", "sharing", "competitor", "supervisor", "copy", "journal", "link", "early", "late"), "invalid pack control")
     baseline = reviewed_clips(ROOT)
     probes = {}
     path = support(["wslpath", "-w", str(source(ROOT, "tools/windows_raster.py"))], text=True).strip()
@@ -381,7 +381,7 @@ def pack_check(control):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["bismuth", "molybdenum", "check"])
-    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang", "stall", "sharing", "shift", "competitor", "missing", "supervisor", "copy", "journal", "link"])
+    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang", "stall", "sharing", "shift", "competitor", "missing", "supervisor", "copy", "journal", "link", "early", "late"])
     args = parser.parse_args(argv)
     try:
         if args.action == "check":
