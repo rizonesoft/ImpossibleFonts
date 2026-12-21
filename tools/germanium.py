@@ -10,6 +10,10 @@ PROOF = "docs/reviews/02-fonts/germanium/publication.json"
 JOURNAL = "build/germanium-recovery.json"
 OUTPUTS = {
     "CHANGELOG.md",
+    "docs/reviews/02-fonts/windows/README.md",
+    "docs/reviews/02-fonts/windows/clipped.json",
+    "families/germanium/OFL.txt",
+    "pack/bases.json",
     "README.md",
     "docs/collection/README.md",
     "docs/quality/germanium.md",

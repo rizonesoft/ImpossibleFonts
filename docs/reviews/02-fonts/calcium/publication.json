@@ -3,7 +3,7 @@
   "README.md": "904044d6a6bdd941417650bc1e6ae576308c732304bbca36c6763fe6fbd37b6b",
   "docs/collection/README.md": "aedee2444f901d0a4dd95329544a765dff39ccb34f7896c1181f98d6006f1605",
   "docs/quality/calcium.md": "7905a7f05d7dcaf044389f81983306b18f842777bc8fdc11d912b59fd46f3df5",
-  "docs/quality/ledger.json": "c6eb3887ebbce7963f32024c080a5fd3c23f93e74b1eb2e2780b2fe5831030fd",
+  "docs/quality/ledger.json": "41fc9cebebe35fe43317a7e97adbfb078fa55764910385b0049b1d61e56327a1",
   "docs/rebuild.md": "f2f481023732957b1f35749495c9c3eee98950c49561431f6ede7481f4d775ec",
   "docs/widths.md": "883df95c8c939814ef39216d5f33b15b023ea91ecabec3fa46aaca9545f9611d",
   "families/calcium/OFL.txt": "111c627e297102180b799224e10f90ea30d3a085e559b32609fad828d38b1c99",
@@ -40,5 +40,5 @@
   "system/Calcium-Italic.ttf": "cf070caf95efde44cf9d311e6782d8ed4417bab2d7d8f96631f1d3f60627a25c",
   "system/Calcium-Regular.ttf": "59b351d2f5342de9973a69d8dfba63e88a1e4ece2d968d7dbf224500a0476d58",
   "system/licences/calcium/OFL.txt": "111c627e297102180b799224e10f90ea30d3a085e559b32609fad828d38b1c99",
-  "system/manifest.json": "a7aca0352352dc6ffd66daa0b70eb013205b9966c3655d609c0839c1794bf604"
+  "system/manifest.json": "e1f6b209d750e5d5ba59bb9c48f8393d2582285c4918641f916d1dad106058ea"
 }

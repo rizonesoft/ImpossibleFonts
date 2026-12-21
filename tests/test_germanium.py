@@ -159,3 +159,43 @@ class Germanium(unittest.TestCase):
                 self.assertFalse(losses & {f"U+{ord(c):04X}" for c in CHARS})
         self.assertNotIn("U+1E72", clipped["Germanium-MediumItalic.ttf#0"])
         self.assertNotIn("U+1E2A", clipped["Germanium-SemiBoldItalic.ttf#0"])
+
+    def test_pair_clearance(self):
+        from itertools import product
+        for path in sorted((HOME / "ttf").glob("*.ttf")):
+            with self.subTest(path=path.name), TTFont(path) as tt:
+                font = shaper(tt)
+                glyphs = tt["glyf"]
+                bounds = {i: (glyphs[n].xMin, glyphs[n].xMax) for i, n in enumerate(tt.getGlyphOrder())
+                          if hasattr(glyphs[n], "xMin")}
+                for lang in ("el", "ru", "bg", "sr", "mk"):
+                    chars = GREEK if lang == "el" else CYRILLIC
+                    for left, right in product(chars, repeat=2):
+                        a, b = shape(font, left + right, lang)
+                        gap = a[1] + b[2] + bounds[b[0]][0] - a[2] - bounds[a[0]][1]
+                        self.assertGreaterEqual(gap, 56, (lang, left + right))
+
+    def test_publication_from_release(self):
+        import subprocess
+        import sys
+        import tempfile
+        sys.path.insert(0, str(ROOT / "tools"))
+        import germanium
+        proof = json.loads((ROOT / germanium.PROOF).read_text())
+        self.assertEqual(proof.keys(), germanium.OUTPUTS)
+        self.assertTrue({"pack/bases.json", "families/germanium/OFL.txt",
+                         "docs/reviews/02-fonts/windows/README.md",
+                         "docs/reviews/02-fonts/windows/clipped.json"} <= proof.keys())
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            live, prior = base / "live", base / "prior"
+            for key in proof:
+                raw = subprocess.check_output(["git", "show", "9c4fab26e7322b5a4ba87f9baaf473c81e690e4e:" + key], cwd=ROOT)
+                for root in (prior, live):
+                    (root / key).parent.mkdir(parents=True, exist_ok=True)
+                    (root / key).write_bytes(raw)
+            (live / germanium.PROOF).parent.mkdir(parents=True)
+            (live / germanium.PROOF).write_bytes((ROOT / germanium.PROOF).read_bytes())
+            germanium.run(live, prior, ROOT)
+            for key in proof:
+                self.assertEqual((live / key).read_bytes(), (ROOT / key).read_bytes(), key)

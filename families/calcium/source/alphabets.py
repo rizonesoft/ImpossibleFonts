@@ -75,7 +75,7 @@ def register(table, script, feature, subtables, language=None):
         target.DefaultLangSys = lang
 
 
-def extend(font, ref, style, *, layout=None):
+def extend(font, ref, style, *, layout=None, partner=None, defer=False):
     if any(str(ord(c)) not in ref["widths"] for c in GREEK + CYRILLIC + PUNCT):
         raise ValueError("incomplete script measurements")
     layout = font if layout is None else layout
@@ -159,6 +159,7 @@ def extend(font, ref, style, *, layout=None):
 
     defaults = {c: add(c, mapping[ord(c)]) for c in GREEK + CYRILLIC + PUNCT}
     variants = {}
+    adjustments = {}
     for lang, tag in (("bg", "BGR "), ("mk", "MKD "), ("sr", "SRB ")):
         substitutions = {}
         for c in CYRILLIC:
@@ -167,7 +168,8 @@ def extend(font, ref, style, *, layout=None):
                 name = add(c, alt, ".locl" + tag.strip())
                 substitutions[defaults[c]] = name
         variants[lang] = substitutions
-        register(layout["GSUB"].table, "cyrl", "locl", [buildSingleSubstSubtable(substitutions)], tag)
+        if not defer:
+            register(layout["GSUB"].table, "cyrl", "locl", [buildSingleSubstSubtable(substitutions)], tag)
 
     font.setGlyphOrder(glyf.glyphOrder)
     font["post"].extraNames = []
@@ -185,9 +187,19 @@ def extend(font, ref, style, *, layout=None):
                 delta = otRound((pair[0][1] - plain[a]) * min(factors[left], factors[right]))
                 # Leave ink space even at the tightest pair.
                 gap = metrics[left][0] - glyf[left].xMax + glyf[right].xMin
-                delta = max(56 - gap, delta)
+                # Interpolation rounds the advance and both ink edges
+                # independently. Reserve two units across variable masters.
+                minimum = 58 if defer or partner is not None else 56
+                delta = max(minimum - gap, delta)
+                if defer:
+                    adjustments[left, right] = delta
+                    continue
+                if partner is not None:
+                    delta = max(delta, partner[left, right])
                 if delta:
                     pairs[left, right] = buildValue({"XAdvance": delta}), None
-        register(layout["GPOS"].table, script, "kern", buildPairPosGlyphs(pairs, font.getReverseGlyphMap()))
+        if not defer:
+            register(layout["GPOS"].table, script, "kern", buildPairPosGlyphs(pairs, font.getReverseGlyphMap()))
     font["OS/2"].recalcUnicodeRanges(font)
     font["OS/2"].ulCodePageRange1 |= (1 << 2) | (1 << 3)
+    return adjustments

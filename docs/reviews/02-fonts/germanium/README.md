@@ -15,8 +15,8 @@ The Greek tonos, dialytika and Cyrillic breve stay over their intended bases. At
 
 ## Layout and rasterization
 
-The [width ledger](../../../widths.md) records 593 of 601 equal shared advances in all four paired styles. Medium and SemiBold use the nonlinear Gelasio axis and OpenType fixed-point normalization. There is no corresponding Georgia measurement for those two weights. Kerning for the new scripts is shared across the weight axis within each slope. Existing combining marks keep their zero advances.
+The [width ledger](../../../widths.md) records 593 of 601 equal shared advances in all four paired styles. Medium and SemiBold use the nonlinear Gelasio axis and OpenType fixed-point normalization. There is no corresponding Georgia measurement for those two weights. Each slope uses the larger of the two master adjustments for each pair. The fit reserves two units for rounding so ink boxes stay at least 56 units apart at intermediate weights. Existing combining marks keep their zero advances.
 
 Both specimen grids showed 1,077 mapped characters and 317 lowercase inputs with actual small-cap substitutions. The number of dedicated small-cap glyphs is 312. Multiple inputs can share an output or form a sequence. The [Windows comparison](../windows/README.md) records the hint correction and the GDI limitations.
 
-The [quality report](../../../quality/germanium.md) retains four existing findings per face. All eight installed files passed OTS. The [publication record](publication.json) ties the old and new hashes to the 61 paths promoted together by tools/germanium.py. Restore an interrupted promotion with `python3 tools/germanium.py recover`. The publisher leaves conflicting edits in place for review.
+The [quality report](../../../quality/germanium.md) retains four existing findings per face. All eight installed files passed OTS. The [publication record](publication.json) ties the old and new hashes to the 65 paths promoted together by tools/germanium.py. Restore an interrupted promotion with `python3 tools/germanium.py recover`. The publisher leaves conflicting edits in place for review.

@@ -118,10 +118,18 @@ def complete(root, expected, journal_name, verify=None):
     sync(root / "build")
 
 
-def recover(root, journal_name=JOURNAL, outputs=OUTPUTS):
-    records = json.loads(read(root, journal_name), object_pairs_hook=rebuild.unique)
+# Two base64 copies of the largest reviewed inventory (237 MiB each)
+# plus paths and hashes. Enforce the same bound before any promotion.
+JOURNAL_LIMIT = 768 * 1024**2
+
+
+def recover(root, journal_name=JOURNAL, outputs=OUTPUTS, *, proof=None):
+    records = json.loads(read(root, journal_name, limit=JOURNAL_LIMIT), object_pairs_hook=rebuild.unique)
     if not isinstance(records, dict) or not records or not records.keys() <= outputs:
         raise ValueError("invalid recovery file")
+    if proof is not None and (records.keys() != outputs or any(
+            not isinstance(value, list) or value[1:3] != proof[key] for key, value in records.items())):
+        raise ValueError("recovery differs from reviewed inventory")
     original = {}
     for name, record in records.items():
         if not isinstance(record, list) or len(record) not in (3, 4, 5):
@@ -170,8 +178,10 @@ def publish(root, original, candidate, journal_name=JOURNAL, outputs=OUTPUTS, ve
                       str((saved / str(i)).relative_to(root))]
                for i, (name, data) in enumerate(original.items())}
     payload = json.dumps(records).encode()
+    if len(payload) > JOURNAL_LIMIT:
+        raise ValueError("oversized publication journal")
     replace(journal, payload)
-    if read(root, journal_name) != payload:
+    if read(root, journal_name, limit=JOURNAL_LIMIT) != payload:
         raise ValueError("recovery journal readback failed")
     try:
         for name, data in candidate.items():
@@ -184,7 +194,7 @@ def publish(root, original, candidate, journal_name=JOURNAL, outputs=OUTPUTS, ve
         complete(root, candidate, journal_name, verify)
     except BaseException:
         if journal.exists():
-            recover(root, journal_name, outputs)
+            recover(root, journal_name, set(records), proof={k: v[1:3] for k, v in records.items()})
         raise
 
 

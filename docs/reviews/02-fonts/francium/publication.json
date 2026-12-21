@@ -17,7 +17,7 @@
   ],
   "docs/quality/ledger.json": [
     "98fcdc60487cced3761277c26d6ed15846e351e1df3b5aae0ac7c9b1cf45b759",
-    "c6eb3887ebbce7963f32024c080a5fd3c23f93e74b1eb2e2780b2fe5831030fd"
+    "41fc9cebebe35fe43317a7e97adbfb078fa55764910385b0049b1d61e56327a1"
   ],
   "docs/rebuild.md": [
     "aa173859b3cde6b0623ac24a27b173a8e5764d45f435a54a060435a86daf197b",
@@ -25,7 +25,7 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "efa7bdd6e91c167f899fa36366454f1fd72250852f5c66f313428576e518e6a5",
-    "adae14aeae1c9eadeb193c0610f643963e1124f4d4a4ec5bd19956e23357d852"
+    "bd0220b092d7c065e469408a22d14f9575e39b7ec2d479675d95166e725820ff"
   ],
   "docs/widths.md": [
     "48853db91b5496272d3eef467b7e15e7032170cba2f3368e618d8d683f8e881f",
@@ -349,7 +349,7 @@
   ],
   "system/manifest.json": [
     "3dc10e1f1d06f0916da6c683e1db0d275bd4d66c3ceeddfe2192fd10274e3617",
-    "a7aca0352352dc6ffd66daa0b70eb013205b9966c3655d609c0839c1794bf604"
+    "e1f6b209d750e5d5ba59bb9c48f8393d2582285c4918641f916d1dad106058ea"
   ],
   "tests/publication_numbers.json": [
     "21821c4df0dcfa1f5ee707252324a15291a2065d3aa86f2d05dafae88f83b623",

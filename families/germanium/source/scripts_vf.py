@@ -20,8 +20,8 @@ def add_scripts(vf, light, heavy, ref0, ref1, italic):
     slope = "Italic" if italic else ""
     vf.ensureDecompiled()
     original = len(vf.getGlyphOrder())
-    extend(light, targets(light, ref0), slope, layout=vf)
-    extend(heavy, targets(heavy, ref1), "Bold" + slope)
+    bold_pairs = extend(heavy, targets(heavy, ref1), "Bold" + slope, defer=True)
+    extend(light, targets(light, ref0), slope, layout=vf, partner=bold_pairs)
     order = light.getGlyphOrder()
     if order != heavy.getGlyphOrder() or order[:original] != vf.getGlyphOrder():
         raise ValueError("incompatible alphabet masters")

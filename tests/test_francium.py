@@ -157,9 +157,28 @@ class Publication(unittest.TestCase):
                 with patch.object(os, "fdopen", short), self.assertRaises(OSError):
                     publish()
                 original()
+                def failed_readback(*args, **kwargs):
+                    stream = temporary(*args, **kwargs)
+                    if "w" in args[1]:
+                        read = stream.read
+                        def corrupt(size):
+                            data = read(size)
+                            return b"wrong" if data == b"after" else data
+                        stream.read = corrupt
+                    return stream
+
+                with patch.object(os, "fdopen", failed_readback), self.assertRaisesRegex(OSError, "readback failed"):
+                    publish()
+                original()
                 with patch.object(tx, "replace", fail), self.assertRaises(OSError):
                     publish()
                 original()
+                journal = root / f.JOURNAL
+                with journal.open("wb") as stream:
+                    stream.truncate(4097)
+                with patch.object(tx, "JOURNAL_LIMIT", 4096, create=True), self.assertRaisesRegex(ValueError, "oversized"):
+                    f.run(root)
+                journal.unlink()
                 with patch.object(tx, "replace", interrupt), self.assertRaises(KeyboardInterrupt):
                     publish()
                 p = root / keys[0]
@@ -168,7 +187,9 @@ class Publication(unittest.TestCase):
                     f.run(root)
                 self.assertEqual(p.read_bytes(), b"editor")
                 p.unlink()
-                f.run(root)
+                with patch.object(tx, "read", wraps=tx.read) as reads:
+                    f.run(root)
+                self.assertEqual(sum(call.args[1] == f.JOURNAL for call in reads.call_args_list), 1)
                 original()
                 publish()
                 self.assertEqual([(root / key).read_bytes() for key in keys], [b"after"] * 3)

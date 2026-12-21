@@ -56,11 +56,7 @@ def reviewed(root, before, stage, inventory, proof_path, journal):
                     raise ValueError(f"changed during publication {key}")
 
         if before is None:
-            records = json.loads(transaction.read(root, journal), object_pairs_hook=rebuild.unique)
-            if records.keys() != paths or any(records[k][1:3] != proof[k] for k in paths):
-                raise ValueError("recovery differs from reviewed inventory")
-            del records
-            transaction.recover(root, journal, paths)
+            transaction.recover(root, journal, paths, proof=proof)
             verify(0)
             return
 
