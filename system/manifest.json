@@ -1046,7 +1046,7 @@
    "name": "Germanium",
    "role": "document",
    "replaces": "Georgia",
-   "version": "1.102",
+   "version": "1.103",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -8903,8 +8903,8 @@
   {
    "file": "Germanium-Bold.ttf",
    "slug": "germanium",
-   "bytes": 279464,
-   "sha256": "e4f75cab286fa96c1883eb440ac859c7385d62291f0ac81d6b1749b6d6d07c85",
+   "bytes": 367272,
+   "sha256": "16c45058864d33cad2cff259efea508e579653c696c847ebafd26dba1106d161",
    "faces": [
     {
      "family": "Germanium",
@@ -8924,12 +8924,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -8938,6 +8941,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended Additional",
@@ -8960,7 +8968,7 @@
        "assigned": 65
       }
      ],
-     "characters": 927,
+     "characters": 1077,
      "embedding": 0,
      "index": 0
     }
@@ -8970,8 +8978,8 @@
   {
    "file": "Germanium-BoldItalic.ttf",
    "slug": "germanium",
-   "bytes": 297360,
-   "sha256": "868c533460d5591701dfd2152567d252611d46b6abac2c28a31595fbf7d0974d",
+   "bytes": 384816,
+   "sha256": "808da5c2e6d697313fb199df1a45ebada40cee05d7b4c87a0753b5074a67d80f",
    "faces": [
     {
      "family": "Germanium",
@@ -8991,12 +8999,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -9005,6 +9016,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended Additional",
@@ -9027,7 +9043,7 @@
        "assigned": 65
       }
      ],
-     "characters": 927,
+     "characters": 1077,
      "embedding": 0,
      "index": 0
     }
@@ -9037,8 +9053,8 @@
   {
    "file": "Germanium-Italic.ttf",
    "slug": "germanium",
-   "bytes": 300788,
-   "sha256": "59aebe7e290f9a54c9905d23559b44710f7f1629870f6a88a9ef2260a4da01f1",
+   "bytes": 387780,
+   "sha256": "9d495f6b314defe81c3f4e2941bf3eccd205ed3753f13d0e273c3be04a9aebd1",
    "faces": [
     {
      "family": "Germanium",
@@ -9058,12 +9074,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -9072,6 +9091,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended Additional",
@@ -9094,7 +9118,7 @@
        "assigned": 65
       }
      ],
-     "characters": 927,
+     "characters": 1077,
      "embedding": 0,
      "index": 0
     }
@@ -9104,8 +9128,8 @@
   {
    "file": "Germanium-Medium.ttf",
    "slug": "germanium",
-   "bytes": 282032,
-   "sha256": "458271367d05f9a18dbbbec5a26e0650d6922affa03fd85d51106c7e164b36de",
+   "bytes": 371156,
+   "sha256": "8bb7ed8342991629287e661bb22861f6b4e407bc929bd7c0b91787f1bb9f3dba",
    "faces": [
     {
      "family": "Germanium",
@@ -9125,12 +9149,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -9139,6 +9166,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended Additional",
@@ -9161,7 +9193,7 @@
        "assigned": 65
       }
      ],
-     "characters": 927,
+     "characters": 1077,
      "embedding": 0,
      "index": 0
     }
@@ -9171,8 +9203,8 @@
   {
    "file": "Germanium-MediumItalic.ttf",
    "slug": "germanium",
-   "bytes": 295676,
-   "sha256": "0c82cf4200e00c0545c00b641b101e1830f1c90b34d2e1334dd3d17834d67a30",
+   "bytes": 380788,
+   "sha256": "5757fec4d192bdfe5a5090db3a3b5fbd0f4b787ce3b3a823657d50e72104e0d9",
    "faces": [
     {
      "family": "Germanium",
@@ -9192,12 +9224,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -9206,6 +9241,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended Additional",
@@ -9228,7 +9268,7 @@
        "assigned": 65
       }
      ],
-     "characters": 927,
+     "characters": 1077,
      "embedding": 0,
      "index": 0
     }
@@ -9238,8 +9278,8 @@
   {
    "file": "Germanium-Regular.ttf",
    "slug": "germanium",
-   "bytes": 281892,
-   "sha256": "e9feef3fe3916b472d00404be99425815cd352297f0272b7bc380a38aef8889e",
+   "bytes": 370324,
+   "sha256": "b7e483b866145a3477378fccb378ec230d697de246138b7e4fbf8b0d6ea7659c",
    "faces": [
     {
      "family": "Germanium",
@@ -9259,12 +9299,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -9273,6 +9316,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended Additional",
@@ -9295,7 +9343,7 @@
        "assigned": 65
       }
      ],
-     "characters": 927,
+     "characters": 1077,
      "embedding": 0,
      "index": 0
     }
@@ -9305,8 +9353,8 @@
   {
    "file": "Germanium-SemiBold.ttf",
    "slug": "germanium",
-   "bytes": 282304,
-   "sha256": "35cd323d53d9867d33e435222c1e2ab5c0d55c6001b6d08aae56a72e701f303d",
+   "bytes": 376152,
+   "sha256": "e6be4f9bdd19a3cdf1cdefb58de990756aa6fa93f7b8c3a505cd2b40d5312269",
    "faces": [
     {
      "family": "Germanium",
@@ -9326,12 +9374,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -9340,6 +9391,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended Additional",
@@ -9362,7 +9418,7 @@
        "assigned": 65
       }
      ],
-     "characters": 927,
+     "characters": 1077,
      "embedding": 0,
      "index": 0
     }
@@ -9372,8 +9428,8 @@
   {
    "file": "Germanium-SemiBoldItalic.ttf",
    "slug": "germanium",
-   "bytes": 298500,
-   "sha256": "f7d1319eaa0a5484d5f89a1dd56a7f761c7a149359b6ae06427c47a68e8bc130",
+   "bytes": 383808,
+   "sha256": "aee6e214cf030a375e260d0db92184a10311f0ad8058e2158fc2d2babeea3ab8",
    "faces": [
     {
      "family": "Germanium",
@@ -9393,12 +9449,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -9407,6 +9466,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended Additional",
@@ -9429,7 +9493,7 @@
        "assigned": 65
       }
      ],
-     "characters": 927,
+     "characters": 1077,
      "embedding": 0,
      "index": 0
     }

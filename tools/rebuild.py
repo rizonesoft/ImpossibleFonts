@@ -716,6 +716,8 @@ def rebuild(root, slug, steps, items):
             target = work / "source" / path.relative_to(src)
             target.parent.mkdir(parents=True, exist_ok=True)
             stage(path, target, "source")
+        if slug == "germanium":
+            stage(child(root, "families/calcium/source/alphabets.py"), work / "source/alphabets.py", "source")
         if slug == "iodine":
             stage(child(root, "docs/reviews/02-fonts/iodine/receipts.json"), work / "source/receipts.json", "receipts")
         if slug in ("tungsten-dings", "rhodium-web", "sulfur-symbol"):

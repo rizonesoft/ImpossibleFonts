@@ -155,6 +155,18 @@
       "version": "1.008",
       "address": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/gelasio/Gelasio-Italic%5Bwght%5D.ttf",
       "sha256": "52559e845a4d33514e5f93bb9ae7dbeae1894a53f2c565a15f18af40cd337c09"
+    },
+    {
+      "name": "SourceSerif4-Italic[opsz,wght].ttf",
+      "version": "4.004",
+      "address": "families/silicon/source/base/SourceSerif4-Italic[opsz,wght].ttf",
+      "sha256": "15fbc7e4679489a501998c3669272637a6646388ef7e4bd77eebb5bf967a1f42"
+    },
+    {
+      "name": "SourceSerif4[opsz,wght].ttf",
+      "version": "4.004",
+      "address": "families/silicon/source/base/SourceSerif4[opsz,wght].ttf",
+      "sha256": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b"
     }
   ],
   "vanadium": [

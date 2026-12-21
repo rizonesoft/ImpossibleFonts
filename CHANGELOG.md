@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.021 (21 December 2026)
+
+- Germanium 1.103 adds monotonic Greek and six Cyrillic alphabets across all eight styles and both variable fonts. No native reader has reviewed the additions.
+
 ## 2.020 (21 December 2026)
 
 - Titanium 1.002 restores GDI style selection. Regular now shares its PANOSE family, serif and proportion values with the other three faces. The drawings and spacing are unchanged.

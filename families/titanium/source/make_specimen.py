@@ -1,10 +1,14 @@
 import json, sys, unicodedata, html
 fam = sys.argv[1]
+if fam == "ge":
+    from pathlib import Path
+    import runpy
+    home = Path(__file__).resolve().parents[2] / "germanium"
+    sys.argv = [str(home / "source/make_specimen.py"), str(home / "fonts/ttf/Germanium-Regular.ttf"), "spec/ge"]
+    runpy.run_path(sys.argv[0], run_name="__main__")
+    sys.exit(0)
 cps = json.load(open(f'spec/{fam}/cps.json'))
 lower = [c for c in cps if unicodedata.category(chr(c)) == 'Ll']
-if fam == 'ge':
-    lower = [c for c in lower if not (0x370 <= c < 0x400) and c not in (0xb5, 0x138, 0x149, 0x1f0)]
-
 C = {
  'ti': dict(name='Titanium', base='Tinos', repl='Times New Roman', title='Titanium type specimen',
    bg='#ffffff', bgd='#121417', ink='#111315', inkd='#eef0f2', soft='#e9ecef', softd='#1f2328', acc='#1d4ed8', accd='#7aa2ff',
@@ -24,23 +28,6 @@ C = {
           'In Bold, fraction numerators and denominators are a little light, because they come from Tinos\'s own light superior figures.',
           'Hinting was regenerated with ttfautohint. Comparable to Tinos at 9 to 16 px on Windows, not identical.',
           'Greek and Cyrillic small caps have not been reviewed by a native reader.'],
-   sample='Hamburgefonstiv — The quick brown fox jumps over the lazy dog. 0123456789',
- ),
- 'ge': dict(name='Germanium', base='Gelasio', repl='Georgia', title='Germanium type specimen',
-   bg='#fbfcfd', bgd='#1c1e21', ink='#1d2527', inkd='#efece6', soft='#e3efec', softd='#2a2d31', acc='#00695d', accd='#6fd3c4',
-   faces=[], vf=True,
-   lede='A serif for reading on screen: articles, web pages and e-books. Four static styles match 445 of 453 shared advances with Georgia. Built on Gelasio, with real small caps and the characters Gelasio lacked.',
-   facts=[('0','advance widths changed, at 400, 500, 600 and 700'),('0','shaping differences in 458 test lines'),('312','new small caps per style, varying with weight'),('927','characters: Latin and Vietnamese')],
-   improvements=[
-     ('Small caps that follow the weight','smcp,c2sc','The Report of the UNESCO Board, Ærø and Đà Nẵng. Straße','Built from the capitals at both ends of the weight range, so they get heavier smoothly from 400 to 700. Italic small caps are slanted to match. Gelasio had none.'),
-     ('Small caps beat ligatures','smcp','office, fifty, affluent, the first floor','With small caps on, fi and ffi become small cap letters instead of lowercase ligatures.'),
-     ('Nine characters Gelasio lacked','','ŉ  ‖  ‗  ‾  ≡  ₨  ‧  and the soft hyphen in co­oper­ation','Georgia has these. Before, they fell back to another font. The soft hyphen lets web pages hyphenate.'),
-     ('Figures and fractions, kept','onum,frac','In 1984, 3/4 of 3,570 people agreed.','Gelasio already had old-style, tabular and proportional figures, fractions and ordinals. They are kept as they were.'),
-   ],
-   rough=['Small caps are derived from the capitals by scaling and weight matching, not drawn by hand. Even at reading sizes; at poster sizes a type designer would likely refine a few.',
-          'In the variable font, small cap kerning and accent positions are the Regular values at every weight. The difference is a few units.',
-          'The nine added characters were built from Gelasio\'s own parts. Their widths could not be compared with Georgia\'s. ≡ is slightly small.',
-          'No Greek or Cyrillic, as in Gelasio. Use Titanium as the fallback for those.'],
    sample='Hamburgefonstiv — The quick brown fox jumps over the lazy dog. 0123456789',
  ),
 }[fam]

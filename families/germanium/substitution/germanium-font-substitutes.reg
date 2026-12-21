@@ -1,6 +1,6 @@
 Windows Registry Editor Version 5.00
 
-; Germanium 1.100: FontSubstitutes entries (15 December 2026).
+; Germanium 1.103: FontSubstitutes entries (21 December 2026).
 ; Windows applies a substitute even when the original is installed, so import this only
 ; where Georgia is NOT installed (such as Impossible OS). Install Germanium first,
 ; then sign out and back in. The collection file impossible-os-font-substitutes.reg holds these lines too.

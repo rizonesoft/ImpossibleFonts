@@ -604,7 +604,7 @@ class Claims(unittest.TestCase):
         def change(path, *args, **kwargs):
             text = read(path, *args, **kwargs)
             if "germanium" in path.parts and path.suffix == ".html":
-                return text.replace("445 of 453 advances match Georgia", "453 of 453 advances match Georgia")
+                return text.replace("593 of 601 advances match Georgia", "601 of 601 advances match Georgia")
             return text
         with patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
             Claims("test_specimen_counts").test_specimen_counts()
@@ -616,7 +616,7 @@ class Claims(unittest.TestCase):
             ("cerium", "up to 16 in Bold Italic", "up to 10 in Bold Italic"),
             ("carbon", "six and eight", "sixty and eighty"),
             ("vanadium", "Seven shared advances", "Zero shared advances"),
-            ("germanium", "445 of 453", "1445 of 453"),
+            ("germanium", "593 of 601", "1593 of 601"),
         ]:
             def change(path, *args, **kwargs):
                 text = read(path, *args, **kwargs)

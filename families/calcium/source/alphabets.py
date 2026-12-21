@@ -75,9 +75,11 @@ def register(table, script, feature, subtables, language=None):
         target.DefaultLangSys = lang
 
 
-def extend(font, ref, style):
+def extend(font, ref, style, *, layout=None):
     if any(str(ord(c)) not in ref["widths"] for c in GREEK + CYRILLIC + PUNCT):
         raise ValueError("incomplete script measurements")
+    layout = font if layout is None else layout
+    existing = font.getBestCmap().copy()
     suffix = "-Italic" if "Italic" in style else ""
     path = Path("base") / f"SourceSerif4{suffix}[opsz,wght].ttf"
     location = {"opsz": 12, "wght": 700 if "Bold" in style else 400}
@@ -109,6 +111,12 @@ def extend(font, ref, style):
         cp = ord(c)
         if (c, original) in drawings:
             return drawings[c, original]
+        if not suffix and cp in existing:
+            name = existing[cp]
+            if metrics[name][0] != ref["widths"][str(cp)]:
+                raise ValueError("unmatched existing letter")
+            factors[name] = scales["x" if c.islower() else "H"]
+            return name
         name = f"uni{cp:04X}" + suffix
         if name in metrics:
             raise ValueError(f"duplicate glyph {name}")
@@ -159,7 +167,7 @@ def extend(font, ref, style):
                 name = add(c, alt, ".locl" + tag.strip())
                 substitutions[defaults[c]] = name
         variants[lang] = substitutions
-        register(font["GSUB"].table, "cyrl", "locl", [buildSingleSubstSubtable(substitutions)], tag)
+        register(layout["GSUB"].table, "cyrl", "locl", [buildSingleSubstSubtable(substitutions)], tag)
 
     font.setGlyphOrder(glyf.glyphOrder)
     font["post"].extraNames = []
@@ -180,6 +188,6 @@ def extend(font, ref, style):
                 delta = max(56 - gap, delta)
                 if delta:
                     pairs[left, right] = buildValue({"XAdvance": delta}), None
-        register(font["GPOS"].table, script, "kern", buildPairPosGlyphs(pairs, font.getReverseGlyphMap()))
+        register(layout["GPOS"].table, script, "kern", buildPairPosGlyphs(pairs, font.getReverseGlyphMap()))
     font["OS/2"].recalcUnicodeRanges(font)
     font["OS/2"].ulCodePageRange1 |= (1 << 2) | (1 << 3)

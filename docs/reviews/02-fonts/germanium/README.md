@@ -1,0 +1,22 @@
+# Germanium 1.103
+
+The first run of the coverage test on v2.020 failed on each of the 20 desktop and web files. The fixtures retain those files, licence and hashes. The final resources add 150 mappings. Of the 170 required positions, 19 Greek letters and the modifier letter apostrophe already had drawings. The other positions use the upright or italic Source Serif 4 text design. All existing mapped outlines and advances in the static fonts match the previous release.
+
+## Render review
+
+The following sheets show the complete letter inventory at 40 px, samples shaped with the language indicated and a waterfall at every integer size from 9 through 16 px.
+
+- [Regular](Regular.png) and [Italic](Italic.png)
+- [Medium](Medium.png) and [Medium Italic](MediumItalic.png)
+- [SemiBold](SemiBold.png) and [SemiBold Italic](SemiBoldItalic.png)
+- [Bold](Bold.png) and [Bold Italic](BoldItalic.png)
+
+The Greek tonos, dialytika and Cyrillic breve stay over their intended bases. At the smallest sizes stacked Greek marks have very little separation. The Serbian and Macedonian italic forms show distinct horizontal strokes above the lowercase letters. The Bulgarian lowercase shapes differ from the Russian forms. I saw no missing letters or touching words in these samples. No native reader has reviewed the additions.
+
+## Layout and rasterization
+
+The [width ledger](../../../widths.md) records 593 of 601 equal shared advances in all four paired styles. Medium and SemiBold use the nonlinear Gelasio axis and OpenType fixed-point normalization. There is no corresponding Georgia measurement for those two weights. Kerning for the new scripts is shared across the weight axis within each slope. Existing combining marks keep their zero advances.
+
+Both specimen grids showed 1,077 mapped characters and 317 lowercase inputs with actual small-cap substitutions. The number of dedicated small-cap glyphs is 312. Multiple inputs can share an output or form a sequence. The [Windows comparison](../windows/README.md) records the hint correction and the GDI limitations.
+
+The [quality report](../../../quality/germanium.md) retains four existing findings per face. All eight installed files passed OTS. The [publication record](publication.json) ties the old and new hashes to the 61 paths promoted together by tools/germanium.py. Restore an interrupted promotion with `python3 tools/germanium.py recover`. The publisher leaves conflicting edits in place for review.

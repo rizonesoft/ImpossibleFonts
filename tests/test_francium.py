@@ -94,7 +94,13 @@ class Publication(unittest.TestCase):
             self.assertEqual({p.name: p.read_bytes() for p in (root / "system").iterdir()}, {"Book.ttf": b"old"})
 
     def test_recovery(self):
-        import francium as f
+        import francium
+        import germanium
+        for publisher in (francium, germanium):
+            with self.subTest(publisher=publisher.__name__):
+                self.exercise_publisher(publisher)
+
+    def exercise_publisher(self, f):
         import molybdenum as tx
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -1,4 +1,4 @@
-# Germanium 1.102
+# Germanium 1.103
 
 FontBakery 1.1.0 universal, offline. OTS 9.2.0. Indices start at zero.
 See the [check ledger](ledger.json) and [check order](../../tools/quality-profile.json).
@@ -8,10 +8,10 @@ See the [check ledger](ledger.json) and [check order](../../tools/quality-profil
 | Germanium | Family | 10 | 2 | 0 | 0 | 0 |
 | Germanium-Bold.ttf#0 | PASS | 68 | 34 | 4 | 5 | 4 |
 | Germanium-BoldItalic.ttf#0 | PASS | 69 | 33 | 4 | 5 | 4 |
-| Germanium-Italic.ttf#0 | PASS | 69 | 33 | 3 | 6 | 4 |
-| Germanium-Medium.ttf#0 | PASS | 68 | 34 | 3 | 6 | 4 |
-| Germanium-MediumItalic.ttf#0 | PASS | 69 | 33 | 3 | 6 | 4 |
-| Germanium-Regular.ttf#0 | PASS | 68 | 34 | 3 | 6 | 4 |
+| Germanium-Italic.ttf#0 | PASS | 70 | 33 | 3 | 5 | 4 |
+| Germanium-Medium.ttf#0 | PASS | 69 | 34 | 3 | 5 | 4 |
+| Germanium-MediumItalic.ttf#0 | PASS | 70 | 33 | 3 | 5 | 4 |
+| Germanium-Regular.ttf#0 | PASS | 69 | 34 | 3 | 5 | 4 |
 | Germanium-SemiBold.ttf#0 | PASS | 68 | 34 | 4 | 5 | 4 |
 | Germanium-SemiBoldItalic.ttf#0 | PASS | 69 | 33 | 4 | 5 | 4 |
 

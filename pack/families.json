@@ -169,7 +169,7 @@
     {
       "slug": "germanium",
       "width_claim": "partial",
-      "layout_sha256": "d483c6b5df69dfb6cb4071bd2bbe40c519c2df50426ed25200882860c62d1c13",
+      "layout_sha256": "0426fccdad56cceacb26f1317edfc4fcd8411b796b865c878901a806dfbe88fa",
       "build": [["python3", "-I", "/recipe.py", "germanium"]],
       "measured_from": {
         "Germanium-Bold": {"file": "georgiab.ttf"},
@@ -187,9 +187,9 @@
       "name": "Germanium",
       "role": "document",
       "replaces": "Georgia",
-      "base": "Gelasio",
-      "widths": "445 of 453 shared characters match in width across 4 directly compared styles. All line fields match.",
-      "version": "1.102",
+      "base": "Gelasio and Source Serif 4",
+      "widths": "593 of 601 shared characters match in width across 4 directly compared styles. All line fields match.",
+      "version": "1.103",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"

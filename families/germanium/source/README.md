@@ -1,6 +1,6 @@
 # Building Germanium
 
-The open base is Gelasio. The [input catalogue](../../../pack/bases.json) records each source, version and SHA-256 digest. The two Gelasio variable sources supply the drawings. Fit Regular and Bold at the endpoints. The intermediate advances follow the design’s nonlinear weight axis. The vertical metrics of each slope come from its Regular or Italic default.
+The open bases are Gelasio 1.008 and Source Serif 4.004. The [input catalogue](../../../pack/bases.json) records each source, version and SHA-256 digest. Keep existing Gelasio drawings. The isolated recipe stages Calcium’s alphabets.py and both Source Serif 4 slopes from Silicon. Fit new outlines at optical size 12 to the capital height, x-height, advances and line box. Append compatible master deltas to gvar, rebuild HVAR and share the default script kerning across weights. Fit Regular and Bold at the endpoints. The intermediate advances follow the design’s nonlinear weight axis. The vertical metrics of each slope come from its Regular or Italic default.
 
 Use WSL with a licensed Windows installation, bubblewrap, uv in ~/.local/bin and Python 3.13 available to uv. From the repository root follow [private measurements](../../../docs/private-metrics.md) to configure the owner-only directory outside the checkout. Run `uv run --no-project --with-requirements tools/requirements.txt python tools/measure.py` and select its private digest with IMPOSSIBLE_METRICS. Keep the digest and snapshot private.
 

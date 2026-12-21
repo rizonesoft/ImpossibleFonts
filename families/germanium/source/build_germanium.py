@@ -23,7 +23,9 @@ from serif_tools import *
 FAMILY = "Germanium"
 VERSION = "1.000"
 BASE_COPYRIGHT = "Copyright 2022 The Gelasio Project Authors (https://github.com/SorkinType/Gelasio)"
-COPYRIGHT = BASE_COPYRIGHT + ". Modifications (c) 2026 Rizonetech / Impossible OS."
+COPYRIGHT = (BASE_COPYRIGHT + ". Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif). "
+             "© 2014 - 2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name ‘Source’. "
+             "Modifications (c) 2026 Rizonetech / Impossible OS.")
 LICENSE = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
            "This license is available with a FAQ at: https://openfontlicense.org")
 DESCRIPTION = ("Germanium is a modified version of Gelasio (SIL OFL 1.1) for Impossible OS. It keeps every "

@@ -9,10 +9,10 @@ import ttfautohint
 import respace as R
 
 FAMILY = "Germanium"
-VERSION = "1.102"
+VERSION = "1.103"
 VENDOR = "RZNT"
 DESCRIPTION = ("Germanium is a modified version of Gelasio (SIL OFL 1.1) for Impossible OS. "
-               "It adds small capitals across the weight range, hinted static fonts and additional characters.")
+               "It adds Latin small capitals, Greek and Cyrillic with Source Serif 4 and hinted static fonts.")
 SOURCES = [("Germanium[wght].ttf", False, "Germanium-Regular", "Germanium-Bold"),
            ("Germanium-Italic[wght].ttf", True, "Germanium-Italic", "Germanium-BoldItalic")]
 WEIGHTS = [(400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold")]
@@ -64,7 +64,9 @@ def build_vf(src, metrics, out_dir, name, ref0n, ref1n, log):
     st = R.apply_vf(vf, p0, p1)
     sc = R.scaled_vf_override(vf, o0, o1, p0, p1)
     R.fix_varstore(vf)
-    del vf['HVAR']; add_HVAR(vf)
+
+    del vf["HVAR"]
+    add_HVAR(vf)
     R.set_vertical(vf, ref0)
     n0, n1 = inst(vf, 400), inst(vf, 700)
     dL0, dR0 = R.side_changes(o0, n0); dL1, dR1 = R.side_changes(o1, n1)
@@ -72,6 +74,10 @@ def build_vf(src, metrics, out_dir, name, ref0n, ref1n, log):
     R.fix_varstore(vf)
     log.append("  outlines: " + ', '.join(f"{k}: {v}" for k, v in sorted(st.items())))
     log.append("  kerning: " + (', '.join(f"{k}: {v}" for k, v in sorted(kst.items())) or 'no kerned glyph changed'))
+    from scripts_vf import add_scripts
+    add_scripts(vf, n0, n1, ref0, ref1, "Italic" in name)
+    del vf["HVAR"]
+    add_HVAR(vf)
     psn = vf['name'].getDebugName(6)
     set_version(vf, psn)
     vf['OS/2'].xAvgCharWidth = avg_from_old(TTFont(os.path.join(src, 'variable', name)), vf)
@@ -123,7 +129,12 @@ def make_static(vf_path, weight, wname, italic, out_dir, log, src):
     unh = os.path.join(out_dir, 'unhinted', psn + '.ttf'); os.makedirs(os.path.dirname(unh), exist_ok=True)
     f.save(unh)
     hinted = os.path.join(out_dir, 'ttf', psn + '.ttf'); os.makedirs(os.path.dirname(hinted), exist_ok=True)
+    # With Cyrillic present the hinter assigns Latin below-capital marks
+    # to cyrl, moving the double dot and breve past the GDI line edge.
+    marks = [g for g in f.getGlyphOrder() if g.endswith(".case")
+             and f["hmtx"][g][0] == 0 and f["glyf"][g].yMax <= 0]
     data = ttfautohint.ttfautohint(in_file=unh, windows_compatibility=True, hinting_range_max=50,
+                                   control_buffer="latn dflt @ " + ", ".join(marks),
                                    increase_x_height=14, default_script='latn', fallback_script='latn', no_info=True)
     open(hinted, 'wb').write(data)
     h = TTFont(hinted)

@@ -1,12 +1,12 @@
-# Germanium 1.102
+# Germanium 1.103
 
 [Current pack checks](../../../docs/quality/germanium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
-[Measured widths](../../../docs/widths.md). 445 of 453 shared characters match in width across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
+[Measured widths](../../../docs/widths.md). 593 of 601 shared characters match in width across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
 
-Germanium is a serif for articles, web pages, email and e-books that ask for **Georgia**. It builds on Gelasio.
+Germanium is a serif for articles, web pages, email and e-books that ask for **Georgia**. It builds on Gelasio and Source Serif 4.
 
-- Version: 1.102 (20 December 2026). See Version history at the end.
+- Version: 1.103 (21 December 2026). See Version history at the end.
 - Base: **Gelasio** 1.008 (variable, weight 400 to 700) by Eben Sorkin / Sorkin Type, from the official
   Google Fonts repository (github.com/google/fonts, `ofl/gelasio`). Gelasio is designed to be metric compatible with Georgia; checked against Georgia itself, it was off in
   a few places, which 1.100 fixes (see Metric compatibility).
@@ -63,7 +63,7 @@ ordinals, so those were kept as they are.
 
 The private comparison checks shared advances and vertical spacing. The reference fonts and their measurements remain on the licensed host.
 
-- **Advances.** Each of the four directly compared styles has eight differences among 453 shared characters.
+- **Advances.** Each of the four directly compared styles has eight differences among 601 shared characters.
 - **Intermediate weights.** Medium and SemiBold interpolate between the endpoints. Georgia has no direct counterpart for these styles.
 - **Combining accents** (U+0300 and similar) stay zero-width. Georgia gives them a width, but every modern
   text engine zeroes the width of a mark, and a wide mark would break accent placement.
@@ -77,18 +77,22 @@ The private comparison checks shared advances and vertical spacing. The referenc
 - Only advance widths and line-spacing values were read from Georgia. No outline, kerning or other data
   was copied, and no Microsoft file is part of Germanium or its source.
 - The original checks covered outlines, mark placement and kerning. The current width comparison includes combining accents.
-- The 1.000 check against Gelasio (0 width changes, 0 outline changes, 0 shaping differences in 458 test
-  lines) still describes 1.000; from 1.100 Germanium differs from Gelasio exactly where Gelasio differed
-  from Georgia.
+- The original checks against Gelasio describe version 1.000. Later versions changed spacing and expanded coverage.
 
 ## Coverage
 
-927 characters (Gelasio has 918): Western, Central and Eastern European Latin and Vietnamese, with
-figures, currency and punctuation. No Greek or Cyrillic (Gelasio has none); for those, Titanium is the
-closest serif in the collection, and a font fallback list of `Germanium, Titanium` covers them.
+Germanium maps 1,077 characters. Alongside Latin and Vietnamese, it supports monotonic Greek and the Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian alphabets. No native reader has reviewed these additions.
+
+[Microsoft's Georgia documentation](https://learn.microsoft.com/en-us/typography/font-list/georgia) lists Greek and Cyrillic script support and Windows code pages 1253 and 1251. The [Greek](https://www.unicode.org/Public/MAPPINGS/VENDORS/MICSFT/WINDOWS/CP1253.TXT) and [Cyrillic](https://www.unicode.org/Public/MAPPINGS/VENDORS/MICSFT/WINDOWS/CP1251.TXT) mappings identify individual characters. Germanium's scope is the following alphabet inventory, with lowercase forms of every Cyrillic capital.
+
+- Greek includes ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ, αβγδεζηθικλμνξοπρςστυφχψω and ΆΈΉΊΌΎΏάέήίόύώΪΫϊϋΐΰ.
+- Cyrillic includes АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ and ЂЃЄЅІЇЈЉЊЋЌЍЎЏҐ.
+- Punctuation includes U+037E, U+0384, U+0385, U+0387 and U+02BC.
+
+All four paired styles match all 69 monotonic Greek letters and 94 shared Cyrillic letters. Georgia lacks Ѝ, ѝ and the modifier letter apostrophe in those styles. Germanium spaces the accented letters like И and и and keeps its existing apostrophe. Bulgarian, Serbian and Macedonian forms depend on the language supplied to the shaping engine.
 
 OpenType features: aalt, c2sc, case, ccmp, dnom, frac, liga, lnum, locl, numr, onum, ordn, pnum, sinf,
-smcp, subs, sups, tnum, zero, plus kerning and mark positioning from Gelasio.
+smcp, subs, sups, tnum, zero, localized Cyrillic forms, plus kerning and mark positioning from Gelasio.
 
 ## How it was checked
 
@@ -121,8 +125,7 @@ smcp, subs, sups, tnum, zero, plus kerning and mark positioning from Gelasio.
   in Regular) and overhangs its neighbours, as Georgia's does. The spacing cedilla ¸ and ogonek ˛ sit in
   Georgia's much wider spaces. ℅ is scaled down slightly.
 - **Clipping in older Windows apps.** Accented capitals and low descenders can lose edge pixels in GDI applications.
-- No Greek or Cyrillic small caps, because there is no Greek or Cyrillic. Gelasio's micro sign µ has
-  no small cap form on purpose (it is Greek mu).
+- Small caps cover Latin. Greek, Cyrillic and the micro sign µ keep their ordinary forms.
 
 ## Install
 
@@ -136,7 +139,7 @@ Choose Germanium Variable for adjustable weight. Static names stay the same. Rep
 ```css
 @font-face { font-family: "Germanium"; src: url("Germanium[wght].woff2") format("woff2"); font-weight: 400 700; font-style: normal; }
 @font-face { font-family: "Germanium"; src: url("Germanium-Italic[wght].woff2") format("woff2"); font-weight: 400 700; font-style: italic; }
-body { font-family: Georgia, Germanium, Titanium, serif; }
+body { font-family: Georgia, Germanium, serif; }
 .small-caps { font-variant-caps: small-caps; }
 ```
 
@@ -180,6 +183,8 @@ Changed when the ten families were checked against each other:
 The collection index is `README.md` in the parent `impossible-fonts` folder.
 
 ## Version history
+
+- 1.103 adds monotonic Greek and Cyrillic from Source Serif 4.
 
 - 1.102 gives variable fonts distinct installed names.
 

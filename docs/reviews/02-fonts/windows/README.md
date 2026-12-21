@@ -1,6 +1,6 @@
 # Desktop verification of the Windows font pack
 
-The pack under test is system tree `f27c41f3123180009ead0665941cc5f693d9c7d8`. Run `python3 tools/windows_fonts.py check` in the committed checkout on WSL with the pack dependencies, an interactive Windows desktop and 64-bit Windows Python 3.13 or later on PATH. Leave the registry file untouched. The verifier checks the committed inventory twice and requires all four original names Arial, Segoe UI, Courier New and Times New Roman. Windows enumerated 69 of the 80 source names. Coexistence with the other 11 is untested.
+The original section 7 pack used system tree `f27c41f3123180009ead0665941cc5f693d9c7d8`. Run `python3 tools/windows_fonts.py check` in the committed checkout on WSL with the pack dependencies, an interactive Windows desktop and 64-bit Windows Python 3.13 or later on PATH. Leave the registry file untouched. The verifier checks the committed inventory twice and requires all four original names Arial, Segoe UI, Courier New and Times New Roman. Windows enumerated 69 of the 80 source names. Coexistence with the other 11 is untested.
 
 The desktop worker loads the verified files for its process only. GDI reads each selected file back, including the collection and individual name table for regional faces. DirectWrite selects from a private collection by family, weight, width and italic or oblique slope and rejects simulations. Each of the 29 complete four-style groups was selected by family and style. Titanium 1.001 returned Regular under all four GDI requests. Filling only the shared PANOSE classification in Regular restored the three other files. Their outlines, layout, hinting and widths remain unchanged.
 
@@ -8,7 +8,7 @@ The Windows EDIT control uses the selected GDI font in a hidden desktop window. 
 
 ## Ink and clipping
 
-At 48 pixels per em, 28,523 mapped outline positions extend past Windows line metrics. The GDI probe draws those glyph indices without smoothing against a white background in a 256 pixel square at baseline 128. For each affected face a temporary private comparison copy has a distinct name and two em of space above and below the baseline. The probe checks every table except name, head and OS/2 for byte equality and compares the padded raster with the actual one. Any lost ink inside the line fails. [Clipped characters](clipped.json) lists all 21,600 observed losses by file, zero-based face index and Unicode or symbol code. The list covers 225 faces and 1,717 distinct codes. Results depend on size and rasterizer. Combining marks tested by themselves can behave differently in shaped text.
+At 48 pixels per em, 28,523 mapped outline positions extend past Windows line metrics. The GDI probe draws those glyph indices without smoothing against a white background in a 256 pixel square at baseline 128. For each affected face a temporary private comparison copy has a distinct name and two em of space above and below the baseline. The probe checks every table except name, head and OS/2 for byte equality and compares the padded raster with the actual one. Any lost ink inside the line fails. [Clipped characters](clipped.json) lists all 21,574 observed losses after the Germanium 1.103 update by file, zero-based face index and Unicode or symbol code. The list covers 225 faces and 1,717 distinct codes. Results depend on size and rasterizer. Combining marks tested by themselves can behave differently in shaped text.
 
 DirectWrite draws each line and each risk glyph on a bitmap target at one pixel per DIP and checks its returned black box against the target edges. It also compares the complete rendered pixels of every risk glyph with a second rendering from the expanded in-memory reference, rejecting even partial loss inside the bounding rectangle. GDI verifies the Bismuth FON separately against all 2,560 bitmap cells. No DirectWrite bitmap font support is claimed.
 
@@ -27,7 +27,7 @@ DirectWrite draws each line and each risk glyph on a bitmap target at one pixel 
 | cobalt-mono | 4 | 4 | 979 |
 | copper | 6 | 6 | 12 |
 | francium | 10 | 10 | 535 |
-| germanium | 8 | 8 | 1892 |
+| germanium | 8 | 8 | 1866 |
 | gold | 10 | 10 | 296 |
 | indium | 36 | 36 | 0 |
 | iodine | 1 | 1 | 0 |
@@ -74,3 +74,7 @@ The staging process writes unpublished files with NTFS delete-on-close handles. 
 | `--control missing` | Arial substituted for Titanium | Equal | Removed | Preserved | Passed |
 
 The hang control registers the pack and signals a Windows event after the first GDI outline and native EDIT comparison. A timeout before that signal fails the control. The probes use private copies of open fonts only. Installed family inventories and registry snapshots stay on the host.
+
+## Germanium 1.103
+
+At 48 pixels the first build added GDI losses on Ṳ in Medium Italic and Ḫ in SemiBold Italic. The new script coverage changed hint selection for the Latin marks below capitals. Setting those marks to the Latin default in the hinting recipe removed both losses. The final run lost no additional positions compared with v2.020 and recovered 20 positions in Medium and six in SemiBold. The line metrics and old mapped outlines are unchanged. All 1,866 remaining Germanium losses are in the earlier reviewed inventory. This result covers the Windows probe at its specified size.

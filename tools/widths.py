@@ -147,13 +147,24 @@ def greek_count(face, reference):
     return len(required)
 
 
-def cyrillic_count(face, reference):
+def cyrillic_count(face, reference, *, grave_from_base=False):
     # Modern Russian plus the distinct letters used by the other five languages.
     upper = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯЂЃЄЅІЇЈЉЊЋЌЍЎЏҐ"
     required = {str(ord(char)) for char in upper + upper.lower()}
+    if grave_from_base:
+        # Georgia has no Cyrillic I with grave. Audit the two unpaired
+        # advances independently before counting shared letters.
+        widths = face["widths"].copy()
+        for accented, base in zip("Ѝѝ", "Ии"):
+            key = str(ord(accented))
+            if (key in reference["widths"] or key not in widths
+                    or widths.pop(key) != widths.get(str(ord(base)))):
+                raise Discrepancy("incorrect Cyrillic I with grave")
+            required.remove(key)
+        face = dict(face, widths=widths)
     if not required <= face["widths"].keys() & reference["widths"].keys():
         raise Discrepancy("incomplete Cyrillic inventory")
-    if letter_counts(face, reference, "Cyrl") != (96, 96):
+    if letter_counts(face, reference, "Cyrl") != (len(required), len(required)):
         raise Discrepancy("incomplete Cyrillic match")
     return len(required)
 
@@ -221,13 +232,14 @@ def report(root, records, day):
         digest = fingerprint(faces)
         if family["width_claim"] != claim or family["widths"] != text or family["layout_sha256"] != digest:
             errors.append(slug)
-        if slug in ("selenium-ui", "calcium"):
+        if slug in ("selenium-ui", "calcium", "germanium"):
             for style, face in faces.items():
                 if family["measured_from"][style] is not None:
                     total = greek_count(face, records[style])
                     entries.extend(["", f"{style} matches all {total} monotonic Greek letters."])
-                    count_cyrl = cyrillic_count(face, records[style])
-                    entries.extend(["", f"{style} matches all {count_cyrl} Cyrillic letters."])
+                    count_cyrl = cyrillic_count(face, records[style], grave_from_base=slug == "germanium")
+                    shared = "shared " if slug == "germanium" else ""
+                    entries.extend(["", f"{style} matches all {count_cyrl} {shared}Cyrillic letters."])
         if slug == "cesium":
             # The guide makes a separate per-style assertion for this alphabet.
             for style in faces:

@@ -67,6 +67,8 @@ command -p python3 -I tools/rebuild.py calcium germanium platinum boron cerium c
 
 Each family also builds on its own. The source README lists inputs and a measured runtime. Gold and Silicon keep the advances of their open bases. Gold uses Regular for upright weights other than the directly measured Bold, and Italic for slanted weights. Its modern line box uses the selected horizontal header metrics, with extra room for descenders in GDI. Silicon uses its own mapped record for each size and weight and both variable defaults. The two published variable web files retain the VF suffix.
 
+Germanium 1.103 retains the Gelasio masters and adds Greek and Cyrillic from both pinned Source Serif 4 sources before cutting the static weights. See its [recipe](../families/germanium/source/README.md).
+
 Calcium builds the original styles from Caladea. It adds Greek and Cyrillic from Silicon’s pinned Source Serif 4 sources before hinting each style. Germanium uses Regular and Bold advances for each slope and follows Gelasio’s weight mapping for the intermediate styles. The vertical metrics follow the default master of the same slope. Copper Light and Light Italic take their measurements from Regular and Italic. Platinum, Boron, Cerium and Cesium each use four direct records. The Boron and Cesium Windows line boxes move down where needed to fit basic descenders while keeping the same height.
 
 ### Comparison against v2.005

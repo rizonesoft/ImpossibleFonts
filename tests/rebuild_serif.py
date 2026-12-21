@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from fontTools.misc.roundTools import otRound
+from fontTools.misc.fixedTools import floatToFixedToFloat
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
@@ -33,7 +34,7 @@ def sample(delta):
             with TTFont(ROOT / "families" / slug / "fonts" / folder / (name + ".ttf")) as font:
                 shift = delta + i
                 widths = {str(c): font["hmtx"][g][0] for c, g in font.getBestCmap().items() if 32 <= c < 127 or slug in ("boron", "cerium", "cesium")}
-                if slug == "calcium":
+                if slug in ("calcium", "germanium"):
                     for point, glyph in font.getBestCmap().items():
                         if point == 0x02BC or 0x370 <= point < 0x500:
                             widths[str(point)] = font["hmtx"][glyph][0] + shift
@@ -80,13 +81,17 @@ def check_widths(font, slug, name, records, work):
     check_lines(font, slug, record, name)
     if slug in LINE_ONLY:
         return
-    for code in ((65, 66, 0x391, 0x42F) if slug == "calcium" else (65, 66)):
+    codes = (65, 66, 0x391, 0x42F) if slug == "calcium" else (65, 66)
+    if slug == "germanium":
+        codes += tuple(int(cp) for cp in record["widths"] if int(cp) > 127)
+        bold = records["Germanium-Bold" + ("Italic" if "Italic" in name else "")]
+        suffix = "-Italic" if "Italic" in name else ""
+        with TTFont(work / f"base/Gelasio{suffix}[wght].ttf") as variable:
+            fraction = variable.normalizeLocation({"wght": font["OS/2"].usWeightClass})["wght"]
+            fraction = floatToFixedToFloat(fraction, 14)
+    for code in codes:
         expected = record["widths"][str(code)]
         if slug == "germanium":
-            bold = records["Germanium-Bold" + ("Italic" if "Italic" in name else "")]
-            suffix = "-Italic" if "Italic" in name else ""
-            with TTFont(work / f"base/Gelasio{suffix}[wght].ttf") as variable:
-                fraction = variable.normalizeLocation({"wght": font["OS/2"].usWeightClass})["wght"]
             expected += otRound((bold["widths"][str(code)] - expected) * fraction)
         assert font["hmtx"][font.getBestCmap()[code]][0] == expected, (name, code)
 

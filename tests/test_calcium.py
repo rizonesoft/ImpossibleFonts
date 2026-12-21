@@ -207,19 +207,30 @@ class Calcium(unittest.TestCase):
         sys.path.insert(0, str(ROOT / "tools"))
         import rebuild
         bases = rebuild.catalogue(ROOT)[1]
-        donors = [i for i in bases["calcium"] if i["name"].startswith("SourceSerif4")]
+        for slug in ("calcium", "germanium"):
+            with self.subTest(slug=slug):
+                self.verify_donors(rebuild, bases, slug)
+
+    def verify_donors(self, rebuild, bases, slug):
+        donors = [i for i in bases[slug] if i["name"].startswith("SourceSerif4")]
         self.assertEqual(len(donors), 2)
         self.assertEqual(donors, bases["silicon"])
         with tempfile.TemporaryDirectory() as folder:
             scratch = Path(folder)
-            for sub in ("build", "families/calcium/source", "families/calcium/fonts"):
+            for sub in ("build", f"families/{slug}/source", f"families/{slug}/fonts"):
                 (scratch / sub).mkdir(parents=True)
+            if slug == "germanium":
+                helper = scratch / "families/calcium/source/alphabets.py"
+                helper.parent.mkdir(parents=True)
+                helper.write_bytes((HOME / "source/alphabets.py").read_bytes())
+                (scratch / "families/germanium/source/scripts_vf.py").write_bytes(
+                    (ROOT / "families/germanium/source/scripts_vf.py").read_bytes())
             for item in donors:
                 path = scratch / item["address"]
                 path.parent.mkdir(parents=True, exist_ok=True)
 
                 def transfer():
-                    rebuild.rebuild(scratch, "calcium", [], [item])
+                    rebuild.rebuild(scratch, slug, [], [item])
 
                 with mock.patch.object(rebuild, "compare_family") as compare:
                     with self.assertRaisesRegex(ValueError, "No such file"):
@@ -243,7 +254,7 @@ class Calcium(unittest.TestCase):
                     path.write_bytes(source.read_bytes())
                     transfer()
                     compare.assert_called_once()
-                    staged = scratch / "build/rebuild/calcium/base" / item["name"]
+                    staged = scratch / f"build/rebuild/{slug}/base" / item["name"]
                     self.assertEqual(staged.read_bytes(), source.read_bytes())
 
     def test_specimen_safety(self):

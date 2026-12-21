@@ -22,7 +22,7 @@ All 35 families now have [installed pack reports](../rebuild.md#checking-the-ins
 | 4 | Tellurium Mono | Console | Cascadia | Mono | 1.001 | OFL 1.1 | `tellurium-mono/` | `site/tellurium-mono/` |
 | 5 | Carbon | Calibri | Carlito | Width match | 1.000 | OFL 1.1 | `carbon/` | `site/carbon/` |
 | 6 | Calcium | Cambria | Caladea + Source Serif 4 | Width match | 1.101 | OFL 1.1 | `calcium/` | `site/calcium/` |
-| 7 | Germanium | Georgia | Gelasio | Width match | 1.102 | OFL 1.1 | `germanium/` | `site/germanium/` |
+| 7 | Germanium | Georgia | Gelasio + Source Serif 4 | Partial | 1.103 | OFL 1.1 | `germanium/` | `site/germanium/` |
 | 8 | Vanadium | Verdana | DejaVu Sans | Verdana: width and line-spacing match (4 styles). Tahoma now goes to Thallium | 1.100 | Bitstream Vera and Arev | `vanadium/` | `site/vanadium/` |
 | 9 | Selenium UI | Segoe UI | Selawik + 2 | Partial | 1.104 | OFL 1.1 | `selenium-ui/` | `site/selenium-ui/` |
 | 10 | Indium | Inter (and the default sans-serif) | Inter | Stands in for no Microsoft font; keeps Inter widths except I, l and some digits | 1.000 | OFL 1.1 | `indium/` | `site/indium/` |
@@ -96,7 +96,7 @@ These are waiting on a decision or a test. Each family's `docs/README.md` has it
 - Calcium 1.101 has Cambria's exact widths and line spacing in all four styles (it had Caladea's in 1.000, which differed for 430 of 611 characters).
 - Silicon and Gold keep their bases' widths on purpose, so documents set in Sitka or Garamond rewrap.
 - Calcium needs native-reader review of Greek and Cyrillic.
-- No Greek or Cyrillic in Germanium, Iridium, Barium, Copper; no Cyrillic in Platinum, Boron, Cerium, Nickel Mono; no Greek in Francium.
+- No Greek or Cyrillic in Iridium, Barium, Copper; no Cyrillic in Platinum, Boron, Cerium, Nickel Mono; no Greek in Francium.
 - Argon's README names Helvetica Neue as an optional stand-in, but no rule maps it.
 
 **Left as is from 1.100:**

@@ -8,7 +8,7 @@ Exact means every shared advance matches. Partial means at least one differs. Un
 
 Max em is the largest absolute advance difference as a fraction of an em. The nine line indicators use = for agreement and ! for a difference. Read them as hhea ascent, descent and gap, then typographic ascent, descent and gap, Windows ascent and descent, then the useTypoMetrics flag.
 
-Shared character coverage SHA-256 `f7c91a2f4260388e1b7f12b92721757e3ae65ee3b30baf22ae8097a0a72ed7fc`
+Shared character coverage SHA-256 `02330aab93a7a2d9b8cfa8b707f0317ac7ba1de99e6e0d2e0637afa4af17c128`
 
 ## Argon 1.102 (exact)
 
@@ -87,22 +87,38 @@ Calcium-Regular matches all 69 monotonic Greek letters.
 
 Calcium-Regular matches all 96 Cyrillic letters.
 
-## Germanium 1.102 (partial)
+## Germanium 1.103 (partial)
 
-Public layout SHA-256 `d483c6b5df69dfb6cb4071bd2bbe40c519c2df50426ed25200882860c62d1c13`
+Public layout SHA-256 `0426fccdad56cceacb26f1317edfc4fcd8411b796b865c878901a806dfbe88fa`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
-| Germanium-Bold | direct | 445 | 8 | 1/2 | ========= |
-| Germanium-BoldItalic | direct | 445 | 8 | 1/2 | ========= |
-| Germanium-Italic | direct | 445 | 8 | 1/2 | ========= |
+| Germanium-Bold | direct | 593 | 8 | 1/2 | ========= |
+| Germanium-BoldItalic | direct | 593 | 8 | 1/2 | ========= |
+| Germanium-Italic | direct | 593 | 8 | 1/2 | ========= |
 | Germanium-Medium | unpaired | null | null | null | null |
 | Germanium-MediumItalic | unpaired | null | null | null | null |
-| Germanium-Regular | direct | 445 | 8 | 1/2 | ========= |
+| Germanium-Regular | direct | 593 | 8 | 1/2 | ========= |
 | Germanium-SemiBold | unpaired | null | null | null | null |
 | Germanium-SemiBoldItalic | unpaired | null | null | null | null |
 | Germanium-Italic[wght] | unpaired | null | null | null | null |
 | Germanium[wght] | unpaired | null | null | null | null |
+
+Germanium-Bold matches all 69 monotonic Greek letters.
+
+Germanium-Bold matches all 94 shared Cyrillic letters.
+
+Germanium-BoldItalic matches all 69 monotonic Greek letters.
+
+Germanium-BoldItalic matches all 94 shared Cyrillic letters.
+
+Germanium-Italic matches all 69 monotonic Greek letters.
+
+Germanium-Italic matches all 94 shared Cyrillic letters.
+
+Germanium-Regular matches all 69 monotonic Greek letters.
+
+Germanium-Regular matches all 94 shared Cyrillic letters.
 
 ## Vanadium 1.101 (partial)
 
