@@ -43,6 +43,7 @@ title: "TODO-02 -- Document Fonts"
 | 10 | §10 | Cyrillic in the serif families | §1, D01 T02 §4 | [ ] |
 | 11 | §11 | Greek and Cyrillic in the display families | §1, §6, D01 T02 §3, D01 T02 §4 | [ ] |
 | 12 | §12 | Every remaining open point answered | §1, §3, §5, §6, §7 | [ ] |
+| 13 | §13 | Germanium line breaks at the eight width exceptions | §8 | [ ] |
 
 ## 1. One checker run over all 35 families
 
@@ -452,6 +453,30 @@ The font it replaces has these letters, so a document that uses them mixes two d
 - [ ] Commit: `docs: every limit of the collection is stated`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exits 0, and the new test fails when its production change is reverted.
+
+## 13. Germanium line breaks at the eight width exceptions
+
+The four direct Georgia comparisons still have eight unequal shared advances each. Section 8 preserved the original layout and proved the new letters. Document compatibility at the inherited differences needs a separate comparison.
+
+**Spawned-by:** D02 T02 §8 completion gap 3
+**Phase:** 2
+**Needs:** windows-host
+**Surface:** no
+
+**Threat model:** The licensed Windows host supplies the original for local comparisons only. Keep its files, private measurements and selection identifiers out of Git and logs. Use public test strings and publish only agreement counts, observed breaks and explanations. Bound child lifetimes, preserve edits and verify writes.
+
+**Build order:**
+
+1. Identify the exceptions and design comparisons. Done when: every measured discrepancy has a public test case.
+2. Check wrapping and publish evidence. Done when: all four styles have reproducible results and documented limits.
+
+- [ ] Verify the eight differences per paired face through `tools/widths.py` using the licensed selection. Done when: missing inputs and a changed difference count fail and preserve the selection for retry. Cheaper substitute: read the previous report.
+- [ ] Exercise representative lines at narrow, boundary and wide measures in `tests/test_germanium.py`. Done when: every exception has a shaped example in each paired style and an ordinary-text control, and a planted break change fails. Cheaper substitute: compare isolated advances.
+- [ ] Record the individual exceptions, rationale and measured line-break outcomes in `families/germanium/docs/README.md`. Done when: readers can distinguish exact matches from shaping-dependent limits and the published report agrees with the licensed comparison. Cheaper substitute: repeat the total.
+- [ ] Verify the published claims and retire the selection using `tools/rebuild.py --all --retire`. Done when: the release inventory reads back, a failed verification leaves inputs intact and a successful run confirms retirement. Cheaper substitute: delete the snapshot manually.
+- [ ] Commit: `germanium: document layout at the eight width exceptions`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_germanium.py` passes and rejects a changed break.
 
 ## Verification
 
