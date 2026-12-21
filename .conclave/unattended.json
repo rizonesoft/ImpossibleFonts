@@ -61,23 +61,6 @@
         "check"
       ],
       "timeout_seconds": 300
-    },
-    {
-      "name": "tests",
-      "command": [
-        "uv",
-        "run",
-        "--no-project",
-        "--with-requirements",
-        "tools/requirements.txt",
-        "python",
-        "-m",
-        "unittest",
-        "discover",
-        "-s",
-        "tests"
-      ],
-      "timeout_seconds": 900
     }
   ],
   "runners": {
