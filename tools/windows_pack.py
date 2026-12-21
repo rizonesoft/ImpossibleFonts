@@ -38,12 +38,14 @@ def identity(path):
     return [st.st_dev, st.st_ino, st.st_birthtime_ns]
 
 
-def cleanup(prefix, packet, *, sharing=False):
-    receipt = staged(prefix, "owned.json")
+def cleanup(prefix, packet, *, sharing=False, legacy=False):
+    directory = prefix if legacy else prefix.parent
+    stem = "" if legacy else prefix.name
+    receipt = directory / (stem + "owned.json")
     check(prefix.parent == wr.local() / "Temp" and prefix.name.startswith("ImpossiblePack-")
-          and prefix.parent.resolve() == prefix.parent and receipt.is_file(), "unrecognized pack temporary directory")
+          and directory.resolve() == directory and not directory.is_junction() and receipt.is_file(), "unrecognized pack temporary directory")
     ledger = json.loads(read_input(receipt))
-    check(identity(prefix.parent) == ledger["folder"] and prefix.name == ledger["prefix"], "temporary directory replaced")
+    check(identity(directory) == ledger["folder"] and stem == ledger.get("prefix", ""), "temporary directory replaced")
     expected = {r["file"]: r["sha256"] for r in packet["manifest"]["fonts"]}
     pending = dict(ledger["files"])
     conflict = False
@@ -54,7 +56,7 @@ def cleanup(prefix, packet, *, sharing=False):
         for attempt in range(6):
             for name, (key, digest) in list(pending.items()):
                 check(name in expected and Path(name).name == name and digest == expected[name], "unknown copy")
-                path = staged(prefix, name)
+                path = directory / (stem + name)
                 try:
                     if path.exists():
                         check(identity(path) == key and hashlib.sha256(read_input(path)).hexdigest() == digest,
@@ -68,9 +70,11 @@ def cleanup(prefix, packet, *, sharing=False):
             if not pending:
                 break
             time.sleep(0.2 * (attempt + 1))
-    check(not pending and list(prefix.parent.glob(prefix.name + "*")) == [receipt], "cleanup incomplete, retry after files close")
+    check(not pending and list(directory.glob(stem + "*")) == [receipt], "cleanup incomplete, retry after files close")
     check(json.loads(read_input(receipt)) == ledger, "ownership record changed")
     receipt.unlink()
+    if legacy:
+        directory.rmdir()
     if sharing:
         check(conflict, "sharing violation not observed")
         raise RuntimeError("sharing violation 32, retry removed owned files")
@@ -87,6 +91,13 @@ def staged(prefix, name):
 
 def recover(base, packet):
     import re
+    # Earlier verifiers kept the receipt and its files in a private directory.
+    # Without a valid receipt an old directory is never ours to remove.
+    for directory in base.glob("ImpossiblePack-*"):
+        if re.fullmatch(r"ImpossiblePack-[0-9a-z_]{8}", directory.name) and directory.is_dir():
+            check(directory.resolve() == directory and not directory.is_junction(), "linked staging directory")
+            if (directory / "owned.json").is_file():
+                cleanup(directory, packet, legacy=True)
     for path in base.glob("ImpossiblePack-*-owned.json"):
         if re.fullmatch(r"ImpossiblePack-[0-9a-f]{32}-owned[.]json", path.name):
             cleanup(path.with_name(path.name.removesuffix("owned.json")), packet)

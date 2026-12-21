@@ -154,6 +154,22 @@ class NativeRefusals(unittest.TestCase):
             self.assertEqual(calls, ["a.ttf", "b.ttf", "a.ttf", "owned.json"])
             self.assertEqual(list(folder.iterdir()), [unrelated])
 
+            legacy = folder / "ImpossiblePack-1ab_cd23"
+            legacy.mkdir()
+            entry = legacy / "a.ttf"
+            receipt = legacy / "owned.json"
+            digest = packet["manifest"]["fonts"][0]["sha256"]
+            receipt.write_text(json.dumps({"folder": legacy.name, "files": {entry.name: [entry.name, digest]}}))
+            entry.write_bytes(b"replacement")
+            with patch.object(wp, "identity", side_effect=lambda p: p.name):
+                with self.assertRaisesRegex(RuntimeError, "replaced"):
+                    wp.recover(folder, packet)
+                self.assertEqual(entry.read_bytes(), b"replacement")
+                self.assertTrue(receipt.is_file())
+                entry.write_bytes(b"a.ttf")
+                wp.recover(folder, packet)
+            self.assertEqual(list(folder.iterdir()), [unrelated])
+
     def test_regional_target(self):
         import json
         from unittest.mock import patch
