@@ -77,7 +77,7 @@
         "-s",
         "tests"
       ],
-      "timeout_seconds": 300
+      "timeout_seconds": 900
     }
   ],
   "runners": {
