@@ -258,7 +258,7 @@ class Germanium(unittest.TestCase):
             (live / germanium.PROOF).write_bytes(checked(ROOT / germanium.PROOF))
             germanium.run(live, prior, ROOT)
             for key in proof:
-                self.assertEqual((live / key).read_bytes(), checked(ROOT / key), key)
+                self.assertEqual(read(live, key, limit=8 * 1024**2), checked(ROOT / key), key)
 
     def test_wrong_localized_target(self):
         with font_at(HOME / "ttf/Germanium-Regular.ttf") as face:
@@ -276,17 +276,22 @@ class Germanium(unittest.TestCase):
         import tempfile
         from unittest.mock import patch
         real = ROOT
+        raw = checked(real / "pack/bases.json")
         with tempfile.TemporaryDirectory() as folder, patch(__name__ + ".ROOT", Path(folder)):
             catalogue = ROOT / "pack/bases.json"
             catalogue.parent.mkdir()
-            catalogue.write_bytes((real / "pack/bases.json").read_bytes())
-            inputs = json.loads(catalogue.read_text())["germanium"]
+            catalogue.symlink_to(real / "pack/bases.json")
+            self.addCleanup(donor_forms.cache_clear)
+            donor_forms.cache_clear()
+            with self.assertRaisesRegex(ValueError, "unsafe"):
+                donor_forms(False)
+            catalogue.unlink()
+            catalogue.write_bytes(raw)
+            inputs = json.loads(raw, object_pairs_hook=unique)["germanium"]
             entry, = [item for item in inputs if item["name"] == "SourceSerif4[opsz,wght].ttf"]
             path = ROOT / entry["address"]
             path.parent.mkdir(parents=True)
             path.symlink_to(real / entry["address"])
-            self.addCleanup(donor_forms.cache_clear)
-            donor_forms.cache_clear()
             with self.assertRaisesRegex(ValueError, "unsafe"):
                 donor_forms(False)
             path.unlink()
