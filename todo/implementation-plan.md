@@ -50,7 +50,7 @@ Sections: 21 | Checklist items: 140
 | [x]    | D02 T02 §3  | Symbols and equations in Word                   | windows-host, office          | 7     |
 | [-]    | D02 T02 §4  | Names checked before the first stable release   | none                          | 2     |
 | [x]    | D02 T02 §5  | Variable fonts with names of their own          | windows-host                  | 12    |
-| [ ]    | D02 T02 §6  | Francium Book                                   | windows-host                  | 10    |
+| [x]    | D02 T02 §6  | Francium Book                                   | windows-host                  | 10    |
 | [ ]    | D02 T02 §7  | The whole pack in real Windows programs         | windows-host, display-session | 6     |
 | [ ]    | D02 T02 §8  | Greek and Cyrillic in Germanium                 | none                          | 6     |
 | [ ]    | D02 T02 §9  | Cyrillic in Nickel Mono                         | none                          | 6     |
@@ -58,6 +58,6 @@ Sections: 21 | Checklist items: 140
 | [ ]    | D02 T02 §11 | Greek and Cyrillic in the display families      | none                          | 6     |
 | [ ]    | D02 T02 §12 | Every remaining open point answered             | none                          | 6     |
 
-Progress: 27/38 verified sections, 1 withdrawn, 7 ready to run now.
+Progress: 28/38 verified sections, 1 withdrawn, 7 ready to run now.
 
-Checklist: 214/261 items completed (includes Commit items).
+Checklist: 215/261 items completed (includes Commit items).

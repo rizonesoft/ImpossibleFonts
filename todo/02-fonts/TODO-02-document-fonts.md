@@ -36,7 +36,7 @@ title: "TODO-02 -- Document Fonts"
 | 3 | §3 | Symbols and equations in Word | D01 T02 §1, D01 T02 §5 | [x] |
 | 4 | §4 | Names checked before the first stable release | -- | [-] |
 | 5 | §5 | Variable fonts with names of their own | D01 T02 §3, D01 T02 §4 | [x] |
-| 6 | §6 | Francium Book | §1, D01 T02 §3 | [ ] |
+| 6 | §6 | Francium Book | §1, D01 T02 §3 | [x] |
 | 7 | §7 | The whole pack in real Windows programs | D01 T01 §3 | [ ] |
 | 8 | §8 | Greek and Cyrillic in Germanium | §1, D01 T02 §4 | [ ] |
 | 9 | §9 | Cyrillic in Nickel Mono | §1, D01 T02 §1 | [ ] |
@@ -276,9 +276,12 @@ Franklin Gothic Book is a common Office font and nothing replaces it. The collec
 - [x] Expand pack/families.json and update inventory checks per docs/rebuild.md. Done when: tests verify the exact added identities, versions and mappings, 170 sans outputs, 264 installed files and 310 faces. Update section 7 to consume the manifest count. Cheaper substitute: relax the exact counts.
 - [x] Stage and verify system/, all shared outputs and reports per AGENTS.md. Done when: all 35 isolated builds, width, quality including OTS, site, pack and archive checks pass, all new findings are addressed and every output is in the reviewed transaction. Cheaper substitute: ship unverified files.
 - [x] Publish the staged family and shared outputs together per the recovery contract in docs/rebuild.md. Done when: the root lock protects independently reviewed paths and hashes, tests reject changed prior and staged bytes, incomplete writes, storage failure, interrupted rollback with newly created paths and intervening edits, and a documented recovery restores the complete prior inventory before retry and installed results pass the same checks. Cheaper substitute: overwrite the output folders.
-- [ ] Commit: `francium: Book and Book Italic`
+- [x] Commit: `francium: Book and Book Italic`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0. Run the new tests/test_francium.py against the prior release and controlled reversions. Require refusal. Run the pinned environments for python tools/pack.py check, python tools/site.py check, python -m unittest discover -s tests, the browser audit, actual rendered selection, all six quality shards, isolated verification with retirement and archives. Record exact results and limitations against the candidate. Only after implementation, green CI and a green pushed stamp, release pack v2.019 from that commit. Compare all versioned and latest downloads with archives generated from the stamped commit.
+
+> **Verified:** 2026-12-21 | §6 | 507fa0ae86cdadc54ba57cc0512d8c97d3b39c6d
+> **Review:** `docs/reviews/d02-t02-s6.json`
 
 ## 7. The whole pack in real Windows programs
 
