@@ -415,22 +415,43 @@ The contract:
 The font it replaces has these letters, so a document that uses them mixes two designs today.
 
 **Phase:** 2
-**Needs:** none
+**Needs:** windows-host, display-session
 **Surface:** no
+
+**Threat model:** Python 3.13 recipes and Python 3.13 or 3.14 callers on WSL with licensed Windows, and Linux CI with open fixtures only. One writer: this run holds the tree, and `tools/rebuild.py` holds the rebuild lock. The inputs are pinned open fonts, and the staging in `tools/rebuild.py` refuses a missing, changed, linked or special one. The Windows fonts, their measurements and the selection identifier never enter Git, logs or reports. `tools/serif.py` publishes the reviewed inventory of the three families through the shared transaction in `tools/variable.py`: it checks every destination against the prior release before the first replacement, refuses any edited file and journals both versions, so an interrupted copy or a full disk returns to the prior set and a retry succeeds.
+
+**Corrected 2026-12-22:** The old checkpoint passed with every letter absent, the Needs left out the licensed host, and no donor was named. Platinum, Boron and Cerium are TeX Gyre Pagella, Bonum and Schola, which descend from URW Palladio, Bookman and Century Schoolbook. The later URW++ releases of those designs, P052, URW Bookman and C059, have all 96 letters, Cyrillic kerning and the same H and x boxes as our fonts at the same scale. They are offered under AGPL 3 with an exemption, LPPL 1.3c or OFL 1.1 at the user's choice, by the URW++ authorization that `docs/provenance.md` of `twardoch/urw-core35-fonts` documents at commit a082838f2d2fabd376db60a50708a73cb13c1995. Use the LPPL 1.3c choice, the licence of the three families, and take the files from that commit.
+
+The contract:
+
+1. The inventory is the 96 letters of `tests/test_calcium.py` and U+02BC, the Ukrainian apostrophe. Palatino Linotype maps all 96 in its four styles. Bookman Old Style and Century Schoolbook lack U+040D and U+045D, which take the advance of the letter without the grave. None of the originals maps U+02BC, which takes the advance of the right single quote.
+2. One shared module fits the letters for all three recipes, after the existing respacing and before hinting, for each of the 12 styles from the donor of the same style. A test holds the donor pairs and compares every new outline with its donor letter, so a swapped, duplicated or wrong-style letter fails.
+3. Every letter has the advance of the original. A letter keeps the donor's proportions and is narrowed only where its ink does not fit.
+4. Kerning comes from the donor's own Cyrillic pairs, corrected for the changed side bearings, so a kerned pair keeps the donor's gap. No pair of letters in any of the six languages overlaps by more than the same pair does in the donor.
+5. NFC and NFD text give the same glyphs for Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian in all 24 files. The donors have no regional forms, and the docs and specimens say that Bulgarian, Serbian and Macedonian text shows the Russian shapes.
+6. The letters fit the Windows line box, except where the same accent on a Latin capital of the family already passes it, and the docs name each exception.
+7. All existing characters keep their outlines, advances, kerning and features in all 24 files, by digests taken from the released files. OS/2 adds Unicode range 9 and code page 1251, and the DOS Cyrillic pages 855 and 866 only if every character of those pages is mapped. Whole masks are compared with the released files.
+8. The name records, `CHANGES-<Family>.txt`, the licence files and all their copies, both specimen pages, the docs and the collection guide name the donor. No family, file or PostScript name uses a URW name.
+9. The negative control is the released 1.001 font of each family: the four desktop files and the licence with digests under `tests/fixtures/`. The coverage assertion that the new fonts pass must fail on each. A missing fixture or zero cases fails.
+10. `tools/widths.py` counts the letters in the 12 directly compared styles, and a test changes one advance by one unit and removes one measurement, and expects a refusal each time.
+11. Version 1.002 moves in the fonts, the catalogue, the docs, both specimens and the change log together, with the width report, quality report, Windows clipping record and publication numbers refreshed.
+12. After the last licensed use, `tools/rebuild.py --all --retire` rebuilds all 35 families equal to the published files and retires the selection. The findings file records the 35 equal results and the line `verified selection retired`. A line that says no rebuild ran is no proof. After the publication is committed, `python3 tools/windows_fonts.py check` proves the installation in Windows on that commit.
 
 **Build order:**
 
-1. Record what the original covers. Done when: the list has its public source.
-2. Draw one style, then the others. Done when: all are whole.
+1. Write the tests, the released fixtures and digests. Done when: the tests fail on 1.001 for the missing letters.
+2. Fit and kern the letters and rebuild. Done when: all 24 files pass.
+3. Refresh docs, specimens, reports and pack. Done when: the whole test suite and the pack check pass.
 
-- [ ] List the scripts and letters the original of `platinum`, `boron`, `cerium` covers, from its public documentation, in the family docs. Done when: each has its source. Cheaper substitute: memory.
-- [ ] Add the Russian, Ukrainian, Bulgarian, Serbian and Macedonian alphabets in all four styles of each. Done when: a test finds every letter of each alphabet in every style. Cheaper substitute: Regular only.
-- [ ] Match the widths of the original with the private measurements. Done when: `tools/widths.py` counts the new letters as equal. Cheaper substitute: the widths of the base.
-- [ ] Place accents and kern the new letters, and look at them at 9 to 16 px and large. Done when: the pictures are in the review. Cheaper substitute: default spacing.
-- [ ] Say in the docs that no native reader has reviewed them. Done when: the sentence is on the specimen page too. Cheaper substitute: silence.
+- [ ] State in the docs of `platinum`, `boron` and `cerium` which scripts and code pages the original covers, from Microsoft's page of each font, apart from the letters added here. Done when: each cites its source and its donor, and the licence files carry the donor's notice. Cheaper substitute: memory.
+- [ ] Pin the 12 donors in `pack/bases.json` and add the letters in all four styles of each family. Done when: `tests/test_serif.py` finds every letter with its own donor's drawing in all 24 files, and the isolated rebuild equals the published files. Cheaper substitute: Regular only.
+- [ ] Count the letters against the originals in `tools/widths.py`. Done when: `docs/widths.md` says for each of the 12 styles that all shared letters match, and the one-unit change and the missing measurement are refused. Cheaper substitute: the widths of the base.
+- [ ] Kern the letters and check accents and the preserved glyphs with HarfBuzz, and look at every style at 9 to 16 px and large. Done when: the test fails on a swapped letter, a removed kern, a wrong OS/2 bit and a moved existing point, and the sheets and what they show are in `docs/reviews/02-fonts/serif/`. Cheaper substitute: default spacing.
+- [ ] Say in the docs and on the specimen pages that no native reader has reviewed the letters, and refresh the counts there. Done when: the test reads the sentence and the measured counts from all nine. Cheaper substitute: silence.
+- [ ] Publish with `tools/serif.py`. Done when: `tests/test_francium.py` runs its interrupted copy, full disk, failed read-back and edited file cases on this publisher too, and the reviewed inventory covers every changed release file. Cheaper substitute: copy the files by hand.
 - [ ] Commit: `fonts: Cyrillic for three serif families`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p test_serif.py` passes on the new fonts and rejects the released 1.001 fixtures, and `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0. On the committed release, `python3 tools/windows_fonts.py check` exits 0 on the licensed host with its desktop.
 
 ## 11. Greek and Cyrillic in the display families
 
