@@ -303,3 +303,58 @@ class Germanium(unittest.TestCase):
                 stream.truncate(2**21 + 1)
             with self.assertRaisesRegex(ValueError, "oversized"):
                 donor_forms(False)
+
+
+class GermaniumWrapping(unittest.TestCase):
+    def test_exact_exceptions(self):
+        import widths
+        marks = [768, 769, 770, 774, 776, 779, 780, 806]
+        face = dict(upm=1000, widths={str(cp): 0 for cp in marks + [65]})
+        other = dict(upm=2000, widths={str(cp): int(cp != 65) for cp in marks + [65]})
+        widths.check_marks(face, other)
+        for remove, add in ((768, None), (768, 65), (None, 65)):
+            changed = other["widths"].copy()
+            if remove:
+                changed[str(remove)] = 0
+            if add:
+                changed[str(add)] = 1
+            with self.assertRaises(ValueError):
+                widths.check_marks(face, dict(other, widths=changed))
+
+    def test_boundary_matrix(self):
+        import widths
+        import germanium_windows as native
+        same = (10, 25, 45)
+        wider = (10, 30, 50)
+        self.assertEqual(native.compare(same, wider), ["122", "111", "222", "122"])
+        self.assertEqual(native.compare(same, same), ["122"] * 4)
+        words = ["work"] + ["aq" + chr(cp) + "ua" for cp in (768, 769, 770, 774, 776, 779, 780, 806)]
+        rows = [["Germanium-" + style, word, native.compare(same, wider if i else same)]
+                for style in ("Bold", "BoldItalic", "Italic", "Regular") for i, word in enumerate(words)]
+        widths.verify_breaks(rows)
+        for changed in (rows[:-1], rows + rows[:1], rows[::-1], rows[:1] + rows[:1] + rows[2:]):
+            with self.assertRaises(widths.Discrepancy):
+                widths.verify_breaks(changed)
+        for row in rows:
+            original = row[2]
+            row[2] = native.compare(wider, same)
+            with self.assertRaises(widths.Discrepancy):
+                widths.verify_breaks(rows)
+            row[2] = original
+
+    def test_explicit_face(self):
+        import germanium_windows as native
+        from unittest.mock import patch
+        for result in ([1], [0, 1]):
+            with patch.object(native, "acquire"), patch.object(native, "call", side_effect=result), self.assertRaises(ValueError):
+                native.explicit_face(None, None, native.P())
+        with patch.object(native, "call"), self.assertRaisesRegex(ValueError, "missing glyphs"):
+            native.shape(None, None, "work")
+
+    def test_reference_location(self):
+        import germanium_windows as native
+        from pathlib import PureWindowsPath
+        expected = PureWindowsPath("D:/Windows/Fonts/georgia.ttf")
+        self.assertEqual(native.reference_path(str(expected), "D:/Windows"), expected)
+        with self.assertRaises(ValueError):
+            native.reference_path("D:/Other/Fonts/georgia.ttf", "D:/Windows")

@@ -837,7 +837,9 @@ def run(root, args):
         if set(selected) != reader.REFERENCE_FAMILIES.keys() | reader.EXCLUDED:
             raise ValueError("retirement requires the complete inventory")
         try:
-            retired = reader.retire_after(batch, lambda records: widths["audit"](root, records))
+            from calcium import locked
+            with locked(root):
+                retired = reader.retire_after(batch, lambda records: widths["audit"](root, records))
         except KeyboardInterrupt:
             print("retirement interrupted, retry with the same selection to confirm removal", file=sys.stderr)
             raise
@@ -876,6 +878,8 @@ if __name__ == "__main__":
                 "install uv to provide Python 3.13 and the pinned build tools"
             )
         env = {"HOME": str(home), "PATH": trusted, "LANG": "C.UTF-8"}
+        if sys.argv[1:] == ["--all", "--retire"] and (windows := shutil.which("python.exe")):
+            env["IMPOSSIBLE_WINDOWS_PYTHON"] = str(Path(windows).resolve(strict=True))
         if "IMPOSSIBLE_METRICS" in os.environ:
             env["IMPOSSIBLE_METRICS"] = os.environ["IMPOSSIBLE_METRICS"]
         os.execve(

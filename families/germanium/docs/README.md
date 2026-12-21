@@ -65,8 +65,7 @@ The private comparison checks shared advances and vertical spacing. The referenc
 
 - **Advances.** Each of the four directly compared styles has eight differences among 601 shared characters.
 - **Intermediate weights.** Medium and SemiBold interpolate between the endpoints. Georgia has no direct counterpart for these styles.
-- **Combining accents** (U+0300 and similar) stay zero-width. Georgia gives them a width, but every modern
-  text engine zeroes the width of a mark, and a wide mark would break accent placement.
+- **Combining accents.** Germanium gives these marks no advance so the next letter can follow the base without an extra gap. Georgia assigns them space. Whether that space affects a line depends on shaping.
 - **Line spacing.** The upright and italic variable fonts use their respective default measurements. Derived weights share the same line grid.
 - **How.** Only the space around each glyph changed. Each outline moved sideways, the width change shared
   between its side bearings in proportion to them, in both the Regular and Bold masters, with the
@@ -78,6 +77,22 @@ The private comparison checks shared advances and vertical spacing. The referenc
   was copied, and no Microsoft file is part of Germanium or its source.
 - The original checks covered outlines, mark placement and kerning. The current width comparison includes combining accents.
 - The original checks against Gelasio describe version 1.000. Later versions changed spacing and expanded coverage.
+
+### Where do the line breaks change?
+
+The eight marks are grave (U+0300), acute (U+0301), circumflex (U+0302), breve (U+0306), diaeresis (U+0308), double acute (U+030B), caron (U+030C) and comma below (U+0326). Each has the same spacing rationale above. Regular, Italic, Bold and Bold Italic gave the same result for every mark.
+
+We tested `We work today` and `We aqua today` with one mark immediately after the q in aqua. The unusual pairing keeps the mark separate from its base. The test shapes each candidate prefix with Windows DirectWrite GetGlyphs and GetGlyphPlacements, left to right, en-US, default script zero, default features and an em size of 2048. It uses the actual files without fallback. We fit whole words greedily at spaces, excluding trailing spaces.
+
+The table shows how many words fit on the first line just below, at and just above the point where the first two words fit in the named font. Each step is one unit at the test size.
+
+| Text | Boundary | Germanium | Georgia |
+| --- | --- | --- | --- |
+| Ordinary control | Either font | 1, 2, 2 | 1, 2, 2 |
+| Each marked sample | Germanium | 1, 2, 2 | 1, 1, 1 |
+| Each marked sample | Georgia | 2, 2, 2 | 1, 2, 2 |
+
+The control agreed at all six measures in all four styles. Each of the 32 marked comparisons agreed at three of six measures. At Germanium's boundary the marked word fits in Germanium while Georgia moves it to the next line. This test does not predict wrapping in Word, with precomposed accents, or with another shaping engine.
 
 ## Coverage
 

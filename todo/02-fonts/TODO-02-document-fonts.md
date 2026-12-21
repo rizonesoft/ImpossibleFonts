@@ -489,9 +489,9 @@ Keep the private snapshot as the durable retry record. Use the existing `tools/r
 1. Identify the exceptions and design comparisons. Done when: every measured discrepancy has a public test case.
 2. Check wrapping and publish evidence. Done when: all four styles have reproducible results and documented limits.
 
-- [ ] Verify the eight differences per paired face through `tools/widths.py` using the licensed selection. Done when: missing inputs and a changed difference count fail and preserve the selection for retry. Cheaper substitute: read the previous report.
-- [ ] Exercise representative lines at narrow, boundary and wide measures in `tests/test_germanium.py`. Done when: every exception has a shaped example in each paired style and an ordinary-text control, and a planted break change fails. Cheaper substitute: compare isolated advances.
-- [ ] Record the individual exceptions, rationale and measured line-break outcomes in `families/germanium/docs/README.md`. Done when: readers can distinguish exact matches from shaping-dependent limits and the published report agrees with the licensed comparison. Cheaper substitute: repeat the total.
+- [x] Verify the eight differences per paired face through `tools/widths.py` using the licensed selection. Done when: missing inputs and a changed difference count fail and preserve the selection for retry. Cheaper substitute: read the previous report.
+- [x] Exercise representative lines at narrow, boundary and wide measures in `tests/test_germanium.py`. Done when: every exception has a shaped example in each paired style and an ordinary-text control, and a planted break change fails. Cheaper substitute: compare isolated advances.
+- [x] Record the individual exceptions, rationale and measured line-break outcomes in `families/germanium/docs/README.md`. Done when: readers can distinguish exact matches from shaping-dependent limits and the published report agrees with the licensed comparison. Cheaper substitute: repeat the total.
 - [ ] Verify the published claims and retire the selection using `tools/rebuild.py --all --retire`. Done when: the release inventory reads back, a failed verification leaves inputs intact and a successful run confirms retirement. Cheaper substitute: delete the snapshot manually.
 - [ ] Commit: `germanium: document layout at the eight width exceptions`
 

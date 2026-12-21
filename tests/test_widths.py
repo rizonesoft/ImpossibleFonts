@@ -202,6 +202,31 @@ class Retirement(unittest.TestCase):
         self.assertTrue(self.snapshot.exists())
         self.assertTrue(self.retire())
 
+    def test_stale_break_report_preserves_selection(self):
+        import calcium
+        import windows_fonts
+        original = calcium.read
+        stale = True
+
+        def read(root, name):
+            data = original(root, name)
+            if stale and name == "families/germanium/docs/README.md":
+                return data.replace(b"1, 1, 1", b"1, 2, 2")
+            return data
+
+        def audit(records):
+            w.audit_breaks(ROOT)
+
+        rows = [[style, word, ["122"] * 4 if word == "work" else ["122", "111", "222", "122"]]
+                for style in w.GERMANIUM_STYLES for word in w.GERMANIUM_WORDS]
+        with patch.object(calcium, "read", side_effect=read), patch.object(windows_fonts, "support", return_value="helper"), \
+                patch.object(windows_fonts, "invoke", return_value=rows), patch.dict(w.os.environ, IMPOSSIBLE_WINDOWS_PYTHON="fixture"):
+            with self.assertRaisesRegex(w.Discrepancy, "publication changed"):
+                self.retire(audit=audit)
+            self.assertTrue(self.snapshot.exists())
+            stale = False
+            self.assertTrue(self.retire(audit=audit))
+
     def test_uncertain_sync(self):
         with patch.object(w.measure.os, "fsync", side_effect=OSError(5, "storage")), self.assertRaisesRegex(ValueError, "sync"):
             self.retire()
