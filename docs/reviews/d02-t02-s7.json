@@ -1,0 +1,113 @@
+{
+  "ref": "D02 T02 \u00a77",
+  "title": "The whole pack in real Windows programs",
+  "implementation_sha": "08e1c0d75a6025f46b30575dce15ceda7290e311",
+  "date": "2026-12-21",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/02-fonts/D02-T02-s7.md",
+      "verdict": "fixed",
+      "writer_model": "gpt-6"
+    }
+  ],
+  "checks": [
+    "Windows -> 431 tests, 300 outline faces, 10 strikes, 80 targets, 12 clean retries, 24 restored inventories, 35 equal builds, 144 browser combinations and 445 references passed.",
+    "pack.yml -> green check, archives, measured (11), measured (42), remaining, fontforge, site-label, quality (0 through 5) and registry https://github.com/rizonesoft/ImpossibleFonts/actions/runs/50798595071"
+  ],
+  "completion": {
+    "report": "docs/reviews/02-fonts/D02-T02-s7.md",
+    "verdict": "completed",
+    "candidate": "d4444324e8422836d527d51301af80bc87ce86ee",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "filed": [],
+    "writer_model": "gpt-6"
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/02-fonts/D02-T02-s7.md",
+    "candidate": "4cbb5d3749aa8497fe837fffc13e7c56e6410ab1",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ],
+    "writer_model": "gpt-6"
+  },
+  "schedule_sha": "4cbb5d3749aa8497fe837fffc13e7c56e6410ab1",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "finding_classes": true,
+    "recurrence_cap": 3,
+    "replan_cap": 2,
+    "threat_model": true,
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 6,
+  "pass_cap": 33,
+  "writer_model": "gpt-6",
+  "reconciliations": [
+    {
+      "run": "2026-12-21T09:18:30Z",
+      "candidate": "275f8646826cc9a3a961f3763d89fa7e49f7a3db",
+      "writer_model": "gpt-6"
+    },
+    {
+      "run": "2026-12-21T09:56:16Z",
+      "candidate": "223ba3aeebe7f74bc4f58a36b381c676404facc7",
+      "writer_model": "gpt-6"
+    },
+    {
+      "run": "2026-12-21T12:03:10Z",
+      "candidate": "d4444324e8422836d527d51301af80bc87ce86ee",
+      "writer_model": "gpt-6"
+    }
+  ]
+}

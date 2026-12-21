@@ -37,7 +37,7 @@ title: "TODO-02 -- Document Fonts"
 | 4 | §4 | Names checked before the first stable release | -- | [-] |
 | 5 | §5 | Variable fonts with names of their own | D01 T02 §3, D01 T02 §4 | [x] |
 | 6 | §6 | Francium Book | §1, D01 T02 §3 | [x] |
-| 7 | §7 | The whole pack in real Windows programs | §6, D01 T01 §3 | [ ] |
+| 7 | §7 | The whole pack in real Windows programs | §6, D01 T01 §3 | [x] |
 | 8 | §8 | Greek and Cyrillic in Germanium | §1, D01 T02 §4 | [ ] |
 | 9 | §9 | Cyrillic in Nickel Mono | §1, D01 T02 §1 | [ ] |
 | 10 | §10 | Cyrillic in the serif families | §1, D01 T02 §4 | [ ] |
@@ -315,9 +315,12 @@ Test ordinary name selection in real desktop programs on the Windows host with t
 - [x] Select each four-style group by family through `tools/windows_fonts.py`. Done when: every regular, italic, bold and bold italic selection uses the expected real face without simulation. Cheaper substitute: opening files directly. Source: §7.
 - [x] Draw lines in GDI and DirectWrite windows through `tools/windows_fonts.py` for each supported family. Done when: review covers every family and overhanging mapped characters per face, GDI clipping equals the reviewed character list and DirectWrite shows no clipping. Cheaper substitute: a browser. Source: §7.
 - [x] Resolve each target in `substitution/impossible-os-font-substitutes.reg` by name. Done when: Windows selects the expected pack bytes for every row without importing the file. Cheaper substitute: comparing strings. Source: §6 and §7.
-- [ ] Commit: `fonts: the pack proved in Windows programs`
+- [x] Commit: `fonts: the pack proved in Windows programs`
 
 **Test checkpoint:** `python3 tools/windows_fonts.py check` exits 0 on this PC, and exits 1 when one family is missing.
+
+> **Verified:** 2026-12-21 | §7 | 08e1c0d75a6025f46b30575dce15ceda7290e311
+> **Review:** `docs/reviews/d02-t02-s7.json`
 
 ## 8. Greek and Cyrillic in Germanium
 
