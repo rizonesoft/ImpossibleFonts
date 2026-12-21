@@ -37,7 +37,7 @@ title: "TODO-02 -- Document Fonts"
 | 4 | §4 | Names checked before the first stable release | -- | [-] |
 | 5 | §5 | Variable fonts with names of their own | D01 T02 §3, D01 T02 §4 | [x] |
 | 6 | §6 | Francium Book | §1, D01 T02 §3 | [x] |
-| 7 | §7 | The whole pack in real Windows programs | D01 T01 §3 | [ ] |
+| 7 | §7 | The whole pack in real Windows programs | §6, D01 T01 §3 | [ ] |
 | 8 | §8 | Greek and Cyrillic in Germanium | §1, D01 T02 §4 | [ ] |
 | 9 | §9 | Cyrillic in Nickel Mono | §1, D01 T02 §1 | [ ] |
 | 10 | §10 | Cyrillic in the serif families | §1, D01 T02 §4 | [ ] |
@@ -285,22 +285,26 @@ Franklin Gothic Book is a common Office font and nothing replaces it. The collec
 
 ## 7. The whole pack in real Windows programs
 
-Every promise of the pack is about programs that ask for a Windows font. None has been seen to get ours. This runs on a PC that has the originals, so each is asked for by our own name and the substitution list is tested apart.
+Test ordinary name selection in real desktop programs on the Windows host with the original families present. Verify the substitute targets separately.
 
 **Phase:** 2
 **Needs:** windows-host, display-session
 **Surface:** no
 
+**Threat model:** Run Python on WSL and Windows in a signed-in desktop session. Trust the reviewed code and Git pack tree only. Reject missing, changed, duplicate, linked, junction, special or escaping inputs. Verify the bytes used, bound process lifetimes, isolate concurrent runs and test interruption and retry. Refuse collisions with existing installations and never remove another registration. No persistent writes to host fonts or registry, no imports, no capture of proprietary files or publication of host details. Keep temporary data private, compare before and after inventories, fail closed on drift and preserve unrelated changes.
+
+**Corrected 2026-12-21:** Include §6 and use manifest counts. A single check owns temporary installation and removal even after failure. Use private GDI registration and a private DirectWrite collection with verified inputs, including full collections larger than the bitmap helper allows. Bismuth is a bitmap FON supported by GDI only. Compare actual clipping with reviewed exceptions.
+
 **Build order:**
 
-1. Write `tools/windows_fonts.py install`, `check` and `remove`. Done when: the PC is as it was afterwards.
-2. Look. Done when: each family is in the review.
+1. Implement the full lifecycle inside `tools/windows_fonts.py check`. Done when: test missing family, collisions, substitution, changed bytes, failures, cleanup, concurrency and retry. Preserve the existing Bismuth and Molybdenum checks.
+2. Verify both renderers on Windows. Done when: inspect samples and record results by family with the system tree identity and reproducible commands.
 
-- [ ] Install all font files listed in `system/manifest.json` for this user only, and remove them again also after a failure. Done when: the list of installed fonts and the registry values equal the ones from before. Cheaper substitute: installing for all users.
-- [ ] Read every face back through GDI and DirectWrite. Done when: each has the family, style and weight of `system/manifest.json`. Cheaper substitute: counting files.
-- [ ] Link the styles: bold and italic of each four-style family come from its own files. Done when: no program draws a false bold or slant. Cheaper substitute: the Regular only.
-- [ ] Draw one line per family in a GDI and a DirectWrite window. Done when: none is clipped, and the known GDI clipping is listed with its characters. Cheaper substitute: a browser.
-- [ ] Check each row of `substitution/impossible-os-font-substitutes.reg` for a target Windows finds by that name. Done when: all rows resolve, without importing the file on this PC. Cheaper substitute: importing it.
+- [ ] Temporarily install every file in `system/manifest.json` for this user's verifier and remove it even after failure. Done when: registry values, installed files and font inventory match before and after. Cheaper substitute: permanent registration. Source: §7.
+- [ ] Verify every face against `system/manifest.json`. Done when: GDI matches gdi_family, weight, italic and file identity including TTC index, DirectWrite matches typographic family, style, weight, width and file identity for outlines, and GDI matches every Bismuth cell. Cheaper substitute: counting files. Source: §7.
+- [ ] Select each four-style group by family through `tools/windows_fonts.py`. Done when: every regular, italic, bold and bold italic selection uses the expected real face without simulation. Cheaper substitute: opening files directly. Source: §7.
+- [ ] Draw lines in GDI and DirectWrite windows through `tools/windows_fonts.py` for each supported family. Done when: review covers every family and overhanging mapped characters per face, GDI clipping equals the reviewed character list and DirectWrite shows no clipping. Cheaper substitute: a browser. Source: §7.
+- [ ] Resolve each target in `substitution/impossible-os-font-substitutes.reg` by name. Done when: Windows selects the expected pack bytes for every row without importing the file. Cheaper substitute: comparing strings. Source: §6 and §7.
 - [ ] Commit: `fonts: the pack proved in Windows programs`
 
 **Test checkpoint:** `python3 tools/windows_fonts.py check` exits 0 on this PC, and exits 1 when one family is missing.
