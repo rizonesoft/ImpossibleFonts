@@ -752,6 +752,15 @@ class RetirementCommand(unittest.TestCase):
             def retire_after(build, audit):
                 with (root / "build/rebuild.lock").open("a") as lock, self.assertRaises(BlockingIOError):
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                # Readers may verify the pack throughout retirement. Publishers may not replace it.
+                with contextlib.ExitStack() as cleanup:
+                    import os
+                    fd = os.open(root, os.O_DIRECTORY)
+                    cleanup.callback(os.close, fd)
+                    fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                    fcntl.flock(fd, fcntl.LOCK_UN)
+                    with self.assertRaises(BlockingIOError):
+                        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 build()
                 audit({})
                 events.append("retired")
