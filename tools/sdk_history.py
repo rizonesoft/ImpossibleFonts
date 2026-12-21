@@ -27,6 +27,10 @@ def git(folder, *args, data=b"", seconds=120):
                GIT_ALLOW_PROTOCOL="https" if REMOTE.startswith("https://") else "file")
     command = ["git", "-c", "core.hooksPath=/dev/null", "-c", "credential.helper=",
                "-c", "gc.auto=0", "-c", "maintenance.auto=false", *args]
+    if args[0] == "fetch":
+        # The bare clone has commits and trees only. Advertising them as
+        # common history can suppress objects in the explicit blob request.
+        command[1:1] = ["-c", "fetch.negotiationAlgorithm=noop"]
     with tempfile.TemporaryFile(dir=folder) as output, tempfile.TemporaryFile(dir=folder) as request:
         request.write(data)
         request.seek(0)

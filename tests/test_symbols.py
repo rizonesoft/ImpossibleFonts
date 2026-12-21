@@ -508,6 +508,8 @@ class Sync(unittest.TestCase):
                                                 *args], cwd=root).decode().strip()
 
             git("init", "-q", "-b", "main")
+            git("config", "uploadpack.allowFilter", "true")
+            git("config", "uploadpack.allowAnySHA1InWant", "true")
             for path in s.METADATA | {"icons/regular/Add.svg", "icons/regular/Add.20.svg"}:
                 target = root / path
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -517,7 +519,21 @@ class Sync(unittest.TestCase):
             pin = git("rev-parse", "HEAD")
             git("commit", "--allow-empty", "-qm", "same")
             with patch.object(sdk, "REMOTE", root.as_uri()):
-                old, main, tip = sdk.compare(pin)
+                # A commit advertised as held during a filtered fetch can
+                # cause the server to omit the very blobs requested.
+                command = sdk.rebuild.command
+                trace = root / "negotiation.log"
+
+                def observe(argv, *args, **kwargs):
+                    if "fetch" in argv:
+                        kwargs["env"]["GIT_TRACE_PACKET"] = str(trace)
+                    return command(argv, *args, **kwargs)
+
+                with patch.object(sdk.rebuild, "command", observe):
+                    old, main, tip = sdk.compare(pin)
+                packets = trace.read_text()
+                self.assertIn("want ", packets)
+                self.assertNotIn("have ", packets)
                 self.assertEqual(old, main)
                 self.assertNotEqual(tip, pin)
                 for bad in ("main", "a"*40):

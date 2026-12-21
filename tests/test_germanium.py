@@ -1,10 +1,12 @@
 """Coverage, layout and preservation checks against Germanium 1.102."""
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
 import unicodedata
 import unittest
 
+from fontTools.misc.roundTools import otRound
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from test_calcium import CHARS, CYRILLIC, GREEK, shape, shaper
@@ -14,7 +16,47 @@ HOME = ROOT / "families/germanium/fonts"
 OLD = ROOT / "tests/fixtures/germanium"
 
 
+@lru_cache(maxsize=2)
+def donor_forms(italic):
+    import uharfbuzz as hb
+    suffix = "-Italic" if italic else ""
+    name = f"SourceSerif4{suffix}[opsz,wght].ttf"
+    inputs = json.loads((ROOT / "pack/bases.json").read_text())["germanium"]
+    item, = [entry for entry in inputs if entry["name"] == name]
+    data = (ROOT / item["address"]).read_bytes()
+    if hashlib.sha256(data).hexdigest() != item["sha256"]:
+        raise ValueError("changed Source Serif donor")
+    font = hb.Font(hb.Face(data))
+    forms = {}
+    for weight in (400, 500, 600, 700):
+        font.set_variations({"opsz": 12, "wght": weight})
+        for c in CYRILLIC:
+            plain = shape(font, c, "ru", locl=False)[0][0]
+            for lang in ("bg", "mk", "sr"):
+                gid = shape(font, c, lang)[0][0]
+                if gid == plain:
+                    continue
+                if lang == "sr" and gid != shape(font, c, "mk")[0][0]:
+                    raise ValueError("Serbian and Macedonian need distinct forms")
+                forms[weight, lang, c] = gid
+    return forms
+
+
 class Germanium(unittest.TestCase):
+    def localized(self, tt, font, lang, c, italic):
+        # Germanium uses dedicated Unicode names and shares MKD with
+        # Serbian only where both languages select the same donor glyph.
+        weight = tt["OS/2"].usWeightClass
+        donor = donor_forms(italic)[weight, lang, c]
+        expected = f"uni{ord(c):04X}.locl" + ("BGR" if lang == "bg" else "MKD")
+        gid = shape(font, c, lang)[0][0]
+        self.assertEqual(tt.getGlyphName(gid), expected, "localized identity")
+        glyph = tt["glyf"][expected]
+        self.assertGreater(glyph.numberOfContours, 0)
+        points = [(otRound(x), otRound(y)) for x, y in glyph.coordinates]
+        return [donor, gid, points, list(glyph.endPtsOfContours),
+                [flag & 1 for flag in glyph.flags]]
+
     def coverage(self, font):
         cmap = font.getBestCmap()
         self.assertFalse(set(map(ord, CHARS)) - cmap.keys(), "missing script characters")
@@ -41,7 +83,6 @@ class Germanium(unittest.TestCase):
     def layout(self, tt, prior, italic):
         self.coverage(tt)
         from fontTools.misc.fixedTools import floatToFixedToFloat
-        from fontTools.misc.roundTools import otRound
         suffix = "Italic" if italic else ""
         with (TTFont(OLD / f"Germanium{('-' + suffix) if italic else ''}[wght].ttf") as released,
               TTFont(HOME / "ttf" / f"Germanium-{suffix or 'Regular'}.ttf") as light,
@@ -67,6 +108,7 @@ class Germanium(unittest.TestCase):
         font, original = shaper(tt), shaper(prior)
         for text, tag in (("AV office 0123456789", "kern"), ("alphabet", "smcp"), ("ALPHABET", "c2sc")):
             self.assertEqual(shape(font, text, "en", **{tag: True}), shape(original, text, "en", **{tag: True}))
+        localized = {}
         for lang, chars, local in (("el", GREEK, ""), ("ru", CYRILLIC, ""),
                                    ("bg", CYRILLIC, "ИЙЛФЍвджзклфю" if italic else "ИЙЛФЍвгджзийклнптфцчшщъьюѝ"),
                                    ("sr", CYRILLIC, "бгдпт" if italic else "б"),
@@ -79,8 +121,15 @@ class Germanium(unittest.TestCase):
                 self.assertEqual(active, shape(font, unicodedata.normalize("NFD", c), lang), (lang, c))
                 self.assertEqual(active[0][1:], normal[0][1:])
                 self.assertEqual(normal != active, c in local, (lang, c))
+                if c in local:
+                    localized[lang + c] = self.localized(tt, font, lang, c, italic)
             pairs = ("ΑΤ", "ΤΑ", "ΑΥ") if lang == "el" else ("АТ", "ТА", "ГА")
             self.assertTrue(any(shape(font, s, lang) != shape(font, s, lang, kern=False) for s in pairs), lang)
+
+        key = str(tt["OS/2"].usWeightClass) + ("Italic" if italic else "")
+        expected = json.loads((OLD / "localized.json").read_text())
+        signature = hashlib.sha256(json.dumps(localized, sort_keys=True).encode()).hexdigest()
+        self.assertEqual(signature, expected[key], "localized drawing or donor identity")
 
     def check_advances(self, font, advances):
         for c, expected in advances.items():
@@ -199,3 +248,14 @@ class Germanium(unittest.TestCase):
             germanium.run(live, prior, ROOT)
             for key in proof:
                 self.assertEqual((live / key).read_bytes(), (ROOT / key).read_bytes(), key)
+
+    def test_wrong_localized_target(self):
+        with TTFont(HOME / "ttf/Germanium-Regular.ttf") as face:
+            swaps = {"uni0418.loclBGR", "uni0419.loclBGR"}
+            for lookup in face["GSUB"].table.LookupList.Lookup:
+                for table in lookup.SubTable:
+                    mapping = getattr(table, "mapping", {})
+                    if mapping.get("uni0418") in swaps:
+                        mapping["uni0418"] = "uni0419.loclBGR"
+            with self.assertRaisesRegex(AssertionError, "localized identity"):
+                self.localized(face, shaper(face), "bg", "И", False)
