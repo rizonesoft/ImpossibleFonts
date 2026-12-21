@@ -38,7 +38,7 @@ title: "TODO-02 -- Document Fonts"
 | 5 | §5 | Variable fonts with names of their own | D01 T02 §3, D01 T02 §4 | [x] |
 | 6 | §6 | Francium Book | §1, D01 T02 §3 | [x] |
 | 7 | §7 | The whole pack in real Windows programs | §6, D01 T01 §3 | [x] |
-| 8 | §8 | Greek and Cyrillic in Germanium | §1, D01 T02 §4 | [ ] |
+| 8 | §8 | Greek and Cyrillic in Germanium | §1, D01 T02 §4 | [x] |
 | 9 | §9 | Cyrillic in Nickel Mono | §1, D01 T02 §1 | [ ] |
 | 10 | §10 | Cyrillic in the serif families | §1, D01 T02 §4 | [ ] |
 | 11 | §11 | Greek and Cyrillic in the display families | §1, §6, D01 T02 §3, D01 T02 §4 | [ ] |
@@ -362,9 +362,12 @@ The font it replaces has these letters, so a document that uses them mixes two d
 - [x] Match the new letter advances in Regular, Italic, Bold and Bold Italic to private measurements and verify interpolation separately. Done when: tools/widths.py rejects a missing or unequal new letter in each paired face, including when the overall verdict stays partial, and existing widths and line metrics are preserved. Cheaper substitute: the widths of the base.
 - [x] Place accents, kern the scripts and include Bulgarian, Serbian and Macedonian localized forms. Done when: HarfBuzz verifies the actual substitutions, advances and pair adjustments on desktop and web, pictures at 9 to 16 px and large are reviewed for all eight styles and Windows clipping changes are individually checked. Cheaper substitute: default spacing.
 - [x] Update specimens, family docs, catalogue, substitution files, Titanium comparisons, measured counts, quality and publication records. Done when: the family docs and specimen disclose the absence of native reader review and distinguish script coverage from small caps, proof tests still reject false counts and the generated pack and site agree. Cheaper substitute: silence.
-- [ ] Commit: `germanium: Greek and Cyrillic`
+- [x] Commit: `germanium: Greek and Cyrillic`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p test_germanium.py` rejects the prior release and passes on the new fonts. `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0.
+
+> **Verified:** 2026-12-21 | §8 | dbf252355303ba942ac305c5d92b6b85e195fec1
+> **Review:** `docs/reviews/d02-t02-s8.json`
 
 ## 9. Cyrillic in Nickel Mono
 
