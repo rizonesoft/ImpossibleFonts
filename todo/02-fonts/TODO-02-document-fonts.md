@@ -285,6 +285,8 @@ Franklin Gothic Book is a common Office font and nothing replaces it. The collec
 
 ## 7. The whole pack in real Windows programs
 
+> **Started:** 2026-12-21T07:16Z
+
 Test ordinary name selection in real desktop programs on the Windows host with the original families present. Verify the substitute targets separately.
 
 **Phase:** 2
@@ -294,6 +296,14 @@ Test ordinary name selection in real desktop programs on the Windows host with t
 **Threat model:** Run Python on WSL and Windows in a signed-in desktop session. Trust the reviewed code and Git pack tree only. Reject missing, changed, duplicate, linked, junction, special or escaping inputs. Verify the bytes used, bound process lifetimes, isolate concurrent runs and test interruption and retry. Refuse collisions with existing installations and never remove another registration. No persistent writes to host fonts or registry, no imports, no capture of proprietary files or publication of host details. Keep temporary data private, compare before and after inventories, fail closed on drift and preserve unrelated changes.
 
 **Corrected 2026-12-21:** Include §6 and use manifest counts. A single check owns temporary installation and removal even after failure. Use private GDI registration and a private DirectWrite collection with verified inputs, including full collections larger than the bitmap helper allows. Bismuth is a bitmap FON supported by GDI only. Compare actual clipping with reviewed exceptions.
+
+**Corrected 2026-12-21 after review:** Cover all five findings in the Windows checkpoint.
+
+1. Exercise an actual desktop text application using a native Windows edit control in its own process with private installation. Compare its rendered text with the selected face. Report this separately from renderer probes and from the prior Word proof. Make no claim about global discovery or other applications.
+2. Establish the reviewed GDI exceptions independently from the face outlines and unclipped rendering, keyed by file, index, code point and fixed pixel size with explicit rendering conditions. Compare against line bounds and DirectWrite output. Inject unexpected cropping and missing ink.
+3. Require the active registry file rows to equal the manifest mapping exactly and verify every selected file and collection index. Reject a lost mapping and swapped regional faces sharing bytes.
+4. Confirm live registrations. Interrupt partial installation, rendering and cleanup, including crash, timeout and sharing failure. For each case verify bounded teardown, independent final inventory, owned temporary data removal, competing registration preservation and successful retry.
+5. Check original names by enumeration only. Require Arial, Segoe UI, Courier New and Times New Roman for the coexistence test and fail on absence. Report aggregate coverage for all mapping sources and mark other unavailable originals as untested for coexistence. Test all targets regardless.
 
 **Build order:**
 
