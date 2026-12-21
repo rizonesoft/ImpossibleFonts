@@ -1,6 +1,8 @@
 """Coverage, layout and preservation checks against Germanium 1.102."""
 from functools import lru_cache
 import hashlib
+import io
+import sys
 import json
 from pathlib import Path
 import unicodedata
@@ -16,14 +18,27 @@ HOME = ROOT / "families/germanium/fonts"
 OLD = ROOT / "tests/fixtures/germanium"
 
 
+sys.path.insert(0, str(ROOT / "tools"))
+from molybdenum import read
+from rebuild import unique
+
+
+def checked(path):
+    return read(ROOT, path.relative_to(ROOT).as_posix(), limit=8 * 1024**2)
+
+
+def font_at(path):
+    return TTFont(io.BytesIO(checked(path)))
+
+
 @lru_cache(maxsize=2)
 def donor_forms(italic):
     import uharfbuzz as hb
     suffix = "-Italic" if italic else ""
     name = f"SourceSerif4{suffix}[opsz,wght].ttf"
-    inputs = json.loads((ROOT / "pack/bases.json").read_text())["germanium"]
+    inputs = json.loads(checked(ROOT / "pack/bases.json"), object_pairs_hook=unique)["germanium"]
     item, = [entry for entry in inputs if entry["name"] == name]
-    data = (ROOT / item["address"]).read_bytes()
+    data = read(ROOT, item["address"], limit=2**21)
     if hashlib.sha256(data).hexdigest() != item["sha256"]:
         raise ValueError("changed Source Serif donor")
     font = hb.Font(hb.Face(data))
@@ -69,14 +84,14 @@ class Germanium(unittest.TestCase):
             self.assertGreaterEqual(glyph.yMin, -font["OS/2"].usWinDescent, c)
 
     def test_previous_release(self):
-        pins = json.loads((OLD / "v2.020.json").read_text())
+        pins = json.loads(checked(OLD / "v2.020.json"))
         self.assertEqual(set(pins), {"OFL.txt", *(p.name for p in HOME.glob("*/*"))})
         self.assertEqual(len(pins), 21)
         for name, digest in pins.items():
             path = OLD / name
-            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
+            self.assertEqual(hashlib.sha256(checked(path)).hexdigest(), digest)
             if name != "OFL.txt":
-                with TTFont(path) as font, self.assertRaisesRegex(AssertionError, "missing script characters"):
+                with font_at(path) as font, self.assertRaisesRegex(AssertionError, "missing script characters"):
                     self.assertEqual(font["name"].getDebugName(5), "Version 1.102")
                     self.coverage(font)
 
@@ -84,9 +99,9 @@ class Germanium(unittest.TestCase):
         self.coverage(tt)
         from fontTools.misc.fixedTools import floatToFixedToFloat
         suffix = "Italic" if italic else ""
-        with (TTFont(OLD / f"Germanium{('-' + suffix) if italic else ''}[wght].ttf") as released,
-              TTFont(HOME / "ttf" / f"Germanium-{suffix or 'Regular'}.ttf") as light,
-              TTFont(HOME / "ttf" / f"Germanium-Bold{suffix}.ttf") as heavy):
+        with (font_at(OLD / f"Germanium{('-' + suffix) if italic else ''}[wght].ttf") as released,
+              font_at(HOME / "ttf" / f"Germanium-{suffix or 'Regular'}.ttf") as light,
+              font_at(HOME / "ttf" / f"Germanium-Bold{suffix}.ttf") as heavy):
             axis = released.normalizeLocation({"wght": tt["OS/2"].usWeightClass})
             fraction = floatToFixedToFloat(axis["wght"], 14)
             advances = {}
@@ -127,7 +142,7 @@ class Germanium(unittest.TestCase):
             self.assertTrue(any(shape(font, s, lang) != shape(font, s, lang, kern=False) for s in pairs), lang)
 
         key = str(tt["OS/2"].usWeightClass) + ("Italic" if italic else "")
-        expected = json.loads((OLD / "localized.json").read_text())
+        expected = json.loads(checked(OLD / "localized.json"))
         signature = hashlib.sha256(json.dumps(localized, sort_keys=True).encode()).hexdigest()
         self.assertEqual(signature, expected[key], "localized drawing or donor identity")
 
@@ -140,7 +155,7 @@ class Germanium(unittest.TestCase):
         paths = sorted(HOME.glob("*/*"))
         self.assertEqual(len(paths), 20)
         for path in paths:
-            with self.subTest(path=path.name), TTFont(path) as tt, TTFont(OLD / path.name) as prior:
+            with self.subTest(path=path.name), font_at(path) as tt, font_at(OLD / path.name) as prior:
                 self.coverage(tt)
                 italic = "Italic" in path.name
                 if "[" in path.name:
@@ -150,11 +165,9 @@ class Germanium(unittest.TestCase):
                     self.layout(tt, prior, italic)
 
     def test_script_width_controls(self):
-        import sys
-        sys.path.insert(0, str(ROOT / "tools"))
         import widths
         for style in ("Regular", "Italic", "Bold", "BoldItalic"):
-            with TTFont(HOME / "ttf" / f"Germanium-{style}.ttf") as face:
+            with font_at(HOME / "ttf" / f"Germanium-{style}.ttf") as face:
                 layout = widths.layout(face)
                 expected = layout["widths"].copy()
                 for c in "Ѝѝʼ":
@@ -181,13 +194,13 @@ class Germanium(unittest.TestCase):
 
     def test_specimen_tabs(self):
         import re
-        with TTFont(HOME / "ttf/Germanium-Regular.ttf") as face:
+        with font_at(HOME / "ttf/Germanium-Regular.ttf") as face:
             points = sorted(face.getBestCmap())
             font = shaper(face)
             lower = [cp for cp in points if unicodedata.category(chr(cp)) == "Ll"
                      and shape(font, chr(cp), "und", smcp=True) != shape(font, chr(cp), "und", smcp=False)]
         for path in (HOME.parent / "specimen/index.html", ROOT / "site/germanium/index.html"):
-            text = path.read_text()
+            text = checked(path).decode()
             self.assertIn(f"All {len(points)} characters", text)
             self.assertIn(f"{len(lower)} small caps", text)
             self.assertIn("No native reader has reviewed", text)
@@ -195,9 +208,9 @@ class Germanium(unittest.TestCase):
                 self.assertEqual(json.loads(re.search(label + r"=(\[[^\]]+\])", text).group(1)), expected)
 
     def test_preserved_drawings_and_windows_marks(self):
-        clipped = json.loads((ROOT / "docs/reviews/02-fonts/windows/clipped.json").read_text())
+        clipped = json.loads(checked(ROOT / "docs/reviews/02-fonts/windows/clipped.json"))
         for path in sorted((HOME / "ttf").glob("*.ttf")):
-            with TTFont(path) as current, TTFont(OLD / path.name) as old:
+            with font_at(path) as current, font_at(OLD / path.name) as old:
                 self.assertGreaterEqual(current.getBestCmap().items(), old.getBestCmap().items())
                 for name in set(old.getBestCmap().values()):
                     self.assertEqual(current["hmtx"][name], old["hmtx"][name])
@@ -212,7 +225,7 @@ class Germanium(unittest.TestCase):
     def test_pair_clearance(self):
         from itertools import product
         for path in sorted((HOME / "ttf").glob("*.ttf")):
-            with self.subTest(path=path.name), TTFont(path) as tt:
+            with self.subTest(path=path.name), font_at(path) as tt:
                 font = shaper(tt)
                 glyphs = tt["glyf"]
                 bounds = {i: (glyphs[n].xMin, glyphs[n].xMax) for i, n in enumerate(tt.getGlyphOrder())
@@ -226,11 +239,9 @@ class Germanium(unittest.TestCase):
 
     def test_publication_from_release(self):
         import subprocess
-        import sys
         import tempfile
-        sys.path.insert(0, str(ROOT / "tools"))
         import germanium
-        proof = json.loads((ROOT / germanium.PROOF).read_text())
+        proof = json.loads(checked(ROOT / germanium.PROOF))
         self.assertEqual(proof.keys(), germanium.OUTPUTS)
         self.assertTrue({"pack/bases.json", "families/germanium/OFL.txt",
                          "docs/reviews/02-fonts/windows/README.md",
@@ -244,13 +255,13 @@ class Germanium(unittest.TestCase):
                     (root / key).parent.mkdir(parents=True, exist_ok=True)
                     (root / key).write_bytes(raw)
             (live / germanium.PROOF).parent.mkdir(parents=True)
-            (live / germanium.PROOF).write_bytes((ROOT / germanium.PROOF).read_bytes())
+            (live / germanium.PROOF).write_bytes(checked(ROOT / germanium.PROOF))
             germanium.run(live, prior, ROOT)
             for key in proof:
-                self.assertEqual((live / key).read_bytes(), (ROOT / key).read_bytes(), key)
+                self.assertEqual((live / key).read_bytes(), checked(ROOT / key), key)
 
     def test_wrong_localized_target(self):
-        with TTFont(HOME / "ttf/Germanium-Regular.ttf") as face:
+        with font_at(HOME / "ttf/Germanium-Regular.ttf") as face:
             swaps = {"uni0418.loclBGR", "uni0419.loclBGR"}
             for lookup in face["GSUB"].table.LookupList.Lookup:
                 for table in lookup.SubTable:
@@ -259,3 +270,31 @@ class Germanium(unittest.TestCase):
                         mapping["uni0418"] = "uni0419.loclBGR"
             with self.assertRaisesRegex(AssertionError, "localized identity"):
                 self.localized(face, shaper(face), "bg", "И", False)
+
+    def test_donor_inputs(self):
+        import os
+        import tempfile
+        from unittest.mock import patch
+        real = ROOT
+        with tempfile.TemporaryDirectory() as folder, patch(__name__ + ".ROOT", Path(folder)):
+            catalogue = ROOT / "pack/bases.json"
+            catalogue.parent.mkdir()
+            catalogue.write_bytes((real / "pack/bases.json").read_bytes())
+            inputs = json.loads(catalogue.read_text())["germanium"]
+            entry, = [item for item in inputs if item["name"] == "SourceSerif4[opsz,wght].ttf"]
+            path = ROOT / entry["address"]
+            path.parent.mkdir(parents=True)
+            path.symlink_to(real / entry["address"])
+            self.addCleanup(donor_forms.cache_clear)
+            donor_forms.cache_clear()
+            with self.assertRaisesRegex(ValueError, "unsafe"):
+                donor_forms(False)
+            path.unlink()
+            os.mkfifo(path)
+            with self.assertRaisesRegex(ValueError, "unsafe"):
+                donor_forms(False)
+            path.unlink()
+            with path.open("wb") as stream:
+                stream.truncate(2**21 + 1)
+            with self.assertRaisesRegex(ValueError, "oversized"):
+                donor_forms(False)
