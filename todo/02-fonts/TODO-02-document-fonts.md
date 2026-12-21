@@ -324,6 +324,8 @@ Test ordinary name selection in real desktop programs on the Windows host with t
 
 ## 8. Greek and Cyrillic in Germanium
 
+> **Started:** 2026-12-21T14:20Z
+
 The font it replaces has these letters, so a document that uses them mixes two designs today.
 
 **Phase:** 2
@@ -334,13 +336,26 @@ The font it replaces has these letters, so a document that uses them mixes two d
 
 **Corrected 2026-12-21:** The original checkpoint accepted a rebuilt manifest with every required letter still absent. Gelasio lacks the full alphabets. Use the existing Source Serif 4 upright and italic variable pins from Silicon with attribution and licence. Extend both variable designs before cutting the eight static faces. Preserve existing small caps without promising small caps in the new scripts. The licensed Windows host supplies measurements for the four styles that correspond to Georgia.
 
+**Corrected 2026-12-21 after plan review:** These checks apply to the build and publication below.
+
+1. Inventory every output across fonts, licence, docs, specimens, catalogue, substitution files, site, reports, fingerprints and system. Use the existing locked publication transaction with reviewed old and staged hashes, read-back and rollback. Test competing edits, interruptions, disk exhaustion and failed read-back followed by recovery and retry.
+2. Register both Source Serif 4 variable pins under Germanium in pack/bases.json. Exercise missing, invalid and changed inputs through the isolated recipe and its staging code.
+3. Run the licensed tools/widths.py audit. Independently derive expected advances using Gelasio's weight mapping at 400, 500, 600 and 700 on both slopes. Reject missing measurements and one-unit changes in the static and variable resources.
+4. Rebuild from open fixtures in CI and prove failed verification retains the private selection. After the last licensed check, run command -p python3 -I tools/rebuild.py --all --retire, verify equality against the published resources and confirm retirement.
+5. Derive the Small caps grid from real substitutions and both tab counts from the grids. Verify both tabs in both rendered specimens and preserve Latin smcp and c2sc at every weight.
+6. Use the independent inventory in tests/test_calcium.py, including Belarusian U+040E and U+045E, Greek U+037E, U+0384, U+0385 and U+0387 and Ukrainian U+02BC. Retain existing OS/2 ranges and code pages, adding only supported claims.
+7. Check NFC and NFD shaping, expected locl substitutions enabled and disabled with equal advances, real kern deltas and clipping across all weights and slopes.
+8. Keep the twenty OFL Germanium 1.102 resources and licence from v2.020 with digests as fixtures. Require twenty coverage failures using the new fonts' assertions. Missing fixtures or zero cases must fail.
+9. Update the version, measurement date and reviewed variable fingerprints. Run full test discovery, font validation, quality checks and browser checks for both specimen copies.
+10. Check generated pack bytes separately from Windows selection using section 7's process-private proof. Record the release tag, commit, system tree and OS handoff after green CI. Only a matching OS pin proves adoption.
+
 **Build order:**
 
 1. Establish the letter lists, evidence and failing coverage tests. Done when: the tests reject the previous release.
-2. Fit both masters, derive all weights, then publish and verify the complete family. Done when: installed, web and variable resources agree.
+2. Fit both masters, derive all weights, then publish and verify the complete family. Done when: pack, web and variable resources agree.
 
 - [ ] Document Georgia's public script and code page evidence separately from the exact alphabets added. Done when: the family docs cite the sources and credit both pinned OFL donors. Cheaper substitute: memory.
-- [ ] Add 69 monotonic Greek and 96 Cyrillic letters for Russian, Ukrainian, Bulgarian, Serbian and Macedonian and the supporting punctuation. Done when: independent tests find distinct encoded glyphs, visible ink and Windows support flags in all ten desktop and ten web resources, including variable instances at all four weights. Cheaper substitute: Regular only.
+- [ ] Add 69 monotonic Greek and 96 Cyrillic letters for Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian and the supporting punctuation. Done when: independent tests find distinct encoded glyphs, visible ink and Windows support flags in all ten desktop and ten web resources, including variable instances at all four weights. Cheaper substitute: Regular only.
 - [ ] Match the new letter advances in Regular, Italic, Bold and Bold Italic to private measurements and verify interpolation separately. Done when: tools/widths.py rejects a missing or unequal new letter in each paired face, including when the overall verdict stays partial, and existing widths and line metrics are preserved. Cheaper substitute: the widths of the base.
 - [ ] Place accents, kern the scripts and include Bulgarian, Serbian and Macedonian localized forms. Done when: HarfBuzz verifies the actual substitutions, advances and pair adjustments on desktop and web, pictures at 9 to 16 px and large are reviewed for all eight styles and Windows clipping changes are individually checked. Cheaper substitute: default spacing.
 - [ ] Update specimens, family docs, catalogue, substitution files, Titanium comparisons, measured counts, quality and publication records. Done when: the family docs and specimen disclose the absence of native reader review and distinguish script coverage from small caps, proof tests still reject false counts and the generated pack and site agree. Cheaper substitute: silence.
