@@ -1,11 +1,11 @@
 """Select the static and variable files together in a private DirectWrite collection."""
 import ctypes as c
-from contextlib import ExitStack
-from pathlib import Path
-import tempfile
 import os
 import stat
+import tempfile
 import uuid
+from contextlib import ExitStack
+from pathlib import Path
 
 P, U = c.c_void_p, c.c_uint32
 
@@ -34,10 +34,11 @@ def acquire(stack, obj, slot, *args):
     return pointer
 
 
-def select(collection, family, weight, italic):
+def select(collection, family, weight, italic, width=None, oblique=False, render=None):
     with ExitStack() as stack:
-        axes = (Axis * 2)(Axis(b"wght", weight or 0), Axis(b"ital", int(italic)))
-        matches = acquire(stack, collection, 10, c.c_wchar_p(family), c.cast(axes, P), U(2 if weight else 0))
+        axes = (Axis * 3)(Axis(b"wght", weight or 0), Axis(b"slnt", -12) if oblique else Axis(b"ital", int(italic)),
+                          Axis(b"wdth", (0, 50, 62.5, 75, 87.5, 100, 112.5, 125, 150, 200)[width or 5]))
+        matches = acquire(stack, collection, 10, c.c_wchar_p(family), c.cast(axes, P), U(3 if width else 2 if weight else 0))
         if not call(matches, 4, result=U):
             raise ValueError(f"missing family {family}")
         ref = acquire(stack, matches, 8, U(0))  # IDWriteFontList1.GetFontFaceReference
@@ -52,6 +53,8 @@ def select(collection, family, weight, italic):
         call(local, 5, key, size, c.cast(path, P), U(len(path)))
         face = acquire(stack, ref, 3)
         face5 = acquire(stack, face, 0, c.cast(guid("98EFF3A5-B667-479A-B145-E2FA5B9FDC29"), P))
+        if render:
+            render(face5)
         count = call(face5, 53, result=U)
         values = (Axis * count)()
         call(face5, 54, c.cast(values, P), U(count))
@@ -64,7 +67,7 @@ def select(collection, family, weight, italic):
             call(resource, 6, c.cast(defaults, P), U(count))
             default = {a.tag: a.value for a in defaults}[b"wght"]
         return (Path(path.value), call(ref, 6, result=U), bool(call(face5, 55, result=U)),
-                coords[b"wght"], coords.get(b"ital", 0), default)
+                coords[b"wght"], (int(bool(coords.get(b"slnt"))) if oblique else coords.get(b"ital", 0)), default)
 
 
 def cases():
@@ -117,13 +120,13 @@ def read_input(path, *, confirm=True):
             or any(getattr(info, key) != getattr(after, key) for key in (
                 "st_size", "st_mode", "st_nlink", "st_uid", "st_gid", "st_mtime_ns"))):
         raise ValueError(f"changed source {path}")
-    if info.st_ctime_ns != after.st_ctime_ns:
-        # Windows reports creation time as ctime. WSL can recompute this
-        # from access time on first read. Require a second stable, identical read.
-        if (not confirm or os.name != "nt" or info.st_atime_ns == after.st_atime_ns
-                or info.st_birthtime_ns == after.st_birthtime_ns
-                or read_input(path, confirm=False) != data or not os.path.samestat(info, path.lstat())):
-            raise ValueError(f"changed source {path}")
+    # WSL can recompute Windows creation time on first access. Require
+    # a second stable and identical read in that one case.
+    if info.st_ctime_ns != after.st_ctime_ns and (
+            not confirm or os.name != "nt" or info.st_atime_ns == after.st_atime_ns
+            or info.st_birthtime_ns == after.st_birthtime_ns
+            or read_input(path, confirm=False) != data or not os.path.samestat(info, path.lstat())):
+        raise ValueError(f"changed source {path}")
     return data
 
 

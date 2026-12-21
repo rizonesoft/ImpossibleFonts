@@ -4,11 +4,11 @@ import base64
 import hashlib
 import json
 import os
-import signal
-from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "families/bismuth/source"))
@@ -23,12 +23,12 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def source(root, relative):
+def source(root, relative, limit=2**22):
     path = root
     for part in Path(relative).parts:
         path /= part
         require(not path.is_symlink(), f"linked input {path}")
-    require(path.is_file() and path.stat().st_nlink == 1 and path.stat().st_size < 2**22, f"unsafe input {path}")
+    require(path.is_file() and path.stat().st_nlink == 1 and path.stat().st_size < limit, f"unsafe input {path}")
     return path
 
 
@@ -76,8 +76,8 @@ def windows(font, control=None):
     require(python and translate, "WSL and Windows Python required")
     helper = source(ROOT, "tools/windows_raster.py")
     path = subprocess.check_output([translate, "-w", str(helper)], text=True).strip()
-    packet = dict(font=base64.b64encode(font).decode(), cells=CELLS, codes=CP437, crash=control == "crash", hang=control == "hang",
-                  stall=control == "stall", sharing=control == "sharing")
+    packet = {"font": base64.b64encode(font).decode(), "cells": CELLS, "codes": CP437, "crash": control == "crash", "hang": control == "hang",
+                  "stall": control == "stall", "sharing": control == "sharing"}
     # The native supervisor owns the registration and bounds its renderer.
     return invoke([python, "-I", "-B", path], json.dumps(packet).encode())
 
@@ -104,14 +104,14 @@ def invoke(argv, payload):
     return json.loads(output)
 
 
-def stable(root, relative):
-    path = source(root, relative)
+def stable(root, relative, limit=2**22):
+    path = source(root, relative, limit)
     before = path.lstat()
     with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
         opened = os.fstat(stream.fileno())
         require(os.path.samestat(before, opened) and opened.st_nlink == 1, "replaced input")
-        data = stream.read(2**22)
-    after = source(root, relative).lstat()
+        data = stream.read(limit)
+    after = source(root, relative, limit).lstat()
     require(os.path.samestat(before, after) and before.st_ctime_ns == after.st_ctime_ns
             and 0 < len(data) == before.st_size, "unstable input")
     return data
@@ -199,7 +199,7 @@ def molybdenum(control):
     font = symbol_inputs(ROOT)
     helper = source(ROOT, "tools/windows_raster.py")
     path = subprocess.check_output([translate, "-w", str(helper)], text=True).strip()
-    payload = json.dumps(dict(font=base64.b64encode(font).decode(), control=control)).encode()
+    payload = json.dumps({"font": base64.b64encode(font).decode(), "control": control}).encode()
     result = invoke([python, "-I", "-B", path, "molybdenum"], payload)
     require(symbol_inputs(ROOT) == font, "changed Molybdenum input")
     check_symbols(result)
@@ -208,12 +208,152 @@ def molybdenum(control):
     return 0
 
 
+def targets(manifest, data):
+    import re
+    rows = {}
+    for line in data.decode("utf-8-sig").splitlines():
+        if not line or line.startswith(";") or line in (
+                "Windows Registry Editor Version 5.00",
+                r"[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]"):
+            continue
+        match = re.fullmatch(r'"([^"]+)"="([^"]+)"', line)
+        require(match and match[1] not in rows, "invalid or duplicate substitution")
+        rows[match[1]] = match[2]
+    require(rows == manifest["substitutes"], "incomplete substitutions")
+
+
+def originals(names):
+    require({"Arial", "Segoe UI", "Courier New", "Times New Roman"} <= set(names), "missing original")
+
+
+def match_face(expected, actual):
+    require(expected == actual, f"wrong face {actual}, expected {expected}")
+
+
+def diagnostic(raw, index, folder, number):
+    """Give an isolated test face extra line space while preserving every glyph."""
+    from io import BytesIO
+
+    from fontTools.ttLib import TTFont
+    name = f"PackReference{number}"
+    path = folder / f"{name}.ttf"
+    with TTFont(BytesIO(raw), fontNumber=index, recalcTimestamp=False, recalcBBoxes=False) as font:
+        for row in font["name"].names:
+            if row.nameID in (1, 3, 4, 6, 16, 21):
+                row.string = name.encode(row.getEncoding())
+        metrics = font["OS/2"]
+        metrics.usWinAscent = metrics.usWinDescent = font["head"].unitsPerEm * 2
+        font.save(path)
+        with TTFont(path) as proof:
+            for tag in font.reader.keys() - {"OS/2", "head", "name"}:
+                require(proof.reader[tag] == font.reader[tag], f"reference changed {tag}")
+    return [name, hashlib.sha256(path.read_bytes()).hexdigest()]
+
+
+def samples(raw, face):
+    from io import BytesIO
+
+    import uharfbuzz as hb
+    from fontTools.ttLib import TTFont
+    with TTFont(BytesIO(raw), fontNumber=face["index"]) as tt:
+        os2 = tt["OS/2"]
+        font = hb.Font(hb.Face(raw, face["index"]))
+        cmap = tt.getBestCmap() or tt["cmap"].getcmap(3, 0).cmap
+        over = []
+        line = []
+        for cp, name in cmap.items():
+            gid = tt.getGlyphID(name)
+            ext = font.get_glyph_extents(gid)
+            if not ext or not ext.width or not ext.height:
+                continue
+            if len(line) < 8 and 33 <= cp <= 65535 and font.get_glyph_h_advance(gid) > 0:
+                line.append([cp, gid])
+            if ext.y_bearing > os2.usWinAscent or ext.y_bearing + ext.height < -os2.usWinDescent:
+                over.append([cp, gid])
+        if all(ord(ch) in cmap for ch in "Hamburg"):
+            line = [[ord(ch), tt.getGlyphID(cmap[ord(ch)])] for ch in "Hamburg"]
+        require(line, "missing line")
+        return {"line": line, "over": over}
+
+
+def pack_inputs(root, probes=None, folder=None):
+    def committed(path):
+        return subprocess.check_output(["git", "show", "HEAD:" + path], cwd=root)
+
+    data = stable(root, "system/manifest.json")
+    require(data == committed("system/manifest.json"), "manifest drift")
+    manifest = json.loads(data)
+    reg = stable(root, "substitution/impossible-os-font-substitutes.reg")
+    require(reg == stable(root, "system/impossible-os-font-substitutes.reg") ==
+            committed("system/impossible-os-font-substitutes.reg"), "registry drift")
+    targets(manifest, reg)
+    if folder:
+        host = subprocess.check_output(["wslpath", "-w", str(folder)], text=True).strip()
+    seen = set()
+    for record in manifest["fonts"]:
+        name = record["file"]
+        require(name not in seen and Path(name).name == name and 0 < record["bytes"] < 2**26, "invalid file")
+        seen.add(name)
+        raw = stable(root, "system/" + name, limit=record["bytes"] + 1)
+        require(len(raw) == record["bytes"] and hashlib.sha256(raw).hexdigest() == record["sha256"],
+                f"changed {name}")
+        if probes is not None:
+            for face in record["faces"]:
+                if "cell" not in face:
+                    sample = samples(raw, face)
+                    if sample["over"]:
+                        sample["reference"] = diagnostic(raw, face["index"], folder, len(probes)) + [host]
+                    probes[f"{name}#{face['index']}"] = sample
+    return manifest
+
+
+def verify_clipping(report, expected):
+    actual = {key: [f"U+{cp:04X}" for cp in values] for key, values in report.items()}
+    for key in sorted(actual.keys() | expected.keys()):
+        require(actual.get(key) == expected.get(key), f"clipping changed for {key}")
+
+
+def pack_check(control):
+    require(control in (None, "missing", "crash", "hang", "stall", "sharing", "competitor"), "invalid pack control")
+    probes = {}
+    path = subprocess.check_output(["wslpath", "-w", str(source(ROOT, "tools/windows_raster.py"))], text=True).strip()
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        manifest = pack_inputs(ROOT, None if control else probes, Path(tmp))
+        packet = {"manifest": manifest, "control": control, "samples": probes}
+        report = invoke(["python.exe", "-I", "-B", path, "pack"], json.dumps(packet).encode())
+    require(manifest == pack_inputs(ROOT), "pack drift")
+    originals(report["originals"])
+    require(report["restored"] and not control, "incomplete proof")
+    expected = [[r["file"], s["index"]] for r in manifest["fonts"] for s in r["faces"] if "cell" not in s]
+    for engine in ("gdi", "directwrite"):
+        match_face(expected, report[engine])
+    for original, target in manifest["substitutes"].items():
+        if target == "Bismuth":
+            expected_face = ["Bismuth.fon", [8, 12]]
+        else:
+            options = [(abs(f["weight"] - 400), r["file"], f["index"]) for r in manifest["fonts"]
+                       for f in r["faces"] if f.get("gdi_family") == target and not f["italic"]]
+            expected_face = list(min(options)[1:])
+        match_face(expected_face, report["targets"][original])
+    _, strikes = inputs(ROOT)
+    for (width, height), data in strikes.items():
+        actual = base64.b64decode(report["bitmap"][f"{width}x{height}"], validate=True)
+        compare("GDI", (width, height), data, actual)
+    verify_clipping(report["clipped"], json.loads(stable(ROOT, "docs/reviews/02-fonts/windows/clipped.json")))
+    print(f'{len(report["targets"])} targets, {len(strikes)} strikes, {sum(map(len, report["clipped"].values()))} GDI clips')
+    print(f'{len(expected)} outlines, {len(report["originals"])} original names, Windows state restored')
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["bismuth", "molybdenum"])
+    parser.add_argument("action", choices=["bismuth", "molybdenum", "check"])
     parser.add_argument("--control", choices=["GDI", "console", "crash", "hang", "stall", "sharing", "shift", "competitor", "missing"])
     args = parser.parse_args(argv)
     try:
+        if args.action == "check":
+            return pack_check(args.control)
         if args.action == "molybdenum":
             return molybdenum(args.control)
         require(args.control not in ("shift", "competitor", "missing"), "invalid bitmap control")

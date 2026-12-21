@@ -1,17 +1,17 @@
 """Native Windows supervisor and GDI and console renderers for windows_fonts.py."""
 import base64
 import ctypes as c
-from ctypes import wintypes as w
-from contextlib import contextmanager
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import time
 import winreg
+from contextlib import contextmanager
+from ctypes import wintypes as w
+from pathlib import Path
 
 k = c.WinDLL("kernel32", use_last_error=True)
 g = c.WinDLL("gdi32", use_last_error=True)
@@ -287,7 +287,7 @@ def registered(packet):
             report["GDI"][f"{width}x{height}"] = gdi(width, height)
         try:
             report["console"] = render(packet)
-        except Exception as exc:
+        except (OSError, RuntimeError, ValueError, TypeError, KeyError, c.ArgumentError, subprocess.SubprocessError) as exc:
             report["console_error"] = str(exc)
         return report
     finally:
@@ -333,7 +333,7 @@ def supervise(packet):
     pending = False
     try:
         write_owned(path, font, owned)
-        marker = json.dumps(dict(path=str(path), sha256=digest)).encode()
+        marker = json.dumps({"path": str(path), "sha256": digest}).encode()
         write_owned(record, marker, owned)
         with locked(path, font, owned[path]), locked(record, marker, owned[record]):
             pending = True
@@ -521,9 +521,9 @@ def molybdenum(packet):
             captions = {ch: frame == candidate[ch][0] for ch, (frame, _) in frames.items()}
             check(any(mask != candidate[ch][1] for ch, (_, mask) in frames.items()), "identical explicit captions")
             # Only open layers leave this process. No reference pixels or raw metrics.
-            result[str(size)] = dict(slots=slots, space=ours[" "][0] == size and not ours[" "][1],
-                                     grips=grips == directions, captions=captions,
-                                     layers={ch: sorted(ours[ch][1]) for ch in "bcdefgijklmnopxy"})
+            result[str(size)] = {"slots": slots, "space": ours[" "][0] == size and not ours[" "][1],
+                                     "grips": grips == directions, "captions": captions,
+                                     "layers": {ch: sorted(ours[ch][1]) for ch in "bcdefgijklmnopxy"}}
         check(reference() == ref, "Marlett changed")
         return result
     finally:
@@ -533,6 +533,10 @@ def molybdenum(packet):
 def main():
     check(sys.version_info >= (3, 13), "Windows Python 3.13 or later required")
     packet = json.load(sys.stdin)
+    if sys.argv[1:] in (["pack"], ["desktop"]):
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import windows_pack
+        return windows_pack.supervise(packet) if sys.argv[1] == "pack" else windows_pack.desktop(packet)
     if sys.argv[1:] == ["molybdenum"]:
         return worker(packet, "symbols", 2 if packet["control"] == "hang" else 45)
     if sys.argv[1:] == ["symbols"]:
@@ -564,5 +568,5 @@ def main():
 if __name__ == "__main__":
     try:
         print(json.dumps(main()))
-    except Exception as exc:
+    except (OSError, RuntimeError, ValueError, TypeError, KeyError, c.ArgumentError, subprocess.SubprocessError) as exc:
         sys.exit(str(exc))

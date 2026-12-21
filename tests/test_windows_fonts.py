@@ -1,7 +1,7 @@
 """Bismuth comparison controls use the same packet as the Windows renderer."""
-from pathlib import Path
 import sys
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -22,8 +22,8 @@ class Bismuth(unittest.TestCase):
                         wf.compare(renderer, (width, height), expected, damaged)
 
     def test_input_boundary(self):
-        import tempfile
         import shutil
+        import tempfile
         from unittest.mock import patch
 
         with tempfile.TemporaryDirectory() as folder:
@@ -102,6 +102,17 @@ class NativeRefusals(unittest.TestCase):
         with patch.dict(sys.modules, winreg=MagicMock()), patch.object(ctypes, "WinDLL", MagicMock(), create=True):
             spec.loader.exec_module(self.native)
 
+    def test_gdi_missing_ink(self):
+        from unittest.mock import patch
+        with patch.dict(sys.modules, windows_raster=self.native):
+            from windows_pack import lost_ink
+        self.assertFalse(lost_ink(b"\0\0\xff", b"\0\0\xff", 1, 2, "whole"))
+        self.assertTrue(lost_ink(b"\xff\0\xff", b"\0\0\xff", 1, 2, "clipped"))
+        with self.assertRaisesRegex(RuntimeError, "changed ink"):
+            lost_ink(b"\xff\xff\xff", b"\0\0\xff", 1, 2, "missing")
+        with self.assertRaisesRegex(RuntimeError, "invalid reference"):
+            lost_ink(b"\xff", b"\xff", 0, 1, "blank")
+
     def test_registration(self):
         import base64
         import tempfile
@@ -116,7 +127,7 @@ class NativeRefusals(unittest.TestCase):
             n.k.CreateFileW.return_value = 42
             n.worker = Mock(side_effect=RuntimeError("already installed"))
             with self.assertRaisesRegex(RuntimeError, "already installed"):
-                n.guard(dict(font=font))
+                n.guard({"font": font})
             n.worker.assert_called_once_with({}, "snapshot", 25)
             n.g.AddFontResourceExW.assert_not_called()
             n.g.RemoveFontResourceExW.assert_not_called()
@@ -129,20 +140,20 @@ class NativeRefusals(unittest.TestCase):
 
             n.worker = Mock(return_value="initial")
             with patch.object(n, "write_owned", interrupted), self.assertRaisesRegex(OSError, "interrupted"):
-                n.supervise(dict(font=font))
+                n.supervise({"font": font})
             self.assertFalse(list(root.iterdir()))
 
             for failure, final, reason in [(RuntimeError("timeout"), "initial", "timeout"),
                                            ({}, "changed", "inventory changed")]:
                 n.worker = Mock(side_effect=["initial", failure, final])
                 with self.assertRaisesRegex(RuntimeError, reason):
-                    n.guard(dict(font=font))
+                    n.guard({"font": font})
                 n.worker = Mock(side_effect=[failure, True])
                 if isinstance(failure, Exception):
                     with self.assertRaisesRegex(RuntimeError, reason):
-                        n.supervise(dict(font=font))
+                        n.supervise({"font": font})
                 else:
-                    n.supervise(dict(font=font))
+                    n.supervise({"font": font})
                 self.assertEqual([call.args[1] for call in n.worker.call_args_list],
                                  ["registered", "recover"])
                 self.assertFalse(list(root.iterdir()))
@@ -154,14 +165,14 @@ class NativeRefusals(unittest.TestCase):
 
             n.worker = extra
             with self.assertRaisesRegex(RuntimeError, "unexpected temporary files"):
-                n.supervise(dict(font=font))
+                n.supervise({"font": font})
             self.assertEqual(next(root.glob("*/foreign")).read_bytes(), b"unrelated")
 
             n.worker = Mock(side_effect=[RuntimeError("timeout"), RuntimeError("failed recovery")])
             with self.assertRaisesRegex(RuntimeError, "unconfirmed removal"):
-                n.supervise(dict(font=font))
+                n.supervise({"font": font})
             with self.assertRaisesRegex(RuntimeError, "prior registration"):
-                n.supervise(dict(font=font))
+                n.supervise({"font": font})
 
     def test_separate_results(self):
         from unittest.mock import Mock
@@ -171,7 +182,7 @@ class NativeRefusals(unittest.TestCase):
         n.fonts = Mock(return_value=[("Bismuth", x, y, 1) for x, y in sorted(wf.CELLS)])
         n.gdi = Mock(return_value="pixels")
         n.render = Mock(side_effect=RuntimeError("no capture"))
-        result = n.registered(dict(path="owned", cells=wf.CELLS, crash=False))
+        result = n.registered({"path": "owned", "cells": wf.CELLS, "crash": False})
         self.assertEqual(len(result["GDI"]), 10)
         self.assertEqual(result["console_error"], "no capture")
         n.g.RemoveFontResourceExW.assert_called_once_with("owned", 0, None)
@@ -182,7 +193,7 @@ class NativeRefusals(unittest.TestCase):
         n = self.native
         n.k.GetConsoleWindow.return_value = None
         with self.assertRaisesRegex(RuntimeError, "classic console"):
-            n.render(dict(crash=False))
+            n.render({"crash": False})
         with self.assertRaisesRegex(RuntimeError, "substitution"):
             n.console(None, None, 4, 6, wf.CP437)
 
@@ -228,8 +239,8 @@ class NativeRefusals(unittest.TestCase):
                     n.console(None, None, 4, 6, wf.CP437)
 
     def test_inventory_content(self):
-        import tempfile
         import os
+        import tempfile
         from unittest.mock import patch
 
         n = self.native
@@ -245,8 +256,8 @@ class NativeRefusals(unittest.TestCase):
             self.assertNotEqual(n.inventory(), before)
 
     def test_deadline_and_final_snapshot(self):
-        from unittest.mock import Mock, patch
         import subprocess
+        from unittest.mock import Mock, patch
 
         n = self.native
         for failure in ("unexpected temporary files", "sharing violation", "supervisor timeout"):
@@ -283,3 +294,53 @@ class NativeRefusals(unittest.TestCase):
                 wf.invoke(["test"], b"{}")
             kill.assert_not_called()
             self.assertEqual(completed, [True])
+
+
+class Pack(unittest.TestCase):
+    def test_registry_inventory(self):
+        import json
+        manifest = json.loads((ROOT / "system/manifest.json").read_bytes())
+        reg = (ROOT / "substitution/impossible-os-font-substitutes.reg").read_bytes()
+        wf.targets(manifest, reg)
+        for changed in (reg.replace(b'"Arial"="Argon"', b''), reg + b'"Arial"="Argon"\n',
+                        reg.replace(b'"Arial"="Argon"', b'"Arial"="Gold"')):
+            with self.assertRaises(ValueError):
+                wf.targets(manifest, changed)
+
+    def test_originals(self):
+        names = ["Arial", "Segoe UI", "Times New Roman", "Courier New"]
+        wf.originals(names)
+        for name in names:
+            with self.assertRaises(ValueError):
+                wf.originals(set(names) - {name})
+
+    def test_regional_index(self):
+        with self.assertRaises(ValueError):
+            wf.match_face(("Neodymium-Regular.ttc", 0), ("Neodymium-Regular.ttc", 2))
+
+    def test_reviewed_clipping(self):
+        expected = {"Example.ttf#0": ["U+0122"]}
+        wf.verify_clipping({"Example.ttf#0": [0x122]}, expected)
+        for damaged in ({}, {"Example.ttf#0": [0x122, 0x31e]}, {"Example.ttf#1": [0x122]}):
+            with self.assertRaisesRegex(ValueError, "clipping changed"):
+                wf.verify_clipping(damaged, expected)
+
+    def test_missing_family_and_link(self):
+        import json
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            filename = "system/manifest.json"
+            for key in (filename, "system/impossible-os-font-substitutes.reg",
+                        "substitution/impossible-os-font-substitutes.reg"):
+                (root / key).parent.mkdir(exist_ok=True)
+                (root / key).write_bytes((ROOT / key).read_bytes())
+            first = json.loads((root / filename).read_bytes())["fonts"][0]["file"]
+            with patch.object(wf, "ROOT", root), patch.object(wf.subprocess, "check_output",
+                    side_effect=lambda args, **kw: (ROOT / args[-1].split(":")[-1]).read_bytes()):
+                with self.assertRaisesRegex(ValueError, "unsafe input"):
+                    wf.pack_inputs(root)
+                (root / "system" / first).symlink_to(ROOT / "system" / first)
+                with self.assertRaisesRegex(ValueError, "linked input"):
+                    wf.pack_inputs(root)
