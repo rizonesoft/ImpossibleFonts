@@ -13,10 +13,13 @@ def stem_width(f, g='l'):
     return stroke_estimate(f, g)
 from wgl4 import add_box_and_blocks, borrow, BOX, BLOCKS
 from additions import Adder, make_long_s
-from common import respace, vertical, set_names, stat, finish, precondense, reload, VERSION, OFL_DESC, OFL_URL
+from common import respace, vertical, set_names, stat, finish, precondense, reload, VERSION, MODIFIED, OFL_DESC, OFL_URL
 
 # ps suffix, legacy family, legacy style, typographic style, metrics, italic, target wght, SX, weight class, width class
 STYLES = [
+    # Median advance ratio for A-Z and a-z at the family's cap height, both slants.
+    ('Book', 'Francium Book', 'Regular', 'Book', 'FRABK', False, 400, 0.92, 400, 5),
+    ('BookItalic', 'Francium Book', 'Italic', 'Book Italic', 'FRABKIT', True, 400, 0.92, 400, 5),
     ('Medium', 'Francium Medium', 'Regular', 'Medium', 'FRAMD', False, 560, 0.94, 500, 5),
     ('MediumItalic', 'Francium Medium', 'Italic', 'Medium Italic', 'FRAMDIT', True, 560, 0.93, 500, 5),
     ('Demi', 'Francium Demi', 'Regular', 'Demi', 'FRADM', False, 690, 0.94, 600, 5),
@@ -109,6 +112,43 @@ def make_static(vfp, w, sx, italic, log, U):
     return B
 
 
+def book_marks(font):
+    """Fill missing above-mark anchors from round bases of the same height."""
+    from copy import deepcopy
+    cmap = font.getBestCmap()
+    for lookup in font['GPOS'].table.LookupList.Lookup:
+        if lookup.LookupType != 4:
+            continue
+        for table in lookup.SubTable:
+            if cmap[0x301] not in table.MarkCoverage.glyphs:
+                continue
+            names = table.BaseCoverage.glyphs
+            records = dict(zip(names, table.BaseArray.BaseRecord, strict=True))
+            for letter in 'bdfkpqvxBFPQVX':
+                glyph = cmap[ord(letter)]
+                if glyph in records:
+                    continue
+                donor = 'o' if letter in 'pqvx' else 'O'
+                record = deepcopy(records[donor])
+                delta = (font['hmtx'][glyph][0] - font['hmtx'][donor][0]) / 2
+                for anchor in record.BaseAnchor:
+                    if anchor:
+                        anchor.XCoordinate += otRound(delta)
+                        if donor == 'O':
+                            # Split the clear space above the cap between the
+                            # base and the line edge, leaving room for hinting.
+                            mark = cmap[0x301]
+                            i = table.MarkCoverage.glyphs.index(mark)
+                            origin = table.MarkArray.MarkRecord[i].MarkAnchor
+                            gap = (anchor.YCoordinate + glyph_bounds(font, mark)[1]
+                                   - origin.YCoordinate - glyph_bounds(font, glyph)[3])
+                            anchor.YCoordinate -= max(0, otRound(gap / 2))
+                records[glyph] = record
+            names[:] = sorted(records, key=font.getGlyphID)
+            table.BaseArray.BaseRecord = [records[g] for g in names]
+            table.BaseArray.BaseCount = len(names)
+
+
 def main(src, metrics, out):
     # Libre Franklin capitals stand 1520 units high after conversion to 2048 UPM.
     cap = metrics["Francium-Medium"]["typo"][0]
@@ -131,7 +171,7 @@ def main(src, metrics, out):
         s = cap / glyph_bounds(src_ar, 'H')[3]
         emb = max(0, round(stem - stem_width(src_ar, 'l') * s))
         borrow(f, src_ar, SYMBOLS, s, embolden=emb, log=log,
-               label='Argon ' + ('SemiBold' if src_ar is argon['SemiBold'] else 'Bold') + ' 1.101')
+               label='Argon ' + ('SemiBold' if src_ar is argon['SemiBold'] else 'Bold') + f" {src_ar['head'].fontRevision:.3f}")
         R = metrics["Francium-" + ps]
         widths = {int(k): v for k, v in R['widths'].items()}
         fallback = f['hmtx'][f.getBestCmap()[0x30]][0]
@@ -141,6 +181,8 @@ def main(src, metrics, out):
         rp = metrics["Francium-" + ps]
         precondense(f, rp, stem, log, slant=-math.tan(math.radians(f['post'].italicAngle)) if italic else 0.0)
         respace(f, rp, log)
+        if lfam == 'Francium Book':
+            book_marks(f)
         vertical(f, R, log)
         set_names(f, legacy_family=lfam, legacy_style=lsty, typo_family='Francium', typo_style=tsty,
                   ps=f'Francium-{ps}', weight=wc, width=wd, italic=italic, copyright=COPYRIGHT, description=DESC,
@@ -148,7 +190,12 @@ def main(src, metrics, out):
         axes = [('wght', 'Weight', wc, tsty.replace(' Italic', '').replace(' Condensed', ''), False),
                 ('wdth', 'Width', 75 if wd == 3 else 100, 'Condensed' if wd == 3 else 'Normal', wd != 3),
                 ('ital', 'Italic', 1 if italic else 0, 'Italic' if italic else 'Roman', not italic)]
-        stat(f, axes)
+        # Book is the cut, Regular is its weight. Treating Book as the
+        # 400 weight label loses the legacy italic match in DirectWrite.
+        if lfam == 'Francium Book':
+            axes[0] = ('wght', 'Weight', 400, 'Regular', True)
+            axes.insert(2, ('BKST', 'Design', 1, 'Book', False))
+        stat(f, axes, link_italic=lfam == 'Francium Book' and not italic)
         finish(f, os.path.join(out), f'Francium-{ps}', log)
     build_variable(src, metrics, out, log, U)
 
@@ -189,6 +236,8 @@ def build_variable(src, metrics, out, log, U):
         nm.names = [r for r in nm.names if r.platformID == 3]
         f['OS/2'].achVendID = 'RZNT'; f['OS/2'].fsType = 0
         f['head'].fontRevision = float(VERSION)
+        f.recalcTimestamp = False
+        f['head'].modified = MODIFIED
         os.makedirs(os.path.join(out, 'variable'), exist_ok=True)
         p = os.path.join(out, 'variable', outn); f.save(p)
         from fontTools.ttLib.woff2 import compress

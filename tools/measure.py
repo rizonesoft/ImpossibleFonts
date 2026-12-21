@@ -480,7 +480,7 @@ def needs_reference(slug, name):
 
 
 # Pin the reviewed public assignments, including collection faces and variable locations.
-EXPECTED_INVENTORY = "7d7ffe782107a9d1fc24a7d54ce575f0c898a5612ac16f70a56361cdbe376cae"
+EXPECTED_INVENTORY = "c7b33cf896669c7f7de87bba2bc4d9e514cca4bf893a94ca1ea0ec8761710853"
 
 
 def inventory():

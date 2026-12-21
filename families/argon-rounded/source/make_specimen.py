@@ -8,15 +8,15 @@ FAM = {
      subs=[('Impact', 'Iridium')], build='build_iridium.py', inputs='anton/ and argon/Argon-Bold.ttf',
      sample='HEADLINE NEWS · Breaking: Quick brown fox jumps the lazy dog',
      cmp_text=['ANTON 2.116 / IRIDIUM 1.001', 'Hamburgefonstiv 0123456789', 'Breaking news: ‼ ‛ ‗ ⁿ ℅ ﬀ ﬃ ♠ ♥ ← →']),
- 'francium': dict(name='Francium', replaces=['Franklin Gothic Medium', 'Franklin Gothic Demi', 'Franklin Gothic Heavy',
+ 'francium': dict(name='Francium', replaces=['Franklin Gothic Book', 'Franklin Gothic Medium', 'Franklin Gothic Demi', 'Franklin Gothic Heavy',
      'Franklin Gothic Medium Cond', 'Franklin Gothic Demi Cond'], base='Libre Franklin 3.000',
      base_files=['source/librefranklin/LibreFranklin[wght].ttf', 'source/librefranklin/LibreFranklin-Italic[wght].ttf'],
-     subs=[('Franklin Gothic Medium', 'Francium Medium'), ('Franklin Gothic Demi', 'Francium Demi'),
+     subs=[('Franklin Gothic Book', 'Francium Book'), ('Franklin Gothic Medium', 'Francium Medium'), ('Franklin Gothic Demi', 'Francium Demi'),
            ('Franklin Gothic Heavy', 'Francium Heavy'), ('Franklin Gothic Medium Cond', 'Francium Medium Cond'),
            ('Franklin Gothic Demi Cond', 'Francium Demi Cond')],
      build='build_francium.py', inputs='librefranklin/ and argon/',
      sample='Annual Report 2026 · Quick brown fox jumps over the lazy dog',
-     cmp_text=['LIBRE FRANKLIN 3.000 / FRANCIUM 1.001', 'Hamburgefonstiv 0123456789', 'Annual report: ſ ‼ ⁿ ℅ ﬀ ﬃ ← → ♠ ┌─┐']),
+     cmp_text=['LIBRE FRANKLIN 3.000 / FRANCIUM 1.002', 'Hamburgefonstiv 0123456789', 'Annual report: ſ ‼ ⁿ ℅ ﬀ ﬃ ← → ♠ ┌─┐']),
  'barium': dict(name='Barium', replaces=['Bahnschrift'], base='Barlow 1.408 (Barlow, Barlow Semi Condensed, Barlow Condensed)',
      base_files=['source/barlow/Barlow-Medium.ttf', 'source/barlowcondensed/BarlowCondensed-SemiBold.ttf'],
      subs=[('Bahnschrift', 'Barium'), ('Bahnschrift Light', 'Barium Light'), ('Bahnschrift SemiLight', 'Barium SemiLight'),
@@ -45,7 +45,7 @@ INFO = {
             '88 new characters: the box drawing and block elements DOS and terminal text use, arrows, card suits, smileys and other WGL4 symbols, and ‼ ‛ ‗ ‾ ⁿ ℅ ﬀ ﬃ ﬄ.',
             'Hinted for Windows, vendor ID RZNT, embedding allowed.']),
  'francium': dict(intro='A workhorse American gothic for headings, reports and signs. It stands in for the Franklin Gothic styles that come with Office: each style has the matching Franklin Gothic style\'s widths and line spacing.',
-   improve=['Eight static styles, one for each Franklin Gothic style: Medium, Demi, Heavy, their italics, Medium Cond and Demi Cond, each with that style\'s advance widths and Franklin Gothic\'s line spacing.',
+   improve=['Ten static styles cover Book, Medium, Demi, Heavy, their italics, Medium Cond and Demi Cond, each with that style\'s advance widths and Franklin Gothic\'s line spacing.',
             'Condensed styles made from Libre Franklin by narrowing with the stems kept at weight, so they read as true condensed cuts rather than squeezed text.',
             'New characters in every style: ſ, ‼ ‛ ‗ ‾ ⁿ ℅, ﬀ ﬃ ﬄ, a soft hyphen, 39 arrows and WGL4 symbols, and the box drawing and block elements.',
             'A variable font pair (Francium Variable, wght 100-900) for the web and design apps.']),
@@ -79,7 +79,8 @@ def main(slug, d):
         faces.append(f"@font-face{{font-family:'{key}';src:url('f/{w}') format('woff2')}}")
         styles.append((key, full, t['OS/2'].usWeightClass, t['OS/2'].usWidthClass, bool(t['OS/2'].fsSelection & 1)))
     styles.sort(key=lambda s: (-s[3], s[4], s[2]))
-    main_key = [s for s in styles if s[1] in (f'{fam} Medium', f'{fam}', f'{fam} Regular', 'Argon Rounded Bold', 'Iridium Regular')]
+    version = '1.002' if slug == 'francium' else '1.001'
+    main_key = [s for s in styles if s[1] in (f'{fam} Book', f'{fam}', f'{fam} Regular', 'Argon Rounded Bold', 'Iridium Regular')]
     main_key = (main_key or styles)[0][0]
     t = TTFont(f"{d}/fonts/ttf/{woffs[-1].replace('.woff2', '.ttf')}") if False else None
     cm = TTFont(glob.glob(f'{d}/fonts/ttf/*.ttf')[0]).getBestCmap()
@@ -88,13 +89,13 @@ def main(slug, d):
     rows = '\n'.join(f"<div class=row><span class=lab>{html.escape(n)}</span><span class=s style=\"font-family:'{k}'\" role=textbox aria-label=\"Edit {html.escape(n)} sample\" contenteditable>{html.escape(cfg['sample'])}</span></div>" for k, n, *_ in styles)
     sizes = '\n'.join(f"<div class=sz><span class=lab>{px}px</span><span style=\"font-family:'{main_key}';font-size:{px}px\">The quick brown fox jumps over the lazy dog 0123456789</span></div>" for px in (9, 10, 11, 12, 13, 14, 16, 20, 28, 40, 64))
     imp = '\n'.join(f'<li>{html.escape(x)}</li>' for x in info['improve'])
-    basecmp = ''.join(f"<div class=row><span class=lab>{lab}</span><span class=s style=\"font-family:'{k}';{'font-weight:560' if (slug == 'francium' and k == 'Base0') else ''}\">{html.escape(cfg['cmp_text'][1])}<br>{html.escape(cfg['cmp_text'][2])}</span></div>"
-                      for k, lab in (('Base0', html.escape(cfg['base'].split(' (')[0])), (main_key, html.escape(fam + ' 1.001'))))
+    basecmp = ''.join(f"<div class=row><span class=lab>{lab}</span><span class=s style=\"font-family:'{k}';{'font-weight:400' if (slug == 'francium' and k == 'Base0') else ''}\">{html.escape(cfg['cmp_text'][1])}<br>{html.escape(cfg['cmp_text'][2])}</span></div>"
+                      for k, lab in (('Base0', html.escape(cfg['base'].split(' (')[0])), (main_key, html.escape(fam + ' ' + version))))
     subs = '<br>'.join(f'{html.escape(a)} → {html.escape(b)}' for a, b in cfg['subs'])
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(fam)} 1.001 specimen</title>
-<meta name="claude:search" content="Type specimen for {html.escape(fam)} 1.001, an open-source font in the Impossible OS collection that stands in for {html.escape(', '.join(cfg['replaces']))}. Shows every style with editable sample text, the base font side by side, sizes from 9 to 64 px and the full character set. A font specimen sheet or type sampler.">
+<title>{html.escape(fam)} {version} specimen</title>
+<meta name="claude:search" content="Type specimen for {html.escape(fam)} {version}, an open-source font in the Impossible OS collection that stands in for {html.escape(', '.join(cfg['replaces']))}. Shows every style with editable sample text, the base font side by side, sizes from 9 to 64 px and the full character set. A font specimen sheet or type sampler.">
 <style>
 {chr(10).join(faces)}
 :root{{color-scheme:light dark;--ink:light-dark(#18181b,#ececef);--mute:light-dark(#5f5f67,#a1a1aa);--line:light-dark(#e4e4e7,#33333a);--bg:light-dark(#fff,#141416)}}
@@ -115,7 +116,7 @@ li{{margin:6px 0}} code{{font-size:13px}}
 </style></head><body><main>
 <h1>{html.escape(fam)}</h1>
 <p class=lead>{html.escape(info['intro'])}</p>
-<p class=meta>Version 1.001 · Impossible OS · Based on {html.escape(cfg['base'])} · SIL Open Font License 1.1 · Stands in for {html.escape(', '.join(cfg['replaces']))}</p>
+<p class=meta>Version {version} · Impossible OS · Based on {html.escape(cfg['base'])} · SIL Open Font License 1.1 · Stands in for {html.escape(', '.join(cfg['replaces']))}</p>
 <h2>Styles (click a line to type your own text)</h2>
 {rows}
 <h2>Base and {html.escape(fam)} side by side</h2>

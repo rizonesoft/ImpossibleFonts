@@ -44,7 +44,7 @@ All 35 families now have [installed pack reports](../rebuild.md#checking-the-ins
 | 26 | Terbium | Trebuchet MS | Fira Sans | Width match | 1.000 | OFL 1.1 | `terbium/` | `site/terbium/` |
 | 27 | Lutetium Mono | Lucida Console | DejaVu Sans Mono | Width match | 1.000 | Bitstream Vera | `lutetium-mono/` | `site/lutetium-mono/` |
 | 28 | Iridium | Impact | Anton | Width match | 1.000 | OFL 1.1 | `iridium/` | `site/iridium/` |
-| 29 | Francium | Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond | Libre Franklin | Width match per static style; variable keeps Libre Franklin widths | 1.000 | OFL 1.1 | `francium/` | `site/francium/` |
+| 29 | Francium | Franklin Gothic | Libre Franklin | Static match | 1.002 | OFL 1.1 | francium | site/francium |
 | 30 | Barium | Bahnschrift | Barlow | Width match | 1.000 | OFL 1.1 | `barium/` | `site/barium/` |
 | 31 | Argon Rounded | Arial Rounded MT Bold | Argon 1.100 | Bold: width match (240 of 241); other weights keep Argon widths | 1.000 | OFL 1.1 | `argon-rounded/` | `site/argon-rounded/` |
 | 32 | Boron | Bookman Old Style | TeX Gyre Bonum | Width match | 1.000 | GUST Font License | `boron/` | `site/boron/` |
@@ -61,7 +61,7 @@ Gold keeps EB Garamond widths, so text set in Garamond rewraps. Neodymium covers
 | File | For | What it does |
 |---|---|---|
 | `45-impossible-os-fonts.conf` | Linux and BSD (fontconfig) | Maps every replaced name to its Impossible OS family (96 rules). The original font still wins where it is installed. Makes Indium the default sans-serif, Tellurium Mono the default monospace, Neon the default emoji font, and sends Chinese, Japanese and Korean text to the right Neodymium face. Terminal goes to Bismuth 8x12, then Tellurium Mono. |
-| `impossible-os-font-substitutes.reg` | Windows | 79 entries including `"Terminal"="Bismuth"`. Marlett is separate. |
+| `impossible-os-font-substitutes.reg` | Windows | 80 entries including `"Terminal"="Bismuth"`. Marlett is separate. |
 | `optional-marlett-molybdenum.reg` | Windows, optional | "Marlett"="Molybdenum". Windows draws window buttons with Marlett, so import it only where Marlett is missing. |
 
 Each family folder also has its own snippets in `substitution/` (Nickel Mono, Argon Narrow, Thallium, Terbium and Lutetium Mono keep theirs in `config/`). Use either the collection files or the family snippets, not both.
@@ -92,7 +92,6 @@ These are waiting on a decision or a test. Each family's `docs/README.md` has it
 - Excel remains untested for Sulfur Symbol and Manganese Math. [Desktop Word results](../reviews/02-fonts/word/README.md) cover explicit font choices, including the Tungsten Dings and Rhodium Web symbols.
 
 **Known gaps:**
-- Francium has no Book style, because Franklin Gothic Book was not among the uploaded files, so nothing maps Franklin Gothic Book.
 - Barium is built on Barlow, not the planned D-DIN, because the only D-DIN copy available reserved its names and had 231 characters.
 - Calcium 1.101 has Cambria's exact widths and line spacing in all four styles (it had Caladea's in 1.000, which differed for 430 of 611 characters).
 - Silicon and Gold keep their bases' widths on purpose, so documents set in Sitka or Garamond rewrap.

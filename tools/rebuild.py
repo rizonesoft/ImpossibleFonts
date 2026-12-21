@@ -657,6 +657,12 @@ def compare_family(home, work, slug):
     errors = compare(home / "fonts", work / "fonts", work=work)
     if errors:
         raise ValueError("\n".join(errors))
+    if slug == "francium":
+        # The recipe fixes both dates and the compressed representation.
+        for path in tree(work / "fonts"):
+            name = path.relative_to(work / "fonts")
+            if path.read_bytes() != (home / "fonts" / name).read_bytes():
+                raise ValueError(f"{name}: bytes differ")
     if slug in WIDTH_FAMILIES:
         root = home.parents[1]
         widths = runpy.run_path(str(child(root, "tools/widths.py")))

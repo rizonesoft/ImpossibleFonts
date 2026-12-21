@@ -139,6 +139,35 @@ class Worker(unittest.TestCase):
             self.assertEqual(font.getBestCmap(), font["cmap"].getcmap(3, 0).cmap)
             self.assertIsNone(font.getBestCmap(((3, 1),)))
 
+    def test_write_reuses_only_matching_groups(self):
+        manifest = json.loads((ROOT / "system/manifest.json").read_bytes())
+        ledger = json.loads((ROOT / "docs/quality/ledger.json").read_bytes())
+        grouped = q.groups(manifest)
+        key = ("francium", "Francium")
+        before = copy.deepcopy(ledger)
+        changed = grouped[key][0][0]
+        changed["sha256"] = "0" * 64
+
+        def replay(group, entries, collections):
+            return copy.deepcopy(ledger["checks"][group[0]][group[1]])
+
+        with patch.object(q, "containers", return_value=ledger["containers"]), \
+                patch.object(q, "scan", side_effect=replay) as scan:
+            records, _, _ = q.evaluate(manifest, None, ledger, None, write=True)
+            self.assertEqual([c.args[0] for c in scan.call_args_list], [key])
+            self.assertEqual(records, ledger["checks"])
+            self.assertEqual(ledger, before)
+            for filename in ("quality_worker.py", "quality-profile.json", "quality-notes.json",
+                             "requirements-quality.txt"):
+                stale = copy.deepcopy(ledger)
+                stale["checker_inputs"][filename] = "0" * 64
+                scan.reset_mock()
+                q.evaluate(manifest, None, stale, None, write=True)
+                self.assertCountEqual([c.args[0] for c in scan.call_args_list], grouped)
+            scan.reset_mock()
+            q.evaluate(manifest, None, ledger, None)
+            self.assertCountEqual([c.args[0] for c in scan.call_args_list], grouped)
+
     def test_private_mount(self):
         import measure
         with tempfile.TemporaryDirectory() as tmp, patch.object(measure, "directory", return_value=Path(tmp)):

@@ -8,7 +8,7 @@ Exact means every shared advance matches. Partial means at least one differs. Un
 
 Max em is the largest absolute advance difference as a fraction of an em. The nine line indicators use = for agreement and ! for a difference. Read them as hhea ascent, descent and gap, then typographic ascent, descent and gap, Windows ascent and descent, then the useTypoMetrics flag.
 
-Shared character coverage SHA-256 `0338a9f5f8c110cdec8efc6b1bfaac078d589281618d1b66638d775de0be89f3`
+Shared character coverage SHA-256 `f7c91a2f4260388e1b7f12b92721757e3ae65ee3b30baf22ae8097a0a72ed7fc`
 
 ## Argon 1.102 (exact)
 
@@ -366,12 +366,14 @@ Public layout SHA-256 `b334e61776b92fd32fc1a53b79fcadaa5838143288b33390bffbd15ff
 | --- | --- | ---: | ---: | ---: | --- |
 | Iridium-Regular | direct | 513 | 0 | 0 | ========= |
 
-## Francium 1.001 (exact)
+## Francium 1.002 (exact)
 
-Public layout SHA-256 `9ec6ad81484f0a75f7acd9405c9c4d83baa598d556f5ff513579d700fa14b344`
+Public layout SHA-256 `1cd1f5adaed82d0ab45d2f42390a0a6f203fe359b1cdf5778cccc055ecaafb0f`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
+| Francium-Book | direct | 583 | 0 | 0 | ========= |
+| Francium-BookItalic | direct | 583 | 0 | 0 | ========= |
 | Francium-Demi | direct | 583 | 0 | 0 | ========= |
 | Francium-DemiCond | direct | 583 | 0 | 0 | ========= |
 | Francium-DemiItalic | direct | 583 | 0 | 0 | ========= |

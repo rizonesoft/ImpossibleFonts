@@ -30,7 +30,7 @@ class Inventory(unittest.TestCase):
             "cesium": "Regular:gothic Bold:gothicb Italic:gothici BoldItalic:gothicbi",
             "cobalt-mono": "Regular:cour Bold:courbd Italic:couri BoldItalic:courbi",
             "copper": "Regular:comic Bold:comicbd Italic:comici BoldItalic:comicz",
-            "francium": "Medium:framd MediumItalic:framdit Demi:fradm DemiItalic:fradmit Heavy:frahv HeavyItalic:frahvit MediumCond:framdcn DemiCond:fradmcn",
+            "francium": "Book:frabk BookItalic:frabkit Medium:framd MediumItalic:framdit Demi:fradm DemiItalic:fradmit Heavy:frahv HeavyItalic:frahvit MediumCond:framdcn DemiCond:fradmcn",
             "germanium": "Regular:georgia Bold:georgiab Italic:georgiai BoldItalic:georgiaz",
             "gold": "Regular:gara Bold:garabd Italic:garait",
             "iridium": "Regular:impact",
@@ -72,6 +72,21 @@ class Inventory(unittest.TestCase):
                     self.assertIsNotNone(record, key)
                     expected = name if "." in name else name + ".ttf"
                     self.assertEqual({**record, "file": record["file"].lower()}, {"file": expected.lower(), **extras}, key)
+
+    def test_book_assignments(self):
+        entries = json.loads((ROOT / "pack/families.json").read_text())
+        styles = next(f for f in entries["families"] if f["slug"] == "francium")["measured_from"]
+        a, b = "Francium-Book", "Francium-BookItalic"
+        self.assertEqual(m.inventory()["francium"][a], {"file": "FRABK.TTF"})
+        self.assertEqual(styles[b], {"file": "FRABKIT.TTF"})
+        styles[a], styles[b] = styles[b], styles[a]
+        with patch.object(Path, "read_text", return_value=json.dumps(entries)):
+            with self.assertRaisesRegex(ValueError, "unexpected reference inventory"):
+                m.inventory()
+        del styles[b]
+        with patch.object(Path, "read_text", return_value=json.dumps(entries)):
+            with self.assertRaisesRegex(ValueError, "incorrect reference styles"):
+                m.inventory()
 
     def test_variable_metrics(self):
         from fontTools.varLib.instancer import instantiateVariableFont

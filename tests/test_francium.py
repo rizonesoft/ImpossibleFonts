@@ -1,0 +1,276 @@
+"""Francium Book compared with the pack released at e2df789."""
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+from xml.etree import ElementTree
+from xml.sax.saxutils import escape
+
+from fontTools.ttLib import TTFont
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+HOME = ROOT / "families/francium"
+STYLES = ("Book", "Medium", "Demi", "Heavy", "Medium Cond", "Demi Cond")
+
+
+def registered(path):
+    if path.suffix == ".reg":
+        rows = re.findall(r'^"(Franklin Gothic [^"]+)"="([^"]+)"$', path.read_text(), re.M)
+    else:
+        rows = [(a.findtext("family"), a.findtext("accept/family"))
+                for a in ElementTree.parse(path).findall("alias")
+                if a.findtext("family", "").startswith("Franklin Gothic ")]
+    return sorted(rows)
+
+
+class Substitutions(unittest.TestCase):
+    def test_rules(self):
+        expected = sorted(("Franklin Gothic " + style, "Francium " + style) for style in STYLES)
+        for path in (ROOT / "substitution/impossible-os-font-substitutes.reg",
+                     ROOT / "system/impossible-os-font-substitutes.reg",
+                     HOME / "substitution/francium-font-substitutes.reg",
+                     ROOT / "substitution/45-impossible-os-fonts.conf",
+                     HOME / "substitution/46-impossible-os-francium.conf"):
+            with self.subTest(path=path):
+                self.assertEqual(registered(path), expected)
+
+    def test_fontconfig(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            config = base / "test.conf"
+            # A second open family stands in for an installed original, in this process only.
+            for original in (False, True):
+                if original:
+                    for suffix in ("", "Italic"):
+                        with TTFont(HOME / f"fonts/ttf/Francium-Medium{suffix}.ttf") as font:
+                            for key in (1, 16):
+                                font["name"].setName("Franklin Gothic Book", key, 3, 1, 0x409)
+                            font.save(base / f"original{suffix}.ttf")
+                for folder in (ROOT, HOME):
+                    rule, = (folder / "substitution").glob("*.conf")
+                    config.write_text(f'<fontconfig><dir>{escape(str(HOME / "fonts/ttf"))}</dir>'
+                                      f'<dir>{escape(tmp)}</dir><cachedir>{escape(tmp)}/cache</cachedir>'
+                                      f'<include>{escape(str(rule))}</include></fontconfig>')
+                    for suffix, slant in (("", "roman"), ("Italic", "italic")):
+                        result = subprocess.check_output(
+                            ["fc-match", "-f", "%{file}", "Franklin Gothic Book:slant=" + slant],
+                            env=dict(os.environ, FONTCONFIG_FILE=str(config)), text=True)
+                        expected = base / f"original{suffix}.ttf" if original else HOME / f"fonts/ttf/Francium-Book{suffix}.ttf"
+                        self.assertEqual(Path(result), expected)
+
+
+class Publication(unittest.TestCase):
+    def test_recovery(self):
+        import francium as f
+        import molybdenum as tx
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            prior, stage = root / "prior", root / "stage"
+            keys = ["a.ttf", "b.ttf", "c.ttf"]
+            proof = {}
+            for i, key in enumerate(keys):
+                for folder in (root, prior, stage):
+                    folder.mkdir(exist_ok=True)
+                    if folder == stage or i:
+                        (folder / key).write_bytes(b"after" if folder == stage else b"prior")
+                proof[key] = [tx.fingerprint(tx.optional(folder, key)) for folder in (prior, stage)]
+            (root / f.PROOF).parent.mkdir(parents=True)
+            (root / f.PROOF).write_text(json.dumps(proof))
+
+            def publish():
+                f.run(root, prior, stage)
+
+            def original():
+                self.assertEqual([tx.optional(root, key) for key in keys], [None, b"prior", b"prior"])
+
+            replace = tx.replace
+            def fail(path, data):
+                if path == root / "c.ttf" and data == b"after":
+                    raise OSError(28, "disk full")
+                replace(path, data)
+
+            def interrupt(path, data):
+                if data == b"prior":
+                    raise KeyboardInterrupt
+                fail(path, data)
+
+            with patch.object(f, "OUTPUTS", set(keys)):
+                from calcium import locked
+                with locked(root), self.assertRaises(BlockingIOError):
+                    publish()
+                for folder in (root, prior, stage):
+                    p = folder / "b.ttf"
+                    saved = p.read_bytes()
+                    p.write_bytes(b"edited")
+                    with self.assertRaisesRegex(ValueError, "unreviewed|changed"):
+                        publish()
+                    p.write_bytes(saved)
+                temporary = tempfile.NamedTemporaryFile
+
+                def short(*args, **kwargs):
+                    stream = temporary(*args, **kwargs)
+                    write = stream.write
+                    stream.write = lambda data: write(data[:-1] if data == b"after" else data)
+                    return stream
+
+                with patch.object(tx.tempfile, "NamedTemporaryFile", short), self.assertRaises(OSError):
+                    publish()
+                original()
+                with patch.object(tx, "replace", fail), self.assertRaises(OSError):
+                    publish()
+                original()
+                with patch.object(tx, "replace", interrupt), self.assertRaises(KeyboardInterrupt):
+                    publish()
+                p = root / keys[0]
+                p.write_bytes(b"editor")
+                with self.assertRaisesRegex(ValueError, "intervening"):
+                    f.run(root)
+                self.assertEqual(p.read_bytes(), b"editor")
+                p.unlink()
+                f.run(root)
+                original()
+                publish()
+                self.assertEqual([(root / key).read_bytes() for key in keys], [b"after"] * 3)
+
+
+class Designs(unittest.TestCase):
+    def test_prior_faces(self):
+        from test_names import faces, fingerprint
+        baseline = json.loads(Path(__file__).with_name("francium_baseline.json").read_text())
+        observed = {}
+        for slug, name, font in faces(["francium"]):
+            key = name.split("/fonts/")[1].split("#")[0]
+            self.assertEqual(font["head"].modified, 3880569600, key)
+            self.assertEqual(font["name"].getDebugName(5), "Version 1.002")
+            if not Path(key).stem.startswith("Francium-Book"):
+                labels = {str(i): font["name"].getDebugName(i) for i in (1, 2, 4, 6, 16, 17)}
+                observed[key] = [fingerprint(font), labels]
+        self.assertEqual(len(observed), 20)
+        self.assertEqual(observed, baseline)
+
+    def coverage(self, actual, prior):
+        expected = prior.getBestCmap()
+        self.assertEqual(len(expected), 1016)
+        self.assertEqual(actual, expected)
+
+    def test_book(self):
+        import runpy
+        stem = runpy.run_path(str(HOME / "source/geom.py"))["stroke_estimate"]
+        for suffix in ("", "Italic"):
+            ps = "Francium-Book" + suffix
+            for folder, ext in (("ttf", "ttf"), ("woff2", "woff2")):
+                base = HOME / "fonts" / folder
+                with self.subTest(ps=ps, ext=ext), TTFont(base / f"{ps}.{ext}") as font, \
+                        TTFont(base / f"Francium-Medium{suffix}.{ext}") as medium:
+                    name = font["name"].getDebugName
+                    style = "Book Italic" if suffix else "Book"
+                    self.assertEqual([name(i) for i in (1, 2, 3, 4, 6, 16, 17)],
+                                     ["Francium Book", suffix or "Regular", "1.002;RZNT;" + ps,
+                                      "Francium " + style, ps, "Francium", style])
+                    self.assertEqual(font["head"].created, 3880569600)
+                    stat = font["STAT"].table
+                    labels = {stat.DesignAxisRecord.Axis[v.AxisIndex].AxisTag:
+                              (v.Value, name(v.ValueNameID), v.Flags, getattr(v, "LinkedValue", None))
+                              for v in stat.AxisValueArray.AxisValue}
+                    self.assertEqual(labels, {"wght": (400, "Regular", 2, None), "wdth": (100, "Normal", 2, None),
+                                              "BKST": (1, "Book", 0, None),
+                                              "ital": (1, "Italic", 0, None) if suffix else (0, "Roman", 2, 1)})
+                    self.assertEqual(font["OS/2"].usWeightClass, 400)
+                    self.assertEqual(font["OS/2"].fsSelection & 97, 1 if suffix else 64)
+                    self.assertEqual(font["head"].macStyle, 2 if suffix else 0)
+                    for letter in "lH":
+                        self.assertLess(stem(font, letter), stem(medium, letter))
+                    mapping = font.getBestCmap()
+                    self.coverage(mapping, medium)
+                    with self.assertRaises(AssertionError):
+                        self.coverage({k: v for k, v in mapping.items() if k != 65}, medium)
+                    with self.assertRaises(AssertionError):
+                        self.coverage({**mapping, 65: mapping[66], 66: mapping[65]}, medium)
+
+    def test_timestamp_only_and_compression_changes(self):
+        import rebuild
+        with tempfile.TemporaryDirectory() as tmp:
+            home, work = Path(tmp) / "family", Path(tmp) / "work"
+            for folder in (home, work):
+                (folder / "fonts").mkdir(parents=True)
+            for ext in ("ttf", "woff2"):
+                key = f"fonts/Francium-Medium.{ext}"
+                path = HOME / "fonts" / ext / Path(key).name
+                (home / key).write_bytes(path.read_bytes())
+                with TTFont(path, recalcTimestamp=False) as font:
+                    font["head"].modified += 1
+                    font.save(work / key)
+                with self.assertRaisesRegex(ValueError, "bytes differ"):
+                    rebuild.compare_family(home, work, "francium")
+                (work / key).write_bytes(path.read_bytes())
+
+
+class Layout(unittest.TestCase):
+    @staticmethod
+    def shape(font, text, kern=True):
+        import uharfbuzz as hb
+        buffer = hb.Buffer()
+        buffer.add_str(text)
+        buffer.guess_segment_properties()
+        hb.shape(font, buffer, {"kern": kern})
+        return [(g.codepoint, p.x_advance, p.x_offset, p.y_offset)
+                for g, p in zip(buffer.glyph_infos, buffer.glyph_positions)]
+
+    def check_layout(self, font, kern=True):
+        def length(text):
+            return sum(g[1] for g in self.shape(font, text, kern))
+        for pair in ("AV", "To"):
+            self.assertLess(length(pair), sum(map(length, pair)))
+        self.assertEqual(self.shape(font, "a\u0308"), self.shape(font, "ä"))
+        for base in "bdfkpqvxBFPQVX":
+            for accent in "\u0301\u0308":
+                left, mark = self.shape(font, base + accent)
+                self.assertTrue(left[0] and mark[0])
+                self.assertEqual(mark[1], 0)
+                self.assertLess(mark[2], 0, base + accent)
+                body = font.get_glyph_extents(left[0])
+                ink = font.get_glyph_extents(mark[0])
+                self.assertGreater(mark[3] + ink.y_bearing + ink.height, body.y_bearing, base + accent)
+                centre = left[1] + mark[2] + ink.x_bearing + ink.width / 2
+                self.assertTrue(0.25 * left[1] < centre < 0.85 * left[1], base + accent)
+        # With word wrapping, the second word must move below this boundary.
+        whole = length("Annual Report")
+        self.assertTrue(12_000 < whole < 12_500)
+        self.assertLess(max(length("Annual"), length("Report")), 12_000)
+
+    def test_layout(self):
+        import uharfbuzz as hb
+        for suffix in ("", "Italic"):
+            path = HOME / f"fonts/ttf/Francium-Book{suffix}.ttf"
+            with self.subTest(path=path):
+                font = hb.Font(hb.Face(path.read_bytes()))
+                self.check_layout(font)
+                with self.assertRaises(AssertionError):
+                    self.check_layout(font, kern=False)
+
+    def test_clipping(self):
+        from PIL import ImageFont
+        for suffix in ("", "Italic"):
+            path = HOME / f"fonts/ttf/Francium-Book{suffix}.ttf"
+            with TTFont(path) as source:
+                head, os2 = source["head"], source["OS/2"]
+                for size in (12, 16, 24, 48):
+                    font = ImageFont.truetype(str(path), size)
+                    top = -round(size * os2.usWinAscent / head.unitsPerEm)
+                    bottom = round(size * os2.usWinDescent / head.unitsPerEm)
+
+                    def fits(sample, limit):
+                        _, y0, _, y1 = font.getbbox(sample, anchor="ls")
+                        return limit <= y0 < y1 <= bottom
+
+                    sample = "Annual Report 2026 AV To Q\u0301 q\u0308"
+                    self.assertTrue(fits(sample, top), (suffix, size, top, bottom))
+                    self.assertFalse(fits(sample, -size // 2))
+                # Stacked capitals exceed the matching Windows line box.
+                self.assertFalse(fits("Ắ", top))

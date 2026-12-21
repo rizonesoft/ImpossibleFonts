@@ -61,7 +61,7 @@ The 35 system font families of [Impossible OS](https://github.com/rizonesoft/imp
 | [Terbium](families/terbium/docs/README.md) | Trebuchet MS | Fira Sans | OFL-1.1 |
 | [Lutetium Mono](families/lutetium-mono/docs/README.md) | Lucida Console | DejaVu Sans Mono | Bitstream-Vera |
 | [Iridium](families/iridium/docs/README.md) | Impact | Anton | OFL-1.1 |
-| [Francium](families/francium/docs/README.md) | Franklin Gothic Medium and more | Libre Franklin | OFL-1.1 |
+| [Francium](families/francium/docs/README.md) | Franklin Gothic Book and more | Libre Franklin | OFL-1.1 |
 | [Barium](families/barium/docs/README.md) | Bahnschrift | Barlow | OFL-1.1 |
 | [Argon Rounded](families/argon-rounded/docs/README.md) | Arial Rounded MT Bold | Argon 1.101 | OFL-1.1 |
 | [Boron](families/boron/docs/README.md) | Bookman Old Style | TeX Gyre Bonum | LPPL-1.3c |
@@ -140,7 +140,7 @@ The collection-wide Linux configuration is in the repository only. Copy [substit
 
 ## How does Impossible OS use this repository?
 
-`system/` holds exactly what belongs in `C:\Impossible\Fonts`: 262 font files (166 MB), their licences, the substitution list and `manifest.json`, which names every face, its hash and the default for each job. Impossible OS imports that folder at a pinned commit. `python3 tools/os_sync.py status` compares the two repositories, and a daily check turns red when the copy in the OS is not what its pin says.
+`system/` holds exactly what belongs in `C:\Impossible\Fonts`: 264 font files, their licences, the substitution list and `manifest.json`, which names every face, its hash and the default for each job. Impossible OS imports that folder at a pinned commit. `python3 tools/os_sync.py status` compares the two repositories, and a daily check turns red when the copy in the OS is not what its pin says.
 
 Managing fonts (the catalog, the Fonts folder, the viewer and the Settings page) is part of Impossible OS itself, as it is in Windows.
 

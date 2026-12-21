@@ -72,6 +72,7 @@ class Bismuth(unittest.TestCase):
 
         mapping = json.loads((ROOT / "system/manifest.json").read_bytes())["substitutes"]
         self.assertEqual(mapping.pop("Terminal"), "Bismuth")
+        self.assertEqual(mapping.pop("Franklin Gothic Book"), "Francium Book")
         # The other 78 mappings from the 2.011 pack stay unchanged.
         self.assertEqual(hashlib.sha256(json.dumps(mapping, sort_keys=True).encode()).hexdigest(),
                          "169ff9562c4b8788c6c75e2903d6d4d971eec0c7205bf7532d5efb0677858468")

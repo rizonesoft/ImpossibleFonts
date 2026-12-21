@@ -100,7 +100,7 @@ def check_selection(collection, folder, name, weight, italic, filename, index):
         raise ValueError(f"{name} {weight} italic={italic}: {actual} expected {expected}")
 
 
-def read_input(path):
+def read_input(path, *, confirm=True):
     for part in (*reversed(path.parents), path):
         info = part.lstat()
         if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
@@ -111,13 +111,27 @@ def read_input(path):
         if not os.path.samestat(info, os.fstat(stream.fileno())):
             raise ValueError(f"replaced source {path}")
         data = stream.read()
-    if path.lstat() != info or len(data) != info.st_size:
+    # A first read through WSL can update access time without changing the file.
+    after = path.lstat()
+    if (not os.path.samestat(info, after) or len(data) != info.st_size
+            or any(getattr(info, key) != getattr(after, key) for key in (
+                "st_size", "st_mode", "st_nlink", "st_uid", "st_gid", "st_mtime_ns"))):
         raise ValueError(f"changed source {path}")
+    if info.st_ctime_ns != after.st_ctime_ns:
+        # Windows reports creation time as ctime. WSL can recompute this
+        # from access time on first read. Require a second stable, identical read.
+        if (not confirm or os.name != "nt" or info.st_atime_ns == after.st_atime_ns
+                or info.st_birthtime_ns == after.st_birthtime_ns
+                or read_input(path, confirm=False) != data or not os.path.samestat(info, path.lstat())):
+            raise ValueError(f"changed source {path}")
     return data
 
 
-def verify(root, folder):
-    requests = list(cases())
+def verify(root, folder, *, requests=None, model=0):
+    if requests is None:
+        requests = list(cases())
+        if len(requests) != 182:
+            raise ValueError("incomplete Windows selection test")
     with ExitStack() as stack:
         factory = P()
         create = c.WinDLL("dwrite").DWriteCreateFactory
@@ -136,11 +150,9 @@ def verify(root, folder):
                 raise ValueError(f"copy changed for {filename}")
             call(builder, 9, c.c_wchar_p(str(target)))
         fonts = acquire(stack, builder, 6)
-        collection = acquire(stack, factory, 52, fonts, U(0))  # typographic model
+        collection = acquire(stack, factory, 52, fonts, U(model))
         for slug, name, weight, italic, filename, index in requests:
             check_selection(collection, folder, name, weight, italic, filename, index)
-        if len(requests) != 182:
-            raise ValueError("incomplete Windows selection test")
         print(f"DirectWrite verified {len(requests)} selections")
 
 

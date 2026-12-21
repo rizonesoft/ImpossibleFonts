@@ -36,23 +36,31 @@ def inventory(root):
 
 
 def run(root, before=None, stage=None):
+    reviewed(root, before, stage, inventory, PROOF, JOURNAL)
+
+
+def reviewed(root, before, stage, inventory, proof_path, journal):
+    """Install a complete reviewed set, allowing new files only with a null prior hash."""
+    def prior(folder, key):
+        return transaction.optional(folder, key, limit=64 * 1024**2)
+
     with locked(root):
-        proof = json.loads(read(root, PROOF), object_pairs_hook=rebuild.unique)
         paths = inventory(root)
+        proof = json.loads(read(root, proof_path), object_pairs_hook=rebuild.unique)
         if proof.keys() != paths:
             raise ValueError("incomplete publication inventory")
 
         def verify(column):
             for key in paths:
-                if transaction.digest(read(root, key)) != proof[key][column]:
+                if transaction.fingerprint(prior(root, key)) != proof[key][column]:
                     raise ValueError(f"changed during publication {key}")
 
         if before is None:
-            records = json.loads(transaction.read(root, JOURNAL), object_pairs_hook=rebuild.unique)
+            records = json.loads(transaction.read(root, journal), object_pairs_hook=rebuild.unique)
             if records.keys() != paths or any(records[k][1:3] != proof[k] for k in paths):
                 raise ValueError("recovery differs from reviewed inventory")
             del records
-            transaction.recover(root, JOURNAL, paths)
+            transaction.recover(root, journal, paths)
             verify(0)
             return
 
@@ -61,12 +69,12 @@ def run(root, before=None, stage=None):
             for component in (*reversed(folder.absolute().parents), folder.absolute()):
                 rebuild.safe(component)
         for key in sorted(paths):
-            old[key], new[key] = read(before, key), read(stage, key)
-            if [transaction.digest(old[key]), transaction.digest(new[key])] != proof[key]:
+            old[key], new[key] = prior(before, key), read(stage, key)
+            if [transaction.fingerprint(old[key]), transaction.digest(new[key])] != proof[key]:
                 raise ValueError(f"unreviewed bytes {key}")
-            if read(root, key) != old[key]:
+            if prior(root, key) != old[key]:
                 raise ValueError(f"changed during build {key}")
-        transaction.publish(root, old, new, JOURNAL, paths, lambda: verify(1))
+        transaction.publish(root, old, new, journal, paths, lambda: verify(1))
 
 
 if __name__ == "__main__":

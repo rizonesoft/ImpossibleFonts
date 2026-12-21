@@ -4,14 +4,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ttfautohint
 from fontTools.ttLib import TTFont
 from fontTools.otlLib.builder import buildStatTable
-from fontTools.misc.timeTools import timestampNow
 from fontTools.ttLib.woff2 import compress as woff2_compress
 from respace import load_targets, make_plan, apply_plan, side_changes, rekern_exact, set_vertical, sidebearing_report, \
     plan_scaling, apply_scaling
 
-VERSION = "1.001"
+VERSION = "1.002"
+MODIFIED = 3880569600
 # Creation times of the original open faces, fixed across rebuilds.
 CREATED = {
+    "Francium-Book": MODIFIED,
+    "Francium-BookItalic": MODIFIED,
     "Francium-Demi": 3880189395,
     "Francium-DemiCond": 3880189441,
     "Francium-DemiItalic": 3880189404,
@@ -86,20 +88,23 @@ def set_names(f, *, legacy_family, legacy_style, typo_family, typo_style, ps, we
     f['head'].macStyle = (1 if bd else 0) | (2 if it else 0)
     f['head'].fontRevision = float(VERSION)
     f['head'].created = CREATED[ps]
-    f['head'].modified = timestampNow()
+    f.recalcTimestamp = False
+    f['head'].modified = MODIFIED
     if os2.version < 4:
         os2.version = 4
     if 'post' in f:
         f['post'].italicAngle = f['post'].italicAngle if it else 0
 
 
-def stat(f, axes):
+def stat(f, axes, *, link_italic=False):
     """axes: list of (tag, name, value, valuename, elidable)"""
     vals = []
     for tag, name, value, vname, elid in axes:
         v = dict(value=value, name=vname)
         if elid:
             v['flags'] = 0x2
+        if tag == 'ital' and link_italic:
+            v['linkedValue'] = 1
         vals.append(dict(tag=tag, name=name, values=[v]))
     buildStatTable(f, vals, elidedFallbackName=2, macNames=False)
 
@@ -114,7 +119,10 @@ def finish(f, out_dir, ps, log, hint=True):
         data = ttfautohint.ttfautohint(in_file=unh, windows_compatibility=True, hinting_range_max=50,
                                        default_script='latn', fallback_script='latn', no_info=True)
         open(ttf, 'wb').write(data)
-        h = TTFont(ttf); h['head'].flags |= 1 << 3; h.save(ttf)
+        h = TTFont(ttf, recalcTimestamp=False)
+        h['head'].flags |= 1 << 3
+        h['head'].modified = MODIFIED
+        h.save(ttf)
         log.append("  hinted with ttfautohint (Windows compatibility on, range 8-50 ppem)")
     else:
         f.save(ttf)

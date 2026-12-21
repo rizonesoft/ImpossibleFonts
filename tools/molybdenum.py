@@ -71,19 +71,22 @@ def replace(path, data):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
         tmp = Path(stream.name)
         try:
-            stream.write(data)
+            if stream.write(data) != len(data):
+                raise OSError("incomplete publication write")
             stream.flush()
             os.fsync(stream.fileno())
             stream.close()
+            if read(tmp.parent, tmp.name, limit=len(data)) != data:
+                raise OSError("publication readback failed")
             tmp.chmod(0o600 if path.name.endswith("-recovery.json") else 0o644)
             move_new(tmp, path)
         finally:
             tmp.unlink(missing_ok=True)
 
 
-def optional(root, name):
+def optional(root, name, *, limit=None):
     try:
-        return read(root, name)
+        return read(root, name, limit=limit)
     except FileNotFoundError:
         if rebuild.child(root, name).exists():
             raise

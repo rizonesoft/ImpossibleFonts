@@ -217,6 +217,18 @@ class VariableNames(unittest.TestCase):
             with self.assertRaises(ValueError):
                 list(faces(["argon"]))
 
+    def test_windows_input_access_time(self):
+        import os
+        import sys
+        import tempfile
+        sys.path.insert(0, str(ROOT / "tools"))
+        import variable_windows as windows
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "new.ttf"
+            path.write_bytes(b"fresh")
+            os.utime(path, (1, 2))
+            self.assertEqual(windows.read_input(path), b"fresh")
+
     def test_windows_selection(self):
         import sys
         from unittest.mock import patch

@@ -1,3 +1,7 @@
+Francium 1.002 (20 December 2026)
+
+Book and Book Italic use Libre Franklin weight 400. Both inherit the open additions and Argon symbols and have their own advance widths and line settings fitted for Franklin Gothic Book. All original faces keep their outlines and layout. Updated version records and fixed modification times.
+
 Francium 1.000 (15 December 2026): changes from the base font.
 
 Francium is a MODIFIED VERSION of Libre Franklin 3.000 by Pablo Impallari, Rodrigo Fuenzalida and

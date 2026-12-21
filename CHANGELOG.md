@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.019 (20 December 2026)
+
+- Francium 1.002 adds Book and Book Italic at weight 400. Franklin Gothic Book now maps to Francium Book. The existing ten faces retain their drawings and spacing. The catalogue previews Book.
+
 ## 2.018 (20 December 2026)
 
 - Argon 1.102, Germanium 1.102, Gold 1.002, Tellurium Mono 1.001 and Neodymium 1.001 add Variable to each installed variable family name, after the region for Neodymium. Replace earlier variable files and update saved family and local() references. Static names, filenames and CSS aliases are unchanged.

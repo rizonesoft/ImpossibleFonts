@@ -25,7 +25,7 @@ NAV = ('\n<div role="navigation" aria-label="Collection" style="font:14px/1.4 sy
        '<span><a style="color:inherit;text-decoration:underline" '
        'href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/{slug}.zip">'
        'Download {name} (ZIP)</a> from the latest release. The preview may be newer.</span></div>')
-REGULAR = {"bismuth": "Bismuth8x12-Regular", "francium": "Francium-Medium", "silicon": "SiliconText-Regular"}
+REGULAR = {"bismuth": "Bismuth8x12-Regular", "francium": "Francium-Book", "silicon": "SiliconText-Regular"}
 EXTRA = {"indium": ["Indium-SemiBold", "IndiumDisplay-SemiBold"],
          "tungsten-dings": ["TungstenDings2-Regular", "TungstenDings3-Regular"]}
 LICENCES = {"OFL.txt", "LICENSE", "LICENSE.txt", "License.txt", "COPYING", "GUST-FONT-LICENSE.txt", "lppl.txt"}

@@ -1,14 +1,14 @@
-# Francium 1.001
+# Francium 1.002
 
 [Current pack checks](../../../docs/quality/francium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
-[Measured widths](../../../docs/widths.md). 583 to 588 shared characters match in width per style across 8 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
+[Measured widths](../../../docs/widths.md). 583 to 588 shared characters match in width per style across 10 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
 
 Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).
 
-Francium is an American gothic for headings, reports, signs and forms. Eight static styles correspond to **Franklin Gothic** styles.
+Francium is an American gothic for headings, reports, signs and forms. Ten static styles correspond to **Franklin Gothic** styles.
 
-- Version: 1.001 (16 December 2026).
+- Version: 1.002 (20 December 2026).
 - Base: **Libre Franklin** 3.000 by Pablo Impallari, Rodrigo Fuenzalida and Nhung Nguyen (Impallari Type,
   Google Fonts), itself an interpretation of Morris Fuller Benton's 1902 Franklin Gothic. The unmodified
   variable files are in `source/librefranklin/`.
@@ -26,6 +26,8 @@ Francium is an American gothic for headings, reports, signs and forms. Eight sta
 
 | Style | Stands in for | File |
 |-------|---------------|------|
+| Book (400) | Franklin Gothic Book | Francium-Book |
+| Book Italic (400) | Franklin Gothic Book Italic | Francium-BookItalic |
 | Medium (500) | Franklin Gothic Medium | Francium-Medium |
 | Medium Italic (500) | Franklin Gothic Medium Italic | Francium-MediumItalic |
 | Demi (600) | Franklin Gothic Demi | Francium-Demi |
@@ -35,10 +37,7 @@ Francium is an American gothic for headings, reports, signs and forms. Eight sta
 | Medium Cond (500) | Franklin Gothic Medium Cond | Francium-MediumCond |
 | Demi Cond (600) | Franklin Gothic Demi Cond | Francium-DemiCond |
 
-The names are grouped the way Office groups Franklin Gothic: on Windows each weight is its own family
-("Francium Medium", "Francium Demi", "Francium Heavy", "Francium Medium Cond", "Francium Demi Cond"), with
-the italic linked to its upright, so the I button works. Design apps see one family, "Francium", with eight
-styles. Franklin Gothic Book was not part of this release, so Francium has no Book style.
+Legacy Windows applications see a separate Francium Book family with its own italic. Applications using typographic names see Book and Book Italic among ten static Francium styles. The STAT table identifies Book as the design and Regular as weight 400. Making Book the weight label caused DirectWrite to return the upright for a legacy italic request. The older styles retain their original STAT tables.
 
 Files: `fonts/ttf` (TrueType, hinted with ttfautohint for Windows), `fonts/woff2` (web) and
 `fonts/variable` (Francium Variable and Francium Variable Italic, weight 100 to 900, unhinted).
@@ -47,17 +46,14 @@ Franklin Gothic's widths matter.
 
 ## Specimen
 
-Interactive specimen (private page, open from your Claude account): https://claude.ai/artifact/Lv9dLGiqxr7AwekAzCnqBM
-A copy of the page and its web fonts is in `specimen/` (open `specimen/index.html` in a browser).
+Open [the specimen](../specimen/index.html) in a browser to compare the ten styles and edit the samples.
 
 ## What was improved
 
 ![](images/francium-1-base-and-new.png)
 
-1. **Franklin Gothic's widths and line spacing, style by style** (see Metric compatibility). Libre Franklin is
-   wider and lighter than Office's Franklin Gothic, so text set in it ran longer. Each style was made from the
-   Libre Franklin weight whose stems match the Franklin Gothic style, then narrowed and scaled to Franklin
-   Gothic's proportions.
+1. **Book and Book Italic** start from weight 400 of the two Libre Franklin designs. Both preserve the lighter strokes at the same capital height as Medium. See the [design measurements](../source/README.md).
+
 2. **True condensed styles.** Medium Cond and Demi Cond are narrowed with their stems kept at weight, so they
    read as condensed cuts rather than squeezed text.
 3. **New characters in every style**, for text that used to fall back to another font:
@@ -66,32 +62,11 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
      Francium's weight;
    - ſ (long s), ‼ ‛ ‗ ‾ ⁿ ℅, the ligatures ﬀ ﬃ ﬄ and a soft hyphen, built from Libre Franklin's own parts.
 4. **Font tables cleaned up**: TrueType outlines at 2048 units per em, hinting for Windows, Office-style
-   family grouping, STAT table, vendor ID RZNT, embedding set to installable.
+   family grouping, vendor ID RZNT, embedding set to installable.
 
 ## Metric compatibility with Franklin Gothic
 
-Checked by script against the eight Franklin Gothic styles. Results are in `docs/checks/metric-check-1.000.txt`.
-
-- **Advance widths.** Every character that a Francium style shares with its Franklin Gothic style takes that
-  style's exact width: 588 in Medium, 584 in Medium Italic, 583 in each of the other six. Each Franklin
-  Gothic style has 69 to 79 characters Francium does not (Greek, and in some styles private-use symbols, see
-  Coverage).
-- **Line spacing.** The hhea, typo and win values match Franklin Gothic's, with USE_TYPO_METRICS off as in
-  Franklin Gothic, so lines are the same distance apart in every app.
-- **How.** Each outline moved sideways, with the width change shared between its side bearings. Where Franklin
-  Gothic's width was too narrow for the letter, it was narrowed with its stems kept at weight (75 to 145
-  glyphs per style, listed in `docs/checks/build-log-1.000.txt`). Small marks (guillemets, the middle dot,
-  dashes) were scaled down evenly instead, so their shapes stay open. Kerning was adjusted so kerned pairs
-  keep their spacing.
-- **Where matching Franklin Gothic would harm Libre Franklin's design:** nothing was left unmatched. A few
-  accented capitals (Ą, Ǿ, Ў, the Vietnamese horn letters Ư Ứ Ừ Ử Ự) and in the italics ĝ ğ ġ Ľ Ť Ź Ż sit
-  tighter than in Libre Franklin.
-- The weights were chosen so the stems match Franklin Gothic's: Medium from Libre Franklin weight 560, Demi
-  from 690, Heavy from 840. The condensed styles start from a heavier instance so their stems, once narrowed,
-  are as thick as the uprights'.
-- Only advance widths and line-spacing values were read from Franklin Gothic (into a private file, with
-  `tools/measure.py`). No outline, kerning or other data was copied, and no Microsoft file is part of
-  Francium, its source or its zip.
+The [width report](../../../docs/widths.md) lists exact matches per static style. The builder adjusts side bearings and fits individual outlines where needed. It retains the open design’s kerning with spacing adjustments. No licensed drawings or kerning tables enter the build. Kerning, mark placement, fallback and application settings can still change wrapping. Book supplies missing above-mark anchors for b, d, f, k, p, q, v, x, B, F, P, Q, V and X. The new capital anchors share the clearance between the base and line edge. A sample including Q with combining acute and q with combining diaeresis fits at 12, 16, 24 and 48 px. Applications that clip to Windows line metrics can still trim stacked accents on capitals such as Ắ. The previous styles preserve their shaping, including missing attachment on combinations such as Q with acute in Medium.
 
 ## Coverage
 
@@ -102,7 +77,7 @@ Not covered, though Franklin Gothic has them:
 - **Greek** (69 characters). Libre Franklin has no Greek, and drawing it is design work beyond this release.
 - **Private-use symbols** in some Franklin Gothic styles (up to 9). They have no standard meaning.
 
-## How it was checked
+## Historical checks for 1.000
 
 - `fontbakery check-opentype` on the static styles: 0 FAIL, 1 WARN (`docs/checks/fontbakery.txt`). The WARN
   is about the STAT table listing an italic axis value in the upright styles; it does not affect how the
@@ -120,7 +95,7 @@ Not covered, though Franklin Gothic has them:
 
 ## Install
 
-- **Windows:** select the eight files in `fonts/ttf`, right-click and choose Install for all users.
+- **Windows:** select the ten files in `fonts/ttf`, right-click and choose Install for all users.
 - **Linux:** copy the .ttf files to `/usr/share/fonts/impossible-os/` (or `~/.local/share/fonts/`) and run
   `fc-cache -f`.
 - **Web:** use the woff2 files, one `@font-face` rule per style:
@@ -128,8 +103,8 @@ Not covered, though Franklin Gothic has them:
 ```css
 @font-face {
   font-family: "Francium";
-  src: url("Francium-Medium.woff2") format("woff2");
-  font-weight: 500;
+  src: url("Francium-Book.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -150,8 +125,8 @@ Or the variable font: `src: url("FranciumVariable[wght].woff2") format("woff2");
 To have documents that ask for Franklin Gothic use Francium:
 - **Linux (fontconfig):** copy `substitution/46-impossible-os-francium.conf` to `/etc/fonts/conf.d/` and run
   `fc-cache -f`. Franklin Gothic is still used where it is installed.
-- **Windows:** import `substitution/francium-font-substitutes.reg`. It adds five FontSubstitutes entries:
-  Franklin Gothic Medium, Demi, Heavy, Medium Cond and Demi Cond, each to the Francium family of the same
+- **Windows:** import `substitution/francium-font-substitutes.reg`. It adds six FontSubstitutes entries:
+  Franklin Gothic Book, Medium, Demi, Heavy, Medium Cond and Demi Cond, each to the Francium family of the same
   name. Windows applies a substitute even when the original is installed, so import it only where Franklin
   Gothic is not installed.
 

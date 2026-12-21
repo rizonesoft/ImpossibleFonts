@@ -1,0 +1,222 @@
+{
+  "ttf/Francium-Demi.ttf": [
+    "6e9cc286490c18a786c96ea9b2d0002416ce28ad574c9548cb54713ad442270d",
+    {
+      "1": "Francium Demi",
+      "16": "Francium",
+      "17": "Demi",
+      "2": "Regular",
+      "4": "Francium Demi",
+      "6": "Francium-Demi"
+    }
+  ],
+  "ttf/Francium-DemiCond.ttf": [
+    "ed28c2291d8c93239001f64cc177b155700299e210fc7653589a862c3b03838a",
+    {
+      "1": "Francium Demi Cond",
+      "16": "Francium",
+      "17": "Demi Condensed",
+      "2": "Regular",
+      "4": "Francium Demi Condensed",
+      "6": "Francium-DemiCond"
+    }
+  ],
+  "ttf/Francium-DemiItalic.ttf": [
+    "c9a74df84733a45aae7bdbcd28024a3c1dce561fa75271c22a4911a5df015fef",
+    {
+      "1": "Francium Demi",
+      "16": "Francium",
+      "17": "Demi Italic",
+      "2": "Italic",
+      "4": "Francium Demi Italic",
+      "6": "Francium-DemiItalic"
+    }
+  ],
+  "ttf/Francium-Heavy.ttf": [
+    "e0e6efa40a943e22654d144e73da1bbdf0962e392acbf8d896ae3352518a9572",
+    {
+      "1": "Francium Heavy",
+      "16": "Francium",
+      "17": "Heavy",
+      "2": "Regular",
+      "4": "Francium Heavy",
+      "6": "Francium-Heavy"
+    }
+  ],
+  "ttf/Francium-HeavyItalic.ttf": [
+    "7b3c6acfa089a8b17045bb21c4384d19054296f41e1fd776d57cd6297951f2f1",
+    {
+      "1": "Francium Heavy",
+      "16": "Francium",
+      "17": "Heavy Italic",
+      "2": "Italic",
+      "4": "Francium Heavy Italic",
+      "6": "Francium-HeavyItalic"
+    }
+  ],
+  "ttf/Francium-Medium.ttf": [
+    "139e68e5e2c8ff609344603d11848bdba4606bfec2243aac9b12a068e812f3f4",
+    {
+      "1": "Francium Medium",
+      "16": "Francium",
+      "17": "Medium",
+      "2": "Regular",
+      "4": "Francium Medium",
+      "6": "Francium-Medium"
+    }
+  ],
+  "ttf/Francium-MediumCond.ttf": [
+    "fc2f38afab0267f099f653036a9d0a57247e0f72e66f4085cc6d75567ae8ee5d",
+    {
+      "1": "Francium Medium Cond",
+      "16": "Francium",
+      "17": "Medium Condensed",
+      "2": "Regular",
+      "4": "Francium Medium Condensed",
+      "6": "Francium-MediumCond"
+    }
+  ],
+  "ttf/Francium-MediumItalic.ttf": [
+    "00134bef64e9c413955ea3f772ea1205f13bc5ec67a9468b9840116923e9a61e",
+    {
+      "1": "Francium Medium",
+      "16": "Francium",
+      "17": "Medium Italic",
+      "2": "Italic",
+      "4": "Francium Medium Italic",
+      "6": "Francium-MediumItalic"
+    }
+  ],
+  "variable/FranciumVariable-Italic[wght].ttf": [
+    "95503b9b132c8927ee7f38435e8b391097d9cac35173bd33ecfdf854eeeedaa2",
+    {
+      "1": "Francium Variable Thin",
+      "16": "Francium Variable",
+      "17": "Thin Italic",
+      "2": "Italic",
+      "4": "Francium Variable Thin Italic",
+      "6": "FranciumVariable-ThinItalic"
+    }
+  ],
+  "variable/FranciumVariable[wght].ttf": [
+    "ab9d039903f0f0f1d91110869a40ba4922ae8b991a604dd50e3711c687f212b0",
+    {
+      "1": "Francium Variable Thin",
+      "16": "Francium Variable",
+      "17": "Thin",
+      "2": "Regular",
+      "4": "Francium Variable Thin",
+      "6": "FranciumVariable-Thin"
+    }
+  ],
+  "woff2/Francium-Demi.woff2": [
+    "457b8ab56c36bd5191621eb2d141974ff14e9e57a2a9912903b4d88e27399fd0",
+    {
+      "1": "Francium Demi",
+      "16": "Francium",
+      "17": "Demi",
+      "2": "Regular",
+      "4": "Francium Demi",
+      "6": "Francium-Demi"
+    }
+  ],
+  "woff2/Francium-DemiCond.woff2": [
+    "f19cad58a1302f3e44b2f4c75778952c92f0c063117ec0db1e1daf6155fdcb1c",
+    {
+      "1": "Francium Demi Cond",
+      "16": "Francium",
+      "17": "Demi Condensed",
+      "2": "Regular",
+      "4": "Francium Demi Condensed",
+      "6": "Francium-DemiCond"
+    }
+  ],
+  "woff2/Francium-DemiItalic.woff2": [
+    "5c10be74643f759b552370ee64e050cb90995265efe4cdef10c87abe944872e2",
+    {
+      "1": "Francium Demi",
+      "16": "Francium",
+      "17": "Demi Italic",
+      "2": "Italic",
+      "4": "Francium Demi Italic",
+      "6": "Francium-DemiItalic"
+    }
+  ],
+  "woff2/Francium-Heavy.woff2": [
+    "fea3e8c764735fae2bb96087bf0512cce7c86a2b6628b8d6410757c52affdde6",
+    {
+      "1": "Francium Heavy",
+      "16": "Francium",
+      "17": "Heavy",
+      "2": "Regular",
+      "4": "Francium Heavy",
+      "6": "Francium-Heavy"
+    }
+  ],
+  "woff2/Francium-HeavyItalic.woff2": [
+    "67dee570cf25f22fd57cec95362ab22dc74ba768f2580f990278de8d6fd843fc",
+    {
+      "1": "Francium Heavy",
+      "16": "Francium",
+      "17": "Heavy Italic",
+      "2": "Italic",
+      "4": "Francium Heavy Italic",
+      "6": "Francium-HeavyItalic"
+    }
+  ],
+  "woff2/Francium-Medium.woff2": [
+    "fd9c724fc46aea1960bfe3cbad2edf5dbabf8af25884d93cfe25da53f32411e0",
+    {
+      "1": "Francium Medium",
+      "16": "Francium",
+      "17": "Medium",
+      "2": "Regular",
+      "4": "Francium Medium",
+      "6": "Francium-Medium"
+    }
+  ],
+  "woff2/Francium-MediumCond.woff2": [
+    "eebd7a9018181c3bd17f5f83d3d42af5e0ef72d848cb45e1e79e81625cf3a5f5",
+    {
+      "1": "Francium Medium Cond",
+      "16": "Francium",
+      "17": "Medium Condensed",
+      "2": "Regular",
+      "4": "Francium Medium Condensed",
+      "6": "Francium-MediumCond"
+    }
+  ],
+  "woff2/Francium-MediumItalic.woff2": [
+    "a9791eedeab7f4508c10abcb65bdee03417b2047ba2d1388f8f701087139a462",
+    {
+      "1": "Francium Medium",
+      "16": "Francium",
+      "17": "Medium Italic",
+      "2": "Italic",
+      "4": "Francium Medium Italic",
+      "6": "Francium-MediumItalic"
+    }
+  ],
+  "woff2/FranciumVariable-Italic[wght].woff2": [
+    "0310a3edb39cb89431111a962b08a31750a3db375713bc90615702d2985e3a76",
+    {
+      "1": "Francium Variable Thin",
+      "16": "Francium Variable",
+      "17": "Thin Italic",
+      "2": "Italic",
+      "4": "Francium Variable Thin Italic",
+      "6": "FranciumVariable-ThinItalic"
+    }
+  ],
+  "woff2/FranciumVariable[wght].woff2": [
+    "7cdbe54f886bb0e8618dd648e64040b2aaaa58fc60ab59039c0638adc4da5829",
+    {
+      "1": "Francium Variable Thin",
+      "16": "Francium Variable",
+      "17": "Thin",
+      "2": "Regular",
+      "4": "Francium Variable Thin",
+      "6": "FranciumVariable-Thin"
+    }
+  ]
+}

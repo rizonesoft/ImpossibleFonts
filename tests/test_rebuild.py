@@ -432,7 +432,7 @@ class Rebuild(unittest.TestCase):
     def test_sans_names(self):
         replaced = re.compile(r"Arial|Helvetica|Verdana|Tahoma|Trebuchet|Bahnschrift|Franklin Gothic|Impact|Segoe", re.I)
         paths = [p for slug in SANS for p in (ROOT / "families" / slug / "fonts").rglob("*") if p.is_file()]
-        self.assertEqual(len(paths), 166)
+        self.assertEqual(len(paths), 170)
         for path in paths:
             with self.subTest(path=path.name), TTFont(path, lazy=True) as font:
                 self.assertEqual(font["OS/2"].achVendID, "RZNT")
@@ -469,7 +469,7 @@ class Rebuild(unittest.TestCase):
         expected = {
             "argon": (8, 2), "argon-rounded": (4, 0), "vanadium": (9, 0),
             "thallium": (4, 0), "terbium": (18, 0), "barium": (15, 0),
-            "francium": (8, 2), "iridium": (1, 0), "selenium-ui": (10, 2),
+            "francium": (10, 2), "iridium": (1, 0), "selenium-ui": (10, 2),
         }
         catalogue = json.loads((ROOT / "pack/families.json").read_text())["families"]
         self.assertEqual(set(SANS), set(expected))

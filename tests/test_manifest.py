@@ -115,7 +115,7 @@ class Manifest(unittest.TestCase):
             else:
                 expected = "Bismuth 4x6 6x8 8x8 16x8 5x12 7x12 8x12 16x12 12x16 10x18 (OEM 437)"
             self.assertEqual(font["registry_name"], expected)
-        self.assertEqual((len(values), len(faces)), (262, 308))
+        self.assertEqual((len(values), len(faces)), (264, 310))
 
     def test_docs(self):
         doc = (ROOT / "docs/manifest.md").read_text(encoding="utf8")

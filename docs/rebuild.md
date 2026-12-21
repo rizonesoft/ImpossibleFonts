@@ -32,12 +32,12 @@ The reference inventory is every file in families/SLUG/fonts at v2.004. Every pa
 | Thallium | 1.001 | 4 | 0 | 4 | 16 |
 | Terbium | 1.002 | 18 | 0 | 18 | 77 |
 | Barium | 1.001 | 15 | 0 | 15 | 65 |
-| Francium | 1.001 | 8 | 2 | 10 | 108 |
+| Francium | 1.002 | 10 | 2 | 12 | 108 |
 | Iridium | 1.001 | 1 | 0 | 1 | 52 |
 | Selenium UI | 1.101 | 10 | 2 | 12 | 65 |
 | Total | | 77 | 6 | 83 | |
 
-All 166 files change head.fontRevision and name IDs 3, 5 and 10. The generators issue a new unique ID and version and describe each family's design without naming the face it replaces. Vanadium and Thallium also change name IDs 8, 11 and 14. The modification vendor and URL replace reserved branding and the obsolete licence URL was removed. Copyright and licence notices in IDs 0 and 13 remain intact.
+The current sans recipes produce 170 files. In the original migration all 166 files changed head.fontRevision and name IDs 3, 5 and 10. The generators issue a new unique ID and version and describe each family's design without naming the face it replaces. Vanadium and Thallium also change name IDs 8, 11 and 14. The modification vendor and URL replace reserved branding and the obsolete licence URL was removed. Copyright and licence notices in IDs 0 and 13 remain intact.
 
 SeleniumUI-SemiboldItalic.ttf and SeleniumUI-SemiboldItalic.woff2 also change hhea.lineGap. The old recipe hardcoded the same line gap for every style. This style's selected record differs. The corrected generator uses the corresponding record for each style and the default master for each variable font.
 
@@ -264,7 +264,7 @@ To refresh the reports, inspect each new finding privately, update the relevant 
 
 FontBakery checks sibling styles together. OTS checks each desktop outline file and each separately extracted TTC face. The collection also goes through OTS as a container. Neither outline checker accepts Windows bitmap libraries, so each Bismuth FON strike is decoded and compared to the BDF source across all 256 CP437 slots. The FontBakery 1.1 workarounds read Windows symbol maps when there is no Unicode map, treat absent optional MATH coverage as empty in the reachability check and enumerate the CFF glyph order for the monospace width check. No font bytes change. FreeType separately renders every mapped symbol with the symbol map selected.
 
-In CI, shard 0 handles standalone fonts, container checks and FON. Shards 1 through 5 handle Japanese, Korean, Simplified Chinese, Traditional Chinese and Hong Kong TTC faces respectively. All six jobs must pass. Each shard reports only the groups and outline faces it scanned. Only the full command can write reports.
+In CI, shard 0 handles standalone fonts, container checks and FON. Shards 1 through 5 handle Japanese, Korean, Simplified Chinese, Traditional Chinese and Hong Kong TTC faces respectively. All six jobs must pass. Each shard reports only the groups and outline faces it scanned. Only the full command can write reports. A write reuses a complete group when its family, file names, indices, face hashes and checker inputs match the prior ledger. Changing a face or adding or removing a member rescans its whole group. The ledger stores SHA-256 hashes of quality_worker.py, quality-profile.json, quality-notes.json and requirements-quality.txt. A missing or different checker fingerprint invalidates all groups. The initial fingerprints for this migration came from the exact ledger and four inputs at b9ee602. Container and bitmap checks still run on every write. An explicit check always scans its full selection, including unchanged groups.
 
 To recheck a repaired family, append `--group "Neodymium Mono JP"` to the first command, using the exact group name from the ledger. This runs the sibling and face checks for that group and rechecks all TTC and FON containers. Other groups retain their recorded results until their shard or the full check runs.
 
@@ -279,3 +279,9 @@ Keep two separate trees of the publication files with checkout-relative names. P
 After interruption or a failed rollback keep `build/variable-recovery.json` and the retired files in build. Run `python tools/variable.py recover` with the original review inventory. A changed file stops recovery. Preserve that edit separately and reconcile it with its author before restoring the corresponding reviewed state. Recovery checks the entire prior set before a retry. If rollback already succeeded there is no journal and the publish command checks the complete prior set again.
 
 Run `python.exe tools/variable_windows.py` from WSL with Windows Python 3.14 and DirectWrite. The reader uses a private collection in a temporary directory. It checks 182 selections including all ten regional family-only requests at Regular 400 and the underlying Thin 100 resource defaults. Run `node tools/site/variable.mjs` after the browser setup in tools/site to verify the actual fonts rendered for both copies. The portable tests compare decompressed table data against commit 390e1d6cc880dd0383d09d7482c78c98cc4613f3, excluding the release fields, changed identity strings and head checksum and modification time.
+
+## Francium publication and recovery
+
+Start from the reviewed pack prior to the change. Retain its complete public files in a separate prior directory. Build and check the candidate in another directory with the same structure. Compare the paths in tools/francium.py and both hashes per entry in docs/reviews/02-fonts/francium/publication.json against the two directories. A null prior hash denotes a new file. Run `python3 tools/francium.py publish PRIOR CANDIDATE` in the checkout with the pinned requirements. The command takes the root lock and checks both sides and the installed result.
+
+If publication is interrupted and build/francium-recovery.json exists, preserve intervening edits separately and run `python3 tools/francium.py recover`. Resolve any reported conflicting path with its owner first. Recovery verifies the journal against the reviewed pairs and restores the complete prior set, including absence of new files. Compare with the retained prior directory before retrying the same command. Keep the reviewed inputs until pack, site, quality, archive and isolated builds have passed.

@@ -703,10 +703,12 @@
     {
       "slug": "francium",
       "width_claim": "exact",
-      "layout_sha256": "9ec6ad81484f0a75f7acd9405c9c4d83baa598d556f5ff513579d700fa14b344",
+      "layout_sha256": "1cd1f5adaed82d0ab45d2f42390a0a6f203fe359b1cdf5778cccc055ecaafb0f",
       "after": ["argon"],
       "build": [["python3", "-I", "/recipe.py", "francium"]],
       "measured_from": {
+        "Francium-Book": {"file": "FRABK.TTF"},
+        "Francium-BookItalic": {"file": "FRABKIT.TTF"},
         "Francium-Demi": {"file": "FRADM.TTF"},
         "Francium-DemiCond": {"file": "FRADMCN.TTF"},
         "Francium-DemiItalic": {"file": "FRADMIT.TTF"},
@@ -721,10 +723,10 @@
       "protected": false,
       "name": "Francium",
       "role": "document",
-      "replaces": "Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond",
+      "replaces": "Franklin Gothic Book, Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond",
       "base": "Libre Franklin",
-      "widths": "583 to 588 shared characters match in width per style across 8 directly compared styles. All line fields match.",
-      "version": "1.001",
+      "widths": "583 to 588 shared characters match in width per style across 10 directly compared styles. All line fields match.",
+      "version": "1.002",
       "licence": "OFL-1.1",
       "licence_files": [
         "CHANGES-Francium.txt",

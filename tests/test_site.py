@@ -142,7 +142,7 @@ class Publication(unittest.TestCase):
         self.assertEqual({p.name: p.read_bytes() for p in (assets / "licences").iterdir()}, licences)
         for name, source in {
             "Bismuth": "bismuth/fonts/woff2/Bismuth8x12-Regular.woff2",
-            "Francium": "francium/fonts/woff2/Francium-Medium.woff2",
+            "Francium": "francium/fonts/woff2/Francium-Book.woff2",
             "Silicon": "silicon/fonts/woff2/SiliconText-Regular.woff2",
             "Neodymium": "neodymium/specimen/f/NeodymiumSC.woff2",
         }.items():

@@ -1036,8 +1036,8 @@
    "slug": "francium",
    "name": "Francium",
    "role": "document",
-   "replaces": "Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond",
-   "version": "1.001",
+   "replaces": "Franklin Gothic Book, Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond",
+   "version": "1.002",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -8211,10 +8211,148 @@
    "registry_name": "Copper (TrueType)"
   },
   {
+   "file": "Francium-Book.ttf",
+   "slug": "francium",
+   "bytes": 185084,
+   "sha256": "f7abcc23f1861e01b0a1e627211082033a143c07596b59d8002b589b814d1239",
+   "faces": [
+    {
+     "family": "Francium",
+     "style": "Book",
+     "gdi_family": "Francium Book",
+     "full_name": "Francium Book",
+     "postscript_name": "Francium-Book",
+     "registry_name": "Francium Book (TrueType)",
+     "units_per_em": 2048,
+     "ascent": 1877,
+     "descent": -445,
+     "line_gap": 0,
+     "weight": 400,
+     "width": 5,
+     "italic": false,
+     "encoding": "unicode",
+     "code_page_bits": [
+      0,
+      1,
+      2,
+      4,
+      7,
+      8,
+      29
+     ],
+     "scripts": [
+      "Cyrl",
+      "Grek",
+      "Latn"
+     ],
+     "blocks": [
+      {
+       "name": "Basic Latin",
+       "mapped": 52,
+       "assigned": 52
+      },
+      {
+       "name": "Cyrillic",
+       "mapped": 220,
+       "assigned": 248
+      },
+      {
+       "name": "Latin Extended Additional",
+       "mapped": 164,
+       "assigned": 256
+      },
+      {
+       "name": "Latin Extended-A",
+       "mapped": 128,
+       "assigned": 128
+      },
+      {
+       "name": "Latin-1 Supplement",
+       "mapped": 65,
+       "assigned": 65
+      }
+     ],
+     "characters": 1016,
+     "embedding": 0,
+     "index": 0
+    }
+   ],
+   "registry_name": "Francium Book (TrueType)"
+  },
+  {
+   "file": "Francium-BookItalic.ttf",
+   "slug": "francium",
+   "bytes": 201332,
+   "sha256": "b9cdf60ec7b215845918aeed980b95cc857c74b5f0064e48c31f666493f442bc",
+   "faces": [
+    {
+     "family": "Francium",
+     "style": "Book Italic",
+     "gdi_family": "Francium Book",
+     "full_name": "Francium Book Italic",
+     "postscript_name": "Francium-BookItalic",
+     "registry_name": "Francium Book Italic (TrueType)",
+     "units_per_em": 2048,
+     "ascent": 1877,
+     "descent": -445,
+     "line_gap": 0,
+     "weight": 400,
+     "width": 5,
+     "italic": true,
+     "encoding": "unicode",
+     "code_page_bits": [
+      0,
+      1,
+      2,
+      4,
+      7,
+      8,
+      29
+     ],
+     "scripts": [
+      "Cyrl",
+      "Grek",
+      "Latn"
+     ],
+     "blocks": [
+      {
+       "name": "Basic Latin",
+       "mapped": 52,
+       "assigned": 52
+      },
+      {
+       "name": "Cyrillic",
+       "mapped": 220,
+       "assigned": 248
+      },
+      {
+       "name": "Latin Extended Additional",
+       "mapped": 164,
+       "assigned": 256
+      },
+      {
+       "name": "Latin Extended-A",
+       "mapped": 128,
+       "assigned": 128
+      },
+      {
+       "name": "Latin-1 Supplement",
+       "mapped": 65,
+       "assigned": 65
+      }
+     ],
+     "characters": 1016,
+     "embedding": 0,
+     "index": 0
+    }
+   ],
+   "registry_name": "Francium Book Italic (TrueType)"
+  },
+  {
    "file": "Francium-Demi.ttf",
    "slug": "francium",
    "bytes": 189572,
-   "sha256": "e136b945bc44fcd3a70efa9f1af69b3513676d36760688711c05c1d4436971f9",
+   "sha256": "5dabfe0cadcf708160888c4d00eb3d09ac26e65165366ad0407330caaed91f24",
    "faces": [
     {
      "family": "Francium",
@@ -8283,7 +8421,7 @@
    "file": "Francium-DemiCond.ttf",
    "slug": "francium",
    "bytes": 191780,
-   "sha256": "89fb95dc0561e9bc2ef752d9ab5e5396221dc5d5b5812aae5c8b76bb7fd129d6",
+   "sha256": "01db920515f2452ea2706b947aa158f6f7d157789993a1fa93960d07814253a0",
    "faces": [
     {
      "family": "Francium",
@@ -8352,7 +8490,7 @@
    "file": "Francium-DemiItalic.ttf",
    "slug": "francium",
    "bytes": 205504,
-   "sha256": "d2e484adf27328b5b8c31a1c7ad3adb1c5a8ec8ff111f8bd4b28ed4052c83792",
+   "sha256": "c12fa9acc1d5662610d33ca8f6511cdf5ce0ea88ed8a0dbb50ad3c4f38733e09",
    "faces": [
     {
      "family": "Francium",
@@ -8421,7 +8559,7 @@
    "file": "Francium-Heavy.ttf",
    "slug": "francium",
    "bytes": 188216,
-   "sha256": "a891165d0fcdda7a59047521fe6b82bbdef4eaa13f55e5a3ae542262e5a1ad0b",
+   "sha256": "0fe8e1cb0ef07503b018ce216cbee31b180fd532b7ef5e59cfdfb10e77ef21db",
    "faces": [
     {
      "family": "Francium",
@@ -8490,7 +8628,7 @@
    "file": "Francium-HeavyItalic.ttf",
    "slug": "francium",
    "bytes": 207804,
-   "sha256": "d44a2843bb26b15166937d8ab46fb8152f5c17a1a07252fcfdc67c3005f7082e",
+   "sha256": "63cee2c9fc42f4f9e450c5169c424ca7402779427c3e22537030d7ed48e5a3bf",
    "faces": [
     {
      "family": "Francium",
@@ -8559,7 +8697,7 @@
    "file": "Francium-Medium.ttf",
    "slug": "francium",
    "bytes": 186024,
-   "sha256": "d977a15a70cebe9344dd45f1a30c1c751ff18e440a5121135b686bf6a9176f97",
+   "sha256": "edc5448fd051e9fbce65556c4667a238be5fc9ddec6f7628acd631ada55cce4e",
    "faces": [
     {
      "family": "Francium",
@@ -8628,7 +8766,7 @@
    "file": "Francium-MediumCond.ttf",
    "slug": "francium",
    "bytes": 187400,
-   "sha256": "0087c84a86e6308e11b9323377947be8ab8a32321dae502648842df0dbd4a999",
+   "sha256": "2e41d4520b0b72a94ec5aeee2e573f990080b70f35bd90174657b5b0d3c0e655",
    "faces": [
     {
      "family": "Francium",
@@ -8697,7 +8835,7 @@
    "file": "Francium-MediumItalic.ttf",
    "slug": "francium",
    "bytes": 205084,
-   "sha256": "4333b13dc7bb6414136f28f79e66fda5326a9342816a65a4d451c8365bbcd5d6",
+   "sha256": "0109b63fb7e3b6016987e5a80f55d6a9606384a582ce5884092d22cdf92f2fe1",
    "faces": [
     {
      "family": "Francium",
@@ -31635,6 +31773,7 @@
   "Consolas": "Nickel Mono",
   "Courier New": "Cobalt Mono",
   "DengXian": "Neodymium SC",
+  "Franklin Gothic Book": "Francium Book",
   "Franklin Gothic Demi": "Francium Demi",
   "Franklin Gothic Demi Cond": "Francium Demi Cond",
   "Franklin Gothic Heavy": "Francium Heavy",

@@ -215,6 +215,34 @@ def containers(manifest):
     return result
 
 
+CHECKER_FILES = ("quality_worker.py", "quality-profile.json", "quality-notes.json", "requirements-quality.txt")
+
+
+def checker_inputs():
+    return {name: digest((ROOT / "tools" / name).read_bytes()) for name in CHECKER_FILES}
+
+
+def reusable(group, key, entries, profile):
+    """A family result covers the whole set of named faces, including TTC indices."""
+    if not group or group.get("name") != key[1]:
+        return False
+    faces = group["faces"]
+    expected = {f"{item['file']}#{index}": item["sha256"] for item, index in entries}
+    if len(expected) != len(entries) or faces.keys() != expected.keys():
+        return False
+    for name, sha in expected.items():
+        if faces[name]["sha256"] != sha or faces[name]["ots"] != "PASS":
+            return False
+    for kind, row in [("family", group["family"]), *(("face", face) for face in faces.values())]:
+        outcomes = row["outcomes"]
+        if len(outcomes) != len(profile[kind]) or set(outcomes) - set("PSIWF"):
+            return False
+        failed = {cid for cid, status in zip(profile[kind], outcomes) if status == "F"}
+        if failed != row["failures"].keys():
+            return False
+    return True
+
+
 def render(manifest, records, extra, notes):
     reports = {}
     for family in manifest["families"]:
@@ -254,7 +282,7 @@ def render(manifest, records, extra, notes):
             rows.append(f"- `{cid}` ({count}). {cause}")
         require(affected.keys() == notes.get(slug, {}).keys(), f"stale explanations for {slug}")
         reports[slug + ".md"] = ("\n".join(rows) + "\n").encode()
-    ledger = {"profile": json.loads((ROOT / "tools/quality-profile.json").read_bytes()),
+    ledger = {"checker_inputs": checker_inputs(), "profile": json.loads((ROOT / "tools/quality-profile.json").read_bytes()),
               "checks": records, "containers": extra,
               "versions": (ROOT / "tools/requirements-quality.txt").read_text().splitlines()}
     reports["ledger.json"] = (json.dumps(ledger, indent=2, sort_keys=True) + "\n").encode()
@@ -267,7 +295,7 @@ def shard_for(key):
     return 0
 
 
-def evaluate(manifest, shard, previous, selected):
+def evaluate(manifest, shard, previous, selected, *, write=False):
     grouped = groups(manifest)
     active = [key for key in grouped if (shard is None or shard_for(key) == shard)
               and (selected is None or key[1] == selected)]
@@ -289,6 +317,20 @@ def evaluate(manifest, shard, previous, selected):
             if key not in active:
                 records[key[0]][key[1]] = previous["checks"][key[0]][key[1]]
     extra = containers(manifest) if shard in (None, 0) else previous["containers"]
+
+    if write:
+        require(shard is None and selected is None, "cannot publish partial checks")
+        if previous and previous.get("checker_inputs") == checker_inputs():
+            profile = json.loads((ROOT / "tools/quality-profile.json").read_bytes(), object_pairs_hook=rebuild.unique)
+            for key in grouped:
+                group = previous["checks"].get(key[0], {}).get(key[1])
+                if reusable(group, key, grouped[key], profile):
+                    records[key[0]][key[1]] = group
+            active = [key for key in active if key[1] not in records[key[0]]]
+        summary += f" ({len(grouped) - len(active)} groups reused, {len(active)} scanned)"
+        # A write establishes results for changed faces. Checks below still
+        # run their entire selection and compare failures with the ledger.
+        previous = None
 
     # TTC members share the same verified bytes for this run only.
     collections = {}
@@ -324,8 +366,7 @@ def evaluate(manifest, shard, previous, selected):
 def inputs():
     snapshot = pack.inputs(ROOT)
     paths = [*rebuild.tree(ROOT / "system"), *rebuild.tree(ROOT / "families/bismuth/fonts/bdf"),
-             *(ROOT / "tools" / name for name in ("quality-notes.json", "quality-profile.json",
-                                                  "requirements-quality.txt", "quality_worker.py"))]
+             *(ROOT / "tools" / name for name in CHECKER_FILES)]
     for path in paths:
         info = rebuild.safe(path).stat()
         snapshot[path] = info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
@@ -348,17 +389,21 @@ def run(write, shard, selected):
                 name, wanted = pin.split("==")
                 require(version(name) == wanted, "use the pinned quality environment")
             manifest, holds = pack.plan(ROOT)
-            require(len(manifest["families"]) == 35 and len(manifest["fonts"]) == 262
-                    and sum(len(i["faces"]) for i in manifest["fonts"]) == 308, "unexpected pack inventory")
+            require(len(manifest["families"]) == 35 and len(manifest["fonts"]) == 264
+                    and sum(len(i["faces"]) for i in manifest["fonts"]) == 310, "unexpected pack inventory")
             expected = {name: pack.digest(data) for name, data in holds.items()}
             require(pack.inventory(ROOT / "system") == expected, "pack differs from sources")
             for item in manifest["fonts"]:
                 require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*\.(ttf|ttc|fon)", item["file"])
                         and re.fullmatch(r"[a-z0-9-]+", item["slug"]), "invalid font path")
             verify()
-            previous = None if write else json.loads((folder / "ledger.json").read_bytes(),
-                                                      object_pairs_hook=rebuild.unique)
-            records, extra, summary = evaluate(manifest, shard, previous, selected)
+            ledger = folder / "ledger.json"
+            previous = None if write and not ledger.exists() else json.loads(
+                ledger.read_bytes(), object_pairs_hook=rebuild.unique)
+            if write:
+                records, extra, summary = evaluate(manifest, shard, previous, selected, write=True)
+            else:
+                records, extra, summary = evaluate(manifest, shard, previous, selected)
             notes = json.loads((ROOT / "tools/quality-notes.json").read_bytes(), object_pairs_hook=rebuild.unique)
             reports = render(manifest, records, extra, notes)
             verify()

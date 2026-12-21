@@ -1,4 +1,10 @@
 {
+  "checker_inputs": {
+    "quality-notes.json": "b192e7e56e00e37efa0da8814eb63971abf10b8405f6e0b7efcadc3320838662",
+    "quality-profile.json": "fd0b9270ec5749d44d4d8088f2873069dca70f1e6a0d24d9a15e018ec6f80b61",
+    "quality_worker.py": "ba975ff02c100e79cacf4fda4d5c5e1d7410d0fbaae3ffd4bb17ec14cc80f278",
+    "requirements-quality.txt": "414c4433f39d2e4539e0f65f1688668121556156f3a2d831279f6c8b8df9a57b"
+  },
   "checks": {
     "argon": {
       "Argon": {
@@ -937,6 +943,24 @@
     "francium": {
       "Francium": {
         "faces": {
+          "Francium-Book.ttf#0": {
+            "failures": {
+              "family/win_ascent_and_descent": "7a7193f0f9f2fd7f429a72b98b6e1c9f63a808263102bb4c92f54e6e4313aad0",
+              "os2_metrics_match_hhea": "69e306794a31d58ab60f1d2dc2449485a89db6b83f8270010c963923334796cc"
+            },
+            "ots": "PASS",
+            "outcomes": "PPPSPPPPSSSPWPPPFPSSPSPPISPSPPWSPWPPPSPPPPPSSSSPPPPSSSPPPPPSPPPPPSPPPPPSPPPSPPSSSSSSSSPFPWISPSPWPISPPPWPWPSSSSSPPPP",
+            "sha256": "f7abcc23f1861e01b0a1e627211082033a143c07596b59d8002b589b814d1239"
+          },
+          "Francium-BookItalic.ttf#0": {
+            "failures": {
+              "family/win_ascent_and_descent": "7a7193f0f9f2fd7f429a72b98b6e1c9f63a808263102bb4c92f54e6e4313aad0",
+              "os2_metrics_match_hhea": "69e306794a31d58ab60f1d2dc2449485a89db6b83f8270010c963923334796cc"
+            },
+            "ots": "PASS",
+            "outcomes": "PPPSPPPPSSSPWPPPFPSSPSPPISPSPPWSPWPPPSPPPPPSSSSPPPPSSSPPPPPSPPPPPSPPPPPSPPPSPPSSSSSSSSPFPPISPSPWPISPPPWPWPSSSSSPPPP",
+            "sha256": "b9cdf60ec7b215845918aeed980b95cc857c74b5f0064e48c31f666493f442bc"
+          },
           "Francium-Demi.ttf#0": {
             "failures": {
               "family/win_ascent_and_descent": "7a7193f0f9f2fd7f429a72b98b6e1c9f63a808263102bb4c92f54e6e4313aad0",
@@ -944,7 +968,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPPPPSSSPWPPPFPSSPSPPISPSPPWSPWPPPSPPPPPSSSSPPPPSSSPPPPPSPPPPPSPPPPPSPPPSPPSSSSSSSSPFPWISPSPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "e136b945bc44fcd3a70efa9f1af69b3513676d36760688711c05c1d4436971f9"
+            "sha256": "5dabfe0cadcf708160888c4d00eb3d09ac26e65165366ad0407330caaed91f24"
           },
           "Francium-DemiCond.ttf#0": {
             "failures": {
@@ -953,7 +977,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPPPPSSSPWPPPFPSSPSPPISPSPPWSPWPPPSPPPPPSSSSPPPPSSSPPPPPSPPPPPSPPPPPSPPPSPPSSSSSSSSPFPWISPSPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "89fb95dc0561e9bc2ef752d9ab5e5396221dc5d5b5812aae5c8b76bb7fd129d6"
+            "sha256": "01db920515f2452ea2706b947aa158f6f7d157789993a1fa93960d07814253a0"
           },
           "Francium-DemiItalic.ttf#0": {
             "failures": {
@@ -962,7 +986,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPPPPSSSPWPPPFPSSPSPPISPSPPWSPWPPPSPPPPPSSSSPPPPSSSPPPPPSPPPPPSPPPPPSPPPSPPSSSSSSSSPFPPISPSPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "d2e484adf27328b5b8c31a1c7ad3adb1c5a8ec8ff111f8bd4b28ed4052c83792"
+            "sha256": "c12fa9acc1d5662610d33ca8f6511cdf5ce0ea88ed8a0dbb50ad3c4f38733e09"
           },
           "Francium-Heavy.ttf#0": {
             "failures": {
@@ -971,7 +995,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPPPPSSSPWPPPFPSSPSPPISPSPPWSPWPPPSPPPPPSSSSPPPPSSSPPPPPSPPPPPSPPPPPSPPPSPPSSSSSSSSPFPWISPSPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "a891165d0fcdda7a59047521fe6b82bbdef4eaa13f55e5a3ae542262e5a1ad0b"
+            "sha256": "0fe8e1cb0ef07503b018ce216cbee31b180fd532b7ef5e59cfdfb10e77ef21db"
           },
           "Francium-HeavyItalic.ttf#0": {
             "failures": {
@@ -980,7 +1004,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPPPPSSSPWPPPFPSSPSPPISPSPPWSPWPPPSPPPPPSSSSPPPPSSSPPPPPSPPPPPSPPPPPSPPPSPPSSSSSSSSPFPWISPSPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "d44a2843bb26b15166937d8ab46fb8152f5c17a1a07252fcfdc67c3005f7082e"
+            "sha256": "63cee2c9fc42f4f9e450c5169c424ca7402779427c3e22537030d7ed48e5a3bf"
           },
           "Francium-Medium.ttf#0": {
             "failures": {
@@ -989,7 +1013,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPPPPSSSPWPPPFPSSPSPPISPSPPWSPWPPPSPPPPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPWISPSPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "d977a15a70cebe9344dd45f1a30c1c751ff18e440a5121135b686bf6a9176f97"
+            "sha256": "edc5448fd051e9fbce65556c4667a238be5fc9ddec6f7628acd631ada55cce4e"
           },
           "Francium-MediumCond.ttf#0": {
             "failures": {
@@ -998,7 +1022,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPPPPSSSPWPPPFPSSPSPPISPSPPWSPWPPPSPPPPPSSSSPPPPSSSPPPPPSPPPPPSPPPPPSPPPSPPSSSSSSSSPFPWISPSPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "0087c84a86e6308e11b9323377947be8ab8a32321dae502648842df0dbd4a999"
+            "sha256": "2e41d4520b0b72a94ec5aeee2e573f990080b70f35bd90174657b5b0d3c0e655"
           },
           "Francium-MediumItalic.ttf#0": {
             "failures": {
@@ -1007,7 +1031,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPPPPSSSPWPPPFPSSPSPPISPSPPWSPWPPPPPPPPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPWISPSPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "4333b13dc7bb6414136f28f79e66fda5326a9342816a65a4d451c8365bbcd5d6"
+            "sha256": "0109b63fb7e3b6016987e5a80f55d6a9606384a582ce5884092d22cdf92f2fe1"
           }
         },
         "family": {
