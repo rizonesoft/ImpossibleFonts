@@ -374,22 +374,40 @@ The font it replaces has these letters, so a document that uses them mixes two d
 The font it replaces has these letters, so a document that uses them mixes two designs today.
 
 **Phase:** 2
-**Needs:** none
+**Needs:** windows-host
 **Surface:** no
+
+**Threat model:** Python 3.13 recipes and Python 3.13 or 3.14 callers on WSL with licensed Windows, and Linux CI with open fixtures only. One writer: this run holds the tree, and `tools/rebuild.py` holds the rebuild lock while it builds in `build/`. The inputs are pinned open fonts. Reject a missing, changed, linked or special donor through the existing staging in `tools/rebuild.py`. Consolas, its measurements and the selection identifier never enter Git, logs or reports. The prior release is the durable record of a publication in progress: every published path is tracked, so an interrupted or failed copy is recovered with `git restore` of those paths and repeated, and a file that differs from `HEAD` before the copy stops it.
+
+**Corrected 2026-12-22:** The old checkpoint passed with every letter absent, the Needs left out the licensed host that the width match requires, and the items asked for kerning, which a one-cell font must not have. Inconsolata has no Cyrillic. The OFL Source Code Pro 1.026 roman has all 96 letters, the same 200 to 900 weight range and close proportions, so it is the donor, by the pinned Google Fonts commit that the other bases use. Its reserved name Source is not used in any name of ours. Its italic has no Cyrillic, and none is needed: the Nickel Mono italics are slanted from the upright masters. Inconsolata LGC, which the family docs suggested, has too few weights for eight.
+
+The contract:
+
+1. The inventory is the 96 letters of `tests/test_calcium.py` (Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian, both cases). Consolas maps all 96 in all four of its styles, so the direct comparison has no exception. U+02BC is already mapped.
+2. `source/tools/cyrillic.py` extends the three upright masters before the italics are slanted and the variable fonts are built, so statics, variables and web fonts share one drawing. A letter shaped like a Latin one is a component of Inconsolata's letter. The others are fitted from the donor at weights 200, 400 and 800 for the masters 200, 400 and 900, where the stems and the ink agree.
+3. Every letter, and every regional form, advances one cell. Upright ink drawn from the donor stays at least 20 units inside the cell in every style, so no pair touches without kerning. No Cyrillic kerning may exist.
+4. Serbian and Macedonian get the donor's own form of б (U+0431) through `locl`. The donor has no Bulgarian forms, and the docs say so.
+5. NFC and NFD text give the same glyphs. No letter crosses the Windows line box. The 1,295 existing characters keep their outlines and advances, the features `ss01`, `ss02`, `ss03`, `zero`, `dlig` and `frac` keep working in Latin text, and box drawing stays upright.
+6. OS/2 adds Unicode range 9 and code page 1251 and claims nothing else new.
+7. The negative control is the released 1.001 font set: `tests/fixtures/nickel-mono/` keeps the OFL 1.001 Regular and Italic desktop files, the upright variable font and the licence with their digests, and the coverage assertion that the new fonts pass must fail on each. A missing fixture or zero cases fails.
+8. The width audit in `tools/widths.py` counts the 96 letters in the four directly compared styles, and a test changes one advance by one unit and removes one measurement, and expects a refusal each time.
+9. Version 1.002 moves in the fonts, the catalogue, the docs, both specimens and the change log together, with the width report, quality report, Windows clipping record and publication numbers refreshed.
+10. After the last licensed use, `tools/rebuild.py --all --retire` rebuilds all families equal to the published files and retires the selection. Installation in Windows is proved by section 7's process-private pack check on the new files. The release tag, tree id and message to the OS lane come after green CI, and only a matching pin in the OS proves adoption.
 
 **Build order:**
 
-1. Record what the original covers. Done when: the list has its public source.
-2. Draw one style, then the others. Done when: all are whole.
+1. Write the coverage test and the released fixtures. Done when: the test fails on 1.001 for the missing letters.
+2. Extend the masters and rebuild. Done when: all 36 files pass the test.
+3. Refresh docs, specimens, reports and pack. Done when: the whole test suite and the pack check pass.
 
-- [ ] List the scripts and letters the original of `nickel-mono` covers, from its public documentation, in the family docs. Done when: each has its source. Cheaper substitute: memory.
-- [ ] Add the Russian, Ukrainian, Bulgarian, Serbian and Macedonian alphabets in all 16 static styles, one cell wide. Done when: a test finds every letter of each alphabet in every style. Cheaper substitute: Regular only.
-- [ ] Match the widths of the original with the private measurements. Done when: `tools/widths.py` counts the new letters as equal. Cheaper substitute: the widths of the base.
-- [ ] Place accents and kern the new letters, and look at them at 9 to 16 px and large. Done when: the pictures are in the review. Cheaper substitute: default spacing.
-- [ ] Say in the docs that no native reader has reviewed them. Done when: the sentence is on the specimen page too. Cheaper substitute: silence.
+- [ ] State in `families/nickel-mono/docs/README.md` which scripts and code pages Consolas covers, from [Microsoft's Consolas page](https://learn.microsoft.com/en-us/typography/font-list/consolas), apart from the letters added here, and correct the sentence that names Inconsolata LGC. Done when: the docs cite the source and both donors, and `OFL.txt` carries both copyright lines. Cheaper substitute: memory.
+- [ ] Pin the donor in `pack/bases.json` and draw the 96 letters in `families/nickel-mono/source/tools/cyrillic.py`. Done when: `tests/test_nickel.py` finds every letter with ink, one cell wide and inside the cell and the line box in all 16 desktop, 2 variable (at all eight weights) and 18 web fonts, and the isolated rebuild equals the published files. Cheaper substitute: Regular only.
+- [ ] Count the letters against Consolas in `tools/widths.py`. Done when: `docs/widths.md` says that each of the four paired styles matches all 96, and the test's one-unit change and missing measurement are refused. Cheaper substitute: the widths of the base.
+- [ ] Check accents, the regional form and the preserved glyphs with HarfBuzz in `tests/test_nickel.py`, and look at every style at 9 to 16 px and large. Done when: the test fails on a planted wrong form, a planted kern and a moved existing point, and the sheets and what they show are in `docs/reviews/02-fonts/nickel-mono/`. Cheaper substitute: the font viewer.
+- [ ] Say in the docs and on both specimen pages that no native reader has reviewed the letters, and refresh the counts there. Done when: the test reads the sentence and the measured counts from all three. Cheaper substitute: silence.
 - [ ] Commit: `nickel-mono: Cyrillic`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p test_nickel.py` passes on the new fonts and rejects the released 1.001 fixtures, and `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0.
 
 ## 10. Cyrillic in the serif families
 
