@@ -327,22 +327,26 @@ Test ordinary name selection in real desktop programs on the Windows host with t
 The font it replaces has these letters, so a document that uses them mixes two designs today.
 
 **Phase:** 2
-**Needs:** none
+**Needs:** windows-host
 **Surface:** no
+
+**Threat model:** WSL and Linux CI rebuild pinned OFL sources offline. Only the licensed Windows reader handles Georgia. Keep private measurements, caches, identifiers and original drawings out of the repository and logs. Reject changed, missing, linked, special, malformed or oversized inputs. Bound the lifetime of build processes. Stage and verify the publication, protect concurrent edits and recover from interruptions and failed writes.
+
+**Corrected 2026-12-21:** The original checkpoint accepted a rebuilt manifest with every required letter still absent. Gelasio lacks the full alphabets. Use the existing Source Serif 4 upright and italic variable pins from Silicon with attribution and licence. Extend both variable designs before cutting the eight static faces. Preserve existing small caps without promising small caps in the new scripts. The licensed Windows host supplies measurements for the four styles that correspond to Georgia.
 
 **Build order:**
 
-1. Record what the original covers. Done when: the list has its public source.
-2. Draw one style, then the others. Done when: all are whole.
+1. Establish the letter lists, evidence and failing coverage tests. Done when: the tests reject the previous release.
+2. Fit both masters, derive all weights, then publish and verify the complete family. Done when: installed, web and variable resources agree.
 
-- [ ] List the scripts and letters the original of `germanium` covers, from its public documentation, in the family docs. Done when: each has its source. Cheaper substitute: memory.
-- [ ] Add monotonic Greek and the Russian, Ukrainian, Bulgarian, Serbian and Macedonian alphabets in the eight static styles. Done when: a test finds every letter of each alphabet in every style. Cheaper substitute: Regular only.
-- [ ] Match the widths of the original with the private measurements. Done when: `tools/widths.py` counts the new letters as equal. Cheaper substitute: the widths of the base.
-- [ ] Place accents and kern the new letters, and look at them at 9 to 16 px and large. Done when: the pictures are in the review. Cheaper substitute: default spacing.
-- [ ] Say in the docs that no native reader has reviewed them. Done when: the sentence is on the specimen page too. Cheaper substitute: silence.
+- [ ] Document Georgia's public script and code page evidence separately from the exact alphabets added. Done when: the family docs cite the sources and credit both pinned OFL donors. Cheaper substitute: memory.
+- [ ] Add 69 monotonic Greek and 96 Cyrillic letters for Russian, Ukrainian, Bulgarian, Serbian and Macedonian and the supporting punctuation. Done when: independent tests find distinct encoded glyphs, visible ink and Windows support flags in all ten desktop and ten web resources, including variable instances at all four weights. Cheaper substitute: Regular only.
+- [ ] Match the new letter advances in Regular, Italic, Bold and Bold Italic to private measurements and verify interpolation separately. Done when: tools/widths.py rejects a missing or unequal new letter in each paired face, including when the overall verdict stays partial, and existing widths and line metrics are preserved. Cheaper substitute: the widths of the base.
+- [ ] Place accents, kern the scripts and include Bulgarian, Serbian and Macedonian localized forms. Done when: HarfBuzz verifies the actual substitutions, advances and pair adjustments on desktop and web, pictures at 9 to 16 px and large are reviewed for all eight styles and Windows clipping changes are individually checked. Cheaper substitute: default spacing.
+- [ ] Update specimens, family docs, catalogue, substitution files, Titanium comparisons, measured counts, quality and publication records. Done when: the family docs and specimen disclose the absence of native reader review and distinguish script coverage from small caps, proof tests still reject false counts and the generated pack and site agree. Cheaper substitute: silence.
 - [ ] Commit: `germanium: Greek and Cyrillic`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p test_germanium.py` rejects the prior release and passes on the new fonts. `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0.
 
 ## 9. Cyrillic in Nickel Mono
 
