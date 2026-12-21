@@ -1217,7 +1217,7 @@
    "name": "Titanium",
    "role": "document",
    "replaces": "Times New Roman, Times",
-   "version": "1.001",
+   "version": "1.002",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -28957,7 +28957,7 @@
    "file": "Titanium-Bold.ttf",
    "slug": "titanium",
    "bytes": 850512,
-   "sha256": "4cdb955c85d2816aefec4042c098630c34936bcdd99ef8b7fadcac2d023f8846",
+   "sha256": "8ad44850c585ab3f6d04f86aa5d0a1ee49b72e104c920727cb79098d79072fa8",
    "faces": [
     {
      "family": "Titanium",
@@ -29145,7 +29145,7 @@
    "file": "Titanium-BoldItalic.ttf",
    "slug": "titanium",
    "bytes": 849416,
-   "sha256": "db1d3f0c953660c0b1dfda72d8b61a705c2dc92d3e8efc7dee62f8c3476e4459",
+   "sha256": "156c6827c8c4319724cafc205823b0cb637b0c91ac6ebdc179dbe89dac6a20cd",
    "faces": [
     {
      "family": "Titanium",
@@ -29333,7 +29333,7 @@
    "file": "Titanium-Italic.ttf",
    "slug": "titanium",
    "bytes": 845480,
-   "sha256": "1b60f9f03582fa0be572813ccce9e1b5f3eed9ade9337e0b66a57872f297c27b",
+   "sha256": "054ec6414ad0ff2acbb676e9fdf900996c597f471634d0c2185d385c9a611df0",
    "faces": [
     {
      "family": "Titanium",
@@ -29521,7 +29521,7 @@
    "file": "Titanium-Regular.ttf",
    "slug": "titanium",
    "bytes": 787356,
-   "sha256": "9eac49d86d710549effae8d0ed20a61e4c9e36e3b118f675903ec444b559acea",
+   "sha256": "554d58c1e98cb1c711afcffa437819dfd8b2e8b40a8fe3c1c5503aa1c93577be",
    "faces": [
     {
      "family": "Titanium",

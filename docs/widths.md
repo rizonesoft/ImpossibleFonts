@@ -1,6 +1,6 @@
 # Widths and line metrics
 
-Measured on 2026-12-20.
+Measured on 2026-12-21.
 
 11 families match every shared advance across directly compared styles. The counts cover the listed desktop and web pairs. Variable files use the default instance. A match does not guarantee the same line breaks. Kerning, shaping and fallback also affect layout.
 
@@ -27,7 +27,7 @@ Public layout SHA-256 `4f4fff8bc823fdef50a0d8b42f624aacadc2472a6edc9bdcf7d04740c
 | Argon-Italic[wght] | unpaired | null | null | null | null |
 | Argon[wght] | unpaired | null | null | null | null |
 
-## Titanium 1.001 (partial)
+## Titanium 1.002 (partial)
 
 Public layout SHA-256 `230c6463eb79fb5edca20230b4253c754d38b32aa0a1a7901128aef5c40f4212`
 

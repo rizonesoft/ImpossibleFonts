@@ -1,6 +1,6 @@
 Windows Registry Editor Version 5.00
 
-; Titanium 1.000: FontSubstitutes entries (15 December 2026).
+; Titanium 1.002: FontSubstitutes entries (21 December 2026).
 ; Windows applies a substitute even when the original is installed, so import this only
 ; where Times New Roman is NOT installed (such as Impossible OS). Install Titanium first,
 ; then sign out and back in. The collection file impossible-os-font-substitutes.reg holds these lines too.

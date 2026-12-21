@@ -1,11 +1,11 @@
-# Titanium 1.001
+# Titanium 1.002
 
 FontBakery 1.1.0 universal, offline. OTS 9.2.0. Indices start at zero.
 See the [check ledger](ledger.json) and [check order](../../tools/quality-profile.json).
 
 | File and index or family | OTS | Pass | Skip | Info | Warn | Fail |
 | --- | --- | --- | --- | --- | --- | --- |
-| Titanium | Family | 7 | 2 | 0 | 1 | 2 |
+| Titanium | Family | 8 | 2 | 0 | 0 | 2 |
 | Titanium-Bold.ttf#0 | PASS | 62 | 36 | 4 | 9 | 4 |
 | Titanium-BoldItalic.ttf#0 | PASS | 64 | 35 | 3 | 9 | 4 |
 | Titanium-Italic.ttf#0 | PASS | 62 | 35 | 4 | 10 | 4 |

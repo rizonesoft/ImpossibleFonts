@@ -151,7 +151,7 @@ footer{{font-size:14px;color:var(--mute)}}
 </style></head><body>
 <header class="band"><div class="wrap hero">
 <div><h1>{N}</h1><p class="lede">{esc(C['lede'])}</p>
-<p class="lede" style="color:var(--mute);font-size:15px">Stand-in for {C['repl']} · base {B} · SIL Open Font License 1.1 · version {'1.001' if fam == 'ti' else '1.000'}</p></div>
+<p class="lede" style="color:var(--mute);font-size:15px">Stand-in for {C['repl']} · base {B} · SIL Open Font License 1.1 · version {'1.002' if fam == 'ti' else '1.000'}</p></div>
 <p class="big" aria-label="{N} sample">Aa<span class="sc">Rr</span><small>Small capitals 1984</small></p>
 </div></header>
 <nav class="scroll" aria-label="Sections"><a href="#compare">Compare</a><a href="#improved">What improved</a><a href="#styles">Styles</a><a href="#sizes">Sizes</a><a href="#glyphs">Characters</a><a href="#notes">Compatibility and rough edges</a></nav>

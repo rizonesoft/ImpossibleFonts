@@ -1,14 +1,16 @@
-# Titanium 1.001
+# Titanium 1.002
 
 [Current pack checks](../../../docs/quality/titanium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
 [Measured widths](../../../docs/widths.md). 2360 to 2366 of 2788 shared characters match in width across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
 
+Version 1.002 supplies the missing PANOSE family, serif and proportion values in Regular from the three matching styles. GDI can now select the real Bold, Italic and Bold Italic files. Drawings and spacing are unchanged.
+
 Version 1.001 removes replacement font names from the name table. The drawings, advances and layout tables match version 1.000.
 
 Titanium is the Impossible OS serif for documents, books and reports that ask for **Times New Roman**. It keeps the advances of Tinos.
 
-- Version: 1.001 (16 December 2026).
+- Version: 1.002 (21 December 2026).
 - Base: **Tinos** 1.340, from the official Google Fonts repository (github.com/google/fonts, `ofl/tinos`).
   Tinos was designed as a substitute for Times New Roman.
 - Licence: SIL Open Font License 1.1 (see `OFL.txt`). Tinos has no Reserved Font Name. The Tinos

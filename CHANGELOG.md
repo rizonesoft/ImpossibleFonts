@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.020 (21 December 2026)
+
+- Titanium 1.002 restores GDI style selection. Regular now shares its PANOSE family, serif and proportion values with the other three faces. The drawings and spacing are unchanged.
+
 ## 2.019 (20 December 2026)
 
 - Francium 1.002 adds Book and Book Italic at weight 400. Franklin Gothic Book now maps to Francium Book. The existing ten faces retain their drawings and spacing. The catalogue previews Book.

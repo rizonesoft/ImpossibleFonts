@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from serif_tools import *
 
 FAMILY, PS = "Titanium", "Titanium"
-VERSION = "1.001"
+VERSION = "1.002"
 BASE_COPYRIGHT_NOTE = "Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)"
 COPYRIGHT = BASE_COPYRIGHT_NOTE + ". Modifications (c) 2026 Rizonetech / Impossible OS."
 LICENSE = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
@@ -425,6 +425,12 @@ feature zero {{ lookup ZERO; }} zero;
 
     f['head'].fontRevision = float(VERSION)
     f['OS/2'].achVendID = 'RZNT'
+    if style == 'Regular':
+        # Tinos Regular alone has an empty PANOSE. GDI then synthesizes
+        # the other three styles. Use the matching text family, serif and
+        # proportions from all three siblings, leaving unknown fields unset.
+        panose = f['OS/2'].panose
+        panose.bFamilyType, panose.bSerifStyle, panose.bProportion = 2, 2, 3
     if 'Debg' in f:
         del f['Debg']
     # keep the base's vertical metrics, widths, style bits untouched
