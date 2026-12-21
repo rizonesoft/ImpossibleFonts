@@ -466,7 +466,11 @@ The four direct Georgia comparisons still have eight unequal shared advances eac
 **Needs:** windows-host
 **Surface:** no
 
-**Threat model:** The licensed Windows host supplies the original for local comparisons only. Keep its files, private measurements and selection identifiers out of Git and logs. Use public test strings and publish only agreement counts, observed breaks and explanations. Bound child lifetimes, preserve edits and verify writes.
+**Threat model:** Python 3.11+ on WSL with licensed Windows, and Linux CI with open fixtures only. Reject missing, malformed, linked, special or changed inputs and protect against concurrent publication and retirement. The licensed Windows host supplies the original for local comparisons only. Keep its files, private measurements and selection identifiers out of Git and logs. Use public test strings and publish only agreement counts, observed breaks and explanations. Bound child lifetimes, preserve edits and verify writes.
+
+**Corrected 2026-12-21:** The original comparison left shaping and selection recovery unspecified. Section 8 completion gap 3 governs all four items. Keep Germanium 1.103 unchanged. Compare shaped lines, including the ordinary control, on the licensed host using the installed reference through Windows text APIs. The saved advances alone cannot prove wrapping. State the engine, settings, break opportunities and measures so the comparison can be repeated. Use open fixtures for CI.
+
+Keep the private snapshot as the durable retry record. Use the existing `tools/rebuild.py` rebuild lock and `tools/measure.py` selection lock, recheck identity and content under lock and retire only after full read-back and a passing audit. Refuse contention, changed selections, failed checks and interrupted writes with a nonzero exit and private-safe diagnostic. Retry with the preserved selection, or confirm synced absence after unlink. Exercise failure and retry with fixtures. Protect documentation edits with same-directory atomic replacement and read-back.
 
 **Build order:**
 
