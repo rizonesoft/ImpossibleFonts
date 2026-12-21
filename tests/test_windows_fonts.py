@@ -119,7 +119,8 @@ class NativeRefusals(unittest.TestCase):
             (base / "Temp").mkdir()
             wp.wr.local = Mock(return_value=base)
             wp.wr.worker = Mock(side_effect=["same", RuntimeError("lost worker"), "same"])
-            with patch.object(wp.c, "get_last_error", return_value=0, create=True), self.assertRaisesRegex(
+            with patch.object(wp, "identity", return_value=[1]), patch.object(
+                    wp.c, "get_last_error", return_value=0, create=True), self.assertRaisesRegex(
                     RuntimeError, "lost worker"):
                 wp.guard({})
             self.assertEqual([a.args[1] for a in wp.wr.worker.call_args_list],
@@ -341,6 +342,20 @@ class NativeRefusals(unittest.TestCase):
             proc.wait.assert_called_once()
             self.assertLessEqual(proc.communicate.call_args.kwargs["timeout"], 240)
 
+    def test_auxiliary_deadline(self):
+        import subprocess
+        from unittest.mock import Mock, patch
+
+        for tool in ("git", "wslpath"):
+            proc = Mock(pid=999999)
+            proc.communicate.side_effect = subprocess.TimeoutExpired(tool, 1)
+            with patch.object(subprocess, "Popen", return_value=proc), patch.object(wf.os, "killpg") as kill:
+                with self.assertRaises(subprocess.TimeoutExpired):
+                    wf.support([tool])
+                kill.assert_called_once()
+                proc.wait.assert_called_once()
+                self.assertEqual(proc.communicate.call_args.kwargs["timeout"], 30)
+
     def test_interrupt_waits_for_cleanup(self):
         import signal
         import subprocess
@@ -419,7 +434,7 @@ class Pack(unittest.TestCase):
                 (root / key).parent.mkdir(exist_ok=True)
                 (root / key).write_bytes((ROOT / key).read_bytes())
             first = json.loads((root / filename).read_bytes())["fonts"][0]["file"]
-            with patch.object(wf, "ROOT", root), patch.object(wf.subprocess, "check_output",
+            with patch.object(wf, "ROOT", root), patch.object(wf, "support",
                     side_effect=lambda args, **kw: b"expected" if "ls-tree" in args else
                     (ROOT / args[-1].split(":")[-1]).read_bytes()):
                 with self.assertRaisesRegex(ValueError, "unsafe input"):

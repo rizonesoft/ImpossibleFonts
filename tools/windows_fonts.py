@@ -75,21 +75,30 @@ def windows(font, control=None):
     translate = shutil.which("wslpath")
     require(python and translate, "WSL and Windows Python required")
     helper = source(ROOT, "tools/windows_raster.py")
-    path = subprocess.check_output([translate, "-w", str(helper)], text=True).strip()
+    path = support([translate, "-w", str(helper)], text=True).strip()
     packet = {"font": base64.b64encode(font).decode(), "cells": CELLS, "codes": CP437, "crash": control == "crash", "hang": control == "hang",
                   "stall": control == "stall", "sharing": control == "sharing"}
     # The native supervisor owns the registration and bounds its renderer.
     return invoke([python, "-I", "-B", path], json.dumps(packet).encode())
 
 
+def support(argv, *, cwd=None, text=False):
+    output = run_group(argv, b"", 30, cwd)
+    return output.decode() if text else output
+
+
 def invoke(argv, payload):
+    return json.loads(run_group(argv, payload, 240))
+
+
+def run_group(argv, payload, timeout, cwd=None):
     # Allow the native job watchdog and independent final snapshot to finish first.
     signals = {signal.SIGINT, signal.SIGTERM, signal.SIGHUP}
     previous = signal.pthread_sigmask(signal.SIG_BLOCK, signals)
     try:
-        proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, start_new_session=True)
+        proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, start_new_session=True, cwd=cwd)
         try:
-            output, _ = proc.communicate(payload, timeout=240)
+            output, _ = proc.communicate(payload, timeout=timeout)
         except subprocess.TimeoutExpired:
             try:
                 os.killpg(proc.pid, signal.SIGKILL)
@@ -101,7 +110,7 @@ def invoke(argv, payload):
         # Deliver an operator interrupt only after the cleanup owner has finished.
         signal.pthread_sigmask(signal.SIG_SETMASK, previous)
     require(proc.returncode == 0, "Windows proof failed")
-    return json.loads(output)
+    return output
 
 
 def stable(root, relative, limit=2**22):
@@ -198,7 +207,7 @@ def molybdenum(control):
     require(python and translate, "WSL and Windows Python required")
     font = symbol_inputs(ROOT)
     helper = source(ROOT, "tools/windows_raster.py")
-    path = subprocess.check_output([translate, "-w", str(helper)], text=True).strip()
+    path = support([translate, "-w", str(helper)], text=True).strip()
     payload = json.dumps({"font": base64.b64encode(font).decode(), "control": control}).encode()
     result = invoke([python, "-I", "-B", path, "molybdenum"], payload)
     require(symbol_inputs(ROOT) == font, "changed Molybdenum input")
@@ -279,7 +288,7 @@ def samples(raw, face):
 def reviewed_clips(root):
     path = "docs/reviews/02-fonts/windows/clipped.json"
     data = stable(root, path)
-    require(data == subprocess.check_output(["git", "show", "HEAD:" + path], cwd=root), "clipping drift")
+    require(data == support(["git", "show", "HEAD:" + path], cwd=root), "clipping drift")
     return json.loads(data)
 
 
@@ -297,7 +306,7 @@ def inventory_paths(folder, expected):
 
 def pack_inputs(root, probes=None, folder=None):
     def committed(path):
-        return subprocess.check_output(["git", "show", "HEAD:" + path], cwd=root)
+        return support(["git", "show", "HEAD:" + path], cwd=root)
 
     data = stable(root, "system/manifest.json")
     require(data == committed("system/manifest.json"), "manifest drift")
@@ -306,10 +315,10 @@ def pack_inputs(root, probes=None, folder=None):
     require(reg == stable(root, "system/impossible-os-font-substitutes.reg") ==
             committed("system/impossible-os-font-substitutes.reg"), "registry drift")
     targets(manifest, reg)
-    entries = subprocess.check_output(["git", "ls-tree", "-rtz", "--name-only", "HEAD:system"], cwd=root)
+    entries = support(["git", "ls-tree", "-rtz", "--name-only", "HEAD:system"], cwd=root)
     inventory_paths(root / "system", set(entries.decode().rstrip("\0").split("\0")))
     if folder:
-        host = subprocess.check_output(["wslpath", "-w", str(folder)], text=True).strip()
+        host = support(["wslpath", "-w", str(folder)], text=True).strip()
     seen = set()
     for record in manifest["fonts"]:
         name = record["file"]
@@ -335,10 +344,10 @@ def verify_clipping(report, expected):
 
 
 def pack_check(control):
-    require(control in (None, "missing", "crash", "hang", "stall", "sharing", "competitor", "supervisor"), "invalid pack control")
+    require(control in (None, "missing", "crash", "hang", "stall", "sharing", "competitor", "supervisor", "copy", "journal", "link"), "invalid pack control")
     baseline = reviewed_clips(ROOT)
     probes = {}
-    path = subprocess.check_output(["wslpath", "-w", str(source(ROOT, "tools/windows_raster.py"))], text=True).strip()
+    path = support(["wslpath", "-w", str(source(ROOT, "tools/windows_raster.py"))], text=True).strip()
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
         manifest = pack_inputs(ROOT, None if control else probes, Path(tmp))
@@ -372,14 +381,14 @@ def pack_check(control):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["bismuth", "molybdenum", "check"])
-    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang", "stall", "sharing", "shift", "competitor", "missing", "supervisor"])
+    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang", "stall", "sharing", "shift", "competitor", "missing", "supervisor", "copy", "journal", "link"])
     args = parser.parse_args(argv)
     try:
         if args.action == "check":
             return pack_check(args.control)
         if args.action == "molybdenum":
             return molybdenum(args.control)
-        require(args.control not in ("shift", "competitor", "missing"), "invalid bitmap control")
+        require(args.control in (None, "GDI", "console", "hang", "crash", "stall", "sharing"), "invalid bitmap control")
         font, strikes = inputs(ROOT)
         report = windows(font, args.control)
         require(report["restored"] is True, "Windows state not restored")

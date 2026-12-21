@@ -88,7 +88,18 @@ def guard(packet):
         try:
             for previous in base.glob("ImpossiblePack-*/owned.json"):
                 cleanup(previous.parent, packet)
-            result = wr.worker(packet, "pack-stage", 185)
+            folder = Path(tempfile.mkdtemp(prefix="ImpossiblePack-", dir=base))
+            packet = dict(packet, folder=str(folder), identity=identity(folder))
+            try:
+                result = wr.worker(packet, "pack-stage", 185)
+            finally:
+                if folder.exists():
+                    check(identity(folder) == packet["identity"], "stage replaced")
+                    if (folder / "owned.json").exists():
+                        cleanup(folder, packet)
+                    else:
+                        folder.rmdir()
+                check(not folder.exists(), "staging data left behind")
         finally:
             try:
                 for receipt in base.glob("ImpossiblePack-*/owned.json"):
@@ -100,6 +111,62 @@ def guard(packet):
     finally:
         if mutex:
             k.CloseHandle(mutex)
+
+
+def temporary(folder, slot, data):
+    """Unpublished NTFS files disappear when the staging process exits."""
+    import msvcrt
+    path = folder / f"pending-{slot}"
+    handle = k.CreateFileW(str(path), 0xc0010000, 7, None, 1, 0x04000000, None)
+    check(handle and handle != w.HANDLE(-1).value, "cannot create delete-on-close file")
+    try:
+        fd = msvcrt.open_osfhandle(handle, os.O_BINARY | os.O_RDWR)
+    except BaseException:
+        k.CloseHandle(w.HANDLE(handle))
+        raise
+    stream = os.fdopen(fd, "wb")
+    try:
+        check(stream.write(data) == len(data), "short temporary write")
+        stream.flush()
+        return path, stream
+    except BaseException:
+        stream.close()
+        raise
+
+
+def stage(folder, packet, locks):
+    root = Path(__file__).resolve().parents[1]
+    pending = {}
+    ledger = {"folder": identity(folder), "files": {}}
+    with ExitStack() as handles:
+        for i, record in enumerate(packet["manifest"]["fonts"]):
+            name = record["file"]
+            check(Path(name).name == name and ":" not in name and name not in pending, "invalid filename")
+            data = read_input(root / "system" / name)
+            check(hashlib.sha256(data).hexdigest() == record["sha256"], "input changed")
+            path, stream = temporary(folder, i, data)
+            handles.callback(stream.close)
+            info = os.fstat(stream.fileno())
+            ledger["files"][name] = [[info.st_dev, info.st_ino, info.st_birthtime_ns], record["sha256"]]
+            pending[name] = (path, stream, info)
+            if i == 1 and packet["control"] == "copy":
+                os._exit(47)
+        # Publish a single complete receipt before any font acquires its final name.
+        path, stream = temporary(folder, "receipt", json.dumps(ledger).encode())
+        with stream:
+            os.fsync(stream.fileno())
+            if packet["control"] == "journal":
+                os._exit(48)
+            os.link(path, folder / "owned.json")
+        for name, (path, stream, info) in pending.items():
+            target = folder / name
+            os.link(path, target)
+            if packet["control"] == "link":
+                os._exit(49)
+            stream.close()
+            data = read_input(target)
+            check(hashlib.sha256(data).hexdigest() == ledger["files"][name][1], "staged file changed")
+            locks.enter_context(wr.locked(target, data, info))
 
 
 def supervise(packet):
@@ -114,32 +181,13 @@ def supervise(packet):
     for installed in (local / "Microsoft/Windows/Fonts", Path(os.environ["WINDIR"]) / "Fonts"):
         if installed.exists():
             check(not names.intersection(p.name.casefold() for p in installed.iterdir()), "file collision")
-    base = local / "Temp"
-    check(base.resolve() == base, "unsafe temporary directory")
-    root = Path(__file__).resolve().parents[1]
-    folder = Path(tempfile.mkdtemp(prefix="ImpossiblePack-", dir=base))
-    receipt = folder / "owned.json"
-    ledger = {"folder": identity(folder), "files": {}}
-    with receipt.open("x") as stream:
-        json.dump(ledger, stream)
+    folder = Path(packet["folder"])
+    check(folder.parent == local / "Temp" and identity(folder) == packet["identity"], "stage owner")
     control = packet["control"]
     registered = False
     try:
         with ExitStack() as locks:
-            for record in manifest["fonts"]:
-                name = record["file"]
-                check(Path(name).name == name and ":" not in name, "invalid filename")
-                target = folder / name
-                data = read_input(root / "system" / name)
-                check(hashlib.sha256(data).hexdigest() == record["sha256"], "input changed")
-                owned = {}
-                wr.write_owned(target, data, owned)
-                locks.enter_context(wr.locked(target, data, owned[target]))
-                ledger["files"][name] = [identity(target), record["sha256"]]
-                with (folder / "writing").open("x") as stream:
-                    json.dump(ledger, stream)
-                os.replace(folder / "writing", receipt)
-            packet["folder"] = str(folder)
+            stage(folder, packet, locks)
             if control == "supervisor":
                 os._exit(46)
             if control:
@@ -148,16 +196,26 @@ def supervise(packet):
                 check(g.AddFontResourceExW(other, PRIVATE, None) > 0, "competitor registration")
                 locks.callback(remove, other)
                 gdi_face(record, record["faces"][0], None, request="Titanium")
+            if control == "hang":
+                import uuid
+                packet["event"] = "Local\\PackRender-" + uuid.uuid4().hex
+                k.CreateEventW.restype = w.HANDLE
+                event = w.HANDLE(k.CreateEventW(None, True, False, packet["event"]))
+                check(event, "render event")
+                locks.callback(k.CloseHandle, event)
             try:
                 result = wr.worker(packet, "desktop", 10 if control == "hang" else 150)
                 registered = True
             finally:
+                if control == "hang":
+                    check(k.WaitForSingleObject(event, 0) == 0, "timeout before outline render")
                 if control:
                     gdi_face(record, record["faces"][0], None, request="Titanium")
             if control == "competitor":
                 raise RuntimeError("competing registration preserved")
     finally:
-        cleanup(folder, packet, sharing=control == "sharing" and registered)
+        if (folder / "owned.json").exists():
+            cleanup(folder, packet, sharing=control == "sharing" and registered)
     return dict(result, originals=originals, restored=True)
 
 
@@ -401,9 +459,6 @@ def desktop(packet):
             return result
         if control == "stall":
             return result
-        if control == "hang":
-            check(wr.gdi(8, 12), "bitmap drawing")
-            time.sleep(180)
         factory = P()
         create = c.WinDLL("dwrite").DWriteCreateFactory
         create.restype = c.HRESULT
@@ -425,10 +480,16 @@ def desktop(packet):
                     continue
                 key = f"{record['file']}#{face['index']}"
                 sample = packet["samples"].get(key)
+                if control == "hang":
+                    sample = {"line": [[ord(ch), None] for ch in "Hamburg"], "over": []}
                 if control == "missing":
                     gdi_face(record, face, None, request=face["gdi_family"])
                     raise RuntimeError("missing family unexpectedly available")
                 clipped = gdi_face(record, face, sample)
+                if control == "hang":
+                    k.OpenEventW.restype = w.HANDLE
+                    check(k.SetEvent(w.HANDLE(k.OpenEventW(2, False, packet["event"]))), "render signal")
+                    time.sleep(180)
                 if clipped:
                     result["clipped"][key] = clipped
                 result["gdi"].append([record["file"], face["index"]])

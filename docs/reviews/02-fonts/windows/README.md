@@ -54,14 +54,21 @@ DirectWrite draws each line and each risk glyph on a bitmap target at one pixel 
 
 Use the same command with one of these controls. Each must exit 1 with its own diagnostic and an unchanged Windows inventory. Run the clean command again to verify recovery. A Windows guard serializes runs and compares independent snapshots of the user and machine font inventories and registry values. Machine files are identified by their file IDs, sizes, timestamps and attributes. The supervisor locks each copy for reading. It records the directory and copy identities and hashes in owned.json and deletes only its own files after the desktop job exits. The guard recovers a failed supervisor from that record. A replaced file or incomplete record is preserved and reported. No persistent installation or registry repair is required.
 
-| Control | Observed result |
-| --- | --- |
-| `--control crash` | Exit 44 after registering two files |
-| `--control hang` | Job timeout during rendering |
-| `--control stall` | Exit 45 during cleanup |
-| `--control sharing` | Windows error 32 during cleanup, later copies removed and the held copy retried |
-| `--control missing` | Arial substituted for the omitted Titanium family and rejected |
-| `--control supervisor` | Supervisor exit 46 after staging, outer guard recovered the copies |
-| `--control competitor` | Parent registration still selected after the child removed its own copy |
+On 21 December 2026 each row ran as a separate failure and clean retry pair, in order. Each failure exited 1 with the diagnostic below. Every row restored the Windows inventory on both runs, removed its temporary folder and returned 0 on the immediate clean retry with 300 outlines, 10 bitmap strikes, 80 targets, 69 original names and 21,600 GDI clips. The competing registration is private to the supervisor and verified again after the desktop child exits. The four staging controls stop before the competing registration or desktop worker starts.
 
-The clean retry matched all targets, strikes and faces. The probes use private copies of open fonts only. The installed family inventory and registry snapshots stay on the host.
+The staging process writes unpublished files with NTFS delete-on-close handles. It syncs and links the complete receipt first, then links the fonts before closing their temporary handles. The independent guard owns the directory from creation and verifies its identity after worker failure. This requires a local NTFS temporary folder. No registry import or permanent installation is involved.
+
+| Control | Observed failure | Inventory | Folder | Competitor | Clean retry |
+| --- | --- | --- | --- | --- | --- |
+| `--control copy` | Exit 47 during copy | Equal | Removed | Before start | Passed |
+| `--control journal` | Exit 48 before receipt link | Equal | Removed | Before start | Passed |
+| `--control link` | Exit 49 after first font link | Equal | Removed | Before start | Passed |
+| `--control crash` | Exit 44 after two registrations | Equal | Removed | Preserved | Passed |
+| `--control hang` | Timeout after outline signal | Equal | Removed | Preserved | Passed |
+| `--control stall` | Exit 45 in cleanup | Equal | Removed | Preserved | Passed |
+| `--control sharing` | Error 32 on removal | Equal | Removed | Preserved | Passed |
+| `--control supervisor` | Exit 46 after staging | Equal | Removed | Before start | Passed |
+| `--control competitor` | Independent copy retained | Equal | Removed | Preserved | Passed |
+| `--control missing` | Arial substituted for Titanium | Equal | Removed | Preserved | Passed |
+
+The hang control registers the pack and signals a Windows event after the first GDI outline and native EDIT comparison. A timeout before that signal fails the control. The probes use private copies of open fonts only. Installed family inventories and registry snapshots stay on the host.
