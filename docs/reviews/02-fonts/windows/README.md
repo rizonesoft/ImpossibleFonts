@@ -10,7 +10,7 @@ The Windows EDIT control uses the selected GDI font in a hidden desktop window. 
 
 At 48 pixels per em, 28,523 mapped outline positions extend past Windows line metrics. The GDI probe draws those glyph indices without smoothing against a white background in a 256 pixel square at baseline 128. For each affected face a temporary private comparison copy has a distinct name and two em of space above and below the baseline. The probe checks every table except name, head and OS/2 for byte equality and compares the padded raster with the actual one. Any lost ink inside the line fails. [Clipped characters](clipped.json) lists all 21,600 observed losses by file, zero-based face index and Unicode or symbol code. The list covers 225 faces and 1,717 distinct codes. Results depend on size and rasterizer. Combining marks tested by themselves can behave differently in shaped text.
 
-DirectWrite draws each line and each risk glyph on a bitmap target at one pixel per DIP and checks its returned black box against the target edges. GDI verifies the Bismuth FON separately against all 2,560 bitmap cells. No DirectWrite bitmap font support is claimed.
+DirectWrite draws each line and each risk glyph on a bitmap target at one pixel per DIP and checks its returned black box against the target edges. It also compares the complete rendered pixels of every risk glyph with a second rendering from the expanded in-memory reference, rejecting even partial loss inside the bounding rectangle. GDI verifies the Bismuth FON separately against all 2,560 bitmap cells. No DirectWrite bitmap font support is claimed.
 
 | Family | GDI faces | DirectWrite faces | GDI losses |
 | --- | ---: | ---: | ---: |
@@ -52,15 +52,16 @@ DirectWrite draws each line and each risk glyph on a bitmap target at one pixel 
 
 ## Failure and recovery
 
-Use the same command with one of these controls. Each must exit 1 with its own diagnostic and an unchanged Windows inventory. Run the clean command again to verify recovery. The supervisor locks each copy for reading and deletes only the files it created after the desktop job exits. A replaced file is preserved and reported. No persistent installation or registry repair is required.
+Use the same command with one of these controls. Each must exit 1 with its own diagnostic and an unchanged Windows inventory. Run the clean command again to verify recovery. A Windows guard serializes runs and compares independent snapshots of the user and machine font inventories and registry values. Machine files are identified by their file IDs, sizes, timestamps and attributes. The supervisor locks each copy for reading. It records the directory and copy identities and hashes in owned.json and deletes only its own files after the desktop job exits. The guard recovers a failed supervisor from that record. A replaced file or incomplete record is preserved and reported. No persistent installation or registry repair is required.
 
 | Control | Observed result |
 | --- | --- |
 | `--control crash` | Exit 44 after registering two files |
 | `--control hang` | Job timeout during rendering |
 | `--control stall` | Exit 45 during cleanup |
-| `--control sharing` | Second writer refused |
+| `--control sharing` | Windows error 32 during cleanup, later copies removed and the held copy retried |
 | `--control missing` | Arial substituted for the omitted Titanium family and rejected |
+| `--control supervisor` | Supervisor exit 46 after staging, outer guard recovered the copies |
 | `--control competitor` | Parent registration still selected after the child removed its own copy |
 
 The clean retry matched all targets, strikes and faces. The probes use private copies of open fonts only. The installed family inventory and registry snapshots stay on the host.

@@ -102,6 +102,72 @@ class NativeRefusals(unittest.TestCase):
         with patch.dict(sys.modules, winreg=MagicMock()), patch.object(ctypes, "WinDLL", MagicMock(), create=True):
             spec.loader.exec_module(self.native)
 
+    def test_pack_guard_and_cleanup(self):
+        import json
+        import tempfile
+        from unittest.mock import Mock, patch
+
+        with patch.dict(sys.modules, windows_raster=self.native):
+            import windows_pack as wp
+        wp.k.CreateMutexW.return_value = 123
+        with patch.object(wp.c, "get_last_error", return_value=183, create=True), self.assertRaisesRegex(
+                RuntimeError, "another pack proof"):
+            wp.guard({})
+        wp.k.CloseHandle.assert_called_once()
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / "Temp").mkdir()
+            wp.wr.local = Mock(return_value=base)
+            wp.wr.worker = Mock(side_effect=["same", RuntimeError("lost worker"), "same"])
+            with patch.object(wp.c, "get_last_error", return_value=0, create=True), self.assertRaisesRegex(
+                    RuntimeError, "lost worker"):
+                wp.guard({})
+            self.assertEqual([a.args[1] for a in wp.wr.worker.call_args_list],
+                             ["pack-snapshot", "pack-stage", "pack-snapshot"])
+            folder = base / "Temp/ImpossiblePack-owned"
+            folder.mkdir()
+            packet = {"manifest": {"fonts": []}}
+            ledger = {"folder": folder.name, "files": {}}
+            for name in ("a.ttf", "b.ttf"):
+                data = name.encode()
+                (folder / name).write_bytes(data)
+                sha = wp.hashlib.sha256(data).hexdigest()
+                packet["manifest"]["fonts"].append({"file": name, "sha256": sha})
+                ledger["files"][name] = [name, sha]
+            (folder / "owned.json").write_text(json.dumps(ledger))
+            unlink = Path.unlink
+            calls = []
+
+            def locked_once(path):
+                calls.append(path.name)
+                if len(calls) == 1:
+                    raise PermissionError("sharing")
+                return unlink(path)
+
+            with patch.object(wp, "identity", side_effect=lambda p: p.name), patch.object(
+                    Path, "unlink", locked_once), patch.object(wp.time, "sleep"):
+                wp.cleanup(folder, packet)
+            self.assertEqual(calls, ["a.ttf", "b.ttf", "a.ttf", "owned.json"])
+            self.assertFalse(folder.exists())
+
+    def test_regional_target(self):
+        import json
+        from unittest.mock import patch
+
+        from fontTools.ttLib import TTFont
+
+        with patch.dict(sys.modules, windows_raster=self.native):
+            from windows_pack import verify_member
+        manifest = json.loads((ROOT / "system/manifest.json").read_bytes())
+        target = manifest["substitutes"]["Microsoft YaHei"]
+        record = next(r for r in manifest["fonts"] if r["file"] == "Neodymium-Regular.ttc")
+        index, = [s["index"] for s in record["faces"] if s["gdi_family"] == target]
+        path = ROOT / "system" / record["file"]
+        with TTFont(path, fontNumber=index) as correct, TTFont(path, fontNumber=0) as jp:
+            verify_member(path.read_bytes(), index, correct.reader["name"])
+            with self.assertRaisesRegex(RuntimeError, "collection index"):
+                verify_member(path.read_bytes(), index, jp.reader["name"])
+
     def test_gdi_missing_ink(self):
         from unittest.mock import patch
         with patch.dict(sys.modules, windows_raster=self.native):
@@ -302,7 +368,8 @@ class Pack(unittest.TestCase):
         manifest = json.loads((ROOT / "system/manifest.json").read_bytes())
         reg = (ROOT / "substitution/impossible-os-font-substitutes.reg").read_bytes()
         wf.targets(manifest, reg)
-        for changed in (reg.replace(b'"Arial"="Argon"', b''), reg + b'"Arial"="Argon"\n',
+        bare = b"\n".join(line for line in reg.splitlines() if line.startswith(b'"'))
+        for changed in (bare, reg + reg, reg.replace(b'"Arial"="Argon"', b''), reg + b'"Arial"="Argon"\n',
                         reg.replace(b'"Arial"="Argon"', b'"Arial"="Gold"')):
             with self.assertRaises(ValueError):
                 wf.targets(manifest, changed)
@@ -314,9 +381,24 @@ class Pack(unittest.TestCase):
             with self.assertRaises(ValueError):
                 wf.originals(set(names) - {name})
 
-    def test_regional_index(self):
-        with self.assertRaises(ValueError):
-            wf.match_face(("Neodymium-Regular.ttc", 0), ("Neodymium-Regular.ttc", 2))
+    def test_system_extras(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "rogue.ttf").touch()
+            with self.assertRaises(ValueError):
+                wf.inventory_paths(folder, set())
+
+    def test_committed_exceptions(self):
+        from unittest.mock import patch
+        with patch.object(wf, "stable", return_value=b"{}"), self.assertRaisesRegex(ValueError, "drift"):
+            wf.reviewed_clips(ROOT)
+
+    def test_width_coordinate(self):
+        import variable_windows as native
+        native.verify_width({b"wdth": 75}, 3)
+        with self.assertRaisesRegex(ValueError, "width"):
+            native.verify_width({b"wdth": 100}, 3)
 
     def test_reviewed_clipping(self):
         expected = {"Example.ttf#0": ["U+0122"]}
@@ -338,7 +420,8 @@ class Pack(unittest.TestCase):
                 (root / key).write_bytes((ROOT / key).read_bytes())
             first = json.loads((root / filename).read_bytes())["fonts"][0]["file"]
             with patch.object(wf, "ROOT", root), patch.object(wf.subprocess, "check_output",
-                    side_effect=lambda args, **kw: (ROOT / args[-1].split(":")[-1]).read_bytes()):
+                    side_effect=lambda args, **kw: b"expected" if "ls-tree" in args else
+                    (ROOT / args[-1].split(":")[-1]).read_bytes()):
                 with self.assertRaisesRegex(ValueError, "unsafe input"):
                     wf.pack_inputs(root)
                 (root / "system" / first).symlink_to(ROOT / "system" / first)

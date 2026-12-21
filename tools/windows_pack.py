@@ -1,6 +1,7 @@
 """Windows desktop pack verifier. All registration is process private."""
 import ctypes as c
 import hashlib
+import json
 import os
 import sys
 import tempfile
@@ -16,8 +17,92 @@ from windows_raster import check, g, k, u
 PRIVATE = 0x10
 
 
+def inventory():
+    """Only a digest leaves this process. Machine fonts are inventoried by file identity."""
+    import winreg
+    directory = Path(os.environ["WINDIR"]) / "Fonts"
+    files = {}
+    for path in directory.iterdir():
+        st = path.lstat()
+        files[path.name] = (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_birthtime_ns,
+                            st.st_file_attributes)
+    base = r"Software\Microsoft\Windows NT\CurrentVersion"
+    values = [wr.registry(base + "\\" + key, winreg.HKEY_LOCAL_MACHINE)
+              for key in ("Fonts", "FontSubstitutes")]
+    return hashlib.sha256(repr((wr.inventory(), sorted(files.items()), values)).encode()).hexdigest()
+
+
+def identity(path):
+    st = path.lstat()
+    check(path.resolve() == path and not path.is_junction() and
+          (path.is_dir() or path.is_file() and st.st_nlink == 1), "unsafe temporary object")
+    return [st.st_dev, st.st_ino, st.st_birthtime_ns]
+
+
+def cleanup(folder, packet, *, sharing=False):
+    receipt = folder / "owned.json"
+    check(folder.parent == wr.local() / "Temp" and folder.name.startswith("ImpossiblePack-")
+          and folder.resolve() == folder and receipt.is_file(), "unrecognized pack temporary directory")
+    ledger = json.loads(read_input(receipt))
+    check(identity(folder) == ledger["folder"], "temporary directory replaced")
+    expected = {r["file"]: r["sha256"] for r in packet["manifest"]["fonts"]}
+    pending = dict(ledger["files"])
+    conflict = False
+    with ExitStack() as blocker:
+        if sharing:
+            first = folder / next(iter(pending))
+            blocker.enter_context(wr.locked(first, first.read_bytes(), first.stat()))
+        for attempt in range(6):
+            for name, (key, digest) in list(pending.items()):
+                check(name in expected and Path(name).name == name and digest == expected[name], "unknown copy")
+                path = folder / name
+                try:
+                    if path.exists():
+                        check(identity(path) == key and hashlib.sha256(read_input(path)).hexdigest() == digest,
+                              "temporary file replaced")
+                        path.unlink()
+                    del pending[name]
+                except PermissionError as exc:
+                    if getattr(exc, "winerror", None) == 32:
+                        conflict = True
+            blocker.close()
+            if not pending:
+                break
+            time.sleep(0.2 * (attempt + 1))
+    check(not pending and list(folder.iterdir()) == [receipt], "cleanup incomplete, retry after files close")
+    check(json.loads(read_input(receipt)) == ledger, "ownership record changed")
+    receipt.unlink()
+    folder.rmdir()
+    if sharing:
+        check(conflict, "sharing violation not observed")
+        raise RuntimeError("sharing violation 32, retry removed owned files")
+
+
+def guard(packet):
+    mutex = w.HANDLE(k.CreateMutexW(None, False, r"Local\ImpossiblePackProof"))
+    try:
+        check(mutex and c.get_last_error() != 183, "another pack proof is active")
+        base = wr.local() / "Temp"
+        check(base.resolve() == base and base.is_dir(), "unsafe temporary directory")
+        before = wr.worker({}, "pack-snapshot", 20)
+        try:
+            for previous in base.glob("ImpossiblePack-*/owned.json"):
+                cleanup(previous.parent, packet)
+            result = wr.worker(packet, "pack-stage", 185)
+        finally:
+            try:
+                for receipt in base.glob("ImpossiblePack-*/owned.json"):
+                    cleanup(receipt.parent, packet)
+            finally:
+                check(wr.worker({}, "pack-snapshot", 20) == before, "Windows inventory drift")
+                print("Windows inventory restored", file=sys.stderr)
+        return result
+    finally:
+        if mutex:
+            k.CloseHandle(mutex)
+
+
 def supervise(packet):
-    before = wr.inventory()
     manifest = packet["manifest"]
     names = {row[0] for row in wr.fonts()}
     originals = sorted(names.intersection(manifest["substitutes"]))
@@ -33,7 +118,12 @@ def supervise(packet):
     check(base.resolve() == base, "unsafe temporary directory")
     root = Path(__file__).resolve().parents[1]
     folder = Path(tempfile.mkdtemp(prefix="ImpossiblePack-", dir=base))
-    owned = {}
+    receipt = folder / "owned.json"
+    ledger = {"folder": identity(folder), "files": {}}
+    with receipt.open("x") as stream:
+        json.dump(ledger, stream)
+    control = packet["control"]
+    registered = False
     try:
         with ExitStack() as locks:
             for record in manifest["fonts"]:
@@ -42,38 +132,32 @@ def supervise(packet):
                 target = folder / name
                 data = read_input(root / "system" / name)
                 check(hashlib.sha256(data).hexdigest() == record["sha256"], "input changed")
+                owned = {}
                 wr.write_owned(target, data, owned)
                 locks.enter_context(wr.locked(target, data, owned[target]))
+                ledger["files"][name] = [identity(target), record["sha256"]]
+                with (folder / "writing").open("x") as stream:
+                    json.dump(ledger, stream)
+                os.replace(folder / "writing", receipt)
             packet["folder"] = str(folder)
-            control = packet["control"]
-            if control == "sharing":
-                first = next(iter(owned))
-                handle = w.HANDLE(k.CreateFileW(str(first), 0x40000000, 1, None, 3, 0, None))
-                if handle.value != w.HANDLE(-1).value:
-                    k.CloseHandle(handle)
-                    raise RuntimeError("read lock failed")
-                check(c.get_last_error() == 32, "unexpected sharing error")
-                raise RuntimeError("sharing violation confirmed")
-            if control == "competitor":
+            if control == "supervisor":
+                os._exit(46)
+            if control:
                 record = next(r for r in manifest["fonts"] if r["file"] == "Titanium-Regular.ttf")
                 other = str(folder / record["file"])
                 check(g.AddFontResourceExW(other, PRIVATE, None) > 0, "competitor registration")
                 locks.callback(remove, other)
                 gdi_face(record, record["faces"][0], None, request="Titanium")
-            result = wr.worker(packet, "desktop", 10 if control == "hang" else 150)
+            try:
+                result = wr.worker(packet, "desktop", 10 if control == "hang" else 150)
+                registered = True
+            finally:
+                if control:
+                    gdi_face(record, record["faces"][0], None, request="Titanium")
             if control == "competitor":
-                gdi_face(record, record["faces"][0], None, request="Titanium")
                 raise RuntimeError("competing registration preserved")
     finally:
-        try:
-            for path, original in owned.items():
-                check(os.path.samestat(original, path.lstat()), "temporary file replaced")
-                path.unlink()
-            folder.rmdir()
-            check(not folder.exists(), "temporary folder survived")
-        finally:
-            check(before == wr.inventory(), "Windows state changed")
-        print("Windows inventory restored", file=sys.stderr)
+        cleanup(folder, packet, sharing=control == "sharing" and registered)
     return dict(result, originals=originals, restored=True)
 
 
@@ -122,20 +206,41 @@ def direct_render(factory, face, sample):
         params = acquire(stack, factory, 10)
         hwnd = window(stack, "STATIC", 768, SIDE)
 
-        def draw(ids):
+        probe, pixels = stack.enter_context(wr.surface(SIDE, SIDE))
+
+        def draw(ids, selected):
+            check(g.PatBlt(dc, 0, 0, 768, SIDE, 0x00FF0062), "DirectWrite prefill")
             indices = (c.c_ushort * len(ids))(*ids)
             advances = (F * len(ids))(*([64] * len(ids)))
-            run = Run(face, SIZE, len(ids), c.cast(indices, P), c.cast(advances, P), None, 0, 0)
+            run = Run(selected, SIZE, len(ids), c.cast(indices, P), c.cast(advances, P), None, 0, 0)
             rect = w.RECT()
             call(target, 3, F(CENTER), F(CENTER), U(0), c.pointer(run), params, U(0), c.pointer(rect))
             check(0 < rect.left < rect.right < 768 and 0 < rect.top < rect.bottom < SIDE,
                   f"DirectWrite ink missing or clipped {ids} {tuple(getattr(rect,x) for x in ('left','top','right','bottom'))}")
 
-        check(g.PatBlt(dc, 0, 0, 768, SIDE, 0x00FF0062), "DirectWrite prefill")
-        draw([gid for cp, gid in sample["line"]])
+            if len(ids) == 1:
+                check(rect.right < SIDE and g.BitBlt(probe, 0, 0, SIDE, SIDE, dc, 0, 0, 0xCC0020)
+                      and g.GdiFlush(), "DirectWrite readback")
+                return c.string_at(c.addressof(pixels), SIDE * SIDE * 4)
+
+        draw([gid for cp, gid in sample["line"]], face)
         paint(hwnd, dc, 768, SIDE)
+        if not sample["over"]:
+            return
+        name, digest, folder = sample["reference"]
+        raw = read_input(Path(folder) / (name + ".ttf"))
+        check(hashlib.sha256(raw).hexdigest() == digest, "DirectWrite reference changed")
+        loader = acquire(stack, factory, 44)
+        call(factory, 13, loader)
+        stack.callback(call, factory, 14, loader)
+        file = acquire(stack, loader, 4, factory, c.c_char_p(raw), U(len(raw)), P())
+        reference = acquire(stack, factory, 9, U(0 if raw.startswith(b"OTTO") else 1),
+                            U(1), c.pointer(file), U(0), U(0))
         for cp, gid in sample["over"]:
-            draw([gid])
+            actual = draw([gid], face)
+            expected = draw([gid], reference)
+            check(actual == expected and expected[::4].strip(b"\xff"),
+                  f"DirectWrite changed ink {name} U+{cp:04X}")
 
 
 def render_ink(dc, pixels, gid):
@@ -228,6 +333,18 @@ def edit_line(font, line, name, numeric=False):
               f"edit line {starts} {name} {text!r} {rect.left},{rect.top} {images[0].count(bytes(1))} {images[1].count(bytes(1))}")
 
 
+def verify_member(raw, index, selected):
+    import struct
+    offset, = struct.unpack_from(">I", raw, 12 + 4 * index)
+    count, = struct.unpack_from(">H", raw, offset + 4)
+    for i in range(count):
+        tag, _, start, size = struct.unpack_from(">4sIII", raw, offset + 12 + 16 * i)
+        if tag == b"name":
+            check(selected == raw[start:start+size], f"GDI collection index {index}")
+            return
+    raise ValueError("missing TTC names")
+
+
 def gdi_face(record, face, sample, *, request=None):
     name = request or face["gdi_family"]
     with wr.surface(SIDE, SIDE) as (dc, pixels):
@@ -245,16 +362,7 @@ def gdi_face(record, face, sample, *, request=None):
             raw = font_data(dc, b"ttcf" if ttc else b"")
             check(hashlib.sha256(raw).hexdigest() == record["sha256"], f"GDI bytes {record['file']} {len(raw)} expected {record['bytes']}")
             if ttc:
-                import struct
-                offset, = struct.unpack_from(">I", raw, 12 + 4 * face["index"])
-                count, = struct.unpack_from(">H", raw, offset + 4)
-                for i in range(count):
-                    tag, _, start, size = struct.unpack_from(">4sIII", raw, offset + 12 + 16 * i)
-                    if tag == b"name":
-                        check(font_data(dc, tag) == raw[start:start+size], f"GDI index {name}")
-                        break
-                else:
-                    raise ValueError("missing TTC names")
+                verify_member(raw, face["index"], font_data(dc, b"name"))
             if request:
                 return [record["file"], face["index"]]
             clipped = gdi_render(dc, pixels, metrics, sample, face)
@@ -287,7 +395,7 @@ def desktop(packet):
                 resources.callback(os._exit, 45)
             if i == 1 and control == "crash":
                 os._exit(44)
-        if control == "competitor":
+        if control in ("competitor", "sharing"):
             record = next(r for r in records if r["file"] == "Titanium-Regular.ttf")
             gdi_face(record, record["faces"][0], None, request="Titanium")
             return result

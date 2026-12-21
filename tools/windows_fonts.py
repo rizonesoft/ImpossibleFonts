@@ -211,11 +211,11 @@ def molybdenum(control):
 def targets(manifest, data):
     import re
     rows = {}
-    for line in data.decode("utf-8-sig").splitlines():
-        if not line or line.startswith(";") or line in (
-                "Windows Registry Editor Version 5.00",
-                r"[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]"):
-            continue
+    lines = [line for line in data.decode("utf-8-sig").splitlines() if line and not line.startswith(";")]
+    require(lines[:2] == ["Windows Registry Editor Version 5.00",
+            r"[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]"],
+            "registry header or key missing")
+    for line in lines[2:]:
         match = re.fullmatch(r'"([^"]+)"="([^"]+)"', line)
         require(match and match[1] not in rows, "invalid or duplicate substitution")
         rows[match[1]] = match[2]
@@ -276,6 +276,25 @@ def samples(raw, face):
         return {"line": line, "over": over}
 
 
+def reviewed_clips(root):
+    path = "docs/reviews/02-fonts/windows/clipped.json"
+    data = stable(root, path)
+    require(data == subprocess.check_output(["git", "show", "HEAD:" + path], cwd=root), "clipping drift")
+    return json.loads(data)
+
+
+def inventory_paths(folder, expected):
+    actual = set()
+    for directory, children, files in os.walk(folder, onerror=lambda e: require(False, str(e))):
+        for name in children + files:
+            path = Path(directory) / name
+            require(not path.is_symlink() and
+                    (path.is_dir() if name in children else path.is_file() and path.stat().st_nlink == 1),
+                    "linked input or unexpected file type")
+            actual.add(path.relative_to(folder).as_posix())
+    require(actual == expected, "unsafe input or missing system path")
+
+
 def pack_inputs(root, probes=None, folder=None):
     def committed(path):
         return subprocess.check_output(["git", "show", "HEAD:" + path], cwd=root)
@@ -287,6 +306,8 @@ def pack_inputs(root, probes=None, folder=None):
     require(reg == stable(root, "system/impossible-os-font-substitutes.reg") ==
             committed("system/impossible-os-font-substitutes.reg"), "registry drift")
     targets(manifest, reg)
+    entries = subprocess.check_output(["git", "ls-tree", "-rtz", "--name-only", "HEAD:system"], cwd=root)
+    inventory_paths(root / "system", set(entries.decode().rstrip("\0").split("\0")))
     if folder:
         host = subprocess.check_output(["wslpath", "-w", str(folder)], text=True).strip()
     seen = set()
@@ -314,7 +335,8 @@ def verify_clipping(report, expected):
 
 
 def pack_check(control):
-    require(control in (None, "missing", "crash", "hang", "stall", "sharing", "competitor"), "invalid pack control")
+    require(control in (None, "missing", "crash", "hang", "stall", "sharing", "competitor", "supervisor"), "invalid pack control")
+    baseline = reviewed_clips(ROOT)
     probes = {}
     path = subprocess.check_output(["wslpath", "-w", str(source(ROOT, "tools/windows_raster.py"))], text=True).strip()
     import tempfile
@@ -340,7 +362,8 @@ def pack_check(control):
     for (width, height), data in strikes.items():
         actual = base64.b64decode(report["bitmap"][f"{width}x{height}"], validate=True)
         compare("GDI", (width, height), data, actual)
-    verify_clipping(report["clipped"], json.loads(stable(ROOT, "docs/reviews/02-fonts/windows/clipped.json")))
+    require(baseline == reviewed_clips(ROOT), "clipping changed during proof")
+    verify_clipping(report["clipped"], baseline)
     print(f'{len(report["targets"])} targets, {len(strikes)} strikes, {sum(map(len, report["clipped"].values()))} GDI clips')
     print(f'{len(expected)} outlines, {len(report["originals"])} original names, Windows state restored')
     return 0
@@ -349,7 +372,7 @@ def pack_check(control):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["bismuth", "molybdenum", "check"])
-    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang", "stall", "sharing", "shift", "competitor", "missing"])
+    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang", "stall", "sharing", "shift", "competitor", "missing", "supervisor"])
     args = parser.parse_args(argv)
     try:
         if args.action == "check":

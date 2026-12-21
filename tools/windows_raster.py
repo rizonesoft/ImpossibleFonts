@@ -236,16 +236,16 @@ def worker(packet, action, timeout=45):
             k.CloseHandle(job)
 
 
-def registry(path):
+def registry(path, hive=winreg.HKEY_CURRENT_USER):
     try:
-        key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, path)
+        key = winreg.OpenKey(hive, path)
     except FileNotFoundError:
         return None
     with key:
         children, values, _ = winreg.QueryInfoKey(key)
         return ({name: (data, kind) for name, data, kind in
                  (winreg.EnumValue(key, i) for i in range(values))},
-                {child: registry(path + "\\" + child) for child in
+                {child: registry(path + "\\" + child, hive) for child in
                  (winreg.EnumKey(key, i) for i in range(children))})
 
 
@@ -533,10 +533,13 @@ def molybdenum(packet):
 def main():
     check(sys.version_info >= (3, 13), "Windows Python 3.13 or later required")
     packet = json.load(sys.stdin)
-    if sys.argv[1:] in (["pack"], ["desktop"]):
+    if sys.argv[1:] in (["pack"], ["desktop"], ["pack-snapshot"], ["pack-stage"]):
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import windows_pack
-        return windows_pack.supervise(packet) if sys.argv[1] == "pack" else windows_pack.desktop(packet)
+        if sys.argv[1] == "pack-snapshot":
+            return windows_pack.inventory()
+        return {"pack": windows_pack.guard, "desktop": windows_pack.desktop,
+                "pack-stage": windows_pack.supervise}[sys.argv[1]](packet)
     if sys.argv[1:] == ["molybdenum"]:
         return worker(packet, "symbols", 2 if packet["control"] == "hang" else 45)
     if sys.argv[1:] == ["symbols"]:

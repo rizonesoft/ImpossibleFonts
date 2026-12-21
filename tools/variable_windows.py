@@ -34,10 +34,18 @@ def acquire(stack, obj, slot, *args):
     return pointer
 
 
+WIDTHS = (0, 50, 62.5, 75, 87.5, 100, 112.5, 125, 150, 200)
+
+
+def verify_width(coords, width):
+    if coords.get(b"wdth") != WIDTHS[width]:
+        raise ValueError(f"DirectWrite width {coords.get(b'wdth')} expected {WIDTHS[width]}")
+
+
 def select(collection, family, weight, italic, width=None, oblique=False, render=None):
     with ExitStack() as stack:
         axes = (Axis * 3)(Axis(b"wght", weight or 0), Axis(b"slnt", -12) if oblique else Axis(b"ital", int(italic)),
-                          Axis(b"wdth", (0, 50, 62.5, 75, 87.5, 100, 112.5, 125, 150, 200)[width or 5]))
+                          Axis(b"wdth", WIDTHS[width or 5]))
         matches = acquire(stack, collection, 10, c.c_wchar_p(family), c.cast(axes, P), U(3 if width else 2 if weight else 0))
         if not call(matches, 4, result=U):
             raise ValueError(f"missing family {family}")
@@ -59,6 +67,8 @@ def select(collection, family, weight, italic, width=None, oblique=False, render
         values = (Axis * count)()
         call(face5, 54, c.cast(values, P), U(count))
         coords = {a.tag: a.value for a in values}
+        if width:
+            verify_width(coords, width)
         default = None
         if weight is None:
             resource = acquire(stack, face5, 56)
