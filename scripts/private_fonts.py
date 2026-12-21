@@ -41,7 +41,7 @@ OPEN_FAMILIES = frozenset((
     "Silicon Banner|Silicon Banner Semibold|Silicon Display|Silicon Display Semibold|"
     "Silicon Heading|Silicon Heading Semibold|Silicon Small|Silicon Small Semibold|"
     "Silicon Subheading|Silicon Subheading Semibold|Silicon Text|Silicon Text Semibold|"
-    "Source Serif 4|Sulfur Symbol|TeX Gyre Adventor|TeX Gyre Bonum|TeX Gyre Pagella|"
+    "Source Code Pro|Source Code Pro ExtraLight|Source Serif 4|Sulfur Symbol|TeX Gyre Adventor|TeX Gyre Bonum|TeX Gyre Pagella|"
     "TeX Gyre Schola|TeXGyreSchola|Tellurium Mono|Tellurium Mono ExtraLight|"
     "Tellurium Mono Light|Tellurium Mono SemiBold|Terbium|Terbium Black|Terbium ExtraBold|"
     "Terbium ExtraLight|Terbium Light|Terbium Medium|Terbium SemiBold|Terbium Thin|Thallium|"
