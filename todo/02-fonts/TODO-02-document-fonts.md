@@ -44,6 +44,7 @@ title: "TODO-02 -- Document Fonts"
 | 11 | §11 | Greek and Cyrillic in the display families | §1, §6, D01 T02 §3, D01 T02 §4 | [ ] |
 | 12 | §12 | Every remaining open point answered | §1, §3, §5, §6, §7 | [ ] |
 | 13 | §13 | Germanium line breaks at the eight width exceptions | §8 | [ ] |
+| 14 | §14 | Cesium features reach Cyrillic text | §10 | [ ] |
 
 ## 1. One checker run over all 35 families
 
@@ -536,6 +537,31 @@ Keep the private snapshot as the durable retry record. Use the existing `tools/r
 - [ ] Commit: `germanium: document layout at the eight width exceptions`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_germanium.py` passes and rejects a changed break.
+
+## 14. Cesium features reach Cyrillic text
+
+Cesium has Cyrillic kerning, accent anchors, capital spacing, small caps and figure styles, but its Cyrillic script lists only the size feature in GPOS and nine features in GSUB. TeX Gyre Adventor ships that short list, and `families/cesium/source/cyrillic_post.py` adds its lookups to the features without adding the features to the script. Found on 2026-12-22 while building §10: `ТА` shapes with no kerning in all four styles, although 66 to 69 letters have pairs.
+
+**Phase:** 2
+**Needs:** windows-host, display-session
+**Surface:** no
+
+**Threat model:** Python 3.13 recipes on WSL with licensed Windows, and Linux CI with open fixtures only. One writer holds the tree and `tools/rebuild.py` holds the rebuild lock. The private measurements never enter Git, logs or reports. The change adds no input file. A refused publication restores the prior set through the shared transaction in `tools/variable.py`.
+
+**Build order:**
+
+1. Write the test. Done when: it fails on the released Cesium because the kerned and the unkerned run are equal.
+2. Give the Cyrillic script the features of the default script and rebuild. Done when: the test passes in all eight files and nothing else moves.
+3. Refresh the reports and publish. Done when: the whole test suite and the pack check pass.
+
+- [ ] Shape the pairs of `families/cesium/source/cyrillic_post.py` in `tests/test_cesium.py` with kerning on and off, against the released Regular kept under `tests/fixtures/cesium/`. Done when: the released font fails with `no Cyrillic kerning`, and a pair with its lookup removed fails too. Cheaper substitute: read the feature list.
+- [ ] Add every default feature to the Cyrillic script of GPOS and GSUB in `families/cesium/source/cyrillic_post.py`. Done when: kerning, stress marks, small caps, tabular and old-style figures and the slashed zero act on Cyrillic text in all eight files. Cheaper substitute: kerning only.
+- [ ] Compare every outline, advance and Latin and Greek shaping result with the released files by digest in `tests/test_cesium.py`. Done when: a moved point and a changed Latin pair each fail. Cheaper substitute: compare glyph counts.
+- [ ] Look at kerned Cyrillic words in the four styles at 9 to 16 px and large, and keep the sheets in `docs/reviews/02-fonts/cesium/`. Done when: no pair touches or gapes, and the README there says what was seen. Cheaper substitute: numbers only.
+- [ ] Rebuild with the private measurements, refresh version, docs, specimens, change log, quality and width reports, and publish through `tools/variable.py`. Done when: an interrupted copy and an edited file are refused and restored, and `command -p python3 -I tools/rebuild.py --all --retire` retires the selection. Cheaper substitute: copy the files by hand.
+- [ ] Commit: `cesium: kerning, marks and figure styles reach Cyrillic text`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p test_cesium.py` passes on the new fonts and rejects the released fixture, and `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0.
 
 ## Verification
 
