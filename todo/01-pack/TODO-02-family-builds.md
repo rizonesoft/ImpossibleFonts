@@ -406,13 +406,16 @@ The operator decided on 2026-12-22 at 20:44: "Speed tests and low resource usage
 2. A limit is the measured value plus a tenth. A larger one needs a reason beside it.
 3. Processor time counts, never the clock, and the least of seven runs counts. Each time is divided by that of a fixed task run beside it, so a slow or busy computer changes both.
 4. Work is counted where time is not steady enough: bytes of each file, glyphs, layout lookups, points of the largest glyph and instructions. These are the same on every computer.
-5. The time of the full build is taken from the runs that happen anyway, `tools/rebuild.py --all` and the Pack workflow. No extra build runs for it.
+5. Sizes are held for every file of `fonts/`. Load and layout are timed on the installed formats: TTF, OTF and TTC, each face of a collection.
+6. `tools/speed.py` writes nothing. `measure` prints the values as JSON in the form of the fixture, and a person puts them there. `check` exits 0 when all hold, 1 with one line for each value over its limit, and 2 when it cannot measure.
+7. The time of a build is the processor time of its process tree, `resource.RUSAGE_CHILDREN`, divided by the same fixed task. It is compared after the fonts are, so a slow build never hides a wrong font, and nothing that was built is taken away.
+8. The time of the full build is taken from the runs that happen anyway, `tools/rebuild.py --all` and the Pack workflow. No extra build runs for it.
 
 **Phase:** 2
 **Needs:** none
 **Surface:** no
 
-**Threat model:** Linux and WSL with pinned dependencies, and Linux CI. The inputs are the published fonts of this checkout and the fixture of limits. One reader, no network and no change to any font. A missing font, an unreadable fixture, a limit of zero or a value that is not a number stops the check with a nonzero exit. A busy computer must not turn a good font red: the counts decide, and a time must be over its limit in three rounds before it fails. No private measurement and no Windows font is read.
+**Threat model:** Linux and WSL with pinned dependencies, and Linux CI. The inputs are the published fonts of this checkout and the fixture of limits. One reader, no network and no change to any font. A missing font, a linked or special file, an unreadable fixture, a doubled key, a limit of zero or a value that is not a number stops the check with a nonzero exit. A busy computer must not turn a good font red: the counts decide, and a time must be over its limit in three rounds before it fails. No private measurement and no Windows font is read.
 
 **Build order:**
 
@@ -426,7 +429,7 @@ The operator decided on 2026-12-22 at 20:44: "Speed tests and low resource usage
 - [ ] Add `tests/test_speed.py` to the suite that GitHub runs. Done when: the Pack run is green with it, and it takes less than two minutes there. Cheaper substitute: a command that somebody runs by hand.
 - [ ] Plant a fault for file size in `tests/test_speed.py`: a font with a padded table. Done when: the check names the family, the value and the limit. Cheaper substitute: a changed limit.
 - [ ] Plant a fault for load time and one for layout time in `tests/test_speed.py`: a glyph with 200,000 points, and a layout rule that runs 2,000 lookups on each letter. Done when: each fails on its count and on its time. Cheaper substitute: a pause in the test.
-- [ ] Hold the time of each family's build in `tools/rebuild.py`. Done when: each build prints its seconds, a family over its limit in `tests/fixtures/speed.json` ends the run with a nonzero exit after the fonts are compared, and a planted slow recipe shows it. Cheaper substitute: the time of the whole run alone.
+- [ ] Hold the time of each family's build in `tools/rebuild.py`. Done when: each build prints its processor time, a family over its limit in `tests/fixtures/speed.json` ends the run with a nonzero exit after the fonts are compared, and a planted slow recipe shows it. Cheaper substitute: the time of the whole run alone.
 - [ ] Set `timeout-minutes` of each job in `.github/workflows/pack.yml` from its measured time. Done when: each one is at most twice the longest of the last ten green runs, and a test reads the file and refuses a job without one. Cheaper substitute: keep 60 minutes for all.
 - [ ] Tell a contributor in `docs/rebuild.md` how to measure and when a limit may rise. Done when: the page names the two commands and the reason that a rise needs. Cheaper substitute: a comment in the fixture.
 - [ ] Commit: `tests: speed and size limits of every family`
