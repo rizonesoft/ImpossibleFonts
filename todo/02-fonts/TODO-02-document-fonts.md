@@ -518,6 +518,19 @@ The contract:
 **Needs:** none
 **Surface:** no
 
+**Threat model:** Python 3.13 tools on WSL, and Linux CI with open files only. One writer holds the tree. The inputs are the family guides, the catalogue and the release files of this repository. The one font that changes, Lutetium Mono, is built in the offline isolated recipe with the licensed width selection, which stays out of Git and logs. A full disk or a stopped build leaves the published files as they were, because the build writes to its own folder and the files are copied only after every check has passed there.
+
+The contract:
+
+1. `docs/limits.md` has one part for the whole collection and one for each of the 35 families. Each family part has as many rows as the rough edges in that family's guide, in the same order. A row says what a user notices and then **Kept** with its reason, or **Planned** with the section that removes it.
+2. `tests/test_limits.py` compares the counts per family and the set of families, refuses a row without an answer or reason, and refuses a second list in the collection guide. The texts are compared by eye, because the guide and the list are worded for different readers.
+3. Three limits are closed here. Lutetium Mono 1.003 places combining accents in Oblique and Bold Oblique as in the upright styles, from the upright `mark` anchors moved by the slant, and a combining accent on such a letter takes no cell of its own. Titanium becomes the default for `serif`. The version labels of the substitution files and the site are held to the change log by a test, because three were old. The findings file names the commit of each closure.
+4. Lutetium Mono keeps the characters, advances and spacing of 1.002 in all four styles. No outline moves in the upright styles, and none by more than one unit of 2048 in the oblique ones. Its glyph lists are in glyph order, as the font sanitizer of browsers requires. `tests/test_lutetium.py` compares the four desktop files with the released ones, and checks the accents in the desktop and web files. The released 1.002 fails the accent check.
+5. The three weights of Neodymium, the clipping of old Windows apps, the letters that no native reader has seen and the shared family names each have a row. Decisions of the owner carry their date.
+6. `fc-match` runs with a configuration that knows our fonts and our rules only. It has to give Titanium for `serif`, Indium for `sans-serif`, Tellurium Mono for `monospace` and Neon for `emoji`. The test fails, and does not skip, when `fc-match` is missing.
+7. Another serif that a system installs and prefers still wins there by its own rules. A document that names a font still gets that font.
+8. The versions, the catalogue, the guides, both specimens, the site, the change log and the pack move together, and the quality report has no new finding.
+
 **Build order:**
 
 1. Collect them. Done when: `docs/limits.md` has one row for each.
