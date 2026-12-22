@@ -11,7 +11,7 @@ from respace import plan_scaling, load_targets, make_plan, apply_plan, apply_sca
 from tgbuild import otf_to_ttf, scale_symbols, NO_SCALE, ALWAYS_SCALE, repack_greek_caps, flatten_nested, fix_mark_classes
 from additions_tg import TGBuilder
 import wgl4
-from cyrillic_urw import extend
+from cyrillic_urw import PLAIN, extend
 
 # Keep the creation times of the original release.
 CREATED = {'Cerium-Bold': 3880189861, 'Cerium-BoldItalic': 3880189863, 'Cerium-Italic': 3880189860, 'Cerium-Regular': 3880189858}
@@ -266,7 +266,7 @@ def main(key, src, metrics, out):
         widths = {int(k): v for k, v in refdata['widths'].items()}
         drawn = wgl4.add_all(f, widths, (f['OS/2'].usWinAscent, f['OS/2'].usWinDescent))
         draw_notdef(f)
-        pairs = extend(f, widths, os.path.join(src, cfg['letters'][fn] + '.otf'))
+        pairs = extend(f, widths, os.path.join(src, cfg['letters'][fn] + '.otf'), PLAIN)
         log.append(f"  96 Cyrillic letters from {cfg['letters'][fn]}, {len(pairs)} kerned pairs")
         f['OS/2'].recalcAvgCharWidth(f)
         set_names(f, cfg, style, wt)

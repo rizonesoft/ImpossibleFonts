@@ -21,7 +21,7 @@
   ],
   "docs/quality/ledger.json": [
     "be2bdca0b4f9e97d499e9ee8d679e2138ea74f86effb2215b7a6fa8923af25e0",
-    "0ee913e6ce37156370e7d5d06e2ddc1ee1ed62013c6583a04320c0a3288ee403"
+    "d7ea9a5f894c14f6e501b9591e4ead25bbbc9cc6727664982e7ce0b60413d1e8"
   ],
   "docs/quality/platinum.md": [
     "590a48a9e449f68242ffd1cf40e994bebfe985bcb2bf24092c4ede06e3f29c6e",
@@ -33,19 +33,19 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "fd8f1b192c5140eee6142d0b2441c2197f33668e7b3e0130e07e49c715c42306",
-    "437f0b277ebd83a3cef368f5d27bca233cb69fd46df45daac48a84cff19ddc23"
+    "685ab2592959c0c6e0588d3a2027f349aad29c7cc2be6111049510d17c2d9b78"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "7ee96f508b4ad42b4905e02000d8a6b93790ee0cdf28998402ce95c7f3227203",
-    "6418ea6615a11946a212f41b9f54396f61dfcd8e5ae8a56e3f42fb2596416c3d"
+    "8acf1d69e8d8bb72277482f25edbcb0af631b7ece72f8e901e42498e574fcb10"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "b21d754be08bc7b24ee5fa0bafd7bc6094d1ae24c33631c1ab12c99bd7af1404",
-    "83f349662b8a69c42c4b0bcda21cb2ae3964e3c9e663fcbed3d6eb22d6671660"
+    "80503aece30f078f5c528babe73bc996bfff8d714e1eae38686b9899b0b70f91"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "c89c651f18439973ec064cf0f09b2254d895eb970a8882ed626fd17dc357f966",
-    "987c9885699b51558a3ee8b43e55effa0a99d5cc682dc6dd4a4c33beaaad4d59"
+    "691590214d4772af7154d4e503204561f4f9ea7069a54f14ce11259f6e0b1d39"
   ],
   "docs/widths.md": [
     "fe4fe27f07329634666c9260b6019863c352d3a253a34747941d351ff60dcd1b",
@@ -57,39 +57,39 @@
   ],
   "families/boron/docs/README.md": [
     "d102f1cb33d97ad99814d74c9454c8f0caee3b1a5c2d6b86dc71445d289c20a8",
-    "9001bdc1ce7da219a35cef85cec2e88d25bf2b99102330db224ac6bf2ef0ae84"
+    "e085cf063b3f4e62869aa2375f4a36007231e8bad1ad5bd9a3072498fa5f0305"
   ],
   "families/boron/fonts/ttf/Boron-Bold.ttf": [
     "b4fcdcd8658822ab8abd1d9579ae721cfb667505a6c3129260b7b9d73d3d3667",
-    "5a98b4b5c3250bb197e1f431bd7b0ba22558f65c441ccb7dec76031fd621c504"
+    "a4644525c7bad89bbf8a0a45730dea8777e5ce5cf15f8dd9b97e7dee99e5e8f2"
   ],
   "families/boron/fonts/ttf/Boron-BoldItalic.ttf": [
     "55222a97b32acd645e36170e3170d811d4f7a4735eb09393fdc2d647b58a199a",
-    "63a639654cdac3ec1f6fd2491e34025bbc31a576ecc2876210d1bb6b7b11ffd4"
+    "b722ddf06eab1a12a9cd84a0fee345632a1c436a8f75fd30410b328151a60fcf"
   ],
   "families/boron/fonts/ttf/Boron-Italic.ttf": [
     "6bb3445b103c1aecdfe8a54d86f305b0704a365b0708a9f7b088ddf8a6967c94",
-    "d66def46c74912c67b912d360c1b979273a77905f2a977a8f1aa140927a7d3c6"
+    "2cec4ddccad88fa211b86c4206901a6dcbcbb39ccf767cf1eb3f0baf226958d2"
   ],
   "families/boron/fonts/ttf/Boron-Regular.ttf": [
     "e144a6de241fca4f08f63d0c8665a6f80d5d87534c723ef7dcef6fdb1f275a49",
-    "6038e45937683e7edfbb926ac4dede2f73bf63d21e946128398f5a2d4e6d4654"
+    "bf925a070abd80dd802f73506a044c0a7fbcf250d94bd7891a283fcb6ef0ea74"
   ],
   "families/boron/fonts/woff2/Boron-Bold.woff2": [
     "0e8e4ee662356d94a8b54d6ecd5bd3b4b494aa024a7b8ea8146b93c309c53d80",
-    "4f1f0891005f407dfb28aab964f629229c783ba0f89b458644e0de07fc312573"
+    "ee641332d3eeec62e50b781631d91d65e181bb9d06ceee5c777cf1e3fd52f70d"
   ],
   "families/boron/fonts/woff2/Boron-BoldItalic.woff2": [
     "5ea70702a8625ff0edf4ef475d69b74b2a99600908c60f1183fd5ce658c5b907",
-    "b25a446c140aaf6e3566c86ca814da9effe6020874d86e253d5e045b0b5edcd3"
+    "5adaa69eb8ae53077ded7e53806ee0e53d52729c144a1f7a912998b8cfeaa2eb"
   ],
   "families/boron/fonts/woff2/Boron-Italic.woff2": [
     "23caef690e72a7b9eb5bc795354061607f8abf7bfcc6835c03b6efcd85f43fe1",
-    "6c111ab1016d40bdadfddff462435d6d641043c1ba819cd85dcef4191a7965a9"
+    "8c60295ec3a19cf5139d13ed3b93f872e9519572b6f2a432e5f13241ecb1d05e"
   ],
   "families/boron/fonts/woff2/Boron-Regular.woff2": [
     "e1178dff39d78cc4dd6ff189c152fc07e29f351e29df1ef53c1d6af3de856fa6",
-    "5cad7036c672e724e0e085e537e57d0cfbb620354eb08122bc0ab0b42e1c6f05"
+    "2da16a5dfcd44968669188c59709ef003201d95a7fc19325f6b49f6d917b0fc5"
   ],
   "families/boron/source/README.md": [
     "9b8dba2d7786d59335ea033595323b2dbc60846d6347fcf8ccfc4c4b2f5bf813",
@@ -113,7 +113,7 @@
   ],
   "families/boron/source/build_tg.py": [
     "5443b2d27110e0e81332b40acb6f43b8b49066258283a53247c86164fc6ec02d",
-    "3daa45f508b25c639985900763363f2a7a770f7aaccd5153472e78ed3688e264"
+    "5249cbdcbaffac6f27687300650ec8581e8cf3e6b08091042b72d2b6a0c08aaf"
   ],
   "families/boron/source/specimen_config.py": [
     "27caa52d93cd733867973aabe530578fc4f7f0ee512bd9eccfcee06f935fdb35",
@@ -121,19 +121,19 @@
   ],
   "families/boron/specimen/f/Boron-Bold.woff2": [
     "0e8e4ee662356d94a8b54d6ecd5bd3b4b494aa024a7b8ea8146b93c309c53d80",
-    "4f1f0891005f407dfb28aab964f629229c783ba0f89b458644e0de07fc312573"
+    "ee641332d3eeec62e50b781631d91d65e181bb9d06ceee5c777cf1e3fd52f70d"
   ],
   "families/boron/specimen/f/Boron-BoldItalic.woff2": [
     "5ea70702a8625ff0edf4ef475d69b74b2a99600908c60f1183fd5ce658c5b907",
-    "b25a446c140aaf6e3566c86ca814da9effe6020874d86e253d5e045b0b5edcd3"
+    "5adaa69eb8ae53077ded7e53806ee0e53d52729c144a1f7a912998b8cfeaa2eb"
   ],
   "families/boron/specimen/f/Boron-Italic.woff2": [
     "23caef690e72a7b9eb5bc795354061607f8abf7bfcc6835c03b6efcd85f43fe1",
-    "6c111ab1016d40bdadfddff462435d6d641043c1ba819cd85dcef4191a7965a9"
+    "8c60295ec3a19cf5139d13ed3b93f872e9519572b6f2a432e5f13241ecb1d05e"
   ],
   "families/boron/specimen/f/Boron-Regular.woff2": [
     "e1178dff39d78cc4dd6ff189c152fc07e29f351e29df1ef53c1d6af3de856fa6",
-    "5cad7036c672e724e0e085e537e57d0cfbb620354eb08122bc0ab0b42e1c6f05"
+    "2da16a5dfcd44968669188c59709ef003201d95a7fc19325f6b49f6d917b0fc5"
   ],
   "families/boron/specimen/index.html": [
     "b906d49a5befb937ef8104e2a1394d7b73a54a2bf25cc7f147ea53ffb2c1a340",
@@ -149,39 +149,39 @@
   ],
   "families/cerium/docs/README.md": [
     "70ef7fd74368f8f579a352ca79433658d429581be970f850d4d5150da42bf2d0",
-    "cc2979f58656f9c25b54db466b05b5ee691ca6351a29c419936f3dc388de220a"
+    "07b3c927ca07b2dc74fcf90941a64228ff8522c1c2318287b0a6ef832c141139"
   ],
   "families/cerium/fonts/ttf/Cerium-Bold.ttf": [
     "cacb53fe6285ad54eb9b24d3a1af15b3f102f0a8dd59b2f5d1e673041cbf0c55",
-    "a28a13a5145a5aecd08825374daa49badeadeb1241466c6d29deee9247ef3552"
+    "f45c1dd5214def473c010547ab188b80d2a2ac2620ea12e9284fb066870939ae"
   ],
   "families/cerium/fonts/ttf/Cerium-BoldItalic.ttf": [
     "d9bb1646305ec040ae6a9500f132b8a176dd633a351b2d5e139c9f042522bcb2",
-    "ede4e78d4ab5b866c876e06c152858a688db136181cc2ac9b4b754224b3e40bc"
+    "d157d52ff671810c1bd48571c9cc1bb4c8a8f4443d2ebe8b461e3ef623e5d894"
   ],
   "families/cerium/fonts/ttf/Cerium-Italic.ttf": [
     "6cd1c7c7f112bec39bf5df3d488da2a5a74aac46eb9301743e87d32b30d3a356",
-    "fae2bb98556b359d0fbe7a208b35cdd05a3fe3340ca3797eebab63899c1a782b"
+    "9167c49facc54e169e2f492a4c6735e08feb09029d2d0c212f5b95367a0b9da7"
   ],
   "families/cerium/fonts/ttf/Cerium-Regular.ttf": [
     "febcc6dbb9d4a8711bfbef0f4d5d13d0f7e6edf06b0bef4faa2131c4671dfe58",
-    "e7deb891f77866ac2751d1df1d2641d48081419e7154a314b824349134d0f5ec"
+    "327503354dfd414d33d4ecc4d2a85b57fedb44a0c4fe2478bbb974d498d10d99"
   ],
   "families/cerium/fonts/woff2/Cerium-Bold.woff2": [
     "484676cfe6fdffa009cb6837c8e09df877e57b22feac31865a28347a69c73bee",
-    "3738795b09914dd44cb48ec8f15ad03da89ae7743bbe79657915371778480ef3"
+    "39a52e4ca974dedd0e69c5ba0248a1f5f866b2e2df55e3c3bc4bb6cc97508f4d"
   ],
   "families/cerium/fonts/woff2/Cerium-BoldItalic.woff2": [
     "e5cc02ee18fdfed4c3113713b26d750b06da4b8beb5ab5c4de7164b2349bf396",
-    "0e53d490712aaa98099ace326db5f03f01e29e0c01865f4a8e1fb808f24b74c8"
+    "10f63a23335195e6cb5aa0f372ee7d0aabb8e8ec783a934247f8bf09a9565657"
   ],
   "families/cerium/fonts/woff2/Cerium-Italic.woff2": [
     "054bb452804f5ac378ef964a58a88443ad812f5f8a300098a3fa0e74bdf42b4c",
-    "483aa8991b11a4f5583099c0513c33dae45fa59074e8f381457945881f6258d3"
+    "8b35459d1d7d1196f9f1a0e7414e2a5266056efc2ec9e86cc95721d5567705b6"
   ],
   "families/cerium/fonts/woff2/Cerium-Regular.woff2": [
     "e4b591cf58c76c7f75995e23b81aeeeef58bbb32c29b77135da25ba2ff3bba32",
-    "6f2140daacead9f68c2ebcc7687b6778a772e9b3605798aa8eba177719d342f4"
+    "d6fbd4db868f2a21636753f2be3f2bdfd098deb8907e99fde81aba35d0372038"
   ],
   "families/cerium/source/README.md": [
     "c24bd5bc2c5c41eeb14fa8e32f4e6459a2f4a9fbc50fee4ee139eafd9e663034",
@@ -205,7 +205,7 @@
   ],
   "families/cerium/source/build_tg.py": [
     "9a3424caea08a40fe1754c5a2be019402cb45c88dce98810d981de4f6e9cdb1a",
-    "ffd58f876cc31c9276f59829e39bd0c3c762a3fc1757f9ff7d67a29f1b4eea5a"
+    "0984bece23a89382e7efc7acda909bca6a81a56df0f41037ae0d9ed74fd843b4"
   ],
   "families/cerium/source/specimen_config.py": [
     "27caa52d93cd733867973aabe530578fc4f7f0ee512bd9eccfcee06f935fdb35",
@@ -213,19 +213,19 @@
   ],
   "families/cerium/specimen/f/Cerium-Bold.woff2": [
     "484676cfe6fdffa009cb6837c8e09df877e57b22feac31865a28347a69c73bee",
-    "3738795b09914dd44cb48ec8f15ad03da89ae7743bbe79657915371778480ef3"
+    "39a52e4ca974dedd0e69c5ba0248a1f5f866b2e2df55e3c3bc4bb6cc97508f4d"
   ],
   "families/cerium/specimen/f/Cerium-BoldItalic.woff2": [
     "e5cc02ee18fdfed4c3113713b26d750b06da4b8beb5ab5c4de7164b2349bf396",
-    "0e53d490712aaa98099ace326db5f03f01e29e0c01865f4a8e1fb808f24b74c8"
+    "10f63a23335195e6cb5aa0f372ee7d0aabb8e8ec783a934247f8bf09a9565657"
   ],
   "families/cerium/specimen/f/Cerium-Italic.woff2": [
     "054bb452804f5ac378ef964a58a88443ad812f5f8a300098a3fa0e74bdf42b4c",
-    "483aa8991b11a4f5583099c0513c33dae45fa59074e8f381457945881f6258d3"
+    "8b35459d1d7d1196f9f1a0e7414e2a5266056efc2ec9e86cc95721d5567705b6"
   ],
   "families/cerium/specimen/f/Cerium-Regular.woff2": [
     "e4b591cf58c76c7f75995e23b81aeeeef58bbb32c29b77135da25ba2ff3bba32",
-    "6f2140daacead9f68c2ebcc7687b6778a772e9b3605798aa8eba177719d342f4"
+    "d6fbd4db868f2a21636753f2be3f2bdfd098deb8907e99fde81aba35d0372038"
   ],
   "families/cerium/specimen/index.html": [
     "51cce9f577a4f26fc9d87a779d65c04fccfb63f5c9f8d6d0721801118e80c1f9",
@@ -245,39 +245,39 @@
   ],
   "families/platinum/docs/README.md": [
     "a2458f31413b5745ecac5d6dcb5bafae57e481bacd3e182b859477d6e7f460a7",
-    "63749cc80e1b33c8069171ca1999b79b3ded4ec63ce6c15b51ca2641d4697555"
+    "f338a84c7b75b19e52bf7f3ca7998ec1bbd7f482e41ce29e79e275e3f04a13c1"
   ],
   "families/platinum/fonts/ttf/Platinum-Bold.ttf": [
     "e74446fbcd2fb48f8625870158cdd9969bdc11bfb799945dfd38de9f1e22cc91",
-    "99a4d30444567b40e1b7b9efb076cdbe384825099d87833a7ce4ea693be8ab1e"
+    "dfce7f2e4001426c1f323b8995d9892dec71f9df19f898d33fdef0a2e39cd77a"
   ],
   "families/platinum/fonts/ttf/Platinum-BoldItalic.ttf": [
     "376d0d241ca4303641c3d474c630a5149ce9322f76f921b44e03a051c8ddd87f",
-    "7d92bcef125051b80dc4a27ba6566a7dd5947bdc230a11154388b9a253ae6cc3"
+    "1da07d85acc12e2aadddbc8a8e7f6fe2c7b4769517e36870d0e7aa4c04236f35"
   ],
   "families/platinum/fonts/ttf/Platinum-Italic.ttf": [
     "a9666ae2d99cbd81c046224236d8a36d13e7601ad903567c56b6846dabf1eda3",
-    "b9386bfc9dd5706964090d2071e512592f208676d0f4b1079d1b564a346bb04a"
+    "fe44bf9d8289f6ef85737b9da1f4c419c45406b79857abaa69d4cdb9cc7a04b3"
   ],
   "families/platinum/fonts/ttf/Platinum-Regular.ttf": [
     "f893cffdb7dd13a9338831d26672b7808b78520539ee0e4c2fece7b5f94b1771",
-    "4215a6a303c6bdf63c1c793255efbcb8ea7911a7d6f4a9bf76663b31dc7c1319"
+    "daefcba44b0a98d349e05a41b49b49061af6a07521769b62197be720c3eb5add"
   ],
   "families/platinum/fonts/woff2/Platinum-Bold.woff2": [
     "bc2e175d833bf7a532ec8086e41b63ca1ddb79c0e429aec115d399d74a4ababb",
-    "9082de9b10f16581907054f547083f8f89324349ec38ed88e3421ffa669e8bae"
+    "27f38a8c0ab981eae2ac60a1235c863cc0aed1aa217500cf7bf5ecb40a059808"
   ],
   "families/platinum/fonts/woff2/Platinum-BoldItalic.woff2": [
     "ca430b1a686e39068d3950e6903569bcd5fd2f917b46cd47798f31f6c8f53956",
-    "1c7bb93ff356db5aac09332fe1c21accfa90a21f68b9780b1d8e89bbd8f14bc8"
+    "b7c52d9aed9e9477e657dfb60fb09ae3f5383478d5e3b2f4aa70335c8cf72b40"
   ],
   "families/platinum/fonts/woff2/Platinum-Italic.woff2": [
     "cf2a89d1b5ab2040cbe0b0b902b8a72b8e3e1ad407f571bc2a2cd9a055bf3147",
-    "a68ac36f3ae2f8d6253e5a040f40440e388b5c368703018de3307c001a217a77"
+    "409d443906abd1e9e6f7371947a631cf4ff5fc1cb7a37d2a18a3e61c69851b9c"
   ],
   "families/platinum/fonts/woff2/Platinum-Regular.woff2": [
     "074b2b2c52384f9977c2fd31cd64d9570c4539603a3ca8f234cb2e494d15ce6c",
-    "851f6167a378511b96297406fb9f355ffa690ca6df47f41e682c797ddc56d289"
+    "bef07cac56ea70b3a23ed8c44f2ac01332485f178183d6b0490831aff4dc25b5"
   ],
   "families/platinum/source/README.md": [
     "687448661a1ace95fe41459f2b697e9533d9cf20f88220c4443333aa6ec4fc4f",
@@ -305,7 +305,7 @@
   ],
   "families/platinum/source/cyrillic_urw.py": [
     null,
-    "f1091693d8c4998a618c5fa344b7262d7490836f874f80e54af7fd16840c1f34"
+    "884e22b29c49d28ae49fb3684579ef5c52493c80a70f2399d50838e7c60ad02e"
   ],
   "families/platinum/source/make_specimen.py": [
     "1a49d339a769fdbcbe96c145fad39ce9d1c69d719f1c363ea5ad98cdecef0260",
@@ -313,19 +313,19 @@
   ],
   "families/platinum/specimen/f/Platinum-Bold.woff2": [
     "bc2e175d833bf7a532ec8086e41b63ca1ddb79c0e429aec115d399d74a4ababb",
-    "9082de9b10f16581907054f547083f8f89324349ec38ed88e3421ffa669e8bae"
+    "27f38a8c0ab981eae2ac60a1235c863cc0aed1aa217500cf7bf5ecb40a059808"
   ],
   "families/platinum/specimen/f/Platinum-BoldItalic.woff2": [
     "ca430b1a686e39068d3950e6903569bcd5fd2f917b46cd47798f31f6c8f53956",
-    "1c7bb93ff356db5aac09332fe1c21accfa90a21f68b9780b1d8e89bbd8f14bc8"
+    "b7c52d9aed9e9477e657dfb60fb09ae3f5383478d5e3b2f4aa70335c8cf72b40"
   ],
   "families/platinum/specimen/f/Platinum-Italic.woff2": [
     "cf2a89d1b5ab2040cbe0b0b902b8a72b8e3e1ad407f571bc2a2cd9a055bf3147",
-    "a68ac36f3ae2f8d6253e5a040f40440e388b5c368703018de3307c001a217a77"
+    "409d443906abd1e9e6f7371947a631cf4ff5fc1cb7a37d2a18a3e61c69851b9c"
   ],
   "families/platinum/specimen/f/Platinum-Regular.woff2": [
     "074b2b2c52384f9977c2fd31cd64d9570c4539603a3ca8f234cb2e494d15ce6c",
-    "851f6167a378511b96297406fb9f355ffa690ca6df47f41e682c797ddc56d289"
+    "bef07cac56ea70b3a23ed8c44f2ac01332485f178183d6b0490831aff4dc25b5"
   ],
   "families/platinum/specimen/index.html": [
     "88e4e3ea9884b46585b653b92dbc5829fe10d94a54a228fa7acae7c05abe5f33",
@@ -349,31 +349,31 @@
   ],
   "site/assets/fonts/Boron-Regular.woff2": [
     "e1178dff39d78cc4dd6ff189c152fc07e29f351e29df1ef53c1d6af3de856fa6",
-    "5cad7036c672e724e0e085e537e57d0cfbb620354eb08122bc0ab0b42e1c6f05"
+    "2da16a5dfcd44968669188c59709ef003201d95a7fc19325f6b49f6d917b0fc5"
   ],
   "site/assets/fonts/Cerium-Regular.woff2": [
     "e4b591cf58c76c7f75995e23b81aeeeef58bbb32c29b77135da25ba2ff3bba32",
-    "6f2140daacead9f68c2ebcc7687b6778a772e9b3605798aa8eba177719d342f4"
+    "d6fbd4db868f2a21636753f2be3f2bdfd098deb8907e99fde81aba35d0372038"
   ],
   "site/assets/fonts/Platinum-Regular.woff2": [
     "074b2b2c52384f9977c2fd31cd64d9570c4539603a3ca8f234cb2e494d15ce6c",
-    "851f6167a378511b96297406fb9f355ffa690ca6df47f41e682c797ddc56d289"
+    "bef07cac56ea70b3a23ed8c44f2ac01332485f178183d6b0490831aff4dc25b5"
   ],
   "site/boron/f/Boron-Bold.woff2": [
     "0e8e4ee662356d94a8b54d6ecd5bd3b4b494aa024a7b8ea8146b93c309c53d80",
-    "4f1f0891005f407dfb28aab964f629229c783ba0f89b458644e0de07fc312573"
+    "ee641332d3eeec62e50b781631d91d65e181bb9d06ceee5c777cf1e3fd52f70d"
   ],
   "site/boron/f/Boron-BoldItalic.woff2": [
     "5ea70702a8625ff0edf4ef475d69b74b2a99600908c60f1183fd5ce658c5b907",
-    "b25a446c140aaf6e3566c86ca814da9effe6020874d86e253d5e045b0b5edcd3"
+    "5adaa69eb8ae53077ded7e53806ee0e53d52729c144a1f7a912998b8cfeaa2eb"
   ],
   "site/boron/f/Boron-Italic.woff2": [
     "23caef690e72a7b9eb5bc795354061607f8abf7bfcc6835c03b6efcd85f43fe1",
-    "6c111ab1016d40bdadfddff462435d6d641043c1ba819cd85dcef4191a7965a9"
+    "8c60295ec3a19cf5139d13ed3b93f872e9519572b6f2a432e5f13241ecb1d05e"
   ],
   "site/boron/f/Boron-Regular.woff2": [
     "e1178dff39d78cc4dd6ff189c152fc07e29f351e29df1ef53c1d6af3de856fa6",
-    "5cad7036c672e724e0e085e537e57d0cfbb620354eb08122bc0ab0b42e1c6f05"
+    "2da16a5dfcd44968669188c59709ef003201d95a7fc19325f6b49f6d917b0fc5"
   ],
   "site/boron/index.html": [
     "4cafdb3d8bf63dc5f436d1765281f9e862c6907a37aeb7a928a229ed6be07e7d",
@@ -381,19 +381,19 @@
   ],
   "site/cerium/f/Cerium-Bold.woff2": [
     "484676cfe6fdffa009cb6837c8e09df877e57b22feac31865a28347a69c73bee",
-    "3738795b09914dd44cb48ec8f15ad03da89ae7743bbe79657915371778480ef3"
+    "39a52e4ca974dedd0e69c5ba0248a1f5f866b2e2df55e3c3bc4bb6cc97508f4d"
   ],
   "site/cerium/f/Cerium-BoldItalic.woff2": [
     "e5cc02ee18fdfed4c3113713b26d750b06da4b8beb5ab5c4de7164b2349bf396",
-    "0e53d490712aaa98099ace326db5f03f01e29e0c01865f4a8e1fb808f24b74c8"
+    "10f63a23335195e6cb5aa0f372ee7d0aabb8e8ec783a934247f8bf09a9565657"
   ],
   "site/cerium/f/Cerium-Italic.woff2": [
     "054bb452804f5ac378ef964a58a88443ad812f5f8a300098a3fa0e74bdf42b4c",
-    "483aa8991b11a4f5583099c0513c33dae45fa59074e8f381457945881f6258d3"
+    "8b35459d1d7d1196f9f1a0e7414e2a5266056efc2ec9e86cc95721d5567705b6"
   ],
   "site/cerium/f/Cerium-Regular.woff2": [
     "e4b591cf58c76c7f75995e23b81aeeeef58bbb32c29b77135da25ba2ff3bba32",
-    "6f2140daacead9f68c2ebcc7687b6778a772e9b3605798aa8eba177719d342f4"
+    "d6fbd4db868f2a21636753f2be3f2bdfd098deb8907e99fde81aba35d0372038"
   ],
   "site/cerium/index.html": [
     "e1b798843b73552dbebbe503f7e6ae8e5ac689002f76287fced7856923bfa239",
@@ -405,19 +405,19 @@
   ],
   "site/platinum/f/Platinum-Bold.woff2": [
     "bc2e175d833bf7a532ec8086e41b63ca1ddb79c0e429aec115d399d74a4ababb",
-    "9082de9b10f16581907054f547083f8f89324349ec38ed88e3421ffa669e8bae"
+    "27f38a8c0ab981eae2ac60a1235c863cc0aed1aa217500cf7bf5ecb40a059808"
   ],
   "site/platinum/f/Platinum-BoldItalic.woff2": [
     "ca430b1a686e39068d3950e6903569bcd5fd2f917b46cd47798f31f6c8f53956",
-    "1c7bb93ff356db5aac09332fe1c21accfa90a21f68b9780b1d8e89bbd8f14bc8"
+    "b7c52d9aed9e9477e657dfb60fb09ae3f5383478d5e3b2f4aa70335c8cf72b40"
   ],
   "site/platinum/f/Platinum-Italic.woff2": [
     "cf2a89d1b5ab2040cbe0b0b902b8a72b8e3e1ad407f571bc2a2cd9a055bf3147",
-    "a68ac36f3ae2f8d6253e5a040f40440e388b5c368703018de3307c001a217a77"
+    "409d443906abd1e9e6f7371947a631cf4ff5fc1cb7a37d2a18a3e61c69851b9c"
   ],
   "site/platinum/f/Platinum-Regular.woff2": [
     "074b2b2c52384f9977c2fd31cd64d9570c4539603a3ca8f234cb2e494d15ce6c",
-    "851f6167a378511b96297406fb9f355ffa690ca6df47f41e682c797ddc56d289"
+    "bef07cac56ea70b3a23ed8c44f2ac01332485f178183d6b0490831aff4dc25b5"
   ],
   "site/platinum/index.html": [
     "ce1d157e9a39c894cbbaa8313370daf18a622113276417d99d6598b7d93ef8ba",
@@ -433,51 +433,51 @@
   ],
   "system/Boron-Bold.ttf": [
     "b4fcdcd8658822ab8abd1d9579ae721cfb667505a6c3129260b7b9d73d3d3667",
-    "5a98b4b5c3250bb197e1f431bd7b0ba22558f65c441ccb7dec76031fd621c504"
+    "a4644525c7bad89bbf8a0a45730dea8777e5ce5cf15f8dd9b97e7dee99e5e8f2"
   ],
   "system/Boron-BoldItalic.ttf": [
     "55222a97b32acd645e36170e3170d811d4f7a4735eb09393fdc2d647b58a199a",
-    "63a639654cdac3ec1f6fd2491e34025bbc31a576ecc2876210d1bb6b7b11ffd4"
+    "b722ddf06eab1a12a9cd84a0fee345632a1c436a8f75fd30410b328151a60fcf"
   ],
   "system/Boron-Italic.ttf": [
     "6bb3445b103c1aecdfe8a54d86f305b0704a365b0708a9f7b088ddf8a6967c94",
-    "d66def46c74912c67b912d360c1b979273a77905f2a977a8f1aa140927a7d3c6"
+    "2cec4ddccad88fa211b86c4206901a6dcbcbb39ccf767cf1eb3f0baf226958d2"
   ],
   "system/Boron-Regular.ttf": [
     "e144a6de241fca4f08f63d0c8665a6f80d5d87534c723ef7dcef6fdb1f275a49",
-    "6038e45937683e7edfbb926ac4dede2f73bf63d21e946128398f5a2d4e6d4654"
+    "bf925a070abd80dd802f73506a044c0a7fbcf250d94bd7891a283fcb6ef0ea74"
   ],
   "system/Cerium-Bold.ttf": [
     "cacb53fe6285ad54eb9b24d3a1af15b3f102f0a8dd59b2f5d1e673041cbf0c55",
-    "a28a13a5145a5aecd08825374daa49badeadeb1241466c6d29deee9247ef3552"
+    "f45c1dd5214def473c010547ab188b80d2a2ac2620ea12e9284fb066870939ae"
   ],
   "system/Cerium-BoldItalic.ttf": [
     "d9bb1646305ec040ae6a9500f132b8a176dd633a351b2d5e139c9f042522bcb2",
-    "ede4e78d4ab5b866c876e06c152858a688db136181cc2ac9b4b754224b3e40bc"
+    "d157d52ff671810c1bd48571c9cc1bb4c8a8f4443d2ebe8b461e3ef623e5d894"
   ],
   "system/Cerium-Italic.ttf": [
     "6cd1c7c7f112bec39bf5df3d488da2a5a74aac46eb9301743e87d32b30d3a356",
-    "fae2bb98556b359d0fbe7a208b35cdd05a3fe3340ca3797eebab63899c1a782b"
+    "9167c49facc54e169e2f492a4c6735e08feb09029d2d0c212f5b95367a0b9da7"
   ],
   "system/Cerium-Regular.ttf": [
     "febcc6dbb9d4a8711bfbef0f4d5d13d0f7e6edf06b0bef4faa2131c4671dfe58",
-    "e7deb891f77866ac2751d1df1d2641d48081419e7154a314b824349134d0f5ec"
+    "327503354dfd414d33d4ecc4d2a85b57fedb44a0c4fe2478bbb974d498d10d99"
   ],
   "system/Platinum-Bold.ttf": [
     "e74446fbcd2fb48f8625870158cdd9969bdc11bfb799945dfd38de9f1e22cc91",
-    "99a4d30444567b40e1b7b9efb076cdbe384825099d87833a7ce4ea693be8ab1e"
+    "dfce7f2e4001426c1f323b8995d9892dec71f9df19f898d33fdef0a2e39cd77a"
   ],
   "system/Platinum-BoldItalic.ttf": [
     "376d0d241ca4303641c3d474c630a5149ce9322f76f921b44e03a051c8ddd87f",
-    "7d92bcef125051b80dc4a27ba6566a7dd5947bdc230a11154388b9a253ae6cc3"
+    "1da07d85acc12e2aadddbc8a8e7f6fe2c7b4769517e36870d0e7aa4c04236f35"
   ],
   "system/Platinum-Italic.ttf": [
     "a9666ae2d99cbd81c046224236d8a36d13e7601ad903567c56b6846dabf1eda3",
-    "b9386bfc9dd5706964090d2071e512592f208676d0f4b1079d1b564a346bb04a"
+    "fe44bf9d8289f6ef85737b9da1f4c419c45406b79857abaa69d4cdb9cc7a04b3"
   ],
   "system/Platinum-Regular.ttf": [
     "f893cffdb7dd13a9338831d26672b7808b78520539ee0e4c2fece7b5f94b1771",
-    "4215a6a303c6bdf63c1c793255efbcb8ea7911a7d6f4a9bf76663b31dc7c1319"
+    "daefcba44b0a98d349e05a41b49b49061af6a07521769b62197be720c3eb5add"
   ],
   "system/impossible-os-font-substitutes.reg": [
     "47c4f668eee8960f5fe14c8511b4375f5381f4b41c644d783f049be82dac0f1d",
@@ -497,10 +497,10 @@
   ],
   "system/manifest.json": [
     "b3a52b57b81766aec41cd32d15c2df439aab7a8f99434ea530bea44a62b8c6fa",
-    "69854da93d72df8fc4c3063cc973ce089e3ae77f4718dd672499e0c1a4104261"
+    "9011afa10db49f2a8ff6b00ae70aef77af62eb2db68cba5ad0f497f9403cd593"
   ],
   "tests/publication_numbers.json": [
     "e5e05fd1a4f819b4f3a1728ff0d708028592afc55093588f1618fb268cd4a59a",
-    "3f331645600a012f1d7835d55cce0f6d1c01e5606aaf9dcd4ff48dd265bd698a"
+    "fadfb3ae7372bc6bae2b790e1f874366ea0902aaa9e49bd2f7de9d99dfffc222"
   ]
 }

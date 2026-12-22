@@ -3,11 +3,12 @@ import argparse
 from pathlib import Path
 import sys
 
-from variable import reviewed
+from variable import amend, reviewed
 
 ROOT = Path(__file__).resolve().parents[1]
 PROOF = "docs/reviews/02-fonts/serif/publication.json"
 JOURNAL = "build/serif-recovery.json"
+AMENDMENT = "build/serif-amendment-recovery.json"
 FAMILIES = {
     "platinum": ("build_platinum", "P052", ("Roman", "Italic", "Bold", "BoldItalic")),
     "boron": ("build_tg", "URWBookman", ("Light", "LightItalic", "Demi", "DemiItalic")),
@@ -40,19 +41,24 @@ def run(root, before=None, stage=None):
     reviewed(root, before, stage, lambda _: OUTPUTS, PROOF, JOURNAL)
 
 
+def revise(root, before=None, stage=None):
+    amend(root, before, stage, lambda _: OUTPUTS, PROOF, AMENDMENT)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     commands = parser.add_subparsers(dest="action", required=True)
-    publish = commands.add_parser("publish")
-    publish.add_argument("prior", type=Path)
-    publish.add_argument("candidate", type=Path)
+    for name, text in (("publish", "install the release"), ("amend", "install a later edit and its proof")):
+        command = commands.add_parser(name, help=text)
+        command.add_argument("prior", type=Path)
+        command.add_argument("candidate", type=Path)
     commands.add_parser("recover")
     args = parser.parse_args()
     try:
         if args.action == "recover":
-            run(args.root.absolute())
+            (revise if (args.root / AMENDMENT).exists() else run)(args.root.absolute())
         else:
-            run(args.root.absolute(), args.prior, args.candidate)
+            (revise if args.action == "amend" else run)(args.root.absolute(), args.prior, args.candidate)
     except (OSError, ValueError) as error:
         sys.exit(f"Serif publication failed: {error}")

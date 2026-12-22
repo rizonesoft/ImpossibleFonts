@@ -182,15 +182,20 @@ def batch(root, delta):
         exercise(root, slug, delta, data, path)
 
 
-def refuse_incomplete(root, slug, data, recipe, items):
-    """The isolated recipe must stop when the measurements lack one letter."""
+def refuse_incomplete(root, slug, data, recipe, items, letter):
+    """The isolated recipe must stop, and name the letter, when the measurements lack one."""
     short = copy.deepcopy(data)
     first = next(iter(short["families"][slug].values()))
-    del first["widths"][str(ord("щ"))]
+    del first["widths"][str(ord(letter))]
     with tempfile.TemporaryDirectory(dir=root) as folder:
         os.chmod(folder, 0o700)
         path = m.publish(Path(folder), m.encode(short))
+        command = rb.command
+        log = Path(folder) / "log"
+        # A rebuild hides what its recipe prints, because that can hold private widths. These widths are made up.
         with (
+            log.open("wb") as stream,
+            patch.object(rb, "command", lambda *args, **options: command(*args, **{**options, "stderr": stream})),
             patch.object(m, "directory", return_value=Path(folder)),
             patch.object(m, "collect", return_value=short),
             patch.dict(os.environ, IMPOSSIBLE_METRICS=path.stem),
@@ -198,10 +203,9 @@ def refuse_incomplete(root, slug, data, recipe, items):
         ):
             try:
                 rb.rebuild(root, slug, recipe, items)
-            except (ValueError, subprocess.SubprocessError) as error:
-                assert not any(line.endswith(": hhea") for line in str(error).splitlines()), "built without a width"
-            else:
-                raise AssertionError("built without a width")
+            except (ValueError, subprocess.SubprocessError):
+                pass
+        assert f"no measured width for uni{ord(letter):04X}" in log.read_text(errors="replace"), (slug, letter)
 
 
 def exercise(root, slug, delta, data, path):
@@ -209,7 +213,9 @@ def exercise(root, slug, delta, data, path):
     records = data["families"][slug]
     recipes, bases = rb.catalogue(ROOT)
     if slug in DONORS and delta == 11:
-        refuse_incomplete(root, slug, data, recipes[slug], bases[slug])
+        # Palatino Linotype alone has the letters with a grave, so Platinum may not guess their width.
+        for letter in "щЍѝ" if slug == "platinum" else "щИ":
+            refuse_incomplete(root, slug, data, recipes[slug], bases[slug], letter)
     with (
         patch.object(m, "directory", return_value=private),
         patch.object(m, "collect", return_value=data),

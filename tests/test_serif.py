@@ -106,18 +106,21 @@ def apart(a, b, limit):
     return max(gaps.min(axis=0).max(), gaps.min(axis=1).max()) > limit**2
 
 
-def given(donor, c):
-    """The donor's drawing. U+045D is the donor's U+0438 under the grave of its U+045D."""
+def rings(donor, c):
+    """The contours of the donor's drawing. U+045D is the donor's U+0438 under the grave of its U+045D."""
     glyphs, cmap = donor.getGlyphSet(), donor.getBestCmap()
-    whole = recorded(glyphs, cmap[ord(c)])
+    parts = [traced([part], 4) for part in recorded(glyphs, cmap[ord(c)])]
     if c != "ѝ":
-        return traced(whole, 4)
-    base = traced(recorded(glyphs, cmap[ord("и")]), 4)
-    left, _, right, top = box(base)
-    parts = [traced([part], 4) for part in whole]
+        return parts
+    base = [traced([part], 4) for part in recorded(glyphs, cmap[ord("и")])]
+    left, _, right, top = box(np.concatenate(base))
     [mark] = [part for part in parts if box(part)[1] > top]
     body = box(np.concatenate([part for part in parts if part is not mark]))
-    return np.concatenate([base, mark + ((left + right - body[0] - body[2]) / 2, 0)])
+    return [*base, mark + ((left + right - body[0] - body[2]) / 2, 0)]
+
+
+def given(donor, c):
+    return np.concatenate(rings(donor, c))
 
 
 def boxed(donor, c, points, top, bottom):
@@ -145,7 +148,7 @@ def given_width(donor, c):
 
 
 def released(font):
-    """One digest over the outline, advance and instructions of every character that release 1.001 mapped."""
+    """One digest over the outline and advance of every character that release 1.001 mapped."""
     glyphs, cmap, digest = font.getGlyphSet(), font.getBestCmap(), hashlib.sha256()
     for cp in sorted(cmap):
         if chr(cp) not in CYRILLIC and cp != 0x2BC:
@@ -189,15 +192,39 @@ def script_features(font, tag):
     return result
 
 
-def move_kerning(font, amount):
-    """Move every Cyrillic kern by the same amount, so that no pair is lost."""
+def reach(parts, rows):
+    """The first and last ink on each row, or infinities where a row is empty."""
+    left, right = np.full(len(rows), np.inf), np.full(len(rows), -np.inf)
+    (x0, y0), (x1, y1) = np.concatenate(parts).T, np.concatenate([np.roll(part, -1, axis=0) for part in parts]).T
+    first, last = np.searchsorted(rows, np.minimum(y0, y1)), np.searchsorted(rows, np.maximum(y0, y1))
+    for n in range((last - first).max()):
+        cut = first + n < last
+        row = first[cut] + n
+        x = x0[cut] + (rows[row] - y0[cut]) * (x1[cut] - x0[cut]) / (y1[cut] - y0[cut])
+        np.minimum.at(left, row, x)
+        np.maximum.at(right, row, x)
+    return left, right
+
+
+def rooms(letters, scale):
+    """The least distance between the inks of every pair of letters on one row, without kerning, at 2048 to the em.
+
+    LETTERS holds the contours and the advance of each one."""
+    rows = np.arange(-1200, 2600, 3) / scale + 0.1
+    inks = [(*reach(parts, rows), advance) for parts, advance in letters]
+    before = np.array([left for left, _, _ in inks])
+    return np.array([(advance - right + before).min(axis=1) for _, right, advance in inks]) * scale
+
+
+def move_kerning(font, amount, most=math.inf):
+    """Move every Cyrillic kern by the same amount, and none beyond MOST."""
     moved = 0
     for table in font["GPOS"].table.LookupList.Lookup[-1].SubTable:
         table = getattr(table, "ExtSubTable", table)
         for pairs in table.PairSet if table.Format == 1 else [r.Class2Record for r in table.Class1Record]:
             for record in getattr(pairs, "PairValueRecord", pairs):
                 if record.Value1 and getattr(record.Value1, "XAdvance", 0):
-                    record.Value1.XAdvance += amount
+                    record.Value1.XAdvance = min(record.Value1.XAdvance + amount, most)
                     moved += 1
     if not moved:
         raise ValueError("no kerning to move")
@@ -261,37 +288,45 @@ class Serif(unittest.TestCase):
                 self.assertLessEqual(np.mean(abs(weight - 1) > 0.07), 0.34, (c, "stroke weight"))
 
     def spacing(self, font, donor):
-        """Composed and decomposed text agree, and a kerned pair keeps the donor's gap."""
+        """Composed and decomposed text agree, a kerned pair keeps the donor's gap, and no pair stands closer.
+
+        Letters may meet as far as the donor's do. Those that the donor keeps apart keep a bearing of 12/1000 em, or
+        the donor's own room where that is less. Kerning opens a pair that far and no further."""
         own, base = shaper(font), shaper(donor)
         for lang in LANGUAGES:
             for c in CYRILLIC:
                 self.assertEqual(shape(own, c, lang), shape(own, unicodedata.normalize("NFD", c), lang), (c, lang))
-        glyphs, source = font.getGlyphSet(), donor.getGlyphSet()
-        a, b = font.getBestCmap(), donor.getBestCmap()
+        glyphs, cmap, scale = font.getGlyphSet(), font.getBestCmap(), UPM / 1000
+        letters = [([traced([part], 8) for part in recorded(glyphs, cmap[ord(c)])], glyphs[cmap[ord(c)]].width)
+                   for c in CYRILLIC]
+        natural = [(rings(donor, c), given_width(donor, c)) for c in CYRILLIC]
 
-        def sides(gs, name, scale):
-            pen = BoundsPen(gs)
-            gs[name].draw(pen)
-            return pen.bounds[0] * scale, (gs[name].width - pen.bounds[2]) * scale
+        def sides(parts, advance):
+            left, _, right, _ = box(np.concatenate(parts))
+            return left, advance - right
 
-        ours = {c: sides(glyphs, a[ord(c)], 1) for c in CYRILLIC}
-        theirs = {c: sides(source, b[ord(c)], UPM / 1000) for c in CYRILLIC}
+        ours = [sides(*letter) for letter in letters]
+        theirs = [sides(*letter) for letter in natural]
         kerned = 0
-        for x in CYRILLIC:
+        mine, base_rooms = rooms(letters, 1), rooms(natural, scale)
+        for i, x in enumerate(CYRILLIC):
             # One run holds every pair that starts with this letter, each apart from the next by a space.
             text = " ".join(x + y for y in CYRILLIC)
             gaps = []
             for face in (own, base):
                 on, off = ([a for _, a, *_ in shape(face, text, "ru", kern=k)] for k in (True, False))
                 gaps.append([u - v for u, v in zip(on[::3], off[::3], strict=True)])
-            for y, found, wanted in zip(CYRILLIC, *gaps, strict=True):
+            for j, (y, found, wanted) in enumerate(zip(CYRILLIC, *gaps, strict=True)):
+                room, least = mine[i][j] + found, min(base_rooms[i][j] + wanted * scale, 0.012 * UPM)
+                self.assertGreaterEqual(room, least - 3, (x + y, "closer"))
+                opened = found > 0 and abs(room - least) <= 8
                 if not wanted:
-                    self.assertEqual(found, 0, (x + y, "kern"))
-                if not wanted or "ѝ" in x + y:
+                    self.assertTrue(found == 0 or opened, (x + y, "kern"))
                     continue
                 kerned += 1
-                wanted = theirs[x][1] + wanted * UPM / 1000 + theirs[y][0]
-                self.assertAlmostEqual(ours[x][1] + found + ours[y][0], wanted, delta=10, msg=(x + y, "kern"))
+                wanted = (theirs[i][1] + wanted + theirs[j][0]) * scale
+                gap = ours[i][1] + found + ours[j][0]
+                self.assertTrue(abs(gap - wanted) <= 10 or (gap > wanted or found > 0) and abs(room - least) <= 8, (x + y, "kern"))
         self.assertGreater(kerned, 300, "kern")
 
     def names(self, font, slug):
@@ -323,6 +358,13 @@ class Serif(unittest.TestCase):
     def test_spacing(self):
         for slug, style in product(DONORS, STYLES):
             with self.subTest(slug=slug, style=style), face_at(slug, style) as font, donor_at(slug, style) as donor:
+                self.spacing(font, donor)
+
+    def test_planted_overlap(self):
+        """The fonts of the first review, without the kerning that opens a pair, are refused."""
+        with face_at("boron", "Italic") as font, donor_at("boron", "Italic") as donor:
+            move_kerning(font, 0, most=0)
+            with self.assertRaisesRegex(AssertionError, "closer"):
                 self.spacing(font, donor)
 
     def same_file(self, desktop, web):
@@ -364,11 +406,14 @@ class Serif(unittest.TestCase):
 
     def test_released_control(self):
         digests = json.loads(read(ROOT, f"{OLD}/digests.json"))
-        self.assertEqual(len(digests), 12)
+        faces = {f"{slug.title()}-{style}.ttf" for slug, style in product(DONORS, STYLES)}
+        self.assertEqual(digests.keys(), faces | {"GUST-FONT-LICENSE.txt", "lppl.txt"})
         for name, digest in digests.items():
             with self.subTest(name=name):
                 data = read(ROOT, f"{OLD}/{name}", limit=2**21)
                 self.assertEqual(hashlib.sha256(data).hexdigest(), digest)
+                if name not in faces:
+                    continue
                 with TTFont(io.BytesIO(data)) as old:
                     self.assertEqual(old["name"].getDebugName(5), "Version 1.001")
                     with self.assertRaisesRegex(AssertionError, "missing Cyrillic"):
@@ -421,7 +466,7 @@ class Serif(unittest.TestCase):
                 with face_at(slug, "Regular") as font:
                     lookup = font["GPOS"].table.LookupList.Lookup[-1]
                     lookup.SubTable, lookup.SubTableCount = lookup.SubTable[:0], 0
-                    with self.assertRaisesRegex(AssertionError, "kern"):
+                    with self.assertRaisesRegex(AssertionError, "kern|closer"):
                         self.spacing(font, donor)
                 with face_at(slug, "Regular") as font:
                     move_kerning(font, 30)

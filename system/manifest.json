@@ -5729,8 +5729,8 @@
   {
    "file": "Boron-Bold.ttf",
    "slug": "boron",
-   "bytes": 402884,
-   "sha256": "5a98b4b5c3250bb197e1f431bd7b0ba22558f65c441ccb7dec76031fd621c504",
+   "bytes": 403852,
+   "sha256": "a4644525c7bad89bbf8a0a45730dea8777e5ce5cf15f8dd9b97e7dee99e5e8f2",
    "faces": [
     {
      "family": "Boron",
@@ -5800,8 +5800,8 @@
   {
    "file": "Boron-BoldItalic.ttf",
    "slug": "boron",
-   "bytes": 439260,
-   "sha256": "63a639654cdac3ec1f6fd2491e34025bbc31a576ecc2876210d1bb6b7b11ffd4",
+   "bytes": 445560,
+   "sha256": "b722ddf06eab1a12a9cd84a0fee345632a1c436a8f75fd30410b328151a60fcf",
    "faces": [
     {
      "family": "Boron",
@@ -5871,8 +5871,8 @@
   {
    "file": "Boron-Italic.ttf",
    "slug": "boron",
-   "bytes": 409824,
-   "sha256": "d66def46c74912c67b912d360c1b979273a77905f2a977a8f1aa140927a7d3c6",
+   "bytes": 414460,
+   "sha256": "2cec4ddccad88fa211b86c4206901a6dcbcbb39ccf767cf1eb3f0baf226958d2",
    "faces": [
     {
      "family": "Boron",
@@ -5942,8 +5942,8 @@
   {
    "file": "Boron-Regular.ttf",
    "slug": "boron",
-   "bytes": 389812,
-   "sha256": "6038e45937683e7edfbb926ac4dede2f73bf63d21e946128398f5a2d4e6d4654",
+   "bytes": 391296,
+   "sha256": "bf925a070abd80dd802f73506a044c0a7fbcf250d94bd7891a283fcb6ef0ea74",
    "faces": [
     {
      "family": "Boron",
@@ -6733,8 +6733,8 @@
   {
    "file": "Cerium-Bold.ttf",
    "slug": "cerium",
-   "bytes": 460372,
-   "sha256": "a28a13a5145a5aecd08825374daa49badeadeb1241466c6d29deee9247ef3552",
+   "bytes": 461236,
+   "sha256": "f45c1dd5214def473c010547ab188b80d2a2ac2620ea12e9284fb066870939ae",
    "faces": [
     {
      "family": "Cerium",
@@ -6804,8 +6804,8 @@
   {
    "file": "Cerium-BoldItalic.ttf",
    "slug": "cerium",
-   "bytes": 471492,
-   "sha256": "ede4e78d4ab5b866c876e06c152858a688db136181cc2ac9b4b754224b3e40bc",
+   "bytes": 472560,
+   "sha256": "d157d52ff671810c1bd48571c9cc1bb4c8a8f4443d2ebe8b461e3ef623e5d894",
    "faces": [
     {
      "family": "Cerium",
@@ -6875,8 +6875,8 @@
   {
    "file": "Cerium-Italic.ttf",
    "slug": "cerium",
-   "bytes": 448932,
-   "sha256": "fae2bb98556b359d0fbe7a208b35cdd05a3fe3340ca3797eebab63899c1a782b",
+   "bytes": 449788,
+   "sha256": "9167c49facc54e169e2f492a4c6735e08feb09029d2d0c212f5b95367a0b9da7",
    "faces": [
     {
      "family": "Cerium",
@@ -6946,8 +6946,8 @@
   {
    "file": "Cerium-Regular.ttf",
    "slug": "cerium",
-   "bytes": 424360,
-   "sha256": "e7deb891f77866ac2751d1df1d2641d48081419e7154a314b824349134d0f5ec",
+   "bytes": 424904,
+   "sha256": "327503354dfd414d33d4ecc4d2a85b57fedb44a0c4fe2478bbb974d498d10d99",
    "faces": [
     {
      "family": "Cerium",
@@ -21500,8 +21500,8 @@
   {
    "file": "Platinum-Bold.ttf",
    "slug": "platinum",
-   "bytes": 537852,
-   "sha256": "99a4d30444567b40e1b7b9efb076cdbe384825099d87833a7ce4ea693be8ab1e",
+   "bytes": 539776,
+   "sha256": "dfce7f2e4001426c1f323b8995d9892dec71f9df19f898d33fdef0a2e39cd77a",
    "faces": [
     {
      "family": "Platinum",
@@ -21577,8 +21577,8 @@
   {
    "file": "Platinum-BoldItalic.ttf",
    "slug": "platinum",
-   "bytes": 571012,
-   "sha256": "7d92bcef125051b80dc4a27ba6566a7dd5947bdc230a11154388b9a253ae6cc3",
+   "bytes": 572600,
+   "sha256": "1da07d85acc12e2aadddbc8a8e7f6fe2c7b4769517e36870d0e7aa4c04236f35",
    "faces": [
     {
      "family": "Platinum",
@@ -21654,8 +21654,8 @@
   {
    "file": "Platinum-Italic.ttf",
    "slug": "platinum",
-   "bytes": 542412,
-   "sha256": "b9386bfc9dd5706964090d2071e512592f208676d0f4b1079d1b564a346bb04a",
+   "bytes": 543276,
+   "sha256": "fe44bf9d8289f6ef85737b9da1f4c419c45406b79857abaa69d4cdb9cc7a04b3",
    "faces": [
     {
      "family": "Platinum",
@@ -21731,8 +21731,8 @@
   {
    "file": "Platinum-Regular.ttf",
    "slug": "platinum",
-   "bytes": 588096,
-   "sha256": "4215a6a303c6bdf63c1c793255efbcb8ea7911a7d6f4a9bf76663b31dc7c1319",
+   "bytes": 588380,
+   "sha256": "daefcba44b0a98d349e05a41b49b49061af6a07521769b62197be720c3eb5add",
    "faces": [
     {
      "family": "Platinum",

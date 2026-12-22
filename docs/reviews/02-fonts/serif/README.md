@@ -16,6 +16,10 @@ Palatino Linotype gives many letters more room than the donor letters fill, so �
 
 The next sheets showed two more faults of that recipe. The tips of serifs stayed where they were while their stem moved, so vertical serif ends came out slanted. And an italic letter that leans out of its cell was never narrowed, so ж of Platinum Bold Italic ran into its neighbour in Їжак. The recipe now moves a tip with its stem and keeps a least bearing on each side. The new overhang check fails when ж moves by 60 units.
 
+## Pairs that stood too close
+
+The first review of the committed fonts measured the ink of each pair on every row and found pairs that overlap more than in the donor. A second measurement over all 9,216 pairs found them in 11 of the 12 styles, up to 160 units of 2048 in Гы of Boron Bold Italic. A letter that is narrowed or grown brings its ink closer to its neighbour, and the recipe only corrected pairs that the donor kerns. It now opens every other pair too: letters may stand as close as the donor's do, and letters that the donor keeps apart keep 12/1000 of an em, or the donor's own room where that is less. This room comes from kerning, so an app that does not kern still shows the narrow cells of the original. The spacing test measures all pairs, and it refuses the fonts of that review.
+
 ## Line box
 
 The Windows clipping check of the third build found 17 letters outside the line box: Ў, Й, ц, щ and џ of Boron and Ѓ, Ќ, Ѝ, ц, щ and џ of Cerium. The donor sets its breve and its acute higher than our Latin accents. The recipe now moves such an accent down and shortens the tails, so no new letter passes the box, and the drawing test checks each one.

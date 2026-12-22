@@ -28,13 +28,14 @@ PROBE = """async ([family, letters]) => {
   const widths = [...letters].map(c => { span.textContent = c.repeat(4); return span.getBoundingClientRect().width / 4096; });
   span.remove();
   const button = [...document.querySelectorAll('#grid button')].find(b => b.textContent === letters[0]);
-  let preview = null;
+  let preview = null, chosen = null;
   if (button) {
     button.focus();
     button.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowRight', bubbles: true}));
+    chosen = document.activeElement.textContent;
     preview = document.querySelector('#zoom').firstChild.textContent;
   }
-  return {faces: own.map(f => f.status), grid, widths, preview};
+  return {faces: own.map(f => f.status), grid, widths, preview, chosen};
 }"""
 
 
@@ -55,8 +56,8 @@ class Specimens(unittest.TestCase):
         self.assertTrue(found["faces"], "no face")
         self.assertEqual(set(found["faces"]), {"loaded"}, "face not loaded")
         self.assertEqual([c for c in letters if c not in found["grid"]], [], "absent from the grid")
-        self.assertIn(found["preview"], found["grid"], "keyboard preview")
-        self.assertNotEqual(found["preview"], letters[0], "keyboard preview")
+        self.assertIn(found["chosen"], letters[1:], "keyboard choice")
+        self.assertEqual(found["preview"], found["chosen"], "keyboard preview")
         data = read(ROOT, f"families/{slug}/fonts/ttf/{slug.title()}-Regular.ttf", limit=2**22)
         with TTFont(io.BytesIO(data)) as font:
             cmap, em = font.getBestCmap(), font["head"].unitsPerEm
@@ -74,6 +75,15 @@ class Specimens(unittest.TestCase):
                 shutil.copyfile(ROOT / old, stale / f"f/{slug.title()}-Regular.woff2")
                 with self.assertRaisesRegex(AssertionError, "other font"):
                     self.drawn(stale / "index.html", slug, letters)
+            with self.subTest(slug=slug, control="no preview"):
+                page = stale / "index.html"
+                text = page.read_text(encoding="utf-8")
+                self.assertEqual(text.count("addEventListener('focusin',preview)"), 1)
+                page.write_text(text.replace("addEventListener('focusin',preview)", "addEventListener('unused',preview)"), encoding="utf-8")
+                shutil.copyfile(ROOT / "families" / slug / f"specimen/f/{slug.title()}-Regular.woff2",
+                                stale / f"f/{slug.title()}-Regular.woff2")
+                with self.assertRaisesRegex(AssertionError, "keyboard preview"):
+                    self.drawn(page, slug, letters)
             with self.subTest(slug=slug, control="missing font"):
                 (stale / f"f/{slug.title()}-Regular.woff2").unlink()
                 with self.assertRaisesRegex(AssertionError, "not loaded"):

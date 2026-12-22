@@ -1,7 +1,8 @@
 """Fit the Cyrillic of the matching URW++ style into Platinum, Boron or Cerium.
 
 The TeX Gyre bases descend from the same URW++ designs, so the donor letters need no change of scale or weight, only
-the advances of the original font. Kerned pairs keep the gap that the donor gives them. Works on the respaced font."""
+the advances of the original font. Kerned pairs keep the gap that the donor gives them, and a pair whose letters would
+stand closer in their new cells than in the donor gets kerning that opens it. Works on the respaced font."""
 import io
 from itertools import product
 import math
@@ -9,6 +10,7 @@ import unicodedata
 
 from fontTools.misc.roundTools import otRound
 from fontTools.otlLib.builder import buildLookup, buildPairPosGlyphs, buildValue
+from fontTools.pens.basePen import decomposeQuadraticSegment
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
@@ -16,14 +18,15 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables as ot
+import numpy as np
 import uharfbuzz as hb
 
 UPPER = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯЂЃЄЅІЇЈЉЊЋЌЍЎЏҐ"
 LETTERS = UPPER + UPPER.lower()
 APOSTROPHE = 0x2BC
-# Bookman Old Style and Century Schoolbook have no И with grave.
+# For a family whose original has no И with grave, as Bookman Old Style and Century Schoolbook.
 PLAIN = {"Ѝ": "И", "ѝ": "и"}
-PUNCT = ".,:;!?)]}»«\"'-–—’”“‘"
+PUNCT = ".,:;!?)]}»«\"'-\u2013\u2014’”“‘"
 PAGES = {2: "cp1251", 49: "cp866", 57: "cp855"}  # OS/2 bit of each Cyrillic code page.
 EDGE = 0.012  # Least side bearing, as a part of the em, when a letter must be narrowed.
 GROWTH = 1.15  # Most that a letter grows toward an advance that is wider than its own.
@@ -142,6 +145,29 @@ def kern(font, text):
     return result[0] - result[1]
 
 
+def reach(steps, scale, rows):
+    """The first and last ink of a drawing on each row, or infinities where a row is empty."""
+    left, right = np.full(len(rows), np.inf), np.full(len(rows), -np.inf)
+    here = first = None
+    for op, args in steps:
+        if op == "moveTo":
+            here = first = args[0]
+            continue
+        segments = decomposeQuadraticSegment(args) if op == "qCurveTo" else [args or (first,)]
+        for points in segments:
+            corners = np.array((here, *points), dtype=float) * scale
+            degree = len(corners) - 1
+            t = np.linspace(0, 1, 2 if degree == 1 else 17)[:, None]
+            line = sum(math.comb(degree, i) * (1 - t) ** (degree - i) * t**i * p for i, p in enumerate(corners))
+            for (x0, y0), (x1, y1) in zip(line, line[1:]):
+                i, j = np.searchsorted(rows, sorted((y0, y1)))
+                if i < j:
+                    x = x0 + (rows[i:j] - y0) * (x1 - x0) / (y1 - y0)
+                    left[i:j], right[i:j] = np.minimum(left[i:j], x), np.maximum(right[i:j], x)
+            here = points[-1]
+    return left, right
+
+
 def script_record(table, tag):
     """Give a script the features of the default script, one record for each feature tag.
 
@@ -167,8 +193,10 @@ def script_record(table, tag):
         lang.FeatureCount = len(lang.FeatureIndex)
 
 
-def extend(font, widths, path):
-    """Add the letters, their mapping, kerning, classes and coverage bits."""
+def extend(font, widths, path, plain=()):
+    """Add the letters, their mapping, kerning, classes and coverage bits.
+
+    PLAIN names the letters that the original lacks, each with the letter whose advance it takes."""
     with open(path, "rb") as stream:
         data = stream.read()
     donor = TTFont(io.BytesIO(data))
@@ -185,7 +213,7 @@ def extend(font, widths, path):
         if cp in cmap or name in metrics:
             raise ValueError(f"already drawn {name}")
         steps, natural = drawing(source, letters, c)
-        advance = widths.get(cp, widths.get(ord(PLAIN.get(c, c))))
+        advance = widths.get(ord(dict(plain).get(c, c)))
         if advance is None:
             raise ValueError(f"no measured width for {name}")
         left, _, right, _ = (v * scale for v in span(steps))
@@ -215,9 +243,9 @@ def extend(font, widths, path):
             getattr(fitted, step)(*points)
         glyph = pen.glyph()
         thicken(glyph, thicker)
-        marks, first, plain = set(), 0, unicodedata.normalize("NFD", c)[0]
-        if plain != c:
-            above = span(drawing(source, letters, plain)[0])[3] * scale - 2
+        marks, first, body = set(), 0, unicodedata.normalize("NFD", c)[0]
+        if body != c:
+            above = span(drawing(source, letters, body)[0])[3] * scale - 2
             for end in glyph.endPtsOfContours:
                 part = range(first, end + 1)
                 if min(glyph.coordinates[i][1] for i in part) > above:
@@ -246,15 +274,32 @@ def extend(font, widths, path):
         names[c] = cmap[ord(c)]
         bearings[c] = (b[0] - a[0] * scale,
                        metrics[names[c]][0] - b[2] - (source[letters[ord(c)]].width - a[2]) * scale)
+    # The room between the inks of two letters, on rows that are two units apart.
+    rows = np.arange(-1200, 2600, 2) + 0.5
+    inks = {}
+    for c in LETTERS:
+        pen = DecomposingRecordingPen(glyphs)
+        glyphs[names[c]].draw(pen)
+        steps, natural = drawing(source, letters, c)
+        inks[c] = (*reach(pen.value, 1, rows), metrics[names[c]][0]), (*reach(steps, scale, rows), natural * scale)
+
+    def room(a, b, which):
+        (_, end, advance), (start, _, _) = inks[a][which], inks[b][which]
+        return (advance - end + start).min()
+
     pairs = {}
     for a, b in product(LETTERS + PUNCT, repeat=2):
         if a in PUNCT and b in PUNCT:
             continue
-        value = kern(shaper, a + b) * scale
+        given = kern(shaper, a + b) * scale
+        value = otRound(given - bearings[a][1] - bearings[b][0]) if given else 0
+        if abs(value) < 8:
+            value = 0
+        if a in LETTERS and b in LETTERS:
+            # The letters may stand as close as the donor's do, and no closer unless they keep the least bearing.
+            value += max(0, math.ceil(min(room(a, b, 1) + given, edge) - room(a, b, 0) - value))
         if value:
-            value = otRound(value - bearings[a][1] - bearings[b][0])
-            if abs(value) >= 8:
-                pairs[names[a], names[b]] = buildValue({"XAdvance": value}), None
+            pairs[names[a], names[b]] = buildValue({"XAdvance": value}), None
     if not pairs:
         raise ValueError("donor without Cyrillic kerning")
     table = font["GPOS"].table
