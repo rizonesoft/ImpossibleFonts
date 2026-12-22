@@ -98,7 +98,7 @@ It has 96: the alphabets of Russian, Ukrainian, Belarusian, Bulgarian, Serbian a
 - Four symbols (⇐ ⇒ ⇔ ❯) keep one weight across the variable range.
 - Box-drawing glyphs overlap their neighbours by 10 units so no gap shows at any size. Some renderers that blend each cell separately show a faint brighter dot where two pieces meet.
 - In the variable fonts, Inconsolata's nested components and overlapping contours remain (the static files are flattened and overlap-free).
-- fontbakery still reports the deliberate Consolas values (Windows metrics, non-zero line gap, Bold underline thickness); see `checks/build-report.json`.
+- fontbakery still reports the deliberate Consolas values (Windows metrics, non-zero line gap, Bold underline thickness). The [quality report](../../../docs/quality/nickel-mono.md) lists every remaining item for this release.
 
 ## Checks done
 
@@ -106,7 +106,7 @@ It has 96: the alphabets of Russian, Ukrainian, Belarusian, Bulgarian, Serbian a
 - Sample text and terminal pieces at 9, 10, 11, 12, 13, 14 and 16 px in four styles, hinted (`checks/small-nickel.png`).
 - Box drawing, diagonals and Powerline checked on an exact cell grid at several sizes, joining across rows.
 - OTS (the browser font sanitiser): all 16 static files, both variable fonts and all 18 WOFF2 files pass.
-- fontbakery universal profile: remaining items are listed in `checks/build-report.json`, all either deliberate Consolas values or inherited from Inconsolata.
+- fontbakery universal profile and other checkers: the [quality report](../../../docs/quality/nickel-mono.md) lists the results for this release. `checks/build-report.json` keeps the figures of the first build, 1.000, before the Cyrillic letters.
 
 ## Install
 

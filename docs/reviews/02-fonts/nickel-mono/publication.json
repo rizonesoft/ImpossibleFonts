@@ -29,11 +29,11 @@
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "14edbaec36b2fbdd3d3b3869ee0e7c6f2aebdc7ef6075e2a59e025c3b8435252",
-    "50514e95b22b822aad1823ae8848ec70dbdcb8cf1112597cc47684a18d54265a"
+    "7ee96f508b4ad42b4905e02000d8a6b93790ee0cdf28998402ce95c7f3227203"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "ce58f76e4168cdc1a4952f22518b03657615d581b2897a316d7c395e1b161d3b",
-    "88afa4a33f7380ec99a5ef8b2eab03c178dbb478675b8868e8f1ef39e4f6da43"
+    "b21d754be08bc7b24ee5fa0bafd7bc6094d1ae24c33631c1ab12c99bd7af1404"
   ],
   "docs/widths.md": [
     "883df95c8c939814ef39216d5f33b15b023ea91ecabec3fa46aaca9545f9611d",
@@ -49,7 +49,7 @@
   ],
   "families/nickel-mono/docs/README.md": [
     "a944454df7423c2926c29ca4ee1852092acce8ccce86b45eb3b05be69ba4fe2c",
-    "b9de66eb33a9b6bdae29839d99af2a87c9f7eb97efd7db1f6126025d533a1e23"
+    "ed364bf8d11d4f6bd45c5495fb633561b133c6cd9307fa5337fb1140feced80b"
   ],
   "families/nickel-mono/fonts/ttf/NickelMono-Black.ttf": [
     "803cc80d9dc499c3bb5bb9117f13b52a09371a47b9bb02550978e44eaa226a2e",
@@ -357,6 +357,6 @@
   ],
   "tests/publication_numbers.json": [
     "c073dad8ebb3137b9523178021f7ef6a48a7f01bc36786c17507bf037a786e78",
-    "e214b5f5182d4f48997315c5768321f9afcdbe49be27d95aa49af39b73f34721"
+    "e5e05fd1a4f819b4f3a1728ff0d708028592afc55093588f1618fb268cd4a59a"
   ]
 }
