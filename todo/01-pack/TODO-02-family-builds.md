@@ -419,6 +419,12 @@ The operator decided on 2026-12-22 at 20:44: "Speed tests and low resource usage
 
 **Threat model:** Linux and WSL with pinned dependencies, and Linux CI. The inputs are the published fonts of this checkout and the fixture of limits. One reader, no network and no change to any font. A missing font, a linked or special file, an unreadable fixture, a doubled key, a limit of zero or a value that is not a number stops the check with a nonzero exit. A busy computer must not turn a good font red: the counts decide, and a time must be over its limit in three rounds before it fails. No private measurement and no Windows font is read.
 
+**Corrected 2026-12-22 while it was built:** three numbers of the rules changed, each after a measurement.
+
+1. A time may double and take half a unit more. Two units of layout time are 0.2 ms, and the scheduler of a busy computer adds that much by itself: Rhodium Web once took 0.75 against a budget of 0.26.
+2. Half of each text comes from the first 60 characters of its script. A text of rare letters alone never met a kerned pair in Vanadium and Thallium.
+3. The planted glyph has 30,000 points, because FreeType refuses more than 32,767. In the time test 13 glyphs have 9,000 points each.
+
 **Corrected 2026-12-22, the threat model of the build part:** the paragraph above describes `tools/speed.py`. The time limit of builds lives inside `tools/rebuild.py`, which reads private measurements and Windows references for some families and may fetch a pinned base. It keeps its own isolation and lock. The timing adds no input to a recipe and no path, digest or measured width to its output.
 
 **Build order:**
@@ -432,8 +438,8 @@ The operator decided on 2026-12-22 at 20:44: "Speed tests and low resource usage
 - [ ] Record `tests/fixtures/speed.json`. Done when: three checks in a row pass on a busy computer. Cheaper substitute: one limit for all families.
 - [ ] Refuse a damaged input in `check`. Done when: a missing and an extra family, a missing value, a doubled key, a Boolean, a negative and an infinite number, a linked, a missing and a damaged font each give exit 2 and one line. Cheaper substitute: the family names alone.
 - [ ] Run `check` on the published fonts in `tests/test_speed.py`. Done when: the test calls the command, the Pack run is green with it, and it takes less than two minutes there. Cheaper substitute: a command that somebody runs by hand.
-- [ ] Plant a fault for each count in `tests/test_speed.py`: a padded table, an added glyph, a lookup, a glyph with 60,000 points and added instructions, one of them in the last face of a collection, and a first lookup in a font without any. Done when: each one fails its own value alone, and a value at exactly its limit passes. Cheaper substitute: a changed limit.
-- [ ] Plant a fault for load time and one for layout time in `tests/test_speed.py`, with the counts of the faulty font as the budget: a glyph with 60,000 points among the first 13, and 2,000 lookups on each letter. Done when: each fails on its time alone, one slow round passes, and three slow rounds fail. Cheaper substitute: a pause in the test.
+- [ ] Plant a fault for each count in `tests/test_speed.py`: a padded table, an added glyph, a lookup, a glyph with 30,000 points and added instructions, one of them in the last face of a collection, and a first lookup in a font without any. Done when: each one fails its own value alone, and a value at exactly its limit passes. Cheaper substitute: a changed limit.
+- [ ] Plant a fault for load time and one for layout time in `tests/test_speed.py`, with the counts of the faulty font as the budget: 9,000 points in each of the first 13 glyphs, and 2,000 lookups on each letter. Done when: each fails on its time alone, one slow round passes, and three slow rounds fail. Cheaper substitute: a pause in the test.
 - [ ] Time each family's build in `tools/rebuild.py` and pass the module to the staged copies of the tests. Done when: a planted slow recipe is named, a sum over its limit fails while each family passes, and a wrong font after a slow family is still reported. Cheaper substitute: the time of the whole run alone.
 - [ ] Measure the build of all 35 families once and record it in `tests/fixtures/speed.json`. Done when: the file holds a value for each family and the sum. Cheaper substitute: the open families alone.
 - [ ] Set `timeout-minutes` of each job in `.github/workflows/pack.yml` from the longest time in its green runs, up to ten, as recorded in `tests/fixtures/speed.json`. Done when: a test refuses a job without a limit, a job without a record, and a limit over double the record rounded up to five minutes, the Windows job and every matrix part included. Cheaper substitute: keep 60 minutes for all.
