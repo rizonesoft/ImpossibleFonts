@@ -5,6 +5,7 @@ import fcntl
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -135,6 +136,8 @@ def recover(root, journal_name=JOURNAL, outputs=OUTPUTS, *, proof=None):
         if not isinstance(record, list) or len(record) not in (3, 4, 5):
             raise ValueError("invalid recovery entry")
         encoded, before, after = record[:3]
+        if len(record) == 5 and not re.fullmatch(r"build/retired-[^/]+/[0-9]+", str(record[4])):
+            raise ValueError("invalid recovery entry")
         if len(record) >= 4 and (None if record[3] is None else digest(base64.b64decode(record[3], validate=True))) != after:
             raise ValueError(f"damaged candidate copy for {name}")
         original[name] = None if encoded is None else base64.b64decode(encoded, validate=True)

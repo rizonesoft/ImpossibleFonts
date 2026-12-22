@@ -62,6 +62,16 @@ class Publication(TestCase):
         journal.write_text(json.dumps(record))
         with self.assertRaisesRegex(ValueError, "damaged candidate"):
             publication.recover(self.root)
+        # A journal cannot name another file as the retired original.
+        journal.write_bytes(saved)
+        record = json.loads(saved)
+        other = self.root / "build/other"
+        other.write_bytes(b"before")
+        record[self.files[0]][4] = "build/other"
+        journal.write_text(json.dumps(record))
+        with self.assertRaisesRegex(ValueError, "invalid recovery entry"):
+            publication.recover(self.root)
+        self.assertEqual(other.read_bytes(), b"before")
         journal.write_bytes(saved)
         changed = self.root / self.files[0]
         self.assertEqual(changed.read_bytes(), b"after")

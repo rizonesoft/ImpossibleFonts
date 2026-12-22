@@ -127,6 +127,20 @@ def differing(a, b, step=10):
     return total
 
 
+def straying(a, b):
+    """The farthest that the outline of one drawing runs from the outline of another."""
+    lines = edges(b)
+    start, along = lines[:, 0], lines[:, 1] - lines[:, 0]
+    keep = (along ** 2).sum(1) > 0
+    start, along = start[keep], along[keep]
+    spots = edges(a).mean(1), edges(a)[:, 0]
+    farthest = 0
+    for x in np.concatenate(spots):
+        t = np.clip(((x - start) * along).sum(1) / (along ** 2).sum(1), 0, 1)
+        farthest = max(farthest, np.hypot(*(start + t[:, None] * along - x).T).min())
+    return farthest
+
+
 def drawn(tt):
     """Glyph name of each letter, and of the б that Serbian and Macedonian text really gets."""
     font, cmap = shaper(tt), tt.getBestCmap()
@@ -308,11 +322,13 @@ class Nickel(unittest.TestCase):
                     self.assertAlmostEqual(y, v, delta=0.6, msg=(c, w, "slant"))
                     self.assertAlmostEqual(x + slope * (y - pivot), u, delta=1.6, msg=(c, w, "slant"))
 
-    def same_ink(self, tt, w, fixed):
-        """Every static letter inks the area of the variable font's letter at its weight."""
+    def same_ink(self, tt, w, fixed, letters=None):
+        """Every static letter inks the area of the variable font's letter at its weight, along the same outline."""
         whole, flat, a, b = tt.getGlyphSet(location={"wght": w}), fixed.getGlyphSet(), drawn(tt), drawn(fixed)
-        for c in a:
-            self.assertLess(differing(outline(whole, a[c]), outline(flat, b[c])), INK, (c, "static"))
+        for c in letters or a:
+            x, y = outline(whole, a[c]), outline(flat, b[c])
+            self.assertLess(differing(x, y), INK, (c, "static"))
+            self.assertLess(straying(y, x), 2, (c, "static"))
 
     def same_file(self, tt, web):
         """A web font draws every letter exactly as its desktop file."""
@@ -358,13 +374,14 @@ class Nickel(unittest.TestCase):
 
     def test_planted_drawings(self):
         """A fault in one italic, static or web font fails, although it keeps its cell, box and advance."""
-        def bent(tt, name="uni0436"):
-            """Move one inner point of a letter."""
-            glyph = tt["glyf"][name]
+        def bent(tt, which=0, by=150):
+            """Move one inner point of ж."""
+            glyph = tt["glyf"]["uni0436"]
             xs, ys = zip(*glyph.coordinates)
             inner = [i for i, (x, y) in enumerate(glyph.coordinates) if min(xs) < x < max(xs) and min(ys) < y < max(ys)]
-            x, y = glyph.coordinates[inner[0]]
-            glyph.coordinates[inner[0]] = x + 150, y
+            x, y = glyph.coordinates[inner[which]]
+            glyph.coordinates[inner[which]] = x + by, y
+            return len(inner)
         roman, italic = (HOME / f"variable/NickelMono{x}[wght].ttf" for x in ("", "-Italic"))
         with font_at(roman) as a, font_at(italic) as b:
             bent(b)
@@ -376,6 +393,15 @@ class Nickel(unittest.TestCase):
                 bent(fixed)
                 with self.assertRaisesRegex(AssertionError, "static"):
                     self.same_ink(tt, w, fixed)
+        # Every inner point counts, also in the thinnest strokes, where a bend covers little ink.
+        with font_at(roman) as tt, font_at(HOME / "ttf/NickelMono-ExtraLight.ttf") as fixed:
+            count = bent(fixed, by=0)
+            for which in range(count):
+                bent(fixed, which, 20)
+                with self.assertRaisesRegex(AssertionError, "static"):
+                    self.same_ink(tt, 200, fixed, "ж")
+                bent(fixed, which, -20)
+            self.same_ink(tt, 200, fixed, "ж")
         for stem in ("ttf/NickelMono-BoldItalic", "variable/NickelMono-Italic[wght]"):
             web = "NickelMono-VariableItalic" if "variable" in stem else Path(stem).name
             with font_at(HOME / f"{stem}.ttf") as tt, font_at(HOME / f"woff2/{web}.woff2") as copy:
@@ -422,8 +448,10 @@ class Nickel(unittest.TestCase):
         import subprocess
         import tempfile
         import nickel
-        proof = json.loads(read(ROOT, nickel.PROOF, limit=1024**2))
+        reviewed = subprocess.check_output(["git", "cat-file", "blob", f"{PUBLISHED}:{nickel.PROOF}"], cwd=ROOT)
+        proof = json.loads(reviewed)
         self.assertEqual(proof.keys(), nickel.OUTPUTS)
+        self.assertEqual(json.loads(read(ROOT, nickel.PROOF)).keys(), nickel.OUTPUTS)
 
         def commit(folder, revision):
             for key, digests in proof.items():
@@ -436,7 +464,7 @@ class Nickel(unittest.TestCase):
             for folder, revision in ((live, PRIOR), (prior, PRIOR), (stage, PUBLISHED)):
                 commit(folder, revision)
             (live / nickel.PROOF).parent.mkdir(parents=True)
-            (live / nickel.PROOF).write_bytes(read(ROOT, nickel.PROOF))
+            (live / nickel.PROOF).write_bytes(reviewed)
             nickel.run(live, prior, stage)
             for key, (_, digest) in proof.items():
                 self.assertEqual(hashlib.sha256((live / key).read_bytes()).hexdigest(), digest, key)
