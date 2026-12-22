@@ -12,7 +12,7 @@ import time
 import unittest
 import xml.etree.ElementTree as ET
 import zipfile
-from contextlib import redirect_stderr
+from contextlib import nullcontext, redirect_stderr
 from functools import partial
 from pathlib import Path
 from unittest.mock import patch
@@ -1257,6 +1257,14 @@ shutil.copyfile = fail
                 collection.close()
             self.assertEqual(rb.compare(self.root / "expected", self.root / "actual"),
                              [f"faces.ttc face 1: {tag}"])
+
+    def test_slow_machine(self):
+        """A recipe that waits 50 minutes for its turn on a busy machine may finish. One without an end is stopped."""
+        for minutes, stopped in ((50, False), (61, True)):
+            clock = iter([0, *[minutes * 60] * 99])
+            with self.subTest(minutes=minutes), patch.object(rb.time, "monotonic", lambda: next(clock)):
+                with self.assertRaisesRegex(ValueError, "timed out") if stopped else nullcontext():
+                    rb.command([sys.executable, "-I", "-c", ""], ROOT)
 
     def test_timeout(self):
         code = """import subprocess,sys,time,os

@@ -358,7 +358,11 @@ def base(cache, item, root, archives=None):
         return publish(stream, path, digest, name)
 
 
-def command(argv, work, seconds=900, *, label=None, **options):
+# Clock time for one recipe. Other work on a shared machine can leave a recipe a fifth of one processor.
+SECONDS = 3600
+
+
+def command(argv, work, seconds=SECONDS, *, label=None, **options):
     # Defer cancellation through process creation and teardown so the lock
     # cannot be released while a recipe still owns its work directory.
     cancelled = False
@@ -828,6 +832,10 @@ def run(root, args):
                         with cancellable("staging"):
                             rebuild(root, slug, recipes[slug], bases[slug])
                 except Exception as e:
+                    if retiring:
+                        # The error itself may hold private values, so the retirement below hides it.
+                        cause = "timed out" if str(e).endswith("timed out") else "failed"
+                        print(f"rebuild: {slug} {cause}", file=sys.stderr)
                     raise ValueError(f"{slug}: {e}") from e
 
         if not retiring:
