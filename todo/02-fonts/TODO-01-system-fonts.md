@@ -41,7 +41,7 @@ title: "TODO-01 -- System Fonts"
 | 7 | §7 | Molybdenum measured against Marlett | D01 T02 §2 | [x] |
 | 8 | §8 | Iodine built from the approved symbols | §3 | [x] |
 | 9 | §9 | Sync and drift detection with the SDK's symbols | §8 | [x] |
-| 10 | §10 | Iodine from the complete set of Impossible Symbols | §9 | [ ] |
+| 10 | §10 | Iodine from the complete set of Impossible Symbols | §9 | [x] |
 | 11 | §11 | The next SDK drawings in Iodine | §10 | [ ] |
 
 ## 1. Selenium UI at interface sizes
@@ -548,6 +548,9 @@ An older approved drawing that is refused now also needs a removal decision with
 - [x] Commit: `iodine: the complete set of Impossible Symbols`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p "test_symbol*.py"` passes on the new font and rejects the released one, `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest tests.test_iodine_publication` passes, and `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0.
+
+> **Verified:** 2026-12-22 | §10 | 7b08bdf9a3cd2dc47d86ff1002780ecc4ac3657a
+> **Review:** `docs/reviews/d02-t01-s10.json`
 
 ## 11. The next SDK drawings in Iodine
 
