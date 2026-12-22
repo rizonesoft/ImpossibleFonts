@@ -17,7 +17,6 @@ sys.path.insert(0, str(ROOT))
 from tools import symbols as s
 
 FIX = ROOT / "tests/fixtures/symbols"
-FIRST_PIN = "55dea45c526cdeac8a91323e231ab57f182d2fc2"
 
 
 class Symbols(unittest.TestCase):
@@ -33,6 +32,17 @@ class Symbols(unittest.TestCase):
     def approved(self):
         return s.decisions(self.pin, self.rows, self.artists, self.records, self.receipts)
 
+    def refuse(self, name, reason):
+        """Turn an approval of the fixture into a delivered refusal."""
+        record = self.records[name]
+        self.assertEqual(record["verdict"], "approve")
+        ident = f"{len(self.receipts):016}-abcdef"
+        record.update(answers=dict(record["answers"], sharp16=False), judgment="refuse", runner="refuse",
+                      verdict="refuse", reason=reason, message=ident)
+        self.receipts.append({"id": ident, "key": f"iodine:{name}:{record['sha256']}", "kind": "finding",
+                              "from": "impossible/fonts", "to": "impossible/apps", "body": s.finding(name, record)})
+        return name
+
     def test_pinned_population(self):
         hashes = self.pin["files"]
         # SDK writes these two inputs with one space of indentation and a final LF.
@@ -40,20 +50,12 @@ class Symbols(unittest.TestCase):
             raw = (s.SOURCE / "sdk/icons" / path).read_bytes()
             self.assertEqual(s.decode(raw), value)
             self.assertEqual(s.digest(raw), hashes["icons/" + path])
-            if self.pin["sdk"] == FIRST_PIN:
-                self.assertEqual(raw, (json.dumps(value, indent=1) + "\n").encode())
-        if self.pin["sdk"] == FIRST_PIN:
-            self.assertEqual(len(self.rows), 204)
-            self.assertEqual(len(self.approved()), 199)
-            self.assertEqual(len(self.receipts), 5)
         self.assertEqual(len(self.approved()) + len(self.receipts), len(self.rows))
         self.assertEqual(len(set(r["reason"] for r in self.records.values())), len(self.rows))
         svg_paths = {f"icons/{style}/{n}{suffix}.svg" for n, row in self.rows.items()
                      for style in row["styles"] for suffix in ("", ".20")}
         self.assertEqual(set(hashes), svg_paths | s.METADATA)
         self.assertEqual(s.digest((FIX / "LICENSE-SDK.txt").read_bytes()), hashes["LICENSE"])
-        if self.pin["sdk"] == FIRST_PIN:
-            self.assertEqual(s.digest((FIX / "Settings.20.svg").read_bytes()), hashes[s.drawing("Settings")])
         self.assertEqual(s.digest((s.SOURCE / "sdk" / s.drawing("Settings")).read_bytes()), hashes[s.drawing("Settings")])
         self.assertEqual(s.digest((FIX / "Iodine-Regular.ttf").read_bytes()), self.pin["baseline"]["sha256"])
 
@@ -79,11 +81,14 @@ class Symbols(unittest.TestCase):
             for answer in (False, 1, "yes"):
                 with patch.dict(item["answers"], {key: answer}), self.assertRaisesRegex(ValueError, "override|answers"):
                     self.approved()
-        with patch.dict(self.records["Important"], runner="approve", verdict="approve"), self.assertRaises(ValueError):
+        name = self.refuse("Settings", "The bore closes at 16 px and needs more room")
+        self.assertNotIn(name, self.approved())
+        with patch.dict(self.records[name], runner="approve", verdict="approve"), self.assertRaises(ValueError):
             self.approved()
 
     def test_refusals(self):
-        name = "SkipBack10"
+        name = self.refuse("Settings", "The bore closes at 16 px and needs more room")
+        other = self.refuse("Add", "The arms end at different lengths and must match")
         record = self.records[name]
         msg = s.reconcile(self.receipts, name, record)
         self.assertEqual(msg["id"], record["message"])
@@ -92,7 +97,7 @@ class Symbols(unittest.TestCase):
         for key, value in (("body", "unrelated"), ("to", "impossible/main"), ("id", "unknown"), ("key", "wrong")):
             with patch.dict(self.receipts[self.receipts.index(msg)], {key: value}), self.assertRaises(ValueError):
                 self.approved()
-        with patch.dict(record, message=self.records["Color"]["message"]), self.assertRaises(ValueError):
+        with patch.dict(record, message=self.records[other]["message"]), self.assertRaises(ValueError):
             self.approved()
         with patch.dict(record, message=None), self.assertRaises(ValueError):
             self.approved()
@@ -107,14 +112,20 @@ class Symbols(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             s.reconcile(log * 2, name, record)
 
+    def test_delivery_key_fits(self):
+        key = s.delivery_key("DuplexPortraitTwoSidedShortEdgeMirrored", {"sha256": "ab" * 32})
+        self.assertEqual(len(key), 100)
+        self.assertTrue(key.startswith("iodine:DuplexPortraitTwoSidedShortEdgeMirrored:abab"))
+        record = self.records["Settings"]
+        self.assertEqual(s.delivery_key("Settings", record), f"iodine:Settings:{record['sha256']}")
+
     def test_settings_and_empty_cells(self):
         missing = {n for n, row in self.rows.items() if not self.face.get_char_index(int(row["codepoint"][2:], 16))}
-        if self.pin["sdk"] == FIRST_PIN:
-            self.assertEqual(missing, {"DashKey", "PlaybackRate1x", "SubtitlesAudio", "StatusCircleOuter"})
-        for name in missing:
+        # Four of the many slots that were empty show that the card says so.
+        sample = {"DashKey", "PlaybackRate1x", "SubtitlesAudio", "StatusCircleOuter"}
+        self.assertLessEqual(sample, missing)
+        for name in sorted(sample):
             svg = (s.SOURCE / "sdk" / s.drawing(name)).read_bytes()
-            if self.pin["sdk"] == FIRST_PIN:
-                self.assertEqual(svg, (FIX / f"{name}.20.svg").read_bytes())
             self.assertEqual(s.digest(svg), self.pin["files"][s.drawing(name)])
             with patch.object(s.ImageDraw.ImageDraw, "text", autospec=True,
                               side_effect=s.ImageDraw.ImageDraw.text) as draw:
@@ -253,8 +264,11 @@ class Symbols(unittest.TestCase):
             shutil.copytree(s.REVIEW, review)
             for name in ("symbols.json", "approvals.json"):
                 shutil.copyfile(s.SOURCE / name, src / name)
+            for name in s.FINISHED:
+                (review / name).write_bytes(b"picture of the finished font")
             with patch.object(s, "ROOT", root), patch.object(s, "SOURCE", src), patch.object(s, "REVIEW", review):
                 before = s.installed()
+                self.assertFalse({Path(p).name for p in before} & s.FINISHED)
                 proposed = dict(before)
                 extra = "families/iodine/source/sdk/icons/regular/Example.20.svg"
                 proposed[extra] = self.svg
@@ -322,6 +336,7 @@ class Symbols(unittest.TestCase):
                 self.assertEqual(before, s.installed())
                 s.publish(before, proposed)
                 self.assertEqual(proposed, s.installed())
+                self.assertEqual({(review / name).read_bytes() for name in s.FINISHED}, {b"picture of the finished font"})
                 with self.assertRaisesRegex(ValueError, "changed"):
                     s.publish(before, proposed)
 
@@ -338,6 +353,103 @@ class Symbols(unittest.TestCase):
             with self.assertRaises(ValueError):
                 s.dispositions(old, {}, dict(self.pin, removals=[dict(receipt, **{key: ""})]))
         s.dispositions(old, old, self.pin)
+        # A new drawing that is refused ends the approval of the old one, with a decision on record.
+        redrawn = dict(old, Add=dict(old["Add"], verdict="refuse", sha256="0" * 64))
+        s.dispositions(old, redrawn, dict(self.pin, removals=[receipt]))
+        with self.assertRaisesRegex(ValueError, "removal"):
+            s.dispositions(old, redrawn, self.pin)
+        with self.assertRaisesRegex(ValueError, "retain"):
+            s.dispositions(old, new, dict(self.pin, removals=[receipt]))
+
+
+class JudgedSymbols(unittest.TestCase):
+    """The reviewer's answers: refused when faulty, kept over a restart, dropped when the card changed."""
+
+    def setUp(self):
+        self.review = s.symbol_review
+        self.names = [f"N{i}" for i in range(30)]
+        self.cards = {n: n.encode() for n in self.names}
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name) / "answers"
+        self.asked = []
+
+    def answer(self, pinned, names, cards, notes):
+        self.asked += names
+        return {"verdicts": [dict(name=n, **{q: True for q in s.QUESTIONS}, judgment="approve",
+                                  reason=f"The drawing of {n} is clear and even") for n in names]}
+
+    def run_judge(self, ask=None, **options):
+        return self.review.judge(ROOT, self.folder, self.names, self.cards, ask=ask or self.answer, workers=1, **options)
+
+    def test_faulty_batches(self):
+        names = self.names[:3]
+        def faults(v):
+            yield v[:2]
+            yield [v[0], v[0], v[2]]
+            yield [v[1], v[0], v[2]]
+            yield [v[0], dict(v[1], reason=v[0]["reason"]), v[2]]
+            yield [dict(v[0], meaning=False), *v[1:]]
+            yield [dict(v[0], judgment="refuse"), *v[1:]]
+            yield [dict(v[0], sharp16="yes"), *v[1:]]
+            yield [dict(v[0], reason="Good"), *v[1:]]
+        good = self.answer(None, names, None, "")["verdicts"]
+        self.review.check(names, {"verdicts": good})
+        for bad in faults(good):
+            with self.assertRaises(ValueError):
+                self.review.check(names, {"verdicts": bad})
+
+    def test_restart(self):
+        def stop(pinned, names, cards, notes):
+            if "N12" in names:
+                raise KeyboardInterrupt
+            return self.answer(pinned, names, cards, notes)
+        with self.assertRaises(KeyboardInterrupt):
+            self.run_judge(stop)
+        kept = list(self.asked)
+        self.assertIn("N0", kept)
+        self.assertNotIn("N12", kept)
+        (self.folder / "half.json.partial").write_bytes(b'{"verdicts": [')
+        self.assertEqual(self.run_judge().keys(), set(self.names))
+        self.assertEqual(sorted(self.asked), sorted(self.names))
+        self.cards["N3"] = b"redrawn"
+        del self.asked[:]
+        self.run_judge()
+        self.assertEqual(self.asked, ["N3"])
+
+    def test_repeated_reason_is_asked_again(self):
+        def repeat(pinned, names, cards, notes):
+            result = self.answer(pinned, names, cards, notes)
+            if len(self.asked) <= len(self.names):
+                result["verdicts"][0]["reason"] = "The same words for each of the batches"
+            return result
+        found = self.run_judge(repeat)
+        self.assertEqual(len({v["reason"] for v in found.values()}), len(self.names))
+        self.assertGreater(len(self.asked), len(self.names))
+
+    def test_failure_names_the_batch(self):
+        def broken(*args):
+            raise OSError("offline")
+        with self.assertRaisesRegex(ValueError, "N0: offline"):
+            self.run_judge(broken)
+
+    def test_records(self):
+        rows = {n: {"name": n} for n in "ABC"}
+        pin = {"files": {s.drawing(n): n * 64 for n in rows}}
+        artists = dict.fromkeys(rows, "Claude Opus")
+        old = {"A": dict(entry=rows["A"], artist="Claude Opus", sha256="A" * 64, reason="kept")}
+        self.assertEqual(self.review.worklist(pin, rows, artists, old), ["B", "C"])
+        found = {v["name"]: v for v in self.answer(None, ["B", "C"], None, "")["verdicts"]}
+        cards = {"B": b"b", "C": b"c"}
+        def join(vetoes):
+            return self.review.records(pin, rows, artists, old, found, cards, vetoes, [], "2026-12-22",
+                                       lambda *a: {"id": "sent"})
+        result = join({"C": "Reads as the letter D"})
+        self.assertIs(result["A"], old["A"])
+        self.assertEqual([result[n]["verdict"] for n in "BC"], ["approve", "refuse"])
+        self.assertEqual((result["C"]["judgment"], result["C"]["message"]), ("approve", "sent"))
+        with self.assertRaisesRegex(ValueError, "veto"):
+            join({"A": "unchanged"})
 
 
 class ImportedSymbols(unittest.TestCase):
@@ -370,12 +482,11 @@ class ImportedSymbols(unittest.TestCase):
         mappings = {int(r["entry"]["codepoint"][2:], 16): "sdk." + name for name, r in approved.items()
                     if r["verdict"] == "approve"}
         aliases = s.decode(s.input_file(s.SOURCE / "sdk/icons/legacy-aliases.json"))
-        legacy = {int(k[2:], 16): "sdk." + v for k, v in aliases.items() if approved[v]["verdict"] == "approve"}
+        second = {int(k[2:], 16): "sdk." + v for k, v in aliases.items() if approved[v]["verdict"] == "approve"}
         self.assertEqual(mappings[0xE94F], "sdk.CalculatorBackspace")
-        self.assertFalse(mappings.keys() & {0xE750, 0xE925, 0xE926, 0xEB96})
-        expected = old.getBestCmap() | mappings | legacy
-        if s.decode((s.SOURCE / "symbols.json").read_bytes())["sdk"] == FIRST_PIN:
-            self.assertEqual(len(expected), 1036)
+        self.assertEqual([p for p, n in (mappings | second).items() if n == "sdk.CalculatorBackspace"], [0xE94F])
+        # Refused and missing drawings leave the slot as the historical face has it: Fluent or empty.
+        expected = old.getBestCmap() | mappings | second
         with (home / "docs/sources.csv").open() as stream:
             rows = list(csv.DictReader(stream))
         points = set()
@@ -383,6 +494,8 @@ class ImportedSymbols(unittest.TestCase):
             with path.open() as stream:
                 points.update(int(r["codepoint"], 16) for r in csv.DictReader(stream))
         self.assertEqual(len(points), 1578)
+        legacy = {p: n for p, n in second.items() if p not in points}
+        self.assertEqual(second.keys() & points, {0xF08A})
         self.assertEqual(len(rows), 1578 + len(legacy))
         self.assertEqual({int(r["codepoint"], 16) for r in rows}, points | legacy.keys())
         for r in rows:
@@ -401,7 +514,7 @@ class ImportedSymbols(unittest.TestCase):
         base = TTFont(desktop)
         for font in (base, TTFont(web)):
             self.assertEqual(font.getBestCmap(), expected)
-            self.assertEqual(font["name"].getDebugName(5), "Version 1.002")
+            self.assertEqual(font["name"].getDebugName(5), "Version 1.003")
             for notice in ("Copyright (c) 2020 Microsoft Corporation", "Copyright (c) 2026 Rizonesoft"):
                 for field in (0, 13):
                     self.assertIn(notice, font["name"].getDebugName(field))
@@ -428,8 +541,15 @@ class ImportedSymbols(unittest.TestCase):
         with (home / "docs/gaps.csv").open() as f:
             gaps = {r["codepoint"] for r in csv.DictReader(f)}
         self.assertEqual(len(slots), 1578)
-        if s.decode((s.SOURCE / "symbols.json").read_bytes())["sdk"] == FIRST_PIN:
-            self.assertEqual(len(gaps), 557)
+        # From the lists of Windows, the verdicts and the historical face, not from another generated table.
+        approved = {n for n, r in s.decode(s.input_file(s.SOURCE / "approvals.json")).items() if r["verdict"] == "approve"}
+        manifest = s.decode(s.input_file(s.SOURCE / "sdk/icons/manifest.json"))
+        aliases = s.decode(s.input_file(s.SOURCE / "sdk/icons/legacy-aliases.json"))
+        filled = {r["codepoint"][2:] for r in manifest if r["name"] in approved}
+        filled |= {p[2:] for p, n in aliases.items() if n in approved}
+        face = s.ft.Face(str(FIX / "Iodine-Regular.ttf"))
+        self.assertEqual(gaps, {f"{p:04X}" for p in s.slots if f"{p:04X}" not in filled and not face.get_char_index(p)})
+        self.assertLessEqual({"F614", "F615", "F616", "F617"}, gaps)
         self.assertEqual(gaps, {k for k, v in slots.items() if not v["iodine_glyph"]})
         with (home / "docs/sources.csv").open() as f:
             rows = {int(r["codepoint"], 16): r for r in csv.DictReader(f)}
@@ -466,7 +586,7 @@ class ImportedSymbols(unittest.TestCase):
                     page.evaluate("document.fonts.ready")
                     self.assertTrue(page.locator("nav .scroll").evaluate("e=>e.scrollWidth<=e.clientWidth"))
                     for query, label in (("CalculatorBackspace", "SDK CalculatorBackspace"),
-                                         ("E001", "SDK legacy alias CheckMark"), ("E750", "Fluent")):
+                                         ("E001", "SDK legacy alias CheckMark"), ("E750", "SDK BackSpaceQWERTY")):
                         page.fill("#q", query)
                         self.assertEqual(page.locator("#count").inner_text(), "1 code point")
                         self.assertIn(label, page.locator("#tiles .tile").get_attribute("title"))
@@ -718,6 +838,11 @@ class Sync(unittest.TestCase):
                     self.assertEqual(s.main(["status"]), 1)
                 self.assertIn("changed during publication", stream.getvalue())
                 with patch.object(s.sdk_history, "compare", return_value=(files, main, pin["sdk"])):
+                    # New records beside a font that was not published yet are refused until it is.
+                    desktop = root / "system/Iodine-Regular.ttf"
+                    desktop.write_bytes((FIX / "Iodine-Regular.ttf").read_bytes())
+                    self.assertEqual(s.main(["status"]), 1)
+                    shutil.copyfile(ROOT / "system/Iodine-Regular.ttf", desktop)
                     self.assertEqual(s.main(["status"]), 0)
                     self.assertIn("changed (1): Add", stream.getvalue())
                     records = s.decode((src / "approvals.json").read_bytes())

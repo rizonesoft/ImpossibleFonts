@@ -421,7 +421,7 @@ class OpenRemaining(unittest.TestCase):
                 with self.subTest(path=relative):
                     if relative == "approvals.json":
                         records = json.loads(data)
-                        records["Important"]["verdict"] = "approve"
+                        records["Cancel"]["verdict"] = "refuse"
                         path.write_text(json.dumps(records))
                     elif relative == "sdk/icons/review/artists.json":
                         artists = json.loads(data)

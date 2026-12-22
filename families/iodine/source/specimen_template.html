@@ -97,9 +97,9 @@ pre{background:var(--soft);border-radius:8px;padding:14px;overflow-x:auto;font-s
 <section class="band" id="coverage"><div class="wrap">
 <h2>Coverage</h2>
 <div class="cols"><div>
-<p>Microsoft Learn documents {{TOTAL}} icon code points across the two Segoe fonts. Iodine fills {{FILLED}} of them ({{PCT}}%). {{SDK}} use approved Impossible SDK drawings. The rest use Fluent UI System Icons, including {{XF}} rotated or mirrored icons. Search also covers {{ALIASES}} legacy aliases outside those lists.</p>
+<p>Microsoft Learn documents {{TOTAL}} icon code points across the two Segoe fonts. Iodine fills {{FILLED}} of them ({{PCT}}%). {{SDK}} use approved Impossible SDK drawings. {{FLUENT}} use Fluent UI System Icons until their SDK drawing passes review. Search also covers {{ALIASES}} legacy aliases outside those lists.</p>
 <div class="bar"><i style="width:{{PCTW}}%"></i></div><p class="note">{{FILLED}} filled, the rest are gaps.</p>
-<p>The gaps are mostly icons with no Fluent counterpart: keys on the touch keyboard and input method switcher, printer finishing options such as stapling and hole punching, signal and Wi-Fi animation frames, controller buttons and Windows-only panels. The full list is in docs/gaps.csv. Code points below U+E700 that Segoe fills but Microsoft doesn't document are not targeted.</p>
+<p>Most of the gaps are drawings that went back to Impossible SDK for a clearer version. Four have no drawing yet. The full list is in docs/gaps.csv. Code points below U+E700 that Segoe fills but Microsoft doesn't document are not targeted.</p>
 </div><div>
 <h3>Files in the docs folder</h3>
 <p>codepoints.csv lists all {{TOTAL}} code points with both Segoe names, the Iodine glyph and the Fluent source where applicable. sources.csv includes SDK names and legacy aliases. gaps.csv lists the missing ones by group. iodine.css gives a class for every filled name. coverage.txt has the counts.</p>
@@ -124,7 +124,7 @@ pre{background:var(--soft);border-radius:8px;padding:14px;overflow-x:auto;font-s
 <footer class="band"><div class="wrap">
 <h3>Licence and files</h3>
 <p>Iodine is built from Impossible SDK, Copyright (c) 2026 Rizonesoft, and Fluent UI System Icons, Copyright (c) 2020 Microsoft Corporation, under the MIT License, kept in the font and in LICENSE.txt. No outlines come from Segoe Fluent Icons or Segoe MDL2 Assets; only Microsoft's public list of code points and names was used to place the icons.</p>
-<p>The font (TrueType and WOFF2), docs, build scripts and the substitution rule are in the Impossible OS font folder under Iodine. Version 1.002 adds approved SDK drawings and legacy aliases.</p>
+<p>The font (TrueType and WOFF2), docs, build scripts and the substitution rule are in the Impossible OS font folder under Iodine. Version 1.003 carries the complete set of Impossible Symbols.</p>
 </div></footer>
 
 <script>

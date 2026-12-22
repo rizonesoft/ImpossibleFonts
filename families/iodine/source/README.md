@@ -26,7 +26,7 @@ No script reads Segoe Fluent Icons or Segoe MDL2 Assets font files.
 
 ## Which SDK symbols passed review?
 
-See the [review record](../../../docs/reviews/02-fonts/D02-T01-s3.md). The current comparison is against Iodine 1.001. This is a drawing review only. It does not install a new font.
+See the [review record](../../../docs/reviews/02-fonts/D02-T01-s3.md). The [second record](../../../docs/reviews/02-fonts/D02-T01-s10.md) covers the complete set. The comparison is against the last Iodine without SDK drawings.
 
 Run these commands on Linux or WSL from the checkout root. The first run downloads the public SDK archive and historical Iodine font into build/symbols. Later runs verify those bytes before using them. If a download fails, retry. If a cached object fails its hash check, move that object to scratch before downloading again. A changed archive needs a fresh comparison with the SDK Git objects before updating its digest.
 
@@ -39,7 +39,7 @@ symbols approvals
 symbols group --output build/accepted
 ```
 
-Use fresh output names directly under build. The unlabelled view is ordered by Regular 20 px drawing digest. The cards use that same drawing at every size. The final grid sorts by meaning and then name. A changed mapping, artist, drawing or verdict invalidates the review. Keep the existing pin and evidence together until the replacement set has passed. The validator checks cached source files, saved cards and Heliograph receipt contents offline. The reviewer checks delivery against the live Heliograph log. For each refusal use the same delivery key on retries, formed as `iodine:<name>:<sha256>` from the 20 px Regular source. The log omits the key. Verify the id against the sender and recipient's key reservation and add that verified key to the message before calling `reconcile`. An unverified log entry is insufficient.
+Use fresh output names directly under build. The unlabelled view is ordered by Regular 20 px drawing digest. The cards use that same drawing at every size. The final grid sorts by meaning and then name. A changed mapping, artist, drawing or verdict invalidates the review. Keep the existing pin and evidence together until the replacement set has passed. The validator checks cached source files, saved cards and Heliograph receipt contents offline. The reviewer checks delivery against the live Heliograph log. For each refusal use the same delivery key on retries, formed as `iodine:<name>:<sha256>` from the 20 px Regular source and cut at 100 characters, the longest key that Heliograph takes. The log omits the key. Verify the id against the sender and recipient's key reservation and add that verified key to the message before calling `reconcile`. An unverified log entry is insufficient.
 
 Run `python3 tools/symbols.py status` to compare this pack with SDK main. On WSL install uv first. The command fetches public Git history and selected blobs in temporary storage and verifies the installed desktop font, vendored drawings, approvals, aliases and source table. A different SDK commit alone leaves the result current. See [SDK symbol updates](../../../docs/unattended-prompt.md#sdk-symbol-updates) for the response to each state.
 
@@ -52,7 +52,7 @@ symbols draft-pin "$SDK_COMMIT" --output build/draft
 symbols draft-cards build/draft --output build/review-cards
 ```
 
-Review every card with the five questions used in approvals.json. Start from the installed approval records and receipts in docs/reviews/02-fonts/iodine/receipts.json, keeping the originals untouched. Save the complete new approvals.json and receipts.json under build/draft. Bind each entry to its artist, independent judge, proposed SDK entry and drawing digest and the SHA-256 of its generated card. Preserve reopened judgments. Record every refusal with its delivery receipt and copy that card into build/draft under its exact name. A pending or refused replacement keeps the previous installation. For an approved removal include a removals list on the proposed pin with one object per removed approval. Record name, previous (prior SVG SHA-256), sdk (new commit), judge (Codex), verdict (remove) and the reason. Review aliases and slot dispositions too.
+Run `symbols judge build/draft`. It asks the reviewer pinned in `.conclave/reviewers.toml` about each new or changed drawing, twelve cards at a time, and writes approvals.json, the refusal cards and the removal decisions into the draft. Complete batches stay in `build/draft/answers`, so a second run asks only what is missing. Look at the approved set yourself. To refuse a symbol that the reviewer approved, add its name and the reason to `build/draft/vetoes.json`. Send each refusal, save its receipt in build/draft/receipts.json and run the command again. Bind each entry to its artist, independent judge, proposed SDK entry and drawing digest and the SHA-256 of its generated card. Preserve reopened judgments. Record every refusal with its delivery receipt and copy that card into build/draft under its exact name. A pending or refused replacement keeps the previous installation. For an approved removal include a removals list on the proposed pin with one object per removed approval. Record name, previous (prior SVG SHA-256), sdk (new commit), judge (Codex), verdict (remove) and the reason. Review aliases and slot dispositions too.
 
 ```sh
 symbols draft-sheets build/draft --output build/review-sheets
@@ -64,6 +64,6 @@ Run `symbols install build/draft`. It checks main ancestry, the ZIP against Git,
 
 ## Importing approved symbols
 
-The isolated recipe uses the two pinned Fluent inputs, local review records and MIT files in `sdk/` from Impossible SDK commit `55dea45c526cdeac8a91323e231ab57f182d2fc2`. The importer verifies metadata, the 204 regular 20 px SVGs, aliases and verdicts before assigning 199 approved names. It keeps all five refusals on Fluent. It computes the Fluent median before changing the map. It expands strokes, applies masks and converts curves on a 2048 unit em. The 20 ppem strike stores the SDK renderer's alpha samples on the same grid.
+The isolated recipe uses the two pinned Fluent inputs, local review records and MIT files in `sdk/` from the Impossible SDK commit in `symbols.json`. The importer verifies metadata, every regular 20 px SVG, aliases and verdicts before it assigns the approved names. A refused name keeps its Fluent glyph, or stays empty where Fluent has none. It computes the Fluent median before changing the map. It expands strokes, applies masks and converts curves on a 2048 unit em. The 20 ppem strike stores the SDK renderer's alpha samples on the same grid.
 
 Refresh the verified inputs together with their pin and approvals. Regenerate the coverage tables with `python3 -B source/icon_coverage.py docs` from the family directory after copying the recipe map. Generate the specimen next. Keep both MIT notices with all copies.

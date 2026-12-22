@@ -10,7 +10,7 @@ from fontTools.pens.boundsPen import ControlBoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 SRC=sys.argv[3]
 MAP=sys.argv[1]; OUT=sys.argv[2]
-VERSION='1.002'
+VERSION='1.003'
 UPM=2048
 B=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','fluent_bases.json')))
 fonts={s:TTFont(os.path.join(SRC,'FluentSystemIcons-%s.ttf'%s)) for s in ('Regular','Filled')}
@@ -93,7 +93,8 @@ for point, name in aliases.items():
     if name in approved:
         cp = int(point[2:], 16)
         cmap[cp] = 'sdk.' + name
-        info[point[2:]] = dict(segoe=None, mdl2=None, glyph=cmap[cp], source=name, transform='', how='alias')
+        segoe, mdl2 = SLOTS.get(cp, (None, None))
+        info[point[2:]] = dict(segoe=segoe, mdl2=mdl2, glyph=cmap[cp], source=name, transform='', how='SDK' if cp in SLOTS else 'alias')
 used = set(cmap.values()) | {'.notdef'}
 order = [n for n in order if n in used]
 fb=FontBuilder(UPM,isTTF=True)
@@ -119,7 +120,7 @@ fb.setupOS2(achVendID='RZNT',usWeightClass=400,usWidthClass=5,fsType=0,fsSelecti
   usWinAscent=UPM,usWinDescent=0,sxHeight=UPM,sCapHeight=UPM,ulCodePageRange1=1,ulCodePageRange2=0,version=4,usDefaultChar=0,usBreakChar=32,
   ulUnicodeRange1=1,ulUnicodeRange2=0x10000000,ulUnicodeRange3=0,ulUnicodeRange4=0)
 fb.setupPost(keepGlyphNames=True,isFixedPitch=1)
-fb.setupHead(unitsPerEm=UPM,fontRevision=float(VERSION),created=timestampFromString('Fri Dec 18 09:07:35 2026'),modified=timestampFromString('Fri Dec 18 09:07:35 2026'))
+fb.setupHead(unitsPerEm=UPM,fontRevision=float(VERSION),created=timestampFromString('Tue Dec 22 15:00:00 2026'),modified=timestampFromString('Tue Dec 22 15:00:00 2026'))
 fb.font['head'].flags=0x000B
 gasp=newTable('gasp'); gasp.version=1; gasp.gaspRange={0xFFFF:0x000A}; fb.font['gasp']=gasp
 from fontTools.ttLib.tables import ttProgram

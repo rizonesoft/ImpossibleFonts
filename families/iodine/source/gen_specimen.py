@@ -24,7 +24,8 @@ md = [x for x in D if x[2]]
 xf = collections.Counter(x[4] for x in D if x[4])
 stats = dict(total=len(D), filled=filled, fl=sum(x[3] for x in fl), flt=len(fl), md=sum(x[3] for x in md), mdt=len(md),
              pct=round(100 * filled / len(D)), xf=sum(xf.values()))
-stats.update(aliases=len(aliases), sdk=sum(r["match"] == "SDK" for r in rows))
+stats.update(aliases=len(aliases), sdk=sum(r["match"] == "SDK" for r in rows),
+             fluent=sum(sources[r["codepoint"]]["source"] == "Fluent" for r in rows))
 for alias in aliases:
     D.append([int(alias["codepoint"], 16), alias["drawing"], "", 1, "", "SDK legacy alias " + alias["drawing"]])
 page = open(sys.argv[2], encoding='utf-8').read()

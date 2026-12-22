@@ -33,7 +33,7 @@ All 35 families now have [installed pack reports](../rebuild.md#checking-the-ins
 | 15 | Cesium | Century Gothic | TeX Gyre Adventor | 98.8 to 99.7% | 2.002 | GUST |
 | 16 | Copper | Comic Sans MS, Comic Sans | Comic Neue, Playpen Sans | 98 to 99% | 1.002 | OFL 1.1 |
 | 17 | Manganese Math | Cambria Math | STIX Two Math | Line spacing only | 1.001 | OFL 1.1 |
-| 18 | Iodine | Segoe Fluent Icons, MDL2 Assets | SDK, Fluent | 1 em | 1.002 | MIT |
+| 18 | Iodine | Segoe Fluent Icons, MDL2 Assets | SDK, Fluent | 1 em | 1.003 | MIT |
 | 19 | Neon | Segoe UI Emoji | Noto Color Emoji | Its own | 1.000 | OFL 1.1 |
 | 20 | Neodymium | 15 CJK fonts | Noto Sans CJK | See below | 1.001 | OFL 1.1 |
 | 21 | Tungsten Dings, 2 and 3 | Wingdings, 2 and 3 | Noto symbol fonts | Width match | 1.002 | OFL 1.1 |

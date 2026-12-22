@@ -1,7 +1,7 @@
 {
   "CHANGELOG.md": [
     "b11f034adbed214b223f371d60c80bfccb8d2b3e15cb3cd46e052424867c9d07",
-    "63c334b648aa1cf70ca17e43129850bc32213b89be704155e0df07e501d5c971"
+    "58cb842de788c1baa4c1153358cad7cfb8a10e12e26c4bd0a82cd09cfe07f4ed"
   ],
   "README.md": [
     "af8ae452eecf91914ed1794e1247779db66f7a377289ed1ba3713651c76707bd",
@@ -9,7 +9,7 @@
   ],
   "docs/collection/README.md": [
     "abcb0cc34cdfbb2d8199e77b36ef3951d9aaab46893103e01b2fcb101a93a98f",
-    "7bf01f01c5442f0fe2a5278223e1cb435a7bc5d43c4625f851ad3b18605c7064"
+    "2632a370d15315f0db9ce65bc9d3380319ae63913cbe5cecef9dbd26543ea1d4"
   ],
   "docs/quality/francium.md": [
     "f6dc2b5d1ac538674ac22789b24e89e9cb6f12bad07d9c77ab02bdf4901a887a",
@@ -17,15 +17,15 @@
   ],
   "docs/quality/ledger.json": [
     "98fcdc60487cced3761277c26d6ed15846e351e1df3b5aae0ac7c9b1cf45b759",
-    "5c5afa6e82a50e6bd36409dadbeee0425f94478db3cd65daa6efbbc831769a7e"
+    "ad8e557076794883176a8b69164f1edc09fe658b5c2c826bc0183d0df910e9c5"
   ],
   "docs/rebuild.md": [
     "aa173859b3cde6b0623ac24a27b173a8e5764d45f435a54a060435a86daf197b",
-    "52ea02083d1e0c815271a4f0744baed78f8cbe4ddfb20c40e89a3e05c52b744a"
+    "be1de59b5f0f86cbff433bc63c3d7106756305d12fdf62622a12650c7514bbe3"
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "efa7bdd6e91c167f899fa36366454f1fd72250852f5c66f313428576e518e6a5",
-    "11e1c837f36387d090b3a0dbe9f7ed9ef77889263325b818e4266b3dff8d3587"
+    "e14777f1ece8d8ae7f6c518b5b36c80014787f936ae37146fa52408c63a79691"
   ],
   "docs/widths.md": [
     "48853db91b5496272d3eef467b7e15e7032170cba2f3368e618d8d683f8e881f",
@@ -225,7 +225,7 @@
   ],
   "pack/families.json": [
     "2fef4db3de273181394e0628a3890bab67b5dcc5756f83845d0316fabc44ffee",
-    "caaae3b30fca74ab66807192633de2b9cd054b487fc586a2c7128224f35780e8"
+    "f581d8e3f08d0ff865bc63e8d5a7253af957a33a0bd0ecd0d2d3a156c201f38d"
   ],
   "pack/site.json": [
     "ef3fcf88f3d4a14abb4b8546f904c14a410a9991434b270406fa813b18abf6d7",
@@ -289,15 +289,15 @@
   ],
   "site/index.html": [
     "85c7b974564d8b8609eea282bf284e079efc6dbc22f6c4992c98b3ed299667a4",
-    "57311ea07e52413edd9138de7634ed0e85c7bc4303e20e197ed21700bac8847a"
+    "9fe65799ff0fb6cc5a03b77bfc1be4632414094df3a831805bd87774c9818b2d"
   ],
   "substitution/45-impossible-os-fonts.conf": [
     "a27c1e995342697cf2b94623c953bb6f8b15d979bc31e3fd1c1758de7d638fbc",
-    "ae899eeccf4297ffde5fbd6dfffcd5c318528a51f91832fd4ddecfcd4c5be529"
+    "0ad1ffe2f2727f913b02209d776beeeb6226ab5234b4a83bae18b5d3868e3683"
   ],
   "substitution/impossible-os-font-substitutes.reg": [
     "2e6e2fa624fa6cfdf92fc12c8b9456610cba3103e3387b1936743c3665048c41",
-    "69f0ac054d35e23708df5a8b33013d7180ddcd16ad5804aa65793e97c58115c5"
+    "ef5f75680eb487ea0ea0a069cf20293431444112abdc8d463054f398226f4d27"
   ],
   "system/Francium-Book.ttf": [
     null,
@@ -341,7 +341,7 @@
   ],
   "system/impossible-os-font-substitutes.reg": [
     "2e6e2fa624fa6cfdf92fc12c8b9456610cba3103e3387b1936743c3665048c41",
-    "69f0ac054d35e23708df5a8b33013d7180ddcd16ad5804aa65793e97c58115c5"
+    "ef5f75680eb487ea0ea0a069cf20293431444112abdc8d463054f398226f4d27"
   ],
   "system/licences/francium/CHANGES-Francium.txt": [
     "b87bf83101a010add35c440a7d308c976e7c940648448156a5a5feeb76db542b",
@@ -349,11 +349,11 @@
   ],
   "system/manifest.json": [
     "3dc10e1f1d06f0916da6c683e1db0d275bd4d66c3ceeddfe2192fd10274e3617",
-    "a5a96b639778ec00aaf1ed8b03d1caa2af909489735b5ad6976731e1628e70f5"
+    "6c127a2247a18b18ac5682ebd13f8912bf2ce12a4b369550230a8c9d055b65e0"
   ],
   "tests/publication_numbers.json": [
     "21821c4df0dcfa1f5ee707252324a15291a2065d3aa86f2d05dafae88f83b623",
-    "34da4e2af7f67a14caafd8870a00731926441160f1b5f1d6659d5e65b14805f0"
+    "bc9f4ef482669eb5311e21d7d6f0e325473ae7c752460ba04459e0c15dac562f"
   ],
   "tools/measure.py": [
     "a721b173ab627b56e0601e53850f5be39dea79e73333b6f025a89d198ca76ce3",

@@ -156,9 +156,9 @@ Every known limit of the collection, and why it stays. Each line says what you m
 
 ## Iodine
 
-1. 557 documented icons show an empty box or another font's icon. **Planned** in `D02 T01 §10`, from the complete set of Impossible Symbols.
-2. Icons look like Windows 11's in Windows 10 apps. **Kept.** The drawings are Fluent's.
-3. Neighbouring signal, Wi-Fi and battery levels can share a picture. **Kept.** Fluent has fewer steps than Segoe.
+1. 18 of the 1,578 documented icons show an empty box or another font's icon. **Kept.** Four have no drawing. 14 drawings were refused and went back to Impossible SDK, each with its reason, and a later release takes the ones that pass.
+2. Ten icons are a little rounder than the rest. **Kept.** Their new drawings were refused and went back to Impossible SDK, so Fluent's stay until better ones pass.
+3. Icons look like Windows 11's in Windows 10 apps. **Kept.** At 16 px the lines stay one pixel wide, as in Windows 11.
 
 ## Iridium
 

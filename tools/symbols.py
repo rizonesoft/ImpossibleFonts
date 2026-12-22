@@ -1,6 +1,7 @@
 """Review the pinned Regular 20 px SDK drawings before importing any into Iodine."""
 import argparse
 import csv
+from datetime import date
 import os
 import hashlib
 from importlib.util import find_spec
@@ -38,10 +39,11 @@ SOURCE = ROOT / "families/iodine/source"
 SIZES = (16, 20, 24, 32, 48, 80)
 THEMES = (("#F3F3F3", "#1B1B1B"), ("#202020", "#FFFFFF"))
 sys.path.insert(0, str(SOURCE))
-from iodine_inputs import (METADATA, QUESTIONS, decisions, decode, digest, drawing, finding,
+from iodine_inputs import (METADATA, QUESTIONS, decisions, delivery_key, decode, digest, drawing, finding,
                            inventory, reconcile, require, svg_mask, validate_svg, check_slots)
 from names import slots
 import sdk_history
+import symbol_review
 import molybdenum as transaction
 import pack
 from iodine_shapes import outline
@@ -199,12 +201,14 @@ def exclusive():
 
 
 JOURNAL = "build/symbols-recovery.json"
+# Pictures of the finished font. They belong to its review, so installing a new set keeps them.
+FINISHED = {"icons16.png", "icons20.png", "icons32.png", "icons48.png", "changed.png"}
 
 
 def installed():
     paths = [SOURCE / "symbols.json", SOURCE / "approvals.json", REVIEW / "receipts.json",
              *rebuild.tree(rebuild.child(ROOT, "families/iodine/source/sdk"))]
-    paths += [p for p in REVIEW.glob("*.png") if p.name not in {"icons16.png", "icons20.png", "icons48.png"}]
+    paths += [p for p in REVIEW.glob("*.png") if p.name not in FINISHED]
     return {p.relative_to(ROOT).as_posix(): input_file(p) for p in sorted(paths)}
 
 
@@ -214,7 +218,7 @@ def allowed(keys):
             r"families/iodine/source/(?:symbols\.json|approvals\.json|sdk/(?:LICENSE|icons/"
             r"(?:manifest\.json|legacy-aliases\.json|review/artists\.json|regular/[A-Za-z][A-Za-z0-9]*\.20\.svg)))"
             r"|docs/reviews/02-fonts/iodine/(?:receipts\.json|[A-Za-z][A-Za-z0-9]*\.png)", name)
-            and Path(name).name not in {"icons16.png", "icons20.png", "icons48.png"}, "unexpected publication path")
+            and Path(name).name not in FINISHED, "unexpected publication path")
     return set(keys)
 
 
@@ -238,13 +242,14 @@ def publish(before, after):
 
 
 def dispositions(previous, records, pin):
-    removed = {name for name, old in previous.items() if old["verdict"] == "approve"
-               and name not in records}
-    for name, old in previous.items():
-        if old["verdict"] == "approve" and name in records:
-            require(records[name].get("verdict") == "approve", f"retain prior approved drawing for {name}")
+    # An approval ends when the SDK drops the symbol, or draws it anew and the new drawing is refused.
+    ended = {name for name, old in previous.items() if old["verdict"] == "approve"
+             and records.get(name, {}).get("verdict") != "approve"}
+    for name in ended & records.keys():
+        require(records[name].get("verdict") == "refuse" and records[name]["sha256"] != previous[name]["sha256"],
+                f"retain prior approved drawing for {name}")
     receipts = rebuild.unique((r["name"], r) for r in pin.get("removals", []))
-    require(receipts.keys() == removed, "missing or unexpected removal decisions")
+    require(receipts.keys() == ended, "missing or unexpected removal decisions")
     for name, r in receipts.items():
         require(r["previous"] == previous[name]["sha256"] and r["sdk"] == pin["sdk"]
                 and r["judge"] == "Codex" and r["verdict"] == "remove"
@@ -285,6 +290,40 @@ def render_draft(draft, action, output):
         images = review_sheets(files, rows, records, approved)
     require(all(input_file(path) == data for path, data in inputs.items()), "draft changed during review")
     ramp.publish(output, images)
+
+
+def judge_draft(draft):
+    """Judge the new and changed drawings of a draft and write its approvals and removal decisions."""
+    require(draft.parent == ROOT / "build" and draft.name != "..", "expected build subdirectory")
+    pin = decode(input_file(draft / "symbols.json"))
+    previous = decode(input_file(SOURCE / "approvals.json"))
+    historical_baseline(pin)
+    files, rows, artists, baseline = proposed_inputs(pin)
+    names = symbol_review.worklist(pin, rows, artists, previous)
+    face = ft.Face(io.BytesIO(baseline))
+    cards = {n: card(rows[n], files[drawing(n)], face) for n in names}
+    used = [r["reason"] for n, r in previous.items() if n in rows and n not in cards]
+    found = symbol_review.judge(ROOT, draft / "answers", names, cards, files["icons/README.md"].decode(), used)
+
+    def optional(name, empty):
+        return decode(input_file(draft / name)) if (draft / name).exists() else empty
+
+    # The runner's own refusals after the group view, by name with the reason.
+    vetoes = optional("vetoes.json", {})
+    receipts = optional("receipts.json", [])
+    records = symbol_review.records(pin, rows, artists, previous, found, cards, vetoes, receipts,
+                                    date.today().isoformat(), reconcile)
+    refused = {n: r for n, r in records.items() if r["verdict"] == "refuse"}
+    pin["removals"] = [dict(name=n, previous=old["sha256"], sdk=pin["sdk"], judge="Codex", verdict="remove",
+                            reason=records[n]["reopened"] or records[n]["reason"])
+                       for n, old in previous.items() if old["verdict"] == "approve" and n in refused]
+    evidence = {n + ".png": cards[n] for n in refused if n in cards}
+    for name, data in {"symbols.json": (json.dumps(pin, indent=2) + "\n").encode(),
+                       "approvals.json": (json.dumps(records, indent=2) + "\n").encode(), **evidence}.items():
+        symbol_review.save(draft / name, data)
+    unsent = [n for n, r in refused.items() if not r["message"]]
+    print(f"{len(names)} judged, {len(rows) - len(refused)} of {len(rows)} approved, {len(refused)} refused, "
+          f"{len(unsent)} not sent: {', '.join(unsent)}")
 
 
 def install(draft):
@@ -372,7 +411,7 @@ def verify_assignments(files, rows, approved, table, data):
         if point in expected:
             name = expected[point]
             require(row == dict(codepoint=f"{point:04X}", source="SDK", iodine_glyph="sdk."+name,
-                                drawing=name, inventory="alias" if point in aliases else "base"),
+                                drawing=name, inventory="base" if point in slots else "alias"),
                     f"changed SDK row {name}")
         else:
             require(row["source"] != "SDK" and not row["iodine_glyph"].startswith("sdk."), "extra SDK row")
@@ -472,7 +511,7 @@ def status():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("draft-pin", "draft-cards", "draft-sheets", "card", "blind", "approvals", "group", "install", "status", "recover"))
+    parser.add_argument("action", choices=("draft-pin", "draft-cards", "draft-sheets", "card", "blind", "approvals", "group", "judge", "install", "status", "recover"))
     parser.add_argument("name", nargs="?", help="symbol, SDK commit or draft directory")
     parser.add_argument("--output", type=Path, help="fresh direct child of build")
     args = parser.parse_args(argv)
@@ -499,6 +538,10 @@ def main(argv=None):
         if args.action in ("draft-cards", "draft-sheets"):
             require(args.name and args.output, "supply build/<draft> and --output build/<fresh>")
             render_draft(Path(args.name).absolute(), args.action, args.output)
+            return 0
+        if args.action == "judge":
+            require(args.name and not args.output, "use judge build/<draft>")
+            judge_draft(Path(args.name).absolute())
             return 0
         if args.action == "install":
             require(args.name and not args.output, "use install build/<draft>")

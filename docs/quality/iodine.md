@@ -1,4 +1,4 @@
-# Iodine 1.002
+# Iodine 1.003
 
 FontBakery 1.1.0 universal, offline. OTS 9.2.0. Indices start at zero.
 See the [check ledger](ledger.json) and [check order](../../tools/quality-profile.json).
@@ -6,7 +6,7 @@ See the [check ledger](ledger.json) and [check order](../../tools/quality-profil
 | File and index or family | OTS | Pass | Skip | Info | Warn | Fail |
 | --- | --- | --- | --- | --- | --- | --- |
 | Iodine | Family | 10 | 2 | 0 | 0 | 0 |
-| Iodine-Regular.ttf#0 | PASS | 63 | 45 | 3 | 3 | 1 |
+| Iodine-Regular.ttf#0 | PASS | 62 | 45 | 3 | 4 | 1 |
 
 ## Findings
 

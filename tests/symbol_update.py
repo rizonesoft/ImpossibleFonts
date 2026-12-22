@@ -146,12 +146,13 @@ def exercise(test, root, work, step):
             if "/Add." in path:
                 files.pop(path)
                 (repo / path).unlink()
-        row = dict(old["entry"], name="FixturePlus", codepoint="U+E70C", styles=["regular"])
+        # The SDK has no drawing for U+F614 to U+F617.
+        row = dict(old["entry"], name="FixturePlus", codepoint="U+F614", styles=["regular"])
         files[s.drawing("FixturePlus")] = (src / "sdk" / s.drawing("Add")).read_bytes()
         files["icons/regular/FixturePlus.svg"] = files[s.drawing("FixturePlus")].replace(b"0 0 20 20", b"0 0 16 16")
         card = s.card(row, files[s.drawing("FixturePlus")], s.ft.Face(str(baseline)))
         records["FixturePlus"] = dict(old, entry=row, card_sha256=s.digest(card), reason="Fixture addition")
-        row = dict(row, name="FixtureSecond", codepoint="U+E730")
+        row = dict(row, name="FixtureSecond", codepoint="U+F615")
         image = files[s.drawing("Settings")]
         files[s.drawing("FixtureSecond")] = image
         files["icons/regular/FixtureSecond.svg"] = image.replace(b"0 0 20 20", b"0 0 16 16")
@@ -228,9 +229,14 @@ def exercise(test, root, work, step):
         population.test_pinned_population()
         test.assertEqual(len(s.decode((src / "approvals.json").read_bytes())), len(s.decode(previous[
             "families/iodine/source/approvals.json"])) + 1)
+        # Between the two publication steps the old font does not match the new records.
+        error = io.StringIO()
+        with contextlib.redirect_stderr(error):
+            test.assertEqual(s.main(["status"]), 1)
+        test.assertRegex(error.getvalue(), "Add|Fixture")
         build()
         status("current 0")
         with TTFont(root / "system/Iodine-Regular.ttf") as font:
-            test.assertEqual(font.getBestCmap()[0xE70C], "sdk.FixturePlus")
-            test.assertEqual(font.getBestCmap()[0xE730], "sdk.FixtureSecond")
+            test.assertEqual(font.getBestCmap()[0xF614], "sdk.FixturePlus")
+            test.assertEqual(font.getBestCmap()[0xF615], "sdk.FixtureSecond")
             test.assertNotIn("sdk.Add", font.getGlyphOrder())

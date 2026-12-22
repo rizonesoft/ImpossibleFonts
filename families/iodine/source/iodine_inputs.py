@@ -149,8 +149,13 @@ def finding(name, record):
     )
 
 
+def delivery_key(name, record):
+    # Heliograph takes at most 100 characters. For a long name the end of the digest is left out.
+    return f"iodine:{name}:{record['sha256']}"[:100]
+
+
 def reconcile(messages, name, record):
-    key = f"iodine:{name}:{record['sha256']}"
+    key = delivery_key(name, record)
     matches = [
         m
         for m in messages
@@ -250,4 +255,5 @@ def load(source, slots):
 
 def check_slots(rows, aliases, slots):
     require(all(int(row["codepoint"][2:], 16) in slots for row in rows.values()), "undocumented target")
-    require(all(int(cp[2:], 16) not in slots for cp in aliases), "alias collision")
+    # Windows documents some symbols at two points. The SDK gives the second one as an alias of the same name.
+    require(all(name in slots.get(int(cp[2:], 16), (name,)) for cp, name in aliases.items()), "alias collision")

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.027 (22 December 2026)
+
+- Iodine 1.003 carries the complete set of Impossible Symbols. It fills 1,560 of the 1,578 documented icons, up from 1,021, and 1,550 of them now have an SDK drawing. 24 drawings were refused in review and went back to be drawn again. Ten of those icons keep the Fluent drawing and 14 stay empty.
+
 ## 2.026 (22 December 2026)
 
 - Lutetium Mono 1.003 places every combining accent on its letter, digit or sign, in all four styles. Before, the obliques put it in the next cell, and so did the upright styles for letters such as Ж, Ω and ψ, for symbols and box drawing, and for underlines and ties. The letters i and j lose their dot under an accent. Characters, advances and spacing are unchanged, and no outline moves by more than one unit of 2048.

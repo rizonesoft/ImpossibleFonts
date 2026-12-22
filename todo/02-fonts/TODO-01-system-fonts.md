@@ -525,6 +525,8 @@ An older approved drawing that is refused now also needs a removal decision with
 13. The artifact page carries the candidate font inside it, is private, and is checked in a browser first: the font loads, and the number of drawn cells equals the number of approved symbols. Its access setting is read back.
 14. The test checkpoint also runs `tests/test_iodine_publication.py`. The negative run puts the released 1.002 font at each destination while the new records stay, and must fail on glyph or source differences.
 
+**Corrected 2026-12-22 after the review of the drawings:** The reviewer refused 24 of the 1,573 drawings, 14 of them at a code point that had no icon. So 539 of the 557 gaps are filled and 18 stay open: these 14 and `U+F614` to `U+F617`. The other ten refused names keep their Fluent glyph.
+
 **Build order:**
 
 1. Fetch and pin the green commit. Done when: its manifest, aliases, artists and drawings are bound by hash and its Build run is recorded.
@@ -536,7 +538,7 @@ An older approved drawing that is refused now also needs a removal decision with
 - [ ] Record a verdict for each drawing by the reviewer in `.conclave/reviewers.toml`, with the five answers and a reason, and a final look by the runner at groups of the same meaning. Done when: a test counts one verdict for each manifest entry and refuses a verdict whose drawing changed. Cheaper substitute: the verdicts of the SDK's own review.
 - [ ] Send each refused drawing back to impossible/apps as one finding with its name and reason. Done when: each refusal in the record holds a message id, and Iodine shows for that name what the table above says. Cheaper substitute: one message without names.
 - [ ] Build Iodine from the approved drawings in `families/iodine/source/`. Done when: every approved entry and alias maps to its own drawing, each remaining Fluent glyph keeps its outline and advance, and a swapped, shifted or missing drawing fails the test. Cheaper substitute: compare glyph counts.
-- [ ] Fill the documented gaps in `families/iodine/docs/`: 553 of the 557 code points that had no icon. Done when: a test compares the gap list with the font, and the docs, the collection guide and both specimens state the measured counts. Cheaper substitute: edit the number by hand.
+- [ ] Fill the documented gaps in `families/iodine/docs/`: each of the 553 code points with an approved drawing, of the 557 that had no icon. Done when: a test compares the gap list with the font, and the docs, the collection guide and both specimens state the measured counts. Cheaper substitute: edit the number by hand.
 - [ ] Look at every new symbol in the built font at 16, 20 and 32 px beside Selenium UI. Done when: the sheets and what they show are in `docs/reviews/02-fonts/iodine/`. Cheaper substitute: judge the SVG files alone.
 - [ ] Publish with `tools/iodine.py`, with version, change log, quality report and pack. Done when: an isolated rebuild equals the published files and `python3 tools/symbols.py status` reports no change. Cheaper substitute: copy the files by hand.
 - [ ] Show the new set on a private artifact page, as the owner asked on 2026-12-22 for new assets. Done when: the page is open in the owner's browser. Cheaper substitute: a list of names.

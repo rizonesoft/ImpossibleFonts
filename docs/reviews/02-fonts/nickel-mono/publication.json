@@ -1,7 +1,7 @@
 {
   "CHANGELOG.md": [
     "3d87e4e91d16f312a728b45082243b66d1f64c7e645ffb3687642cff9328ee80",
-    "63c334b648aa1cf70ca17e43129850bc32213b89be704155e0df07e501d5c971"
+    "58cb842de788c1baa4c1153358cad7cfb8a10e12e26c4bd0a82cd09cfe07f4ed"
   ],
   "README.md": [
     "904044d6a6bdd941417650bc1e6ae576308c732304bbca36c6763fe6fbd37b6b",
@@ -9,11 +9,11 @@
   ],
   "docs/collection/README.md": [
     "aedee2444f901d0a4dd95329544a765dff39ccb34f7896c1181f98d6006f1605",
-    "7bf01f01c5442f0fe2a5278223e1cb435a7bc5d43c4625f851ad3b18605c7064"
+    "2632a370d15315f0db9ce65bc9d3380319ae63913cbe5cecef9dbd26543ea1d4"
   ],
   "docs/quality/ledger.json": [
     "41fc9cebebe35fe43317a7e97adbfb078fa55764910385b0049b1d61e56327a1",
-    "5c5afa6e82a50e6bd36409dadbeee0425f94478db3cd65daa6efbbc831769a7e"
+    "ad8e557076794883176a8b69164f1edc09fe658b5c2c826bc0183d0df910e9c5"
   ],
   "docs/quality/nickel-mono.md": [
     "57c5153a9e7e55f2df1d220e544e18d251fa8c08326f6b6a500c4748b94f9810",
@@ -21,19 +21,19 @@
   ],
   "docs/rebuild.md": [
     "f2f481023732957b1f35749495c9c3eee98950c49561431f6ede7481f4d775ec",
-    "52ea02083d1e0c815271a4f0744baed78f8cbe4ddfb20c40e89a3e05c52b744a"
+    "be1de59b5f0f86cbff433bc63c3d7106756305d12fdf62622a12650c7514bbe3"
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "bd0220b092d7c065e469408a22d14f9575e39b7ec2d479675d95166e725820ff",
-    "11e1c837f36387d090b3a0dbe9f7ed9ef77889263325b818e4266b3dff8d3587"
+    "e14777f1ece8d8ae7f6c518b5b36c80014787f936ae37146fa52408c63a79691"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "14edbaec36b2fbdd3d3b3869ee0e7c6f2aebdc7ef6075e2a59e025c3b8435252",
-    "3149c4302859a675bdddbd0153e9b2b14065d4e3b80af60079f4ab6eccb12619"
+    "fede3152e8b11fdee87cbf550761e6c281f60f7f5d26325a8fa4fe3a61aefd3e"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "ce58f76e4168cdc1a4952f22518b03657615d581b2897a316d7c395e1b161d3b",
-    "f351256f5a76da9438e997ccd06cdc6cf4837d62652a6d14e2c6030d90451f59"
+    "2c90977813cf9c54df62e73c96b61a2d70e2c83d0eed21b9fdd410ed60619eda"
   ],
   "docs/widths.md": [
     "883df95c8c939814ef39216d5f33b15b023ea91ecabec3fa46aaca9545f9611d",
@@ -241,7 +241,7 @@
   ],
   "pack/families.json": [
     "d9efe8d56d71764cb964190378290caacdc72b3e6ab2ccb122c9e02c0cfddf2b",
-    "caaae3b30fca74ab66807192633de2b9cd054b487fc586a2c7128224f35780e8"
+    "f581d8e3f08d0ff865bc63e8d5a7253af957a33a0bd0ecd0d2d3a156c201f38d"
   ],
   "site/assets/fonts/NickelMono-Regular.woff2": [
     "f687143065f81c0e1a42cecac34293e0dbc46793d9f93da7a2d80dfd1afb7397",
@@ -253,7 +253,7 @@
   ],
   "site/index.html": [
     "9790bf972af738b7d08a6c0fa10afdb721d0e7a8b91173a375d96916d54ae656",
-    "57311ea07e52413edd9138de7634ed0e85c7bc4303e20e197ed21700bac8847a"
+    "9fe65799ff0fb6cc5a03b77bfc1be4632414094df3a831805bd87774c9818b2d"
   ],
   "site/nickel-mono/OFL.txt": [
     "3a8bf23b766ef25d3750ac9220704b072f1818a41828ffdd79e21a9c2e6a7c65",
@@ -273,11 +273,11 @@
   ],
   "substitution/45-impossible-os-fonts.conf": [
     "e2170e899f99642528f765e95846af1385f35e3b7367261b9334321cc87f0077",
-    "ae899eeccf4297ffde5fbd6dfffcd5c318528a51f91832fd4ddecfcd4c5be529"
+    "0ad1ffe2f2727f913b02209d776beeeb6226ab5234b4a83bae18b5d3868e3683"
   ],
   "substitution/impossible-os-font-substitutes.reg": [
     "e994da6d6aa19dc2b676e4cd8f22aafcd487355f3c017c97674f7c6a92fa5b30",
-    "69f0ac054d35e23708df5a8b33013d7180ddcd16ad5804aa65793e97c58115c5"
+    "ef5f75680eb487ea0ea0a069cf20293431444112abdc8d463054f398226f4d27"
   ],
   "system/NickelMono-Black.ttf": [
     "803cc80d9dc499c3bb5bb9117f13b52a09371a47b9bb02550978e44eaa226a2e",
@@ -345,7 +345,7 @@
   ],
   "system/impossible-os-font-substitutes.reg": [
     "e994da6d6aa19dc2b676e4cd8f22aafcd487355f3c017c97674f7c6a92fa5b30",
-    "69f0ac054d35e23708df5a8b33013d7180ddcd16ad5804aa65793e97c58115c5"
+    "ef5f75680eb487ea0ea0a069cf20293431444112abdc8d463054f398226f4d27"
   ],
   "system/licences/nickel-mono/OFL.txt": [
     "3a8bf23b766ef25d3750ac9220704b072f1818a41828ffdd79e21a9c2e6a7c65",
@@ -353,10 +353,10 @@
   ],
   "system/manifest.json": [
     "e1f6b209d750e5d5ba59bb9c48f8393d2582285c4918641f916d1dad106058ea",
-    "a5a96b639778ec00aaf1ed8b03d1caa2af909489735b5ad6976731e1628e70f5"
+    "6c127a2247a18b18ac5682ebd13f8912bf2ce12a4b369550230a8c9d055b65e0"
   ],
   "tests/publication_numbers.json": [
     "c073dad8ebb3137b9523178021f7ef6a48a7f01bc36786c17507bf037a786e78",
-    "34da4e2af7f67a14caafd8870a00731926441160f1b5f1d6659d5e65b14805f0"
+    "bc9f4ef482669eb5311e21d7d6f0e325473ae7c752460ba04459e0c15dac562f"
   ]
 }

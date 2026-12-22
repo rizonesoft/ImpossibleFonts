@@ -55,8 +55,8 @@
    [
     [
      "Iodine",
-     "557 documented icons show an empty box or another font's icon. **Plann",
-     "f288347b8bd0d672"
+     "18 of the 1,578 documented icons show an empty box or another font's i",
+     "5bac3eda982019f9"
     ],
     [
      "Whole collection",
@@ -735,22 +735,22 @@
   ],
   "Iodine": [
    [
-    "557 documented code points are gaps (above). Apps show an empty box th",
-    "2021a97b60e9f057",
-    "557 documented icons show an empty box or another font's icon. **Plann",
-    "f288347b8bd0d672"
+    "18 documented code points are gaps (above). Apps show an empty box the",
+    "a73b15e75cd5f86f",
+    "18 of the 1,578 documented icons show an empty box or another font's i",
+    "5bac3eda982019f9"
    ],
    [
-    "Fluent's style is a little rounder and lighter than Segoe MDL2's, so o",
-    "89a3cb768ee340fa",
-    "Icons look like Windows 11's in Windows 10 apps. **Kept.** The drawing",
-    "6b492f49c76e22b6"
+    "Ten icons still use Fluent's drawing, which is a little rounder than t",
+    "2e9616d7c4e92d56",
+    "Ten icons are a little rounder than the rest. **Kept.** Their new draw",
+    "7545cfe02965c588"
    ],
    [
-    "Icons that show levels in steps (signal and Wi-Fi bars, battery) use F",
-    "45d755b78119584d",
-    "Neighbouring signal, Wi-Fi and battery levels can share a picture. **K",
-    "d1d558e5a417cc8e"
+    "At 16 px the lines stay one pixel wide, so on Windows 10 style apps th",
+    "e3eb6b3d64e78158",
+    "Icons look like Windows 11's in Windows 10 apps. **Kept.** At 16 px th",
+    "d4b795b9f96353cf"
    ]
   ],
   "Iridium": [
