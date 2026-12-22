@@ -1,0 +1,401 @@
+{
+ "families": {
+  "argon": {
+   "installed_bytes": 5263984,
+   "web_bytes": 2367480,
+   "glyphs": 3499,
+   "lookups": 62,
+   "points": 338,
+   "instructions": 308215,
+   "load": 5.873,
+   "layout": 9.561
+  },
+  "titanium": {
+   "installed_bytes": 3332764,
+   "web_bytes": 1082916,
+   "glyphs": 4112,
+   "lookups": 75,
+   "points": 338,
+   "instructions": 321593,
+   "load": 5.175,
+   "layout": 14.24
+  },
+  "cobalt-mono": {
+   "installed_bytes": 1439540,
+   "web_bytes": 497924,
+   "glyphs": 2940,
+   "lookups": 30,
+   "points": 576,
+   "instructions": 101709,
+   "load": 5.113,
+   "layout": 9.309
+  },
+  "tellurium-mono": {
+   "installed_bytes": 4211200,
+   "web_bytes": 1571032,
+   "glyphs": 4386,
+   "lookups": 435,
+   "points": 157,
+   "instructions": 44923,
+   "load": 4.466,
+   "layout": 10.293
+  },
+  "carbon": {
+   "installed_bytes": 2752112,
+   "web_bytes": 804024,
+   "glyphs": 2809,
+   "lookups": 43,
+   "points": 245,
+   "instructions": 329278,
+   "load": 5.249,
+   "layout": 11.18
+  },
+  "calcium": {
+   "installed_bytes": 1026816,
+   "web_bytes": 361456,
+   "glyphs": 904,
+   "lookups": 37,
+   "points": 139,
+   "instructions": 109950,
+   "load": 3.555,
+   "layout": 7.09
+  },
+  "germanium": {
+   "installed_bytes": 3033492,
+   "web_bytes": 1251212,
+   "glyphs": 1567,
+   "lookups": 57,
+   "points": 199,
+   "instructions": 127396,
+   "load": 4.46,
+   "layout": 7.682
+  },
+  "vanadium": {
+   "installed_bytes": 5736412,
+   "web_bytes": 1959588,
+   "glyphs": 6269,
+   "lookups": 70,
+   "points": 852,
+   "instructions": 76372,
+   "load": 2.53,
+   "layout": 36.386
+  },
+  "selenium-ui": {
+   "installed_bytes": 2112732,
+   "web_bytes": 1031708,
+   "glyphs": 678,
+   "lookups": 35,
+   "points": 116,
+   "instructions": 42207,
+   "load": 4.464,
+   "layout": 6.364
+  },
+  "indium": {
+   "installed_bytes": 14966528,
+   "web_bytes": 5975760,
+   "glyphs": 2937,
+   "lookups": 100,
+   "points": 132,
+   "instructions": 89284,
+   "load": 5.869,
+   "layout": 26.909
+  },
+  "nickel-mono": {
+   "installed_bytes": 3693336,
+   "web_bytes": 1322276,
+   "glyphs": 1474,
+   "lookups": 43,
+   "points": 576,
+   "instructions": 85862,
+   "load": 3.789,
+   "layout": 3.295
+  },
+  "argon-narrow": {
+   "installed_bytes": 414180,
+   "web_bytes": 186428,
+   "glyphs": 720,
+   "lookups": 17,
+   "points": 338,
+   "instructions": 31225,
+   "load": 3.425,
+   "layout": 3.711
+  },
+  "platinum": {
+   "installed_bytes": 2244032,
+   "web_bytes": 681968,
+   "glyphs": 1739,
+   "lookups": 43,
+   "points": 272,
+   "instructions": 201706,
+   "load": 4.212,
+   "layout": 9.105
+  },
+  "gold": {
+   "installed_bytes": 6753336,
+   "web_bytes": 2862132,
+   "glyphs": 3249,
+   "lookups": 57,
+   "points": 582,
+   "instructions": 185430,
+   "load": 11.639,
+   "layout": 15.091
+  },
+  "cesium": {
+   "installed_bytes": 1608220,
+   "web_bytes": 481252,
+   "glyphs": 1801,
+   "lookups": 60,
+   "points": 244,
+   "instructions": 139408,
+   "load": 4.439,
+   "layout": 9.015
+  },
+  "copper": {
+   "installed_bytes": 960816,
+   "web_bytes": 454304,
+   "glyphs": 690,
+   "lookups": 30,
+   "points": 378,
+   "instructions": 43885,
+   "load": 3.924,
+   "layout": 6.916
+  },
+  "manganese-math": {
+   "installed_bytes": 1477316,
+   "web_bytes": 551024,
+   "glyphs": 6643,
+   "lookups": 36,
+   "points": 2700,
+   "instructions": 477850,
+   "load": 5.594,
+   "layout": 11.139
+  },
+  "iodine": {
+   "installed_bytes": 1192264,
+   "web_bytes": 149416,
+   "glyphs": 1575,
+   "lookups": 0,
+   "points": 464,
+   "instructions": 7,
+   "load": 0.624,
+   "layout": 3.834
+  },
+  "neon": {
+   "installed_bytes": 7133056,
+   "web_bytes": 2420236,
+   "glyphs": 42701,
+   "lookups": 6,
+   "points": 13667,
+   "instructions": 7,
+   "load": 0.825,
+   "layout": 55.909
+  },
+  "neodymium": {
+   "installed_bytes": 57721964,
+   "web_bytes": 25346168,
+   "glyphs": 65535,
+   "lookups": 67,
+   "points": 652,
+   "instructions": 0,
+   "load": 7.844,
+   "layout": 143.136
+  },
+  "tungsten-dings": {
+   "installed_bytes": 126352,
+   "web_bytes": 60676,
+   "glyphs": 224,
+   "lookups": 0,
+   "points": 808,
+   "instructions": 7,
+   "load": 0.113,
+   "layout": 0.713
+  },
+  "rhodium-web": {
+   "installed_bytes": 101656,
+   "web_bytes": 60576,
+   "glyphs": 224,
+   "lookups": 0,
+   "points": 857,
+   "instructions": 7,
+   "load": 0.145,
+   "layout": 0.708
+  },
+  "sulfur-symbol": {
+   "installed_bytes": 40264,
+   "web_bytes": 21312,
+   "glyphs": 190,
+   "lookups": 0,
+   "points": 103,
+   "instructions": 14218,
+   "load": 0.439,
+   "layout": 0.924
+  },
+  "molybdenum": {
+   "installed_bytes": 9540,
+   "web_bytes": 4260,
+   "glyphs": 38,
+   "lookups": 0,
+   "points": 66,
+   "instructions": 4452,
+   "load": 0.724,
+   "layout": 0.51
+  },
+  "thallium": {
+   "installed_bytes": 2529388,
+   "web_bytes": 898756,
+   "glyphs": 6269,
+   "lookups": 70,
+   "points": 852,
+   "instructions": 2131,
+   "load": 1.713,
+   "layout": 26.638
+  },
+  "terbium": {
+   "installed_bytes": 15737188,
+   "web_bytes": 4184400,
+   "glyphs": 2741,
+   "lookups": 58,
+   "points": 311,
+   "instructions": 347785,
+   "load": 4.378,
+   "layout": 24.007
+  },
+  "lutetium-mono": {
+   "installed_bytes": 1460360,
+   "web_bytes": 610104,
+   "glyphs": 3392,
+   "lookups": 37,
+   "points": 524,
+   "instructions": 21739,
+   "load": 1.984,
+   "layout": 8.419
+  },
+  "iridium": {
+   "installed_bytes": 256428,
+   "web_bytes": 92648,
+   "glyphs": 1650,
+   "lookups": 50,
+   "points": 96,
+   "instructions": 74158,
+   "load": 4.23,
+   "layout": 8.095
+  },
+  "francium": {
+   "installed_bytes": 2158464,
+   "web_bytes": 1045156,
+   "glyphs": 1173,
+   "lookups": 42,
+   "points": 145,
+   "instructions": 57220,
+   "load": 4.703,
+   "layout": 6.116
+  },
+  "barium": {
+   "installed_bytes": 2995836,
+   "web_bytes": 1196724,
+   "glyphs": 923,
+   "lookups": 36,
+   "points": 163,
+   "instructions": 50746,
+   "load": 4.292,
+   "layout": 8.064
+  },
+  "argon-rounded": {
+   "installed_bytes": 2607596,
+   "web_bytes": 957656,
+   "glyphs": 3493,
+   "lookups": 62,
+   "points": 1014,
+   "instructions": 170083,
+   "load": 3.606,
+   "layout": 8.571
+  },
+  "boron": {
+   "installed_bytes": 1655168,
+   "web_bytes": 463340,
+   "glyphs": 1371,
+   "lookups": 25,
+   "points": 178,
+   "instructions": 140398,
+   "load": 5.54,
+   "layout": 8.071
+  },
+  "cerium": {
+   "installed_bytes": 1808488,
+   "web_bytes": 479980,
+   "glyphs": 1371,
+   "lookups": 25,
+   "points": 195,
+   "instructions": 163678,
+   "load": 6.356,
+   "layout": 12.012
+  },
+  "silicon": {
+   "installed_bytes": 12788784,
+   "web_bytes": 4415252,
+   "glyphs": 1482,
+   "lookups": 57,
+   "points": 201,
+   "instructions": 125703,
+   "load": 4.923,
+   "layout": 19.053
+  },
+  "bismuth": {
+   "installed_bytes": 993236,
+   "web_bytes": 177980,
+   "glyphs": 1314,
+   "lookups": 0,
+   "points": 384,
+   "instructions": 7,
+   "load": 0.736,
+   "layout": 4.546
+  }
+ },
+ "builds": {
+  "argon": 54.1,
+  "titanium": 221.5,
+  "cobalt-mono": 57.0,
+  "tellurium-mono": 57.7,
+  "carbon": 85.5,
+  "calcium": 13.3,
+  "germanium": 30.4,
+  "vanadium": 58.2,
+  "selenium-ui": 29.2,
+  "indium": 113.8,
+  "nickel-mono": 46.4,
+  "argon-narrow": 17.0,
+  "platinum": 26.0,
+  "gold": 67.5,
+  "cesium": 22.1,
+  "copper": 20.9,
+  "manganese-math": 26.3,
+  "iodine": 15.0,
+  "neon": 585.7,
+  "neodymium": 52.2,
+  "tungsten-dings": 23.3,
+  "rhodium-web": 17.0,
+  "sulfur-symbol": 16.5,
+  "molybdenum": 6.8,
+  "thallium": 57.5,
+  "terbium": 85.6,
+  "lutetium-mono": 24.7,
+  "iridium": 10.3,
+  "francium": 34.9,
+  "barium": 45.4,
+  "argon-rounded": 46.7,
+  "boron": 24.0,
+  "cerium": 19.0,
+  "silicon": 67.8,
+  "bismuth": 13.2
+ },
+ "jobs": {
+  "check": 50,
+  "quality": 41,
+  "site-label": 10.1,
+  "measured": 23,
+  "remaining": 17.4,
+  "fontforge": 2.5,
+  "registry": 1.7,
+  "archives": 0.7
+ }
+}

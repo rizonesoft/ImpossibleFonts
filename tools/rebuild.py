@@ -6,6 +6,7 @@ import json
 import os
 import re
 import pwd
+import resource
 import runpy
 import shutil
 import signal
@@ -775,6 +776,40 @@ def validate_recipe(slug, steps):
             raise ValueError(f"{slug}: invalid command")
 
 
+def processor():
+    """The processor seconds of this process and of every command that it has waited for."""
+    return sum(sum(resource.getrusage(who)[:2]) for who in (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN))
+
+
+def yardstick():
+    """The least processor time of three runs of a fixed task, so that a build compares between computers."""
+    data, times = bytes(2**26), []
+    for _ in range(3):
+        begin = time.process_time()
+        for _ in range(4):
+            hashlib.sha256(data).digest()
+        times.append(time.process_time() - begin)
+    return min(times)
+
+
+def build_times(root, spent, unit, *, whole):
+    """Print the time of each build and return those over their budget: double one family, half more for all."""
+    path = child(root, "tests/fixtures/speed.json")
+    builds = json.loads(path.read_bytes(), object_pairs_hook=unique).get("builds", {}) if path.exists() else {}
+    slow = []
+    for slug, seconds in spent.items():
+        allowed = f"of {2 * builds[slug]:.1f}" if slug in builds else "without a budget"
+        print(f"{slug}: build time {seconds / unit:.1f} {allowed}")
+        if slug in builds and seconds / unit > 2 * builds[slug]:
+            slow.append(slug)
+    if whole and builds.keys() == spent.keys():
+        total, allowed = sum(spent.values()) / unit, 1.5 * sum(builds.values())
+        print(f"all families: build time {total:.1f} of {allowed:.1f}")
+        if total > allowed:
+            slow.append("all families")
+    return slow
+
+
 @contextmanager
 def cancellable(stage):
     def cancel(*_):
@@ -822,8 +857,17 @@ def run(root, args):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise ValueError("another rebuild holds build/rebuild.lock") from None
+        spent = {}
+
+        def report():
+            # Every font is compared before a time counts, so a slow build never hides a wrong font.
+            slow = build_times(root, spent, unit, whole=args == ["--all"]) if spent else []
+            if slow:
+                raise ValueError("over the build time: " + ", ".join(slow))
+
         def batch():
             for slug in selected:
+                begin = processor()
                 try:
                     if checking:
                         with cancellable("comparison"):
@@ -835,6 +879,7 @@ def run(root, args):
                     else:
                         with cancellable("staging"):
                             rebuild(root, slug, recipes[slug], bases[slug])
+                        spent[slug] = processor() - begin
                 except Exception as e:
                     if retiring:
                         # The error itself may hold private values, so the retirement below hides it.
@@ -842,8 +887,10 @@ def run(root, args):
                         print(f"rebuild: {slug} {cause}", file=sys.stderr)
                     raise ValueError(f"{slug}: {e}") from e
 
+        unit = 1 if checking else yardstick()
         if not retiring:
-            return batch()
+            batch()
+            return report()
         widths = runpy.run_path(str(child(root, "tools/widths.py")))
         reader = widths["measure"]
         if set(selected) != reader.REFERENCE_FAMILIES.keys() | reader.EXCLUDED:
@@ -863,6 +910,7 @@ def run(root, args):
         except Exception:
             raise ValueError("retirement incomplete, check the full build, width ledger and private storage, then retry") from None
         print("verified selection retired" if retired else "selection already absent, synced directory, no rebuild")
+        report()
 
 
 def main(args):

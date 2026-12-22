@@ -263,6 +263,21 @@ After the green stamp run `python tools/os_sync.py release VERSION "WHAT CHANGED
 
 The Unicode 6x8, 8x8 and 16x8 sizes now draw U+040D and U+045D in BDF, PCF, OTB, TTF and WOFF2. The outlines drop redundant Macintosh names. The 20 FON version strings changed and every other byte matches v2.016. All 2,560 CP437 cells still match in GDI and the classic console. The comparison above describes the earlier 1.001 release.
 
+## Speed and size limits
+
+Each family has a budget in `tests/fixtures/speed.json`: the bytes of its files, its glyphs, its layout lookups, the points of its largest glyph, its instructions, and the time to load it and to lay out text. The file holds what was measured. The check computes the limits: a tenth more for a count, double and half a unit more for a time. Times count in units of the same work on a fixed small font, so they compare between computers.
+
+Check the published fonts with the first command, and print new values with the second. Both take one to three minutes and write nothing.
+
+~~~sh
+uv run --no-project --with-requirements tools/requirements.txt python tools/speed.py check
+uv run --no-project --with-requirements tools/requirements.txt python tools/speed.py measure
+~~~
+
+A family over its budget is named with the value and the limit. First look for the cause: a doubled table, an outline that lost its curves, a lookup for each letter. Raise the budget only when the font is meant to cost more, such as a new script. Copy the changed lines of that family from `measure` into the file, and give the reason in the commit message.
+
+`tools/rebuild.py` prints the build time of each family, in units of a fixed hashing task. A family may take double its recorded time, and `--all` one and a half times the sum. The run compares every font first and then ends with 1. The same file holds the longest minutes of each job in `.github/workflows/pack.yml`, and a test keeps every job's limit within double of them.
+
 ## Checking the installed pack
 
 Use Linux x86-64 with bubblewrap and uv. The checker has its own environment because FontBakery requires a different FreeType binding from the pack builder.
