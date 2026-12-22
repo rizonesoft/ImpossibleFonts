@@ -19,7 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 HOME = ROOT / "families/francium"
 STYLES = ("Book", "Medium", "Demi", "Heavy", "Medium Cond", "Demi Cond")
-RELEASES = {"serif": ("b32a5da04c4544e8f286d1f215efb3ceb7a6559d", "8dcc2bdc6df826ba95225f7c86efcef52e94270b")}
+RELEASES = {"serif": ("b32a5da04c4544e8f286d1f215efb3ceb7a6559d", "8dcc2bdc6df826ba95225f7c86efcef52e94270b"),
+            "cesium": ("c260456ece9ccf7113a2e753d846d0ac16a9003f", "8566ffe181d36df5afef758756e63fc7a16425d8")}
 
 
 def registered(path):
