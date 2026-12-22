@@ -2,7 +2,7 @@
 schema_version: 1
 id: site-and-releases
 domain: 01-pack
-status: done
+status: active
 title: "TODO-03 -- Site and Releases"
 ---
 
@@ -35,6 +35,7 @@ title: "TODO-03 -- Site and Releases"
 | 3 | §5 | Checked release publisher | T02 §7 | [x] |
 | 4 | §3 | Downloads on the release page | §5 | [x] |
 | 5 | §4 | Guide for people who want to help | -- | [x] |
+| 6 | §6 | README, site and family links that repair themselves | §2 | [ ] |
 
 ## 1. One source for the specimens
 
@@ -261,6 +262,51 @@ The tag job in `.github/workflows/pre-commit-commits.yml` fails on new tags. In 
 
 > **Verified:** 2026-12-17 | §5 | 76091d9af929af82fea793f126abcc336eff25f5
 > **Review:** `docs/reviews/d01-t03-s5.json`
+
+## 6. README, site and family links that repair themselves
+
+The operator asked on 2026-12-22 at 20:53: "make sure the existing pages are correct, up to date, and properly interlinked", and "For all of this, implement drift detection and automatic repair." T01 §4 holds the links that the sibling sites owe this one, with `tools/links.py`. This section holds what this repository owes: its own README, site, docs and About box, its links to the family, and the repair.
+
+**Read 2026-12-22 on commit 23ef66c:**
+
+- `README.md` and `site/index.html` name `https://rizonesoft.github.io/ImpossibleBrand/`. Brand now answers at `https://brand.impossibleos.co/`, and the old address redirects.
+- Calculator, Sudoku, Minesweeper and Screensavers have claimed addresses under `impossibleos.co`. Their repositories were not readable by the names tried that day, so none is linked yet.
+- The site is published only when `site/` changes. Nothing compares the live copy with the repository afterwards. `tools/site.py check` compares the specimens, the catalogue versions and the files on disk.
+- The tile of Iodine said 733 glyphs and that of Germanium 1,390, both old. `tests/test_limits.py` now compares that number with the fonts. The other numbers of the tiles have no test.
+
+**Rules:**
+
+1. Facts are computed from the fonts, `pack/families.json` and Git, and never typed. Generated parts of the README and the site stand between markers. The words around them are written by hand.
+2. The family list is the file that Impossible SDK publishes. Until it does, `site/family.json` of this repository holds the same facts, and moving over is a change of one address. A pull that fails keeps the last good copy.
+3. Only a member with a public repository and a page that answers 200 is linked. A member that stops answering for a day is reported, and its link stays until somebody decides.
+4. The repair changes generated parts, the About box and the live copy only. It never writes prose, a font or a version. What it cannot repair becomes one issue that names the file and the line, and a second run updates that issue.
+5. The page says honestly what does not work yet.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Threat model:** Linux and WSL with CPython 3.13 and 3.14, and GitHub Actions. The family list and all sibling pages are untrusted text from public HTTPS addresses: bounded in time and size, checked field by field, escaped on output, never run and never followed further. The scheduled job holds write access to this repository alone, runs from the main branch, takes no text from issues or pull requests, and commits only the paths of generated parts. Two runs at once are kept apart by the concurrency group. An offline sibling, a full disk, a refused push or an interrupted publication leaves the last good copy in place, and the next run succeeds.
+
+**Build order:**
+
+1. Correct what is wrong today. Done when: the README, the site, the guides and the About box agree with the fonts and the catalogue.
+2. Link the family from one list. Done when: each public member with a page is linked in the README and on the site.
+3. Detect drift and repair it. Done when: each planted fault is found, repaired or reported, and the live copy equals the repository byte for byte.
+
+- [ ] Change the address of Impossible Brand in `README.md`, `site/index.html` and `tools/links.py`. Done when: no published file names `rizonesoft.github.io/ImpossibleBrand`, and the checker of T01 §4 still reads Brand's page. Cheaper substitute: rely on the redirect.
+- [ ] Read `README.md`, `site/index.html`, `docs/site.md`, `docs/rebuild.md`, `CONTRIBUTING.md` and the 35 guides against the released fonts. Done when: `docs/reviews/01-pack/` lists each file with what was wrong, and each fault is corrected. Cheaper substitute: the README alone.
+- [ ] Compute the numbers of the README and of the tiles in `tools/site.py`: families, styles, glyphs, versions, coverage and size. Done when: a changed number in a copy fails `tools/site.py check`, and `build` restores it. Cheaper substitute: a test that only reports.
+- [ ] Add `site/family.json` and write the family links of `README.md` and `site/index.html` from it. Done when: Impossible OS, SDK, Brand and each public program with a live page are linked, and a private or silent one is not. Cheaper substitute: links typed into both files.
+- [ ] Write `tools/site_live.py`, which compares each published file of `https://fonts.impossibleos.co/` with `site/` at the deployed commit. Done when: a changed, missing or extra file is named with exit 1, and an unreadable site gives exit 2. Cheaper substitute: ask for the start page only.
+- [ ] Compare the About box, the topics and the home address of the repository with `pack/about.json`. Done when: a changed description is found and set back by `gh`. Cheaper substitute: look at it once.
+- [ ] Add the scheduled workflow `.github/workflows/site-live.yml`. Done when: it repairs a planted drift in generated parts, publishes again, reads the live copy back, and opens one issue for a planted fault in prose. Cheaper substitute: a red run without a repair.
+- [ ] Test the repair in `tests/test_site_live.py`: a stale number, a broken family list, a silent sibling, a refused push and a second run at once. Done when: each case ends as the rules say. Cheaper substitute: the good case alone.
+- [ ] Look at the README on GitHub and at the site in light and dark, at 360 and 1280 pixels. Done when: the pictures are in `docs/reviews/01-pack/`, and the audit of `tools/site/audit.mjs` passes. Cheaper substitute: the audit alone.
+- [ ] Explain the check and the repair in `docs/site.md`. Done when: it names each command, what the job may change and how to stop it. Cheaper substitute: a comment in the workflow.
+- [ ] Commit: `site: README, site and family links repair themselves`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/site.py check` and `python3 tools/site_live.py` exit 0, and `uv run --no-project --with-requirements tools/requirements.txt python -m unittest tests.test_site_live` passes.
 
 ## Verification
 

@@ -167,6 +167,8 @@ The OS owns its missing links under D00 T10 section 34 of its own plan. The firs
 
 **Corrected 2026-12-15:** Brand’s published gallery at 3a1d406c is 4,902,447 bytes, exceeding the initial 4 MiB estimate. Use a 15-second deadline and 8 MiB maximum per response. Exit 2 takes precedence over 1, retaining every confirmed omission. Test all six independent removals and combined removals, invalid URLs and markup, incorrect and absent Brand redirects, OS template substitution, rendered README and immutable commit selection, timeouts, oversized and interrupted bodies, mixed failure and retry. After the deadline recheck live. Record a successful new Heliograph message ID with each still missing file and insertion line. Never remind for restored links. Unreadable sources or failed delivery remain pending.
 
+**Note 2026-12-22:** Impossible Brand moved to `https://brand.impossibleos.co/`, and its old address redirects. The links that this repository owes the family, and the automatic repair that the operator asked for on 2026-12-22, are in T03 §6. This section keeps the links that the siblings owe.
+
 **Build order:**
 
 1. Read the three sites. Done when: each state is recorded.
