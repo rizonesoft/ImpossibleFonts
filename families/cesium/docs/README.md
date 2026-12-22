@@ -1,4 +1,4 @@
-# Cesium 2.001
+# Cesium 2.002
 
 [Current pack checks](../../../docs/quality/cesium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
@@ -6,7 +6,7 @@
 
 Cesium is a geometric sans for documents and web pages that ask for **Century Gothic**. It keeps some Adventor advances to avoid collisions.
 
-- Version: 2.001 (16 December 2026). Version 1.000 was built on URW Gothic under the AGPL; 2.000 is rebuilt on
+- Version: 2.002 (22 December 2026). Version 1.000 was built on URW Gothic under the AGPL; 2.000 is rebuilt on
   **TeX Gyre Adventor** so its licence matches the other TeX Gyre families in the collection (Platinum, Boron, Cerium).
   The letters look the same (both come from URW's Gothic). Adventor has no Cyrillic, so 2.000 has a **new Cyrillic
   alphabet drawn from Adventor's own letters** (see Cyrillic below).
@@ -151,7 +151,8 @@ not be carried over. Cesium 2.000 has a new Cyrillic alphabet, U+0400 to U+045F 
   and every Cyrillic letter has Century Gothic's advance width.
 - Kerning comes from the Latin letters with the same sides (Г kerns like T on the right, Д like A, and so on), keeping
   their ink-to-ink gaps (about 820 to 860 pairs per style). Combining accents attach to Cyrillic letters through mark
-  anchors, and the capitals take part in capital spacing (`cpsp`).
+  anchors, and the capitals take part in capital spacing (`cpsp`). Apps apply all of these to Cyrillic text since 2.002.
+- The stress mark on а е и о у ы э ю я і ї and their capitals stands where the acute stands over Latin letters.
 
 No outline or other data was taken from Century Gothic's Cyrillic: only its advance widths were read.
 
@@ -187,6 +188,7 @@ No outline or other data was taken from Century Gothic's Cyrillic: only its adva
   Adventor's own parts and have not been reviewed by a native Greek or Venda reader.
 - The box drawing and symbol glyphs are plain geometric drawings, drawn to sit with Adventor's letters but not in its
   own hand. They stay upright in the italics.
+- Stressed Cyrillic capitals rise above the Windows line, as Adventor's accented Latin capitals do.
 - With the optional `dlig` ligatures on, lines are slightly shorter than Century Gothic's.
 - Hinting is ttfautohint's, not hand-tuned.
 
@@ -222,6 +224,10 @@ Windows registry (`substitution/cesium-font-substitutes.reg`, under
 ## Building
 
 See [the source instructions](../source/README.md) for the pinned inputs, private selection and isolated rebuild command.
+
+## Release 2.002
+
+2.002 connects the Cyrillic letters to the kerning, accent placement, capital spacing and figure features already in the font. Earlier releases listed them for Latin and Greek only, so Cyrillic text was set without them. Kerned Cyrillic lines are shorter than in 2.001. Glyph drawings and advance widths are unchanged.
 
 ## Release 2.001
 

@@ -1,7 +1,7 @@
 {
   "CHANGELOG.md": [
     "b1d84a1697ae005e526bdc685c2a91dbb923a671928f1a979e7b276264cbfbb8",
-    "57891553f8d32593f039e9891c37185efbd94deb54bd847df37b86eef4ea7054"
+    "3c074c449ffe49ad55a4fc94cc9132ea7a450ddb4d2a64b9b78452b586e1221a"
   ],
   "README.md": [
     "f5521473feb7f5c489332c971e6ab262e3173bf38bfe2f373e48a12239343fd0",
@@ -9,7 +9,7 @@
   ],
   "docs/collection/README.md": [
     "0889a6c519bf423c78edf8ebf2f7f3529b3a143590b6c8c0004291445473e790",
-    "9c53b4d486d16ff2e6bbbe13a58a661e20e90d5f72af54559975eec5659c22f3"
+    "54b75b43e7734bbc400df6938a5b68634181ae72a30e2482bf6475031e647198"
   ],
   "docs/quality/germanium.md": [
     "c9720a40ba421f8b298302203110cd0c7c1d6d90a00602acc135fbdfdb314106",
@@ -17,7 +17,7 @@
   ],
   "docs/quality/ledger.json": [
     "79721d47daacff314135b8e4ff537b044b97745105252e23a2deda29d433593c",
-    "d7ea9a5f894c14f6e501b9591e4ead25bbbc9cc6727664982e7ce0b60413d1e8"
+    "904cf5a6e7fe8cfcb06e62a9f8fd7fade94ca42d3c2f6aa0aa27fb050fbf4cff"
   ],
   "docs/rebuild.md": [
     "763337cd86cfaa7d76955b2b60ec8be59bcab9d1231b12b8510fc39eec37bd96",
@@ -25,11 +25,11 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "c0124dd8bf132d14a8946726b40817ce9c4a93ecb57a97eec21a415e50fe7686",
-    "685ab2592959c0c6e0588d3a2027f349aad29c7cc2be6111049510d17c2d9b78"
+    "766bba5c9d7e5f9f762d4b905a4ed8417165ed8713fcab7579c389f4f895bb42"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "d89fb592527817372478b56df9b49dc603fd0f9f36195283217f0518d7e9bc35",
-    "8acf1d69e8d8bb72277482f25edbcb0af631b7ece72f8e901e42498e574fcb10"
+    "012737c973e07ddd562d3f8539232e8ac0d0b1e099855c4853cc7aad898de422"
   ],
   "docs/reviews/02-fonts/windows/README.md": [
     "c3b5124001cef321faa6ed6dc445c66a8f9a00666043342147c59272347d457b",
@@ -41,7 +41,7 @@
   ],
   "docs/widths.md": [
     "6252e514854e10f26fbfcf35a37a78dd118848115b5a270fea80a3c8082705eb",
-    "1665e740a809c978efd5665aa132a1427fffb7a9aa8be5f5444b36f43fa9c968"
+    "620f22a87aefc482e3d389e948e84fc13f2d023182cfca6726ca6f90786fe749"
   ],
   "families/germanium/OFL.txt": [
     "3afdc205a8e9802aad15a70d1accae8a7c696650d577c2c99d7c73c66f2c8653",
@@ -169,7 +169,7 @@
   ],
   "pack/families.json": [
     "7cc5237f1ad7da9866ea6582568c117cad2e63d3fc4692a72f6676f6731793f7",
-    "459a8366f8b3dc8dcace4b4b76fad5918c84fede2c3371931b3422e107f36878"
+    "f0a95f4df83841ed87550edd88d4857770fb3edf747010b5e7d17f8ca991a303"
   ],
   "site/assets/fonts/Germanium-Regular.woff2": [
     "b36e7249a2f5a9d1aef4681211b3cc8a412a6a77a5c9622864f2796bc002868f",
@@ -197,11 +197,11 @@
   ],
   "site/index.html": [
     "77f48f795d35223ed70f57f0483705cee28805514085450f193a38c24463104f",
-    "dc484b9841efac202ac2845943ce3addccb0cca8d69c965a59185f0491cc10c0"
+    "bba5dad28ba781b142e3610e468a71285a0f98acf6957818ff394f654a8d2cf8"
   ],
   "substitution/45-impossible-os-fonts.conf": [
     "66170bfbfb5cc91982f1cc5c5f0d3a59ffb774214b59ee3daaee6369d218446d",
-    "b9d70ce713e9449ab55f6873ac90362933cb4ffc2446a50cf1092768343f95c8"
+    "29db4e0d8ef2f1bffe263859cbd50177cd595c3fa214b1854d016bdaaab1a3a5"
   ],
   "substitution/impossible-os-font-substitutes.reg": [
     "4028e5431e07b5ce187995f4d2db29fea2db9116ea35c9d177211c795d18f711",
@@ -249,11 +249,11 @@
   ],
   "system/manifest.json": [
     "e0a79a6c5ca1a3d3f53ced847dec195b0abb831fff13a0779b13aae9133b8472",
-    "9011afa10db49f2a8ff6b00ae70aef77af62eb2db68cba5ad0f497f9403cd593"
+    "fcfa104dd2551eafbf150da380bf9e08862a134da5827891368395ce62a283d6"
   ],
   "tests/publication_numbers.json": [
     "8fe4a5cd29f02ac56734bbe8ef1d7b845c50e92ff792073811409065bb7a1d81",
-    "fadfb3ae7372bc6bae2b790e1f874366ea0902aaa9e49bd2f7de9d99dfffc222"
+    "1ef5f67257895c13cd9a4b14674f874087a6afb7c7bbf253cbdf9231b02a98bb"
   ],
   "tests/variable_baseline.json": [
     "e8bf839363a921dc58e4680b7b3d52981c7b41f64fb22bfef82a607a342915a7",

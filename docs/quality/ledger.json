@@ -774,7 +774,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPWSPPPFSSSPWPPPFPSSPSPPISPSPSWSPWPPPSPPPPPSSSSPPPPPSSWPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPPISPSPWWISPPPWPWPSSSSSPPPP",
-            "sha256": "dfc33b84269e215b7816bd3abcc968c13de1e5d3283b3a6fce45159540002fed"
+            "sha256": "b830aa522c14c6f3348ecf541e25ecabbcd3a03d872b222946d7a54f9f50d82b"
           },
           "Cesium-BoldItalic.ttf#0": {
             "failures": {
@@ -784,7 +784,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPWSPPPFSSSPWPPPFPSSPSPPISPSPSWSPWPPPPPPPPPSSSSPPPPPSSWPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPPISPSPWWISPPPWPWPSSSSSPPPP",
-            "sha256": "5b62676f35dc45615d0d71b5b3c61fb10c00e633522261e57535b9a1aebcd7e4"
+            "sha256": "de495ab6fc91c7f7d8126d2dee41593dab62fa76688c515dcf57eb1fbda3ee85"
           },
           "Cesium-Italic.ttf#0": {
             "failures": {
@@ -795,7 +795,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPWSPPPFSSSPWPPPFPSSPSPPISPSPSWSPWPPPPPPPPPSSSSPPPPPSSWPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPPISPSPWWISPPPWPWPSSSSSPPPF",
-            "sha256": "4a6bb1ef20d4266e5eb74a5e4a2e3b7a0fc5399a61e4320178f01e0f5def18d9"
+            "sha256": "b2932a9458630f46658379a511e1abee739b097a6f62eafc3cef5e3948a4f0cb"
           },
           "Cesium-Regular.ttf#0": {
             "failures": {
@@ -806,7 +806,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPWSPPPFSSSPWPPPFPSSPSPPISPSPSWSPWPPPSPPPPPSSSSPPPPPSSWPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPPISPSPWWISPPPWPWPSSSSSPPPF",
-            "sha256": "7b03bac58e782785037e3cf844de4385881fcc59f0aa6257414b5cbd42c1a61c"
+            "sha256": "d0aadb168f4b41848acda82b281dd261e3ad779f0bd895eaf20f2d2776e88b73"
           }
         },
         "family": {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.024 (22 December 2026)
+
+- Cesium 2.002 applies its kerning, accent placement, capital spacing and figure features to Cyrillic text, and places the stress mark on Cyrillic vowels. Drawings and widths are unchanged. Kerned Cyrillic lines become shorter.
+
 ## 2.023 (22 December 2026)
 
 - Platinum 1.002, Boron 1.002 and Cerium 1.002 add six Cyrillic alphabets, 96 letters at the widths of the fonts they replace, in all four styles. The letters come from P052, URW Bookman and C059, with their kerning. The earlier characters are unchanged. No native reader has reviewed the additions.

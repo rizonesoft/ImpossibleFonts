@@ -97,11 +97,12 @@ class Publication(unittest.TestCase):
             self.assertEqual({p.name: p.read_bytes() for p in (root / "system").iterdir()}, {"Book.ttf": b"old"})
 
     def test_recovery(self):
+        import cesium
         import francium
         import germanium
         import nickel
         import serif
-        for publisher in (francium, germanium, nickel, serif):
+        for publisher in (cesium, francium, germanium, nickel, serif):
             with self.subTest(publisher=publisher.__name__):
                 self.exercise_publisher(publisher)
 
@@ -113,6 +114,10 @@ class Publication(unittest.TestCase):
             proof = json.loads(reviewed)
             with self.subTest(publisher=name), tempfile.TemporaryDirectory() as tmp:
                 self.assertEqual(proof.keys(), f.OUTPUTS)
+                changed = subprocess.check_output(["git", "diff", "-z", "--name-only", before, after], cwd=ROOT, text=True)
+                work = ("tests/", "tools/", "scripts/", "todo/", "docs/phase-runs/", "docs/reviews/")
+                release = {key for key in changed.split("\0")[:-1] if key in f.OUTPUTS or not key.startswith(work)}
+                self.assertEqual(release - f.OUTPUTS, set(), "released outside the inventory")
                 live, prior, stage = (Path(tmp) / part for part in ("live", "prior", "stage"))
                 for folder, revision in ((live, before), (prior, before), (stage, after)):
                     for key, digests in proof.items():

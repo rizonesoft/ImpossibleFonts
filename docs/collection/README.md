@@ -30,7 +30,7 @@ All 35 families now have [installed pack reports](../rebuild.md#checking-the-ins
 | 12 | Argon Narrow | Arial Narrow | Liberation Sans Narrow | Width match | 1.000 | GPL-2.0 with font exception | `argon-narrow/` | `site/argon-narrow/` |
 | 13 | Platinum | Palatino Linotype, Palatino, Book Antiqua | TeX Gyre Pagella + P052 | Width match | 1.002 | GUST Font License | `platinum/` | `site/platinum/` |
 | 14 | Gold | Garamond | EB Garamond | Line spacing only | 1.002 | OFL 1.1 | `gold/` | `site/gold/` |
-| 15 | Cesium | Century Gothic | TeX Gyre Adventor | Line spacing, and widths for 98.8 to 99.7% of shared characters, Cyrillic included | 2.000 | GUST Font License | `cesium/` | `site/cesium/` |
+| 15 | Cesium | Century Gothic | TeX Gyre Adventor | Line spacing, and widths for 98.8 to 99.7% of shared characters, Cyrillic included | 2.002 | GUST Font License | `cesium/` | `site/cesium/` |
 | 16 | Copper | Comic Sans MS, Comic Sans | Comic Neue | Line spacing, and widths for about 97 to 98% of shared characters | 1.000 | OFL 1.1 | `copper/` | `site/copper/` |
 | 17 | Manganese Math | Cambria Math | STIX Two Math | Line spacing and 40 of 56 math constants; STIX widths | 1.000 | OFL 1.1 | `manganese-math/` | `site/manganese-math/` |
 | 18 | Iodine | Segoe Fluent Icons, MDL2 Assets | SDK, Fluent | 1 em | 1.002 | MIT | `iodine/` | `site/iodine/` |

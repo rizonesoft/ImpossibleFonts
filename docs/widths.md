@@ -277,7 +277,7 @@ Public layout SHA-256 `b0467373e85f6a37cbfa9ff1ce64c90139f3b8d1e653309660c305e65
 | Gold-Italic[wght] | unpaired | null | null | null | null |
 | Gold[wght] | unpaired | null | null | null | null |
 
-## Cesium 2.001 (partial)
+## Cesium 2.002 (partial)
 
 Public layout SHA-256 `1be0e22ec3703b6ec273484bb0ca0f53e2f197cd2f6e8898bc914f6232e7dc05`
 

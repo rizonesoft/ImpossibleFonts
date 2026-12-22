@@ -1,17 +1,21 @@
-"""Cesium's Cyrillic, after respacing: kerning, accent anchors and capital spacing.
+"""Cesium's Cyrillic, after respacing: kerning, accent anchors, capital spacing and script features.
 
 Adventor has no Cyrillic, so it has no Cyrillic kerning or anchors. Each Cyrillic letter gets those of the Latin letter
 whose side (or whole shape) it shares: the gap a kerned Latin pair leaves between its inks is kept for the Cyrillic
 pair that has the same sides, so Г А kerns like T A and у . like y . does. Accent anchors (for combining accents such
-as the stress mark) are copied from the same model letter, moved to the Cyrillic letter's centre.
+as the stress mark) are copied from the same model letter, moved to the Cyrillic letter's centre and above
+its dots. An acute over і or ї composes to the Latin drawing of the same shape.
 Works on the respaced font (2048 units per em)."""
 import io
+import math
 import uharfbuzz as hb
 from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.otlLib.builder import buildPairPosGlyphs, buildLookup, buildValue
 from fontTools.ttLib.tables import otTables as ot
 
-# side models: (right side model, left side model), Latin characters; None = no kerning on that side
+# side models: (right side model, left side model), Latin characters; a space = no kerning on that side
+# The legs of л stand wide at the baseline, so no small Latin letter has its sides. As v it ran into А, Д and Л.
 CAP = {
     0x410: 'AA', 0x411: 'BH', 0x412: 'BH', 0x413: 'TH', 0x414: 'AA', 0x415: 'EH', 0x401: 'EH', 0x416: 'KX',
     0x417: 'B ', 0x418: 'HH', 0x419: 'HH', 0x41A: 'KH', 0x41B: 'AA', 0x41C: 'MM', 0x41D: 'HH', 0x41E: 'OO',
@@ -22,15 +26,15 @@ CAP = {
 }
 LOW = {
     0x430: 'aa', 0x431: 'oo', 0x432: 'bn', 0x433: 'rn', 0x434: '  ', 0x435: 'ee', 0x451: 'ee', 0x436: 'kx',
-    0x437: '  ', 0x438: 'nn', 0x439: 'nn', 0x43A: 'kn', 0x43B: 'vv', 0x43C: 'nn', 0x43D: 'nn', 0x43E: 'oo',
+    0x437: '  ', 0x438: 'nn', 0x439: 'nn', 0x43A: 'kn', 0x43B: '  ', 0x43C: 'nn', 0x43D: 'nn', 0x43E: 'oo',
     0x43F: 'nn', 0x440: 'pp', 0x441: 'cc', 0x442: '  ', 0x443: 'yy', 0x444: 'oo', 0x445: 'xx', 0x446: 'nn',
     0x447: 'n ', 0x448: 'nn', 0x449: 'nn', 0x44A: 'b ', 0x44B: 'nn', 0x44C: 'bn', 0x44D: 'o ', 0x44E: 'on',
     0x44F: 'n ', 0x452: ' h', 0x453: 'rn', 0x454: 'co', 0x455: 'ss', 0x456: 'ii', 0x457: 'ii', 0x458: 'jj',
-    0x459: 'bv', 0x45A: 'bn', 0x45B: 'nh', 0x45C: 'kn', 0x45E: 'yy', 0x45F: 'nn', 0x491: 'rn',
+    0x459: 'b ', 0x45A: 'bn', 0x45B: 'nh', 0x45C: 'kn', 0x45E: 'yy', 0x45F: 'nn', 0x491: 'rn',
 }
 PUNCT = '.,:;!?)]}»«"\'-–—’”“‘'
 ANCHOR = {**{cp: 'H' for cp in CAP}, **{cp: 'n' for cp in LOW}}
-ANCHOR.update({0x452: 'h', 0x45B: 'h', 0x431: 'd', 0x444: 'd', 0x402: 'T', 0x40B: 'T'})
+ANCHOR.update({0x452: 'h', 0x45B: 'h', 0x402: 'T', 0x40B: 'T'})
 
 
 def _bounds(f, g):
@@ -106,8 +110,18 @@ def _sorted_by_gid(f, glyphs, recs):
 
 
 def anchors(f, cyr_glyphs):
-    """add the Cyrillic letters as bases to every mark-to-base lookup, copying the model letter's anchors"""
+    """add the Cyrillic letters as bases to every mark-to-base lookup, copying the model letter's anchors
+
+    An anchor keeps its place against the middle of the letter, measured along the slope of an oblique style. Over a
+    letter with dots or an accent it rises by the extra height."""
     cm = f.getBestCmap(); glyf = f['glyf']
+    slope = math.tan(math.radians(-f['post'].italicAngle)); boxes = {}
+    def box(g):
+        if g not in boxes:
+            gs = f.getGlyphSet(); p = BoundsPen(gs)
+            gs[g].draw(TransformPen(p, (1, 0, -slope, 1, 0, 0)))
+            boxes[g] = p.bounds
+        return boxes[g]
     rev = {g: cp for cp, g in cm.items()}
     G = f['GPOS'].table
     added = 0
@@ -122,17 +136,19 @@ def anchors(f, cyr_glyphs):
             bases = list(st.BaseCoverage.glyphs)
             recs = list(st.BaseArray.BaseRecord)
             have = dict(zip(bases, recs))
+            mb_middle = lambda g: (box(g)[1] + box(g)[3]) / 2
             for g in cyr_glyphs:
                 if g in have:
                     continue
                 gl = glyf[g]
-                if gl.isComposite() and len(gl.components) == 1:
-                    model = gl.components[0].glyphName; dx = gl.components[0].x
+                if gl.isComposite() and len(gl.components) == 1 and gl.components[0].glyphName in have:
+                    model = gl.components[0].glyphName; dx = gl.components[0].x; rise = 0
                 else:
                     cp = rev.get(g)
                     model = cm.get(ord(ANCHOR.get(cp, 'H')))
-                    mb = _bounds(f, model); gb = _bounds(f, g)
+                    mb = box(model); gb = box(g)
                     dx = (gb[0] + gb[2]) / 2 - (mb[0] + mb[2]) / 2
+                    rise = max(0, gb[3] - mb[3])
                 if model not in have:
                     continue
                 src = have[model]
@@ -141,14 +157,34 @@ def anchors(f, cyr_glyphs):
                 for a in src.BaseAnchor:
                     if a is None:
                         r.BaseAnchor.append(None); continue
+                    up = rise if a.YCoordinate > mb_middle(model) else 0
                     n = ot.Anchor(); n.Format = 1
-                    n.XCoordinate = int(round(a.XCoordinate + dx)); n.YCoordinate = a.YCoordinate
+                    n.XCoordinate = int(round(a.XCoordinate + dx + slope * up))
+                    n.YCoordinate = int(round(a.YCoordinate + up))
                     r.BaseAnchor.append(n)
                 bases.append(g); recs.append(r); added += 1
             bases, recs = _sorted_by_gid(f, bases, recs)
             st.BaseCoverage.glyphs = bases
             st.BaseArray.BaseRecord = recs; st.BaseArray.BaseCount = len(recs)
     return added
+
+
+STRESSED = {0x456: 0xED, 0x457: 0x1E2F, 0x407: 0x1E2E}
+
+
+def stressed(f):
+    """An acute over і, ї and Ї composes to the drawing that Latin has for the same shape.
+
+    The acute replaces the dot of і, as Unicode asks, and stands above the two dots of ї."""
+    cm = f.getBestCmap()
+    G = f['GSUB'].table
+    ccmp = {i for r in G.FeatureList.FeatureRecord if r.FeatureTag == 'ccmp' for i in r.Feature.LookupListIndex}
+    [table] = [getattr(st, 'ExtSubTable', st) for i in ccmp for st in G.LookupList.Lookup[i].SubTable
+               if getattr(st, 'ExtSubTable', st).LookupType == 4]
+    for cp, whole in STRESSED.items():
+        lig = ot.Ligature()
+        lig.LigGlyph, lig.Component, lig.CompCount = cm[whole], [cm[0x301]], 2
+        table.ligatures[cm[cp]] = [lig]
 
 
 def capital_spacing(f):
@@ -170,6 +206,25 @@ def capital_spacing(f):
                     st.Coverage.glyphs = sorted(list(have) + new, key=order.get)
                     n += len(new)
     return n
+
+
+def script_features(f):
+    """Give the Cyrillic script every feature of the default script.
+
+    TeX Gyre Adventor lists the size feature alone for it in GPOS and nine features in GSUB, so kerning, accents and
+    figure styles never reached Cyrillic text. The record of the default script replaces one with the same tag, because
+    a shaper takes only one of the two."""
+    for tag in ('GSUB', 'GPOS'):
+        t = f[tag].table
+        features = t.FeatureList.FeatureRecord
+        scripts = {r.ScriptTag: r.Script for r in t.ScriptList.ScriptRecord}
+        default = scripts['DFLT'].DefaultLangSys.FeatureIndex
+        shared = {features[i].FeatureTag for i in default}
+        script = scripts['cyrl']
+        for lang in (script.DefaultLangSys, *(r.LangSys for r in script.LangSysRecord)):
+            own = [i for i in lang.FeatureIndex if features[i].FeatureTag not in shared]
+            lang.FeatureIndex = sorted([*own, *default])
+            lang.FeatureCount = len(lang.FeatureIndex)
 
 
 def tidy(f, cyr_glyphs):
@@ -201,6 +256,8 @@ def tidy(f, cyr_glyphs):
 def finish(f, cyr_glyphs):
     tidy(f, cyr_glyphs)
     a = anchors(f, cyr_glyphs)
+    stressed(f)
     c = capital_spacing(f)
     k = kerning(f)
+    script_features(f)
     return k, a, c

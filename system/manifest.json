@@ -1010,7 +1010,7 @@
    "name": "Cesium",
    "role": "document",
    "replaces": "Century Gothic",
-   "version": "2.001",
+   "version": "2.002",
    "licence": "LPPL-1.3c",
    "protected": false
   },
@@ -7017,8 +7017,8 @@
   {
    "file": "Cesium-Bold.ttf",
    "slug": "cesium",
-   "bytes": 393796,
-   "sha256": "dfc33b84269e215b7816bd3abcc968c13de1e5d3283b3a6fce45159540002fed",
+   "bytes": 393380,
+   "sha256": "b830aa522c14c6f3348ecf541e25ecabbcd3a03d872b222946d7a54f9f50d82b",
    "faces": [
     {
      "family": "Cesium",
@@ -7093,8 +7093,8 @@
   {
    "file": "Cesium-BoldItalic.ttf",
    "slug": "cesium",
-   "bytes": 403336,
-   "sha256": "5b62676f35dc45615d0d71b5b3c61fb10c00e633522261e57535b9a1aebcd7e4",
+   "bytes": 402932,
+   "sha256": "de495ab6fc91c7f7d8126d2dee41593dab62fa76688c515dcf57eb1fbda3ee85",
    "faces": [
     {
      "family": "Cesium",
@@ -7169,8 +7169,8 @@
   {
    "file": "Cesium-Italic.ttf",
    "slug": "cesium",
-   "bytes": 411948,
-   "sha256": "4a6bb1ef20d4266e5eb74a5e4a2e3b7a0fc5399a61e4320178f01e0f5def18d9",
+   "bytes": 411272,
+   "sha256": "b2932a9458630f46658379a511e1abee739b097a6f62eafc3cef5e3948a4f0cb",
    "faces": [
     {
      "family": "Cesium",
@@ -7245,8 +7245,8 @@
   {
    "file": "Cesium-Regular.ttf",
    "slug": "cesium",
-   "bytes": 400892,
-   "sha256": "7b03bac58e782785037e3cf844de4385881fcc59f0aa6257414b5cbd42c1a61c",
+   "bytes": 400460,
+   "sha256": "d0aadb168f4b41848acda82b281dd261e3ad779f0bd895eaf20f2d2776e88b73",
    "faces": [
     {
      "family": "Cesium",

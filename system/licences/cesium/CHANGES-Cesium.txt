@@ -38,3 +38,6 @@ Changes made by Rizonetech / Impossible OS:
 The build scripts in source/ make every change above from the unmodified original; see source/build_tg.py.
 
 2.001 corrects the embedded description and release identifiers without changing glyph drawings or spacing.
+
+2.002 connects the Cyrillic letters to the kerning, mark, capital spacing and figure features of the font, and
+places the stress mark on their vowels. Glyph drawings and advance widths are unchanged.

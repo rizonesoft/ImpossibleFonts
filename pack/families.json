@@ -405,7 +405,7 @@
       "replaces": "Century Gothic",
       "base": "TeX Gyre Adventor",
       "widths": "644 to 650 of 652 shared characters match in width across 4 directly compared styles. Some line fields differ.",
-      "version": "2.001",
+      "version": "2.002",
       "licence": "LPPL-1.3c",
       "licence_files": [
         "CHANGES-Cesium.txt",

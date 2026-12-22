@@ -7,9 +7,9 @@ B = R + '/source/base/'; T = R + '/fonts/ttf/'
 DL = "<span style=\"font-feature-settings:'dlig'\">"
 BASE = 'TeX Gyre Adventor'
 CES = dict(
-  slug='cesium', name='Cesium', base=BASE, replaces='Century Gothic', num='55', sym='Cs', mass='132.91', version='2.001',
+  slug='cesium', name='Cesium', base=BASE, replaces='Century Gothic', num='55', sym='Cs', mass='132.91', version='2.002',
   title='Cesium type specimen',
-  search='A type specimen for Cesium 2.001, the Impossible OS stand-in for Century Gothic built on TeX Gyre Adventor. Compare TeX Gyre Adventor and Cesium side by side, see the new Cyrillic and OpenType features, the four styles, a size waterfall and every character with the new ones marked. Looks like a periodic-table tile on a foundry specimen sheet.',
+  search='A type specimen for Cesium 2.002, the Impossible OS stand-in for Century Gothic built on TeX Gyre Adventor. Compare TeX Gyre Adventor and Cesium side by side, see the new Cyrillic and OpenType features, the four styles, a size waterfall and every character with the new ones marked. Looks like a periodic-table tile on a foundry specimen sheet.',
   pal=dict(bg='light-dark(#fffdf6,#141005)', ink='light-dark(#1b1608,#f6f0de)', soft='light-dark(#f7f0dc,#221b0b)', acc='light-dark(#8a5a00,#f2c14e)', tile='#241a05', glow='#f2c14e', glow2='#c97a12'),
   faces=[('Cesium','f/Cesium-Regular.woff2','400','normal'),('Cesium','f/Cesium-Italic.woff2','400','italic'),
          ('Cesium','f/Cesium-Bold.woff2','700','normal'),('Cesium','f/Cesium-BoldItalic.woff2','700','italic'),

@@ -37,7 +37,7 @@ FAMILIES = {
         what='the Impossible OS clear, open school and reading serif'),
     'cesium': dict(
         family='Cesium', base='texgyreadventor', base_name='TeX Gyre Adventor', base_version='2.501', ref_name='Century Gothic',
-        version='2.001',
+        version='2.002',
         styles=[("regular", "Regular", "GOTHIC", 400), ("italic", "Italic", "GOTHICI", 400),
                 ("bold", "Bold", "GOTHICB", 700), ("bolditalic", "Bold Italic", "GOTHICBI", 700)],
         copyright=("Copyright 2007--2018 for TeX Gyre extensions by B. Jackowski, J.M. Nowacki et al. (on behalf of TeX "

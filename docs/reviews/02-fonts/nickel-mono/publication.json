@@ -1,7 +1,7 @@
 {
   "CHANGELOG.md": [
     "3d87e4e91d16f312a728b45082243b66d1f64c7e645ffb3687642cff9328ee80",
-    "57891553f8d32593f039e9891c37185efbd94deb54bd847df37b86eef4ea7054"
+    "3c074c449ffe49ad55a4fc94cc9132ea7a450ddb4d2a64b9b78452b586e1221a"
   ],
   "README.md": [
     "904044d6a6bdd941417650bc1e6ae576308c732304bbca36c6763fe6fbd37b6b",
@@ -9,11 +9,11 @@
   ],
   "docs/collection/README.md": [
     "aedee2444f901d0a4dd95329544a765dff39ccb34f7896c1181f98d6006f1605",
-    "9c53b4d486d16ff2e6bbbe13a58a661e20e90d5f72af54559975eec5659c22f3"
+    "54b75b43e7734bbc400df6938a5b68634181ae72a30e2482bf6475031e647198"
   ],
   "docs/quality/ledger.json": [
     "41fc9cebebe35fe43317a7e97adbfb078fa55764910385b0049b1d61e56327a1",
-    "d7ea9a5f894c14f6e501b9591e4ead25bbbc9cc6727664982e7ce0b60413d1e8"
+    "904cf5a6e7fe8cfcb06e62a9f8fd7fade94ca42d3c2f6aa0aa27fb050fbf4cff"
   ],
   "docs/quality/nickel-mono.md": [
     "57c5153a9e7e55f2df1d220e544e18d251fa8c08326f6b6a500c4748b94f9810",
@@ -25,19 +25,19 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "bd0220b092d7c065e469408a22d14f9575e39b7ec2d479675d95166e725820ff",
-    "685ab2592959c0c6e0588d3a2027f349aad29c7cc2be6111049510d17c2d9b78"
+    "766bba5c9d7e5f9f762d4b905a4ed8417165ed8713fcab7579c389f4f895bb42"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "14edbaec36b2fbdd3d3b3869ee0e7c6f2aebdc7ef6075e2a59e025c3b8435252",
-    "8acf1d69e8d8bb72277482f25edbcb0af631b7ece72f8e901e42498e574fcb10"
+    "012737c973e07ddd562d3f8539232e8ac0d0b1e099855c4853cc7aad898de422"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "ce58f76e4168cdc1a4952f22518b03657615d581b2897a316d7c395e1b161d3b",
-    "80503aece30f078f5c528babe73bc996bfff8d714e1eae38686b9899b0b70f91"
+    "245d52bf7b5cac00cdf0bba1057c50daae3d15a51f5b334bdc51932a3bb6a92e"
   ],
   "docs/widths.md": [
     "883df95c8c939814ef39216d5f33b15b023ea91ecabec3fa46aaca9545f9611d",
-    "1665e740a809c978efd5665aa132a1427fffb7a9aa8be5f5444b36f43fa9c968"
+    "620f22a87aefc482e3d389e948e84fc13f2d023182cfca6726ca6f90786fe749"
   ],
   "families/nickel-mono/OFL.txt": [
     "3a8bf23b766ef25d3750ac9220704b072f1818a41828ffdd79e21a9c2e6a7c65",
@@ -241,7 +241,7 @@
   ],
   "pack/families.json": [
     "d9efe8d56d71764cb964190378290caacdc72b3e6ab2ccb122c9e02c0cfddf2b",
-    "459a8366f8b3dc8dcace4b4b76fad5918c84fede2c3371931b3422e107f36878"
+    "f0a95f4df83841ed87550edd88d4857770fb3edf747010b5e7d17f8ca991a303"
   ],
   "site/assets/fonts/NickelMono-Regular.woff2": [
     "f687143065f81c0e1a42cecac34293e0dbc46793d9f93da7a2d80dfd1afb7397",
@@ -253,7 +253,7 @@
   ],
   "site/index.html": [
     "9790bf972af738b7d08a6c0fa10afdb721d0e7a8b91173a375d96916d54ae656",
-    "dc484b9841efac202ac2845943ce3addccb0cca8d69c965a59185f0491cc10c0"
+    "bba5dad28ba781b142e3610e468a71285a0f98acf6957818ff394f654a8d2cf8"
   ],
   "site/nickel-mono/OFL.txt": [
     "3a8bf23b766ef25d3750ac9220704b072f1818a41828ffdd79e21a9c2e6a7c65",
@@ -273,7 +273,7 @@
   ],
   "substitution/45-impossible-os-fonts.conf": [
     "e2170e899f99642528f765e95846af1385f35e3b7367261b9334321cc87f0077",
-    "b9d70ce713e9449ab55f6873ac90362933cb4ffc2446a50cf1092768343f95c8"
+    "29db4e0d8ef2f1bffe263859cbd50177cd595c3fa214b1854d016bdaaab1a3a5"
   ],
   "substitution/impossible-os-font-substitutes.reg": [
     "e994da6d6aa19dc2b676e4cd8f22aafcd487355f3c017c97674f7c6a92fa5b30",
@@ -353,10 +353,10 @@
   ],
   "system/manifest.json": [
     "e1f6b209d750e5d5ba59bb9c48f8393d2582285c4918641f916d1dad106058ea",
-    "9011afa10db49f2a8ff6b00ae70aef77af62eb2db68cba5ad0f497f9403cd593"
+    "fcfa104dd2551eafbf150da380bf9e08862a134da5827891368395ce62a283d6"
   ],
   "tests/publication_numbers.json": [
     "c073dad8ebb3137b9523178021f7ef6a48a7f01bc36786c17507bf037a786e78",
-    "fadfb3ae7372bc6bae2b790e1f874366ea0902aaa9e49bd2f7de9d99dfffc222"
+    "1ef5f67257895c13cd9a4b14674f874087a6afb7c7bbf253cbdf9231b02a98bb"
   ]
 }
