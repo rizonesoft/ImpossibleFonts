@@ -42,7 +42,7 @@ title: "TODO-02 -- Document Fonts"
 | 9 | §9 | Cyrillic in Nickel Mono | §1, D01 T02 §1 | [ ] |
 | 10 | §10 | Cyrillic in the serif families | §1, D01 T02 §4 | [ ] |
 | 11 | §11 | Greek and Cyrillic in the display families | §1, §6, D01 T02 §3, D01 T02 §4 | [x] |
-| 12 | §12 | Every remaining open point answered | §1, §3, §5, §6, §7 | [ ] |
+| 12 | §12 | Every remaining open point answered | §1, §3, §5, §6, §7 | [x] |
 | 13 | §13 | Germanium line breaks at the eight width exceptions | §8 | [x] |
 | 14 | §14 | Cesium features reach Cyrillic text | §10 | [ ] |
 
@@ -564,6 +564,9 @@ The contract:
 - [x] Commit: `docs: every limit of the collection is stated`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exits 0, and the new test fails when its production change is reverted.
+
+> **Verified:** 2026-12-23 | §12 | 60cbaea24eeb43b93dbb4ac49a8f20abed2e3c61
+> **Review:** `docs/reviews/d02-t02-s12.json`
 
 ## 13. Germanium line breaks at the eight width exceptions
 
