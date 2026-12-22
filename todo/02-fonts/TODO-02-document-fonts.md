@@ -531,6 +531,15 @@ The contract:
 7. Another serif that a system installs and prefers still wins there by its own rules. A document that names a font still gets that font.
 8. The versions, the catalogue, the guides, both specimens, the site, the change log and the pack move together, and the quality report has no new finding.
 
+**Corrected 2026-12-22 after plan review:** Apply these points to the build and the release.
+
+1. `tools/limits.py` installs the finished tree with the transaction of `tools/variable.py`, as `tools/display.py` does: the fonts, the guides, both specimens, the site, the catalogue, the rules, the reports and the pack. `tests/test_francium.py` runs its interruption, full disk, edited file and recovery cases on it and replays the release.
+2. `tests/fixtures/limits.json` pairs every source entry with its answer: each rough edge of each guide with its row, and each open point that the collection guide held at 61cf14b with a row or with the change that closed it. The test refuses a missing, repeated, moved or reworded entry on either side, and a planted case proves each refusal.
+3. The rules for `serif` follow those for `sans-serif`. The test adds four cases with real files: a document that names another installed serif gets that font, a rule file that is read earlier keeps its own choice, a Chinese page still gets the Chinese face for `sans-serif`, and a missing font named by a document still gets its stand-in. A rule file that is read later comes second to ours for all four generic names, and `docs/limits.md` says so. This replaces point 7 above.
+4. The accent test shapes letters that have no finished form, in Latin, Cyrillic and Greek, in both obliques and both formats. The place comes from the upright and the slant of the drawing, not from the recipe. Planted faults must be refused: an accent moved by 100 units, an accent with a cell of its own and a list out of glyph order. Every web file has to pass the sanitizer that browsers use, in the quality check.
+5. Before publication: the licensed width audit, the isolated rebuild of Lutetium Mono equal to the staged files, the pack and site checks, the quality report without a new finding, and a look at the accents from 9 to 16 px and large. The retirement that proves sections 9 to 11 and 14 covers this release too.
+6. A **Planned** row names a section that exists and is still open, which the test reads from `todo/`. The findings file names the commit of each closure and the document that holds each dated decision of the owner.
+
 **Build order:**
 
 1. Collect them. Done when: `docs/limits.md` has one row for each.
