@@ -8,6 +8,7 @@
 todo/plan.json names them as probes. The kit's own checks see Windows only when Python runs on it.
 A WSL session can start without the Windows folders on its PATH, so powershell() and python() then ask Windows.
 """
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -36,7 +37,8 @@ def powershell():
 
 def python():
     """Windows Python, or None. The Store's placeholder under WindowsApps is not one."""
-    found = shutil.which("python.exe")
+    folders = os.environ.get("PATH", os.defpath).split(os.pathsep)
+    found = shutil.which("python.exe", path=os.pathsep.join(f for f in folders if "windowsapps" not in f.casefold()))
     if found:
         return found
     try:

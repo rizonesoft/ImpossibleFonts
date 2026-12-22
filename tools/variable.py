@@ -73,6 +73,31 @@ def reviewed(root, before, stage, inventory, proof_path, journal):
         transaction.publish(root, old, new, journal, paths, lambda: verify(1))
 
 
+def amend(root, before, stage, inventory, proof_path, journal):
+    """Install a later edit of published files with its proof. Without checkouts, restore an interrupted one."""
+    outputs = {*inventory(root), proof_path}
+    with locked(root):
+        if before is None:
+            transaction.recover(root, journal, outputs)
+            return
+        proofs = [json.loads(read(folder, proof_path), object_pairs_hook=rebuild.unique) for folder in (before, stage)]
+        if any(proof.keys() != outputs - {proof_path} for proof in proofs) or any(
+                proofs[0][key][0] != proofs[1][key][0] for key in proofs[0]):
+            raise ValueError("amendment differs from the published inventory")
+        paths = [key for key in sorted(proofs[0]) if proofs[0][key][1] != proofs[1][key][1]]
+        if not paths:
+            raise ValueError("nothing to amend")
+        old, new = {}, {}
+        for key in (*paths, proof_path):
+            old[key], new[key] = (transaction.read(folder, key, limit=64 * 1024**2) for folder in (before, stage))
+            if key != proof_path and [transaction.digest(old[key]), transaction.digest(new[key])] != [
+                    proof[key][1] for proof in proofs]:
+                raise ValueError(f"unreviewed bytes {key}")
+            if transaction.read(root, key, limit=64 * 1024**2) != old[key]:
+                raise ValueError(f"changed since publication {key}")
+        transaction.publish(root, old, new, journal, outputs)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)

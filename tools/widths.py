@@ -279,49 +279,98 @@ def report(root, records, day):
     return "\n".join(header + sections), errors
 
 
-GERMANIUM_WORDS = ["work"] + ["aq" + chr(cp) + "ua" for cp in GERMANIUM_MARKS]
+GERMANIUM_SEPARATE = ["aq" + chr(cp) + "ua" for cp in GERMANIUM_MARKS]
+GERMANIUM_COMBINED = ["w" + base + chr(cp) + "rk" for base, cp in zip("aaaaaocs", GERMANIUM_MARKS, strict=True)]
+GERMANIUM_WORDS = ["work", *GERMANIUM_COMBINED, *GERMANIUM_SEPARATE]
 GERMANIUM_STYLES = ["Germanium-" + suffix for suffix in ("Bold", "BoldItalic", "Italic", "Regular")]
+GERMANIUM_PAGE = "families/germanium/docs/README.md"
 
 
 def verify_breaks(rows):
-    expected = [[style, word, ["122"] * 4 if word == "work" else ["122", "111", "222", "122"]]
+    expected = [[style, word, ["122", "111", "222", "122"] if word in GERMANIUM_SEPARATE else ["122"] * 4]
                 for style in GERMANIUM_STYLES for word in GERMANIUM_WORDS]
     if rows != expected:
         raise Discrepancy("Germanium line breaks changed")
 
 
-def audit_breaks(root):
+def break_table(rows):
+    """The published table and its counts, written from the measured rows."""
+    lines = ["| Text | Boundary | Germanium | Georgia |", "| --- | --- | --- | --- |"]
+    counts = []
+    for label, sentence, words in (
+            ("Ordinary control", "The control", ["work"]),
+            ("Each mark that joins its letter", "comparisons with a joined mark", GERMANIUM_COMBINED),
+            ("Each separate mark", "comparisons with a separate mark", GERMANIUM_SEPARATE)):
+        found = [result for _, word, result in rows if word in words]
+        if len(found) != len(words) * len(GERMANIUM_STYLES) or any(result != found[0] for result in found):
+            raise Discrepancy("Germanium line breaks differ within a group")
+        cells = [", ".join(result) for result in found[0]]
+        if cells[:2] == cells[2:]:
+            lines.append(f"| {label} | Either font | {cells[0]} | {cells[1]} |")
+        else:
+            lines.extend(f"| {label} | {font} | {cells[i]} | {cells[i + 1]} |" for font, i in (("Germanium", 0), ("Georgia", 2)))
+        agreed = sum(a == b for i in (0, 2) for a, b in zip(found[0][i], found[0][i + 1], strict=True))
+        start = sentence if len(words) == 1 else f"Each of the {len(found)} {sentence}"
+        counts.append(f"{start} agreed at {agreed} of 6 measures{' in all four styles' if len(words) == 1 else ''}.")
+    return "\n".join([*lines, "", " ".join(counts)]) + "\n"
+
+
+def bound_reference(style, slug, file, record):
+    """Digest of the installed file, taken around a measurement that equals the selected record."""
+    from pathlib import Path
+    path = measure.INSTALLED_FONTS / file
+
+    def digest():
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+    before = digest()
+    if measure.read(path, expected=measure.expected_name(slug, style)) != record or digest() != before:
+        raise Discrepancy(f"{style}: installed reference differs from the selection")
+    return before
+
+
+def compare_installed(root, name, helper, proof_key, styles, docs, packet, records):
+    """Run a Windows helper on reviewed public fonts and their measured originals. Return its rows and the documents."""
     import base64
+    from pathlib import PureWindowsPath
     import windows_fonts as win
     import windows_host
     from calcium import read
-    from germanium import PROOF
 
     python = os.environ.get("IMPOSSIBLE_WINDOWS_PYTHON") or windows_host.python()
     if not python:
-        raise Discrepancy("Windows Python required for Germanium comparison")
-    inventory = measure.inventory()["germanium"]
-    if sorted(style for style, ref in inventory.items() if ref) != GERMANIUM_STYLES:
-        raise Discrepancy("Germanium paired styles changed")
-    proof = json.loads(read(root, PROOF), object_pairs_hook=measure.unique)
+        raise Discrepancy(f"Windows Python required for {name} comparison")
+    proof = json.loads(read(root, proof_key), object_pairs_hook=measure.unique)
 
     def reviewed(key):
         data = read(root, key)
         if hashlib.sha256(data).hexdigest() != proof[key][1]:
-            raise Discrepancy("Germanium publication changed")
+            raise Discrepancy(f"{name} publication changed")
         return data
 
-    from pathlib import PureWindowsPath
     installed = PureWindowsPath(win.support(["wslpath", "-w", str(measure.INSTALLED_FONTS)], text=True).strip())
-    pairs = [[style, str(installed / inventory[style]["file"]), base64.b64encode(
-        reviewed(f"families/germanium/fonts/ttf/{style}.ttf")).decode()] for style in GERMANIUM_STYLES]
-    helper = win.source(root, "tools/germanium_windows.py")
-    path = win.support(["wslpath", "-w", str(helper)], text=True).strip()
-    packet = json.dumps(dict(pairs=pairs, words=GERMANIUM_WORDS)).encode()
-    verify_breaks(win.invoke([python, "-I", "-B", path], packet))
-    reviewed("families/germanium/docs/README.md")
-    if json.loads(read(root, PROOF), object_pairs_hook=measure.unique) != proof:
-        raise Discrepancy("Germanium publication changed during comparison")
+    pairs = [[style, [str(installed / file), bound_reference(style, slug, file, records[style])], base64.b64encode(
+        reviewed(f"families/{slug}/fonts/ttf/{style}.ttf")).decode()] for style, (slug, file) in styles.items()]
+    path = win.support(["wslpath", "-w", str(win.source(root, helper))], text=True).strip()
+    rows = win.invoke([python, "-I", "-B", path], json.dumps(dict(pairs=pairs, **packet)).encode())
+    pages = {key: reviewed(key).decode() for key in docs}
+    if json.loads(read(root, proof_key), object_pairs_hook=measure.unique) != proof:
+        raise Discrepancy(f"{name} publication changed during comparison")
+    return rows, pages
+
+
+def audit_breaks(root, records):
+    from germanium import PROOF
+    inventory = measure.inventory()["germanium"]
+    if sorted(style for style, ref in inventory.items() if ref) != GERMANIUM_STYLES:
+        raise Discrepancy("Germanium paired styles changed")
+    rows, pages = compare_installed(
+        root, "Germanium", "tools/germanium_windows.py", PROOF,
+        {style: ("germanium", inventory[style]["file"]) for style in GERMANIUM_STYLES},
+        [GERMANIUM_PAGE], dict(words=GERMANIUM_WORDS), records)
+    verify_breaks(rows)
+    if pages[GERMANIUM_PAGE].count("\n" + break_table(rows)) != 1:
+        raise Discrepancy("published Germanium line breaks differ from the comparison")
 
 
 def audit(root, records, *, emit=True):
@@ -333,7 +382,7 @@ def audit(root, records, *, emit=True):
     if current != saved or errors:
         raise Discrepancy("width ledger or public layout differs" + (" for " + ", ".join(errors) if errors else ""))
 
-    audit_breaks(root)
+    audit_breaks(root, records)
 
 
 def main(argv):

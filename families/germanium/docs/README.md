@@ -82,17 +82,20 @@ The private comparison checks shared advances and vertical spacing. The referenc
 
 The eight marks are grave (U+0300), acute (U+0301), circumflex (U+0302), breve (U+0306), diaeresis (U+0308), double acute (U+030B), caron (U+030C) and comma below (U+0326). Each has the same spacing rationale above. Regular, Italic, Bold and Bold Italic gave the same result for every mark.
 
-We tested `We work today` and `We aqua today` with one mark immediately after the q in aqua. The unusual pairing keeps the mark separate from its base. The test shapes each candidate prefix with Windows DirectWrite GetGlyphs and GetGlyphPlacements, left to right, en-US, default script zero, default features and an em size of 2048. It uses the actual files without fallback. We fit whole words greedily at spaces, excluding trailing spaces.
+We tested `We work today` and two samples for each mark. In one, the mark follows a letter it joins, as in à, á, â, ă, ä, ő, č and ș, inside a word like `wàrk`. In the other, it follows the q in `aqua`, an unusual pairing that keeps the mark separate from its base. The test shapes each candidate prefix with Windows DirectWrite GetGlyphs and GetGlyphPlacements, left to right, en-US, default script zero, default features and an em size of 2048. It uses the actual files without fallback, and checks that the Georgia file is the one whose widths were measured. We fit whole words greedily at spaces, excluding trailing spaces.
 
 The table shows how many words fit on the first line just below, at and just above the point where the first two words fit in the named font. Each step is one unit at the test size.
 
 | Text | Boundary | Germanium | Georgia |
 | --- | --- | --- | --- |
 | Ordinary control | Either font | 1, 2, 2 | 1, 2, 2 |
-| Each marked sample | Germanium | 1, 2, 2 | 1, 1, 1 |
-| Each marked sample | Georgia | 2, 2, 2 | 1, 2, 2 |
+| Each mark that joins its letter | Either font | 1, 2, 2 | 1, 2, 2 |
+| Each separate mark | Germanium | 1, 2, 2 | 1, 1, 1 |
+| Each separate mark | Georgia | 2, 2, 2 | 1, 2, 2 |
 
-The control agreed at all six measures in all four styles. Each of the 32 marked comparisons agreed at three of six measures. At Germanium's boundary the marked word fits in Germanium while Georgia moves it to the next line. This test does not predict wrapping in Word, with precomposed accents, or with another shaping engine.
+The control agreed at 6 of 6 measures in all four styles. Each of the 32 comparisons with a joined mark agreed at 6 of 6 measures. Each of the 32 comparisons with a separate mark agreed at 3 of 6 measures.
+
+In these samples an accent on an ordinary letter moved no word, even when it was typed as a separate character. A mark that cannot join its letter can fit in Germanium while Georgia moves the word to the next line. This test does not predict wrapping in Word or with another shaping engine.
 
 ## Coverage
 

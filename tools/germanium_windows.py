@@ -1,9 +1,11 @@
 """Compare two explicit DirectWrite faces in process. Return only public break positions."""
 import base64
 import ctypes as c
+import hashlib
 import json
 import os
 from contextlib import ExitStack
+from functools import partial
 from pathlib import Path, PureWindowsPath
 import sys
 
@@ -41,6 +43,12 @@ def compare(left, right):
             for anchor in (left, right) for line in (left, right)]
 
 
+def rows(style, words, measures):
+    """One row for each word. MEASURES are two functions that give the width of a text, ours first."""
+    return [[style, word, compare(*(tuple(measure(text) for text in ("We", "We " + word, "We " + word + " today"))
+                                    for measure in measures))] for word in words]
+
+
 def explicit_face(stack, factory, file):
     # One TrueType file, index zero, no simulation. GetGlyphs has no fallback face.
     face = acquire(stack, factory, 9, U(1), U(1), c.pointer(file), U(0), U(0))
@@ -56,7 +64,20 @@ def reference_path(filename, windows):
     return path
 
 
-def run(packet):
+def installed(source):
+    """The bytes of a measured reference. DirectWrite gets these bytes, so it cannot open another file."""
+    filename, digest = source
+    raw = Path(reference_path(filename, os.environ["WINDIR"])).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError("installed reference differs from measurement")
+    return raw
+
+
+def opened(source):
+    return base64.b64decode(source, validate=True)
+
+
+def run(packet, original=installed):
     result = []
     with ExitStack() as stack:
         factory = P()
@@ -68,22 +89,18 @@ def run(packet):
         loader = acquire(stack, factory, 44)
         call(factory, 13, loader)
         stack.callback(call, factory, 14, loader)
-        for style, filename, encoded in packet["pairs"]:
+        for style, source, encoded in packet["pairs"]:
             with ExitStack() as pair:
-                raw = base64.b64decode(encoded, validate=True)
-                public = acquire(pair, loader, 4, factory, c.c_char_p(raw), U(len(raw)), P())
-                path = reference_path(filename, os.environ["WINDIR"])
-                installed = acquire(pair, factory, 7, c.c_wchar_p(str(path)), P())
-                faces = [explicit_face(pair, factory, source) for source in (public, installed)]
-                for word in packet["words"]:
-                    lines = [tuple(shape(analyzer, face, text) for text in
-                                   ("We", "We " + word, "We " + word + " today")) for face in faces]
-                    result.append([style, word, compare(*lines)])
+                data = opened(encoded), original(source)
+                faces = [explicit_face(pair, factory, acquire(
+                    pair, loader, 4, factory, c.c_char_p(raw), U(len(raw)), P())) for raw in data]
+                result.extend(rows(style, packet["words"], [partial(shape, analyzer, face) for face in faces]))
     return result
 
 
 if __name__ == "__main__":
     try:
-        print(json.dumps(run(json.load(sys.stdin))))
+        # Tests compare two open fonts with --open. The audit never passes it.
+        print(json.dumps(run(json.load(sys.stdin), opened if sys.argv[1:] == ["--open"] else installed)))
     except Exception:
         sys.exit("Germanium DirectWrite comparison failed")

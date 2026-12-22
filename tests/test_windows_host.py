@@ -1,6 +1,7 @@
 """The plan's Windows sections are offered only where Windows really answers."""
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -38,6 +39,18 @@ class Host(unittest.TestCase):
                 mock.patch.object(windows_host.subprocess, "run", side_effect=run):
             self.assertTrue(windows_host.met("windows"))
             self.assertEqual(windows_host.python(), python)
+
+    def test_store_placeholder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store, real = Path(tmp) / "Microsoft/WindowsApps", Path(tmp) / "Python314"
+            for folder in (store, real):
+                folder.mkdir(parents=True)
+                (folder / "python.exe").touch(0o755)
+            with mock.patch.dict(windows_host.os.environ, PATH=f"{store}:{real}"):
+                self.assertEqual(windows_host.python(), str(real / "python.exe"))
+            with mock.patch.dict(windows_host.os.environ, PATH=str(store)), \
+                    mock.patch.object(windows_host, "ask", return_value=""):
+                self.assertIsNone(windows_host.python())
 
     def test_no_windows_python(self):
         with mock.patch.object(windows_host.shutil, "which", return_value=None):

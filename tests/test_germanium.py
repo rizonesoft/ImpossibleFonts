@@ -7,10 +7,12 @@ import json
 from pathlib import Path
 import unicodedata
 import unittest
+from unittest.mock import patch
 
 from fontTools.misc.roundTools import otRound
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
+import uharfbuzz as hb
 from test_calcium import CHARS, CYRILLIC, GREEK, shape, shaper
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -260,6 +262,59 @@ class Germanium(unittest.TestCase):
             for key in proof:
                 self.assertEqual(read(live, key, limit=8 * 1024**2), checked(ROOT / key), key)
 
+    def test_amendment(self):
+        """A later README edit reaches a pack that holds the release, together with its proof."""
+        import subprocess
+        import tempfile
+        import germanium
+        import molybdenum as transaction
+        page = "families/germanium/docs/README.md"
+
+        def commit(folder, revision, keys):
+            for key in keys:
+                (folder / key).parent.mkdir(parents=True, exist_ok=True)
+                (folder / key).write_bytes(subprocess.check_output(["git", "show", f"{revision}:{key}"], cwd=ROOT))
+        with tempfile.TemporaryDirectory() as tmp:
+            live, prior, stage = (Path(tmp) / name for name in ("live", "prior", "stage"))
+            keys = [page, "tests/publication_numbers.json", germanium.PROOF]
+            for folder, revision in ((live, "a46488e8a39935ac36ed210cca126719b0fb6802"),
+                                     (prior, "a46488e8a39935ac36ed210cca126719b0fb6802"),
+                                     (stage, "7a3598705afd8bf3a4d7d7fd899263a03a57b9a3")):
+                commit(folder, revision, keys)
+
+            def state(folder):
+                return [(folder / key).read_bytes() for key in keys]
+            old, new = state(prior), state(stage)
+            with self.assertRaisesRegex(ValueError, "nothing to amend"):
+                germanium.revise(live, prior, prior)
+            (live / page).write_bytes(old[0] + b"edit")
+            with self.assertRaisesRegex(ValueError, "changed since publication"):
+                germanium.revise(live, prior, stage)
+            self.assertEqual((live / page).read_bytes(), old[0] + b"edit")
+            (live / page).write_bytes(old[0])
+            (stage / page).write_bytes(new[0] + b"edit")
+            with self.assertRaisesRegex(ValueError, "unreviewed bytes"):
+                germanium.revise(live, prior, stage)
+            (stage / page).write_bytes(new[0])
+            write = transaction.replace
+
+            def fail(path, data):
+                if path == live / keys[1] and data == new[1]:
+                    raise OSError(28, "disk full")
+                return write(path, data)
+            with patch.object(transaction, "replace", side_effect=fail), self.assertRaises(OSError):
+                germanium.revise(live, prior, stage)
+            self.assertEqual(state(live), old)
+            with patch.object(transaction, "replace", side_effect=fail), \
+                    patch.object(transaction, "recover"), self.assertRaises(OSError):
+                germanium.revise(live, prior, stage)
+            self.assertEqual((live / page).read_bytes(), new[0])
+            germanium.revise(live)
+            self.assertEqual(state(live), old)
+            germanium.revise(live, prior, stage)
+            self.assertEqual(state(live), new)
+            self.assertFalse((live / germanium.AMENDMENT).exists())
+
     def test_wrong_localized_target(self):
         with font_at(HOME / "ttf/Germanium-Regular.ttf") as face:
             swaps = {"uni0418.loclBGR", "uni0419.loclBGR"}
@@ -274,7 +329,6 @@ class Germanium(unittest.TestCase):
     def test_donor_inputs(self):
         import os
         import tempfile
-        from unittest.mock import patch
         real = ROOT
         raw = checked(real / "pack/bases.json")
         with tempfile.TemporaryDirectory() as folder, patch(__name__ + ".ROOT", Path(folder)):
@@ -321,30 +375,116 @@ class GermaniumWrapping(unittest.TestCase):
             with self.assertRaises(ValueError):
                 widths.check_marks(face, dict(other, widths=changed))
 
-    def test_boundary_matrix(self):
+    @staticmethod
+    def wide_marks():
+        """Open stand-in for Georgia: Germanium whose eight marks take space, as spacing glyphs."""
+        import io
+        font = TTFont(ROOT / "families/germanium/fonts/ttf/Germanium-Regular.ttf")
+        cmap, classes = font.getBestCmap(), font["GDEF"].table.GlyphClassDef.classDefs
+        for cp in (768, 769, 770, 774, 776, 779, 780, 806):
+            classes[cmap[cp]] = 1
+            font["hmtx"][cmap[cp]] = 900, font["hmtx"][cmap[cp]][1]
+        stream = io.BytesIO()
+        font.save(stream)
+        return stream.getvalue()
+
+    def expected_rows(self, rows):
         import widths
+        full = [[style, *row[1:]] for style in widths.GERMANIUM_STYLES for row in rows]
+        widths.verify_breaks(full)
+        return full
+
+    def test_boundary_matrix(self):
         import germanium_windows as native
-        same = (10, 25, 45)
-        wider = (10, 30, 50)
-        self.assertEqual(native.compare(same, wider), ["122", "111", "222", "122"])
-        self.assertEqual(native.compare(same, same), ["122"] * 4)
-        words = ["work"] + ["aq" + chr(cp) + "ua" for cp in (768, 769, 770, 774, 776, 779, 780, 806)]
-        rows = [["Germanium-" + style, word, native.compare(same, wider if i else same)]
-                for style in ("Bold", "BoldItalic", "Italic", "Regular") for i, word in enumerate(words)]
-        widths.verify_breaks(rows)
-        for changed in (rows[:-1], rows + rows[:1], rows[::-1], rows[:1] + rows[:1] + rows[2:]):
+        import widths
+
+        def measure(data, spoil=lambda text: text):
+            font = hb.Font(hb.Face(data))
+
+            def width(text):
+                buf = hb.Buffer()
+                buf.add_str(spoil(text))
+                buf.guess_segment_properties()
+                hb.shape(font, buf)
+                self.assertTrue(all(info.codepoint for info in buf.glyph_infos))
+                return sum(position.x_advance for position in buf.glyph_positions)
+            return width
+
+        ours = checked(ROOT / "families/germanium/fonts/ttf/Germanium-Regular.ttf")
+        wide = self.wide_marks()
+        words = widths.GERMANIUM_WORDS
+        self.assertEqual((len(words), len(set(words))), (17, 17))
+        good = native.rows("Germanium-Regular", words, [measure(ours), measure(wide)])
+        full = self.expected_rows(good)
+
+        for label, faces in (
+                ("dropped mark", [measure(ours), measure(wide, lambda text: "".join(c for c in text if ord(c) not in widths.GERMANIUM_MARKS))]),
+                ("same font twice", [measure(ours), measure(ours)]),
+                ("swapped fonts", [measure(wide), measure(ours)])):
+            with self.subTest(label), self.assertRaises(widths.Discrepancy):
+                self.expected_rows(native.rows("Germanium-Regular", words, faces))
+        with self.assertRaisesRegex(ValueError, "invalid wrap control"):
+            native.rows("Germanium-Regular", words, [measure(ours, lambda text: text.replace(" today", "")), measure(wide)])
+        for changed in (full[:-1], full + full[:1], full[::-1], full[:1] + full[:1] + full[2:]):
             with self.assertRaises(widths.Discrepancy):
                 widths.verify_breaks(changed)
-        for row in rows:
-            original = row[2]
-            row[2] = native.compare(wider, same)
-            with self.assertRaises(widths.Discrepancy):
-                widths.verify_breaks(rows)
-            row[2] = original
+
+    def test_windows_helper_on_open_fonts(self):
+        """The real helper in DirectWrite, with an open font in place of Georgia."""
+        import base64
+        import json
+        import widths
+        import windows_fonts as win
+        import windows_host
+        python = windows_host.python()
+        if not python or not windows_host.met("windows"):
+            self.skipTest("needs a Windows host")
+        ours = base64.b64encode(checked(ROOT / "families/germanium/fonts/ttf/Germanium-Regular.ttf")).decode()
+        wide = base64.b64encode(self.wide_marks()).decode()
+        helper = win.support(["wslpath", "-w", str(ROOT / "tools/germanium_windows.py")], text=True).strip()
+        for original, equal in ((wide, True), (ours, False)):
+            packet = dict(pairs=[["Germanium-Regular", original, ours]], words=widths.GERMANIUM_WORDS)
+            rows = win.invoke([python, "-I", "-B", helper, "--open"], json.dumps(packet).encode())
+            if equal:
+                self.expected_rows(rows)
+            else:
+                with self.assertRaises(widths.Discrepancy):
+                    self.expected_rows(rows)
+
+    def test_replaced_reference(self):
+        import germanium_windows as native
+        import hashlib
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(native.os.environ, WINDIR="C:/Windows"):
+            file = Path(tmp) / "georgia.ttf"
+            file.write_bytes(b"measured")
+            digest = hashlib.sha256(b"measured").hexdigest()
+            with patch.object(native, "reference_path", return_value=file):
+                self.assertEqual(native.installed(["georgia.ttf", digest]), b"measured")
+                file.write_bytes(b"replaced")
+                with self.assertRaisesRegex(ValueError, "differs from measurement"):
+                    native.installed(["georgia.ttf", digest])
+
+    def test_bound_reference(self):
+        import tempfile
+        import widths
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "georgia.ttf"
+            file.write_bytes(b"one")
+
+            def swap(path, **_):
+                file.write_bytes(b"two")
+                return {"widths": {}}
+            with patch.object(widths.measure, "INSTALLED_FONTS", Path(tmp)):
+                with patch.object(widths.measure, "read", return_value={"widths": {}}):
+                    self.assertEqual(len(widths.bound_reference("Germanium-Bold", "germanium", "georgia.ttf", {"widths": {}})), 64)
+                    with self.assertRaises(widths.Discrepancy):
+                        widths.bound_reference("Germanium-Bold", "germanium", "georgia.ttf", {"widths": {"65": 1}})
+                with patch.object(widths.measure, "read", side_effect=swap), self.assertRaises(widths.Discrepancy):
+                    widths.bound_reference("Germanium-Bold", "germanium", "georgia.ttf", {"widths": {}})
 
     def test_explicit_face(self):
         import germanium_windows as native
-        from unittest.mock import patch
         for result in ([1], [0, 1]):
             with patch.object(native, "acquire"), patch.object(native, "call", side_effect=result), self.assertRaises(ValueError):
                 native.explicit_face(None, None, native.P())
