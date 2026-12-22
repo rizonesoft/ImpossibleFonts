@@ -147,6 +147,7 @@ class Live(unittest.TestCase):
         self.write(facts.INDEX, "<h1>Fonts</h1>\n" + "\n".join(map(part, [*sorted(facts.PARTS[facts.INDEX]), "glyphs " + font])))
         self.write("site/argon/index.html", "specimen")
         self.write("site/a b.txt", "a name with a space")
+        self.write("site/.nojekyll", "")
         self.write(".github/workflows/pages.yml", "name: Site\n")
         # Stands in for the whole site check, which test_site covers.
         self.write("tools/site.py", "import pathlib, sys\nsys.exit(pathlib.Path('site/argon/index.html').read_text() != 'specimen')\n")
@@ -172,7 +173,7 @@ class Live(unittest.TestCase):
             self.assertEqual(live.main(["files", str(clone / "site")]), 0)
         self.pages = {k: v for k, v in self.pages.items() if not k.startswith("/live/")}
         for path in (clone / "site").rglob("*"):
-            if path.is_file():
+            if path.is_file() and not path.name.startswith("."):  # The upload action leaves hidden files out.
                 self.pages["/live/" + live.quote(path.relative_to(clone / "site").as_posix())] = path.read_bytes()
 
     def main(self, *args):

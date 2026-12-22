@@ -113,6 +113,8 @@ def listing(folder):
     names = git("ls-files", "-z", "--", "site").split("\0")
     files = {}
     for name in filter(None, names):
+        if "/." in name:
+            continue  # actions/upload-pages-artifact leaves hidden files such as .nojekyll out.
         path = folder / name.removeprefix("site/")
         if path.is_symlink() or not path.is_file():
             raise ValueError(f"no plain file: {name}")
