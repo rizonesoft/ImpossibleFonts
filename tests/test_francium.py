@@ -189,6 +189,30 @@ class Publication(unittest.TestCase):
                 self.assertFalse(room[0])
                 original()
                 self.assertFalse((root / f.JOURNAL).exists())
+
+                # The system refuses the moves of the rollback too. Nothing is lost, and recovery works afterwards.
+                move = tx.move_new
+                for every in (False, True):
+                    room[0] = True
+
+                    def refused(src, dest):
+                        if not room[0] and (every or dest.parent == root and not src.name.endswith("-candidate")):
+                            raise OSError(28, "no room for the name")
+                        move(src, dest)
+                    with patch.object(tx, "replace", filling), patch.object(tx.tempfile, "mkdtemp", directory), \
+                            patch.object(tx, "move_new", refused), self.assertRaisesRegex(OSError, "no room for the name"):
+                        publish()
+                    records = json.loads((root / f.JOURNAL).read_bytes())
+                    self.assertEqual(records.keys(), set(keys))
+                    self.assertEqual({tx.base64.b64decode(r[3]) for r in records.values()}, {b"after"})
+                    for key in keys[1:]:
+                        kept = [tx.optional(root, key), tx.optional(root, records[key][4])]
+                        self.assertIn(b"prior", kept)
+                    with self.assertRaisesRegex(ValueError, "recovery pending"):
+                        tx.publish(root, {}, {}, f.JOURNAL, set(keys))
+                    f.run(root)
+                    original()
+                    self.assertFalse((root / f.JOURNAL).exists())
                 journal = root / f.JOURNAL
                 with journal.open("wb") as stream:
                     stream.truncate(4097)
