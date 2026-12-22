@@ -445,6 +445,7 @@ class OpenRemaining(unittest.TestCase):
 
     def outcomes(self, root, work, step):
         """Each row of the outcome table of D02 T01 section 10, through the font builder."""
+        sys.path.insert(0, str(ROOT))
         from tools import symbols
         source = work / "source"
         evidence = runpy.run_path(str(source / "iodine_inputs.py"))
