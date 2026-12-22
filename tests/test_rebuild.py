@@ -6,6 +6,7 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import time
@@ -39,6 +40,12 @@ def remaining_manifest(paths):
     return hashlib.sha256(data.encode()).hexdigest() == (
         "6861a6a4d5b5c6c2685506814e760e19408e8ab63833bee361c5036ecda36de7"
     )
+
+
+def published(folder):
+    """The files of FOLDER that Git holds or would add: compiled bytecode of another test is neither."""
+    names = subprocess.check_output(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "."], cwd=folder)
+    return [folder / name for name in names.decode().split("\0") if name]
 
 
 class Rebuild(unittest.TestCase):
@@ -283,6 +290,16 @@ class Rebuild(unittest.TestCase):
                     rb.validate_recipe(slug, [["python3", "-I", "source/build.py"]])
                 self.assertEqual(recipes[slug], [["python3", "-I", "/recipe.py", slug]])
 
+    def test_published_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            subprocess.run(["git", "init", "-q", tmp], check=True)
+            (home / ".gitignore").write_text("__pycache__/\n")
+            (home / "source/__pycache__").mkdir(parents=True)
+            for name in ("source/new.py", "source/__pycache__/new.pyc"):
+                (home / name).write_text("/tmp")
+            self.assertEqual({p.relative_to(home).as_posix() for p in published(home)}, {".gitignore", "source/new.py"})
+
     def test_open_recipes(self):
         recipes, _ = rb.catalogue(ROOT)
         for slug in "iodine neon neodymium cobalt-mono tellurium-mono carbon titanium".split():
@@ -290,7 +307,7 @@ class Rebuild(unittest.TestCase):
                 self.assertTrue(recipes[slug])
                 source = ROOT / "families" / slug / "source"
                 self.assertIn("python tools/rebuild.py " + slug, (source / "README.md").read_text())
-                for path in source.parent.rglob("*"):
+                for path in published(source.parent):
                     if path.is_file():
                         data = path.read_bytes()
                         for prefix in (b"/home/user", b"/mnt/project-files", b"/tmp"):
@@ -303,7 +320,7 @@ class Rebuild(unittest.TestCase):
                 self.assertTrue(recipes[slug])
                 home = ROOT / "families" / slug
                 self.assertIn("command -p python3 -I tools/rebuild.py " + slug, (home / "source/README.md").read_text())
-                for path in home.rglob("*"):
+                for path in published(home):
                     if path.is_file():
                         data = path.read_bytes()
                         for token in [b"/home/user", b"/mnt/project-files", b"/tmp", b"/root/"]:

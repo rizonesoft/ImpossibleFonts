@@ -251,6 +251,7 @@ class Publication(unittest.TestCase):
         from unittest.mock import patch
         sys.path.insert(0, str(ROOT / "tools"))
         import variable as v
+        from test_molybdenum_publication import dying_rollback
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -295,12 +296,8 @@ class Publication(unittest.TestCase):
                     publish()
                 check(b"before")
 
-                def interrupt(path, data):
-                    if data == b"before":
-                        raise KeyboardInterrupt
-                    fail(path, data)
-
-                with patch.object(v.transaction, "replace", interrupt), self.assertRaises(KeyboardInterrupt):
+                # The rollback moves the originals back, so the interruption is in that move.
+                with patch.object(v.transaction, "replace", fail), dying_rollback(), self.assertRaises(KeyboardInterrupt):
                     publish()
                 path = root / keys[0]
                 path.write_bytes(b"editor")
