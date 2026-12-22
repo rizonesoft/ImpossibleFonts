@@ -157,6 +157,46 @@ def greek_count(face, reference):
     return len(required)
 
 
+DISPLAY_LETTERS = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρςστυφχψωΆΈΉΊΌΎΏάέήίόύώΪΫϊϋΐΰ"
+DISPLAY_SIGNS = "\u037e\u0384\u0385\u0387"
+# Reviewed per style: the letters and signs with another advance than the original, and those that the original lacks,
+# each with the character whose advance it takes.
+UNPAIRED = {"Ѝ": "И", "ѝ": "и", "\u02bc": "\u2019"}
+DISPLAY = {
+    **{f"Barium-{weight}{width}": ("", {}) for weight in ("Light", "SemiLight", "Regular", "SemiBold", "Bold")
+       for width in ("", "SemiCondensed", "Condensed") if weight != "Regular" or not width},
+    "Barium-SemiCondensed": ("", {}), "Barium-Condensed": ("", {}),
+    **{f"Copper-{style}": ("", UNPAIRED) for style in ("Regular", "Italic", "Bold", "BoldItalic")},
+    # Anton's own U+02BC stays as released.
+    "Iridium-Regular": ("", {**UNPAIRED, "\u02bc": "\u02bc"}),
+    **{f"Francium-{style}": ("", {}) for style in ("Book", "BookItalic", "Medium", "MediumItalic", "MediumCond", "Demi",
+                                                   "DemiItalic", "DemiCond", "Heavy", "HeavyItalic")},
+}
+
+
+def display_count(style, face, reference):
+    """Count the letters of a display style that match. Only the reviewed differences and gaps are allowed."""
+    changed, lacking = DISPLAY[style]
+    letters = DISPLAY_LETTERS
+    signs = DISPLAY_SIGNS
+    if not style.startswith("Francium"):
+        upper = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯЂЃЄЅІЇЈЉЊЋЌЍЎЏҐ"
+        letters += upper + upper.lower()
+        signs += "\u02bc"
+    own, theirs = face["widths"], reference["widths"]
+    if any(str(ord(c)) not in own for c in letters + signs):
+        raise Discrepancy("incomplete display inventory")
+    if {c for c in letters + signs if str(ord(c)) not in theirs} != set(lacking):
+        raise Discrepancy("changed letters without a counterpart")
+    if any(own[str(ord(c))] != own[str(ord(base))] for c, base in lacking.items()):
+        raise Discrepancy("incorrect advance of a letter without a counterpart")
+    shared = [c for c in letters + signs if c not in lacking]
+    if {c for c in shared
+            if own[str(ord(c))] * reference["upm"] != theirs[str(ord(c))] * face["upm"]} != set(changed):
+        raise Discrepancy("changed display letters")
+    return sum(c not in lacking and c not in changed for c in letters), len(letters)
+
+
 def cyrillic_count(face, reference, *, grave_from_base=False):
     # Modern Russian plus the distinct letters used by the other five languages.
     upper = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯЂЃЄЅІЇЈЉЊЋЌЍЎЏҐ"
@@ -261,6 +301,12 @@ def report(root, records, day):
                 total = cyrillic_count(face, records[style], grave_from_base=slug != "platinum")
                 shared = "" if slug == "platinum" else "shared "
                 entries.extend(["", f"{style} matches all {total} {shared}Cyrillic letters."])
+        if slug in ("barium", "copper", "iridium", "francium"):
+            for style, face in faces.items():
+                if family["measured_from"][style] is not None:
+                    equal, total = display_count(style, face, records[style])
+                    kind = "Greek" if slug == "francium" else "Greek and Cyrillic"
+                    entries.extend(["", f"{style} matches {equal} of {total} {kind} letters."])
         if slug == "cesium":
             # The guide makes a separate per-style assertion for this alphabet.
             for style in faces:

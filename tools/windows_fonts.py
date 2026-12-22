@@ -260,6 +260,22 @@ def diagnostic(raw, index, folder, number):
     return [name, hashlib.sha256(path.read_bytes()).hexdigest()]
 
 
+def script_letters(tt):
+    """The glyph of every Greek and Cyrillic letter, with the forms that a language selects."""
+    import unicodedata
+    names = {name for cp, name in (tt.getBestCmap() or {}).items()
+             if 0x370 <= cp < 0x530 and unicodedata.category(chr(cp)).startswith("L")}
+    if "GSUB" in tt and tt["GSUB"].table.FeatureList:
+        table = tt["GSUB"].table
+        lookups = {i for r in table.FeatureList.FeatureRecord if r.FeatureTag == "locl" for i in r.Feature.LookupListIndex}
+        for i in lookups:
+            for part in table.LookupList.Lookup[i].SubTable:
+                part = getattr(part, "ExtSubTable", part)
+                if part.LookupType == 1:
+                    names |= {form for letter, form in part.mapping.items() if letter in names}
+    return sorted(map(tt.getGlyphID, names))
+
+
 def samples(raw, face):
     from io import BytesIO
 
@@ -283,7 +299,7 @@ def samples(raw, face):
         if all(ord(ch) in cmap for ch in "Hamburg"):
             line = [[ord(ch), tt.getGlyphID(cmap[ord(ch)])] for ch in "Hamburg"]
         require(line, "missing line")
-        return {"line": line, "over": over}
+        return {"line": line, "over": over, "scripts": script_letters(tt), "space": tt.getGlyphID(cmap[32]) if 32 in cmap else None}
 
 
 def reviewed_clips(root):
@@ -345,7 +361,7 @@ def verify_clipping(report, expected):
 
 
 def pack_check(control):
-    require(control in (None, "missing", "crash", "hang", "stall", "sharing", "competitor", "supervisor", "copy", "journal", "link", "early", "late"), "invalid pack control")
+    require(control in (None, "missing", "crash", "hang", "stall", "sharing", "competitor", "supervisor", "copy", "journal", "link", "early", "late", "blank-gdi", "blank-directwrite"), "invalid pack control")
     python = windows_host.python()
     require(python, "Windows Python required")
     baseline = reviewed_clips(ROOT)
@@ -353,7 +369,10 @@ def pack_check(control):
     path = support(["wslpath", "-w", str(source(ROOT, "tools/windows_raster.py"))], text=True).strip()
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
-        manifest = pack_inputs(ROOT, None if control else probes, Path(tmp))
+        blank = control and control.startswith("blank-")
+        manifest = pack_inputs(ROOT, probes if blank or not control else None, Path(tmp))
+        if blank:
+            next(probe for probe in probes.values() if probe["scripts"] and probe["space"])["blank"] = control.removeprefix("blank-")
         packet = {"manifest": manifest, "control": control, "samples": probes}
         report = invoke([python, "-I", "-B", path, "pack"], json.dumps(packet).encode())
     require(manifest == pack_inputs(ROOT), "pack drift")
@@ -384,7 +403,7 @@ def pack_check(control):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["bismuth", "molybdenum", "check"])
-    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang", "stall", "sharing", "shift", "competitor", "missing", "supervisor", "copy", "journal", "link", "early", "late"])
+    parser.add_argument("--control", choices=["GDI", "console", "crash", "hang", "stall", "sharing", "shift", "competitor", "missing", "supervisor", "copy", "journal", "link", "early", "late", "blank-gdi", "blank-directwrite"])
     args = parser.parse_args(argv)
     try:
         if args.action == "check":

@@ -1,6 +1,6 @@
-# Rebuild Francium 1.002
+# Rebuild Francium 1.003
 
-The two Libre Franklin variable fonts and symbols from the freshly built Argon SemiBold and Bold faces. See [the input pins](../../../pack/bases.json) for versions, addresses and SHA-256 checksums.
+The two Libre Franklin variable fonts and symbols from the freshly built Argon SemiBold and Bold faces. Greek comes from Commissioner, fitted by `families/barium/source/display_scripts.py`, which the isolated build copies in. See [the input pins](../../../pack/bases.json) for versions, addresses and SHA-256 checksums.
 
 Use WSL on a licensed Windows host with uv, Python 3.13 and bubblewrap installed. From the checkout root, follow [private measurements](../../../docs/private-metrics.md) to configure an owner-only directory outside the checkout. Run `uv run --no-project --with-requirements tools/requirements.txt python tools/measure.py` and export IMPOSSIBLE_METRICS as the resulting digest without its file extension. Keep the snapshot private.
 

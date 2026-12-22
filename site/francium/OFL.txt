@@ -1,5 +1,6 @@
 Copyright 2020 The Libre Franklin Project Authors (https://github.com/googlefonts/Libre-Franklin)
 Copyright 2020 The Arimo Project Authors (https://github.com/googlefonts/arimo) (symbols taken from Argon)
+Copyright 2019 The Commissioner Project Authors (https://github.com/kosbarts/Commissioner) (Greek)
 Modifications (c) 2026 Rizonetech / Impossible OS
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

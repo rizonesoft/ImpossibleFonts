@@ -1,3 +1,7 @@
+Iridium 1.002 (22 December 2026)
+
+Adds 165 Greek and Cyrillic characters, fitted from Sofia Sans Extra Condensed 4.101 by Botio Nikoltchev and Ani Petrova (https://github.com/lettersoup/Sofia-Sans), licensed under the SIL Open Font License 1.1. The unmodified original is in source/sofiasans/. The earlier characters keep their outlines, advances and kerning. No native reader has reviewed the Greek and Cyrillic letters.
+
 Iridium 1.000 (15 December 2026): changes from the base font.
 
 Iridium is a MODIFIED VERSION of Anton 2.116 by Vernon Adams and the Anton Project Authors

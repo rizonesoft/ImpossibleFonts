@@ -9,7 +9,7 @@ from fontTools.ttLib.woff2 import compress as woff2_compress
 from respace import load_targets, make_plan, apply_plan, side_changes, rekern_exact, set_vertical, sidebearing_report, \
     plan_scaling, apply_scaling
 
-VERSION = "1.001"
+VERSION = "1.002"
 # Creation times of the original open faces, fixed across rebuilds.
 CREATED = {
     "Barium-Bold": 3880189548,

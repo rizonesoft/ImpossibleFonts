@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.025 (22 December 2026)
+
+- Barium 1.002, Iridium 1.002 and Copper 1.002 add monotonic Greek and six Cyrillic alphabets, and Francium 1.003 adds monotonic Greek, in every style. Each new letter that the replaced font has is as wide as its letter there. The letters come from Sofia Sans, Playpen Sans and Commissioner. The earlier characters are unchanged. No native reader has reviewed the additions.
+
 ## 2.024 (22 December 2026)
 
 - Cesium 2.002 applies its kerning, accent placement, capital spacing and figure features to Cyrillic text, and places the stress mark on Cyrillic vowels. Drawings and widths are unchanged. Kerned Cyrillic lines become shorter.

@@ -157,8 +157,13 @@ class Worker(unittest.TestCase):
             self.assertEqual([c.args[0] for c in scan.call_args_list], [key])
             self.assertEqual(records, ledger["checks"])
             self.assertEqual(ledger, before)
-            for filename in ("quality_worker.py", "quality-profile.json", "quality-notes.json",
-                             "requirements-quality.txt"):
+            # New wording for a known finding scans nothing but the changed fonts.
+            reworded = copy.deepcopy(ledger)
+            reworded["checker_inputs"]["quality-notes.json"] = "0" * 64
+            scan.reset_mock()
+            q.evaluate(manifest, None, reworded, None, write=True)
+            self.assertEqual([c.args[0] for c in scan.call_args_list], [key])
+            for filename in ("quality_worker.py", "quality-profile.json", "requirements-quality.txt"):
                 stale = copy.deepcopy(ledger)
                 stale["checker_inputs"][filename] = "0" * 64
                 scan.reset_mock()

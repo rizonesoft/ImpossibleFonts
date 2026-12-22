@@ -202,6 +202,8 @@ def publish(root, original, candidate, journal_name=JOURNAL, outputs=OUTPUTS, ve
             if original[name] is not None:
                 retire(root, name, records[name][1], root / records[name][4])
             if data is not None:
+                # A new file may open a new folder. A rollback leaves that folder empty.
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
                 replace(root / name, data)
         complete(root, candidate, journal_name, verify)
     except BaseException:

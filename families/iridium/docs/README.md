@@ -1,20 +1,22 @@
-# Iridium 1.001
+# Iridium 1.002
 
 [Current pack checks](../../../docs/quality/iridium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
-[Measured widths](../../../docs/widths.md). 513 of 513 shared characters match in width across 1 directly compared style. All line fields match. Shaping and fallback can change line breaks.
+[Measured widths](../../../docs/widths.md). 676 of 676 shared characters match in width across 1 directly compared style. All line fields match. Shaping and fallback can change line breaks.
 
-Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).
+The names, version and letters are set at source. See [the reproducible build](../source/README.md).
 
 Iridium is a heavy condensed face for headlines, posters and banners that ask for **Impact**.
 
-- Version: 1.001 (16 December 2026).
+- Version: 1.002 (22 December 2026).
+- Greek and Cyrillic: **Sofia Sans Extra Condensed** 4.101 by Botio Nikoltchev and Ani Petrova (Lettersoup), from Google Fonts. The unmodified file is in `source/sofiasans/`.
 - Base: **Anton** 2.116 by Vernon Adams and the Anton Project Authors (Google Fonts). The unmodified file is in
   `source/anton/`.
 - Licence: **SIL Open Font License 1.1** (see `OFL.txt`). Checked:
   - Modifying and redistributing is allowed under the OFL.
   - Anton declares no Reserved Font Name, so a modified version may use any name; Iridium uses none of Anton's.
   - The Anton copyright line is kept, with "Modifications (c) 2026 Rizonetech / Impossible OS" added.
+  - Sofia Sans has no Reserved Font Name either. Its copyright line is added to `OFL.txt` and the name table.
   - 31 symbols come from Argon (the collection's Arial stand-in, itself a modified Arimo, also OFL); the Arimo
     copyright line is added to `OFL.txt` and the name table.
   - "Impact" is the font's own name (Monotype); Iridium does not use the word in any font name.
@@ -43,8 +45,8 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
 
 ![](images/iridium-1-base-and-new.png)
 
-1. **Impact's widths and line spacing** (see Metric compatibility). All 513 characters Iridium and Impact
-   share now take Impact's width.
+1. **Impact's widths and line spacing** (see Metric compatibility). All 676 characters Iridium and Impact
+   share in 1.000 take Impact's width.
 2. **Impact's proportions.** Anton's capitals are much taller in relation to its line than Impact's. Anton's
    outlines were made shorter so the capitals stand as tall as Impact's, and the horizontal strokes were
    thickened again so the letters keep Anton's weight.
@@ -61,8 +63,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
 
 Checked by script against Impact. Results are in `docs/checks/metric-check-1.000.txt`.
 
-- **Advance widths.** All 513 characters that Iridium and Impact share take Impact's exact width. Impact has
-  170 more characters that Iridium does not (Greek, Cyrillic and 7 private-use symbols, see Coverage).
+- **Advance widths.** All 676 characters that Iridium and Impact share have the same width. Impact has no Ѝ, ѝ or ʼ (U+02BC). Iridium gives Ѝ and ѝ the widths of И and и, and keeps Anton's own ʼ, which stands in a wide cell. The curly apostrophe ’ does not.
 - **Line spacing.** The hhea, typo and win values match Impact's, with USE_TYPO_METRICS off as in Impact,
   so lines are the same distance apart in every app.
 - **How.** Each outline moved sideways, with the width change shared between its side bearings. Where Impact's
@@ -78,12 +79,19 @@ Checked by script against Impact. Results are in `docs/checks/metric-check-1.000
 
 ## Coverage
 
-1,066 characters (Anton has 978): Western, Central and Eastern European Latin, Vietnamese, figures, currency,
-punctuation, WGL4 symbols, box drawing and block elements.
+1,231 characters (Anton has 978): Western, Central and Eastern European Latin, Vietnamese, Greek, Cyrillic, figures, currency, punctuation, WGL4 symbols, box drawing and block elements.
+
+### Which Greek and Cyrillic letters does it have?
+
+It has the 73 characters of monotonic Greek and the 96 letters of Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian, plus the Ukrainian apostrophe. Anton already drew Δ, Σ, Ω and π, and they stay as they were. The others are fitted from Sofia Sans Extra Condensed at its heaviest weight, with strokes thickened to the stems of Iridium and the advances of Impact. Text marked as Bulgarian gets the Bulgarian shapes. There are no Serbian or Macedonian forms. The Bulgarian т with three stems is left out, because its stems close up in the cell of the standard letter, so those texts show the standard т.
+
+No native reader has reviewed the Greek and Cyrillic letters.
+
+### What does Impact cover that this font does not?
+
+[Microsoft's Impact page](https://learn.microsoft.com/en-us/typography/font-list/impact) lists the Latin, Greek and Cyrillic scripts and code pages 1250 (Eastern Europe), 1251 (Cyrillic), 1252 (Latin 1), 1253 (Greek), 1254 (Turkish) and 1257 (Baltic), with the DOS pages of the same languages.
 
 Not covered, though Impact has them:
-- **Greek and Cyrillic.** Anton has neither, and drawing them in Anton's style is design work beyond this
-  release. Greek and Cyrillic text falls back to another font.
 - **Impact's 7 private-use symbols** (U+F000 to U+F006). They have no standard meaning.
 
 ## How it was checked

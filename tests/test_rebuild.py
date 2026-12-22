@@ -492,6 +492,12 @@ class Rebuild(unittest.TestCase):
             digest = widths.fingerprint({"Argon-Bold": widths.layout(font)})
         return dict(measured_from={"Argon-Bold": None}, layout_sha256=digest, version="1.102")
 
+    def letters(self):
+        """The launcher stages the letter module of Barium for Iridium."""
+        path = self.root / "families/barium/source/display_scripts.py"
+        path.parent.mkdir(parents=True)
+        path.write_text("# recipe")
+
     def test_interrupted_donor_and_retry(self):
         import json
         import shutil
@@ -515,6 +521,7 @@ class Rebuild(unittest.TestCase):
             (home / font).write_bytes(original)
             (home / web).parent.mkdir()
             (home / web).write_bytes(compressed)
+        self.letters()
         calls = []
 
         def build(root, slug, work, step):
@@ -676,6 +683,7 @@ def collect():
 
         first = publish(711)
         (self.root / "pack").mkdir()
+        self.letters()
         home = self.root / "families/argon"
         (home / "source").mkdir(parents=True)
         (home / "fonts").mkdir()

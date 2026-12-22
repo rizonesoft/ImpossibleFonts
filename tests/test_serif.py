@@ -210,7 +210,7 @@ def rooms(letters, scale):
     """The least distance between the inks of every pair of letters on one row, without kerning, at 2048 to the em.
 
     LETTERS holds the contours and the advance of each one."""
-    rows = np.arange(-1200, 2600, 3) / scale + 0.1
+    rows = np.arange(-1200, 2600, 2) / scale + 0.25
     inks = [(*reach(parts, rows), advance) for parts, advance in letters]
     before = np.array([left for left, _, _ in inks])
     return np.array([(advance - right + before).min(axis=1) for _, right, advance in inks]) * scale

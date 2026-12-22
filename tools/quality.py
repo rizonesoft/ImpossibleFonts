@@ -222,6 +222,13 @@ def checker_inputs():
     return {name: digest((ROOT / "tools" / name).read_bytes()) for name in CHECKER_FILES}
 
 
+def same_checker(previous):
+    """Whether the ledger's results come from this checker. The notes explain results and never change one."""
+    before, now = (dict(files, **{"quality-notes.json": None})
+                   for files in (previous.get("checker_inputs", {}), checker_inputs()))
+    return before == now
+
+
 def reusable(group, key, entries, profile):
     """A family result covers the whole set of named faces, including TTC indices."""
     if not group or group.get("name") != key[1]:
@@ -320,7 +327,7 @@ def evaluate(manifest, shard, previous, selected, *, write=False):
 
     if write:
         require(shard is None and selected is None, "cannot publish partial checks")
-        if previous and previous.get("checker_inputs") == checker_inputs():
+        if previous and same_checker(previous):
             profile = json.loads((ROOT / "tools/quality-profile.json").read_bytes(), object_pairs_hook=rebuild.unique)
             for key in grouped:
                 group = previous["checks"].get(key[0], {}).get(key[1])

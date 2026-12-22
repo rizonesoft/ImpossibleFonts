@@ -120,7 +120,7 @@ ul.r li{{margin:.4em 0;max-width:72ch}}
 </style></head><body>
 <header class="band hero"><div class="wrap hgrid">
 <div class=tile aria-hidden=true><span class=n>{F['num']}</span><span class=s>{F['sym']}</span><span class=nm>{fam}</span><span class=m>{F['mass']}</span></div>
-<div><h1>{fam}</h1><p>{e(F['lede'])}</p><p style="font-size:15px;opacity:.8">Replaces {F['replaces']} · built on {base} · version 1.001</p><div class=figs>{figs}</div></div>
+<div><h1>{fam}</h1><p>{e(F['lede'])}</p><p style="font-size:15px;opacity:.8">Replaces {F['replaces']} · built on {base} · version 1.002</p><div class=figs>{figs}</div></div>
 </div></header>
 <nav class=scroll aria-label=Sections><a href="#same">Side by side</a><a href="#new">What’s new</a><a href="#styles">Styles</a><a href="#sizes">Sizes</a><a href="#chars">Characters</a><a href="#notes">Rough edges and licence</a></nav>
 <main>
@@ -149,7 +149,7 @@ ul.r li{{margin:.4em 0;max-width:72ch}}
 <p class=lede2>The fonts, docs and build scripts are in the Impossible OS fonts folder under {F['slug']}/, with a zip of the whole family.</p>
 </div></section>
 </main>
-<footer class="band foot"><div class=wrap>{fam} 1.001 · Impossible OS · Modifications © 2026 Rizonetech</div></footer>
+<footer class="band foot"><div class=wrap>{fam} 1.002 · Impossible OS · Modifications © 2026 Rizonetech</div></footer>
 <script>
 {{
 const D={json.dumps(data)}, G={json.dumps(gs)}, FAM={json.dumps(fam)}, BASE={json.dumps(base)};

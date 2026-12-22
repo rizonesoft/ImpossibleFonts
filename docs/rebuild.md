@@ -45,6 +45,8 @@ There are no other table changes under the existing comparison rules. In particu
 
 The freshly built Argon drawings replace eleven saved donor files. Barium uses Argon currency signs, Francium and Iridium use symbols, and Argon Rounded rounds the upright faces. Thallium also needs DejaVu Sans Regular for the keyboard drawings. Its source pin is now explicit.
 
+Barium, Iridium and Copper 1.002 and Francium 1.003 fit their Greek and Cyrillic from pinned variable fonts before hinting: Sofia Sans for Barium and Iridium, Playpen Sans for Copper and Commissioner for Francium. All four recipes use [one module](../families/barium/source/display_scripts.py), which the launcher stages for the other three. The widths of the original fonts come from the private selection. The generated files are not changed by hand.
+
 ## Verification
 
 Each staged file was checked against the original inventory before adoption. An interrupted replacement on an isolated copy was recovered from the original bytes before repeating the procedure on the reviewed files. Both family and site specimens were opened in Chromium. Moving a point of glyph A in isolated copies of Argon-Regular.ttf, Argon[wght].ttf and Argon-Regular.woff2 caused three separate comparison failures naming the file, glyf and A. Restoring each file returned the comparison to equality.

@@ -56,13 +56,13 @@ The 35 system font families of [Impossible OS](https://github.com/rizonesoft/imp
 | [Platinum](families/platinum/docs/README.md) | Palatino Linotype and others | TeX Gyre Pagella and P052 | LPPL-1.3c |
 | [Gold](families/gold/docs/README.md) | Garamond | EB Garamond | OFL-1.1 |
 | [Cesium](families/cesium/docs/README.md) | Century Gothic | TeX Gyre Adventor | LPPL-1.3c |
-| [Copper](families/copper/docs/README.md) | Comic Sans MS, Comic Sans | Comic Neue | OFL-1.1 |
+| [Copper](families/copper/docs/README.md) | Comic Sans MS, Comic Sans | Comic Neue and Playpen Sans | OFL-1.1 |
 | [Thallium](families/thallium/docs/README.md) | Tahoma | DejaVu Sans Condensed | Bitstream-Vera |
 | [Terbium](families/terbium/docs/README.md) | Trebuchet MS | Fira Sans | OFL-1.1 |
 | [Lutetium Mono](families/lutetium-mono/docs/README.md) | Lucida Console | DejaVu Sans Mono | Bitstream-Vera |
-| [Iridium](families/iridium/docs/README.md) | Impact | Anton | OFL-1.1 |
-| [Francium](families/francium/docs/README.md) | Franklin Gothic Book and more | Libre Franklin | OFL-1.1 |
-| [Barium](families/barium/docs/README.md) | Bahnschrift | Barlow | OFL-1.1 |
+| [Iridium](families/iridium/docs/README.md) | Impact | Anton and Sofia Sans | OFL-1.1 |
+| [Francium](families/francium/docs/README.md) | Franklin Gothic Book and more | Libre Franklin and Commissioner | OFL-1.1 |
+| [Barium](families/barium/docs/README.md) | Bahnschrift | Barlow and Sofia Sans | OFL-1.1 |
 | [Argon Rounded](families/argon-rounded/docs/README.md) | Arial Rounded MT Bold | Argon 1.101 | OFL-1.1 |
 | [Boron](families/boron/docs/README.md) | Bookman Old Style | TeX Gyre Bonum and URW Bookman | LPPL-1.3c |
 | [Cerium](families/cerium/docs/README.md) | Century Schoolbook | TeX Gyre Schola and C059 | LPPL-1.3c |

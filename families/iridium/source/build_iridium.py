@@ -6,6 +6,7 @@ from fontTools.ttLib.scaleUpem import scale_upem
 from geom import drop_hinting, transform_outlines, glyph_bounds, stem_width
 from wgl4 import add_box_and_blocks, borrow, BOX, BLOCKS
 from additions import Adder
+from display_scripts import CYRILLIC, GREEK, PLAIN, extend
 from common import respace, vertical, set_names, stat, finish, precondense, VERSION
 
 YS = 22             # horizontal strokes thickened back after squashing
@@ -13,9 +14,12 @@ SYMBOLS = [0x2194, 0x2195, 0x21A8, 0x221F, 0x2229, 0x2261, 0x2302, 0x2310, 0x232
            0x25BA, 0x25C4, 0x25CB, 0x25CF, 0x25D8, 0x25D9, 0x25E6, 0x263A, 0x263B, 0x263C, 0x2640, 0x2642, 0x2660,
            0x2663, 0x2665, 0x2666, 0x266A, 0x266B, 0x2190, 0x2191, 0x2192, 0x2193, 0x25A0, 0x25A1, 0x25B2, 0x25BC]
 COPYRIGHT = ("Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont). Symbols from Argon: "
-             "Copyright 2020 The Arimo Project Authors (https://github.com/googlefonts/arimo). Modifications (c) 2026 "
+             "Copyright 2020 The Arimo Project Authors (https://github.com/googlefonts/arimo). "
+             "Greek and Cyrillic: Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans). "
+             "Modifications (c) 2026 "
              "Rizonetech / Impossible OS.")
-DESC = "Iridium is a condensed display sans derived from Anton with extended symbols and box drawing."
+DESC = ("Iridium is a condensed display sans derived from Anton with extended symbols and box drawing. "
+        "Greek and Cyrillic from Sofia Sans.")
 
 
 def main(src, metrics, out):
@@ -45,7 +49,9 @@ def main(src, metrics, out):
     ref = metrics["Iridium-Regular"]
     precondense(f, ref, stem, log)
     respace(f, ref, log)
+    # The new letters are fitted into the final line box.
     vertical(f, R, log)
+    extend(f, widths, os.path.join(src, 'SofiaSansExtraCondensed[wght].ttf'), GREEK + CYRILLIC, log, PLAIN)
     f['post'].underlinePosition = -307; f['post'].underlineThickness = 102
     set_names(f, legacy_family='Iridium', legacy_style='Regular', typo_family='Iridium', typo_style='Regular',
               ps='Iridium-Regular', weight=400, italic=False, copyright=COPYRIGHT, description=DESC,

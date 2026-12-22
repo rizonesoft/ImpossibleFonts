@@ -13,6 +13,7 @@ def stem_width(f, g='l'):
     return stroke_estimate(f, g)
 from wgl4 import add_box_and_blocks, borrow, BOX, BLOCKS
 from additions import Adder, make_long_s
+from display_scripts import GREEK, extend
 from common import respace, vertical, set_names, stat, finish, precondense, reload, VERSION, MODIFIED, OFL_DESC, OFL_URL
 
 # ps suffix, legacy family, legacy style, typographic style, metrics, italic, target wght, SX, weight class, width class
@@ -34,9 +35,12 @@ SYMBOLS = [0x2190, 0x2191, 0x2192, 0x2193, 0x2194, 0x2195, 0x21A8, 0x221F, 0x222
            0x25D9, 0x25E6, 0x263A, 0x263B, 0x263C, 0x2640, 0x2642, 0x2660, 0x2663, 0x2665, 0x2666, 0x266A, 0x266B]
 COPYRIGHT = ("Copyright 2020 The Libre Franklin Project Authors (https://github.com/impallari/Libre-Franklin). Symbols "
              "from Argon: Copyright 2020 The Arimo Project Authors (https://github.com/googlefonts/arimo). "
+             "Greek: Copyright 2019 The Commissioner Project Authors (https://github.com/kosbarts/Commissioner). "
              "Modifications (c) 2026 Rizonetech / Impossible OS.")
-DESC = "Francium is a gothic sans derived from Libre Franklin with added box drawing and currency signs."
-DESIGNER = 'Pablo Impallari, Rodrigo Fuenzalida (Libre Franklin); Impossible OS modifications'
+DESC = ("Francium is a gothic sans derived from Libre Franklin with added box drawing and currency signs. "
+        "Greek from Commissioner.")
+DESIGNER = 'Pablo Impallari, Rodrigo Fuenzalida (Libre Franklin); Kostas Bartsokas (Commissioner); Impossible OS modifications'
+COMMISSIONER = 'Commissioner[FLAR,VOLM,slnt,wght].ttf'
 MAKER = 'Rizonetech / Impossible OS (modifications); original by Impallari Type'
 
 
@@ -183,7 +187,9 @@ def main(src, metrics, out):
         respace(f, rp, log)
         if lfam == 'Francium Book':
             book_marks(f)
+        # The new letters are fitted into the final line box.
         vertical(f, R, log)
+        extend(f, widths, os.path.join(src, COMMISSIONER), GREEK, log)
         set_names(f, legacy_family=lfam, legacy_style=lsty, typo_family='Francium', typo_style=tsty,
                   ps=f'Francium-{ps}', weight=wc, width=wd, italic=italic, copyright=COPYRIGHT, description=DESC,
                   designer=DESIGNER, manufacturer=MAKER, bold_flag=False)
@@ -217,6 +223,8 @@ def build_variable(src, metrics, out, log, U):
         R = metrics["Francium-Medium"]
         from respace import set_vertical
         set_vertical(f, R)
+        letters = []
+        extend(f, {}, os.path.join(src, COMMISSIONER), GREEK, letters)
         nm = f['name']
         for r in list(nm.names):
             s = r.toUnicode()
@@ -245,6 +253,7 @@ def build_variable(src, metrics, out, log, U):
         compress(p, os.path.join(out, 'woff2', outn.replace('.ttf', '.woff2')))
         log.append(f"\n{outn}: Libre Franklin's design space (wght 100-900) and widths, scaled to {U:.4f}, renamed, "
                    "Franklin Gothic's line spacing, soft hyphen and ff/ffi/ffl ligature code points mapped; unhinted")
+        log.extend(letters)
 
 
 if __name__ == '__main__':

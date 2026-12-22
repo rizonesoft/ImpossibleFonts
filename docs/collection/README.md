@@ -31,7 +31,7 @@ All 35 families now have [installed pack reports](../rebuild.md#checking-the-ins
 | 13 | Platinum | Palatino Linotype, Palatino, Book Antiqua | TeX Gyre Pagella + P052 | Width match | 1.002 | GUST Font License | `platinum/` | `site/platinum/` |
 | 14 | Gold | Garamond | EB Garamond | Line spacing only | 1.002 | OFL 1.1 | `gold/` | `site/gold/` |
 | 15 | Cesium | Century Gothic | TeX Gyre Adventor | Line spacing, and widths for 98.8 to 99.7% of shared characters, Cyrillic included | 2.002 | GUST Font License | `cesium/` | `site/cesium/` |
-| 16 | Copper | Comic Sans MS, Comic Sans | Comic Neue | Line spacing, and widths for about 97 to 98% of shared characters | 1.000 | OFL 1.1 | `copper/` | `site/copper/` |
+| 16 | Copper | Comic Sans MS, Comic Sans | Comic Neue, Playpen Sans | Line spacing, and widths for 98 to 99% of shared characters, Greek and Cyrillic included | 1.002 | OFL 1.1 | `copper/` | `site/copper/` |
 | 17 | Manganese Math | Cambria Math | STIX Two Math | Line spacing and 40 of 56 math constants; STIX widths | 1.000 | OFL 1.1 | `manganese-math/` | `site/manganese-math/` |
 | 18 | Iodine | Segoe Fluent Icons, MDL2 Assets | SDK, Fluent | 1 em | 1.002 | MIT | `iodine/` | `site/iodine/` |
 | 19 | Neon | Segoe UI Emoji | Noto Color Emoji | Not a width match (Noto emoji advances) | 1.000 | OFL 1.1 | `neon/` | `site/neon/` |
@@ -43,9 +43,9 @@ All 35 families now have [installed pack reports](../rebuild.md#checking-the-ins
 | 25 | Thallium | Tahoma | DejaVu Sans Condensed | Width match | 1.000 | Bitstream Vera and Arev | `thallium/` | `site/thallium/` |
 | 26 | Terbium | Trebuchet MS | Fira Sans | Width match | 1.000 | OFL 1.1 | `terbium/` | `site/terbium/` |
 | 27 | Lutetium Mono | Lucida Console | DejaVu Sans Mono | Width match | 1.000 | Bitstream Vera | `lutetium-mono/` | `site/lutetium-mono/` |
-| 28 | Iridium | Impact | Anton | Width match | 1.000 | OFL 1.1 | `iridium/` | `site/iridium/` |
-| 29 | Francium | Franklin Gothic | Libre Franklin | Static match | 1.002 | OFL 1.1 | francium | site/francium |
-| 30 | Barium | Bahnschrift | Barlow | Width match | 1.000 | OFL 1.1 | `barium/` | `site/barium/` |
+| 28 | Iridium | Impact | Anton, Sofia Sans | Width match | 1.002 | OFL 1.1 | `iridium/` | `site/iridium/` |
+| 29 | Francium | Franklin Gothic | Libre Franklin, Commissioner | Static match | 1.003 | OFL 1.1 | francium | site/francium |
+| 30 | Barium | Bahnschrift | Barlow, Sofia Sans | Width match | 1.002 | OFL 1.1 | `barium/` | `site/barium/` |
 | 31 | Argon Rounded | Arial Rounded MT Bold | Argon 1.100 | Bold: width match (240 of 241); other weights keep Argon widths | 1.000 | OFL 1.1 | `argon-rounded/` | `site/argon-rounded/` |
 | 32 | Boron | Bookman Old Style | TeX Gyre Bonum + URW Bookman | Partial | 1.002 | GUST Font License | `boron/` | `site/boron/` |
 | 33 | Cerium | Century Schoolbook | TeX Gyre Schola + C059 | Partial | 1.002 | GUST Font License | `cerium/` | `site/cerium/` |
@@ -96,7 +96,7 @@ These are waiting on a decision or a test. Each family's `docs/README.md` has it
 - Calcium 1.101 has Cambria's exact widths and line spacing in all four styles (it had Caladea's in 1.000, which differed for 430 of 611 characters).
 - Silicon and Gold keep their bases' widths on purpose, so documents set in Sitka or Garamond rewrap.
 - Calcium needs native-reader review of Greek and Cyrillic.
-- No Greek or Cyrillic in Iridium, Barium, Copper; no Greek in Nickel Mono other than µ; no Greek in Francium.
+- No Greek in Nickel Mono other than µ. The Greek and Cyrillic of Barium, Iridium and Copper and the Greek of Francium have had no review by a native reader.
 - Argon's README names Helvetica Neue as an optional stand-in, but no rule maps it.
 
 **Left as is from 1.100:**

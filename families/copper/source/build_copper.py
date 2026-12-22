@@ -13,10 +13,11 @@ from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.misc.transform import Transform
 import respace
+from display_scripts import CYRILLIC, GREEK, PLAIN, extend
 from fontlib import (load, comp_glyph, contours_of, draw_contours, set_names, contour, arc, stroke_line,
                      xs_at, merge_fea, copy_outline)
 
-VERSION = "1.001"
+VERSION = "1.002"
 SCALE_UPEM = 2294          # 1000 * 2.048 * 1.12; head.unitsPerEm is then set to 2048
 STYLES = [  # base file, style, typographic style, ref, italic, weight
     ("Light", "Regular", "Light", "Copper-Regular", False, 300),
@@ -28,11 +29,13 @@ STYLES = [  # base file, style, typographic style, ref, italic, weight
 ]
 CHANGE_LOG = defaultdict(dict)
 COPYRIGHT = ("Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue). "
+             "Greek and Cyrillic: Copyright 2023 The Playpen Sans Project Authors (https://github.com/TypeTogether/Playpen-Sans). "
              "Modifications (c) 2026 Rizonetech / Impossible OS.")
 LICENSE_DESC = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
                 "This license is available with a FAQ at: https://openfontlicense.org")
 LICENSE_URL = "https://openfontlicense.org"
-DESCRIPTION = "Copper is a casual handwriting face for Impossible OS, based on Comic Neue."
+DESCRIPTION = ("Copper is a casual handwriting face for Impossible OS, based on Comic Neue. "
+               "Greek and Cyrillic from Playpen Sans.")
 # ------------------------------------------------------------------ small helpers
 def empty_program():
     p = ttProgram.Program(); p.fromBytecode(b''); return p
@@ -995,6 +998,10 @@ feature kern {{ lookup FRAC_KERN {{ pos @numr fraction.frac {k_num}; pos fractio
     else:
         f['hhea'].caretSlopeRise = 1; f['hhea'].caretSlopeRun = 0
     f['OS/2'].recalcUnicodeRanges(f)
+    letters = []
+    extend(f, {int(k): v for k, v in METRICS[refname]['widths'].items()},
+           os.path.join(base_dir, 'PlaypenSans[wght].ttf'), GREEK + CYRILLIC, letters, PLAIN)
+    log['Greek and Cyrillic'] = letters
     regpost = TTFont(os.path.join(base_dir, 'ComicNeue-Regular.ttf'))['post']
     f['post'].underlinePosition = round(regpost.underlinePosition * K)
     f['post'].underlineThickness = round(regpost.underlineThickness * K)

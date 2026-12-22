@@ -1,10 +1,9 @@
 """Exercise measured serif and handwriting builds with two open layout samples."""
 
-import copy
 import json
 import os
+import shutil
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -15,7 +14,7 @@ from fontTools.misc.fixedTools import floatToFixedToFloat
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
-from rebuild_sans import ROOT, m, rb
+from rebuild_sans import ROOT, check_display, display_widths, m, rb, refuse_incomplete
 
 FAMILIES = "calcium germanium platinum boron cerium cesium copper gold silicon".split()
 LINE_ONLY = {"gold", "silicon"}
@@ -61,6 +60,8 @@ def sample(delta):
                 if slug in DONORS:
                     widths = {k: v for k, v in widths.items() if chr(int(k)) not in CYRILLIC and k != "700"}
                     widths.update(cyrillic_widths(slug, name, shift))
+                if slug == "copper":
+                    widths.update(display_widths(font, name, shift))
                 widths["65"] += shift
                 scale = 2 if slug in LINE_ONLY else 1
                 upm = font["head"].unitsPerEm
@@ -118,6 +119,8 @@ def check_widths(font, slug, name, records, work):
             key = str(ord(c) if slug == "platinum" else ord(GRAVE.get(c, c)))
             assert metrics[cmap[ord(c)]][0] == record["widths"][key], (name, c)
         assert metrics[cmap[0x2BC]][0] == metrics[cmap[0x2019]][0], (name, "apostrophe")
+    if slug == "copper":
+        check_display(font, name.replace("LightItalic", "Italic").replace("Light", "Regular"), record["widths"])
     for code in codes:
         expected = record["widths"][str(code)]
         if slug == "germanium":
@@ -182,32 +185,6 @@ def batch(root, delta):
         exercise(root, slug, delta, data, path)
 
 
-def refuse_incomplete(root, slug, data, recipe, items, letter):
-    """The isolated recipe must stop, and name the letter, when the measurements lack one."""
-    short = copy.deepcopy(data)
-    first = next(iter(short["families"][slug].values()))
-    del first["widths"][str(ord(letter))]
-    with tempfile.TemporaryDirectory(dir=root) as folder:
-        os.chmod(folder, 0o700)
-        path = m.publish(Path(folder), m.encode(short))
-        command = rb.command
-        log = Path(folder) / "log"
-        # A rebuild hides what its recipe prints, because that can hold private widths. These widths are made up.
-        with (
-            log.open("wb") as stream,
-            patch.object(rb, "command", lambda *args, **options: command(*args, **{**options, "stderr": stream})),
-            patch.object(m, "directory", return_value=Path(folder)),
-            patch.object(m, "collect", return_value=short),
-            patch.dict(os.environ, IMPOSSIBLE_METRICS=path.stem),
-            patch.object(rb.runpy, "run_path", return_value={"selected": m.selected, "directory": m.directory}),
-        ):
-            try:
-                rb.rebuild(root, slug, recipe, items)
-            except (ValueError, subprocess.SubprocessError):
-                pass
-        assert f"no measured width for uni{ord(letter):04X}" in log.read_text(errors="replace"), (slug, letter)
-
-
 def exercise(root, slug, delta, data, path):
     private = path.parent
     records = data["families"][slug]
@@ -216,6 +193,8 @@ def exercise(root, slug, delta, data, path):
         # Palatino Linotype alone has the letters with a grave, so Platinum may not guess their width.
         for letter in "щЍѝ" if slug == "platinum" else "щИ":
             refuse_incomplete(root, slug, data, recipes[slug], bases[slug], letter)
+    if slug == "copper" and delta == 11:
+        refuse_incomplete(root, slug, data, recipes[slug], bases[slug], "щ")
     with (
         patch.object(m, "directory", return_value=private),
         patch.object(m, "collect", return_value=data),
@@ -263,6 +242,10 @@ class OpenSerif(unittest.TestCase):
                 copy_inputs(ROOT, "build/bases", root)
             for slug in FAMILIES:
                 copy_inputs(ROOT, "families/" + slug, root)
+            # Copper borrows a module of Barium.
+            shared = "families/barium/source/display_scripts.py"
+            (root / shared).parent.mkdir(parents=True)
+            shutil.copyfile(ROOT / shared, root / shared)
             deltas = (11, 42)
             if "OPEN_LAYOUT_DELTA" in os.environ:
                 value = int(os.environ["OPEN_LAYOUT_DELTA"])

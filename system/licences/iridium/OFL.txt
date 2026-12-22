@@ -1,5 +1,6 @@
 Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont)
 Copyright 2020 The Arimo Project Authors (https://github.com/googlefonts/arimo) (symbols taken from Argon)
+Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans) (Greek and Cyrillic)
 Modifications (c) 2026 Rizonetech / Impossible OS
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

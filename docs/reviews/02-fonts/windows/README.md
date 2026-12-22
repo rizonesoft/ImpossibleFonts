@@ -8,7 +8,7 @@ The Windows EDIT control uses the selected GDI font in a hidden desktop window. 
 
 ## Ink and clipping
 
-At 48 pixels per em, 28,523 mapped outline positions extend past Windows line metrics. The GDI probe draws those glyph indices without smoothing against a white background in a 256 pixel square at baseline 128. For each affected face a temporary private comparison copy has a distinct name and two em of space above and below the baseline. The probe checks every table except name, head and OS/2 for byte equality and compares the padded raster with the actual one. Any lost ink inside the line fails. [Clipped characters](clipped.json) lists all 21,574 observed losses after the Germanium 1.103 update by file, zero-based face index and Unicode or symbol code. The list covers 225 faces and 1,717 distinct codes. Results depend on size and rasterizer. Combining marks tested by themselves can behave differently in shaped text.
+At 48 pixels per em, 28,523 mapped outline positions extend past Windows line metrics. The GDI probe draws those glyph indices without smoothing against a white background in a 256 pixel square at baseline 128. For each affected face a temporary private comparison copy has a distinct name and two em of space above and below the baseline. The probe checks every table except name, head and OS/2 for byte equality and compares the padded raster with the actual one. Any lost ink inside the line fails. [Clipped characters](clipped.json) lists all 21,573 observed losses after the Barium 1.002 update by file, zero-based face index and Unicode or symbol code. The list covers 225 faces and 1,717 distinct codes. Results depend on size and rasterizer. Combining marks tested by themselves can behave differently in shaped text.
 
 DirectWrite draws each line and each risk glyph on a bitmap target at one pixel per DIP and checks its returned black box against the target edges. It also compares the complete rendered pixels of every risk glyph with a second rendering from the expanded in-memory reference, rejecting even partial loss inside the bounding rectangle. GDI verifies the Bismuth FON separately against all 2,560 bitmap cells. No DirectWrite bitmap font support is claimed.
 
@@ -17,7 +17,7 @@ DirectWrite draws each line and each risk glyph on a bitmap target at one pixel 
 | argon | 8 | 8 | 1603 |
 | argon-narrow | 4 | 4 | 196 |
 | argon-rounded | 4 | 4 | 568 |
-| barium | 15 | 15 | 219 |
+| barium | 15 | 15 | 218 |
 | bismuth | 20 | 10 | 0 |
 | boron | 4 | 4 | 367 |
 | calcium | 4 | 4 | 0 |

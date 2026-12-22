@@ -8,6 +8,7 @@ from wgl4 import borrow
 from additions import Adder, barium_extras
 from common import respace, vertical, set_names, stat, finish, precondense, VERSION
 from respace import load_targets
+from display_scripts import CYRILLIC, GREEK, extend
 
 # style, weight class, and per width: (Barlow static, stroke factor). The Barlow weight and the factor that thins or
 # thickens its strokes were picked by setting each style beside Bahnschrift in side-by-side renders.
@@ -18,14 +19,19 @@ WEIGHTS = [('Light', 300, {'': ('Regular', 0.98), 'SemiCondensed': ('Regular', 0
            ('Bold', 700, {'': ('Bold', 0.92), 'SemiCondensed': ('SemiBold', 1.02), 'Condensed': ('SemiBold', 0.97)})]
 WIDTHS = [('', 'barlow', 'Barlow', 5, 100), ('SemiCondensed', 'barlowsemicondensed', 'BarlowSemiCondensed', 4, 87.5),
           ('Condensed', 'barlowcondensed', 'BarlowCondensed', 3, 75)]
+# The Sofia Sans whose letters need the least change of width.
+LETTERS = {'': 'SemiCondensed', 'SemiCondensed': 'Condensed', 'Condensed': 'ExtraCondensed'}
 CURRENCY = [0x20A0, 0x20A1, 0x20A2, 0x20A4, 0x20A5, 0x20A6, 0x20A7, 0x20A8, 0x20A9, 0x20AA, 0x20AB, 0x20AD, 0x20AE,
             0x20AF, 0x20B0, 0x20B1, 0x20B2, 0x20B3, 0x20B4, 0x20B5, 0x20B6, 0x20B7, 0x20B8, 0x20B9, 0x20BB, 0x20BC,
             0x20BE, 0x20BF]
 COPYRIGHT = ("Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). Currency signs from Argon: "
-             "Copyright 2020 The Arimo Project Authors (https://github.com/googlefonts/arimo). Modifications (c) 2026 "
+             "Copyright 2020 The Arimo Project Authors (https://github.com/googlefonts/arimo). "
+             "Greek and Cyrillic: Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans). "
+             "Modifications (c) 2026 "
              "Rizonetech / Impossible OS.")
-DESC = "Barium is a DIN-style sans derived from Barlow with additional letters and currency signs."
-DESIGNER = 'Jeremy Tribby (Barlow); Impossible OS modifications'
+DESC = ("Barium is a DIN-style sans derived from Barlow with additional letters and currency signs. "
+        "Greek and Cyrillic from Sofia Sans.")
+DESIGNER = 'Jeremy Tribby (Barlow); Botio Nikoltchev, Ani Petrova (Sofia Sans); Impossible OS modifications'
 MAKER = 'Rizonetech / Impossible OS (modifications); original by Jeremy Tribby'
 
 
@@ -75,7 +81,10 @@ def main(src, metrics, out):
             borrow(f, ar, CURRENCY, sc, embolden=max(0, emb), log=log, label=f"Argon 1.101 ({ar['name'].getDebugName(2) if ar['name'].getDebugName(17) is None else ar['name'].getDebugName(17)})")
             precondense(f, ref, stroke_estimate(f, 'l'), log)
             respace(f, ref, log)
+            # The new letters are fitted into the final line box.
             vertical(f, R, log)
+            extend(f, {int(k): v for k, v in ref['widths'].items()},
+                   os.path.join(src, f'SofiaSans{LETTERS[wid]}[wght].ttf'), GREEK + CYRILLIC, log)
             set_names(f, legacy_family=lfam, legacy_style=lsty, typo_family='Barium', typo_style=tsty, ps=ps,
                       weight=wc, width=wdc, italic=False, copyright=COPYRIGHT, description=DESC, designer=DESIGNER,
                       manufacturer=MAKER, bold_flag=bold, full=lfam if lsty == 'Regular' else f'{lfam} {lsty}')

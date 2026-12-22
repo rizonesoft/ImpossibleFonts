@@ -512,6 +512,12 @@ class Claims(unittest.TestCase):
                     self.assertEqual(len(inventory[slug]), 4)
                     self.assertCountEqual([s for s in body.splitlines() if "Cyrillic letters." in s],
                                           [f"{style} matches {counted} Cyrillic letters." for style in inventory[slug]])
+                if slug in ("barium", "copper", "iridium", "francium"):
+                    kind = "Greek" if slug == "francium" else "Greek and Cyrillic"
+                    total = 69 if slug == "francium" else 165
+                    self.assertCountEqual([s for s in body.splitlines() if s.endswith(" letters.")],
+                                          [f"{style} matches {total - sum(c != chr(0x2BC) for c in w.DISPLAY[style][1])} of "
+                                           f"{total} {kind} letters." for style, ref in inventory[slug].items() if ref])
                 if slug == "nickel-mono":
                     paired = [style for style, ref in inventory[slug].items() if ref]
                     self.assertEqual(len(paired), 4)
@@ -576,6 +582,59 @@ class Claims(unittest.TestCase):
                         moved["widths"][str(ord("ѝ"))] += 1
                         with self.assertRaisesRegex(ValueError, "incorrect Cyrillic I with grave"):
                             w.cyrillic_count(moved, original, grave_from_base=grave)
+
+    def test_display_letters(self):
+        import copy
+        for style, (_, lacking) in w.DISPLAY.items():
+            slug = style.split("-")[0].lower()
+            total = 69 if slug == "francium" else 165
+            letters = w.DISPLAY_LETTERS[:69]
+            with self.subTest(style=style), TTFont(ROOT / f"families/{slug}/fonts/ttf/{style}.ttf") as font:
+                face = w.layout(font)
+                original = copy.deepcopy(face)
+                for c in lacking:
+                    del original["widths"][str(ord(c))]
+                shared = total - sum(c != "\u02bc" for c in lacking)
+                self.assertEqual(w.display_count(style, face, original), (shared, total))
+                for c in (letters[0], letters[-1], "\u0387", *(() if slug == "francium" else "Ґя")):
+                    key = str(ord(c))
+                    moved = copy.deepcopy(original)
+                    moved["widths"][key] += 1
+                    with self.assertRaisesRegex(ValueError, "changed display letters"):
+                        w.display_count(style, face, moved)
+                    del moved["widths"][key]
+                    with self.assertRaisesRegex(ValueError, "changed letters without a counterpart"):
+                        w.display_count(style, face, moved)
+                    absent = copy.deepcopy(face)
+                    del absent["widths"][key]
+                    with self.assertRaisesRegex(ValueError, "incomplete display inventory"):
+                        w.display_count(style, absent, original)
+                for c in lacking:
+                    with self.assertRaisesRegex(ValueError, "changed letters without a counterpart"):
+                        w.display_count(style, face, dict(original, widths={**original["widths"], str(ord(c)): 1}))
+                    if lacking[c] == c:
+                        continue
+                    moved = copy.deepcopy(face)
+                    moved["widths"][str(ord(c))] += 1
+                    with self.assertRaisesRegex(ValueError, "incorrect advance of a letter"):
+                        w.display_count(style, moved, original)
+
+    def test_reviewed_difference(self):
+        """A letter listed as different must differ, and may not be missing."""
+        import copy
+        from unittest.mock import patch
+        style = "Barium-Regular"
+        with TTFont(ROOT / f"families/barium/fonts/ttf/{style}.ttf") as font:
+            face = w.layout(font)
+        original = copy.deepcopy(face)
+        with patch.dict(w.DISPLAY, {style: ("Ж", {})}):
+            with self.assertRaisesRegex(ValueError, "changed display letters"):
+                w.display_count(style, face, original)
+            original["widths"][str(ord("Ж"))] += 1
+            self.assertEqual(w.display_count(style, face, original), (164, 165))
+            del original["widths"][str(ord("Ж"))]
+            with self.assertRaisesRegex(ValueError, "changed letters without a counterpart"):
+                w.display_count(style, face, original)
 
     def test_nickel_cyrillic(self):
         import copy

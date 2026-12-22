@@ -1,3 +1,7 @@
+Francium 1.003 (22 December 2026)
+
+Adds 69 Greek characters in all ten static styles and both variable fonts, fitted from Commissioner 1.012 by Kostas Bartsokas (https://github.com/kosbarts/Commissioner), licensed under the SIL Open Font License 1.1. The unmodified original is in source/commissioner/. The earlier characters keep their outlines, advances and kerning. No native reader has reviewed the Greek letters.
+
 Francium 1.002 (20 December 2026)
 
 Book and Book Italic use Libre Franklin weight 400. Both inherit the open additions and Argon symbols and have their own advance widths and line settings fitted for Franklin Gothic Book. All original faces keep their outlines and layout. Updated version records and fixed modification times.

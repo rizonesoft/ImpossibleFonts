@@ -98,7 +98,6 @@
     "name/trailing_spaces": "Name ID 13 preserves the ending newline in the licence text. Family and style names have no trailing whitespace."
   },
   "iridium": {
-    "case_mapping": "The repertoire from Anton lacks some Unicode case partners, including the counterpart of U+03A3.",
     "family/win_ascent_and_descent": "The Iridium Windows line box does not coincide with the extreme ink bounds across all styles. Applications that clip at this box can cut off outlying marks.",
     "os2_metrics_match_hhea": "The separate typographic and horizontal header line settings preserve the spacing selected for Iridium. Making them equal would change layout in applications that read one of the two tables.",
     "smallcaps_before_ligatures": "The base orders small caps and ligatures differently from the recommended sequence. Combined feature use can affect substitutions."

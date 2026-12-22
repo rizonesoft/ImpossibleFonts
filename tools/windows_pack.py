@@ -326,7 +326,7 @@ def direct_render(factory, face, sample):
 
         probe, pixels = stack.enter_context(wr.surface(SIDE, SIDE))
 
-        def draw(ids, selected):
+        def draw(ids, selected, readback=True):
             check(g.PatBlt(dc, 0, 0, 768, SIDE, 0x00FF0062), "DirectWrite prefill")
             indices = (c.c_ushort * len(ids))(*ids)
             advances = (F * len(ids))(*([64] * len(ids)))
@@ -336,37 +336,42 @@ def direct_render(factory, face, sample):
             check(0 < rect.left < rect.right < 768 and 0 < rect.top < rect.bottom < SIDE,
                   f"DirectWrite ink missing or clipped {ids} {tuple(getattr(rect,x) for x in ('left','top','right','bottom'))}")
 
-            if len(ids) == 1:
+            if len(ids) == 1 and readback:
                 check(rect.right < SIDE and g.BitBlt(probe, 0, 0, SIDE, SIDE, dc, 0, 0, 0xCC0020)
                       and g.GdiFlush(), "DirectWrite readback")
                 return c.string_at(c.addressof(pixels), SIDE * SIDE * 4)
 
         draw([gid for cp, gid in sample["line"]], face)
         paint(hwnd, dc, 768, SIDE)
-        if not sample["over"]:
-            return
-        name, digest, folder = sample["reference"]
-        raw = read_input(Path(folder) / (name + ".ttf"))
-        check(hashlib.sha256(raw).hexdigest() == digest, "DirectWrite reference changed")
-        loader = acquire(stack, factory, 44)
-        call(factory, 13, loader)
-        stack.callback(call, factory, 14, loader)
-        file = acquire(stack, loader, 4, factory, c.c_char_p(raw), U(len(raw)), P())
-        reference = acquire(stack, factory, 9, U(0 if raw.startswith(b"OTTO") else 1),
-                            U(1), c.pointer(file), U(0), U(0))
-        for cp, gid in sample["over"]:
-            actual = draw([gid], face)
-            expected = draw([gid], reference)
-            check(actual == expected and expected[::4].strip(b"\xff"),
-                  f"DirectWrite changed ink {name} U+{cp:04X}")
+        if sample["over"]:
+            name, digest, folder = sample["reference"]
+            raw = read_input(Path(folder) / (name + ".ttf"))
+            check(hashlib.sha256(raw).hexdigest() == digest, "DirectWrite reference changed")
+            loader = acquire(stack, factory, 44)
+            call(factory, 13, loader)
+            stack.callback(call, factory, 14, loader)
+            file = acquire(stack, loader, 4, factory, c.c_char_p(raw), U(len(raw)), P())
+            reference = acquire(stack, factory, 9, U(0 if raw.startswith(b"OTTO") else 1),
+                                U(1), c.pointer(file), U(0), U(0))
+            for cp, gid in sample["over"]:
+                actual = draw([gid], face)
+                expected = draw([gid], reference)
+                check(actual == expected and expected[::4].strip(b"\xff"),
+                      f"DirectWrite changed ink {name} U+{cp:04X}")
+        for gid in letters(sample, "directwrite"):
+            draw([gid], face, readback=False)  # The engine reports the box of the ink that it drew.
 
 
-def render_ink(dc, pixels, gid):
+def draw_ink(dc, gid):
     index = c.c_ushort(gid)
     check(g.SetTextAlign(dc, 24) != -1 and g.SetBkMode(dc, 1), "GDI baseline")
     check(g.PatBlt(dc, 0, 0, SIDE, SIDE, 0x00FF0062), "GDI prefill")
     check(g.ExtTextOutW(dc, CENTER, CENTER, 16, None, c.byref(index), 1, None)
           and g.GdiFlush(), "GDI ink")
+
+
+def render_ink(dc, pixels, gid):
+    draw_ink(dc, gid)
     return c.string_at(c.addressof(pixels), SIDE * SIDE * 4)[::4]
 
 
@@ -377,6 +382,21 @@ def lost_ink(ink, full, top, bottom, label):
     check(ink[top:bottom] == full[top:bottom] and not ink[:top].strip(b"\xff")
           and not ink[bottom:].strip(b"\xff"), f"changed ink {label}")
     return True
+
+
+def letters(sample, engine):
+    """The Greek and Cyrillic glyphs to draw. The control of one engine adds the space, which leaves no ink."""
+    return [*sample.get("scripts", ()), *([sample["space"]] if sample.get("blank") == engine else [])]
+
+
+def gdi_letters(dc, pixels, sample, face):
+    """Run this after the clipping comparison: the letters drawn earlier can change how GDI draws a later glyph."""
+    size = SIDE * SIDE * 4
+    check(g.PatBlt(dc, 0, 0, SIDE, SIDE, 0x00FF0062) and g.GdiFlush(), "GDI prefill")
+    blank = c.string_at(c.addressof(pixels), size)
+    for gid in letters(sample, "gdi"):
+        draw_ink(dc, gid)
+        check(c.string_at(c.addressof(pixels), size) != blank, f"GDI ink missing {face['family']} glyph {gid}")
 
 
 def gdi_render(dc, pixels, metrics, sample, face):
@@ -484,6 +504,7 @@ def gdi_face(record, face, sample, *, request=None):
             if request:
                 return [record["file"], face["index"]]
             clipped = gdi_render(dc, pixels, metrics, sample, face)
+            gdi_letters(dc, pixels, sample, face)
             edit_line(font, sample["line"], name)
             if name.startswith("Neodymium "):
                 edit_line(font, [(ord(ch), None) for ch in "AgTy 123"], name, numeric=True)

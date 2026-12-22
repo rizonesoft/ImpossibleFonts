@@ -1,6 +1,7 @@
 """Francium Book compared with the pack released at e2df789."""
 import hashlib
 import importlib
+import io
 import json
 import os
 from pathlib import Path
@@ -21,6 +22,7 @@ HOME = ROOT / "families/francium"
 STYLES = ("Book", "Medium", "Demi", "Heavy", "Medium Cond", "Demi Cond")
 RELEASES = {"serif": ("b32a5da04c4544e8f286d1f215efb3ceb7a6559d", "8dcc2bdc6df826ba95225f7c86efcef52e94270b"),
             "cesium": ("c260456ece9ccf7113a2e753d846d0ac16a9003f", "8566ffe181d36df5afef758756e63fc7a16425d8")}
+BEFORE_GREEK = "8551e2c9def1c0af20b71482cb2640a878339730"
 
 
 def registered(path):
@@ -99,11 +101,12 @@ class Publication(unittest.TestCase):
 
     def test_recovery(self):
         import cesium
+        import display
         import francium
         import germanium
         import nickel
         import serif
-        for publisher in (cesium, francium, germanium, nickel, serif):
+        for publisher in (cesium, display, francium, germanium, nickel, serif):
             with self.subTest(publisher=publisher.__name__):
                 self.exercise_publisher(publisher)
 
@@ -138,12 +141,13 @@ class Publication(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             prior, stage = root / "prior", root / "stage"
-            keys = ["a.ttf", "b.ttf", "c.ttf"]
+            keys = ["a/new.ttf", "b.ttf", "c.ttf"]
             proof = {}
             for i, key in enumerate(keys):
                 for folder in (root, prior, stage):
                     folder.mkdir(exist_ok=True)
                     if folder == stage or i:
+                        (folder / key).parent.mkdir(exist_ok=True)
                         (folder / key).write_bytes(b"after" if folder == stage else b"prior")
                 proof[key] = [tx.fingerprint(tx.optional(folder, key)) for folder in (prior, stage)]
             (root / f.PROOF).parent.mkdir(parents=True)
@@ -276,22 +280,34 @@ class Publication(unittest.TestCase):
 
 class Designs(unittest.TestCase):
     def test_prior_faces(self):
+        """The faces before Greek hold the recorded tables, and today's faces keep each of their characters."""
         from test_names import faces, fingerprint
         baseline = json.loads(Path(__file__).with_name("francium_baseline.json").read_text())
         observed = {}
         for slug, name, font in faces(["francium"]):
             key = name.split("/fonts/")[1].split("#")[0]
             self.assertEqual(font["head"].modified, 3880569600, key)
-            self.assertEqual(font["name"].getDebugName(5), "Version 1.002")
-            if not Path(key).stem.startswith("Francium-Book"):
+            self.assertEqual(font["name"].getDebugName(5), "Version 1.003")
+            if Path(key).stem.startswith("Francium-Book"):
+                continue
+            blob = subprocess.check_output(["git", "cat-file", "blob", f"{BEFORE_GREEK}:families/francium/fonts/{key}"],
+                                           cwd=ROOT)
+            with self.subTest(key=key), TTFont(io.BytesIO(blob)) as old:
+                self.assertEqual(old["name"].getDebugName(5), "Version 1.002")
                 labels = {str(i): font["name"].getDebugName(i) for i in (1, 2, 4, 6, 16, 17)}
-                observed[key] = [fingerprint(font), labels]
+                observed[key] = [fingerprint(old), labels]
+                before, after = old.getBestCmap(), font.getBestCmap()
+                self.assertEqual(before.items() - after.items(), set())
+                for c, glyph in before.items():
+                    for x, y in zip(old["glyf"][glyph].getCoordinates(old["glyf"]), font["glyf"][glyph].getCoordinates(font["glyf"])):
+                        self.assertEqual(list(x), list(y), (key, c))
+                    self.assertEqual(old["hmtx"][glyph], font["hmtx"][glyph], (key, c))
         self.assertEqual(len(observed), 20)
         self.assertEqual(observed, baseline)
 
     def coverage(self, actual, prior):
         expected = prior.getBestCmap()
-        self.assertEqual(len(expected), 1016)
+        self.assertEqual(len(expected), 1085)
         self.assertEqual(actual, expected)
 
     def test_book(self):
@@ -306,7 +322,7 @@ class Designs(unittest.TestCase):
                     name = font["name"].getDebugName
                     style = "Book Italic" if suffix else "Book"
                     self.assertEqual([name(i) for i in (1, 2, 3, 4, 6, 16, 17)],
-                                     ["Francium Book", suffix or "Regular", "1.002;RZNT;" + ps,
+                                     ["Francium Book", suffix or "Regular", "1.003;RZNT;" + ps,
                                       "Francium " + style, ps, "Francium", style])
                     self.assertEqual(font["head"].created, 3880569600)
                     stat = font["STAT"].table

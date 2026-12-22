@@ -416,7 +416,7 @@
     {
       "slug": "copper",
       "width_claim": "partial",
-      "layout_sha256": "a38ce22ffdc8a4aeb80c7021da90987a0af149c331a0d6054279c162bee19f49",
+      "layout_sha256": "c153af16fbc81a2d5bc3f43f0a932ac9f57456dd1d1de0cc01b9ec761110a62c",
       "build": [["python3", "-I", "/recipe.py", "copper"]],
       "measured_from": {
         "Copper-Bold": {"file": "comicbd.ttf"},
@@ -430,9 +430,9 @@
       "name": "Copper",
       "role": "document",
       "replaces": "Comic Sans MS, Comic Sans",
-      "base": "Comic Neue",
-      "widths": "421 to 427 of 433 shared characters match in width across 4 directly compared styles. All line fields match. Light has no direct counterpart.",
-      "version": "1.001",
+      "base": "Comic Neue and Playpen Sans",
+      "widths": "586 to 592 of 598 shared characters match in width across 4 directly compared styles. All line fields match. Light has no direct counterpart.",
+      "version": "1.002",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -681,7 +681,7 @@
     {
       "slug": "iridium",
       "width_claim": "exact",
-      "layout_sha256": "b334e61776b92fd32fc1a53b79fcadaa5838143288b33390bffbd15ff2d8087b",
+      "layout_sha256": "16ca77dee95779bf50e99cd99f585926b42d79836d5fb300a67f685a7e742291",
       "after": ["argon"],
       "build": [["python3", "-I", "/recipe.py", "iridium"]],
       "measured_from": {
@@ -691,9 +691,9 @@
       "name": "Iridium",
       "role": "document",
       "replaces": "Impact",
-      "base": "Anton",
-      "widths": "513 of 513 shared characters match in width across 1 directly compared style. All line fields match.",
-      "version": "1.001",
+      "base": "Anton and Sofia Sans",
+      "widths": "676 of 676 shared characters match in width across 1 directly compared style. All line fields match.",
+      "version": "1.002",
       "licence": "OFL-1.1",
       "licence_files": [
         "CHANGES-Iridium.txt",
@@ -703,7 +703,7 @@
     {
       "slug": "francium",
       "width_claim": "exact",
-      "layout_sha256": "1cd1f5adaed82d0ab45d2f42390a0a6f203fe359b1cdf5778cccc055ecaafb0f",
+      "layout_sha256": "2462ec55ef66dc4c22631c9df19270487ba38d32a475e072d12059d1ff4c05a9",
       "after": ["argon"],
       "build": [["python3", "-I", "/recipe.py", "francium"]],
       "measured_from": {
@@ -724,9 +724,9 @@
       "name": "Francium",
       "role": "document",
       "replaces": "Franklin Gothic Book, Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond",
-      "base": "Libre Franklin",
-      "widths": "583 to 588 shared characters match in width per style across 10 directly compared styles. All line fields match.",
-      "version": "1.002",
+      "base": "Libre Franklin and Commissioner",
+      "widths": "652 to 657 shared characters match in width per style across 10 directly compared styles. All line fields match.",
+      "version": "1.003",
       "licence": "OFL-1.1",
       "licence_files": [
         "CHANGES-Francium.txt",
@@ -736,7 +736,7 @@
     {
       "slug": "barium",
       "width_claim": "exact",
-      "layout_sha256": "99342468ec9c7fcb3fbdb8264128567aeceb78853fda0c2fa1893c112f8c37be",
+      "layout_sha256": "060dd5cb7e763b32908f8b92d2a440ad9e5dab273343672ea24527c1a674b99b",
       "after": ["argon"],
       "build": [["python3", "-I", "/recipe.py", "barium"]],
       "measured_from": {
@@ -760,9 +760,9 @@
       "name": "Barium",
       "role": "document",
       "replaces": "Bahnschrift",
-      "base": "Barlow",
-      "widths": "482 of 482 shared characters match in width across 15 directly compared styles. Some line fields differ.",
-      "version": "1.001",
+      "base": "Barlow and Sofia Sans",
+      "widths": "647 of 647 shared characters match in width across 15 directly compared styles. Some line fields differ.",
+      "version": "1.002",
       "licence": "OFL-1.1",
       "licence_files": [
         "CHANGES-Barium.txt",

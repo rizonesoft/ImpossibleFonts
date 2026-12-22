@@ -8,7 +8,7 @@ Exact means every shared advance matches. Partial means at least one differs. Un
 
 Max em is the largest absolute advance difference as a fraction of an em. The nine line indicators use = for agreement and ! for a difference. Read them as hhea ascent, descent and gap, then typographic ascent, descent and gap, Windows ascent and descent, then the useTypoMetrics flag.
 
-Shared character coverage SHA-256 `9d58a3f0aa96c4c8bdcb7d14a0874ff0c28fc05e3b85bcd70b75f32a9bc4eef2`
+Shared character coverage SHA-256 `e4e9b89a481016efd69c474229c5673a9d68bee95b81e83b83852e390dd93479`
 
 ## Argon 1.102 (exact)
 
@@ -296,18 +296,26 @@ Cesium-Italic matches 94 of 94 shared Cyrillic letters.
 
 Cesium-Regular matches 94 of 94 shared Cyrillic letters.
 
-## Copper 1.001 (partial)
+## Copper 1.002 (partial)
 
-Public layout SHA-256 `a38ce22ffdc8a4aeb80c7021da90987a0af149c331a0d6054279c162bee19f49`
+Public layout SHA-256 `c153af16fbc81a2d5bc3f43f0a932ac9f57456dd1d1de0cc01b9ec761110a62c`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
-| Copper-Bold | direct | 427 | 6 | 115/512 | ========= |
-| Copper-BoldItalic | direct | 421 | 12 | 57/512 | ========= |
-| Copper-Italic | direct | 425 | 8 | 303/2048 | ========= |
+| Copper-Bold | direct | 592 | 6 | 115/512 | ========= |
+| Copper-BoldItalic | direct | 586 | 12 | 57/512 | ========= |
+| Copper-Italic | direct | 590 | 8 | 303/2048 | ========= |
 | Copper-Light | unpaired | null | null | null | null |
 | Copper-LightItalic | unpaired | null | null | null | null |
-| Copper-Regular | direct | 423 | 10 | 427/2048 | ========= |
+| Copper-Regular | direct | 588 | 10 | 427/2048 | ========= |
+
+Copper-Bold matches 163 of 165 Greek and Cyrillic letters.
+
+Copper-BoldItalic matches 163 of 165 Greek and Cyrillic letters.
+
+Copper-Italic matches 163 of 165 Greek and Cyrillic letters.
+
+Copper-Regular matches 163 of 165 Greek and Cyrillic letters.
 
 ## Manganese Math 1.001 (partial)
 
@@ -390,54 +398,106 @@ Public layout SHA-256 `9cb9aa2cdc7394f2b50e79fbb2fd60aab864175fdcbe5f35936461e5e
 | LutetiumMono-Oblique | unpaired | null | null | null | null |
 | LutetiumMono-Regular | direct | 643 | 1 | 1/2048 | ======!!= |
 
-## Iridium 1.001 (exact)
+## Iridium 1.002 (exact)
 
-Public layout SHA-256 `b334e61776b92fd32fc1a53b79fcadaa5838143288b33390bffbd15ff2d8087b`
-
-| Style | Source | Equal | Different | Max em | Lines |
-| --- | --- | ---: | ---: | ---: | --- |
-| Iridium-Regular | direct | 513 | 0 | 0 | ========= |
-
-## Francium 1.002 (exact)
-
-Public layout SHA-256 `1cd1f5adaed82d0ab45d2f42390a0a6f203fe359b1cdf5778cccc055ecaafb0f`
+Public layout SHA-256 `16ca77dee95779bf50e99cd99f585926b42d79836d5fb300a67f685a7e742291`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
-| Francium-Book | direct | 583 | 0 | 0 | ========= |
-| Francium-BookItalic | direct | 583 | 0 | 0 | ========= |
-| Francium-Demi | direct | 583 | 0 | 0 | ========= |
-| Francium-DemiCond | direct | 583 | 0 | 0 | ========= |
-| Francium-DemiItalic | direct | 583 | 0 | 0 | ========= |
-| Francium-Heavy | direct | 583 | 0 | 0 | ========= |
-| Francium-HeavyItalic | direct | 583 | 0 | 0 | ========= |
-| Francium-Medium | direct | 588 | 0 | 0 | ========= |
-| Francium-MediumCond | direct | 583 | 0 | 0 | ========= |
-| Francium-MediumItalic | direct | 584 | 0 | 0 | ========= |
+| Iridium-Regular | direct | 676 | 0 | 0 | ========= |
+
+Iridium-Regular matches 163 of 165 Greek and Cyrillic letters.
+
+## Francium 1.003 (exact)
+
+Public layout SHA-256 `2462ec55ef66dc4c22631c9df19270487ba38d32a475e072d12059d1ff4c05a9`
+
+| Style | Source | Equal | Different | Max em | Lines |
+| --- | --- | ---: | ---: | ---: | --- |
+| Francium-Book | direct | 652 | 0 | 0 | ========= |
+| Francium-BookItalic | direct | 652 | 0 | 0 | ========= |
+| Francium-Demi | direct | 652 | 0 | 0 | ========= |
+| Francium-DemiCond | direct | 652 | 0 | 0 | ========= |
+| Francium-DemiItalic | direct | 652 | 0 | 0 | ========= |
+| Francium-Heavy | direct | 652 | 0 | 0 | ========= |
+| Francium-HeavyItalic | direct | 652 | 0 | 0 | ========= |
+| Francium-Medium | direct | 657 | 0 | 0 | ========= |
+| Francium-MediumCond | direct | 652 | 0 | 0 | ========= |
+| Francium-MediumItalic | direct | 653 | 0 | 0 | ========= |
 | FranciumVariable-Italic[wght] | unpaired | null | null | null | null |
 | FranciumVariable[wght] | unpaired | null | null | null | null |
 
-## Barium 1.001 (exact)
+Francium-Book matches 69 of 69 Greek letters.
 
-Public layout SHA-256 `99342468ec9c7fcb3fbdb8264128567aeceb78853fda0c2fa1893c112f8c37be`
+Francium-BookItalic matches 69 of 69 Greek letters.
+
+Francium-Demi matches 69 of 69 Greek letters.
+
+Francium-DemiCond matches 69 of 69 Greek letters.
+
+Francium-DemiItalic matches 69 of 69 Greek letters.
+
+Francium-Heavy matches 69 of 69 Greek letters.
+
+Francium-HeavyItalic matches 69 of 69 Greek letters.
+
+Francium-Medium matches 69 of 69 Greek letters.
+
+Francium-MediumCond matches 69 of 69 Greek letters.
+
+Francium-MediumItalic matches 69 of 69 Greek letters.
+
+## Barium 1.002 (exact)
+
+Public layout SHA-256 `060dd5cb7e763b32908f8b92d2a440ad9e5dab273343672ea24527c1a674b99b`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
-| Barium-Bold | direct | 482 | 0 | 0 | ========! |
-| Barium-BoldCondensed | direct | 482 | 0 | 0 | ========! |
-| Barium-BoldSemiCondensed | direct | 482 | 0 | 0 | ========! |
-| Barium-Condensed | direct | 482 | 0 | 0 | ========! |
-| Barium-Light | direct | 482 | 0 | 0 | ========! |
-| Barium-LightCondensed | direct | 482 | 0 | 0 | ========! |
-| Barium-LightSemiCondensed | direct | 482 | 0 | 0 | ========! |
-| Barium-Regular | direct | 482 | 0 | 0 | ========! |
-| Barium-SemiBold | direct | 482 | 0 | 0 | ========! |
-| Barium-SemiBoldCondensed | direct | 482 | 0 | 0 | ========! |
-| Barium-SemiBoldSemiCondensed | direct | 482 | 0 | 0 | ========! |
-| Barium-SemiCondensed | direct | 482 | 0 | 0 | ========! |
-| Barium-SemiLight | direct | 482 | 0 | 0 | ========! |
-| Barium-SemiLightCondensed | direct | 482 | 0 | 0 | ========! |
-| Barium-SemiLightSemiCondensed | direct | 482 | 0 | 0 | ========! |
+| Barium-Bold | direct | 647 | 0 | 0 | ========! |
+| Barium-BoldCondensed | direct | 647 | 0 | 0 | ========! |
+| Barium-BoldSemiCondensed | direct | 647 | 0 | 0 | ========! |
+| Barium-Condensed | direct | 647 | 0 | 0 | ========! |
+| Barium-Light | direct | 647 | 0 | 0 | ========! |
+| Barium-LightCondensed | direct | 647 | 0 | 0 | ========! |
+| Barium-LightSemiCondensed | direct | 647 | 0 | 0 | ========! |
+| Barium-Regular | direct | 647 | 0 | 0 | ========! |
+| Barium-SemiBold | direct | 647 | 0 | 0 | ========! |
+| Barium-SemiBoldCondensed | direct | 647 | 0 | 0 | ========! |
+| Barium-SemiBoldSemiCondensed | direct | 647 | 0 | 0 | ========! |
+| Barium-SemiCondensed | direct | 647 | 0 | 0 | ========! |
+| Barium-SemiLight | direct | 647 | 0 | 0 | ========! |
+| Barium-SemiLightCondensed | direct | 647 | 0 | 0 | ========! |
+| Barium-SemiLightSemiCondensed | direct | 647 | 0 | 0 | ========! |
+
+Barium-Bold matches 165 of 165 Greek and Cyrillic letters.
+
+Barium-BoldCondensed matches 165 of 165 Greek and Cyrillic letters.
+
+Barium-BoldSemiCondensed matches 165 of 165 Greek and Cyrillic letters.
+
+Barium-Condensed matches 165 of 165 Greek and Cyrillic letters.
+
+Barium-Light matches 165 of 165 Greek and Cyrillic letters.
+
+Barium-LightCondensed matches 165 of 165 Greek and Cyrillic letters.
+
+Barium-LightSemiCondensed matches 165 of 165 Greek and Cyrillic letters.
+
+Barium-Regular matches 165 of 165 Greek and Cyrillic letters.
+
+Barium-SemiBold matches 165 of 165 Greek and Cyrillic letters.
+
+Barium-SemiBoldCondensed matches 165 of 165 Greek and Cyrillic letters.
+
+Barium-SemiBoldSemiCondensed matches 165 of 165 Greek and Cyrillic letters.
+
+Barium-SemiCondensed matches 165 of 165 Greek and Cyrillic letters.
+
+Barium-SemiLight matches 165 of 165 Greek and Cyrillic letters.
+
+Barium-SemiLightCondensed matches 165 of 165 Greek and Cyrillic letters.
+
+Barium-SemiLightSemiCondensed matches 165 of 165 Greek and Cyrillic letters.
 
 ## Argon Rounded 1.001 (partial)
 

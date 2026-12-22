@@ -1,14 +1,15 @@
-# Barium 1.001
+# Barium 1.002
 
 [Current pack checks](../../../docs/quality/barium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
-[Measured widths](../../../docs/widths.md). 482 of 482 shared characters match in width across 15 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
+[Measured widths](../../../docs/widths.md). 647 of 647 shared characters match in width across 15 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
 
-Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).
+The names, version and letters are set at source. See [the reproducible build](../source/README.md).
 
 Barium is a DIN-style sans for interfaces, signs and tables that ask for **Bahnschrift**. The audit covers fifteen named styles.
 
-- Version: 1.001 (16 December 2026).
+- Version: 1.002 (22 December 2026).
+- Greek and Cyrillic: **Sofia Sans** 4.101 by Botio Nikoltchev and Ani Petrova (Lettersoup), from Google Fonts, in its Semi Condensed, Condensed and Extra Condensed widths. The unmodified files are in `source/sofiasans/`.
 - Base: **Barlow** 1.408 by Jeremy Tribby (Google Fonts), in its three widths: Barlow, Barlow Semi Condensed and
   Barlow Condensed. The unmodified files used are in `source/barlow/`, `source/barlowsemicondensed/` and
   `source/barlowcondensed/`.
@@ -19,8 +20,9 @@ Barium is a DIN-style sans for interfaces, signs and tables that ask for **Bahns
   names, and it comes in three widths, which Bahnschrift needs.
 - Licence: **SIL Open Font License 1.1** (see `OFL.txt`). Checked:
   - Modifying and redistributing is allowed under the OFL.
-  - Barlow declares no Reserved Font Name; Barium uses none of its names.
+  - Barlow and Sofia Sans declare no Reserved Font Name; Barium uses neither name.
   - The Barlow copyright line is kept, with "Modifications (c) 2026 Rizonetech / Impossible OS" added.
+  - The Sofia Sans copyright line is added to `OFL.txt` and the name table.
   - 28 currency signs come from Argon (the collection's Arial stand-in, a modified Arimo, also OFL); the Arimo
     copyright line is added to `OFL.txt` and the name table.
   - "Bahnschrift" is Microsoft's font name; Barium does not use the word in any font name.
@@ -73,9 +75,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
 Checked by script against the fifteen named Bahnschrift styles. Results are in
 `docs/checks/metric-check-1.000.txt`.
 
-- **Advance widths.** All 482 characters that Barium and Bahnschrift share take the exact width of the matching
-  Bahnschrift style, in every one of the fifteen styles. Bahnschrift has 414 more characters that Barium does
-  not (Greek, Cyrillic and some African Latin letters, see Coverage).
+- **Advance widths.** All 647 characters that Barium and Bahnschrift share have the same width, in all fifteen styles. That includes every Greek and Cyrillic letter of Barium.
 - **Line spacing.** The eight numeric fields agree with Bahnschrift. The useTypoMetrics flag differs, so applications may choose different metrics.
 - **How.** Each outline moved sideways, with the width change shared between its side bearings. Where a style
   was on the whole narrower than its Barlow width, the letters were first narrowed with their stems kept at
@@ -90,12 +90,20 @@ Checked by script against the fifteen named Bahnschrift styles. Results are in
 
 ## Coverage
 
-563 characters per style (Barlow has 525): Western, Central and Eastern European Latin, Vietnamese, figures,
-a wide set of currency signs, punctuation and the basic math signs.
+728 characters per style (Barlow has 525): Western, Central and Eastern European Latin, Vietnamese, Greek, Cyrillic, figures, a wide set of currency signs, punctuation and the basic math signs.
+
+### Which Greek and Cyrillic letters does it have?
+
+It has the 73 characters of monotonic Greek and the 96 letters of Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian, plus the Ukrainian apostrophe. Barlow already drew Δ, Ω, μ and π, and they stay as they were. The others are fitted from Sofia Sans, with the stems of Barium and the advances of Bahnschrift. Text marked as Bulgarian gets the Bulgarian shapes, for example of в, д, ж, к and л. Sofia Sans has no Serbian or Macedonian forms, so that text shows the Russian ones. The Bulgarian т with three stems is left out, because its stems close up in the cell of the standard letter, so those texts show the standard т.
+
+No native reader has reviewed the Greek and Cyrillic letters.
+
+### What does Bahnschrift cover that this font does not?
+
+[Microsoft's Bahnschrift page](https://learn.microsoft.com/en-us/typography/font-list/bahnschrift) lists Latin, Greek and Cyrillic with Bulgarian, Macedonian and Serbian forms, and code pages 1250 (Eastern Europe), 1251 (Cyrillic), 1252 (Latin 1), 1253 (Greek), 1254 (Turkish), 1257 (Baltic) and 1258 (Vietnamese).
 
 Not covered, though Bahnschrift has them:
-- **Greek and Cyrillic** (about 390 characters). Barlow has neither, and drawing them is design work beyond this
-  release.
+- **Serbian and Macedonian forms**, and the Cyrillic and Greek letters outside the seven languages above.
 - **Most African Latin letters**: Ɓ Ɗ Ɖ Ɛ ɛ Ƒ Ɣ ɣ Ƙ ƙ Ʋ ʋ Ƴ ƴ Ʒ ʃ and a few more. Only Ɔ ɔ Ǝ ǝ were added.
 
 ## How it was checked

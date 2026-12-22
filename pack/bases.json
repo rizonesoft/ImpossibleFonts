@@ -741,6 +741,12 @@
       "version": "2.003",
       "address": "families/copper/source/base/ComicNeue-Regular.ttf",
       "sha256": "a0ee5a37c8b27c4db0700137d928598b1e23b0089e1546a8961909176b779360"
+    },
+    {
+      "name": "PlaypenSans[wght].ttf",
+      "version": "2.000",
+      "address": "families/copper/source/base/PlaypenSans[wght].ttf",
+      "sha256": "e083f9da8be210e08ea982ab510894641aab37590e70620d6db73f8de881ec4a"
     }
   ],
   "manganese-math": [
@@ -1100,6 +1106,12 @@
       "version": "2.116",
       "address": "families/iridium/source/anton/Anton-Regular.ttf",
       "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab"
+    },
+    {
+      "name": "SofiaSansExtraCondensed[wght].ttf",
+      "version": "4.101",
+      "address": "families/iridium/source/sofiasans/SofiaSansExtraCondensed[wght].ttf",
+      "sha256": "69b42c883ad334def49b044fffa5391358f6b1a668259f18fdcdc0bfe854fc45"
     }
   ],
   "francium": [
@@ -1114,6 +1126,12 @@
       "version": "3.000",
       "address": "families/francium/source/librefranklin/LibreFranklin[wght].ttf",
       "sha256": "2329f394b10ed1c71107df20fddc11e2bb1b68c1ecbb385f975b36fd64a971f8"
+    },
+    {
+      "name": "Commissioner[FLAR,VOLM,slnt,wght].ttf",
+      "version": "1.012",
+      "address": "families/francium/source/commissioner/Commissioner[FLAR,VOLM,slnt,wght].ttf",
+      "sha256": "866b403dd8ab4168858e1e8fca6485eea5c3ea7b99f7342039d083f28d561912"
     }
   ],
   "barium": [
@@ -1206,6 +1224,24 @@
       "version": "1.408",
       "address": "families/barium/source/barlowsemicondensed/BarlowSemiCondensed-SemiBold.ttf",
       "sha256": "bd299f4bc5b44d30be8d42e9bad3a5df7d66af1cd55d0ed72a8b8916360a1424"
+    },
+    {
+      "name": "SofiaSansSemiCondensed[wght].ttf",
+      "version": "4.101",
+      "address": "families/barium/source/sofiasans/SofiaSansSemiCondensed[wght].ttf",
+      "sha256": "7942e1c0b370cb5fe8dbf3584a3f38a913ad84a27e13e74ccd0e547e43d57a1f"
+    },
+    {
+      "name": "SofiaSansCondensed[wght].ttf",
+      "version": "4.101",
+      "address": "families/barium/source/sofiasans/SofiaSansCondensed[wght].ttf",
+      "sha256": "3282c4e1a09d14e91c5fdb10aadee93048d017fa00f857f43fdcc29c989221fd"
+    },
+    {
+      "name": "SofiaSansExtraCondensed[wght].ttf",
+      "version": "4.101",
+      "address": "families/barium/source/sofiasans/SofiaSansExtraCondensed[wght].ttf",
+      "sha256": "69b42c883ad334def49b044fffa5391358f6b1a668259f18fdcdc0bfe854fc45"
     }
   ],
   "argon-rounded": [],

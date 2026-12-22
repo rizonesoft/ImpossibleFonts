@@ -1,13 +1,13 @@
-# Copper 1.001
+# Copper 1.002
 
 [Current pack checks](../../../docs/quality/copper.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
-[Measured widths](../../../docs/widths.md). 421 to 427 of 433 shared characters match in width across 4 directly compared styles. All line fields match. Light has no direct counterpart. Shaping and fallback can change line breaks.
+[Measured widths](../../../docs/widths.md). 586 to 592 of 598 shared characters match in width across 4 directly compared styles. All line fields match. Light has no direct counterpart. Shaping and fallback can change line breaks.
 
 Copper is the Impossible OS casual handwriting face for documents and web pages that ask for **Comic Sans MS**. It is a
 modified version of **Comic Neue** by Craig Rozynski, an open-source face drawn as a tidier take on the same
 comic-lettering style. It has six styles (Light, Light Italic, Regular, Italic, Bold, Bold Italic), covers Latin
-(Western, Central and Eastern European, Turkish, Baltic, Welsh, Maltese and the South African languages), and uses Comic Sans MS line metrics in the four directly measured styles.
+(Western, Central and Eastern European, Turkish, Baltic, Welsh, Maltese and the South African languages), Greek and Cyrillic, and uses Comic Sans MS line metrics in the four directly measured styles.
 
 ![Comic Neue and Copper compared](images/before-after.png)
 
@@ -32,8 +32,8 @@ Copper Light and Light Italic have no Comic Sans MS counterpart. They keep the l
 - **Licence:** SIL Open Font License 1.1 (`../OFL.txt`). Comic Neue declares **no Reserved Font Name**, so the name
   could have been kept; it was changed to Copper anyway, and Comic Neue is credited in the designer and description
   records. The OFL allows Copper to be bundled with Impossible OS, embedded in documents and served as a web font.
-- **Copyright line in every font:** `Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue).
-  Modifications (c) 2026 Rizonetech / Impossible OS.`
+- **Greek and Cyrillic:** Playpen Sans 2.000 by TypeTogether, the variable version from Google Fonts, also under the OFL without a reserved name. The unmodified file is in `source/base/`.
+- **Copyright line in every font:** `Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue). Greek and Cyrillic: Copyright 2023 The Playpen Sans Project Authors (https://github.com/TypeTogether/Playpen-Sans). Modifications (c) 2026 Rizonetech / Impossible OS.`
 
 ## Name clash
 
@@ -49,12 +49,12 @@ designer with either installed would see two families of the same name.
 
 The private comparison checks shared advances and vertical spacing. The reference fonts and their measurements remain on the licensed host.
 
-| Style | Compared with | Same width (of 433 shared characters) |
+| Style | Compared with | Same width (of 598 shared characters) |
 |---|---|---|
-| Regular | Comic Sans MS | 423 (97.7 %) |
-| Italic | Comic Sans MS Italic | 425 (98.2 %) |
-| Bold | Comic Sans MS Bold | 427 (98.6 %) |
-| Bold Italic | Comic Sans MS Bold Italic | 421 (97.2 %) |
+| Regular | Comic Sans MS | 588 (98.3 %) |
+| Italic | Comic Sans MS Italic | 590 (98.7 %) |
+| Bold | Comic Sans MS Bold | 592 (99.0 %) |
+| Bold Italic | Comic Sans MS Bold Italic | 586 (98.0 %) |
 
 - **Matched:** every basic and accented Latin letter except those listed below, all digits, punctuation, spaces, the
   currency signs Copper has, the maths signs, box drawing and the symbols added in this version.
@@ -65,8 +65,8 @@ The private comparison checks shared advances and vertical spacing. The referenc
     without looking broken, and narrowing the neighbours is worse);
   - in some styles **ß ÿ ą ł ţ** (Comic Neue's tails and descenders reach further than Comic Sans's);
   - in Bold Italic also **C** and its accented forms and **P**.
-- **Not covered at all:** about 270 Comic Sans MS characters, mostly Greek and Cyrillic (Comic Neue has neither), plus
-  a few signs (₤ ₧ ₹ ₺ ₻ ₼ ₾ ℓ Ω ℮ ∂) and the Armenian ligatures. Text in those scripts falls back to another font.
+- **Not in Comic Sans MS:** Ѝ, ѝ and ʼ (U+02BC). They take the widths of И, и and the curly apostrophe.
+- **Not covered at all:** the Greek and Cyrillic letters of Comic Sans MS outside the languages under Coverage, a few signs (₤ ₧ ₹ ₺ ₻ ₼ ₾ ℓ ℮ ∂) and the Armenian ligatures. That text falls back to another font.
 - **How:** the outlines were scaled up uniformly by 12 % (Comic Neue is drawn smaller on the em than Comic Sans MS),
   then moved sideways inside Comic Sans MS's widths, with the width change shared between the two side bearings in
   proportion to them (evenly for small marks and superiors, so they stay centred). No letter was stretched or
@@ -104,16 +104,26 @@ The private comparison checks shared advances and vertical spacing. The referenc
 
 | | Comic Neue | Copper |
 |---|---|---|
-| Characters per style (upright / italic) | 303 / 319 | 461 / 463 |
-| Glyphs per style (upright / italic) | 328 / 344 | 509 / 511 |
+| Characters per style (upright / italic) | 303 / 319 | 629 / 631 |
+| Glyphs per style (upright / italic) | 328 / 344 | 688 / 690 |
 
 Languages: all Latin-script European languages (Western, Central and Eastern European, Baltic, Turkish, Maltese,
 Welsh, Sámi letters ŋ Ŋ), Afrikaans, Zulu, Xhosa, Sotho, Tswana, Venda, Tsonga and the other South African languages
-written in Latin, Esperanto. Not covered: Greek, Cyrillic, Vietnamese and other scripts.
+written in Latin, Esperanto, Greek, Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian. Not covered: Vietnamese and other scripts.
+
+### Which Greek and Cyrillic letters does it have?
+
+It has the 73 characters of monotonic Greek, the 96 letters of the six Cyrillic languages above and the Ukrainian apostrophe. They are fitted from Playpen Sans, with the pen width of each Copper style and the advances of Comic Sans MS. The italics are the same letters at the slant of Copper. Text marked as Bulgarian, Serbian or Macedonian gets its own forms of a few letters. The Bulgarian and Serbian т with three stems is left out, because its stems close up in the cell of the standard letter, so those texts show the standard т.
+
+No native reader has reviewed the Greek and Cyrillic letters.
+
+### What does Comic Sans MS cover that this font does not?
+
+[Microsoft's Comic Sans MS page](https://learn.microsoft.com/en-us/typography/font-list/comic-sans-ms) lists the Latin, Greek and Cyrillic scripts and code pages 1250 (Eastern Europe), 1251 (Cyrillic), 1252 (Latin 1), 1253 (Greek), 1254 (Turkish) and 1257 (Baltic).
 
 ## OpenType features
 
-GSUB: `aalt ccmp case frac numr dnom sups subs sinf ordn tnum`. GPOS: `kern mark`.
+GSUB: `aalt ccmp case frac locl numr dnom sups subs sinf ordn tnum`. GPOS: `kern mark`.
 
 ## Styles and files
 
@@ -147,7 +157,6 @@ GSUB: `aalt ccmp case frac numr dnom sups subs sinf ordn tnum`. GPOS: `kern mark
 
 - **Clipping in older Windows apps.** In GDI, Ǻ, Ǽ, Ǿ and some stacked accents can lose pixels.
 - **G and a handful of other letters** keep Comic Neue's width (see above).
-- **No Greek or Cyrillic.** Comic Neue has neither; drawing a full Greek and Cyrillic set would be a separate project.
 - **Upright symbols in the italics.** Box drawing stays upright in the italics, as box drawing must.
 - **Kerned text** can differ by a few units from Comic Sans MS (see Metric compatibility).
 - **Name clash** with two lesser-known fonts called Copper (see above).
@@ -172,6 +181,10 @@ GSUB: `aalt ccmp case frac numr dnom sups subs sinf ordn tnum`. GPOS: `kern mark
 ## Building
 
 See [the source instructions](../source/README.md) for the pinned inputs, private selection and isolated rebuild command.
+
+## Release 1.002
+
+Adds 168 Greek and Cyrillic characters in all six styles and their web fonts. The earlier characters keep their drawings and spacing.
 
 ## Release 1.001
 

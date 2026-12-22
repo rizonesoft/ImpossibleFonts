@@ -1,6 +1,6 @@
 # Building Copper
 
-The open base is Comic Neue. The [input catalogue](../../../pack/bases.json) records each source, version and SHA-256 digest. Light and Light Italic borrow the Regular and Italic reference records. Keep the original widths where fitting would cause collisions.
+The open base is Comic Neue. Greek and Cyrillic come from Playpen Sans, fitted by `families/barium/source/display_scripts.py`, which the isolated build copies in. The [input catalogue](../../../pack/bases.json) records each source, version and SHA-256 digest. Light and Light Italic borrow the Regular and Italic reference records. Keep the original widths where fitting would cause collisions.
 
 Use WSL with a licensed Windows installation, bubblewrap, uv in ~/.local/bin and Python 3.13 available to uv. From the repository root follow [private measurements](../../../docs/private-metrics.md) to configure the owner-only directory outside the checkout. Run `uv run --no-project --with-requirements tools/requirements.txt python tools/measure.py` and select its private digest with IMPOSSIBLE_METRICS. Keep the digest and snapshot private.
 

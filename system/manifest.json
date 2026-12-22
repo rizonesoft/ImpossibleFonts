@@ -956,7 +956,7 @@
    "name": "Barium",
    "role": "document",
    "replaces": "Bahnschrift",
-   "version": "1.001",
+   "version": "1.002",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1028,7 +1028,7 @@
    "name": "Copper",
    "role": "document",
    "replaces": "Comic Sans MS, Comic Sans",
-   "version": "1.001",
+   "version": "1.002",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1037,7 +1037,7 @@
    "name": "Francium",
    "role": "document",
    "replaces": "Franklin Gothic Book, Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond",
-   "version": "1.002",
+   "version": "1.003",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1082,7 +1082,7 @@
    "name": "Iridium",
    "role": "document",
    "replaces": "Impact",
-   "version": "1.001",
+   "version": "1.002",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -3812,8 +3812,8 @@
   {
    "file": "Barium-Bold.ttf",
    "slug": "barium",
-   "bytes": 144908,
-   "sha256": "e323987650e1034cdb97da6ea81ee12058887250973ae54747bdf8f81425beae",
+   "bytes": 209952,
+   "sha256": "b3b3633af1168a1bf2fe22c4672ea51a9ad6239546d3df1e836609aea2d75ab4",
    "faces": [
     {
      "family": "Barium",
@@ -3833,12 +3833,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -3847,6 +3850,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -3859,7 +3867,7 @@
        "assigned": 65
       }
      ],
-     "characters": 563,
+     "characters": 728,
      "embedding": 0,
      "index": 0
     }
@@ -3869,8 +3877,8 @@
   {
    "file": "Barium-BoldCondensed.ttf",
    "slug": "barium",
-   "bytes": 141996,
-   "sha256": "ffa8f01ce5f3abd6cf77a9c68da999b4c2b8ab6d56ff96be12516e87d46df2da",
+   "bytes": 199220,
+   "sha256": "eb7ee93aeed958137dc6d8656ba182f584ab00298a5a1c43b157d1388ddef96f",
    "faces": [
     {
      "family": "Barium",
@@ -3890,12 +3898,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -3904,6 +3915,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -3916,7 +3932,7 @@
        "assigned": 65
       }
      ],
-     "characters": 563,
+     "characters": 728,
      "embedding": 0,
      "index": 0
     }
@@ -3926,8 +3942,8 @@
   {
    "file": "Barium-BoldSemiCondensed.ttf",
    "slug": "barium",
-   "bytes": 146780,
-   "sha256": "530f3ddb29a8109e6fe8e68fd7d02e2a8870505d6e3a4ade8dd006ca10973036",
+   "bytes": 208428,
+   "sha256": "d0988a2ccb5a8a1b45affc03364ab280bab39ec5515a2229094068dfff8574b0",
    "faces": [
     {
      "family": "Barium",
@@ -3947,12 +3963,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -3961,6 +3980,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -3973,7 +3997,7 @@
        "assigned": 65
       }
      ],
-     "characters": 563,
+     "characters": 728,
      "embedding": 0,
      "index": 0
     }
@@ -3983,8 +4007,8 @@
   {
    "file": "Barium-Condensed.ttf",
    "slug": "barium",
-   "bytes": 138824,
-   "sha256": "78d1aae61a3afcac0d6d055b4de70c22546e90a876f525ba15e23625e003ef11",
+   "bytes": 195500,
+   "sha256": "0345ec5dc378b14e3a5256035e72d2188664659181a59d0893ce68f3de4fffa8",
    "faces": [
     {
      "family": "Barium",
@@ -4004,12 +4028,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -4018,6 +4045,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -4030,7 +4062,7 @@
        "assigned": 65
       }
      ],
-     "characters": 563,
+     "characters": 728,
      "embedding": 0,
      "index": 0
     }
@@ -4040,8 +4072,8 @@
   {
    "file": "Barium-Light.ttf",
    "slug": "barium",
-   "bytes": 137164,
-   "sha256": "7eb5e2d38c155500a3bb68c5e64af49a98f2bbd87a26c0a62efe62d33d4b1dfe",
+   "bytes": 200988,
+   "sha256": "6d10ef1489b243fd529a9f055277029ba4837ccc7712580e9cfb49e02688c38f",
    "faces": [
     {
      "family": "Barium",
@@ -4061,12 +4093,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -4075,6 +4110,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -4087,7 +4127,7 @@
        "assigned": 65
       }
      ],
-     "characters": 563,
+     "characters": 728,
      "embedding": 0,
      "index": 0
     }
@@ -4097,8 +4137,8 @@
   {
    "file": "Barium-LightCondensed.ttf",
    "slug": "barium",
-   "bytes": 132024,
-   "sha256": "779a09e5fc6771a12ba441620755788a523caab5ec6ae55d7d3c76e1b17d2bff",
+   "bytes": 185524,
+   "sha256": "7e174228d3e404a2547ae81768a9d4a6953ec0070b0007680b97fbcbab9c4470",
    "faces": [
     {
      "family": "Barium",
@@ -4118,12 +4158,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -4132,6 +4175,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -4144,7 +4192,7 @@
        "assigned": 65
       }
      ],
-     "characters": 563,
+     "characters": 728,
      "embedding": 0,
      "index": 0
     }
@@ -4154,8 +4202,8 @@
   {
    "file": "Barium-LightSemiCondensed.ttf",
    "slug": "barium",
-   "bytes": 144356,
-   "sha256": "7c56dd77c5b0f7b651343b065134a8f4f722767b50910a56a83bb4e1fec4da2e",
+   "bytes": 199048,
+   "sha256": "8085ccdcfcae44d515357cd1bad3eff617b64969bbff32709cc3cdb056bf802e",
    "faces": [
     {
      "family": "Barium",
@@ -4175,12 +4223,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -4189,6 +4240,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -4201,7 +4257,7 @@
        "assigned": 65
       }
      ],
-     "characters": 563,
+     "characters": 728,
      "embedding": 0,
      "index": 0
     }
@@ -4211,8 +4267,8 @@
   {
    "file": "Barium-Regular.ttf",
    "slug": "barium",
-   "bytes": 139408,
-   "sha256": "7f04fe8430c1cd3a3287a0d65fb1af3bf8681554d76bce3beec8890f4b3a0c2d",
+   "bytes": 202484,
+   "sha256": "240bdf343bb3be4837e4e830fed001636710d0c1e90f37076e92877c14990c78",
    "faces": [
     {
      "family": "Barium",
@@ -4232,12 +4288,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -4246,6 +4305,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -4258,7 +4322,7 @@
        "assigned": 65
       }
      ],
-     "characters": 563,
+     "characters": 728,
      "embedding": 0,
      "index": 0
     }
@@ -4268,8 +4332,8 @@
   {
    "file": "Barium-SemiBold.ttf",
    "slug": "barium",
-   "bytes": 141464,
-   "sha256": "9c1556deb42e8d1d0a4d5a0aa0a1fd5f64dd0e29ddc63b48f418a59b8ecaee71",
+   "bytes": 205952,
+   "sha256": "f86845a538ea761bfb6363c019546ca8bcc4e7751bd302ca4e42685756af830d",
    "faces": [
     {
      "family": "Barium",
@@ -4289,12 +4353,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -4303,6 +4370,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -4315,7 +4387,7 @@
        "assigned": 65
       }
      ],
-     "characters": 563,
+     "characters": 728,
      "embedding": 0,
      "index": 0
     }
@@ -4325,8 +4397,8 @@
   {
    "file": "Barium-SemiBoldCondensed.ttf",
    "slug": "barium",
-   "bytes": 140496,
-   "sha256": "0d3f97826a68b63859938bad02e36ab62dd96eea81b1209f2c91ffd0b63a59d8",
+   "bytes": 195736,
+   "sha256": "55f8ff03bd4fe50c19c4547452cbda1e20d468b98ea21542b7d797363b609eff",
    "faces": [
     {
      "family": "Barium",
@@ -4346,12 +4418,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -4360,6 +4435,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -4372,7 +4452,7 @@
        "assigned": 65
       }
      ],
-     "characters": 563,
+     "characters": 728,
      "embedding": 0,
      "index": 0
     }
@@ -4382,8 +4462,8 @@
   {
    "file": "Barium-SemiBoldSemiCondensed.ttf",
    "slug": "barium",
-   "bytes": 145896,
-   "sha256": "15800de918297bb8fb191aba32368a7882699879ca39c990f8852bd7a270d321",
+   "bytes": 202296,
+   "sha256": "30fbf51c762763fc66d41fe5a3156e511bdaf701c2171c15bc8d906f2be4e29a",
    "faces": [
     {
      "family": "Barium",
@@ -4403,12 +4483,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -4417,6 +4500,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -4429,7 +4517,7 @@
        "assigned": 65
       }
      ],
-     "characters": 563,
+     "characters": 728,
      "embedding": 0,
      "index": 0
     }
@@ -4439,8 +4527,8 @@
   {
    "file": "Barium-SemiCondensed.ttf",
    "slug": "barium",
-   "bytes": 141428,
-   "sha256": "11dcb7f511c92a8fb5be944fd56aee269c5407964c842a2727c1405d3d5180e6",
+   "bytes": 197440,
+   "sha256": "b517c775e1d141c5e4084aa3ebfdca723dcde476ce7547c8f4e93900b9bbbc6b",
    "faces": [
     {
      "family": "Barium",
@@ -4460,12 +4548,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -4474,6 +4565,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -4486,7 +4582,7 @@
        "assigned": 65
       }
      ],
-     "characters": 563,
+     "characters": 728,
      "embedding": 0,
      "index": 0
     }
@@ -4496,8 +4592,8 @@
   {
    "file": "Barium-SemiLight.ttf",
    "slug": "barium",
-   "bytes": 139132,
-   "sha256": "9be0cc593bb92022f68e911e9d71468ab0badc068577e9c7f0f22964ee053039",
+   "bytes": 199528,
+   "sha256": "4b336c48a86df124b890f77c45c83620eaa0b75e14bdfe428c433643aa435c6c",
    "faces": [
     {
      "family": "Barium",
@@ -4517,12 +4613,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -4531,6 +4630,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -4543,7 +4647,7 @@
        "assigned": 65
       }
      ],
-     "characters": 563,
+     "characters": 728,
      "embedding": 0,
      "index": 0
     }
@@ -4553,8 +4657,8 @@
   {
    "file": "Barium-SemiLightCondensed.ttf",
    "slug": "barium",
-   "bytes": 138016,
-   "sha256": "dd2566c2d736c72df4ae28603566096a3e6dd07245fc1ecc61b8daaa4d4c52e2",
+   "bytes": 192740,
+   "sha256": "1160f1635d01b7fa8c5dc1a3459f3fa9858496bf54001ccac7e1812893edf510",
    "faces": [
     {
      "family": "Barium",
@@ -4574,12 +4678,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -4588,6 +4695,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -4600,7 +4712,7 @@
        "assigned": 65
       }
      ],
-     "characters": 563,
+     "characters": 728,
      "embedding": 0,
      "index": 0
     }
@@ -4610,8 +4722,8 @@
   {
    "file": "Barium-SemiLightSemiCondensed.ttf",
    "slug": "barium",
-   "bytes": 142428,
-   "sha256": "63c8a80e635e6f2faca71b03e524c128180c4e88c43a8650a1b4326003d63806",
+   "bytes": 200512,
+   "sha256": "72932e46734dce3c32a2aaea47eed570bb658cc71845ab9b99bc7aa25c0eadb2",
    "faces": [
     {
      "family": "Barium",
@@ -4631,12 +4743,15 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
       29
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -4645,6 +4760,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -4657,7 +4777,7 @@
        "assigned": 65
       }
      ],
-     "characters": 563,
+     "characters": 728,
      "embedding": 0,
      "index": 0
     }
@@ -7933,8 +8053,8 @@
   {
    "file": "Copper-Bold.ttf",
    "slug": "copper",
-   "bytes": 79384,
-   "sha256": "c4fe990e9ab70dd91e8f39fc33b9ae1c058e452fb311ea86ca5a1b6abdff0ff5",
+   "bytes": 164196,
+   "sha256": "0439b0e1a90905c8921d0f6ea4ac7231acce5c89a5e95f1e79573d7ddb45dc86",
    "faces": [
     {
      "family": "Copper",
@@ -7953,9 +8073,13 @@
      "encoding": "unicode",
      "code_page_bits": [
       0,
-      1
+      1,
+      2,
+      3
      ],
      "scripts": [
+      "Cyrl",
+      "Grek",
       "Latn"
      ],
      "blocks": [
@@ -7963,6 +8087,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -7975,7 +8104,7 @@
        "assigned": 65
       }
      ],
-     "characters": 461,
+     "characters": 629,
      "embedding": 0,
      "index": 0
     }
@@ -7985,8 +8114,8 @@
   {
    "file": "Copper-BoldItalic.ttf",
    "slug": "copper",
-   "bytes": 79408,
-   "sha256": "512c0690eca8d6502e6951f3c9fc5ce190dea4ad053484b2b4882170fd8da2e7",
+   "bytes": 164800,
+   "sha256": "9418483d40fe2d8c603f0e6532031a9f71fe34c37391c02b2455756b16cd2f33",
    "faces": [
     {
      "family": "Copper",
@@ -8005,9 +8134,13 @@
      "encoding": "unicode",
      "code_page_bits": [
       0,
-      1
+      1,
+      2,
+      3
      ],
      "scripts": [
+      "Cyrl",
+      "Grek",
       "Latn"
      ],
      "blocks": [
@@ -8015,6 +8148,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -8027,7 +8165,7 @@
        "assigned": 65
       }
      ],
-     "characters": 463,
+     "characters": 631,
      "embedding": 0,
      "index": 0
     }
@@ -8037,8 +8175,8 @@
   {
    "file": "Copper-Italic.ttf",
    "slug": "copper",
-   "bytes": 78340,
-   "sha256": "9bcdad01675eaa2f144146d60554d2b33dc17bc31931d9342b8ada901e1836dd",
+   "bytes": 156012,
+   "sha256": "b2acfe94b5fdf9a611007713d0611466235e57681147c22dbc2570aace576bf8",
    "faces": [
     {
      "family": "Copper",
@@ -8057,9 +8195,13 @@
      "encoding": "unicode",
      "code_page_bits": [
       0,
-      1
+      1,
+      2,
+      3
      ],
      "scripts": [
+      "Cyrl",
+      "Grek",
       "Latn"
      ],
      "blocks": [
@@ -8067,6 +8209,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -8079,7 +8226,7 @@
        "assigned": 65
       }
      ],
-     "characters": 463,
+     "characters": 631,
      "embedding": 0,
      "index": 0
     }
@@ -8089,8 +8236,8 @@
   {
    "file": "Copper-Light.ttf",
    "slug": "copper",
-   "bytes": 84020,
-   "sha256": "3639a304f58577e66e571f75471569f870d6f1f8296650c7864feba686da1b74",
+   "bytes": 159832,
+   "sha256": "bcf2ab5dca8d318e9d380bf022024689116701969ef4e2456872437d72d5034f",
    "faces": [
     {
      "family": "Copper",
@@ -8109,9 +8256,13 @@
      "encoding": "unicode",
      "code_page_bits": [
       0,
-      1
+      1,
+      2,
+      3
      ],
      "scripts": [
+      "Cyrl",
+      "Grek",
       "Latn"
      ],
      "blocks": [
@@ -8119,6 +8270,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -8131,7 +8287,7 @@
        "assigned": 65
       }
      ],
-     "characters": 461,
+     "characters": 629,
      "embedding": 0,
      "index": 0
     }
@@ -8141,8 +8297,8 @@
   {
    "file": "Copper-LightItalic.ttf",
    "slug": "copper",
-   "bytes": 76744,
-   "sha256": "6509abffdf6aa651b7e8ff080a6718d920fbbafede1af7ee1bb85decce3db979",
+   "bytes": 154620,
+   "sha256": "6c36cc37f1b44235de4cf4f58107f12f01c52214d0300ace1fc1810a1239adb6",
    "faces": [
     {
      "family": "Copper",
@@ -8161,9 +8317,13 @@
      "encoding": "unicode",
      "code_page_bits": [
       0,
-      1
+      1,
+      2,
+      3
      ],
      "scripts": [
+      "Cyrl",
+      "Grek",
       "Latn"
      ],
      "blocks": [
@@ -8171,6 +8331,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -8183,7 +8348,7 @@
        "assigned": 65
       }
      ],
-     "characters": 463,
+     "characters": 631,
      "embedding": 0,
      "index": 0
     }
@@ -8193,8 +8358,8 @@
   {
    "file": "Copper-Regular.ttf",
    "slug": "copper",
-   "bytes": 82196,
-   "sha256": "afa5752d8bd7f32a5c7f2e66a84e61af6c4b72a7f33d8674501f86e03de1a9fb",
+   "bytes": 161356,
+   "sha256": "fa62bc51b413e5a9607515d89dc19745acf99f215adbe044dfb6a4c3b461776b",
    "faces": [
     {
      "family": "Copper",
@@ -8213,9 +8378,13 @@
      "encoding": "unicode",
      "code_page_bits": [
       0,
-      1
+      1,
+      2,
+      3
      ],
      "scripts": [
+      "Cyrl",
+      "Grek",
       "Latn"
      ],
      "blocks": [
@@ -8223,6 +8392,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended-A",
@@ -8235,7 +8409,7 @@
        "assigned": 65
       }
      ],
-     "characters": 461,
+     "characters": 629,
      "embedding": 0,
      "index": 0
     }
@@ -8245,8 +8419,8 @@
   {
    "file": "Francium-Book.ttf",
    "slug": "francium",
-   "bytes": 185084,
-   "sha256": "f7abcc23f1861e01b0a1e627211082033a143c07596b59d8002b589b814d1239",
+   "bytes": 206952,
+   "sha256": "a67edbfedb510269859dfa73dc84717d4af13ecf5a0bcb66ca8a724d0cb306ad",
    "faces": [
     {
      "family": "Francium",
@@ -8267,10 +8441,15 @@
       0,
       1,
       2,
+      3,
       4,
       7,
       8,
-      29
+      29,
+      48,
+      49,
+      57,
+      60
      ],
      "scripts": [
       "Cyrl",
@@ -8289,6 +8468,11 @@
        "assigned": 248
       },
       {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
+      },
+      {
        "name": "Latin Extended Additional",
        "mapped": 164,
        "assigned": 256
@@ -8304,7 +8488,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1016,
+     "characters": 1085,
      "embedding": 0,
      "index": 0
     }
@@ -8314,8 +8498,8 @@
   {
    "file": "Francium-BookItalic.ttf",
    "slug": "francium",
-   "bytes": 201332,
-   "sha256": "b9cdf60ec7b215845918aeed980b95cc857c74b5f0064e48c31f666493f442bc",
+   "bytes": 221744,
+   "sha256": "07e86b087c1048af63000a0c04e3d44232d1df1e1c8fcfe26b26f69209f78305",
    "faces": [
     {
      "family": "Francium",
@@ -8336,10 +8520,15 @@
       0,
       1,
       2,
+      3,
       4,
       7,
       8,
-      29
+      29,
+      48,
+      49,
+      57,
+      60
      ],
      "scripts": [
       "Cyrl",
@@ -8358,6 +8547,11 @@
        "assigned": 248
       },
       {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
+      },
+      {
        "name": "Latin Extended Additional",
        "mapped": 164,
        "assigned": 256
@@ -8373,7 +8567,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1016,
+     "characters": 1085,
      "embedding": 0,
      "index": 0
     }
@@ -8383,8 +8577,8 @@
   {
    "file": "Francium-Demi.ttf",
    "slug": "francium",
-   "bytes": 189572,
-   "sha256": "5dabfe0cadcf708160888c4d00eb3d09ac26e65165366ad0407330caaed91f24",
+   "bytes": 210412,
+   "sha256": "6b958530854410554d2c598cd3c9a6918d0e7c53f36f08649c7d837e631ed943",
    "faces": [
     {
      "family": "Francium",
@@ -8405,10 +8599,15 @@
       0,
       1,
       2,
+      3,
       4,
       7,
       8,
-      29
+      29,
+      48,
+      49,
+      57,
+      60
      ],
      "scripts": [
       "Cyrl",
@@ -8427,6 +8626,11 @@
        "assigned": 248
       },
       {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
+      },
+      {
        "name": "Latin Extended Additional",
        "mapped": 164,
        "assigned": 256
@@ -8442,7 +8646,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1016,
+     "characters": 1085,
      "embedding": 0,
      "index": 0
     }
@@ -8452,8 +8656,8 @@
   {
    "file": "Francium-DemiCond.ttf",
    "slug": "francium",
-   "bytes": 191780,
-   "sha256": "01db920515f2452ea2706b947aa158f6f7d157789993a1fa93960d07814253a0",
+   "bytes": 210788,
+   "sha256": "8515615b1c2e542d1dfd2f4ca3f6d43dab47d47cc2a0a8adc5b76ec6bdb2b433",
    "faces": [
     {
      "family": "Francium",
@@ -8474,10 +8678,15 @@
       0,
       1,
       2,
+      3,
       4,
       7,
       8,
-      29
+      29,
+      48,
+      49,
+      57,
+      60
      ],
      "scripts": [
       "Cyrl",
@@ -8496,6 +8705,11 @@
        "assigned": 248
       },
       {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
+      },
+      {
        "name": "Latin Extended Additional",
        "mapped": 164,
        "assigned": 256
@@ -8511,7 +8725,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1016,
+     "characters": 1085,
      "embedding": 0,
      "index": 0
     }
@@ -8521,8 +8735,8 @@
   {
    "file": "Francium-DemiItalic.ttf",
    "slug": "francium",
-   "bytes": 205504,
-   "sha256": "c12fa9acc1d5662610d33ca8f6511cdf5ce0ea88ed8a0dbb50ad3c4f38733e09",
+   "bytes": 226832,
+   "sha256": "65182ba7ebb6d5e6c353e1400056bcd7e9868124d80946112b5b4468605e5211",
    "faces": [
     {
      "family": "Francium",
@@ -8543,10 +8757,15 @@
       0,
       1,
       2,
+      3,
       4,
       7,
       8,
-      29
+      29,
+      48,
+      49,
+      57,
+      60
      ],
      "scripts": [
       "Cyrl",
@@ -8565,6 +8784,11 @@
        "assigned": 248
       },
       {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
+      },
+      {
        "name": "Latin Extended Additional",
        "mapped": 164,
        "assigned": 256
@@ -8580,7 +8804,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1016,
+     "characters": 1085,
      "embedding": 0,
      "index": 0
     }
@@ -8590,8 +8814,8 @@
   {
    "file": "Francium-Heavy.ttf",
    "slug": "francium",
-   "bytes": 188216,
-   "sha256": "0fe8e1cb0ef07503b018ce216cbee31b180fd532b7ef5e59cfdfb10e77ef21db",
+   "bytes": 208404,
+   "sha256": "967c544d87739762614b36cc0d8f827dd4ee7d2777954c7c5b6b9c74d08fea73",
    "faces": [
     {
      "family": "Francium",
@@ -8612,10 +8836,15 @@
       0,
       1,
       2,
+      3,
       4,
       7,
       8,
-      29
+      29,
+      48,
+      49,
+      57,
+      60
      ],
      "scripts": [
       "Cyrl",
@@ -8634,6 +8863,11 @@
        "assigned": 248
       },
       {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
+      },
+      {
        "name": "Latin Extended Additional",
        "mapped": 164,
        "assigned": 256
@@ -8649,7 +8883,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1016,
+     "characters": 1085,
      "embedding": 0,
      "index": 0
     }
@@ -8659,8 +8893,8 @@
   {
    "file": "Francium-HeavyItalic.ttf",
    "slug": "francium",
-   "bytes": 207804,
-   "sha256": "63cee2c9fc42f4f9e450c5169c424ca7402779427c3e22537030d7ed48e5a3bf",
+   "bytes": 231548,
+   "sha256": "78e2c0cf7880cad159ec13ebbbe1b24e69898325c7c27dec99bfcb56b533cb87",
    "faces": [
     {
      "family": "Francium",
@@ -8681,10 +8915,15 @@
       0,
       1,
       2,
+      3,
       4,
       7,
       8,
-      29
+      29,
+      48,
+      49,
+      57,
+      60
      ],
      "scripts": [
       "Cyrl",
@@ -8703,6 +8942,11 @@
        "assigned": 248
       },
       {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
+      },
+      {
        "name": "Latin Extended Additional",
        "mapped": 164,
        "assigned": 256
@@ -8718,7 +8962,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1016,
+     "characters": 1085,
      "embedding": 0,
      "index": 0
     }
@@ -8728,8 +8972,8 @@
   {
    "file": "Francium-Medium.ttf",
    "slug": "francium",
-   "bytes": 186024,
-   "sha256": "edc5448fd051e9fbce65556c4667a238be5fc9ddec6f7628acd631ada55cce4e",
+   "bytes": 206852,
+   "sha256": "eeff9d93b119767a76e363a94e40c6df72b3ac6493051e151cb1bca8bf5e5995",
    "faces": [
     {
      "family": "Francium",
@@ -8750,10 +8994,15 @@
       0,
       1,
       2,
+      3,
       4,
       7,
       8,
-      29
+      29,
+      48,
+      49,
+      57,
+      60
      ],
      "scripts": [
       "Cyrl",
@@ -8772,6 +9021,11 @@
        "assigned": 248
       },
       {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
+      },
+      {
        "name": "Latin Extended Additional",
        "mapped": 164,
        "assigned": 256
@@ -8787,7 +9041,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1016,
+     "characters": 1085,
      "embedding": 0,
      "index": 0
     }
@@ -8797,8 +9051,8 @@
   {
    "file": "Francium-MediumCond.ttf",
    "slug": "francium",
-   "bytes": 187400,
-   "sha256": "2e41d4520b0b72a94ec5aeee2e573f990080b70f35bd90174657b5b0d3c0e655",
+   "bytes": 209036,
+   "sha256": "53389bb88f6713d18beb42b55853b397b33ecf3108f0595b8b96dc360f9fffce",
    "faces": [
     {
      "family": "Francium",
@@ -8819,10 +9073,15 @@
       0,
       1,
       2,
+      3,
       4,
       7,
       8,
-      29
+      29,
+      48,
+      49,
+      57,
+      60
      ],
      "scripts": [
       "Cyrl",
@@ -8841,6 +9100,11 @@
        "assigned": 248
       },
       {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
+      },
+      {
        "name": "Latin Extended Additional",
        "mapped": 164,
        "assigned": 256
@@ -8856,7 +9120,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1016,
+     "characters": 1085,
      "embedding": 0,
      "index": 0
     }
@@ -8866,8 +9130,8 @@
   {
    "file": "Francium-MediumItalic.ttf",
    "slug": "francium",
-   "bytes": 205084,
-   "sha256": "0109b63fb7e3b6016987e5a80f55d6a9606384a582ce5884092d22cdf92f2fe1",
+   "bytes": 225980,
+   "sha256": "1b603d7d7ff3c7655078ff9d7c1d3ce9c3a43c7f5454f99159bb78ea4d6fd87e",
    "faces": [
     {
      "family": "Francium",
@@ -8888,10 +9152,15 @@
       0,
       1,
       2,
+      3,
       4,
       7,
       8,
-      29
+      29,
+      48,
+      49,
+      57,
+      60
      ],
      "scripts": [
       "Cyrl",
@@ -8910,6 +9179,11 @@
        "assigned": 248
       },
       {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
+      },
+      {
        "name": "Latin Extended Additional",
        "mapped": 164,
        "assigned": 256
@@ -8925,7 +9199,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1016,
+     "characters": 1085,
      "embedding": 0,
      "index": 0
     }
@@ -14337,8 +14611,8 @@
   {
    "file": "Iridium-Regular.ttf",
    "slug": "iridium",
-   "bytes": 191676,
-   "sha256": "f1f7b0eb5f5e4ca5cb72298b4804c5b2c30629531c557d402ca56000c0c63258",
+   "bytes": 256516,
+   "sha256": "8e057d2b0d725c76cac99995fe0b9a78cb86d54671920ae3fb55d9289ca1b3fb",
    "faces": [
     {
      "family": "Iridium",
@@ -14358,12 +14632,19 @@
      "code_page_bits": [
       0,
       1,
+      2,
+      3,
       4,
       7,
       8,
-      29
+      29,
+      48,
+      49,
+      57,
+      60
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -14372,6 +14653,11 @@
        "name": "Basic Latin",
        "mapped": 52,
        "assigned": 52
+      },
+      {
+       "name": "Greek and Coptic",
+       "mapped": 69,
+       "assigned": 129
       },
       {
        "name": "Latin Extended Additional",
@@ -14394,7 +14680,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1066,
+     "characters": 1231,
      "embedding": 0,
      "index": 0
     }

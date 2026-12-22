@@ -1,14 +1,15 @@
-# Francium 1.002
+# Francium 1.003
 
 [Current pack checks](../../../docs/quality/francium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
-[Measured widths](../../../docs/widths.md). 583 to 588 shared characters match in width per style across 10 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
+[Measured widths](../../../docs/widths.md). 652 to 657 shared characters match in width per style across 10 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
 
-Corrected the embedded names and version at source. See [the reproducible build](../source/README.md).
+The names, version and letters are set at source. See [the reproducible build](../source/README.md).
 
 Francium is an American gothic for headings, reports, signs and forms. Ten static styles correspond to **Franklin Gothic** styles.
 
-- Version: 1.002 (20 December 2026).
+- Version: 1.003 (22 December 2026).
+- Greek: **Commissioner** 1.012 by Kostas Bartsokas, from Google Fonts. The unmodified variable file is in `source/commissioner/`.
 - Base: **Libre Franklin** 3.000 by Pablo Impallari, Rodrigo Fuenzalida and Nhung Nguyen (Impallari Type,
   Google Fonts), itself an interpretation of Morris Fuller Benton's 1902 Franklin Gothic. The unmodified
   variable files are in `source/librefranklin/`.
@@ -16,6 +17,7 @@ Francium is an American gothic for headings, reports, signs and forms. Ten stati
   - Modifying and redistributing is allowed under the OFL.
   - Libre Franklin declares no Reserved Font Name; Francium uses none of its names.
   - The Libre Franklin copyright line is kept, with "Modifications (c) 2026 Rizonetech / Impossible OS" added.
+  - Commissioner has no Reserved Font Name either. Its copyright line is added to `OFL.txt` and the name table.
   - 39 symbols come from Argon (the collection's Arial stand-in, a modified Arimo, also OFL); the Arimo
     copyright line is added to `OFL.txt` and the name table.
   - Office's Franklin Gothic is ITC Franklin Gothic, a Monotype font; Francium does not use the words in
@@ -70,11 +72,19 @@ The [width report](../../../docs/widths.md) lists exact matches per static style
 
 ## Coverage
 
-1,016 characters per style (Libre Franklin has 918): Western, Central and Eastern European Latin, Vietnamese,
-Cyrillic, figures, currency, punctuation, WGL4 symbols, box drawing and block elements.
+1,085 characters per static style (Libre Franklin has 918): Western, Central and Eastern European Latin, Vietnamese, Greek, Cyrillic, figures, currency, punctuation, WGL4 symbols, box drawing and block elements.
+
+### Which Greek letters does it have?
+
+It has the 73 characters of monotonic Greek. Libre Franklin already drew Δ, Ω, μ and π, and they stay as they were. The others are fitted from Commissioner, with the stems of each Francium style and the advances of Franklin Gothic. The variable fonts keep the proportions of Commissioner over the whole weight range, as their Latin keeps those of Libre Franklin.
+
+No native reader has reviewed the Greek letters.
+
+### What does Franklin Gothic cover that this font does not?
+
+[Microsoft's Franklin Gothic page](https://learn.microsoft.com/en-us/typography/font-list/franklin-gothic) lists code pages 1250 (Eastern Europe), 1251 (Cyrillic), 1252 (Latin 1), 1253 (Greek), 1254 (Turkish) and 1257 (Baltic), with the DOS pages of the same languages. It names no script tags.
 
 Not covered, though Franklin Gothic has them:
-- **Greek** (69 characters). Libre Franklin has no Greek, and drawing it is design work beyond this release.
 - **Private-use symbols** in some Franklin Gothic styles (up to 9). They have no standard meaning.
 
 ## Historical checks for 1.000

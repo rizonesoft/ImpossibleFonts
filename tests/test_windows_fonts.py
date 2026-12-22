@@ -177,6 +177,22 @@ class NativeRefusals(unittest.TestCase):
                 wp.recover(folder, packet)
             self.assertEqual(list(folder.iterdir()), [unrelated])
 
+    def test_script_letters(self):
+        """The check draws each Greek and Cyrillic letter and each language form, also a letter that lost its ink."""
+        from fontTools.ttLib import TTFont
+        from fontTools.ttLib.tables._g_l_y_f import Glyph
+        found = {}
+        for path in ("families/calcium/fonts/ttf/Calcium-Regular.ttf", "families/cesium/fonts/ttf/Cesium-Regular.ttf",
+                     "families/lutetium-mono/fonts/ttf/LutetiumMono-Regular.ttf"):
+            with TTFont(ROOT / path) as font:
+                gids, cmap = wf.script_letters(font), font.getBestCmap()
+                self.assertTrue({font.getGlyphID(cmap[ord(c)]) for c in "яЂґ"} <= set(gids), path)
+                self.assertNotIn(font.getGlyphID(cmap[ord("H")]), gids)
+                found[path] = len(gids) - len({cmap[c] for c in cmap if 0x370 <= c < 0x530 and chr(c).isalpha()})
+                font["glyf"][cmap[ord("я")]] = Glyph()
+                self.assertEqual(wf.script_letters(font), gids)
+        self.assertTrue(any(count > 0 for count in found.values()), found)
+
     def test_regional_target(self):
         import json
         from unittest.mock import patch
