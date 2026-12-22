@@ -41,7 +41,7 @@ title: "TODO-02 -- Document Fonts"
 | 8 | §8 | Greek and Cyrillic in Germanium | §1, D01 T02 §4 | [x] |
 | 9 | §9 | Cyrillic in Nickel Mono | §1, D01 T02 §1 | [ ] |
 | 10 | §10 | Cyrillic in the serif families | §1, D01 T02 §4 | [ ] |
-| 11 | §11 | Greek and Cyrillic in the display families | §1, §6, D01 T02 §3, D01 T02 §4 | [ ] |
+| 11 | §11 | Greek and Cyrillic in the display families | §1, §6, D01 T02 §3, D01 T02 §4 | [x] |
 | 12 | §12 | Every remaining open point answered | §1, §3, §5, §6, §7 | [ ] |
 | 13 | §13 | Germanium line breaks at the eight width exceptions | §8 | [x] |
 | 14 | §14 | Cesium features reach Cyrillic text | §10 | [ ] |
@@ -509,6 +509,9 @@ The contract:
 - [x] Commit: `fonts: Greek and Cyrillic for the display families`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p test_display.py` passes on the new fonts and rejects the released fixtures, and `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0. On the committed release, `python3 tools/windows_fonts.py check` exits 0 on the licensed host with its desktop.
+
+> **Verified:** 2026-12-22 | §11 | b294fa48f881ed054cebf695347bfce3a9b3ae5a
+> **Review:** `docs/reviews/d02-t02-s11.json`
 
 ## 12. Every remaining open point answered
 
