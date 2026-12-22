@@ -577,7 +577,9 @@ Keep the private snapshot as the durable retry record. Use the existing `tools/r
 
 ## 14. Cesium features reach Cyrillic text
 
-> **Started:** 2026-12-22T06:28Z
+> **Started:** 2026-12-22T06:34Z
+
+**Corrected 2026-12-22:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-22T06:28Z; its review chain is kept as `docs/reviews/02-fonts/D02-T02-s14-chain1.md`.
 
 Cesium has Cyrillic kerning, accent anchors, capital spacing, small caps and figure styles, but its Cyrillic script lists only the size feature in GPOS and nine features in GSUB. TeX Gyre Adventor ships that short list, and `families/cesium/source/cyrillic_post.py` adds its lookups to the features without adding the features to the script. Found on 2026-12-22 while building §10: `ТА` shapes with no kerning in all four styles, although 66 to 69 letters have pairs. Those pairs were never seen in use, and one model is wrong: л is kerned like a Latin v, which slopes the other way, so `Ал` overlaps in every style once kerning acts. The font has no small capitals for Cyrillic, so that feature changes nothing there.
 
@@ -586,6 +588,8 @@ Cesium has Cyrillic kerning, accent anchors, capital spacing, small caps and fig
 **Surface:** no
 
 **Threat model:** Python 3.13 recipes on WSL with licensed Windows, and Linux CI with open fixtures only. One writer holds the tree and `tools/rebuild.py` holds the rebuild lock. The private measurements never enter Git, logs or reports. The change adds no input file. `tools/cesium.py` publishes the reviewed inventory of the family through the shared transaction in `tools/variable.py`. It checks every destination before the first replacement and refuses an edited file, whose bytes stay as they are. An interrupted copy or a full disk returns every replaced file to the prior set, `recover` finishes a rollback that was cut short, and a retry succeeds.
+
+**Corrected 2026-12-22:** the first plan review found that no publisher was named, that the threat model promised to restore an edited file, that the expected pairs came from the recipe under test, and that the figure checks could pass through the Latin script. The threat model, the build order and the items now say otherwise.
 
 **Build order:**
 
