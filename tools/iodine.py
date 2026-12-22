@@ -8,6 +8,7 @@ import sys
 
 import molybdenum as transaction
 import rebuild
+from stage import checked
 
 ROOT = Path(__file__).resolve().parents[1]
 JOURNAL = "build/iodine-recovery.json"
@@ -74,7 +75,7 @@ def main():
     if args.action == "recover":
         run(ROOT)
     else:
-        run(ROOT, args.prior, args.candidate)
+        run(ROOT, args.prior, checked(args.candidate))
 
 
 if __name__ == "__main__":

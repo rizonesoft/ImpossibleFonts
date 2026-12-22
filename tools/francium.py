@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 import sys
 
+from stage import checked
 from variable import reviewed
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,6 +53,6 @@ if __name__ == "__main__":
         if args.action == "recover":
             run(args.root.absolute())
         else:
-            run(args.root.absolute(), args.prior, args.candidate)
+            run(args.root.absolute(), args.prior, checked(args.candidate))
     except (OSError, ValueError) as error:
         sys.exit(f"Francium publication failed: {error}")

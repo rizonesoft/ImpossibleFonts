@@ -9,6 +9,7 @@ import sys
 
 import molybdenum as transaction
 import rebuild
+from stage import checked
 
 ROOT = Path(__file__).resolve().parents[1]
 JOURNAL = "build/calcium-recovery.json"
@@ -82,6 +83,6 @@ if __name__ == "__main__":
         if args.action == "recover":
             run(ROOT)
         else:
-            run(ROOT, args.prior, args.candidate)
+            run(ROOT, args.prior, checked(args.candidate))
     except (OSError, ValueError) as error:
         sys.exit(f"Calcium publication failed: {error}")

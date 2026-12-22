@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 import sys
 
+from stage import checked
 from variable import amend, reviewed
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,6 +79,6 @@ if __name__ == "__main__":
         if args.action == "recover":
             (revise if (args.root / AMENDMENT).exists() else run)(args.root.absolute())
         else:
-            (revise if args.action == "amend" else run)(args.root.absolute(), args.prior, args.candidate)
+            (revise if args.action == "amend" else run)(args.root.absolute(), args.prior, checked(args.candidate))
     except (OSError, ValueError) as error:
         sys.exit(f"Display publication failed: {error}")
