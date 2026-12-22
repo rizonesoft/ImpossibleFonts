@@ -247,6 +247,7 @@ class Nickel(unittest.TestCase):
             self.assertIn("Source Code Pro", name.getDebugName(key))
         for holder in ("Inconsolata Project Authors", "Adobe Systems Incorporated"):
             self.assertIn(holder, name.getDebugName(0))
+        self.assertIn("Adobe", name.getDebugName(8))
         for key in (1, 4, 6, 16, 25):
             self.assertNotIn("Source", name.getDebugName(key) or "")
         self.assertEqual(name.getDebugName(5), "Version 1.002")

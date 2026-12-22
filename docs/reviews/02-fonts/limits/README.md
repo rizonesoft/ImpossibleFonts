@@ -7,3 +7,5 @@ In 1.002 the accent stands in the next cell for ψ, for the underlines, the slas
 At 9 to 11 px the dot under ฿ and the acute over į are one pixel, and they stay in the right place. Nothing touches the next cell and nothing is cut off at the sides. An accent over a full block or a tall line begins inside that sign, because it would otherwise leave the line.
 
 Two accents typed over one letter that has no finished form still overlap, as [the limits](../../../limits.md) say.
+
+[The second sheet](scripts.png) compares the first 1.003 with the last one, in the same styles and sizes. The rows are Latin and signs, Lao, Arabic, Arabic with Western accents, and accents after a space. In the first 1.003 an underline after a Lao letter began one cell too late, the acute ran into the top of an Arabic alef, and an accent after a space stood on the next letter. In the last one each accent stays in the cell of its own character, down to 9 px. Arabic text without these accents is unchanged. The obliques have no Arabic letters, so they show boxes in both.

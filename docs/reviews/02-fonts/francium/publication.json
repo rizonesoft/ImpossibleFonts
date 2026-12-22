@@ -17,7 +17,7 @@
   ],
   "docs/quality/ledger.json": [
     "98fcdc60487cced3761277c26d6ed15846e351e1df3b5aae0ac7c9b1cf45b759",
-    "af27e38c8cef87fc5a3d901e775ee556ecdf9f03bde1bcd2f51d1c8984852bc1"
+    "246264646696aae9b85b19d9b6d8a04156defc8cb20f48fff22592cd5e70e332"
   ],
   "docs/rebuild.md": [
     "aa173859b3cde6b0623ac24a27b173a8e5764d45f435a54a060435a86daf197b",
@@ -25,7 +25,7 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "efa7bdd6e91c167f899fa36366454f1fd72250852f5c66f313428576e518e6a5",
-    "7ecc0410e8ae5570840417b465bdc366fe45cba24d84c547baf72442720041fe"
+    "bb0b06a594b57f1b299070bfd12bc911c915e69aaf0cdd41618be73e4087f58e"
   ],
   "docs/widths.md": [
     "48853db91b5496272d3eef467b7e15e7032170cba2f3368e618d8d683f8e881f",
@@ -349,11 +349,11 @@
   ],
   "system/manifest.json": [
     "3dc10e1f1d06f0916da6c683e1db0d275bd4d66c3ceeddfe2192fd10274e3617",
-    "0acc0a13b40a751a723456006d6737aebf16a1431b723e6f4896e8f6c68bc352"
+    "340bb402ef901e88fcbd38c28dcf5d0387f697e683dc4e2356924dbe77895003"
   ],
   "tests/publication_numbers.json": [
     "21821c4df0dcfa1f5ee707252324a15291a2065d3aa86f2d05dafae88f83b623",
-    "e16f3495e5feae595f47931f585e0c2232895317700bb98f2d8e026cca7a66fb"
+    "941ddff0501ccf6da737b4ec89e049fbf17b507eec547619c8c2fc67f6a0734a"
   ],
   "tools/measure.py": [
     "a721b173ab627b56e0601e53850f5be39dea79e73333b6f025a89d198ca76ce3",

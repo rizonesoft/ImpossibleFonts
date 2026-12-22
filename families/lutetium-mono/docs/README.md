@@ -128,7 +128,7 @@ See `../source/README.md`.
 
 ## Release 1.003
 
-Every combining accent now stands on the letter, digit or sign before it, in all four styles, and takes no width. That includes symbols, box drawing, Armenian and Georgian. Arabic and Lao letters keep the accents of their own scripts, and an accent of another script after them stands beside them. DejaVu Sans Mono places part of them in the upright styles, in the middle of the cell and at the height of the letter. Its places stay, and the rest follow the same rule. The obliques get the places of the uprights, slanted with the drawing of each letter. Underlines join from cell to cell, a tie spans two letters, and i and j lose their dot under an accent. No letter width changed, and no outline moves by more than one unit of 2048.
+Every combining accent of Latin, Greek and Cyrillic now stands on the character before it, in all four styles, and takes no width. That holds for every character that fills a cell: letters, digits, signs, spaces, symbols and box drawing, of any script. Arabic and Lao text also keeps the accents of its own script. DejaVu Sans Mono places part of them in the upright styles, in the middle of the cell and at the height of the letter. Its places stay, and the rest follow the same rule. The obliques get the places of the uprights, slanted with the drawing of each letter. Underlines join from cell to cell, a tie spans two letters, and i and j lose their dot under an accent. No letter width changed, and no outline moves by more than one unit of 2048.
 
 ## Release 1.001
 

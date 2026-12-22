@@ -13,7 +13,7 @@
   ],
   "docs/quality/ledger.json": [
     "44e3cdd8e3c947f86d55ddb4ec21af9fa6bac4f81e2f641f9fa26aa581a30c12",
-    "af27e38c8cef87fc5a3d901e775ee556ecdf9f03bde1bcd2f51d1c8984852bc1"
+    "246264646696aae9b85b19d9b6d8a04156defc8cb20f48fff22592cd5e70e332"
   ],
   "docs/quality/lutetium-mono.md": [
     "ee408e9c14b99a82e6b5744b9acc00af6a38e06d6bf5db467b3a59b8dea3e3f7",
@@ -21,31 +21,31 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "ce999cc3b05c2f9b1fc295e0450dbc1e44b8cbc1330bee3b8e7924ce400acb04",
-    "7ecc0410e8ae5570840417b465bdc366fe45cba24d84c547baf72442720041fe"
+    "bb0b06a594b57f1b299070bfd12bc911c915e69aaf0cdd41618be73e4087f58e"
   ],
   "docs/reviews/02-fonts/cesium/publication.json": [
     "1573e4a57d52790ec303f4cb9dd30f0c3bbea3675af4471d00c113af4c9586c5",
-    "2f6667e82b2c7ca5244fd849f1c86e4ea91a543775d39f90d6e7654a28727583"
+    "5f5a643a10a7d9e6b06723b09160f570bcab7198654aad6f5497540515feeae4"
   ],
   "docs/reviews/02-fonts/display/publication.json": [
     "ff2026ffa346457c2bccffb2ed2e4e44ff2cfcb25686bc6616a6008535a32876",
-    "43213a3dfc27a7f990dec7828da5827a667a1ebf13289720dffa4740307afda3"
+    "e660b10d2e5a45d8f29703f3e29df9f95fa112f59132c4478ea79e116936f7f1"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "714d3c67c37dd61dca0299443bf8f39e97d173fbe175990de2f32a44761219a7",
-    "daf3309f2a10367705d60f681c9188775a65d80e58b381b0eebd19659e095f77"
+    "b3ac587b344c2f2fae0cda759558f819952dbfabaa4ea72c8d2815b132aa6496"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "ce7ba55dca1914bad658c006781860df8b351908809734571f3512d77fd5ff7c",
-    "da0d2189644936e8e8cac060825dd0aa07b2da5d60e1773d187b6ade9c32cf99"
+    "4cc8098a0a7d7bc9e9785ba703bb7233950f73a3803d5ef614845c45cae12f99"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "3f313611dc25d4d11032ca857b3ba5641330f19d5ff329cbebee12fcada990a3",
-    "edfe905caf8ad6824207d5f414a81697df417e788a962c24f2a211f55c7860f6"
+    "dddb58022efea5b0d73c8a87cee526d6507f7e2b3b8258e62f6c6f8d9ed4338f"
   ],
   "docs/reviews/02-fonts/serif/publication.json": [
     "c1d879345f60ff5b0ec74570b1b59cbe497d7fb2477958927b0495d7a2263b1c",
-    "aa18b1a5c031ab15ab825a24ce4bc508f27723c9deecb9e85d5a9e65521bf16d"
+    "9c93e254f0eb13c0254a372200cb03f6a20c14fa00cd74bca60d74eaec4d411c"
   ],
   "docs/widths.md": [
     "127acf7c133635cc0efc716ad450820a8fd249a674f3e689e37ca156f8406eeb",
@@ -53,59 +53,59 @@
   ],
   "families/lutetium-mono/docs/README.md": [
     "d2446d88aea44f4dcfe20006f9e53f8bef7552e90e50197703bea86b938e3b42",
-    "6ce1336b4ddff2b22f6e07bd4c51359d1032b42b3cb81beac2cd707cb3848b39"
+    "c3d855a555a9d737e80455c3fb9f70b5a39d062a14012c4f502725525d0ef5b2"
   ],
   "families/lutetium-mono/fonts/ttf/LutetiumMono-Bold.ttf": [
     "e9a1df2c4940d8238e26df3247b5605408b4d25839d9e39a6cda1fceadcd4a56",
-    "537b977babdbec88b2967cc2d13b13eabd552129e96faaa396f45492a85aca10"
+    "78603bd82e3ce56a3683b5c57e41b9e968213ebe42fe96b2022bc6bbe8e9fc53"
   ],
   "families/lutetium-mono/fonts/ttf/LutetiumMono-BoldOblique.ttf": [
     "32d24b9a2530f1f52537ab4699cdbcbad0d3d1cf0e19501d610c365ca757f1d4",
-    "5b3ab626ef92fcb97cee79c11b31346e851e8369a310465be75793396f682bde"
+    "6864f7d5e9998e101f5186ec3a7932e42c089ee7152bcf6d97ac1bbd59da31a9"
   ],
   "families/lutetium-mono/fonts/ttf/LutetiumMono-Oblique.ttf": [
     "2d20149d3b1b25e3e78a95d3bd7699fc575db460d37a6c9692a3e9ec50a3ca4e",
-    "9c7e0deb96f7481787c6b32a333613fd51bf301ddd8fad2d83d6c73df84eac5e"
+    "b5022e35c9e1cb712ca37738538efbbf27efc52dd9f5674be8a00463e6f0dd3a"
   ],
   "families/lutetium-mono/fonts/ttf/LutetiumMono-Regular.ttf": [
     "5f60c4f9fdd2e4b19c904ef8e576dff502e4cb5df7c8dc81a477abcdb663fa2a",
-    "3ed4f6691a01a38442e425d69eec9bfde551292187beee428a4db9d18d63040e"
+    "1696a2af8b0741db42f57501048426137ee2c300ff817c45b6e55b8306444728"
   ],
   "families/lutetium-mono/fonts/woff2/LutetiumMono-Bold.woff2": [
     "19d29a0706d962287784ad3bda78b1bd4b791dd4f1206f5282117f95ffffe7e7",
-    "baa2fe0b58b8f951587d3ddde0402e3e13045ad2afa43152ad0c7f16f27cbe31"
+    "6d7ada73e8e577f05ebe4725297ec1721061053e706a2efadbf679633a85cdab"
   ],
   "families/lutetium-mono/fonts/woff2/LutetiumMono-BoldOblique.woff2": [
     "b602c0a92ef82aec75dcb6e7ff3beaf941d938dc1584ef3afe60bc6541882aa3",
-    "08c185346d2ce30dbd083979d03c3b66418e86191dc0dfcc582d1eb7316f7ad2"
+    "ad18e2e56583003fc890d004d72e8e328dc930a98974fc1f9247afcb8b358ebe"
   ],
   "families/lutetium-mono/fonts/woff2/LutetiumMono-Oblique.woff2": [
     "01da109d49b23676aa64ee2767294fabd4b83b797132561c761855411c7eb13c",
-    "7c1ed26a051821875b4c4af1ee6fb21d039c5badf388f4d65b35d9fed7aef13f"
+    "e745ed3757abff1056d4ef5fc8d5fb25fd254a65674b3df169fe32c2d43b71a6"
   ],
   "families/lutetium-mono/fonts/woff2/LutetiumMono-Regular.woff2": [
     "4cd422529188d360aeec63a660b5d0c91f8ab905ee895821d8413b0ab49c17df",
-    "d0d10e9427eef6c9b3b6bc480e771b1a5615bca2ee0b607aaea15c398b07c60d"
+    "e7da5ce1e0d6ec0ec9dfa68ce92278acb95ca6245d848d01b9698f466f1c3266"
   ],
   "families/lutetium-mono/source/tools/build_lutetium.py": [
     "3b25d9517196a95c2e08e7ffab84ce1a86aeddbdb0508915aafddf64f8889ae5",
-    "78055acb8b41d0c0ad2a032b3b17645ccb540e46c1ed0f0c4198c92a11b2d748"
+    "e203c439772728850b55a76d733b376d4912646fb017fc6ab2b0fcc0eb83ab96"
   ],
   "families/lutetium-mono/specimen/fonts/LutetiumMono-Bold.woff2": [
     "19d29a0706d962287784ad3bda78b1bd4b791dd4f1206f5282117f95ffffe7e7",
-    "baa2fe0b58b8f951587d3ddde0402e3e13045ad2afa43152ad0c7f16f27cbe31"
+    "6d7ada73e8e577f05ebe4725297ec1721061053e706a2efadbf679633a85cdab"
   ],
   "families/lutetium-mono/specimen/fonts/LutetiumMono-BoldOblique.woff2": [
     "b602c0a92ef82aec75dcb6e7ff3beaf941d938dc1584ef3afe60bc6541882aa3",
-    "08c185346d2ce30dbd083979d03c3b66418e86191dc0dfcc582d1eb7316f7ad2"
+    "ad18e2e56583003fc890d004d72e8e328dc930a98974fc1f9247afcb8b358ebe"
   ],
   "families/lutetium-mono/specimen/fonts/LutetiumMono-Oblique.woff2": [
     "01da109d49b23676aa64ee2767294fabd4b83b797132561c761855411c7eb13c",
-    "7c1ed26a051821875b4c4af1ee6fb21d039c5badf388f4d65b35d9fed7aef13f"
+    "e745ed3757abff1056d4ef5fc8d5fb25fd254a65674b3df169fe32c2d43b71a6"
   ],
   "families/lutetium-mono/specimen/fonts/LutetiumMono-Regular.woff2": [
     "4cd422529188d360aeec63a660b5d0c91f8ab905ee895821d8413b0ab49c17df",
-    "d0d10e9427eef6c9b3b6bc480e771b1a5615bca2ee0b607aaea15c398b07c60d"
+    "e7da5ce1e0d6ec0ec9dfa68ce92278acb95ca6245d848d01b9698f466f1c3266"
   ],
   "families/lutetium-mono/specimen/index.html": [
     "197d5d9dd76ba2727e8b299c49fc5f0ae89e5a82037e0d10ef148e658d911415",
@@ -117,7 +117,7 @@
   ],
   "site/assets/fonts/LutetiumMono-Regular.woff2": [
     "4cd422529188d360aeec63a660b5d0c91f8ab905ee895821d8413b0ab49c17df",
-    "d0d10e9427eef6c9b3b6bc480e771b1a5615bca2ee0b607aaea15c398b07c60d"
+    "e7da5ce1e0d6ec0ec9dfa68ce92278acb95ca6245d848d01b9698f466f1c3266"
   ],
   "site/index.html": [
     "802d673fd16f8d7484a77b23addc5fa16ff0a016f873b6e8f46a9546f4f88725",
@@ -125,19 +125,19 @@
   ],
   "site/lutetium-mono/fonts/LutetiumMono-Bold.woff2": [
     "19d29a0706d962287784ad3bda78b1bd4b791dd4f1206f5282117f95ffffe7e7",
-    "baa2fe0b58b8f951587d3ddde0402e3e13045ad2afa43152ad0c7f16f27cbe31"
+    "6d7ada73e8e577f05ebe4725297ec1721061053e706a2efadbf679633a85cdab"
   ],
   "site/lutetium-mono/fonts/LutetiumMono-BoldOblique.woff2": [
     "b602c0a92ef82aec75dcb6e7ff3beaf941d938dc1584ef3afe60bc6541882aa3",
-    "08c185346d2ce30dbd083979d03c3b66418e86191dc0dfcc582d1eb7316f7ad2"
+    "ad18e2e56583003fc890d004d72e8e328dc930a98974fc1f9247afcb8b358ebe"
   ],
   "site/lutetium-mono/fonts/LutetiumMono-Oblique.woff2": [
     "01da109d49b23676aa64ee2767294fabd4b83b797132561c761855411c7eb13c",
-    "7c1ed26a051821875b4c4af1ee6fb21d039c5badf388f4d65b35d9fed7aef13f"
+    "e745ed3757abff1056d4ef5fc8d5fb25fd254a65674b3df169fe32c2d43b71a6"
   ],
   "site/lutetium-mono/fonts/LutetiumMono-Regular.woff2": [
     "4cd422529188d360aeec63a660b5d0c91f8ab905ee895821d8413b0ab49c17df",
-    "d0d10e9427eef6c9b3b6bc480e771b1a5615bca2ee0b607aaea15c398b07c60d"
+    "e7da5ce1e0d6ec0ec9dfa68ce92278acb95ca6245d848d01b9698f466f1c3266"
   ],
   "site/lutetium-mono/index.html": [
     "ea090e5871fd99f0f67b9c242a1c4b5cdd5bddb077a0b86a3eb8ac7ea34ea66c",
@@ -157,19 +157,19 @@
   ],
   "system/LutetiumMono-Bold.ttf": [
     "e9a1df2c4940d8238e26df3247b5605408b4d25839d9e39a6cda1fceadcd4a56",
-    "537b977babdbec88b2967cc2d13b13eabd552129e96faaa396f45492a85aca10"
+    "78603bd82e3ce56a3683b5c57e41b9e968213ebe42fe96b2022bc6bbe8e9fc53"
   ],
   "system/LutetiumMono-BoldOblique.ttf": [
     "32d24b9a2530f1f52537ab4699cdbcbad0d3d1cf0e19501d610c365ca757f1d4",
-    "5b3ab626ef92fcb97cee79c11b31346e851e8369a310465be75793396f682bde"
+    "6864f7d5e9998e101f5186ec3a7932e42c089ee7152bcf6d97ac1bbd59da31a9"
   ],
   "system/LutetiumMono-Oblique.ttf": [
     "2d20149d3b1b25e3e78a95d3bd7699fc575db460d37a6c9692a3e9ec50a3ca4e",
-    "9c7e0deb96f7481787c6b32a333613fd51bf301ddd8fad2d83d6c73df84eac5e"
+    "b5022e35c9e1cb712ca37738538efbbf27efc52dd9f5674be8a00463e6f0dd3a"
   ],
   "system/LutetiumMono-Regular.ttf": [
     "5f60c4f9fdd2e4b19c904ef8e576dff502e4cb5df7c8dc81a477abcdb663fa2a",
-    "3ed4f6691a01a38442e425d69eec9bfde551292187beee428a4db9d18d63040e"
+    "1696a2af8b0741db42f57501048426137ee2c300ff817c45b6e55b8306444728"
   ],
   "system/impossible-os-font-substitutes.reg": [
     "3b4e468b481c2f349086588ca840af98b2e475ffe4f1af63f54ee1efe8bf6b33",
@@ -177,10 +177,10 @@
   ],
   "system/manifest.json": [
     "dd06a52685fe33ad0bce4a94c9a4ae8a8059f864f095040711be4e7346bedfcd",
-    "0acc0a13b40a751a723456006d6737aebf16a1431b723e6f4896e8f6c68bc352"
+    "340bb402ef901e88fcbd38c28dcf5d0387f697e683dc4e2356924dbe77895003"
   ],
   "tests/publication_numbers.json": [
     "b1aab046fe389b0dbbb0501478f9df676a9ebf65774affcef86b9636bd170d87",
-    "e16f3495e5feae595f47931f585e0c2232895317700bb98f2d8e026cca7a66fb"
+    "941ddff0501ccf6da737b4ec89e049fbf17b507eec547619c8c2fc67f6a0734a"
   ]
 }

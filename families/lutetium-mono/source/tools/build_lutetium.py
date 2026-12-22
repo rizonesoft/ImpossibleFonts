@@ -47,17 +47,20 @@ def kind_of_mark(cp):
     return {1: "through", 202: "under", 216: "through", 220: "under", 233: "under", 234: "two", 240: "under"}.get(place, "over")
 
 
-def carries(cp):
-    """Whether an accent can follow this character: every letter, digit, sign and symbol that is written left to right.
+def carriers(font, marks):
+    """Every glyph that an accent can follow: all that fill a cell and are no mark themselves, of any script.
 
-    Arabic and Lao have accents of their own, in lookups that DejaVu already has."""
-    char = chr(cp)
-    return (unicodedata.category(char)[0] in "LNPS" and unicodedata.bidirectional(char) not in ("R", "AL")
-            and not 0x600 <= cp < 0x700 and not 0xE80 <= cp < 0xF00)
+    No script is left out. Arabic and Lao also have accents of their own, in lookups that DejaVu already has."""
+    cmap, cell = font.getBestCmap(), font["hmtx"]["n"][0]
+    none = {".notdef"} | set(marks) | {cmap[cp] for cp in cmap if unicodedata.category(chr(cp))[0] in "MC"}
+    none |= {glyph for glyph, kind in font["GDEF"].table.GlyphClassDef.classDefs.items() if kind == 3}
+    return [glyph for glyph in font.getGlyphOrder() if font["hmtx"][glyph][0] == cell and glyph not in none]
 
 
-def add_feature(font, tag, name, lookups):
-    """Append lookups, and put them under the feature of all Western scripts and languages in place of the old ones."""
+def add_feature(font, tag, name, lookups, everywhere=False):
+    """Append lookups, and put them under the feature of all Western scripts and languages in place of the old ones.
+
+    With `everywhere`, each other script of the table gets them after its own lookups of that feature."""
     table = font[tag].table
     first = len(table.LookupList.Lookup)
     table.LookupList.Lookup += lookups
@@ -77,19 +80,24 @@ def add_feature(font, tag, name, lookups):
             system.FeatureIndex, system.FeatureCount = [], 0
     table.ScriptList.ScriptRecord.sort(key=lambda r: r.ScriptTag)
     table.ScriptList.ScriptCount = len(table.ScriptList.ScriptRecord)
-    records, number = table.FeatureList.FeatureRecord, len(table.FeatureList.FeatureRecord)
-    record = otTables.FeatureRecord()
-    record.FeatureTag, record.Feature = name, otTables.Feature()
-    record.Feature.FeatureParams = None
-    record.Feature.LookupListIndex = list(range(first, first + len(lookups)))
-    record.Feature.LookupCount = len(lookups)
-    records.append(record)
-    table.FeatureList.FeatureCount = len(records)
-    for script in WESTERN:
+    records, numbers = table.FeatureList.FeatureRecord, {}
+    for script in sorted(known) if everywhere else WESTERN:
         for system in [known[script].DefaultLangSys] + [one.LangSys for one in known[script].LangSysRecord]:
-            if system is not None:
-                system.FeatureIndex = [i for i in system.FeatureIndex if records[i].FeatureTag != name] + [number]
-                system.FeatureCount = len(system.FeatureIndex)
+            if system is None:
+                continue
+            old = [i for i in system.FeatureIndex if records[i].FeatureTag == name] if script not in WESTERN else []
+            own = tuple(sorted({n for i in old for n in records[i].Feature.LookupListIndex}))
+            if own not in numbers:  # One feature for each set of own lookups.
+                record = otTables.FeatureRecord()
+                record.FeatureTag, record.Feature = name, otTables.Feature()
+                record.Feature.FeatureParams = None
+                record.Feature.LookupListIndex = [*own, *range(first, first + len(lookups))]
+                record.Feature.LookupCount = len(record.Feature.LookupListIndex)
+                numbers[own] = len(records)
+                records.append(record)
+            system.FeatureIndex = [i for i in system.FeatureIndex if records[i].FeatureTag != name] + [numbers[own]]
+            system.FeatureCount = len(system.FeatureIndex)
+    table.FeatureList.FeatureCount = len(records)
 
 
 def lookup(kind, subtable, flag=0):
@@ -112,7 +120,7 @@ def anchor(x, y):
 
 
 def place_marks(font):
-    """Give every accent a place on every letter, digit and sign of an upright.
+    """Give every accent a place on every glyph of an upright that fills a cell.
 
     DejaVu does this for part of its letters, always in the middle of the cell and at the height of the letter. Its own
     places stay, and the rest follow the same rule. Returns how many characters can carry an accent."""
@@ -133,8 +141,7 @@ def place_marks(font):
                             place = places.BaseAnchor[one.Class]
                             given[base, marks[glyph]] = place.XCoordinate, place.YCoordinate
     drawn = {cmap[cp] for cp in cmap if unicodedata.category(chr(cp)) == "So"}
-    signs = {cmap[cp] for cp in cmap if carries(cp) and font["hmtx"][cmap[cp]][0]}
-    bases = sorted((signs | {base for base, _ in given} | {"dotlessj"}) - set(marks), key=font.getGlyphID)
+    bases = carriers(font, marks)
 
     def place(base, kind):
         if (base, kind) in given:
@@ -168,7 +175,7 @@ def place_marks(font):
     close.Format, close.Coverage, close.ValueFormat = 1, coverage(font, marks), 4
     close.Value = ValueRecord()
     close.Value.XAdvance = -cell
-    add_feature(font, "GPOS", "mark", [lookup(1, close), lookup(4, sub)])
+    add_feature(font, "GPOS", "mark", [lookup(1, close), lookup(4, sub)], everywhere=True)
     font["GDEF"].table.GlyphClassDef.classDefs.update(dict.fromkeys(marks, 3))
     return len(bases)
 
@@ -216,8 +223,10 @@ def slanted_marks(font, upright):
     numbers = [i for k in scripts["latn"].FeatureIndex if source.FeatureList.FeatureRecord[k].FeatureTag == "mark"
                for i in source.FeatureList.FeatureRecord[k].Feature.LookupListIndex]
     cmap, theirs = font.getBestCmap(), upright.getBestCmap()
-    extra = {cmap[cp]: theirs[cp - 1] for cp in cmap if carries(cp) and cp not in theirs and cp - 1 in theirs}
-    added, carriers = [], set()
+    # A character that only the oblique has takes the place of the one before it, and any other such glyph that of H.
+    extra = {glyph: theirs[ord("H")] for glyph in carriers(font, ()) if glyph not in upright["glyf"].keys()}
+    extra.update({cmap[cp]: theirs[cp - 1] for cp in cmap if cp not in theirs and cp - 1 in theirs})
+    added, placed = [], set()
     # The font must say which glyphs are accents.
     classes = upright["GDEF"].table.GlyphClassDef.classDefs
     own = font["GDEF"].table.GlyphClassDef.classDefs
@@ -238,7 +247,7 @@ def slanted_marks(font, upright):
                                             (sub.BaseCoverage, sub.BaseArray, "BaseRecord")):
                 known = dict(zip(coverage.glyphs, getattr(array, record)))
                 pairs = [(g, one) for g, one in known.items() if g in glyphs]
-                if record == "BaseRecord":  # A character that only the oblique has takes the place of the one before it.
+                if record == "BaseRecord":
                     pairs += [(g, copy.deepcopy(known[like])) for g, like in extra.items() if like in known]
                 pairs.sort(key=order)
                 coverage.glyphs = [g for g, _ in pairs]
@@ -251,10 +260,10 @@ def slanted_marks(font, upright):
                     for kind, anchor in places.items():
                         if anchor is not None and MARKS[kind] != "line":  # An underline is level and stays in its cell.
                             anchor.XCoordinate += round(anchor.YCoordinate * slant + shift)
-            carriers.update(sub.BaseCoverage.glyphs)
+            placed.update(sub.BaseCoverage.glyphs)
         added.append(lookup)
-    add_feature(font, "GPOS", "mark", added)
-    return len(carriers)
+    add_feature(font, "GPOS", "mark", added, everywhere=True)
+    return len(placed)
 
 
 def close_marks(font, cell):
@@ -317,11 +326,11 @@ if __name__ == "__main__":
     for src, out, upf, fam, st2, typo, w in STYLES:
         f, added = build(SRC, CFG, src, out, upf, fam, st2, typo, w, VERSION)
         # The uprights come first in the list, so the oblique finds its upright finished.
-        carriers = slanted_marks(f, TTFont(f"{OUT}/stage1/{upright[upf]}.ttf")) if upf else place_marks(f)
+        placed = slanted_marks(f, TTFont(f"{OUT}/stage1/{upright[upf]}.ttf")) if upf else place_marks(f)
         drop_dots(f)
         f.save(f"{OUT}/stage1/{out}.ttf")
         log.append(f"\n{out}\n  stage 1 added: " + "; ".join(f"{k} {len(v)}" for k, v in added.items()))
-        log.append(f"  characters that carry a combining accent: {carriers}")
+        log.append(f"  glyphs that carry a combining accent: {placed}")
         before = TTFont(f"{OUT}/stage1/{out}.ttf"); f = TTFont(f"{OUT}/stage1/{out}.ttf")
         hm = f['hmtx'].metrics
         tg = {g: cell for g in f.getGlyphOrder() if hm[g][0] != 0}

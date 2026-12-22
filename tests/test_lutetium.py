@@ -125,18 +125,15 @@ class Accents(unittest.TestCase):
                 self.assertEqual(faults(a, b), [])
 
     def test_every_base(self):
-        """Every letter, digit, sign and symbol that is written left to right carries an accent in its own cell."""
-        own = {"Arabic": range(0x600, 0x700), "Lao": range(0xE80, 0xF00)}  # These have accents of their own.
+        """An accent after any character that fills a cell stands in that cell, in every script and writing direction."""
         for path in sorted(FONTS.glob("*/*.*")):
             with TTFont(path) as font:
                 font.flavor, raw = None, io.BytesIO()
                 font.save(raw)
                 shaper, cmap, glyf = hb.Font(hb.Face(raw.getvalue())), font.getBestCmap(), font["glyf"]
                 cell, lean = font["hmtx"]["n"][0], math.tan(math.radians(-font["post"].italicAngle))
-                chars = [chr(cp) for cp in cmap if unicodedata.category(chr(cp))[0] in "LNPS" and font["hmtx"][cmap[cp]][0]
-                         and unicodedata.bidirectional(chr(cp)) not in ("R", "AL") and not any(cp in r for r in own.values())]
-                self.assertGreater(len(chars), 2300)
-                self.assertLessEqual(set("\u2605\u2665\u2500\u2588\u2192\u2713\u0531\u10d0\ufb01\u0e3f"), set(chars))
+                chars = [chr(cp) for cp in cmap if unicodedata.category(chr(cp))[0] not in "MC"]
+                self.assertEqual(len(chars) + sum(unicodedata.category(chr(cp))[0] in "MC" for cp in cmap), len(cmap))
                 lost = []
                 for char, mark in product(chars, "\u0301\u033d\u0323\u0332"):
                     buffer = hb.Buffer()
@@ -145,15 +142,34 @@ class Accents(unittest.TestCase):
                     hb.shape(shaper, buffer)
                     if len(buffer.glyph_infos) == 1:
                         continue
-                    at = buffer.glyph_positions[1]
-                    accent = glyf[font.getGlyphName(buffer.glyph_infos[1].codepoint)]
-                    across = cell + at.x_offset + (accent.xMin + accent.xMax) / 2
+                    back = buffer.direction == "rtl"  # Then the accent comes first, from the left edge of its letter.
+                    at, info = (glyphs[0 if back else -1] for glyphs in (buffer.glyph_positions, buffer.glyph_infos))
+                    accent = glyf[font.getGlyphName(info.codepoint)]
+                    pen = 0 if back else sum(one.x_advance for one in buffer.glyph_positions)
+                    across = pen + at.x_offset + (accent.xMin + accent.xMax) / 2
                     across -= lean * (at.y_offset + (accent.yMin + accent.yMax) / 2) if mark != "\u0332" else 0
                     if at.x_advance or not 0 < across < cell or (
                             unicodedata.category(char) == "So" and not -1000 < accent.yMin + at.y_offset < accent.yMax + at.y_offset < 2230):
-                        lost.append(char + mark)
+                        lost.append(f"{ord(char):04X} {ord(mark):04X}")
                 with self.subTest(font=path.name):
-                    self.assertEqual(lost, [])
+                    self.assertEqual((len(lost), lost[:12]), (0, []))
+
+    def test_every_glyph(self):
+        """Each script of the font finds a place on every glyph that fills a cell, joined letters and ligatures too."""
+        for path in sorted(FONTS.glob("*/*.*")):
+            with self.subTest(font=path.name), TTFont(path) as font:
+                table, cmap, cell = font["GPOS"].table, font.getBestCmap(), font["hmtx"]["n"][0]
+                marks = {cmap[cp] for cp in cmap if unicodedata.category(chr(cp))[0] in "MC"}
+                marks |= {g for g, kind in font["GDEF"].table.GlyphClassDef.classDefs.items() if kind == 3} | {".notdef"}
+                bases = {g for g in font.getGlyphOrder() if font["hmtx"][g][0] == cell} - marks
+                for script in table.ScriptList.ScriptRecord:
+                    for system in [script.Script.DefaultLangSys] + [one.LangSys for one in script.Script.LangSysRecord]:
+                        if system is None:
+                            continue
+                        found, = [r.Feature for i in system.FeatureIndex if (r := table.FeatureList.FeatureRecord[i]).FeatureTag == "mark"]
+                        covered = [set(sub.BaseCoverage.glyphs) for n in found.LookupListIndex for sub in table.LookupList.Lookup[n].SubTable
+                                   if hasattr(sub, "BaseCoverage") and cmap[0x332] in sub.MarkCoverage.glyphs]
+                        self.assertEqual(sorted(bases - set().union(*covered))[:12], [], script.ScriptTag)
 
     def test_every_accent(self):
         """In every file an accent stays in the cell of its letter, over the top or under the foot of it."""
