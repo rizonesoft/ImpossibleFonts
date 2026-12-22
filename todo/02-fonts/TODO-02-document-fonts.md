@@ -466,22 +466,44 @@ The contract:
 The font it replaces has these letters, so a document that uses them mixes two designs today.
 
 **Phase:** 2
-**Needs:** none
+**Needs:** windows-host, display-session
 **Surface:** no
+
+**Threat model:** Python 3.13 recipes and Python 3.13 or 3.14 callers on WSL with licensed Windows, and Linux CI with open fixtures only. One writer: this run holds the tree, and `tools/rebuild.py` holds the rebuild lock. The inputs are pinned open fonts, and the staging in `tools/rebuild.py` refuses a missing, changed, linked or special one. The Windows fonts, their measurements and the selection identifier never enter Git, logs or reports. `tools/display.py` publishes the reviewed inventory of the four families through the shared transaction in `tools/variable.py`: it checks every destination against the prior release before the first replacement, refuses any edited file and journals both versions, so an interrupted copy or a full disk returns to the prior set and a retry succeeds. The rollback moves the retained originals back and writes no font data, so a disk that stays full cannot stop it.
+
+**Corrected 2026-12-22:** The old checkpoint passed with every letter absent, the Needs left out the licensed host, and no donor was named. Microsoft's pages of Bahnschrift, Comic Sans MS, Impact and Franklin Gothic list code pages 1253 and 1251 for all four. The donors are fonts of `google/fonts` at commit ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9, all OFL 1.1 without a reserved font name, compared with our letters at equal x-height: Sofia Sans in its four widths for Barium, Sofia Sans Extra Condensed for Iridium, Playpen Sans for Copper and Commissioner for the Greek of Francium. Each has a weight axis that reaches our stems. Comic Relief was refused for Copper: its two weights are far heavier than ours and 88 of its 164 letters do not interpolate.
+
+The contract:
+
+1. The inventory is the 74 monotonic Greek characters and the 96 Cyrillic letters of `tests/test_calcium.py`, and U+02BC. Barium, Copper and Iridium get both alphabets, Francium the Greek. A letter that the original lacks takes the advance of the letter without its accent, and the docs name it.
+2. One shared module fits a donor's letters to a target style: the weight axis is set so that the stem equals ours after scaling, capitals are scaled to our cap height and small letters to our x-height, and the oblique styles of Copper and Francium are slanted by our own angle. A test holds the donor of each style and compares every outline with it: the desktop and variable fonts with the donor at the fitted weight, the slanted styles with their upright drawing sheared, and every web font with its desktop file point for point. A swapped, duplicated, bent or wrong-style letter fails on each path.
+3. Every letter has the advance of the original, or keeps the donor's proportions where that advance would distort it or make it touch its neighbour. The docs name each exception. A letter is narrowed only where its ink does not fit, and grows by up to 15 percent into a wider cell. Upright strokes keep their weight either way.
+4. The default Cyrillic shapes are the standard ones. Sofia Sans draws Bulgarian shapes by default and the standard ones in `locl` for RUS, so the module takes the standard shapes as default and offers the Bulgarian ones to `BGR`. Barium's original has forms for Bulgarian, Macedonian and Serbian. Each language is shaped by itself in every file and must select its own form. Forms a donor lacks are named in the docs.
+5. Kerning comes from the donor's own pairs, corrected for the changed side bearings, and reaches Greek and Cyrillic text through their own script records. No pair of letters in Greek or in any of the six languages overlaps by more than it does in the donor.
+6. NFC and NFD text give the same glyphs for Greek, Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian in every desktop, web and variable file.
+7. The letters fit the Windows line box, except where the same accent on a Latin capital of the family already passes it, and the docs name each exception.
+8. All existing characters keep their outlines, advances, kerning and features in every file, by digests taken from the released files. OS/2 adds the Unicode ranges and code pages whose characters are all mapped. Whole masks, line metrics and the glyphs of every Latin feature are recorded per file from the release, so a lost bit or feature fails in any style.
+9. The name records, the licence files and all their copies, both specimen pages, the docs and the collection guide name the donor. No family, file or PostScript name uses a donor's name.
+10. The negative control is the released version of each family under `tests/fixtures/`. The coverage assertion that the new fonts pass must fail on each. A missing fixture or zero cases fails. A second test replays the reviewed inventory from the released commit in a temporary folder and compares the result with the reviewed digests.
+11. `tools/widths.py` counts the letters per directly compared style, and a test changes one advance by one unit and removes one measurement, and expects a refusal each time. The open rebuild fixtures check every new advance and prove that the isolated recipe refuses a missing letter.
+12. The versions move in the fonts, the catalogue, the docs, both specimens and the change log together. The width report, quality report, Windows clipping record and publication numbers are refreshed.
+13. After the last licensed use, `tools/rebuild.py --all --retire` rebuilds all 35 families equal to the published files and retires the selection, and the findings file records it. After the publication is committed, `python3 tools/windows_fonts.py check` proves the installation in Windows on that commit.
 
 **Build order:**
 
-1. Record what the original covers. Done when: the list has its public source.
-2. Draw one style, then the others. Done when: all are whole.
+1. Write the tests, the released fixtures and digests. Done when: the tests fail on the released fonts for the missing letters.
+2. Fit and kern the letters, one family after the other, and rebuild. Done when: every file passes.
+3. Refresh docs, specimens, reports and pack. Done when: the whole test suite and the pack check pass.
 
-- [ ] List the scripts and letters the original of `barium`, `copper`, `iridium`, `francium` covers, from its public documentation, in the family docs. Done when: each has its source. Cheaper substitute: memory.
-- [ ] Add what the original has and ours lacks: Greek and Cyrillic in `barium`, `copper` and `iridium`, and Greek in `francium`. Done when: a test finds every letter of each alphabet in every style. Cheaper substitute: Regular only.
-- [ ] Match the widths of the original with the private measurements. Done when: `tools/widths.py` counts the new letters as equal. Cheaper substitute: the widths of the base.
-- [ ] Place accents and kern the new letters, and look at them at 9 to 16 px and large. Done when: the pictures are in the review. Cheaper substitute: default spacing.
-- [ ] Say in the docs that no native reader has reviewed them. Done when: the sentence is on the specimen page too. Cheaper substitute: silence.
+- [ ] State in the docs of `barium`, `copper`, `iridium` and `francium` which scripts and code pages the original covers, from Microsoft's page of each font, apart from the letters added here. Done when: each cites its source and its donor, and the licence files carry the donor's notice. Cheaper substitute: memory.
+- [ ] Pin the donors in `pack/bases.json` and add Greek and Cyrillic to `barium`, `copper` and `iridium`, and Greek to `francium`, in every style. Done when: `tests/test_display.py` finds every letter with its own donor's drawing in every file, and the isolated rebuild equals the published files. Cheaper substitute: Regular only.
+- [ ] Count the letters against the originals in `tools/widths.py`. Done when: `docs/widths.md` says for each directly compared style how many match, the open rebuild fixtures check every new advance, and the one-unit change and the missing measurement are refused. Cheaper substitute: the widths of the base.
+- [ ] Kern the letters and check accents, language forms and the preserved glyphs with HarfBuzz, and look at every style at 9 to 16 px and large. Done when: the test fails on a swapped letter, a removed kern, a wrong form in one language, a lost or extra OS/2 bit, a lost Latin feature, a bent letter in one slanted, static or web font, and a moved existing point, and the sheets and what they show are in `docs/reviews/02-fonts/display/`. Cheaper substitute: default spacing.
+- [ ] Say in the docs and on the specimen pages that no native reader has reviewed the letters, and refresh the counts there. Done when: the test reads the sentence and the measured counts from all twelve, and in a browser both specimen copies of each family show every new letter in the grid. Cheaper substitute: silence.
+- [ ] Publish with `tools/display.py`. Done when: `tests/test_francium.py` runs its interrupted copy, full disk, disk that stays full through the rollback, failed read-back and edited file cases on this publisher too, and the reviewed inventory covers every changed release file. Cheaper substitute: copy the files by hand.
 - [ ] Commit: `fonts: Greek and Cyrillic for the display families`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0, and the new check fails on the font as it was before this section.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p test_display.py` passes on the new fonts and rejects the released fixtures, and `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0. On the committed release, `python3 tools/windows_fonts.py check` exits 0 on the licensed host with its desktop.
 
 ## 12. Every remaining open point answered
 

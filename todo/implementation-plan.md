@@ -32,7 +32,7 @@ Sections: 17 | Checklist items: 121
 
 ### Phase 2: Font quality
 
-Sections: 23 | Checklist items: 153
+Sections: 23 | Checklist items: 154
 
 | Status | Reference   | Deliverable                                         | Needs                         | Items |
 | ------ | ----------- | --------------------------------------------------- | ----------------------------- | ----- |
@@ -55,11 +55,11 @@ Sections: 23 | Checklist items: 153
 | [x]    | D02 T02 §8  | Greek and Cyrillic in Germanium                     | windows-host                  | 6     |
 | [ ]    | D02 T02 §9  | Cyrillic in Nickel Mono                             | windows-host, display-session | 7     |
 | [ ]    | D02 T02 §10 | Cyrillic in the serif families                      | windows-host, display-session | 7     |
-| [ ]    | D02 T02 §11 | Greek and Cyrillic in the display families          | none                          | 6     |
+| [ ]    | D02 T02 §11 | Greek and Cyrillic in the display families          | windows-host, display-session | 7     |
 | [ ]    | D02 T02 §12 | Every remaining open point answered                 | none                          | 6     |
 | [x]    | D02 T02 §13 | Germanium line breaks at the eight width exceptions | windows-host                  | 5     |
 | [ ]    | D02 T02 §14 | Cesium features reach Cyrillic text                 | windows-host, display-session | 6     |
 
 Progress: 31/40 verified sections, 1 withdrawn, 6 ready to run now.
 
-Checklist: 239/274 items completed (includes Commit items).
+Checklist: 239/275 items completed (includes Commit items).

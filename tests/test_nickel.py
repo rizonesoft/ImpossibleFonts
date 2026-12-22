@@ -374,14 +374,13 @@ class Nickel(unittest.TestCase):
 
     def test_planted_drawings(self):
         """A fault in one italic, static or web font fails, although it keeps its cell, box and advance."""
-        def bent(tt, which=0, by=150):
+        def bent(tt):
             """Move one inner point of ж."""
             glyph = tt["glyf"]["uni0436"]
             xs, ys = zip(*glyph.coordinates)
             inner = [i for i, (x, y) in enumerate(glyph.coordinates) if min(xs) < x < max(xs) and min(ys) < y < max(ys)]
-            x, y = glyph.coordinates[inner[which]]
-            glyph.coordinates[inner[which]] = x + by, y
-            return len(inner)
+            x, y = glyph.coordinates[inner[0]]
+            glyph.coordinates[inner[0]] = x + 150, y
         roman, italic = (HOME / f"variable/NickelMono{x}[wght].ttf" for x in ("", "-Italic"))
         with font_at(roman) as a, font_at(italic) as b:
             bent(b)
@@ -393,14 +392,15 @@ class Nickel(unittest.TestCase):
                 bent(fixed)
                 with self.assertRaisesRegex(AssertionError, "static"):
                     self.same_ink(tt, w, fixed)
-        # Every inner point counts, also in the thinnest strokes, where a bend covers little ink.
+        # Every point counts, also in the thinnest strokes, where a bend covers little ink.
         with font_at(roman) as tt, font_at(HOME / "ttf/NickelMono-ExtraLight.ttf") as fixed:
-            count = bent(fixed, by=0)
-            for which in range(count):
-                bent(fixed, which, 20)
+            glyph = fixed["glyf"]["uni0436"]
+            self.assertGreater(len(glyph.coordinates), 40)
+            for i, (x, y) in enumerate(list(glyph.coordinates)):
+                glyph.coordinates[i] = x, y + 20
                 with self.assertRaisesRegex(AssertionError, "static"):
                     self.same_ink(tt, 200, fixed, "ж")
-                bent(fixed, which, -20)
+                glyph.coordinates[i] = x, y
             self.same_ink(tt, 200, fixed, "ж")
         for stem in ("ttf/NickelMono-BoldItalic", "variable/NickelMono-Italic[wght]"):
             web = "NickelMono-VariableItalic" if "variable" in stem else Path(stem).name
