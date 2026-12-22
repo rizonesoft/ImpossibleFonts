@@ -36,6 +36,7 @@ title: "TODO-03 -- Site and Releases"
 | 4 | §3 | Downloads on the release page | §5 | [x] |
 | 5 | §4 | Guide for people who want to help | -- | [x] |
 | 6 | §6 | README, site and family links that repair themselves | §2 | [ ] |
+| 7 | §7 | Periodic table that shows every family and style | §6 | [ ] |
 
 ## 1. One source for the specimens
 
@@ -308,6 +309,52 @@ The operator asked on 2026-12-22 at 20:53: "make sure the existing pages are cor
 - [ ] Commit: `site: README, site and family links repair themselves`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/site.py check` and `python3 tools/site_live.py` exit 0, and `uv run --no-project --with-requirements tools/requirements.txt python -m unittest tests.test_site_live` passes.
+
+## 7. Periodic table that shows every family and style
+
+The operator asked on 2026-12-22 at 21:57: "its GitHub pages should showcase all the assets in a clever way with drift detection and repair for all assets", Selenium UI included. The watcher proposed the shape, and it is taken: the periodic table of the banner becomes the start page, and a tile opens its family. §6 holds the family links, the live comparison and the scheduled repair. This section adds the table, the family view and a check that covers every family and style.
+
+**Read 2026-12-22 on commit 025a9fb:** `site/index.html` is a page of 35 cards in eight groups with a map of Windows names. Each card links to the specimen of its family, and each specimen has its own form. `site/` takes 64 MB. No page shows all styles of every family, and no test asks for a style.
+
+**Rules:**
+
+1. All means all. Tiles, styles, axes, scripts, sizes, licences and Windows names come from `pack/families.json` and the font files. A family or style without a place fails the check, and so does a place without a font.
+2. The table is a table of elements: each family stands where its element stands, with symbol, number and name, and its letters are set in the family itself. The eight groups are colours with a text label. A list with a search field gives the same families in reading order.
+3. A tile opens `site/<family>/`, the address of today. The view has the visitor's own text, every style, every axis, sizes from 9 px, the scripts of the font, the licence and the download. The specimen of the family stays below it.
+4. No Windows font is on the site, in the repository or in a picture. The overlay asks the visitor's own computer for the font by `local()`. It computes the difference in width in the page and sends it nowhere. Where the font is missing, the page says so and shows the family alone. No measured width of a Windows font is published.
+5. One switch sets a sample document in the Windows names and shows which family answers for each.
+6. Nothing heavy loads before it is wanted. The table uses small subsets, a family view loads one style first, and Neodymium loads its samples until the visitor asks for the full font.
+7. It works with the keyboard, a screen reader, 200 percent zoom, a phone, light, dark and reduced motion. Without scripts the list and the links still work.
+8. A subset, a generated page, a picture of the README and a live copy are repaired by the job of §6. A font, a specimen's prose and a version are not: they become an issue that names the family and style.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Threat model:** Current Chromium, Firefox and Safari as readers, and Linux and WSL with pinned Python and Node as builder. The inputs are this repository's fonts, catalogue and templates. The visitor's text stays in the page and is written as text, never as markup. The address fragment and the names of local fonts are untrusted and are matched against the catalogue. One builder holds the lock of `tools/site.py`. An interrupted build leaves complete files, and the check names what is missing. No request goes to another host.
+
+**Build order:**
+
+1. Generate the table and the list from the catalogue. Done when: 35 tiles and 35 list entries stand in the page without a typed count.
+2. Generate the family view. Done when: every style and axis of every family can be seen and tried.
+3. Add the overlay and the sample document. Done when: both work on Windows with its fonts, and say what is missing elsewhere.
+4. Check and repair. Done when: a planted drift of each kind of asset is repaired or reported.
+
+- [ ] Add symbol, number, row and column of each element to `pack/families.json`. Done when: a test refuses a double place, a wrong symbol and a family without one, and Impossible OS reads the file as before. Cheaper substitute: places typed into the page.
+- [ ] Generate the table and the list in `site/index.html` from `tools/site.py`. Done when: every family is reached by pointer, keyboard and search, and the old address of each card still leads to its family. Cheaper substitute: a picture of the table with links.
+- [ ] Generate the family view of `site/<family>/index.html`. Done when: a browser test types a text, walks every style and every axis of all 35 families, and finds that each face loaded. Cheaper substitute: one weight of each family.
+- [ ] Show the scripts of a font with a sample of each in the family view. Done when: each script of the coverage table has a sample whose characters the font holds. Cheaper substitute: Latin alone.
+- [ ] Add the overlay of the Windows font with `local()`. Done when: a test with a local open font under the asked name shows both and the right difference, and one without it shows the message. Cheaper substitute: the measured counts of `docs/widths.md` as text.
+- [ ] Look at the overlay on the operator's Windows computer. Done when: `docs/reviews/01-pack/` says which families were looked at, without a picture or a width of a Windows font. Cheaper substitute: the Linux test alone.
+- [ ] Add the switch for a sample document in the Windows names. Done when: it changes headings, text, code, a formula and symbols, and names the family that answers for each. Cheaper substitute: the map of names.
+- [ ] Bound the weight of the start page and of a family view in `tools/site/audit.mjs`. Done when: the start page loads less than 1.5 MB, a family view less than 1 MB before a choice, and a planted full font fails. Cheaper substitute: a note in the guide.
+- [ ] Compare every family and style in `tools/site_live.py`: source, built font, copy on the site, live copy and README picture. Done when: a planted fault in each of the five is named by family and style. Cheaper substitute: the 35 families without their styles.
+- [ ] Repair each kind of generated copy in `.github/workflows/site-live.yml`. Done when: `tests/test_site_live.py` repairs a wrong subset, a missing page, an old picture and an old live file, and reports a wrong font without touching it. Cheaper substitute: a red run without a repair.
+- [ ] Look at the table and at five families, Selenium UI among them, at 360 and 1280 pixels, light and dark. Done when: the pictures are in `docs/reviews/01-pack/` and the audit passes on every page. Cheaper substitute: the audit alone.
+- [ ] Explain the table, the view and the repair in `docs/site.md`, and tell `impossible/watcher` when it is online. Done when: the guide names each command and the message is sent. Cheaper substitute: the changelog.
+- [ ] Commit: `site: a periodic table that shows every family and style`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/site.py check`, `node tools/site/audit.mjs site` and `python3 tools/site_live.py` exit 0, and `uv run --no-project --with-requirements tools/requirements.txt python -m unittest tests.test_site_live` passes.
 
 ## Verification
 
