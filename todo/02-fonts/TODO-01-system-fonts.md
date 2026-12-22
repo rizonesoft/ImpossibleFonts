@@ -495,24 +495,54 @@ Impossible SDK has drawn every name of the Segoe Fluent Icons list: 1,573 symbol
 
 **Threat model:** Linux and WSL with pinned dependencies, and Linux CI offline. The only network input is the public SDK archive at one immutable commit, checked by hash. Reject missing, changed, duplicate, linked and unrecognized inputs with a nonzero exit, and leave the tracked records as they were. No script or external resource of the archive runs. One writer holds the tree and the lock of `tools/iodine.py`. A full disk, an interruption or an edited destination returns the prior set, and a retry succeeds. Nothing is written to the SDK or OS checkouts.
 
+**Corrected 2026-12-22 after plan review:** Apply these points to the build and the release.
+
+1. The two publication steps run in a separate worktree first. On `main` they run one after the other, and one commit holds both. Between them `python3 tools/symbols.py status` exits nonzero, because the old font does not match the new records, so no release can start. The way back to a whole set is forward: repeat `tools/iodine.py publish`. A test stops between the steps, sees the refusal, publishes and sees it pass.
+2. An edit made after an interruption is never overwritten. `recover` refuses it with a nonzero exit and keeps the journal and the edited file. The runner moves the edit aside, runs `recover` again, and puts the edit back as its own change. A test follows that path.
+3. Four inputs come from the network, all only while drafting: the SDK archive, the SDK history that proves the commit is on its main branch, the comparison font at Fonts `b5ed8bfd`, and the result of the Build run from `gh`. The first three are checked against hashes and against each other. A mismatch or a missing answer stops the draft. Building, testing and Linux CI read only files in this repository.
+4. The outcome of a verdict follows this table, and a test covers each row.
+
+| Before             | Verdict on the new drawing | Iodine shows                     |
+| ------------------ | -------------------------- | -------------------------------- |
+| Fluent glyph       | approved                   | SDK drawing                      |
+| Fluent glyph       | refused                    | the same Fluent glyph            |
+| Empty              | approved                   | SDK drawing                      |
+| Empty              | refused                    | empty, listed as a gap           |
+| Older SDK drawing  | approved                   | the new SDK drawing              |
+| Older SDK drawing  | refused                    | Fluent, or empty where none was  |
+| Any, with an alias | refused                    | the alias goes the same way      |
+
+An older approved drawing that is refused now also needs a removal decision with the old hash, the SDK commit, the judge and a reason.
+
+5. The two Windows lists have 1,578 points. The manifest covers 1,573 and the alias `U+F08A` covers a 1,574th, the second point that Windows documents for DefenderApp. Of the 557 gaps, 553 have a drawing. Four stay open because the SDK has no drawing: `U+F614` to `U+F617`. A test derives the expected set from the Windows lists, the manifest, the aliases and the verdicts, never from the generated tables.
+6. The manifest now has own drawings for E750, E925, E926 and EB96. An approved one replaces the Fluent glyph there, which ends the hold of section 8 for these four. CalculatorBackspace still goes to E94F only, and a test compares all five drawings with their own names.
+7. Draft and installed state are two checks. `draft-pin` proves the commit, the archive and the file hashes. The record of the Build run is the commit, the run number and its result in the findings file. `status` is read only after publication, where it compares the installed pin with the main branch of the SDK.
+8. The worklist is computed from the pin: every name whose entry, artist, aliases or drawing hash differs from the installed record, once. At `3026b6c0` it has 1,387 names: 1,369 new and 18 changed. The five redrawn refusals are among the 18.
+9. Each card compares with the historical face, as before. For the 13 changed drawings that Iodine 1.002 carries, a second sheet shows the released drawing beside the new one, from the released font by hash.
+10. The judging tool becomes `tools/symbols.py judge`. Its answers are kept per batch with the hash of every card. Tests cover a missing name, a repeated name, a repeated reason, an interrupted write, a restart that asks nothing twice, and an answer that is dropped because its card changed.
+11. The quality report is written by `tools/quality.py --write`, through `tools/quality_publish.py`, after the font is in place. `publication.json` is made from the finished stage and holds the hash of each output. A test refuses a stale report and a stale inventory.
+12. `icons32.png` joins the three sheets of the finished font that `tools/symbols.py` never removes. A test installs twice and recovers with all four in place.
+13. The artifact page carries the candidate font inside it, is private, and is checked in a browser first: the font loads, and the number of drawn cells equals the number of approved symbols. Its access setting is read back.
+14. The test checkpoint also runs `tests/test_iodine_publication.py`. The negative run puts the released 1.002 font at each destination while the new records stay, and must fail on glyph or source differences.
+
 **Build order:**
 
 1. Fetch and pin the green commit. Done when: its manifest, aliases, artists and drawings are bound by hash and its Build run is recorded.
-2. Judge the 1,369 new, the 18 changed and the five redrawn drawings. Done when: every manifest entry has a recorded verdict.
+2. Judge the 1,369 new and the 18 changed drawings, the five redrawn ones among them. Done when: every manifest entry has a recorded verdict.
 3. Build, compare and publish Iodine. Done when: the isolated rebuild equals the published files and the whole test suite passes.
 
-- [ ] Pin the SDK commit in the record that `tools/symbols.py` reads. Done when: `gh run list` shows a green Build for that commit, `python3 tools/symbols.py status` names it, and a changed byte in the archive is refused. Cheaper substitute: a pin of a commit whose Build is still running.
+- [ ] Pin the SDK commit in the record that `tools/symbols.py` reads. Done when: `gh run list` shows a green Build for that commit, `draft-pin` proves its archive and files, and a changed byte in the archive is refused. Cheaper substitute: a pin of a commit whose Build is still running.
 - [ ] Render the new and changed drawings with `tools/symbols.py` beside today's Iodine glyph, on both backgrounds at 16, 20 and 32 px. Done when: a card exists for each of them, and an empty slot is labelled as empty. Cheaper substitute: a sample.
 - [ ] Record a verdict for each drawing by the reviewer in `.conclave/reviewers.toml`, with the five answers and a reason, and a final look by the runner at groups of the same meaning. Done when: a test counts one verdict for each manifest entry and refuses a verdict whose drawing changed. Cheaper substitute: the verdicts of the SDK's own review.
-- [ ] Send each refused drawing back to impossible/apps as one finding with its name and reason. Done when: each refusal in the record holds a message id, and Iodine keeps its present glyph for that name. Cheaper substitute: one message without names.
+- [ ] Send each refused drawing back to impossible/apps as one finding with its name and reason. Done when: each refusal in the record holds a message id, and Iodine shows for that name what the table above says. Cheaper substitute: one message without names.
 - [ ] Build Iodine from the approved drawings in `families/iodine/source/`. Done when: every approved entry and alias maps to its own drawing, each remaining Fluent glyph keeps its outline and advance, and a swapped, shifted or missing drawing fails the test. Cheaper substitute: compare glyph counts.
-- [ ] Fill the documented gaps in `families/iodine/docs/`: the 557 code points that had no icon. Done when: a test compares the gap list with the font, and the docs, the collection guide and both specimens state the measured counts. Cheaper substitute: edit the number by hand.
+- [ ] Fill the documented gaps in `families/iodine/docs/`: 553 of the 557 code points that had no icon. Done when: a test compares the gap list with the font, and the docs, the collection guide and both specimens state the measured counts. Cheaper substitute: edit the number by hand.
 - [ ] Look at every new symbol in the built font at 16, 20 and 32 px beside Selenium UI. Done when: the sheets and what they show are in `docs/reviews/02-fonts/iodine/`. Cheaper substitute: judge the SVG files alone.
 - [ ] Publish with `tools/iodine.py`, with version, change log, quality report and pack. Done when: an isolated rebuild equals the published files and `python3 tools/symbols.py status` reports no change. Cheaper substitute: copy the files by hand.
 - [ ] Show the new set on a private artifact page, as the owner asked on 2026-12-22 for new assets. Done when: the page is open in the owner's browser. Cheaper substitute: a list of names.
 - [ ] Commit: `iodine: the complete set of Impossible Symbols`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p "test_symbol*.py"` passes on the new font and rejects the released one, and `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p "test_symbol*.py"` passes on the new font and rejects the released one, `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest tests.test_iodine_publication` passes, and `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0.
 
 ## Verification
 
