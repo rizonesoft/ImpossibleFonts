@@ -43,7 +43,7 @@ title: "TODO-02 -- Document Fonts"
 | 10 | §10 | Cyrillic in the serif families | §1, D01 T02 §4 | [ ] |
 | 11 | §11 | Greek and Cyrillic in the display families | §1, §6, D01 T02 §3, D01 T02 §4 | [ ] |
 | 12 | §12 | Every remaining open point answered | §1, §3, §5, §6, §7 | [ ] |
-| 13 | §13 | Germanium line breaks at the eight width exceptions | §8 | [ ] |
+| 13 | §13 | Germanium line breaks at the eight width exceptions | §8 | [x] |
 | 14 | §14 | Cesium features reach Cyrillic text | §10 | [ ] |
 
 ## 1. One checker run over all 35 families
@@ -537,6 +537,9 @@ Keep the private snapshot as the durable retry record. Use the existing `tools/r
 - [x] Commit: `germanium: document layout at the eight width exceptions`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_germanium.py` passes and rejects a changed break.
+
+> **Verified:** 2026-12-22 | §13 | 39589c714a8f83c20e6b33bfd5d8c44eefea3479
+> **Review:** `docs/reviews/d02-t02-s13.json`
 
 ## 14. Cesium features reach Cyrillic text
 
