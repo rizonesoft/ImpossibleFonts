@@ -421,7 +421,7 @@ The operator decided on 2026-12-22 at 20:44: "Speed tests and low resource usage
 
 **Corrected 2026-12-22 while it was built:** three numbers of the rules changed, each after a measurement.
 
-1. A time may double and take half a unit more. Two units of layout time are 0.2 ms, and the scheduler of a busy computer adds that much by itself: Rhodium Web once took 0.75 against a budget of 0.26.
+1. A time may double and take half a unit more. On a busy computer Rhodium Web once took 0.75 against a budget of 0.26, with the same font.
 2. Half of each text comes from the first 60 characters of its script. A text of rare letters alone never met a kerned pair in Vanadium and Thallium.
 3. The planted glyph has 30,000 points, because FreeType refuses more than 32,767. In the time test 13 glyphs have 9,000 points each.
 
