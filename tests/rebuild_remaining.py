@@ -441,48 +441,93 @@ class OpenRemaining(unittest.TestCase):
                     path.write_bytes(data)
                     repeat()
 
-            # Synthetic review evidence stays inside this temporary recipe.
-            source = work / "source"
-            evidence = runpy.run_path(str(source / "iodine_inputs.py"))
-            approvals = json.loads((source / "approvals.json").read_text())
-            receipts = json.loads((source / "receipts.json").read_text())
-            for i, name in enumerate(("Cancel", "DashKey")):
-                record = approvals[name]
-                self.assertEqual(record["verdict"], "approve")
-                ident = f"000000000000000{i}-abcdef"
-                record.update(verdict="refuse", runner="refuse", reopened="Fixture group veto", message=ident)
-                receipts.append({"id": ident, "key": f"iodine:{name}:{record['sha256']}", "kind": "finding",
-                                 "from": "impossible/fonts", "to": "impossible/apps",
-                                 "body": evidence["finding"](name, record)})
-            (source / "approvals.json").write_text(json.dumps(approvals))
-            (source / "receipts.json").write_text(json.dumps(receipts))
+            self.outcomes(root, work, recipes["iodine"][0])
+
+    def outcomes(self, root, work, step):
+        """Each row of the outcome table of D02 T01 section 10, through the font builder."""
+        from tools import symbols
+        source = work / "source"
+        evidence = runpy.run_path(str(source / "iodine_inputs.py"))
+        generate = runpy.run_path(str(source / "icon_coverage.py"))["generate"]
+        pin = json.loads((source / "symbols.json").read_text())
+        released = json.loads((source / "approvals.json").read_text())
+        receipts = json.loads((source / "receipts.json").read_text())
+        # The font before the first SDK drawing: a Fluent glyph at E711 and E83D, nothing at E9AE.
+        old = TTFont(ROOT / "tests/fixtures/symbols/Iodine-Regular.ttf")
+        cells = {"Cancel": (0xE711, 0xE10A), "DefenderApp": (0xE83D, 0xF08A), "DashKey": (0xE9AE,)}
+        before = {point: old.getBestCmap().get(point) for points in cells.values() for point in points}
+        self.assertEqual({point for point, glyph in before.items() if glyph is None}, {0xE9AE, 0xE10A})
+
+        def shape(font, glyph):
+            return font["hmtx"][glyph], font["glyf"][glyph].getCoordinates(font["glyf"])
+
+        def build(verdict, drawing=None):
+            """Give the three symbols a verdict, and a new drawing first when one is named."""
+            records, notes, current = (json.loads(json.dumps(x)) for x in (released, receipts, pin))
             with tempfile.TemporaryDirectory(dir=root) as directory:
                 trial = Path(directory)
                 for name in ("source", "base"):
                     shutil.copytree(work / name, trial / name)
                 for name in ("build", "docs", "fonts/ttf", "fonts/woff2"):
                     (trial / name).mkdir(parents=True)
-                rb.measured(root, "iodine", trial, recipes["iodine"][0])
-                old = TTFont(ROOT / "tests/fixtures/symbols/Iodine-Regular.ttf")
-                point = 0xE711
-                glyph = old.getBestCmap()[point]
-                self.assertNotIn(0xE9AE, old.getBestCmap())
-                for ext in ("ttf", "woff2"):
-                    with TTFont(trial / f"fonts/{ext}/Iodine-Regular.{ext}") as font:
-                        cmap = font.getBestCmap()
-                        self.assertEqual(cmap[point], glyph)
-                        self.assertEqual(font["hmtx"][glyph], old["hmtx"][glyph])
-                        self.assertEqual(font["glyf"][glyph].getCoordinates(font["glyf"]),
-                                         old["glyf"][glyph].getCoordinates(old["glyf"]))
-                        self.assertNotIn(0xE9AE, cmap)
-                        self.assertNotIn(0xE10A, cmap)
-                        self.assertEqual(cmap[0xE94F], "sdk.CalculatorBackspace")
-                        for name in ("Cancel", "DashKey"):
-                            self.assertNotIn("sdk." + name, font.getGlyphOrder())
+                for i, name in enumerate(cells):
+                    record, path = records[name], evidence["drawing"](name)
+                    self.assertEqual(record["verdict"], "approve")
+                    if drawing:
+                        data = (trial / "source/sdk" / evidence["drawing"](drawing)).read_bytes()
+                        (trial / "source/sdk" / path).write_bytes(data)
+                        current["files"][path] = record["sha256"] = evidence["digest"](data)
+                    if verdict == "refuse":
+                        ident = f"000000000000000{i}-abcdef"
+                        record.update(verdict="refuse", runner="refuse", reopened="Fixture group veto", message=ident)
+                        notes.append({"id": ident, "key": evidence["delivery_key"](name, record), "kind": "finding",
+                                      "from": "impossible/fonts", "to": "impossible/apps",
+                                      "body": evidence["finding"](name, record)})
+                for name, data in (("symbols", current), ("approvals", records), ("receipts", notes)):
+                    (trial / f"source/{name}.json").write_text(json.dumps(data))
+                rb.measured(root, "iodine", trial, step)
                 mapping = json.loads((trial / "docs/iodine-map.json").read_text())
-                self.assertEqual(mapping["E711"]["glyph"], glyph)
-                self.assertNotIn("E9AE", mapping)
-                self.assertNotIn("E10A", mapping)
+                for name in ("gaps.csv", "iodine.css"):
+                    shutil.copyfile(ROOT / "families/iodine/docs" / name, trial / "docs" / name)
+                generate(trial / "docs", mapping)
+                gaps = (trial / "docs/gaps.csv").read_text()
+                fonts = [TTFont(io.BytesIO((trial / f"fonts/{ext}/Iodine-Regular.{ext}").read_bytes()))
+                         for ext in ("ttf", "woff2")]
+            return records, current, mapping, gaps, fonts
+
+        # Fluent glyph or nothing before, approved: the SDK drawing, at the alias too.
+        _, _, _, gaps, drawn = build("approve")
+        # An older SDK drawing before, the new one approved: the new drawing. Here it is the one of Settings.
+        _, _, _, _, redrawn = build("approve", "Settings")
+        for first, second in zip(drawn, redrawn):
+            for name, points in cells.items():
+                for point in points:
+                    self.assertEqual(first.getBestCmap()[point], "sdk." + name)
+                    self.assertEqual(second.getBestCmap()[point], "sdk." + name)
+                self.assertNotEqual(shape(first, "sdk." + name), shape(first, "sdk.Settings"))
+                self.assertEqual(shape(second, "sdk." + name), shape(second, "sdk.Settings"))
+        self.assertNotIn("E9AE", gaps)
+        # Refused, with and without an older SDK drawing: the Fluent glyph where one was, else empty.
+        for drawing in (None, "Settings"):
+            records, current, mapping, gaps, fonts = build("refuse", drawing)
+            for font in fonts:
+                for point, glyph in before.items():
+                    with self.subTest(point=f"{point:04X}", drawing=drawing):
+                        self.assertEqual(font.getBestCmap().get(point), glyph)
+                        if glyph:
+                            self.assertEqual(shape(font, glyph), shape(old, glyph))
+                        self.assertEqual(mapping.get(f"{point:04X}", {}).get("glyph"), glyph)
+                for name in cells:
+                    self.assertNotIn("sdk." + name, font.getGlyphOrder())
+                self.assertEqual(font.getBestCmap()[0xE94F], "sdk.CalculatorBackspace")
+            self.assertIn("E9AE", gaps)
+            self.assertNotIn("E711", gaps)
+        # An approved drawing that ends also needs its removal decision.
+        with self.assertRaisesRegex(ValueError, "removal"):
+            symbols.dispositions(released, records, current)
+        current["removals"] = [dict(name=name, previous=released[name]["sha256"], sdk=current["sdk"],
+                                    judge=records[name]["judge"], reason="Fixture", verdict="remove") for name in cells]
+        symbols.dispositions(released, records, current)
 
     def test_launcher_recovery(self):
         slug = "rhodium-web"

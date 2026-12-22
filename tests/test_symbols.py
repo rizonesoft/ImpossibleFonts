@@ -268,11 +268,18 @@ class Symbols(unittest.TestCase):
             shutil.copytree(s.REVIEW, review)
             for name in ("symbols.json", "approvals.json"):
                 shutil.copyfile(s.SOURCE / name, src / name)
-            for name in s.FINISHED:
-                (review / name).write_bytes(b"picture of the finished font")
+            # The pictures of the finished font, named here and not taken from the tool.
+            pictures = {name: f"picture {name}".encode() for name in
+                        ("icons16.png", "icons20.png", "icons32.png", "icons48.png", "changed.png")}
+            for name, data in pictures.items():
+                (review / name).write_bytes(data)
+
+            def kept():
+                return {name: (review / name).read_bytes() for name in pictures if (review / name).exists()}
+
             with patch.object(s, "ROOT", root), patch.object(s, "SOURCE", src), patch.object(s, "REVIEW", review):
                 before = s.installed()
-                self.assertFalse({Path(p).name for p in before} & s.FINISHED)
+                self.assertFalse({Path(p).name for p in before} & pictures.keys())
                 proposed = dict(before)
                 extra = "families/iodine/source/sdk/icons/regular/Example.20.svg"
                 proposed[extra] = self.svg
@@ -317,6 +324,7 @@ class Symbols(unittest.TestCase):
                 current.write_bytes(saved)
                 s.recover()
                 self.assertEqual(before, s.installed())
+                self.assertEqual(kept(), pictures)
                 def full(path, data):
                     if path.name == "symbols.json" and data == proposed["families/iodine/source/symbols.json"]:
                         self.assertTrue((root / s.JOURNAL).exists())
@@ -340,9 +348,12 @@ class Symbols(unittest.TestCase):
                 self.assertEqual(before, s.installed())
                 s.publish(before, proposed)
                 self.assertEqual(proposed, s.installed())
-                self.assertEqual({(review / name).read_bytes() for name in s.FINISHED}, {b"picture of the finished font"})
+                self.assertEqual(kept(), pictures)
                 with self.assertRaisesRegex(ValueError, "changed"):
                     s.publish(before, proposed)
+                s.publish(proposed, before)  # A second set over the first.
+                self.assertEqual(before, s.installed())
+                self.assertEqual(kept(), pictures)
 
     def test_pin_dispositions(self):
         old = {"Add": self.records["Add"]}
