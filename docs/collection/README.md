@@ -17,40 +17,40 @@ All 35 families now have [installed pack reports](../rebuild.md#checking-the-ins
 | # | Family | Replaces | Built from | Widths | Version | Licence | Folder | Specimen |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Argon | Arial, Helvetica | Arimo | Width match | 1.102 | OFL 1.1 | `argon/` | `site/argon/` |
-| 2 | Titanium | Times New Roman, Times | Tinos | Width match | 1.000 | OFL 1.1 | `titanium/` | `site/titanium/` |
-| 3 | Cobalt Mono | Courier New, Courier | Cousine | Width match | 1.000 | OFL 1.1 | `cobalt-mono/` | `site/cobalt-mono/` |
+| 2 | Titanium | Times New Roman, Times | Tinos | Width match | 1.002 | OFL 1.1 | `titanium/` | `site/titanium/` |
+| 3 | Cobalt Mono | Courier New, Courier | Cousine | Width match | 1.001 | OFL 1.1 | `cobalt-mono/` | `site/cobalt-mono/` |
 | 4 | Tellurium Mono | Console | Cascadia | Mono | 1.001 | OFL 1.1 | `tellurium-mono/` | `site/tellurium-mono/` |
 | 5 | Carbon | Calibri | Carlito | Width match | 1.000 | OFL 1.1 | `carbon/` | `site/carbon/` |
 | 6 | Calcium | Cambria | Caladea + Source Serif 4 | Width match | 1.101 | OFL 1.1 | `calcium/` | `site/calcium/` |
 | 7 | Germanium | Georgia | Gelasio + Source Serif 4 | Partial | 1.103 | OFL 1.1 | `germanium/` | `site/germanium/` |
-| 8 | Vanadium | Verdana | DejaVu Sans | Verdana: width and line-spacing match (4 styles). Tahoma now goes to Thallium | 1.100 | Bitstream Vera and Arev | `vanadium/` | `site/vanadium/` |
+| 8 | Vanadium | Verdana | DejaVu Sans | Verdana: width and line-spacing match (4 styles). Tahoma now goes to Thallium | 1.101 | Bitstream Vera and Arev | `vanadium/` | `site/vanadium/` |
 | 9 | Selenium UI | Segoe UI | Selawik + 2 | Partial | 1.104 | OFL 1.1 | `selenium-ui/` | `site/selenium-ui/` |
 | 10 | Indium | Inter (and the default sans-serif) | Inter | Stands in for no Microsoft font; keeps Inter widths except I, l and some digits | 1.000 | OFL 1.1 | `indium/` | `site/indium/` |
 | 11 | Nickel Mono | Consolas | Inconsolata + Source Code Pro | Partial | 1.002 | OFL 1.1 | `nickel-mono/` | `site/nickel-mono/` |
-| 12 | Argon Narrow | Arial Narrow | Liberation Sans Narrow | Width match | 1.000 | GPL-2.0 with font exception | `argon-narrow/` | `site/argon-narrow/` |
+| 12 | Argon Narrow | Arial Narrow | Liberation Sans Narrow | Width match | 1.001 | GPL-2.0 with font exception | `argon-narrow/` | `site/argon-narrow/` |
 | 13 | Platinum | Palatino Linotype, Palatino, Book Antiqua | TeX Gyre Pagella + P052 | Width match | 1.002 | GUST Font License | `platinum/` | `site/platinum/` |
 | 14 | Gold | Garamond | EB Garamond | Line spacing only | 1.002 | OFL 1.1 | `gold/` | `site/gold/` |
 | 15 | Cesium | Century Gothic | TeX Gyre Adventor | Line spacing, and widths for 98.8 to 99.7% of shared characters, Cyrillic included | 2.002 | GUST Font License | `cesium/` | `site/cesium/` |
 | 16 | Copper | Comic Sans MS, Comic Sans | Comic Neue, Playpen Sans | Line spacing, and widths for 98 to 99% of shared characters, Greek and Cyrillic included | 1.002 | OFL 1.1 | `copper/` | `site/copper/` |
-| 17 | Manganese Math | Cambria Math | STIX Two Math | Line spacing and 40 of 56 math constants; STIX widths | 1.000 | OFL 1.1 | `manganese-math/` | `site/manganese-math/` |
+| 17 | Manganese Math | Cambria Math | STIX Two Math | Line spacing and 40 of 56 math constants; STIX widths | 1.001 | OFL 1.1 | `manganese-math/` | `site/manganese-math/` |
 | 18 | Iodine | Segoe Fluent Icons, MDL2 Assets | SDK, Fluent | 1 em | 1.002 | MIT | `iodine/` | `site/iodine/` |
 | 19 | Neon | Segoe UI Emoji | Noto Color Emoji | Not a width match (Noto emoji advances) | 1.000 | OFL 1.1 | `neon/` | `site/neon/` |
 | 20 | Neodymium | 15 CJK fonts | Noto Sans CJK | See below | 1.001 | OFL 1.1 | `neodymium/` | `site/neodymium/` |
-| 21 | Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3 | Wingdings, Wingdings 2, Wingdings 3 | Noto Sans Symbols 2 and other Noto fonts | Width match | 1.000 | OFL 1.1 | `tungsten-dings/` | `site/tungsten-dings/` |
-| 22 | Rhodium Web | Webdings | Noto Sans Symbols 2 and other Noto fonts | Width match | 1.000 | OFL 1.1 | `rhodium-web/` | `site/rhodium-web/` |
-| 23 | Sulfur Symbol | Symbol | STIX Two Math | Width match | 1.000 | OFL 1.1 | `sulfur-symbol/` | `site/sulfur-symbol/` |
-| 24 | Molybdenum | Marlett | None (all new drawings) | One em glyphs like Marlett; not measured against it | 1.000 | OFL 1.1 | `molybdenum/` | `site/molybdenum/` |
-| 25 | Thallium | Tahoma | DejaVu Sans Condensed | Width match | 1.000 | Bitstream Vera and Arev | `thallium/` | `site/thallium/` |
-| 26 | Terbium | Trebuchet MS | Fira Sans | Width match | 1.000 | OFL 1.1 | `terbium/` | `site/terbium/` |
-| 27 | Lutetium Mono | Lucida Console | DejaVu Sans Mono | Width match | 1.000 | Bitstream Vera | `lutetium-mono/` | `site/lutetium-mono/` |
+| 21 | Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3 | Wingdings, Wingdings 2, Wingdings 3 | Noto Sans Symbols 2 and other Noto fonts | Width match | 1.002 | OFL 1.1 | `tungsten-dings/` | `site/tungsten-dings/` |
+| 22 | Rhodium Web | Webdings | Noto Sans Symbols 2 and other Noto fonts | Width match | 1.002 | OFL 1.1 | `rhodium-web/` | `site/rhodium-web/` |
+| 23 | Sulfur Symbol | Symbol | STIX Two Math | Width match | 1.002 | OFL 1.1 | `sulfur-symbol/` | `site/sulfur-symbol/` |
+| 24 | Molybdenum | Marlett | None (all new drawings) | One em glyphs like Marlett; not measured against it | 1.001 | OFL 1.1 | `molybdenum/` | `site/molybdenum/` |
+| 25 | Thallium | Tahoma | DejaVu Sans Condensed | Width match | 1.001 | Bitstream Vera and Arev | `thallium/` | `site/thallium/` |
+| 26 | Terbium | Trebuchet MS | Fira Sans | Width match | 1.002 | OFL 1.1 | `terbium/` | `site/terbium/` |
+| 27 | Lutetium Mono | Lucida Console | DejaVu Sans Mono | Width match | 1.003 | Bitstream Vera | `lutetium-mono/` | `site/lutetium-mono/` |
 | 28 | Iridium | Impact | Anton, Sofia Sans | Width match | 1.002 | OFL 1.1 | `iridium/` | `site/iridium/` |
 | 29 | Francium | Franklin Gothic | Libre Franklin, Commissioner | Static match | 1.003 | OFL 1.1 | francium | site/francium |
 | 30 | Barium | Bahnschrift | Barlow, Sofia Sans | Width match | 1.002 | OFL 1.1 | `barium/` | `site/barium/` |
-| 31 | Argon Rounded | Arial Rounded MT Bold | Argon 1.100 | Bold: width match (240 of 241); other weights keep Argon widths | 1.000 | OFL 1.1 | `argon-rounded/` | `site/argon-rounded/` |
+| 31 | Argon Rounded | Arial Rounded MT Bold | Argon 1.100 | Bold: width match (240 of 241); other weights keep Argon widths | 1.001 | OFL 1.1 | `argon-rounded/` | `site/argon-rounded/` |
 | 32 | Boron | Bookman Old Style | TeX Gyre Bonum + URW Bookman | Partial | 1.002 | GUST Font License | `boron/` | `site/boron/` |
 | 33 | Cerium | Century Schoolbook | TeX Gyre Schola + C059 | Partial | 1.002 | GUST Font License | `cerium/` | `site/cerium/` |
-| 34 | Silicon | Sitka (Small, Text, Subheading, Heading, Display, Banner) | Source Serif 4 | Line spacing only; Source Serif 4 widths (text rewraps 1 to 15%) | 1.000 | OFL 1.1 | `silicon/` | `site/silicon/` |
-| 35 | Bismuth | Terminal | Terminus, misc-fixed | 10 cells, CP437 | 1.001 | OFL 1.1 | `bismuth/` | `site/bismuth/` |
+| 34 | Silicon | Sitka (Small, Text, Subheading, Heading, Display, Banner) | Source Serif 4 | Line spacing only; Source Serif 4 widths (text rewraps 1 to 15%) | 1.001 | OFL 1.1 | `silicon/` | `site/silicon/` |
+| 35 | Bismuth | Terminal | Terminus, misc-fixed | 10 cells, CP437 | 1.002 | OFL 1.1 | `bismuth/` | `site/bismuth/` |
 
 Each family folder holds `fonts/`, `docs/README.md` (what changed, how it was checked, known rough edges), `specimen/`, `source/`, `substitution/`, its licence file and its own zip `<Family>-<version>.zip`. Every family zip was rebuilt from its folder on 15 December 2026 with one top folder named `<Family>-<version>/`.
 
@@ -60,7 +60,7 @@ Gold keeps EB Garamond widths, so text set in Garamond rewraps. Neodymium covers
 
 | File | For | What it does |
 |---|---|---|
-| `45-impossible-os-fonts.conf` | Linux and BSD (fontconfig) | Maps every replaced name to its Impossible OS family (96 rules). The original font still wins where it is installed. Makes Indium the default sans-serif, Tellurium Mono the default monospace, Neon the default emoji font, and sends Chinese, Japanese and Korean text to the right Neodymium face. Terminal goes to Bismuth 8x12, then Tellurium Mono. |
+| `45-impossible-os-fonts.conf` | Linux and BSD (fontconfig) | Maps every replaced name to its Impossible OS family (96 rules). The original font still wins where it is installed. Makes Indium the default sans-serif, Titanium the default serif, Tellurium Mono the default monospace, Neon the default emoji font, and sends Chinese, Japanese and Korean text to the right Neodymium face. Terminal goes to Bismuth 8x12, then Tellurium Mono. |
 | `impossible-os-font-substitutes.reg` | Windows | 80 entries including `"Terminal"="Bismuth"`. Marlett is separate. |
 | `optional-marlett-molybdenum.reg` | Windows, optional | "Marlett"="Molybdenum". Windows draws window buttons with Marlett, so import it only where Marlett is missing. |
 
@@ -76,36 +76,9 @@ Every fontconfig rule was checked with `fc-match` on 15 December 2026: all 89 re
 - **macOS:** install the fonts in Font Book and choose them by name; macOS has no system-wide substitution table.
 - Impossible OS installs static fonts. Optional Argon Variable, Germanium Variable, Gold Variable, Tellurium Mono Variable and regional Neodymium Variable families can coexist with them. Replace previous variable files and update local references. Web URLs and CSS aliases are unchanged.
 
-## Open points
+## Limits
 
-These are waiting on a decision or a test. Each family's `docs/README.md` has its full list.
-
-**Waiting on Derick:**
-1. **Selenium UI italics:** whether to offer a wider italic option.
-2. **Licence for scripts and docs:** no licence is set for the scripts, documentation, specimen pages and substitution files yet. MIT is common for font tooling.
-3. **Uploaded Microsoft font files:** whether to archive the Microsoft font files uploaded for width measuring. They are not in any folder, zip or release here.
-4. **Molybdenum:** slots x and y (right to left size grips) need a decision; 0x60 and other unlisted slots are left empty; OFL 1.1 was chosen for him.
-5. **Name clashes kept, reported not renamed:** Argon (Monaspace Argon and others), Nickel (DJR), Platinum, Gold, Cesium (Hoefler&Co), Copper, Manganese (Comicraft), Neon, Tungsten (Hoefler&Co), Rhodium (Rhodium Libre), Terbium, Lutetium (near Lutetia), Iridium (Iridium LT), Boron (Typodermic), Silicon (near Silicone), Bismuth (URTD). Worth checking before any public release.
-6. **Iodine:** whether to draw the 557 icons it doesn't cover yet. **Neodymium:** whether to add Thin, DemiLight, Medium and Black (about 80 MB more).
-
-**Not yet tested:**
-- Excel remains untested for Sulfur Symbol and Manganese Math. [Desktop Word results](../reviews/02-fonts/word/README.md) cover explicit font choices, including the Tungsten Dings and Rhodium Web symbols.
-
-**Known gaps:**
-- Barium is built on Barlow, not the planned D-DIN, because the only D-DIN copy available reserved its names and had 231 characters.
-- Calcium 1.101 has Cambria's exact widths and line spacing in all four styles (it had Caladea's in 1.000, which differed for 430 of 611 characters).
-- Silicon and Gold keep their bases' widths on purpose, so documents set in Sitka or Garamond rewrap.
-- Calcium needs native-reader review of Greek and Cyrillic.
-- No Greek in Nickel Mono other than µ. The Greek and Cyrillic of Barium, Iridium and Copper and the Greek of Francium have had no review by a native reader.
-- Argon's README names Helvetica Neue as an optional stand-in, but no rule maps it.
-
-**Left as is from 1.100:**
-- Line-gap handling (USE_TYPO_METRICS) is off on Carbon, Titanium, Vanadium and Germanium, as in the fonts they match.
-- Install only one edition of Neon. Regular and Bitmap still share a family name.
-- RZNT is not confirmed as registered with Microsoft. Registering it is optional.
-- Weight names follow each original by design (Selenium UI says Semilight and Semibold; Vanadium and Thallium say Oblique).
-- The font-check reports in some 1.000 families' docs predate the vendor ID change. The glyphs are identical.
-- The fontconfig file sets no default serif.
+[Limits](../limits.md) lists every known limit of the collection and each family, with the reason it stays.
 
 ## Licences
 

@@ -1645,7 +1645,7 @@
             },
             "ots": "PASS",
             "outcomes": "SSPWPPPFSSPPFPPPFPSSPSPPISPSPWWSPPPPPSPFFPPSSSSPPPPPSSWPWPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPWISPSFWPISPFPWPWPSSSSSPPPP",
-            "sha256": "e9a1df2c4940d8238e26df3247b5605408b4d25839d9e39a6cda1fceadcd4a56"
+            "sha256": "e6234f4b5c20799391d43098ac442f170618dfc84ce520c17e0ba086cfdcaef6"
           },
           "LutetiumMono-BoldOblique.ttf#0": {
             "failures": {
@@ -1659,7 +1659,7 @@
             },
             "ots": "PASS",
             "outcomes": "SSPSPPPFSSPPFPPPFPSSPSPPISPSPSWSPPPPPSPFFPWSSSSPPPPSSSWPWPPSPPPPPSPPPPPSPPPSPPSSSSSSSSPFPWISPSFWPISPPPWPWPSSSSSPPPP",
-            "sha256": "32d24b9a2530f1f52537ab4699cdbcbad0d3d1cf0e19501d610c365ca757f1d4"
+            "sha256": "16cfff57b6efbfb7024864f52d04c50da4ec0387cd0b788dcc639714e890fbc6"
           },
           "LutetiumMono-Oblique.ttf#0": {
             "failures": {
@@ -1674,7 +1674,7 @@
             },
             "ots": "PASS",
             "outcomes": "SSPSPPPFSSPPFPPPFPSSPSPPISPSPSWSPPPPPSPFFPWSSSSPPPPSSSWPWPPSPPPPPSPPPPPSPPPSPPSSSSSSSSPFPWISPSFWPISPFPWPWPSSSSSPPPP",
-            "sha256": "2d20149d3b1b25e3e78a95d3bd7699fc575db460d37a6c9692a3e9ec50a3ca4e"
+            "sha256": "835bf53b33462e1b04a20d44ed3cfff3da28eb0c5e59000840ef94bb47c65912"
           },
           "LutetiumMono-Regular.ttf#0": {
             "failures": {
@@ -1689,7 +1689,7 @@
             },
             "ots": "PASS",
             "outcomes": "SSPWPPPFSSPPFPPPFPSSPSPPISPSPWWSPPPPPSPFFPPSSSSPPPPPSSWPWFPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPWISPSFWPISPPPWPWPSSSSSPPPP",
-            "sha256": "5f60c4f9fdd2e4b19c904ef8e576dff502e4cb5df7c8dc81a477abcdb663fa2a"
+            "sha256": "bfd6f5b59791e5f8645218e43212bd2285f3e77319d8a434fbe0c0d801e421f8"
           }
         },
         "family": {

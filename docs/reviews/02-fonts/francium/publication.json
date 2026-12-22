@@ -1,7 +1,7 @@
 {
   "CHANGELOG.md": [
     "b11f034adbed214b223f371d60c80bfccb8d2b3e15cb3cd46e052424867c9d07",
-    "9ff53aced2aa8f0d483ebf83e094b0e0740fc65f20a346434342f12f4b605f0d"
+    "877983eee5cea2ac1de3cf28b729106e54574be0a8c2965f4d853726468f76e5"
   ],
   "README.md": [
     "af8ae452eecf91914ed1794e1247779db66f7a377289ed1ba3713651c76707bd",
@@ -9,7 +9,7 @@
   ],
   "docs/collection/README.md": [
     "abcb0cc34cdfbb2d8199e77b36ef3951d9aaab46893103e01b2fcb101a93a98f",
-    "a185a4cca42156137233570b0a39444f17c241c2083173dd23e2d93ddf67c8d1"
+    "02e28883de62d90b71fad771ae7bddceea70bfc62d219fd625dfe83e0e589f70"
   ],
   "docs/quality/francium.md": [
     "f6dc2b5d1ac538674ac22789b24e89e9cb6f12bad07d9c77ab02bdf4901a887a",
@@ -17,7 +17,7 @@
   ],
   "docs/quality/ledger.json": [
     "98fcdc60487cced3761277c26d6ed15846e351e1df3b5aae0ac7c9b1cf45b759",
-    "44e3cdd8e3c947f86d55ddb4ec21af9fa6bac4f81e2f641f9fa26aa581a30c12"
+    "154379601b537073468c09e044c7055d24a83d3b98a47bc2ad7bd0c3aafa8278"
   ],
   "docs/rebuild.md": [
     "aa173859b3cde6b0623ac24a27b173a8e5764d45f435a54a060435a86daf197b",
@@ -25,11 +25,11 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "efa7bdd6e91c167f899fa36366454f1fd72250852f5c66f313428576e518e6a5",
-    "ce999cc3b05c2f9b1fc295e0450dbc1e44b8cbc1330bee3b8e7924ce400acb04"
+    "ddffb4249db6c83c7bdd009312163138a3cc695b129577138dd61e7d5e884448"
   ],
   "docs/widths.md": [
     "48853db91b5496272d3eef467b7e15e7032170cba2f3368e618d8d683f8e881f",
-    "127acf7c133635cc0efc716ad450820a8fd249a674f3e689e37ca156f8406eeb"
+    "ae759b228a82174d4eefbb7ba4a5779d8bf21c1801732a80797e84c60d863ef5"
   ],
   "families/argon-rounded/source/make_specimen.py": [
     "fa7e92b00c1db4edb296880074c8a7353dc07a64adf3a1ace9afa09848af1042",
@@ -225,7 +225,7 @@
   ],
   "pack/families.json": [
     "2fef4db3de273181394e0628a3890bab67b5dcc5756f83845d0316fabc44ffee",
-    "9f9455fcebeff6e85d30f182fb3e76d7d4dfba96e83185aca27ffc0b42f7d5d4"
+    "caaae3b30fca74ab66807192633de2b9cd054b487fc586a2c7128224f35780e8"
   ],
   "pack/site.json": [
     "ef3fcf88f3d4a14abb4b8546f904c14a410a9991434b270406fa813b18abf6d7",
@@ -289,15 +289,15 @@
   ],
   "site/index.html": [
     "85c7b974564d8b8609eea282bf284e079efc6dbc22f6c4992c98b3ed299667a4",
-    "802d673fd16f8d7484a77b23addc5fa16ff0a016f873b6e8f46a9546f4f88725"
+    "57311ea07e52413edd9138de7634ed0e85c7bc4303e20e197ed21700bac8847a"
   ],
   "substitution/45-impossible-os-fonts.conf": [
     "a27c1e995342697cf2b94623c953bb6f8b15d979bc31e3fd1c1758de7d638fbc",
-    "7f93b7931abd9fab9e6e2a0d1e48dc7186e494a52a223f42664bdca82275abb5"
+    "ae899eeccf4297ffde5fbd6dfffcd5c318528a51f91832fd4ddecfcd4c5be529"
   ],
   "substitution/impossible-os-font-substitutes.reg": [
     "2e6e2fa624fa6cfdf92fc12c8b9456610cba3103e3387b1936743c3665048c41",
-    "3b4e468b481c2f349086588ca840af98b2e475ffe4f1af63f54ee1efe8bf6b33"
+    "69f0ac054d35e23708df5a8b33013d7180ddcd16ad5804aa65793e97c58115c5"
   ],
   "system/Francium-Book.ttf": [
     null,
@@ -341,7 +341,7 @@
   ],
   "system/impossible-os-font-substitutes.reg": [
     "2e6e2fa624fa6cfdf92fc12c8b9456610cba3103e3387b1936743c3665048c41",
-    "3b4e468b481c2f349086588ca840af98b2e475ffe4f1af63f54ee1efe8bf6b33"
+    "69f0ac054d35e23708df5a8b33013d7180ddcd16ad5804aa65793e97c58115c5"
   ],
   "system/licences/francium/CHANGES-Francium.txt": [
     "b87bf83101a010add35c440a7d308c976e7c940648448156a5a5feeb76db542b",
@@ -349,11 +349,11 @@
   ],
   "system/manifest.json": [
     "3dc10e1f1d06f0916da6c683e1db0d275bd4d66c3ceeddfe2192fd10274e3617",
-    "dd06a52685fe33ad0bce4a94c9a4ae8a8059f864f095040711be4e7346bedfcd"
+    "88e08ea5a551b4d823dda8069557fcc9e0215e1963c7f283e1a9f4f5f2800ac4"
   ],
   "tests/publication_numbers.json": [
     "21821c4df0dcfa1f5ee707252324a15291a2065d3aa86f2d05dafae88f83b623",
-    "b1aab046fe389b0dbbb0501478f9df676a9ebf65774affcef86b9636bd170d87"
+    "05f6e3f8d30bf4b144f1afd2e09255e432644a6dd7cddb17d4f7f881a23ff66b"
   ],
   "tools/measure.py": [
     "a721b173ab627b56e0601e53850f5be39dea79e73333b6f025a89d198ca76ce3",

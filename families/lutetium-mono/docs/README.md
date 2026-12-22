@@ -1,4 +1,4 @@
-# Lutetium Mono 1.002
+# Lutetium Mono 1.003
 
 [Current pack checks](../../../docs/quality/lutetium-mono.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
@@ -31,7 +31,7 @@ Lutetium Mono is a monospaced face for terminals and code that ask for **Lucida 
 | Base licence | Bitstream Vera Fonts licence (Bitstream outlines), DejaVu changes in the public domain. Full text in `../LICENSE` and in each font. |
 | What the licence asks, and how Lutetium Mono meets it | A modified font must not carry the names "Bitstream" or "Vera" (Lutetium Mono's names don't, and "DejaVu" was removed too); the copyright and licence notice stays with the fonts (kept in every font and in `LICENSE`); the fonts may not be sold by themselves (they ship with Impossible OS and are given away). |
 | This font | Copyright lines kept, "Modifications (c) 2026 Rizonetech / Impossible OS." added. |
-| Identity | Vendor `RZNT`, version 1.002, unique ID `1.002;RZNT;LutetiumMono-Regular`. Embedding: installable (fsType 0). |
+| Identity | Vendor `RZNT`, version 1.003, unique ID `1.003;RZNT;LutetiumMono-Regular`. Embedding: installable (fsType 0). |
 | Name check | No typeface called "Lutetium" or "Lutetium Mono" was found in a web search. **Lutetia** (Jan van Krimpen, 1925, now also Lutetia Nova) is an existing serif with a similar name; the names differ and the designs are unrelated, so the name was kept as agreed for the collection, and is noted here. |
 
 ## Matching Lucida Console
@@ -55,6 +55,7 @@ data was taken, and no Lucida Console file or number read from it is part of thi
 | Fractions (`frac`) | None | Type 1/2 or 3/8 and get a fraction that still fits the cell |
 | Superscript and subscript (`sups`, `subs`, `sinf`, `numr`, `dnom`, `ordn`) | None | x², H₂O, 1st, nº, each on the cell |
 | Currency | No bitcoin or manat sign | ₿ and ₼ added |
+| Accents typed after a letter in the obliques | Stand after the letter | Stand over or under it, as in the uprights |
 | Obliques | About 260 symbols and dingbats and the maths letters missing | Symbols and dingbats copied upright, as DejaVu's own obliques do (263 in Oblique, 264 in Bold Oblique); maths letters and digits whose style Unicode fixes copied from the upright (62 in Oblique); 2 or 3 Latin letters slanted from the upright |
 
 DejaVu Sans Mono already marks 0, I and l clearly, so no stylistic sets were needed.
@@ -75,8 +76,7 @@ Kept from DejaVu: `ccmp`, `mark`, `mkmk`, `liga`, `dlig`, `locl`, `case`, `rtbd`
 
 ## Known rough edges
 
-- In the obliques, a combining accent typed after a letter (for example n followed by U+0308) sits after the letter
-  instead of over it. DejaVu Sans Mono's obliques do the same; precomposed letters such as ñ and ö are fine.
+- A combining accent typed after some letters, such as Ж, Ω and ψ, stands after the letter. DejaVu Sans Mono has no accent position for them in any style. Finished letters such as ñ and Ώ are fine.
 - In Windows GDI apps, glyphs taller than Lucida Console's compact line can lose a sliver at the top: accented
   capitals, the backtick, and the dots of i and j in Bold. Everything else in ASCII fits. Apps that use DirectWrite,
   browsers, macOS and Linux don't clip.
@@ -125,6 +125,10 @@ because Windows applies a substitute even when the original font is present:
 ## Build
 
 See `../source/README.md`.
+
+## Release 1.003
+
+A combining accent typed after a letter now stands in its place in both obliques, for Latin, Greek and Cyrillic. The accent positions are those of the uprights, slanted with the drawing of each letter. In all styles an accent now takes no width at all. It took one unit before. No letter width changed, and no outline moves by more than one unit of 2048.
 
 ## Release 1.001
 

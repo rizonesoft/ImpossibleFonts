@@ -387,7 +387,7 @@ Public layout SHA-256 `d2061b16e5f912822751403c286de396bd666a52c2bf60cdde7b5ef02
 | Terbium-Thin | unpaired | null | null | null | null |
 | Terbium-ThinItalic | unpaired | null | null | null | null |
 
-## Lutetium Mono 1.002 (partial)
+## Lutetium Mono 1.003 (partial)
 
 Public layout SHA-256 `9cb9aa2cdc7394f2b50e79fbb2fd60aab864175fdcbe5f35936461e5ee728b82`
 

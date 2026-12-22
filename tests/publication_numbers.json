@@ -74,8 +74,8 @@
   "families/iridium/specimen/index.html": "953a9f7801017e1908712a29a0428fe8ac3345196900338ad13661702e0e9d71",
   "families/iridium/substitution/46-impossible-os-iridium.conf": "2cf0cac007f637236ef2ef55bfc6c133f5ebba085e20d3a336d016a28a303595",
   "families/lutetium-mono/config/45-lutetium-mono.conf": "e61a860cd30b90ae80fe39aa3c329076774550bc0521117ecc8b20ce14be2659",
-  "families/lutetium-mono/docs/README.md": "6e7156b8704e94a3057182081dc614927bb4bb717950d6717074ca2d8f2b7408",
-  "families/lutetium-mono/specimen/index.html": "eeffba24f03cfcb7cecfcebfae87835879f14c287d7ca851154098b1d4eac5e7",
+  "families/lutetium-mono/docs/README.md": "2aee8fb0ba59a9027078ebf9f43b63f6b5b86f881b0d674dfca5466ffd5c55b4",
+  "families/lutetium-mono/specimen/index.html": "db7d16babbcf844631b610eb0c7ae4e58bad3a555832c018aeb0d952c102b8e6",
   "families/manganese-math/docs/README.md": "7cd8e742e4ce22ab91f17943c83b68fe0aab57d60559fc3aad9d404f848325c4",
   "families/manganese-math/source/arrows.html": "04dc19c4d673b59d59dc735d622105d526af4ae2ee9c89e6910e5bb4c2d7e588",
   "families/manganese-math/source/gen_specimen.py": "51e7dcd24f72a10f65e769b839ea9de7516a1b7625d0f9ff00d08c7ab62eee71",
@@ -146,9 +146,9 @@
   "site/francium/index.html": "54ec3a7d481eeeff99b3e9d62d0c840d0312a0ce449027b0d661d123b785eccd",
   "site/germanium/index.html": "6767e7762c6339b124f07cd5d4bd368aa95190b02a09b5b3e16126e2bdc15385",
   "site/gold/index.html": "ace9ec211e0780188b8ad2f5631c8b6a3d06bee7c5816b500e1c307c937079d6",
-  "site/index.html": "d96d01c49330983b19bde6224d347fded87b477f7d8fe2c38c181859f7d0b8d9",
+  "site/index.html": "7fadf03d3ad46e8d699c5bfb9e07951a1b722ee020bec5a0a83d90ed6922afce",
   "site/iridium/index.html": "e8e6b0a20034ea2bb863f010d901c9271dd600ae036c9a0338cbc0bff85d3bbb",
-  "site/lutetium-mono/index.html": "d2809a0313707e395a01eaf0ed7b54c3b7be5f53fcc516592af00bcd62088538",
+  "site/lutetium-mono/index.html": "84ba0fe27c7284a80808e5550e39daf78b0e509790c02b719d4703746f65d5f2",
   "site/manganese-math/index.html": "ad2649f14c9d0b1139b398dfe4d9f3771551512d2364835424f47ca13cff531b",
   "site/nickel-mono/index.html": "7b22e332821eaccc1479ecfb12d0533c2a3db796abfe1066e1ed968b3c7c9220",
   "site/platinum/index.html": "d6709621e5085a2cdd6ce9b3b70e73d41b4687d8cd579fe98a047dcdb27e0fa4",
@@ -161,7 +161,7 @@
   "site/titanium/index.html": "9ce78c891c62cdca5ccc4484cbd731ab5d4180232f8ccb0540e1a16c007ddc74",
   "site/tungsten-dings/index.html": "1949d8b00edf9bad4b001a65076c87503e97634a5906eac53cfef4bc9ded92d8",
   "site/vanadium/index.html": "d696aa9475e7c771f7adc0fdae0bff7f68ecd3ba6187dc35bb43a9fda9bc7413",
-  "substitution/45-impossible-os-fonts.conf": "95317d5c5e2bfc0956b4ba1b65b7248e46ae075ac8a49df61dc982167b97d8f7",
-  "substitution/impossible-os-font-substitutes.reg": "59c206391c0197bbb48b30e8916eb440d54d6904a839049cc73d6b935d19b476",
-  "system/impossible-os-font-substitutes.reg": "59c206391c0197bbb48b30e8916eb440d54d6904a839049cc73d6b935d19b476"
+  "substitution/45-impossible-os-fonts.conf": "94527b2db519a82fa56d58a93ef4f635f70bb31d92d1b6fd91550617ff6af097",
+  "substitution/impossible-os-font-substitutes.reg": "48ebec3b01f4479898baa325beaca941072298521911293a95e0998abdbb80e4",
+  "system/impossible-os-font-substitutes.reg": "48ebec3b01f4479898baa325beaca941072298521911293a95e0998abdbb80e4"
 }

@@ -105,9 +105,10 @@ class Publication(unittest.TestCase):
         import display
         import francium
         import germanium
+        import limits
         import nickel
         import serif
-        for publisher in (cesium, display, francium, germanium, nickel, serif):
+        for publisher in (cesium, display, francium, germanium, limits, nickel, serif):
             with self.subTest(publisher=publisher.__name__):
                 self.exercise_publisher(publisher)
 

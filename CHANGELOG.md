@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.026 (22 December 2026)
+
+- Lutetium Mono 1.003 places combining accents over the slanted letters in Oblique and Bold Oblique, as the upright styles do, and an accent no longer takes a cell of its own beside the letter. Characters, advances and spacing are unchanged, and no outline moves by more than one unit of 2048.
+- Titanium is now the default for `serif` on Impossible OS.
+- [Known limits](docs/limits.md) lists every limit of all 35 families on one page.
+
 ## 2.025 (22 December 2026)
 
 - Barium 1.002, Iridium 1.002 and Copper 1.002 add monotonic Greek and six Cyrillic alphabets, and Francium 1.003 adds monotonic Greek, in every style. Each new letter that the replaced font has is as wide as its letter there. The letters come from Sofia Sans, Playpen Sans and Commissioner. The earlier characters are unchanged. No native reader has reviewed the additions.

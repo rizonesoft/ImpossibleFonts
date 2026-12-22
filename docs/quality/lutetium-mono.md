@@ -1,4 +1,4 @@
-# Lutetium Mono 1.002
+# Lutetium Mono 1.003
 
 FontBakery 1.1.0 universal, offline. OTS 9.2.0. Indices start at zero.
 See the [check ledger](ledger.json) and [check order](../../tools/quality-profile.json).

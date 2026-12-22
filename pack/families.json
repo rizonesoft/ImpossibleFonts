@@ -672,7 +672,7 @@
       "replaces": "Lucida Console",
       "base": "DejaVu Sans Mono",
       "widths": "643 of 644 shared characters match in width across 1 directly compared style. Some line fields differ.",
-      "version": "1.002",
+      "version": "1.003",
       "licence": "Bitstream-Vera",
       "licence_files": [
         "LICENSE"

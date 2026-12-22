@@ -1,0 +1,1391 @@
+{
+ "collection": [
+  [
+   "**Selenium UI italics:** whether to offer a wider italic option.",
+   "d92d8a392f0b8aaf",
+   [
+    [
+     "Selenium UI",
+     "Greek and some Latin letters are slanted in the italic, while Cyrillic",
+     "81fccca9066d5217"
+    ]
+   ]
+  ],
+  [
+   "**Licence for scripts and docs:** no licence is set for the scripts, d",
+   "8d389fe273cb96ce",
+   "LICENSE and LICENSES.md name the licence of the scripts and documents."
+  ],
+  [
+   "**Uploaded Microsoft font files:** whether to archive the Microsoft fo",
+   "c91fc206483e8579",
+   [
+    [
+     "Whole collection",
+     "The Microsoft font files used for measuring are in no folder, ZIP or r",
+     "992d9c24ad311275"
+    ]
+   ]
+  ],
+  [
+   "**Molybdenum:** slots x and y (right to left size grips) need a decisi",
+   "bc1f60fba14e8d62",
+   [
+    [
+     "Molybdenum",
+     "The window at W is neutral, and unlisted symbols are empty. **Kept.** ",
+     "723a5b9e436b96c5"
+    ]
+   ]
+  ],
+  [
+   "**Name clashes kept, reported not renamed:** Argon (Monaspace Argon an",
+   "0d48621edb591053",
+   [
+    [
+     "Whole collection",
+     "Some families share a name with another typeface: Argon, Nickel, Plati",
+     "f49866b3d277401b"
+    ]
+   ]
+  ],
+  [
+   "**Iodine:** whether to draw the 557 icons it doesn't cover yet. **Neod",
+   "ae0b2edf865c6383",
+   [
+    [
+     "Iodine",
+     "557 documented icons show an empty box or another font's icon. **Plann",
+     "f288347b8bd0d672"
+    ],
+    [
+     "Whole collection",
+     "Neodymium has three weights. Thin, DemiLight, Medium and Black are mis",
+     "54bba7ff1ea179c4"
+    ]
+   ]
+  ],
+  [
+   "Excel remains untested for Sulfur Symbol and Manganese Math. [Desktop ",
+   "faa84117bffe38ec",
+   [
+    [
+     "Whole collection",
+     "Excel has not been tested with Sulfur Symbol and Manganese Math. **Kep",
+     "b09dcc5599b32404"
+    ]
+   ]
+  ],
+  [
+   "Barium is built on Barlow, not the planned D-DIN, because the only D-D",
+   "4b498940c018e25f",
+   [
+    [
+     "Whole collection",
+     "Barium follows Barlow's drawings, not D-DIN's. **Kept.** The only D-DI",
+     "029fd2a36d5f0f0d"
+    ]
+   ]
+  ],
+  [
+   "Calcium 1.101 has Cambria's exact widths and line spacing in all four ",
+   "955ccc9d3489eca3",
+   "Calcium has had the widths and line spacing of Cambria since 1.101, so nothing is left to notice."
+  ],
+  [
+   "Silicon and Gold keep their bases' widths on purpose, so documents set",
+   "51160b046b109804",
+   [
+    [
+     "Silicon",
+     "Documents set in Sitka get other line breaks. **Kept.** Silicon keeps ",
+     "b249033823f577d6"
+    ],
+    [
+     "Gold",
+     "Text set in Garamond gets other line breaks. **Kept.** Gold follows EB",
+     "3845da3f06af6ad1"
+    ]
+   ]
+  ],
+  [
+   "Calcium needs native-reader review of Greek and Cyrillic.",
+   "8008250668d4b8cb",
+   [
+    [
+     "Whole collection",
+     "No native reader has reviewed the letters drawn or placed for Greek, C",
+     "8cea5cf15a813372"
+    ]
+   ]
+  ],
+  [
+   "No Greek or Cyrillic in Iridium, Barium, Copper; no Greek in Nickel Mo",
+   "6eca1f7756efcbef",
+   "Iridium, Barium and Copper have Greek and Cyrillic since 1.002, and Francium has Greek since 1.003."
+  ],
+  [
+   "Argon's README names Helvetica Neue as an optional stand-in, but no ru",
+   "407a920a3219a473",
+   [
+    [
+     "Whole collection",
+     "Helvetica Neue is not replaced. **Kept.** [Argon's guide](../families/",
+     "6b60ce9dc8427d73"
+    ]
+   ]
+  ],
+  [
+   "Line-gap handling (USE_TYPO_METRICS) is off on Carbon, Titanium, Vanad",
+   "e4976c727cd67cd7",
+   [
+    [
+     "Whole collection",
+     "Carbon, Titanium, Vanadium and Germanium do not set USE_TYPO_METRICS. ",
+     "7c7ebcfd771f9b7a"
+    ]
+   ]
+  ],
+  [
+   "Install only one edition of Neon. Regular and Bitmap still share a fam",
+   "19b6b454522190ae",
+   [
+    [
+     "Whole collection",
+     "Neon Regular and Neon Bitmap share a family name, so only one can be i",
+     "8383dc41b1fa1c0e"
+    ]
+   ]
+  ],
+  [
+   "RZNT is not confirmed as registered with Microsoft. Registering it is ",
+   "5b597dc5e49aea3f",
+   [
+    [
+     "Whole collection",
+     "The vendor code RZNT is not confirmed with Microsoft. **Kept.** Regist",
+     "3cfd10570626ad37"
+    ]
+   ]
+  ],
+  [
+   "Weight names follow each original by design (Selenium UI says Semiligh",
+   "81ce97b1e0de29af",
+   [
+    [
+     "Whole collection",
+     "Weight names differ between families, such as Semilight in Selenium UI",
+     "f20e4bfbb0c39159"
+    ]
+   ]
+  ],
+  [
+   "The font-check reports in some 1.000 families' docs predate the vendor",
+   "19b2d6fcd013a7fd",
+   [
+    [
+     "Whole collection",
+     "Some family folders keep checker reports from version 1.000 that show ",
+     "7cdcc8289c730796"
+    ]
+   ]
+  ],
+  [
+   "The fontconfig file sets no default serif.",
+   "ac5e03f659bac53f",
+   "Titanium is the default for `serif`."
+  ]
+ ],
+ "families": {
+  "Argon": [
+   [
+    "**Arial's widths on Arimo's shapes.** Arial's Hebrew is narrower than ",
+    "0fc1d4c536c20db4",
+    "Hebrew letters sit closer together, some touch in Bold, and a few rare",
+    "3003606a60167f11"
+   ],
+   [
+    "**Clipping in older Windows apps.** Arial's win limits (1854 / 434) ar",
+    "681320ab08be9c9e",
+    "Old Windows apps trim the tips of box drawing and of 55 to 92 rare cha",
+    "c6c8d0f97813b5fb"
+   ],
+   [
+    "Latin combining accents placed on the Hebrew presentation form אּ (U+F",
+    "c3721ecf7441fefe",
+    "Latin accents on the Hebrew form U+FB30 sit up to 131 units further le",
+    "74f4514a5c0ae649"
+   ],
+   [
+    "The new symbols (arrows, checks, stars, keys, box drawing) are the sam",
+    "2278df6ecafe0768",
+    "Arrows, checks, stars and keys look light beside bold text and stay up",
+    "d89c837d6eab5dcf"
+   ],
+   [
+    "The `case` shifts are a fixed amount per glyph; they are measured from",
+    "be64376ea81a1695",
+    "Punctuation raised by `case` can look slightly high or low beside some",
+    "8725c1a996e15211"
+   ],
+   [
+    "The midline ellipsis ⋯ is Arimo's ellipsis raised to the minus sign's ",
+    "1839625be3ce83d6",
+    "The midline ellipsis and the diameter sign look plain. **Kept.** Both ",
+    "e203e27da527bb7e"
+   ],
+   [
+    "`frac` treats a date such as 2025/12/15 as a fraction if the feature i",
+    "2c6e2b656cf503dc",
+    "A date typed with slashes turns into a fraction when `frac` is on. **K",
+    "efcf3c68b243542f"
+   ],
+   [
+    "Hinting is automatic (ttfautohint). It is a clear gain over Arimo's un",
+    "141c92938c6c472b",
+    "Small sizes on Windows are not as sharp as Arial's hand-tuned ones. **",
+    "77e7c6bd776aeb03"
+   ]
+  ],
+  "Argon Narrow": [
+   [
+    "The italic angle differs from Arial Narrow. In Bold the no-break space",
+    "2ffb1c7852c138bc",
+    "The italic leans at another angle than Arial Narrow's, and Bold has a ",
+    "ce54b91aa66ec774"
+   ],
+   [
+    "The slash of the slashed zero is a little shorter in Bold, to keep it ",
+    "3d96942918e9988a",
+    "The slash in Bold's slashed zero is a little short. **Kept.** A longer",
+    "7613417ec404224d"
+   ],
+   [
+    "New superiors, inferiors and signs are drawn from the existing figures",
+    "d39d548396d7abee",
+    "Small raised and lowered figures look slightly mechanical at poster si",
+    "1df069a6a9ff6893"
+   ],
+   [
+    "Kerning between figures is kept from the base, so figures in tables ca",
+    "f4ca8589a9edc709",
+    "Figures in a column can shift by a few units. **Kept.** The base kerns",
+    "83905121cda3dbf6"
+   ],
+   [
+    "No Vietnamese, and no Greek or Cyrillic beyond WGL4.",
+    "222d30b84c90bd3b",
+    "Vietnamese, and Greek and Cyrillic beyond the WGL4 set, fall back to A",
+    "f8245984c3222aab"
+   ],
+   [
+    "fontbakery still reports the deliberate Arial Narrow values (Windows m",
+    "3b1db3bc6fa61293",
+    "A font checker reports its line metrics and its kerned figures. **Kept",
+    "30e6f9419c7e26d5"
+   ]
+  ],
+  "Argon Rounded": [
+   [
+    "Curved stroke ends (as in c e s and the tail of g) are only partly rou",
+    "26dd6a6c35737494",
+    "The ends of c, e, s and the tail of g are less round than straight ste",
+    "a89d390c5e79d0af"
+   ],
+   [
+    "Because Argon Rounded Bold is styled Regular in its own family, pressi",
+    "8ab14d6972516754",
+    "Pressing B in Word makes a false bold. **Kept.** Arial Rounded MT Bold",
+    "1715ffa76af728a5"
+   ]
+  ],
+  "Barium": [
+   [
+    "The currency signs taken from Argon are Arial-like rather than DIN-lik",
+    "d3e77c89c49e1a75",
+    "Some currency signs look like Arial's, and ₨ and ₧ are wide. **Kept.**",
+    "ccfe53d81bd89d64"
+   ],
+   [
+    "Bahnschrift can be set at any weight and width in between the named st",
+    "b88b9de554273ce4",
+    "Only the fifteen named styles exist, not every weight and width in bet",
+    "0763d2f8a24b145d"
+   ]
+  ],
+  "Bismuth": [
+   [
+    "Windows GDI and a classic console matched all 256 cells at each of the",
+    "163134279662122c",
+    "Windows can pick another bitmap size when the display is scaled. **Kep",
+    "154b05de7ab6f5e1"
+   ],
+   [
+    "The 4x6 and 6x8 sizes are tiny by nature: some accented capitals and s",
+    "b8a3fa5f45fe6bb0",
+    "Accented capitals and symbols are hard to tell apart at 4x6 and 6x8. *",
+    "39fc1ffa3f952144"
+   ],
+   [
+    "In the heavy sizes, a few letters with tight gaps (`m`, `w`) keep thin",
+    "457b22a6f101409a",
+    "`m` and `w` keep some thin strokes in the heavy sizes. **Kept.** Thick",
+    "68ae98725e27fa6c"
+   ],
+   [
+    "In 5x12, glyphs that Terminus draws 6 pixels wide were squeezed by rem",
+    "beeceefd7e992219",
+    "A few wide symbols look cramped at 5x12. **Kept.** The cell is one pix",
+    "6b36de48e7eee599"
+   ],
+   [
+    "The TTF and WOFF2 files are crisp only at their own pixel size (for ex",
+    "f5667fc627730b79",
+    "The TTF and WOFF2 files look blocky away from their own pixel size. **",
+    "a4c3c4e0421f05fa"
+   ],
+   [
+    "In fontconfig, the PCF files show up as \"RZNT Bismuth\" (and \"RZNT Bism",
+    "909ec15afb1c4b41",
+    "Linux lists the PCF files under \"RZNT Bismuth\". **Kept.** FreeType add",
+    "84f529ed0a9119d1"
+   ],
+   [
+    "Name clash: a commercial display typeface called **Bismuth** (and Bism",
+    "766ce4200200449f",
+    "Another typeface is also called Bismuth. **Kept.** The owner decided o",
+    "77d3d164e857a10b"
+   ]
+  ],
+  "Boron": [
+   [
+    "**Clipping in older Windows apps.** Bookman Old Style's win limits are",
+    "3a88bcd3b6d25535",
+    "Old Windows apps can cut stacked accents above, and cedillas and ogone",
+    "9b109ef1e6586a62"
+   ],
+   [
+    "The Greek accents and the new superscripts, subscripts and fractions w",
+    "f0d969baf202d8f6",
+    "Greek accents, superscripts and fractions may sit slightly off, and th",
+    "3c2ae48d28168695"
+   ],
+   [
+    "The box drawing and symbol glyphs are plain geometric drawings, drawn ",
+    "98d02048405f3ee1",
+    "Box drawing and symbols look plainer than the letters. **Kept.** They ",
+    "7a22450a3153c588"
+   ],
+   [
+    "Hinting is ttfautohint's, not hand-tuned.",
+    "04dabde470ba905d",
+    "Small sizes on Windows are even, but not hand-tuned. **Kept.** ttfauto",
+    "4398d16cb9c9eb8b"
+   ]
+  ],
+  "Calcium": [
+   [
+    "**Hinting is automatic.** Caladea's hand-made TrueType hinting couldn'",
+    "8d590bc830b413e9",
+    "Letters at 9 to 12 px look slightly different from Caladea's. **Kept.*",
+    "360a25d81a8a34ac"
+   ],
+   [
+    "**A few stacked capitals have smaller top accents** (see Metric compat",
+    "fccb2eaf1071610d",
+    "Some stacked capitals have smaller top accents. **Kept.** That keeps t",
+    "7a783ac1f1b272fb"
+   ],
+   [
+    "**A few glyphs are narrower** than Caladea drew them, mostly symbols a",
+    "15c70fe11d35b26f",
+    "Some symbols and currency signs are narrower, and ƒ and a few accents ",
+    "c8466f5e09a5f4de"
+   ],
+   [
+    "**Symbols stay upright in the italics,** so checklists and tables line",
+    "1fe3f8b13f9ff00d",
+    "Symbols stay upright in the italics. **Kept.** Checklists and tables l",
+    "0dc602c104afc9fc"
+   ],
+   [
+    "**Italic Ə** follows Caladea's italic e, so it looks like a rotated it",
+    "784fd1a4e0957b2b",
+    "Italic Ə looks like a turned italic e. **Kept.** It follows Caladea's ",
+    "71b3820195672e91"
+   ],
+   [
+    "**The middle dot** now has Cambria's width in all four styles (in 1.00",
+    "be9b47f9e8034996",
+    "The middle dot has another width than in 1.000. **Kept.** It is Cambri",
+    "cb3cf23b62729937"
+   ],
+   [
+    "**No fi/fl ligatures in Regular and Bold.** Caladea draws them, but tu",
+    "fccedecf18e5ce20",
+    "No fi and fl ligatures in Regular and Bold. **Kept.** A ligature is na",
+    "e7a2d5cd746f6156"
+   ],
+   [
+    "**Still missing:** Armenian, polytonic Greek, currency signs ₡ ₪ ₭ ₮ ₴",
+    "161266ce3184b02a",
+    "Armenian, polytonic Greek and some rare currency signs fall back to an",
+    "7af35f73960c4a98"
+   ]
+  ],
+  "Carbon": [
+   [
+    "**New glyphs are not hinted.** Carlito's own glyphs keep their hinting",
+    "ea3784be25e0bad2",
+    "26 added glyphs look slightly soft at 9 to 12 px. **Kept.** Carlito's ",
+    "fd9d8ca652dc61f9"
+   ],
+   [
+    "**Symbols stay upright in the italics.** ☐ ☑ ✓ ▲ ★ are drawn upright i",
+    "644b977810e744a3",
+    "Symbols stay upright in the italics, except □. **Kept.** Checklists li",
+    "1fa7433e8dd83f66"
+   ],
+   [
+    "**Not added:** manat ₼ and lari ₾, tugrik and other rare currency sign",
+    "d5eb9700cc68f682",
+    "₼, ₾ and some rare signs are missing, and ♩ has no width. **Kept.** Th",
+    "2c6cef7480ba9c5e"
+   ],
+   [
+    "**Greek kerning is borrowed, not designed.** It copies Latin look-alik",
+    "c4e938cd99fdba45",
+    "Some Greek pairs such as Λλ are not kerned. **Kept.** Kerning is copie",
+    "8acee9006c3ce85c"
+   ],
+   [
+    "**No true small capitals.** Carlito's `c2sc` maps one glyph only; apps",
+    "623e41b48335fe21",
+    "Small capitals are the app's scaled ones. **Kept.** Carlito has no dra",
+    "789511f64bb3cce2"
+   ]
+  ],
+  "Cerium": [
+   [
+    "**Clipping in older Windows apps.** Century Schoolbook's win limits ar",
+    "7d820254bc8cb1cb",
+    "Old Windows apps can cut stacked accents above, and cedillas and some ",
+    "d415ebd48bc17b86"
+   ],
+   [
+    "The Greek accents and the new superscripts, subscripts and fractions w",
+    "8789dcf0c3f5b101",
+    "Greek accents, superscripts and fractions may sit slightly off, and th",
+    "3c2ae48d28168695"
+   ],
+   [
+    "The box drawing and symbol glyphs are plain geometric drawings, drawn ",
+    "45914bfc2928ddd7",
+    "Box drawing and symbols look plainer than the letters. **Kept.** They ",
+    "7a22450a3153c588"
+   ],
+   [
+    "Hinting is ttfautohint's, not hand-tuned.",
+    "04dabde470ba905d",
+    "Small sizes on Windows are even, but not hand-tuned. **Kept.** ttfauto",
+    "4398d16cb9c9eb8b"
+   ]
+  ],
+  "Cesium": [
+   [
+    "**Cyrillic is new work** and has not been reviewed by a native reader.",
+    "811be838dacdf366",
+    "Cyrillic has no Bulgarian or Serbian forms, no small capitals and no c",
+    "cd8a9aed8b3373d7"
+   ],
+   [
+    "**Clipping in older Windows apps.** Century Gothic's win limits are lo",
+    "f136d930d76dd747",
+    "Old Windows apps can cut stacked accents, cedillas, some math signs an",
+    "ad4ae8b766ff491a"
+   ],
+   [
+    "The Greek accents, the new superscripts, subscripts and fractions and ",
+    "de31b11304b51050",
+    "Greek accents and the Venda letters may sit slightly off. **Kept.** Th",
+    "9891a92c1e760077"
+   ],
+   [
+    "The box drawing and symbol glyphs are plain geometric drawings, drawn ",
+    "691bacb9a25e94b1",
+    "Box drawing and symbols look plainer than the letters and stay upright",
+    "154d5e3e42eb4875"
+   ],
+   [
+    "Stressed Cyrillic capitals rise above the Windows line, as Adventor's ",
+    "721726c0f239a21b",
+    "Accents on Cyrillic capitals rise above the Windows line. **Kept.** Th",
+    "f1f0d10816894017"
+   ],
+   [
+    "With the optional `dlig` ligatures on, lines are slightly shorter than",
+    "70564d1cf7c84d1e",
+    "Lines are slightly shorter with the optional `dlig` ligatures on. **Ke",
+    "e8a7198d1591a734"
+   ],
+   [
+    "Hinting is ttfautohint's, not hand-tuned.",
+    "04dabde470ba905d",
+    "Small sizes on Windows are even, but not hand-tuned. **Kept.** ttfauto",
+    "4398d16cb9c9eb8b"
+   ]
+  ],
+  "Cobalt Mono": [
+   [
+    "New glyphs have no TrueType hinting. Cousine's own letters keep their ",
+    "126c7d4ffd95572b",
+    "New symbols look slightly soft at small sizes. **Kept.** Cousine's han",
+    "4a145ef24816285b"
+   ],
+   [
+    "Box drawing and blocks were moved to the true cell centre. That is wha",
+    "bd4fad0b257c87c3",
+    "Box characters mixed with text differ slightly from Courier New. **Kep",
+    "1a51b0a941284ba8"
+   ],
+   [
+    "Prompt symbols are simple geometric drawings. They match the stem weig",
+    "bca1da6742d34628",
+    "Prompt symbols look plain, and `☆` and `⌫` look heavy in Bold. **Kept.",
+    "364ee6847fbea1ec"
+   ],
+   [
+    "The 1FB00 block's sextants are included, but the newer octants (U+1CD0",
+    "63a7053bb2ec52d2",
+    "Octants and picture characters from U+1FBB0 fall back to another font.",
+    "9cc359d4ceb9ff39"
+   ],
+   [
+    "Italic styles use upright box drawing, blocks and Powerline, which is ",
+    "7985364cf248f114",
+    "Box drawing stays upright in the italics. **Kept.** Terminals expect i",
+    "77e01e79c49b26f5"
+   ],
+   [
+    "The 3 fontbakery FAILs above are inherited and left as they are on pur",
+    "b1e2b4a42a75ad8f",
+    "A font checker reports three failures. **Kept.** They come from Cousin",
+    "099c07a70d3a86db"
+   ]
+  ],
+  "Copper": [
+   [
+    "**Clipping in older Windows apps.** In GDI, Ǻ, Ǽ, Ǿ and some stacked a",
+    "b29363ee13cafc47",
+    "Old Windows apps can cut pixels from Ǻ, Ǽ, Ǿ and some stacked accents.",
+    "05d65e0073834760"
+   ],
+   [
+    "**G and a handful of other letters** keep Comic Neue's width (see abov",
+    "46c77f178d6a1778",
+    "G and a few other letters are not as wide as Comic Sans MS's. **Kept.*",
+    "801173c639ba1310"
+   ],
+   [
+    "**Upright symbols in the italics.** Box drawing stays upright in the i",
+    "45bf1e9c2365459f",
+    "Box drawing stays upright in the italics. **Kept.** Cells would not jo",
+    "821c639973b90493"
+   ],
+   [
+    "**Kerned text** can differ by a few units from Comic Sans MS (see Metr",
+    "99fe5a9748297d84",
+    "Kerned text can differ from Comic Sans MS by a few units. **Kept.** Th",
+    "ce7b74c278e29443"
+   ],
+   [
+    "**Name clash** with two lesser-known fonts called Copper (see above).",
+    "4789aae598ca6e6a",
+    "Two lesser-known fonts are also called Copper. **Kept.** The owner dec",
+    "74a7dd377ed29b58"
+   ]
+  ],
+  "Francium": [
+   [
+    "The symbols taken from Argon are Arial-like rather than Franklin-like.",
+    "1dd0d79bdc57eead",
+    "Symbols look like Arial's. **Kept.** They come from Argon, because the",
+    "da66e7691fd5f2ed"
+   ],
+   [
+    "At very small sizes the double-line box drawing can show one-pixel gap",
+    "f4ee9fcbf6834f9a",
+    "Double box lines can show one-pixel gaps at very small sizes. **Kept.*",
+    "b70a66cd5ac76cc4"
+   ],
+   [
+    "Francium Variable is not width-compatible with Franklin Gothic; it is ",
+    "7ab769b7339e3a3f",
+    "Francium Variable does not keep Franklin Gothic's widths. **Kept.** It",
+    "64fba19ef2a0c9e7"
+   ]
+  ],
+  "Germanium": [
+   [
+    "Small caps are derived from the capitals by scaling and weight matchin",
+    "4658289d27d4d2a8",
+    "A type designer would refine a few small capitals at poster sizes. **K",
+    "595e35f950d05537"
+   ],
+   [
+    "In the variable font, small caps' kerning and accent positions are the",
+    "8fc5fd79c9b3f5f2",
+    "In the variable font, small capitals have Regular's kerning at each we",
+    "b21bb97dbb959094"
+   ],
+   [
+    "The nine added characters were drawn from Gelasio's own parts (bars, u",
+    "a0109dd964d885e6",
+    "Nine added characters come from the base's parts, and ≡ looks slightly",
+    "9b1973764143fb1b"
+   ],
+   [
+    "**Georgia's widths on Gelasio's shapes.** The division slash ∕ is now ",
+    "b08cbece4123f229",
+    "The division slash is narrow, and the spacing cedilla and ogonek have ",
+    "b39ab90b15a3c041"
+   ],
+   [
+    "**Clipping in older Windows apps.** Accented capitals and low descende",
+    "291bff9f2e5f6ca3",
+    "Old Windows apps can cut edge pixels from accented capitals and low de",
+    "ed1bb47d25dd6a60"
+   ],
+   [
+    "Small caps cover Latin. Greek, Cyrillic and the micro sign µ keep thei",
+    "cbdc2ace45aeafad",
+    "Greek, Cyrillic and µ have no small capitals. **Kept.** The base has n",
+    "e7a88874cd423e52"
+   ]
+  ],
+  "Gold": [
+   [
+    "**Clipping in older Windows apps.** 26 to 42 characters, depending on ",
+    "92202ef3863c19e3",
+    "Old Windows apps can cut 26 to 42 rare characters above. **Kept.** A t",
+    "6421943e29c0c972"
+   ],
+   [
+    "**Tight lines with stacked accents.** Vietnamese capitals can touch th",
+    "0209e34c48158026",
+    "Vietnamese capitals can touch the descenders of the line above. **Kept",
+    "6a603716d4737c99"
+   ],
+   [
+    "Widths differ from Garamond's (see Metric compatibility).",
+    "1087ceaa18612937",
+    "Text set in Garamond gets other line breaks. **Kept.** Gold follows EB",
+    "3845da3f06af6ad1"
+   ],
+   [
+    "The italic still lacks some IPA and archaic Greek characters that the ",
+    "4b63beb922ce21ad",
+    "Some phonetic and archaic Greek characters are upright in italic text.",
+    "96d00835b1ea25d0"
+   ],
+   [
+    "Hinting is ttfautohint's, not hand-tuned. The variable fonts are unhin",
+    "23cf02e31de5e2af",
+    "Small sizes on Windows are not hand-tuned, and the variable fonts are ",
+    "a05959127c3312e4"
+   ]
+  ],
+  "Indium": [
+   [
+    "Typed I is much wider than in Inter, so I-heavy strings (Roman numeral",
+    "19ee6d224da3263c",
+    "Words with many capital I look spread out. **Kept.** The serifs tell I",
+    "f2abbd5a7a84ce93"
+   ],
+   [
+    "The Dutch ligature character Ĳ (U+0132) keeps a plain I, while I follo",
+    "b9a3ca22258e8381",
+    "Ĳ (U+0132) has a plain I, but I and J typed apart have the serif I. **",
+    "4011fe724bb6425e"
+   ],
+   [
+    "The fraction digits are centred in the slot of the old digit; 6 and 9 ",
+    "3f219f292e047ccb",
+    "⅙ and ⅚ have slightly more space on the right than ¼. **Kept.** The fi",
+    "8914bc78a9f1878d"
+   ],
+   [
+    "Greek capital Iota with breathing marks stays plain like the other Gre",
+    "30250350a7d72971",
+    "Greek capital Iota with breathing marks stays plain. **Kept.** The oth",
+    "c0ef601ac37f1ca3"
+   ],
+   [
+    "The changes are default-shape and table changes only. No outline was r",
+    "b127e8ce2e4e9020",
+    "Any drawing fault of Inter 4.1 is also here. **Kept.** Indium changes ",
+    "c7c75f801c60f0dc"
+   ],
+   [
+    "The PUA code points Inter uses for alternates are kept; apps should no",
+    "b7e4c23c9dffd685",
+    "Private code points give access to alternates. **Kept.** Inter has the",
+    "849f0341d90726b0"
+   ]
+  ],
+  "Iodine": [
+   [
+    "557 documented code points are gaps (above). Apps show an empty box th",
+    "2021a97b60e9f057",
+    "557 documented icons show an empty box or another font's icon. **Plann",
+    "f288347b8bd0d672"
+   ],
+   [
+    "Fluent's style is a little rounder and lighter than Segoe MDL2's, so o",
+    "89a3cb768ee340fa",
+    "Icons look like Windows 11's in Windows 10 apps. **Kept.** The drawing",
+    "6b492f49c76e22b6"
+   ],
+   [
+    "Icons that show levels in steps (signal and Wi-Fi bars, battery) use F",
+    "45d755b78119584d",
+    "Neighbouring signal, Wi-Fi and battery levels can share a picture. **K",
+    "d1d558e5a417cc8e"
+   ]
+  ],
+  "Iridium": [
+   [
+    "The symbols taken from Argon (arrows, suits, smileys) look a little li",
+    "1a9f86f37d659618",
+    "Arrows, suits and smileys look lighter than the letters. **Kept.** The",
+    "caae675f2b8a09cd"
+   ],
+   [
+    "At very small sizes (9 to 11 px) the double-line box drawing can show ",
+    "0455b78d1c152527",
+    "Double box lines can show one-pixel gaps at 9 to 11 px. **Kept.** The ",
+    "3b09b34c598df5d3"
+   ],
+   [
+    "Iridium's capitals are shorter than Anton's, so Iridium is not a drop-",
+    "0c59238608bbd323",
+    "Text set in Anton looks shorter in Iridium. **Kept.** Iridium stands i",
+    "faf3a8c383722b3c"
+   ]
+  ],
+  "Lutetium Mono": [
+   [
+    "A combining accent typed after some letters, such as Ж, Ω and ψ, stand",
+    "02b35bdf8831d33c",
+    "A combining accent on a few letters, such as Ж, Ω and ψ, stands after ",
+    "e66c40dfd872e0ca"
+   ],
+   [
+    "In Windows GDI apps, glyphs taller than Lucida Console's compact line ",
+    "34b453c280968e13",
+    "Old Windows apps can cut the tops of accented capitals, and of i and j",
+    "a4edd5c471c64528"
+   ],
+   [
+    "The obliques are slanted romans, not a true italic (Lucida Console has",
+    "1a7e60234778deb8",
+    "The obliques are slanted romans. **Kept.** Lucida Console has no itali",
+    "79f675fdfbe93953"
+   ]
+  ],
+  "Manganese Math": [
+   [
+    "Glyph widths are STIX's, so an equation's width differs slightly from ",
+    "acbc7ae3fe813ec1",
+    "An equation is slightly wider or narrower than in Cambria Math. **Kept",
+    "665350b59d15fa2d"
+   ],
+   [
+    "The stretchy ⇌ and ⇋ use STIX's harpoon heads, which are a little ligh",
+    "1d238f4f5fccee7b",
+    "Stretched ⇌ and ⇋ have light heads. **Kept.** The heads are STIX's own",
+    "92fc36b5c576d83d"
+   ],
+   [
+    "[Desktop Word](../../../docs/reviews/02-fonts/word/README.md) widened ",
+    "4703a111972e8691",
+    "Word needs the font installed at startup, and embedding it alone gives",
+    "c0a741eeaf468c6b"
+   ],
+   [
+    "The 17 missing math-range characters listed under Coverage.",
+    "a8a76a27771ebb2b",
+    "17 characters of the math range fall back to another font. **Kept.** S",
+    "9db4272e1522cf76"
+   ]
+  ],
+  "Molybdenum": [
+   [
+    "Other sizes, smoothing modes and Windows versions can rasterize these ",
+    "b587d717b8c7da4f",
+    "Strokes can look different at other sizes and smoothing modes. **Kept.",
+    "8aac8e8a17f9c854"
+   ],
+   [
+    "The neutral window at W deliberately differs from the original logo. U",
+    "b2350c110022fc5c",
+    "The window at W is neutral, and unlisted symbols are empty. **Kept.** ",
+    "723a5b9e436b96c5"
+   ]
+  ],
+  "Neodymium": [
+   [
+    "**Latin coverage is thin**, as in the base: only 30 of 128 Latin Exten",
+    "a9098306b4095ff5",
+    "Polish, Czech, Turkish and Greek text falls back to another font. **Ke",
+    "e286e9ace3df9fb3"
+   ],
+   [
+    "The UI faces' tighter line only shows in DirectWrite, browsers and Fre",
+    "c09fa185091db013",
+    "Old Windows apps show the UI faces with the taller line. **Kept.** A s",
+    "5f651701faa3cc38"
+   ],
+   [
+    "fontbakery flags `ps-cff-name-mismatch` on every face except JP, becau",
+    "0e1c40478b731de2",
+    "A font checker reports a name mismatch on all faces but JP. **Kept.** ",
+    "c16ce5a9ac520b7d"
+   ],
+   [
+    "No Mono faces in Light or in the variable collection (the base has non",
+    "249711f6b8509598",
+    "No Mono faces in Light or in the variable collection. **Kept.** The ba",
+    "1e8bb100b1efdac6"
+   ],
+   [
+    "Large: about 58 MB for the three static collections. Install just Regu",
+    "fa98325417affab0",
+    "The three static collections take about 58 MB. **Kept.** The owner dec",
+    "6e0cd64f7dba9be4"
+   ],
+   [
+    "Not metric-compatible with the Windows fonts it replaces (see above).",
+    "8f4e17b666426b7c",
+    "Text gets other widths than in the Windows fonts. **Kept.** Each full-",
+    "ec57d51be8281c13"
+   ]
+  ],
+  "Neon": [
+   [
+    "**265 emoji have no outline fallback**: the newest ones (mostly Emoji ",
+    "76d8ee165abc2630",
+    "265 of the newest emoji are blank without colour support. **Kept.** No",
+    "1eca7975d9f5080a"
+   ],
+   [
+    "The outline fallback uses Noto Emoji's monochrome designs, which diffe",
+    "23be72bcfccb7566",
+    "One-colour emoji differ from the colour art, and some rare flags show ",
+    "ce3fa8cbdb58a0db"
+   ],
+   [
+    "The **bitmap build has no text-style variants**: ☺︎ with U+FE0E stays ",
+    "ac70e95aff9c4e46",
+    "The bitmap build shows ☺ in colour even with a text selector. **Kept.*",
+    "514e67df7757ec93"
+   ],
+   [
+    "Bitmaps are scaled from one 109 ppem strike, so the bitmap build is so",
+    "05ddb6f59a5e8eb3",
+    "The bitmap build looks soft at very large sizes. **Kept.** It holds on",
+    "2ba5ddd4374313be"
+   ],
+   [
+    "Not designed to match Segoe UI Emoji's look; it is Google's artwork.",
+    "c34a84cf83bb133c",
+    "Emoji do not look like Segoe UI Emoji's. **Kept.** The art is Google's",
+    "2d6b47296188b805"
+   ]
+  ],
+  "Nickel Mono": [
+   [
+    "Inconsolata's x-height and capitals are slightly smaller than their Co",
+    "2300f19b0b81dc13",
+    "Small letters and capitals are slightly smaller than Consolas's. **Kep",
+    "ffca327e514ebbbd"
+   ],
+   [
+    "42 accented capitals and comma-below letters reach above or below the ",
+    "d4c977908d7e2a55",
+    "Old Windows apps can cut 42 accented capitals and comma-below letters.",
+    "776682f785816b11"
+   ],
+   [
+    "The 7 `dlig` ligature glyphs are wider than one cell, as in Inconsolat",
+    "431ac1c83a62d8e0",
+    "The optional `dlig` ligatures are wider than one cell. **Kept.** The f",
+    "d981f8311f8b00ff"
+   ],
+   [
+    "The italics are an oblique (slanted roman), not a true cursive italic ",
+    "037194f91320389a",
+    "The italics are slanted romans. **Kept.** Inconsolata has no italic.",
+    "f8ef75add4a19509"
+   ],
+   [
+    "Four symbols (⇐ ⇒ ⇔ ❯) keep one weight across the variable range.",
+    "aefced9d278e69da",
+    "⇐ ⇒ ⇔ ❯ keep one weight in the variable font. **Kept.** The base draws",
+    "88e4ea4a0a62c59a"
+   ],
+   [
+    "Box-drawing glyphs overlap their neighbours by 10 units so no gap show",
+    "3d29a341be660581",
+    "Some renderers show a faint bright dot where box lines meet. **Kept.**",
+    "ff584c6b70d2039f"
+   ],
+   [
+    "In the variable fonts, Inconsolata's nested components and overlapping",
+    "75948ca22bd8174b",
+    "Variable outlines keep overlaps. **Kept.** Renderers join them. The st",
+    "3d3fa87f6f34f079"
+   ],
+   [
+    "fontbakery still reports the deliberate Consolas values (Windows metri",
+    "e08430edc1606994",
+    "A font checker reports line metrics. **Kept.** The values are Consolas",
+    "49cdcca4b78fa42b"
+   ]
+  ],
+  "Platinum": [
+   [
+    "**Clipping in older Windows apps.** Stacked Vietnamese capitals and in",
+    "95b0e515a863e181",
+    "Old Windows apps can cut stacked Vietnamese capitals and integral piec",
+    "b0075b847b72395a"
+   ],
+   [
+    "The math operators are smaller than Pagella's (see Metric compatibilit",
+    "592f4453da51453b",
+    "Math operators are smaller than Pagella's. **Kept.** They have Palatin",
+    "4d2098dea6b4c044"
+   ],
+   [
+    "Superscripts, subscripts and fractions added in 1.000 are scaled from ",
+    "3347a363577426b7",
+    "Added superscripts and fractions look about 8% lighter than ¹ ² ³. **K",
+    "b31348add25ffee4"
+   ],
+   [
+    "The Greek accents were placed by rule (the Latin acute's height, centr",
+    "229a95bac301c4b5",
+    "Greek accents may sit slightly off, also when typed after a letter. **",
+    "d938fc5f17e3243c"
+   ],
+   [
+    "Hinting is ttfautohint's, not hand-tuned.",
+    "04dabde470ba905d",
+    "Small sizes on Windows are even, but not hand-tuned. **Kept.** ttfauto",
+    "4398d16cb9c9eb8b"
+   ]
+  ],
+  "Rhodium Web": [
+   [
+    "The pictures are Noto's drawings, not Microsoft's: same meaning, diffe",
+    "8ec764a1557d580e",
+    "Pictures differ in style from Microsoft's, and two look heavy. **Kept.",
+    "585fbce6e20f84b4"
+   ],
+   [
+    "Unicode's mapping is the meaning, not always the exact look, so a few ",
+    "f0c4e1d0be9534c9",
+    "A few pictures are approximations. **Kept.** Unicode's table gives the",
+    "38f4b4d22de37f25"
+   ],
+   [
+    "As with Webdings itself, the text underneath is still letters, so scre",
+    "71683168d9012e00",
+    "Screen readers and copying see letters. **Kept.** Webdings works the s",
+    "f7876b51f1261b62"
+   ],
+   [
+    "On the web, write pictures by code point (`&#xF07E;`); whether a brows",
+    "c0464e003ab27a1b",
+    "A web browser may not map plain letters to pictures. **Kept.** Write t",
+    "ea79a0172efa2f11"
+   ]
+  ],
+  "Selenium UI": [
+   [
+    "Greek and the remaining Latin letters use a 10° slant. Cyrillic uses d",
+    "eb93144625885358",
+    "Greek and some Latin letters are slanted in the italic, while Cyrillic",
+    "81fccca9066d5217"
+   ],
+   [
+    "Kerning is generated and collision-checked, and spot-checked in proofs",
+    "3378f20a4d523b3c",
+    "Some rare pairs could be spaced better. **Kept.** Kerning is generated",
+    "1d8e681be76b6656"
+   ],
+   [
+    "Symbols (arrows, check marks, triangles, circles) are geometric constr",
+    "6619029fb62d9c5a",
+    "Arrows, checks and circles look geometric. **Kept.** They suit an inte",
+    "0d56a359cf7284c9"
+   ],
+   [
+    "The variable fonts have no hinting; on Windows at small sizes the hint",
+    "e646930c739521e3",
+    "The variable fonts look softer at small sizes on Windows. **Kept.** Th",
+    "06d98b78b4d11ec3"
+   ],
+   [
+    "Greek coverage is monotonic.",
+    "351d11cd8676bb9f",
+    "Polytonic Greek falls back to another font. **Kept.** The base has onl",
+    "69e3964bfe623152"
+   ]
+  ],
+  "Silicon": [
+   [
+    "**Widths differ from Sitka's**, as above, so documents laid out in Sit",
+    "47c5bce64648052a",
+    "Documents set in Sitka get other line breaks. **Kept.** Silicon keeps ",
+    "b249033823f577d6"
+   ],
+   [
+    "**Clipping in older Windows apps** is rare: only the subscript parenth",
+    "2c702b96ced47008",
+    "Old Windows apps can cut ₍ ₎ below and Ǻ above in some faces. **Kept.*",
+    "16ac8003afd13ca3"
+   ],
+   [
+    "Silicon Small is drawn for 8 pt, not 6 pt (Source Serif 4's smallest o",
+    "ffaa8ac66f8838e9",
+    "Silicon Small is drawn for 8 pt, not 6 pt. **Kept.** It is the smalles",
+    "68b0b275d215eb13"
+   ],
+   [
+    "The 42 circled and dingbat numbers Sitka has are not drawn.",
+    "26cedf60a9625791",
+    "42 circled numbers fall back to another font. **Kept.** Source Serif 4",
+    "f996638d24efb886"
+   ],
+   [
+    "The new superscript and subscript signs ⁺ ⁻ ⁼ ₊ ₋ ₌ are Source Serif 4",
+    "65b1a941a50721a5",
+    "⁺ ⁻ ⁼ look lighter than the figures beside them in Bold. **Kept.** The",
+    "cf0218b32678506f"
+   ],
+   [
+    "The static fonts are hinted with ttfautohint, not by hand; the variabl",
+    "5865cd69e8a8ff9d",
+    "Small sizes are not hand-tuned, and the variable fonts are unhinted. *",
+    "5f0ee63098d4a175"
+   ]
+  ],
+  "Sulfur Symbol": [
+   [
+    "STIX's strokes are a little heavier than Symbol's, so text looks sligh",
+    "7054cf9e7fb68eee",
+    "Text looks slightly darker than in Symbol. **Kept.** The strokes are S",
+    "1a73a315f9b63326"
+   ],
+   [
+    "When ↑ or ↓ (0xAD, 0xAF) is stacked with the vertical extender (0xBD) ",
+    "3a16e1893e3c1ea4",
+    "A small gap shows where ↑ or ↓ meets the vertical extender. **Kept.** ",
+    "fc6e81aeb8c37a00"
+   ],
+   [
+    "The fraction slash (0xA4) reaches under its neighbours on both sides, ",
+    "331d8b3fbf3f795c",
+    "The fraction slash reaches under its neighbours. **Kept.** It is meant",
+    "685a741daee29234"
+   ],
+   [
+    "[Desktop Word](../../../docs/reviews/02-fonts/word/README.md) rendered",
+    "0c4d81952461e62c",
+    "Excel has not been tested. **Kept.** Excel cannot embed a font, so a t",
+    "b0f5af203dd17bef"
+   ]
+  ],
+  "Tellurium Mono": [
+   [
+    "**Legacy Windows console (conhost with GDI).** GDI uses the tall win m",
+    "8e66be811b809d18",
+    "The old Windows console shows a thin gap above tall blocks. **Kept.** ",
+    "513d4ffa6d781a92"
+   ],
+   [
+    "New glyphs (Powerline, prompt symbols, the 31 legacy pieces) have no T",
+    "375b1b297f21fd75",
+    "New symbols look slightly soft at small sizes. **Kept.** Cascadia Code",
+    "d231e5e102dc1153"
+   ],
+   [
+    "`☆` and `⌫` get a little heavy at Bold.",
+    "6e6c56c92dba70e7",
+    "`☆` and `⌫` look heavy in Bold. **Kept.** They match the stem weight o",
+    "7faeeaa01ed45988"
+   ],
+   [
+    "Cascadia's shade (`░▒▓`) is a diagonal hatch. Where rows meet, the hat",
+    "3979e03cdfc4ec3b",
+    "Shaded blocks show tiny breaks where rows meet. **Kept.** Cascadia Cod",
+    "816e867900d93dff"
+   ],
+   [
+    "Picture characters U+1FBB0 and up and the newer octants are not added.",
+    "4b9270935defa1ac",
+    "Octants and picture characters from U+1FBB0 fall back to another font.",
+    "9cc359d4ceb9ff39"
+   ],
+   [
+    "Hebrew and Arabic are upright only, as in Cascadia Code.",
+    "21f78e651ab39b68",
+    "Hebrew and Arabic stay upright in the italics. **Kept.** Cascadia Code",
+    "613652be0bc91652"
+   ]
+  ],
+  "Terbium": [
+   [
+    "Trebuchet MS is more open in places, so around 40 to 70 characters per",
+    "3de3944bf5cf028d",
+    "40 to 70 characters per style can touch a neighbour in tight text. **K",
+    "2695e284c7132da6"
+   ],
+   [
+    "In Windows GDI apps, accented capitals such as Å, Ő and Ű and some ced",
+    "45ccb4d40d379308",
+    "Old Windows apps can cut accented capitals and some cedillas and ogone",
+    "42e04fcc798944b7"
+   ],
+   [
+    "The italic franc sign ₣ has a wider gap on its right than its neighbou",
+    "43d9a4ca1fba347f",
+    "Italic ₣ has a wide gap on its right. **Kept.** It has Trebuchet MS's ",
+    "4f9aa775c745f655"
+   ],
+   [
+    "℅ is built from scaled c and o, so it is a little lighter than the let",
+    "e59b2570464d2e0b",
+    "℅ looks slightly light. **Kept.** It is built from scaled letters.",
+    "510229359986bab8"
+   ],
+   [
+    "No Armenian, ₻ or ₾ (see above).",
+    "ea55402e56734af4",
+    "Armenian, ₻ and ₾ fall back to another font. **Kept.** Fira Sans has n",
+    "f4eee0f1a67e85d1"
+   ]
+  ],
+  "Thallium": [
+   [
+    "783 Tahoma characters are not drawn (see Coverage).",
+    "0b91e6d7ea0d774f",
+    "783 characters of Tahoma fall back to another font. **Kept.** DejaVu S",
+    "61dd29092c3e9aaf"
+   ],
+   [
+    "To keep Tahoma's widths, 182 glyphs in Regular and 193 in Bold now ove",
+    "d90e8ce35a4c33c7",
+    "182 to 315 glyphs per style overhang and can touch a neighbour in tigh",
+    "15e9894f141f3ff3"
+   ],
+   [
+    "In Windows GDI apps a few rare characters still reach past the Windows",
+    "79593b2e219bfad9",
+    "Old Windows apps can cut stacked Vietnamese capitals and some rare let",
+    "2e572a54809149c5"
+   ],
+   [
+    "Bold digits and the percent sign are noticeably wider than DejaVu's, b",
+    "7e255c66d1b54273",
+    "Bold figures and the percent sign look wide. **Kept.** Tahoma Bold's a",
+    "3e91556223927bcd"
+   ],
+   [
+    "The obliques are slanted romans, not a true italic (Tahoma has none ei",
+    "4636c2d0135cf830",
+    "The obliques are slanted romans. **Kept.** Tahoma has no italic either",
+    "de239aafd5449fac"
+   ],
+   [
+    "Hinting is DejaVu's own; glyphs that moved sideways keep it, the ten s",
+    "26260d43f8f1dcbc",
+    "Ten scaled symbols look slightly soft at small sizes. **Kept.** The ot",
+    "d36fc51c5aa2c219"
+   ]
+  ],
+  "Titanium": [
+   [
+    "Small caps and old-style figures are derived from the existing capital",
+    "61325a727770f2ef",
+    "Small capitals look slightly heavy at poster sizes. **Kept.** They are",
+    "c3b2b89e79262f2b"
+   ],
+   [
+    "In Bold, numerators and denominators (used by `frac`) are a little lig",
+    "4579317c1df3ebcd",
+    "Fractions look slightly light in Bold. **Kept.** They come from Tinos'",
+    "8d1ca5e9f853eb8d"
+   ],
+   [
+    "Tinos's original hinting was replaced by ttfautohint. At 9 to 16 px on",
+    "aef643f7c9943033",
+    "Letters at 9 to 16 px look slightly different from Tinos's. **Kept.** ",
+    "51f581ffd83d5cb7"
+   ],
+   [
+    "Greek and Cyrillic small caps follow the capitals' shapes; a native re",
+    "71fd4b3a759dd402",
+    "Greek and Cyrillic small capitals may look unusual to a native reader.",
+    "8b710edceb8a3b34"
+   ]
+  ],
+  "Tungsten Dings": [
+   [
+    "The symbols are Noto's drawings, not Microsoft's: same meaning, differ",
+    "f8517c49facca6b0",
+    "Symbols differ in style from Microsoft's, and five look heavy. **Kept.",
+    "7326c6dcf653ac56"
+   ],
+   [
+    "Unicode's mapping is the meaning, not always the exact look. A few sym",
+    "b7e7bd4fcbac397a",
+    "A few hands and rosettes are approximations. **Kept.** Unicode's table",
+    "ff8ea19a76683857"
+   ],
+   [
+    "Two Wingdings slots (0xA0, 0xA7) are both U+25AA small square in Unico",
+    "835119f045d759b9",
+    "Some slots share a drawing. **Kept.** Unicode's table gives them the s",
+    "43f213f44be16f3a"
+   ],
+   [
+    "As with Wingdings itself, the text underneath is still letters, so scr",
+    "08810309e3d0868d",
+    "Screen readers and copying see letters. **Kept.** Wingdings works the ",
+    "7156b21bf403ce04"
+   ],
+   [
+    "On the web, write symbols by code point (`&#xF04A;`); whether a browse",
+    "739e34e63f7664db",
+    "A web browser may not map plain letters to symbols. **Kept.** Write th",
+    "72436bd6bcd63d50"
+   ]
+  ],
+  "Vanadium": [
+   [
+    "**Verdana's spacing on DejaVu's shapes.** Letters that DejaVu draws na",
+    "0b11d98f55ba218b",
+    "I and J stand in wide spaces, and some rare letters overlap. **Kept.**",
+    "fc5e223526bbdc6a"
+   ],
+   [
+    "**Marks with no anchor** (about 4,000 per style, mostly spacing modifi",
+    "ed095f0b0db2a564",
+    "Some rare combining marks can move slightly. **Kept.** DejaVu gives ab",
+    "fd093a874d2dbbe3"
+   ],
+   [
+    "**Clipping in older Windows apps.** The reference clipping box is smal",
+    "9fa92c42d29e8bd7",
+    "Old Windows apps can cut a pixel from stacked accents and some Bold de",
+    "27dfdd0e47e93245"
+   ],
+   [
+    "**ExtraLight symbols are Book weight.** The 778 copied glyphs are noti",
+    "b773e740e6ecec0e",
+    "Symbols look heavy in ExtraLight, and Arabic is missing there. **Kept.",
+    "9b1305f54a778c62"
+   ],
+   [
+    "**ExtraLight has no fraction or superscript features**, because DejaVu",
+    "ee3093b1532172c4",
+    "ExtraLight has no fractions or superscripts. **Kept.** DejaVu ExtraLig",
+    "c31edc204a44edcb"
+   ],
+   [
+    "**Obliques still lack Arabic and N'Ko.** Slanting a right-to-left scri",
+    "270e1fe32946efd1",
+    "The obliques have no Arabic or N'Ko. **Kept.** Slanting those scripts ",
+    "5b1fbb68871e9d5d"
+   ],
+   [
+    "**New glyphs are not hinted.** DejaVu's hand hinting covers every orig",
+    "d6b01dd64dda6f81",
+    "The few new glyphs look slightly soft at small sizes. **Kept.** DejaVu",
+    "5dd1a3f5448b5f62"
+   ],
+   [
+    "Not added: ₾ (Georgian lari) and ⃀ (som).",
+    "f591a10a272f44aa",
+    "₾ and ⃀ fall back to another font. **Kept.** DejaVu Sans has no drawin",
+    "15f32a853dbd586f"
+   ],
+   [
+    "`frac` treats a date such as 2025/12/15 as a fraction if the feature i",
+    "e6f19800b97ea701",
+    "A date typed with slashes turns into a fraction when `frac` is on. **K",
+    "61f6db6c762ffc6b"
+   ]
+  ]
+ },
+ "whole": [
+  [
+   "No native reader has reviewed the letters drawn or placed for Greek, C",
+   "8cea5cf15a813372"
+  ],
+  [
+   "Old Windows apps that draw with GDI cut whatever rises above or falls ",
+   "2c52768a11d5b0d0"
+  ],
+  [
+   "Neodymium has three weights. Thin, DemiLight, Medium and Black are mis",
+   "54bba7ff1ea179c4"
+  ],
+  [
+   "Some families share a name with another typeface: Argon, Nickel, Plati",
+   "f49866b3d277401b"
+  ],
+  [
+   "Excel has not been tested with Sulfur Symbol and Manganese Math. **Kep",
+   "b09dcc5599b32404"
+  ],
+  [
+   "The Microsoft font files used for measuring are in no folder, ZIP or r",
+   "992d9c24ad311275"
+  ],
+  [
+   "Barium follows Barlow's drawings, not D-DIN's. **Kept.** The only D-DI",
+   "029fd2a36d5f0f0d"
+  ],
+  [
+   "Helvetica Neue is not replaced. **Kept.** [Argon's guide](../families/",
+   "6b60ce9dc8427d73"
+  ],
+  [
+   "Carbon, Titanium, Vanadium and Germanium do not set USE_TYPO_METRICS. ",
+   "7c7ebcfd771f9b7a"
+  ],
+  [
+   "Neon Regular and Neon Bitmap share a family name, so only one can be i",
+   "8383dc41b1fa1c0e"
+  ],
+  [
+   "The vendor code RZNT is not confirmed with Microsoft. **Kept.** Regist",
+   "3cfd10570626ad37"
+  ],
+  [
+   "Weight names differ between families, such as Semilight in Selenium UI",
+   "f20e4bfbb0c39159"
+  ],
+  [
+   "Some family folders keep checker reports from version 1.000 that show ",
+   "7cdcc8289c730796"
+  ],
+  [
+   "On Linux, a rule file that is read after ours cannot replace our four ",
+   "d98969fbf58b2f31"
+  ]
+ ]
+}
