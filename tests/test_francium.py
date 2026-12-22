@@ -1,4 +1,6 @@
 """Francium Book compared with the pack released at e2df789."""
+import hashlib
+import importlib
 import json
 import os
 from pathlib import Path
@@ -17,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 HOME = ROOT / "families/francium"
 STYLES = ("Book", "Medium", "Demi", "Heavy", "Medium Cond", "Demi Cond")
+RELEASES = {"serif": ("b32a5da04c4544e8f286d1f215efb3ceb7a6559d", "8dcc2bdc6df826ba95225f7c86efcef52e94270b")}
 
 
 def registered(path):
@@ -101,6 +104,27 @@ class Publication(unittest.TestCase):
         for publisher in (francium, germanium, nickel, serif):
             with self.subTest(publisher=publisher.__name__):
                 self.exercise_publisher(publisher)
+
+    def test_published_releases(self):
+        """Each reviewed inventory replays from the release before it and gives exactly the committed files."""
+        for name, (before, after) in RELEASES.items():
+            f = importlib.import_module(name)
+            reviewed = subprocess.check_output(["git", "cat-file", "blob", f"{after}:{f.PROOF}"], cwd=ROOT)
+            proof = json.loads(reviewed)
+            with self.subTest(publisher=name), tempfile.TemporaryDirectory() as tmp:
+                self.assertEqual(proof.keys(), f.OUTPUTS)
+                live, prior, stage = (Path(tmp) / part for part in ("live", "prior", "stage"))
+                for folder, revision in ((live, before), (prior, before), (stage, after)):
+                    for key, digests in proof.items():
+                        (folder / key).parent.mkdir(parents=True, exist_ok=True)
+                        if revision == after or digests[0] is not None:
+                            (folder / key).write_bytes(subprocess.check_output(
+                                ["git", "cat-file", "blob", f"{revision}:{key}"], cwd=ROOT))
+                (live / f.PROOF).parent.mkdir(parents=True, exist_ok=True)
+                (live / f.PROOF).write_bytes(reviewed)
+                f.run(live, prior, stage)
+                for key, (_, digest) in proof.items():
+                    self.assertEqual(hashlib.sha256((live / key).read_bytes()).hexdigest(), digest, key)
 
     def exercise_publisher(self, f):
         import molybdenum as tx
