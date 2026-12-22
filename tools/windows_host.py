@@ -18,6 +18,12 @@ CHECKS = {"windows": "Test-Path (Join-Path $env:windir 'Fonts\\arial.ttf')",
           "word": "Test-Path 'Registry::HKEY_CLASSES_ROOT\\Word.Application\\CLSID'",
           "desktop": "[Environment]::UserInteractive -and [bool](Get-Process explorer -ErrorAction SilentlyContinue)"}
 
+# After a restart WSL can hand Windows programs a PATH of two entries, so the recorded PATH is read as well.
+PYTHON = ("$env:Path = (@($env:Path) + @('Machine', 'User' | ForEach-Object "
+          "{ [Environment]::GetEnvironmentVariable('Path', $_) })) -join ';'; "
+          "(Get-Command python.exe -All -ErrorAction SilentlyContinue | "
+          "Where-Object Source -NotLike '*\\WindowsApps\\*' | Select-Object -First 1).Source")
+
 
 def ask(argv):
     done = subprocess.run(argv, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=8)
@@ -42,9 +48,7 @@ def python():
     if found:
         return found
     try:
-        return local(ask([powershell(), "-NoLogo", "-NoProfile", "-NonInteractive", "-Command",
-                          "(Get-Command python.exe -All -ErrorAction SilentlyContinue | "
-                          "Where-Object Source -NotLike '*\\WindowsApps\\*' | Select-Object -First 1).Source"]))
+        return local(ask([powershell(), "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", PYTHON]))
     except (OSError, subprocess.TimeoutExpired):
         return None
 

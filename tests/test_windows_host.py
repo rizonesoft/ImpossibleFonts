@@ -40,6 +40,19 @@ class Host(unittest.TestCase):
             self.assertTrue(windows_host.met("windows"))
             self.assertEqual(windows_host.python(), python)
 
+    def test_stripped_windows_path(self):
+        """After a restart Windows programs got a PATH of two entries. The recorded PATH still names Python."""
+        if not windows_host.met("windows"):
+            self.skipTest("needs Windows")
+        shell = [windows_host.powershell(), "-NoLogo", "-NoProfile", "-NonInteractive", "-Command"]
+        recorded = windows_host.ask([*shell, "('Machine', 'User' | ForEach-Object { [Environment]::GetEnvironmentVariable('Path', $_) }"
+                                     " | ForEach-Object { $_ -split ';' } | Where-Object { $_ -and $_ -notlike '*WindowsApps*' }"
+                                     " | ForEach-Object { Join-Path $_ 'python.exe' } | Where-Object { Test-Path $_ }).Count"])
+        if recorded in ("", "0"):
+            self.skipTest("needs Python in the recorded PATH")
+        found = windows_host.ask([*shell, "$env:Path = 'C:\\Windows'; " + windows_host.PYTHON])
+        self.assertTrue(found.lower().endswith("python.exe"), found)
+
     def test_store_placeholder(self):
         with tempfile.TemporaryDirectory() as tmp:
             store, real = Path(tmp) / "Microsoft/WindowsApps", Path(tmp) / "Python314"
