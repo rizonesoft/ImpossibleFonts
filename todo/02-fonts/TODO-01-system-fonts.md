@@ -556,6 +556,17 @@ An older approved drawing that is refused now also needs a removal decision with
 
 Impossible SDK `9d471f88` and later commits changed 29 drawings since the pin `fc9dfce1` of section 10. And four code points of the Windows list still have no icon, because the SDK has not drawn them: `U+F614` DoublePortrait, `U+F615` DoubleLandscape, `U+F616` SinglePortrait and `U+F617` SingleLandscape. This section adopts the newest green SDK commit in one update. Section 3 holds the rules for judging, section 8 those for building and publishing, and section 10 the outcome table.
 
+**Corrected 2026-12-23 after the plan review:**
+
+4. `tools/symbols.py install` puts the judged draft into the source tree of the stage. Its pin, approvals and drawings equal the draft before the build starts.
+5. The outcome table of section 10 decides what stands at a code point. A refused new drawing leaves its slot in `gaps.csv` with the refusal receipt, a refused replacement keeps the released drawing, and an approved one leaves the list. A test plants both refusals.
+6. The four orientation points are each tested for code point, name, approval and drawing. The older test that wanted them missing is turned round.
+7. The work list is computed from the prior pin. Each new verdict is bound to the entry, artist, aliases, drawing and card of this pin, and an old answer is refused.
+8. The release is Iodine 1.004. The stage holds the font, the web font, both specimens, coverage tables, change log, quality report, catalogue, pack, site and the proof with old and new digests. It passes `tools/stage.py check` before `tools/iodine.py publish PRIOR CANDIDATE`.
+9. The newest SDK commit with a green Build is taken. A later commit that is pending or red is noted and left for the next update. `symbols.py status` may then print `behind`, which is not a fault. Exit 1 is drift and exit 2 an unreadable source.
+10. The released 1.003 is put in place of each copy by itself: desktop, web, specimen, site and pack. Each time a test must name a changed symbol, with version and coverage left as they are.
+11. A house counts as good when a person sees a point and a full width at every size of rule 3, regular and filled, and when a test accepts the new outlines and refuses the released ones and the new ones pressed to 85 percent of their height.
+
 **Read 2026-12-23:** the SDK drew the four icons, and at `6eefe868` it drew ten houses again, with one wide roof and a true point: Home, HomeSolid, HomeGroup, RoamingDomestic, HomeAdd, HomeCheckmark, HomeHeart, HomeMoney, HomeMore and HomePerson. The operator had asked at 01:24 why the squashed home icon still shows everywhere. All of it is in SDK `b0392d9d`. No name and no code point changed.
 
 **Phase:** 2
@@ -563,7 +574,7 @@ Impossible SDK `9d471f88` and later commits changed 29 drawings since the pin `f
 **Surface:** no
 **Requested-by:** the completion review of section 10, gap 4, and impossible/apps for the operator (1797981970247470-9b65ac)
 
-**Threat model:** Linux and WSL with Python 3.13 and pinned dependencies, and Linux CI offline. The network input is the public SDK repository at one commit with a green Build, checked by the digests of its archive and files. Its drawings, names and paths are untrusted: a script, a link, a foreign element, a path outside the archive and a code point used twice are refused. One session drafts and installs under the lock of the pack. The publisher takes only a stage whose checks passed. An interrupted install or publication is recovered from its journal.
+**Threat model:** Linux and WSL with Python 3.13 and pinned dependencies, and Linux CI offline. The network input is the public SDK repository at one commit with a green Build, checked by the digests of its archive and files. Its drawings, names and paths are untrusted: a script, a link, a foreign element, a path outside the archive and a code point used twice are refused. One session drafts and installs under the lock of the pack. The publisher takes only a stage whose checks passed. An interrupted install or publication is recovered from its journal. A full disk, a partial write, a refused right, a failed rollback and an edit made in between are covered by the fault tests of both writers, which keep the edit, name the file and allow a clean second try.
 
 **Rules:**
 
@@ -574,19 +585,19 @@ Impossible SDK `9d471f88` and later commits changed 29 drawings since the pin `f
 **Build order:**
 
 1. Ask impossible/apps for the four drawings. Done when: the message id is in the findings file of this section.
-2. Pin the newest green SDK commit and judge its new and changed drawings. Done when: every manifest entry has a recorded verdict.
+2. Pin the newest green SDK commit and judge its new and changed drawings. Done when: every manifest entry has a recorded verdict, and `install` has put the draft into the stage.
 3. Build, compare and publish Iodine. Done when: the isolated rebuild equals the published files and the whole test suite passes.
 
 - [x] Ask impossible/apps for `U+F614` to `U+F617` with their Windows names. Done when: `helio show` prints the request and its id is in `docs/reviews/02-fonts/D02-T01-s11.md`. Cheaper substitute: a line in a guide.
 - [ ] Pin the commit in `families/iodine/source/symbols.json` with `draft-pin`. Done when: its Build run is green and recorded, and the archive and file hashes agree. Cheaper substitute: a commit whose Build is still running.
-- [ ] Judge each new and changed drawing with `tools/symbols.py judge` and look at groups of the same meaning. Done when: a test counts one verdict for each manifest entry. Cheaper substitute: keep the old verdicts.
-- [ ] Build the font and update `families/iodine/docs/gaps.csv`, the guides and both specimens. Done when: the tests derive the gap list from the Windows lists, the manifest and the verdicts, and it holds only names that the SDK has not drawn. Cheaper substitute: edit the number by hand.
-- [ ] Look at each changed symbol in the built font at 16, 20 and 32 px beside the released one. Done when: the sheet and what it shows are in `docs/reviews/02-fonts/iodine/`. Cheaper substitute: judge the SVG files alone.
-- [ ] Look at the ten houses at the sizes of rule 3. Done when: `docs/reviews/02-fonts/iodine/` holds the picture, and a test finds one highest point in the middle of Home. Cheaper substitute: the sheet of all changes.
-- [ ] Publish with `tools/iodine.py`. Done when: an isolated rebuild equals the published files and `python3 tools/symbols.py status` reports no change. Cheaper substitute: copy the files by hand.
+- [ ] Judge each new and changed drawing with `tools/symbols.py judge` and look at groups of the same meaning. Done when: a test finds one verdict for each manifest entry, bound as rule 7 says, and refuses a verdict of the prior drawing. Cheaper substitute: keep the old verdicts.
+- [ ] Build the font and update `families/iodine/docs/gaps.csv`, the guides and both specimens. Done when: the tests derive the gap list from the Windows lists, the manifest and the verdicts, and it holds what rule 5 leaves there, which is nothing when all four are approved. Cheaper substitute: edit the number by hand.
+- [ ] Look at each changed symbol in the built font at 16, 20 and 32 px beside the released one. Done when: the sheet holds exactly the changed and new names, new ones beside an empty place, and it and what it shows are in `docs/reviews/02-fonts/iodine/`, where a later install keeps them. Cheaper substitute: judge the SVG files alone.
+- [ ] Look at the ten houses at the sizes of rule 3. Done when: `docs/reviews/02-fonts/iodine/` holds the picture, and the test of rule 11 passes for Home and HomeSolid. Cheaper substitute: the sheet of all changes.
+- [ ] Publish with `tools/iodine.py`. Done when: an isolated rebuild equals the published files, the fault tests of both writers pass, and `python3 tools/symbols.py status` reports the pin without drift. Cheaper substitute: copy the files by hand.
 - [ ] Commit: `iodine: the next SDK drawings and the orientation icons`
 
-**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p "test_symbol*.py"` passes on the new font and rejects the released one.
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p "test_symbol*.py"` passes on the new font and rejects the released one in each of the five copies.
 
 ## Verification
 
