@@ -372,7 +372,9 @@ The font it replaces has these letters, so a document that uses them mixes two d
 
 ## 9. Cyrillic in Nickel Mono
 
-> **Started:** 2026-12-22T01:53Z
+> **Started:** 2026-12-22T02:04Z
+
+**Corrected 2026-12-22:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-22T01:53Z; its review chain is kept as `docs/reviews/02-fonts/D02-T02-s9-chain1.md`. The threat model had changed after the plan review: a journaled publisher replaced recovery through Git, as gap 3 of that review asked.
 
 The font it replaces has these letters, so a document that uses them mixes two designs today.
 
