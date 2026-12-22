@@ -572,7 +572,7 @@ Keep the private snapshot as the durable retry record. Use the existing `tools/r
 
 ## 14. Cesium features reach Cyrillic text
 
-Cesium has Cyrillic kerning, accent anchors, capital spacing, small caps and figure styles, but its Cyrillic script lists only the size feature in GPOS and nine features in GSUB. TeX Gyre Adventor ships that short list, and `families/cesium/source/cyrillic_post.py` adds its lookups to the features without adding the features to the script. Found on 2026-12-22 while building §10: `ТА` shapes with no kerning in all four styles, although 66 to 69 letters have pairs.
+Cesium has Cyrillic kerning, accent anchors, capital spacing, small caps and figure styles, but its Cyrillic script lists only the size feature in GPOS and nine features in GSUB. TeX Gyre Adventor ships that short list, and `families/cesium/source/cyrillic_post.py` adds its lookups to the features without adding the features to the script. Found on 2026-12-22 while building §10: `ТА` shapes with no kerning in all four styles, although 66 to 69 letters have pairs. Those pairs were never seen in use, and one model is wrong: л is kerned like a Latin v, which slopes the other way, so `Ал` overlaps in every style once kerning acts. The font has no small capitals for Cyrillic, so that feature changes nothing there.
 
 **Phase:** 2
 **Needs:** windows-host, display-session
@@ -583,11 +583,11 @@ Cesium has Cyrillic kerning, accent anchors, capital spacing, small caps and fig
 **Build order:**
 
 1. Write the test. Done when: it fails on the released Cesium because the kerned and the unkerned run are equal.
-2. Give the Cyrillic script the features of the default script and rebuild. Done when: the test passes in all eight files and nothing else moves.
+2. Correct the kerning model of л and љ, give the Cyrillic script the features of the default script, one record for each tag, and rebuild. Done when: the test passes in all eight files and nothing else moves.
 3. Refresh the reports and publish. Done when: the whole test suite and the pack check pass.
 
 - [ ] Shape the pairs of `families/cesium/source/cyrillic_post.py` in `tests/test_cesium.py` with kerning on and off, against the released Regular kept under `tests/fixtures/cesium/`. Done when: the released font fails with `no Cyrillic kerning`, and a pair with its lookup removed fails too. Cheaper substitute: read the feature list.
-- [ ] Add every default feature to the Cyrillic script of GPOS and GSUB in `families/cesium/source/cyrillic_post.py`. Done when: kerning, stress marks, small caps, tabular and old-style figures and the slashed zero act on Cyrillic text in all eight files. Cheaper substitute: kerning only.
+- [ ] Add every default feature to the Cyrillic script of GPOS and GSUB in `families/cesium/source/cyrillic_post.py`, and take л and љ out of the pairs of v. Done when: kerning, stress marks, capital spacing, proportional and old-style figures and the slashed zero act on Cyrillic text in all eight files, no tag stands twice in the script, and no pair that kerning tightens leaves less than 60 of 2048 units between its inks, which the released pairs of `Ал` fail. Cheaper substitute: kerning only.
 - [ ] Compare every outline, advance and Latin and Greek shaping result with the released files by digest in `tests/test_cesium.py`. Done when: a moved point and a changed Latin pair each fail. Cheaper substitute: compare glyph counts.
 - [ ] Look at kerned Cyrillic words in the four styles at 9 to 16 px and large, and keep the sheets in `docs/reviews/02-fonts/cesium/`. Done when: no pair touches or gapes, and the README there says what was seen. Cheaper substitute: numbers only.
 - [ ] Rebuild with the private measurements, refresh version, docs, specimens, change log, quality and width reports, and publish through `tools/variable.py`. Done when: an interrupted copy and an edited file are refused and restored, and `command -p python3 -I tools/rebuild.py --all --retire` retires the selection. Cheaper substitute: copy the files by hand.
