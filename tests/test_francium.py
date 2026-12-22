@@ -22,7 +22,8 @@ HOME = ROOT / "families/francium"
 STYLES = ("Book", "Medium", "Demi", "Heavy", "Medium Cond", "Demi Cond")
 RELEASES = {"serif": ("b32a5da04c4544e8f286d1f215efb3ceb7a6559d", "8dcc2bdc6df826ba95225f7c86efcef52e94270b"),
             "cesium": ("c260456ece9ccf7113a2e753d846d0ac16a9003f", "8566ffe181d36df5afef758756e63fc7a16425d8"),
-            "display": ("61cf14b860d38899ea4bab78914fc1453fda1610", "694988f295aaa7601e5669ee13d8ba1e7fa21726")}
+            "display": ("61cf14b860d38899ea4bab78914fc1453fda1610", "694988f295aaa7601e5669ee13d8ba1e7fa21726"),
+            "limits": ("ac78465f6e7ec19c49272dba60899d493998b3b8", "abe1d2343dd69ef59283e8be192758b5457766a3")}
 BEFORE_GREEK = "8551e2c9def1c0af20b71482cb2640a878339730"
 
 

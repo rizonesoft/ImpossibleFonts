@@ -514,6 +514,8 @@ The contract:
 
 `docs/collection/README.md` and the rough edges in 35 family docs list what was left. What no section above closes is decided here, so that nothing stays open without a word.
 
+> **Started:** 2026-12-22T14:20Z
+
 **Phase:** 2
 **Needs:** none
 **Surface:** no
@@ -545,12 +547,12 @@ The contract:
 1. Collect them. Done when: `docs/limits.md` has one row for each.
 2. Answer them. Done when: no row is empty.
 
-- [ ] Collect every rough edge and open point into `docs/limits.md`, with its family and what a user would notice. Done when: the count equals that of the docs, which a test compares. Cheaper substitute: a summary.
-- [ ] Close the cheap ones in the build source. Done when: each names its commit. Cheaper substitute: leaving them.
-- [ ] State the rest as limits with the reason, among them the three weights of Neodymium (owner, 2026-12-15), the GDI clipping and the letters no native reader has seen. Done when: each row has an answer. Cheaper substitute: the word later.
-- [ ] Name a default serif in `substitution/45-impossible-os-fonts.conf`, which sets a sans and a mono but no serif. Done when: `fc-match serif` gives Titanium where only our fonts are installed. Cheaper substitute: leaving it to the system.
-- [ ] Replace the Open points of `docs/collection/README.md` with a link to `docs/limits.md`. Done when: one list is left. Cheaper substitute: two lists.
-- [ ] Commit: `docs: every limit of the collection is stated`
+- [x] Collect every rough edge and open point into `docs/limits.md`, with its family and what a user would notice. Done when: the count equals that of the docs, which a test compares. Cheaper substitute: a summary.
+- [x] Close the cheap ones in the build source. Done when: each names its commit. Cheaper substitute: leaving them.
+- [x] State the rest as limits with the reason, among them the three weights of Neodymium (owner, 2026-12-15), the GDI clipping and the letters no native reader has seen. Done when: each row has an answer. Cheaper substitute: the word later.
+- [x] Name a default serif in `substitution/45-impossible-os-fonts.conf`, which sets a sans and a mono but no serif. Done when: `fc-match serif` gives Titanium where only our fonts are installed. Cheaper substitute: leaving it to the system.
+- [x] Replace the Open points of `docs/collection/README.md` with a link to `docs/limits.md`. Done when: one list is left. Cheaper substitute: two lists.
+- [x] Commit: `docs: every limit of the collection is stated`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests` exits 0, and the new test fails when its production change is reverted.
 
