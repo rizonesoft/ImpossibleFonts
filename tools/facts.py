@@ -1,0 +1,118 @@
+"""The generated parts of README.md and site/index.html: numbers from the fonts and links to the family.
+
+A part stands between `<!-- facts:NAME -->` and `<!-- /facts -->`. tools/site.py writes and checks them.
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+from fontTools.ttLib import TTFont
+
+import rebuild
+
+README, INDEX, FAMILY = "README.md", "site/index.html", "site/family.json"
+MARK = re.compile(r"<!-- (/?)facts(?::([^>]*?))? -->")
+WORDS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+         "seventeen eighteen nineteen").split()
+TENS = "- - twenty thirty forty fifty sixty seventy eighty ninety".split()
+FIELDS = {"name", "short", "repository", "address", "linked"}
+
+
+def words(number):
+    """A number below one hundred in words."""
+    if not 0 <= number < 100:
+        raise ValueError(f"no words for {number}")
+    if number < 20:
+        return WORDS[number]
+    return TENS[number // 10] + ("-" + WORDS[number % 10] if number % 10 else "")
+
+
+def document(root, name, kind, data=None):
+    data = data or rebuild.child(root, name).read_bytes()
+    data = json.loads(data, object_pairs_hook=rebuild.unique)
+    if not isinstance(data, kind):
+        raise ValueError(f"{name}: expected {kind.__name__}")
+    return data
+
+
+def members(root, data=None):
+    """The family list, from the bytes of a new one when given. Its text goes into pages and its addresses are fetched, so each field has one narrow form."""
+    found = document(root, FAMILY, list, data)
+    for number, one in enumerate(found):
+        if not isinstance(one, dict) or one.keys() != FIELDS or type(one["linked"]) is not bool:
+            raise ValueError(f"{FAMILY}: record {number} needs {', '.join(sorted(FIELDS))}")
+        forms = {"name": r"[A-Za-z0-9]+(?: [A-Za-z0-9]+)*", "short": r"[A-Za-z0-9]+(?: [A-Za-z0-9]+)*",
+                 "repository": r"rizonesoft/[A-Za-z0-9-]+", "address": r"https://(?:[a-z0-9]+\.)?impossibleos\.co/"}
+        for field, form in forms.items():
+            if not isinstance(one[field], str) or len(one[field]) > 60 or not re.fullmatch(form, one[field]):
+                raise ValueError(f"{FAMILY}: record {number} has an invalid {field}")
+    for field in ("name", "repository", "address"):
+        if len({one[field] for one in found}) != len(found):
+            raise ValueError(f"{FAMILY}: a {field} stands twice")
+    return found
+
+
+def glyphs(root, name):
+    if not re.fullmatch(r"families/[a-z0-9-]+/fonts/(?:ttf|otc|bitmap)/[A-Za-z0-9-]+\.(?:ttf|ttc)", name):
+        raise ValueError(f"no font of this repository: {name}")
+    with TTFont(rebuild.child(root, name), fontNumber=0, lazy=True) as font:
+        return f"{font['maxp'].numGlyphs:,}"
+
+
+def values(root, listed=None):
+    """What each part says, by its name. The glyphs of a font are read when a page asks for them."""
+    families = document(root, "pack/families.json", dict)["families"]
+    linked = [one for one in members(root, listed) if one["linked"]]
+    return {
+        "families": str(len(families)),
+        "families-in-words": words(len(families)).capitalize(),
+        "files": str(len(document(root, "system/manifest.json", dict)["fonts"])),
+        "matches": str(sum(f["width_claim"] == "exact" for f in families)),
+        "family-markdown": " \u00b7 ".join(f"[{one['name']}]({one['address']})" for one in linked),
+        "family-html": "".join(f'<a href="{html.escape(one["address"])}">{html.escape(one["short"])}</a>' for one in linked),
+        "family-footer": " \u00b7 ".join(f'<a href="{html.escape(one["address"])}">{html.escape(one["short"])}</a>' for one in linked),
+    }
+
+
+PARTS = {README: {"families", "files", "matches", "family-markdown"},
+         INDEX: {"families-in-words", "matches", "family-html", "family-footer"}}
+
+
+def fill(root, page, text, known):
+    """The text with each part made anew. Every byte outside the parts stays."""
+    pieces, seen, end, name = [], set(), 0, None
+    for mark in MARK.finditer(text):
+        closing, label = mark[1], mark[2]
+        line = text.count("\n", 0, mark.start()) + 1
+        if bool(closing) != (name is not None) or bool(closing) == bool(label):
+            raise ValueError(f"{page}:{line}: a part opens or closes in the wrong place")
+        if closing:
+            pieces.append(known[name] if name in known else glyphs(root, name.removeprefix("glyphs ")))
+            name, end = None, mark.start()
+            continue
+        if label in seen:
+            raise ValueError(f"{page}:{line}: {label} stands twice")
+        if label not in PARTS[page] and not (page == INDEX and label.startswith("glyphs ")):
+            raise ValueError(f"{page}:{line}: unknown part {label}")
+        pieces.append(text[end:mark.end()])
+        seen.add(label)
+        name = label
+    if name is not None:
+        raise ValueError(f"{page}: {name} is never closed")
+    if "facts" in MARK.sub("", "".join(re.findall(r"<!--.*?-->", text, re.S))):
+        raise ValueError(f"{page}: a damaged marker")
+    missing = sorted(PARTS[page] - seen)
+    if page == INDEX:
+        counted = {label.split("/")[1] for label in seen if label.startswith("glyphs ") and label.count("/") > 1}
+        missing += sorted(f"glyphs of {f['slug']}" for f in document(root, "pack/families.json", dict)["families"] if f["slug"] not in counted)
+    if missing:
+        raise ValueError(f"{page}: no part for {', '.join(missing)}")
+    return "".join(pieces) + text[end:]
+
+
+def pages(root, listed=None):
+    """Both pages as they must be. Nothing is written."""
+    root, known = Path(root), values(root, listed)
+    return {root / page: fill(root, page, rebuild.child(root, page).read_bytes().decode("utf-8"), known).encode()
+            for page in PARTS}

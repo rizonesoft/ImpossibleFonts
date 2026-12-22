@@ -1,14 +1,16 @@
-"""Check the Fonts website link on each sibling's main README and start page."""
+"""Check the Fonts website link on each sibling's main README and start page, and that each member we link answers."""
 
 import json
 import re
 import signal
 import sys
+from pathlib import Path
 from html.parser import HTMLParser
 from http.client import HTTPException
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = "https://fonts.impossibleos.co"
+FAMILY = Path(__file__).resolve().parents[1] / "site/family.json"
 LIMIT = 8 * 1024 * 1024
 DEADLINE = 15
 PAGES = {
@@ -113,8 +115,23 @@ def linked(source, project=None):
     return Page(source, project).found
 
 
-def main():
+def members():
+    """Ask each address that the README and the site link for its page."""
     result = 0
+    for one in json.loads(FAMILY.read_text(encoding="utf-8")):
+        if not one["linked"]:
+            continue
+        try:
+            read(one["address"], "text/html")
+            print(f"{one['name']}: answers at {one['address']}")
+        except (OSError, HTTPException, ValueError) as e:
+            print(f"{one['name']}: no page at {one['address']} ({e})")
+            result = 2
+    return result
+
+
+def main():
+    result = members()
     for repo, home in PAGES.items():
         api = f"https://api.github.com/repos/rizonesoft/{repo}"
         path = "main"

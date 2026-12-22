@@ -255,7 +255,7 @@ Keep a copy of the prior outputs in a separate directory. Build a second full ca
 
 From the checkout run `python tools/iodine.py publish PRIOR CANDIDATE`. The prior tree and current checkout must match, including absence of the new sources table in a 1.001 upgrade. Publication holds the directory lock used by pack builds. It journals both versions under `build/iodine-recovery.json`, retires the actual prior files into private folders under build and installs into vacant paths only. A failed publication rolls back. If interrupted, retain both trees and use `python tools/iodine.py recover`. A competing save blocks recovery until the edit has been preserved and reconciled. Check the retired files for late edits by applications with open handles.
 
-After the green stamp run `python tools/os_sync.py release 2.016 "Iodine 1.002 with approved SDK symbols" --adopt` and verify the tag, system tree, release assets and OS adoption request. A notification failure is retried by repeating the command at the same commit. The tag and message keys are stable.
+After the green stamp run `python tools/os_sync.py release VERSION "WHAT CHANGED" --adopt` with the next version and verify the tag, system tree, release assets and OS adoption request. A notification failure is retried by repeating the command at the same commit. The tag and message keys are stable.
 
 ## Bismuth 1.002 compared with v2.016
 

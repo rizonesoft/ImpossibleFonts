@@ -135,7 +135,7 @@ Not covered, though Century Gothic has them:
 ## Cyrillic
 
 TeX Gyre Adventor has no Cyrillic, and URW Gothic's Cyrillic (which Cesium 1.000 used) is under the AGPL, so it could
-not be carried over. Cesium 2.000 has a new Cyrillic alphabet, U+0400 to U+045F plus Ґ ґ (94 letters), drawn by
+not be carried over. Cesium 2.000 has a new Cyrillic alphabet, U+0400 to U+045F without Ѐ Ѝ ѐ ѝ, plus Ґ ґ (94 letters), drawn by
 `source/cyrillic.py` from Adventor's own shapes, so it shares their stroke weight, curves and geometry:
 
 - Letters that look the same as Latin or Greek ones reuse them: А В Е К М Н О Р С Т Х Ѕ І Ј, Г from Γ, Л from Λ, Ф

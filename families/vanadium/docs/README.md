@@ -27,7 +27,7 @@ The comparison covers Regular, Bold, Oblique and Bold Oblique. Combining marks c
   scaled down about its centre instead (□ ▪ ▫ ● and the replacement character �, plus ▣ in Bold and the obliques; in
   ExtraLight □ ▪ ▫ �). Their hinting instructions were removed.
 - **ExtraLight** has no direct counterpart. It borrows Verdana Regular for spacing. In that comparison, 787 of 793 shared advances match Regular.
-- **Condensed** is unchanged apart from the version number; it stands in for Tahoma, which was not measured.
+- **Condensed** is unchanged apart from the version number; it is the second choice for Tahoma, after [Thallium](../../thallium/docs/README.md), which has Tahoma's widths. Condensed was not compared with Tahoma.
 - Only advance widths and line-spacing values were read from Verdana. No outline, kerning or other data was copied,
   and no Microsoft file is part of Vanadium or its source.
 - Checked by script (`metric-check-1.100.txt`): every outline is identical or moved sideways
@@ -52,7 +52,7 @@ The comparison covers Regular, Bold, Oblique and Bold Oblique. Combining marks c
 | Requested font | Served by |
 |---|---|
 | Verdana, Verdana Bold, Verdana Italic, Verdana Bold Italic | Vanadium Regular, Bold, Oblique, Bold Oblique |
-| Tahoma (optional, same designer and feel) | Vanadium Condensed |
+| Tahoma, where Thallium is not installed | Vanadium Condensed |
 
 ## What improved compared with DejaVu Sans
 
@@ -191,6 +191,8 @@ fontconfig (`/etc/fonts/conf.d/30-impossible-vanadium.conf`):
   </alias>
 </fontconfig>
 ```
+
+The rule for Tahoma is for a system without Thallium. The collection's rules put Thallium first.
 
 Keep `binding="same"`. The `accept` rule places Vanadium after any installed Verdana. A document can still reflow when it falls back to Vanadium.
 

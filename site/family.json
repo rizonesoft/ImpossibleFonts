@@ -1,0 +1,58 @@
+[
+ {
+  "name": "Impossible OS",
+  "short": "Impossible OS",
+  "repository": "rizonesoft/impossible-os",
+  "address": "https://impossibleos.co/",
+  "linked": true
+ },
+ {
+  "name": "Impossible SDK",
+  "short": "SDK",
+  "repository": "rizonesoft/ImpossibleSDK",
+  "address": "https://sdk.impossibleos.co/",
+  "linked": true
+ },
+ {
+  "name": "Impossible Brand",
+  "short": "Brand",
+  "repository": "rizonesoft/ImpossibleBrand",
+  "address": "https://brand.impossibleos.co/",
+  "linked": true
+ },
+ {
+  "name": "Impossible Iodine",
+  "short": "Iodine",
+  "repository": "rizonesoft/Iodine",
+  "address": "https://iodine.impossibleos.co/",
+  "linked": true
+ },
+ {
+  "name": "Calculator",
+  "short": "Calculator",
+  "repository": "rizonesoft/Calculator",
+  "address": "https://calculator.impossibleos.co/",
+  "linked": false
+ },
+ {
+  "name": "Sudoku",
+  "short": "Sudoku",
+  "repository": "rizonesoft/Sudoku",
+  "address": "https://sudoku.impossibleos.co/",
+  "linked": false
+ },
+ {
+  "name": "Minesweeper",
+  "short": "Minesweeper",
+  "repository": "rizonesoft/Minesweeper",
+  "address": "https://minesweeper.impossibleos.co/",
+  "linked": false
+ },
+ {
+  "name": "Screensavers",
+  "short": "Screensavers",
+  "repository": "rizonesoft/Screensavers",
+  "address": "https://screensavers.impossibleos.co/",
+  "linked": false
+ }
+]

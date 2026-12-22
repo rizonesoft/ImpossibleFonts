@@ -118,7 +118,7 @@ Not covered, though Bookman Old Style has them:
 - A few control and private-use code points.
 
 OpenType features: aalt, c2sc, dlig, frac, liga, lnum, locl, onum, pnum, salt, smcp, ss01 to ss04, tnum, zero,
-plus kerning and mark positioning from TeX Gyre Bonum.
+plus kerning from TeX Gyre Bonum. Accented letters are drawn whole. A combining accent on another letter is not positioned.
 
 ## How it was checked
 

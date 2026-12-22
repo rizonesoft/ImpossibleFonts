@@ -5,7 +5,7 @@
   ],
   "docs/collection/README.md": [
     "9c53b4d486d16ff2e6bbbe13a58a661e20e90d5f72af54559975eec5659c22f3",
-    "2632a370d15315f0db9ce65bc9d3380319ae63913cbe5cecef9dbd26543ea1d4"
+    "cbc77d4ca74fbb1f570dcbaced9be36eca1ecf86e982095341b512630fdbcaad"
   ],
   "docs/quality/cesium.md": [
     "2b0e442b26c23a116553e9386e3f1e46004e1215604b800b3f6a48b4eaf05598",
@@ -17,23 +17,23 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "685ab2592959c0c6e0588d3a2027f349aad29c7cc2be6111049510d17c2d9b78",
-    "bb0b06a594b57f1b299070bfd12bc911c915e69aaf0cdd41618be73e4087f58e"
+    "2d4bd11b9300a70862dd86fc082ebcc97e50e14dc0a15022c2ba9e1f90f60231"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "8acf1d69e8d8bb72277482f25edbcb0af631b7ece72f8e901e42498e574fcb10",
-    "b3ac587b344c2f2fae0cda759558f819952dbfabaa4ea72c8d2815b132aa6496"
+    "3145bc5a9f579d01cbc846bcd81f0129689eff2848e54d83e04951499729a480"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "80503aece30f078f5c528babe73bc996bfff8d714e1eae38686b9899b0b70f91",
-    "4cc8098a0a7d7bc9e9785ba703bb7233950f73a3803d5ef614845c45cae12f99"
+    "6842e9fa02b58f333a83c06a38a072ca239bea6ef0360ed5562875bb77088e1d"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "691590214d4772af7154d4e503204561f4f9ea7069a54f14ce11259f6e0b1d39",
-    "dddb58022efea5b0d73c8a87cee526d6507f7e2b3b8258e62f6c6f8d9ed4338f"
+    "24874f39d69b45aa3b96fb38e100c41470f8442fdbf030c7f9dbd897c0fc54ae"
   ],
   "docs/reviews/02-fonts/serif/publication.json": [
     "d3e307f82974fbbcf075d038aa6c5105bbef0b4feb66578a26a0e5bab698045a",
-    "9c93e254f0eb13c0254a372200cb03f6a20c14fa00cd74bca60d74eaec4d411c"
+    "cbea40e453159ef64ede90798f709866d46e91d6ac87c6baeaba6014261b0f37"
   ],
   "docs/widths.md": [
     "1665e740a809c978efd5665aa132a1427fffb7a9aa8be5f5444b36f43fa9c968",
@@ -45,7 +45,7 @@
   ],
   "families/cesium/docs/README.md": [
     "15b4dc507612f22daf61e4d2b657545615daaa35bc13da3fb7e575dc5afb7d0b",
-    "671deb15d36f3d2b38612ebc8f4127a70aa8766417e656f31ef176c3168cb73e"
+    "0897e9cb66c41cef5d3486ed5ed5913f0eb2fb678033bcdc4ed79abc5f9fe35c"
   ],
   "families/cesium/fonts/ttf/Cesium-Bold.ttf": [
     "dfc33b84269e215b7816bd3abcc968c13de1e5d3283b3a6fce45159540002fed",
@@ -141,11 +141,11 @@
   ],
   "site/index.html": [
     "dc484b9841efac202ac2845943ce3addccb0cca8d69c965a59185f0491cc10c0",
-    "47363928a85b57013c1db83b9448606e987b6486630e7a6085634883e4bab321"
+    "c975b043c1b31f6ddc8b0bdd82dab7629a08d3abc32e8fcf5d3755e9ba922387"
   ],
   "substitution/45-impossible-os-fonts.conf": [
     "b9d70ce713e9449ab55f6873ac90362933cb4ffc2446a50cf1092768343f95c8",
-    "0ad1ffe2f2727f913b02209d776beeeb6226ab5234b4a83bae18b5d3868e3683"
+    "765fa9ad95ce08cff75b991435280eee82fd3031be554fcb59202458ac2e481e"
   ],
   "system/Cesium-Bold.ttf": [
     "dfc33b84269e215b7816bd3abcc968c13de1e5d3283b3a6fce45159540002fed",
@@ -173,6 +173,6 @@
   ],
   "tests/publication_numbers.json": [
     "fadfb3ae7372bc6bae2b790e1f874366ea0902aaa9e49bd2f7de9d99dfffc222",
-    "941ddff0501ccf6da737b4ec89e049fbf17b507eec547619c8c2fc67f6a0734a"
+    "3029548c2232fa8542c1458154487cfff77e6488aa6399d8600de428cc2eb1ba"
   ]
 }

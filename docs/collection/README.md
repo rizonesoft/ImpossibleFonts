@@ -46,7 +46,7 @@ All 35 families now have [installed pack reports](../rebuild.md#checking-the-ins
 | 28 | Iridium | Impact | Anton, Sofia Sans | Width match | 1.002 | OFL 1.1 |
 | 29 | Francium | Franklin Gothic | Libre Franklin, Commissioner | Static match | 1.003 | OFL 1.1 |
 | 30 | Barium | Bahnschrift | Barlow, Sofia Sans | Width match | 1.002 | OFL 1.1 |
-| 31 | Argon Rounded | Arial Rounded MT Bold | Argon 1.100 | Bold matches | 1.001 | OFL 1.1 |
+| 31 | Argon Rounded | Arial Rounded MT Bold | Argon 1.101 | Bold matches | 1.001 | OFL 1.1 |
 | 32 | Boron | Bookman Old Style | TeX Gyre Bonum + URW Bookman | Partial | 1.002 | GUST |
 | 33 | Cerium | Century Schoolbook | TeX Gyre Schola + C059 | Partial | 1.002 | GUST |
 | 34 | Silicon | Sitka | Source Serif 4 | Line spacing only | 1.001 | OFL 1.1 |
@@ -70,7 +70,7 @@ Gold keeps EB Garamond widths, so text set in Garamond rewraps. Neodymium covers
 
 ## Substitution files
 
-- `45-impossible-os-fonts.conf`, for Linux and BSD (fontconfig): Maps every replaced name to its Impossible OS family (96 rules). The original font still wins where it is installed. Makes Indium the default sans-serif, Titanium the default serif, Tellurium Mono the default monospace, Neon the default emoji font, and sends Chinese, Japanese and Korean text to the right Neodymium face. Terminal goes to Bismuth 8x12, then Tellurium Mono.
+- `45-impossible-os-fonts.conf`, for Linux and BSD (fontconfig): Maps every replaced name to its Impossible OS family (98 rules). The original font still wins where it is installed. Makes Indium the default sans-serif, Titanium the default serif, Tellurium Mono the default monospace, Neon the default emoji font, and sends Chinese, Japanese and Korean text to the right Neodymium face. Terminal goes to Bismuth 8x12, then Tellurium Mono.
 - `impossible-os-font-substitutes.reg`, for Windows: 80 entries including `"Terminal"="Bismuth"`. Marlett is separate.
 - `optional-marlett-molybdenum.reg`, for Windows and optional: "Marlett"="Molybdenum". Windows draws window buttons with Marlett, so import it only where Marlett is missing.
 

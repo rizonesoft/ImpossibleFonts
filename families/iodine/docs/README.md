@@ -6,6 +6,7 @@ Iodine is the Impossible OS icon font. It stands in for **Segoe Fluent Icons** (
 Assets** (Windows 10). Apps written for Windows draw their toolbar, menu and title-bar icons by asking one of
 those fonts for a private-use code point, such as U+E713 for Settings or U+E8BB for Close. Iodine puts an
 icon at the same code points, so those apps show a matching picture instead of an empty box.
+[iodine.impossibleos.co](https://iodine.impossibleos.co/) shows every symbol with its name.
 
 - Version: 1.003 (22 December 2026).
 - Base: **Impossible Symbols**, the icons of Impossible SDK (MIT, Copyright (c) 2026 Rizonesoft). Until version 1.002 most code points used **Fluent UI System Icons** by Microsoft, from the `@fluentui/react-icons` npm package 2.0.348. The recipe still reads them, to fall back on when a drawing fails review.
@@ -26,7 +27,7 @@ Every icon uses the Regular drawing for a 20 px grid. Icons whose Segoe name ask
 
 ## Icon spacing
 
-Every icon advances one em. The builder measures control bounds in the open Fluent drawings, relative to the center of each source em. It uses the median span to keep small symbols in proportion and reduces the scale for larger drawings. Each Fluent side has at least half a pixel of clearance at 16 px. The left bearing follows the transformed outline.
+Every icon advances one em. A Fluent drawing is used only where no drawing of Impossible Symbols is approved, and today none is needed. The builder would scale it by the median span of the set and leave at least half a pixel on each side at 16 px. The left bearing follows the transformed outline.
 
 The SDK 20 px grid maps to one em and the font includes exact 20 ppem grayscale coverage for renderers that use embedded strikes. Other settings use the scalable outlines. CalculatorBackspace stands at U+E94F only. The four backspace keys U+E750, U+E925, U+E926 and U+EB96 have their own SDK drawings since version 1.003.
 
@@ -61,7 +62,7 @@ The SDK draws the symbols for its own programs. Iodine makes them a font that Wi
 ## OpenType features
 
 None. Icons are reached only by code point, as in Segoe Fluent Icons and Segoe MDL2 Assets. The glyph names
-use SDK and Fluent icon names (for example `sdk.Settings`), so tools that show glyph names say what each is.
+are the names of Impossible Symbols (for example `sdk.Settings`), so tools that show glyph names say what each is.
 
 ## How it was checked
 

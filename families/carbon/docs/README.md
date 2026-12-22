@@ -99,7 +99,7 @@ and Cyrillic, all from Carlito.
 ## OpenType features
 
 All of Carlito's features are kept unchanged: `c2sc calt case ccmp dlig dnom frac liga lnum locl numr onum
-ordn pnum salt sinf ss01–ss04 subs sups tnum`, plus `kern` and `mark`/`mkmk`. The new soft hyphen, hyphen,
+ordn pnum salt sinf ss01–ss04 subs sups tnum`, plus `kern`. A combining accent on a letter without a drawing of its own is not positioned. The new soft hyphen, hyphen,
 non-breaking hyphen and leaders take part in kerning like the hyphen and period they are built from.
 
 ## How it was checked
@@ -124,7 +124,7 @@ hyphens and they should not print as boxes.
   in Word this is barely visible; it shows most on ☑ ☒ at small sizes.
 - **Symbols stay upright in the italics.** ☐ ☑ ✓ ▲ ★ are drawn upright in all four styles so checklists line up.
   Carlito's own □ is slanted in the italics; Carbon leaves it as it is.
-- **Not added:** manat ₼ and lari ₾, tugrik and other rare currency signs, and IPA capitals such as Ɥ.
+- **Not added:** manat ₼ and lari ₾ and other rare currency signs, and IPA capitals such as Ɥ.
   Carlito's zero-width ♩ (U+2669) is kept as it is, because its width is part of the metrics.
 - **Greek kerning is borrowed, not designed.** It copies Latin look-alike pairs, which works for
   Τα, Ύδ and Γά but can't know Greek-only pairs such as Λλ. A type designer should review it.

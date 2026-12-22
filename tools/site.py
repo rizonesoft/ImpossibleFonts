@@ -1,6 +1,7 @@
 """Build the specimen site from family sources or check it without writing."""
 import argparse
 import fcntl
+import hashlib
 from html.parser import HTMLParser
 import io
 import json
@@ -18,6 +19,9 @@ import tinycss2
 from playwright.sync_api import Error as BrowserError, sync_playwright
 from fontTools import subset
 from fontTools.ttLib import TTFont
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import facts
 
 ROOT = Path(__file__).resolve().parents[1]
 NAV = ('\n<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px">'
@@ -131,7 +135,13 @@ def source_name(slug, filename):
     return filename
 
 
+READ = set()  # The digests of the web fonts that were read. The site holds most of them two or three times.
+
+
 def webfont(path, data, sample=None):
+    digest = hashlib.sha256(data).digest()
+    if sample is None and digest in READ:
+        return data
     try:
         require(data[:4] == b"wOF2" and int.from_bytes(data[8:12], "big") == len(data), path, "bad WOFF2 header")
         with TTFont(io.BytesIO(data), recalcTimestamp=False) as font:
@@ -148,6 +158,7 @@ def webfont(path, data, sample=None):
                 return out.getvalue()
     except Exception as exc:
         raise ValueError(f"{path}: cannot decode font: {exc}") from exc
+    READ.add(digest)
     return data
 
 
@@ -368,6 +379,7 @@ def run(build):
     extras = sorted(p for p in (existing - outputs.keys()) | (directories - parents)
                     if any(p.is_relative_to(d) for d in managed))
     require(not extras, extras[:1], "unexpected output")
+    outputs.update(facts.pages(ROOT))  # README.md and site/index.html with today's numbers and links.
     paths = existing | {p for p in outputs if p.is_relative_to(site)}
     checker_path = ROOT / ".codex/skills/font-family-builder/scripts/check_site.py"
     plain(checker_path)

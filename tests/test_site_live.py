@@ -1,0 +1,408 @@
+"""The comparison of the live site and its repair, against a local remote, a local web server and a stand-in for GitHub."""
+import contextlib
+import hashlib
+import io
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from unittest.mock import patch
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import facts  # noqa: E402
+import site_live as live  # noqa: E402
+
+PROOF = "docs/reviews/02-fonts/one/publication.json"
+OTHER = "docs/reviews/02-fonts/two/publication.json"
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+class GitHub:
+    """What gh answers: runs, issues and the About box. A publication copies the remote's main to the web server."""
+
+    def __init__(self, case):
+        self.case, self.runs, self.issues, self.calls = case, [], {}, []
+        self.about = dict(json.loads((ROOT / "pack/about.json").read_text()))
+        self.works = self.writes = True
+
+    def __call__(self, *args):
+        self.calls.append(args)
+        if args[:2] == ("run", "list"):
+            return json.dumps(self.runs)
+        if args[:2] == ("workflow", "run"):
+            self.case.assertEqual(args[2], "pages.yml")
+            self.runs = [*self.runs, {"databaseId": len(self.runs) + 1, "status": "completed"}]
+            if self.works:
+                self.case.serve()
+            return ""
+        if args[0] == "issue":
+            if not self.writes:
+                raise OSError("gh issue: refused")
+            if args[1] == "create":
+                number = str(len(self.issues) + 1)
+                self.issues[number] = {"title": args[5], "body": args[7], "author": live.AUTHOR, "open": True}
+            elif args[1] == "edit":
+                self.issues[args[2]]["body"] = args[6]
+            else:
+                self.issues[args[2]]["open"] = False
+            return ""
+        if "--paginate" in args:
+            title, author = (json.loads(re.search(form + r'("(?:[^"\\]|\\.)*")', args[-1])[1])
+                             for form in (r"\.title == ", r"\.user\.login == "))
+            return "\n".join(n for n, i in self.issues.items() if i["open"] and (i["title"], i["author"]) == (title, author))
+        if "-X" in args:
+            if not self.writes:
+                raise OSError("gh api: refused")
+            fields = [args[i + 1].split("=", 1) for i, a in enumerate(args) if a == "-f"]
+            if args[2] == "PUT":
+                self.about["topics"] = [value for _, value in fields]
+            else:
+                self.about.update(fields)
+            return ""
+        return json.dumps(self.about)
+
+
+class Live(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.top = Path(tmp.name)
+        self.root, self.remote = self.top / "work", self.top / "remote.git"
+        self.pages, self.status, self.down = {}, {}, set()
+        case = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                name = self.path.split("?")[0]
+                data = case.pages.get(name)
+                code = case.status.get(name, 200 if data is not None else 404)
+                self.send_response(code)
+                if code == 301:
+                    self.send_header("Location", "/")
+                self.end_headers()
+                self.wfile.write(data or b"")
+
+            def log_message(self, *args):
+                pass
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        self.base = f"http://127.0.0.1:{server.server_port}/"
+        self.gh = GitHub(self)
+        real = live.read
+
+        def reach(url):
+            # The members and the API of GitHub are folders of the local server.
+            self.assertRegex(url, live.ALLOWED if not url.startswith(self.base) else ".")
+            host, _, path = url.removeprefix("https://").partition("/")
+            with patch.object(live, "ALLOWED", re.compile(".*")):
+                return real(url if url.startswith(self.base) else f"{self.base}{host}/{path}")
+
+        for name, value in {"ROOT": self.root, "SITE": self.base + "live/", "PAUSE": 0, "gh": self.gh, "read": reach}.items():
+            patcher = patch.object(live, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        patcher = patch.dict(live.os.environ, {
+            "GITHUB_ACTIONS": "true", "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1",
+            **{f"GIT_{who}_{what}": "fixture@example.invalid" for who in ("AUTHOR", "COMMITTER") for what in ("NAME", "EMAIL")}})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.fixture()
+
+    def git(self, *args, cwd=None):
+        return subprocess.run(["git", *args], cwd=cwd or self.root, check=True, capture_output=True, text=True).stdout.strip()
+
+    def write(self, name, data):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data if isinstance(data, bytes) else data.encode())
+
+    def fixture(self):
+        self.root.mkdir()
+        font = "families/argon/fonts/ttf/Argon-Regular.ttf"
+        self.write(font, (ROOT / font).read_bytes())
+        family = next(f for f in json.loads((ROOT / "pack/families.json").read_text())["families"] if f["slug"] == "argon")
+        self.write("pack/families.json", json.dumps({"families": [family]}))
+        self.write("system/manifest.json", '{"fonts": [{}, {}]}')
+        shutil.copyfile(ROOT / "pack/about.json", self.root / "pack/about.json")
+        self.members = [dict(name=n, short=n, repository="rizonesoft/" + n, address=f"https://{n.lower()}.impossibleos.co/",
+                             linked=n == "Iodine") for n in ("Iodine", "Sudoku")]
+        self.write(facts.FAMILY, json.dumps(self.members, indent=1) + "\n")
+        part = "<!-- facts:{} --><!-- /facts -->".format
+        self.write(facts.README, "# Fonts\n" + "\n".join(map(part, sorted(facts.PARTS[facts.README]))) + "\n")
+        self.write(facts.INDEX, "<h1>Fonts</h1>\n" + "\n".join(map(part, [*sorted(facts.PARTS[facts.INDEX]), "glyphs " + font])))
+        self.write("site/argon/index.html", "specimen")
+        self.write("site/a b.txt", "a name with a space")
+        self.write(".github/workflows/pages.yml", "name: Site\n")
+        # Stands in for the whole site check, which test_site covers.
+        self.write("tools/site.py", "import pathlib, sys\nsys.exit(pathlib.Path('site/argon/index.html').read_text() != 'specimen')\n")
+        for path, data in facts.pages(self.root).items():
+            path.write_bytes(data)
+        first = {name: [None, sha((self.root / name).read_bytes())] for name in (facts.README, facts.INDEX, "pack/families.json")}
+        self.write(PROOF, json.dumps(first, indent=2) + "\n")
+        self.write(OTHER, json.dumps({facts.INDEX: first[facts.INDEX][1], PROOF: sha((self.root / PROOF).read_bytes())}, indent=2) + "\n")
+        self.git("init", "-q", "-b", "main")
+        self.git("add", ".")
+        self.git("commit", "-qm", "fixture")
+        self.git("clone", "-q", "--bare", str(self.root), str(self.remote))
+        self.git("remote", "add", "origin", str(self.remote))
+        self.pages = {"/iodine.impossibleos.co/": b"page"}
+        self.serve()
+
+    def serve(self):
+        """Publish what the remote's main holds, as pages.yml does."""
+        clone = self.top / "clone"
+        shutil.rmtree(clone, ignore_errors=True)
+        self.git("clone", "-q", str(self.remote), str(clone))
+        with patch.object(live, "ROOT", clone):
+            self.assertEqual(live.main(["files", str(clone / "site")]), 0)
+        self.pages = {k: v for k, v in self.pages.items() if not k.startswith("/live/")}
+        for path in (clone / "site").rglob("*"):
+            if path.is_file():
+                self.pages["/live/" + live.quote(path.relative_to(clone / "site").as_posix())] = path.read_bytes()
+
+    def main(self, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = live.main(list(args))
+        return code, out.getvalue()
+
+    def commit(self, name, data, push=True):
+        self.write(name, data)
+        self.git("add", ".")
+        self.git("commit", "-qm", "change")
+        if push:
+            self.git("push", "-q", "origin", "HEAD:main")
+
+    def spoil(self):
+        """A stale number and link in both pages, on main and live."""
+        for name in (facts.README, facts.INDEX):
+            text = (self.root / name).read_text()
+            self.commit(name, re.sub(r"(facts:matches -->)\d+", r"\g<1>99", text))
+        for name in (PROOF, OTHER):
+            data = json.loads((self.root / name).read_text())
+            for key in data.keys() & {facts.README, facts.INDEX, PROOF}:
+                digest = sha((self.root / key).read_bytes())
+                data[key] = [None, digest] if isinstance(data[key], list) else digest
+            self.commit(name, json.dumps(data, indent=2) + "\n")
+        self.serve()
+
+    def published(self):
+        return sum(call[:2] == ("workflow", "run") for call in self.gh.calls)
+
+    def test_compare(self):
+        self.assertEqual(self.main(), (0, "no differences\n"))
+        whole = dict(self.pages)
+        listing = json.loads(whole["/live/files.json"])
+        for label, change, words in (
+                ("changed", {"/live/argon/index.html": b"other"}, "live file argon/index.html: other content"),
+                ("missing", {"/live/a%20b.txt": None}, "live file a b.txt: missing"),
+                ("unlisted", {"/live/files.json": None}, "live file files.json: missing"),
+                ("obsolete", {"/live/files.json": json.dumps(dict(listing, files=dict(listing["files"], old="0"))).encode()},
+                 "1 files that the repository no longer has"),
+                ("older", {"/live/files.json": json.dumps(dict(listing, commit="0" * 40)).encode()}, "not the publication of")):
+            with self.subTest(label):
+                self.pages = {k: v for k, v in {**whole, **change}.items() if v is not None}
+                code, out = self.main()
+                self.assertEqual(code, 1, out)
+                self.assertIn(words, out)
+        self.pages = whole
+        for data in (b"<html>", b"[]", b'{"files": []}'):
+            with self.subTest(data=data):
+                self.pages = dict(whole, **{"/live/files.json": data})
+                self.assertEqual(self.main()[0], 2)
+        self.pages = whole
+        for code in (301, 500, 403):
+            with self.subTest(code=code):
+                self.status = {"/live/argon/index.html": code}
+                self.assertEqual(self.main()[0], 2)
+
+    def test_an_edit_elsewhere_needs_no_publication(self):
+        self.commit("notes.txt", "not part of the site")
+        self.assertEqual(self.main(), (0, "no differences\n"))
+
+    def test_addresses(self):
+        for url in ("http://impossibleos.co/", "https://impossibleos.co.example.org/", "https://example.org/", "file:///etc/passwd",
+                    "https://user@impossibleos.co/", "https://impossibleos.co:8443/", "https://fonts.impossibleos.co/a\n"):
+            with self.subTest(url=url):
+                self.assertIsNone(live.ALLOWED.fullmatch(url))
+        with patch.object(live, "LIMIT", 2), self.assertRaisesRegex(ValueError, "too large"):
+            live.read(self.base + "live/argon/index.html")
+
+    def test_about(self):
+        self.assertEqual(self.main("about")[0], 0)
+        right = dict(self.gh.about)
+        for name, value in (("description", "old"), ("homepage", "https://example.org/"), ("topics", ["one"])):
+            with self.subTest(name=name):
+                self.gh.about = dict(right, **{name: value})
+                self.assertEqual(self.main("about"), (1, f"About box: the {name} differs\n"))
+                self.assertEqual(self.main("about", "--repair")[0], 0)
+                self.assertEqual(self.gh.about, right)
+        self.gh.about, self.gh.writes = dict(right, description="old"), False
+        code, out = self.main("about", "--repair")
+        self.assertEqual(code, 2)
+        self.assertIn("refused", out)
+
+    def test_clean_run(self):
+        head = self.git("rev-parse", "HEAD")
+        self.assertEqual(self.main("repair"), (0, "no differences\n"))
+        self.assertEqual((self.published(), self.git("rev-parse", "main", cwd=self.remote), self.gh.issues), (0, head, {}))
+
+    def test_stale_number(self):
+        right = {name: (self.root / name).read_bytes() for name in (facts.README, facts.INDEX)}
+        self.spoil()
+        code, out = self.main("repair")
+        self.assertEqual(code, 0, out)
+        self.assertEqual({name: (self.root / name).read_bytes() for name in right}, right)
+        self.assertEqual(self.git("rev-parse", "main", cwd=self.remote), self.git("rev-parse", "HEAD"))
+        self.assertEqual(self.pages["/live/index.html"], right[facts.INDEX])
+        self.assertEqual(self.published(), 1)
+        for name in (PROOF, OTHER):
+            for key, digest in json.loads((self.root / name).read_text()).items():
+                self.assertEqual(digest[1] if isinstance(digest, list) else digest, sha((self.root / key).read_bytes()), (name, key))
+        changed = set(self.git("diff", "--name-only", "HEAD^", "HEAD").splitlines())
+        self.assertEqual(changed, {*right, PROOF, OTHER})
+        self.assertEqual(self.main("repair"), (0, "no differences\n"))
+        self.assertEqual(self.published(), 1)
+
+    def test_refused_push(self):
+        self.spoil()
+        hook = self.remote / "hooks/pre-receive"
+        hook.parent.mkdir(exist_ok=True)
+        hook.write_text("#!/bin/sh\nexit 1\n")
+        hook.chmod(0o755)
+        code, out = self.main("repair")
+        self.assertEqual((code, self.published()), (2, 0), out)
+        hook.unlink()
+        self.git("reset", "-q", "--hard", "origin/main")  # The next run starts from a new checkout.
+        self.assertEqual(self.main("repair")[0], 0)
+        self.assertEqual(self.published(), 1)
+
+    def test_failed_check(self):
+        self.commit("site/argon/index.html", "damaged")
+        self.spoil()
+        head = self.git("rev-parse", "main", cwd=self.remote)
+        self.assertEqual(self.main("repair")[0], 2)
+        self.assertEqual((self.git("rev-parse", "main", cwd=self.remote), self.published()), (head, 0))
+
+    def test_main_moved_on(self):
+        self.spoil()
+        self.commit("notes.txt", "newer")
+        self.git("reset", "-q", "--hard", "HEAD^")
+        code, out = self.main("repair")
+        self.assertEqual((code, self.published()), (0, 0))
+        self.assertIn("left to the next run", out)
+        self.assertEqual(self.gh.issues, {})
+
+    def test_publication_under_way(self):
+        self.spoil()
+        self.gh.runs = [{"databaseId": 1, "status": "in_progress"}]
+        self.gh.issues = {"1": {"title": live.TITLE, "body": "open", "author": live.AUTHOR, "open": True}}
+        code, out = self.main("repair")
+        self.assertEqual((code, self.published()), (0, 0))
+        self.assertTrue(self.gh.issues["1"]["open"])  # Nothing was checked, so nothing is closed.
+        self.assertIn("left to the next run", out)
+
+    def test_failed_publication_and_the_issue(self):
+        self.gh.issues = {"1": {"title": live.TITLE, "body": "theirs", "author": "someone", "open": True}}
+        self.commit("site/argon/new.txt", "new")
+        self.gh.works = False
+        for _ in range(2):  # Two runs with one fault leave one issue.
+            code, out = self.main("repair")
+            self.assertEqual(code, 1, out)
+            self.assertIn("live file argon/new.txt: missing", out)
+            self.assertEqual({n: i["open"] for n, i in self.gh.issues.items()}, {"1": True, "2": True})
+            self.assertIn("argon/new.txt", self.gh.issues["2"]["body"])
+        self.gh.works = True
+        self.assertEqual(self.main("repair")[0], 0)
+        self.assertEqual({n: i["open"] for n, i in self.gh.issues.items()}, {"1": True, "2": False})
+        self.assertEqual(self.gh.issues["1"]["body"], "theirs")
+
+    def test_refused_issue(self):
+        self.gh.about["description"] = "old"
+        self.gh.writes = False
+        self.assertEqual(self.main("repair")[0], 2)
+
+    def test_broken_marker_is_told_and_not_repaired(self):
+        text = (self.root / facts.README).read_text()
+        self.commit(facts.README, text.replace("<!-- /facts -->", "", 1))
+        head = self.git("rev-parse", "main", cwd=self.remote)
+        code, out = self.main("repair")
+        self.assertEqual(code, 1, out)
+        self.assertIn("generated parts: README.md", out)
+        self.assertEqual(self.git("rev-parse", "main", cwd=self.remote), head)
+
+    def test_members(self):
+        # Sudoku answers, but its repository is not public.
+        self.pages["/sudoku.impossibleos.co/"] = b"page"
+        self.pages["/api.github.com/repos/rizonesoft/Sudoku"] = b'{"private": true}'
+        self.assertEqual(self.main("repair")[0], 0)
+        self.assertEqual(json.loads((self.root / facts.FAMILY).read_text()), self.members)
+        self.pages["/api.github.com/repos/rizonesoft/Sudoku"] = b'{"private": false}'
+        self.assertEqual(self.main("repair")[0], 0)
+        self.assertTrue(json.loads((self.root / facts.FAMILY).read_text())[1]["linked"])
+        self.assertIn(b"https://sudoku.impossibleos.co/", (self.root / facts.README).read_bytes())
+        self.assertIn(b"https://sudoku.impossibleos.co/", self.pages["/live/index.html"])
+        # A linked member that is silent or sends its readers elsewhere is told, and its link stays.
+        before = (self.root / facts.README).read_bytes()
+        for code in (503, 301, 404):
+            with self.subTest(code=code):
+                self.status = {"/sudoku.impossibleos.co/": code}
+                result, out = self.main("repair")
+                self.assertEqual(result, 1, out)
+                self.assertIn("member Sudoku: its page does not answer", out)
+                self.assertEqual((self.root / facts.README).read_bytes(), before)
+
+    def test_refused_starts(self):
+        with patch.dict(live.os.environ, {"GITHUB_ACTIONS": ""}):
+            self.assertEqual(self.main("repair")[0], 2)
+        self.write("notes.txt", "not committed")
+        self.assertEqual(self.main("repair")[0], 2)
+        for args in (("files",), ("compare", "site"), ("repair", "--repair")):
+            with self.subTest(args=args):
+                self.assertEqual(self.main(*args)[0], 2)
+
+    def test_put_keeps_the_old_file(self):
+        path = self.root / facts.README
+        before = path.read_bytes()
+        with patch.object(live.os, "replace", side_effect=OSError("disk full")), self.assertRaises(OSError):
+            live.put(path, b"new")
+        self.assertEqual(path.read_bytes(), before)
+        self.assertEqual([p.name for p in self.root.iterdir() if p.name.startswith(".site-live-")], [])
+
+
+class Workflows(unittest.TestCase):
+    def test_scheduled_job(self):
+        flow = yaml.safe_load((ROOT / ".github/workflows/site-live.yml").read_text())
+        self.assertEqual(flow[True], {"schedule": [{"cron": "23 4 * * *"}], "workflow_dispatch": None})
+        self.assertEqual(flow["permissions"], {"actions": "write", "contents": "write", "issues": "write"})
+        self.assertEqual(flow["concurrency"], {"group": "site-live", "cancel-in-progress": False})
+        job = flow["jobs"]["repair"]
+        self.assertEqual(job["if"], "github.ref == 'refs/heads/main'")
+        self.assertEqual(job["steps"][-1], {"run": "python3 tools/site_live.py repair"})
+        self.assertEqual(job["steps"][0]["with"], {"ref": "main", "fetch-depth": 0})
+
+    def test_publication_names_its_files(self):
+        steps = yaml.safe_load((ROOT / ".github/workflows/pages.yml").read_text())["jobs"]["publish"]["steps"]
+        self.assertEqual(steps[0]["with"]["fetch-depth"], 0)
+        names = [step.get("run") or step["uses"].split("@")[0] for step in steps]
+        self.assertLess(names.index("node tools/site/audit.mjs site"), names.index("python3 tools/site_live.py files site"))
+        self.assertLess(names.index("python3 tools/site_live.py files site"), names.index("actions/upload-pages-artifact"))
+
+
+if __name__ == "__main__":
+    unittest.main()

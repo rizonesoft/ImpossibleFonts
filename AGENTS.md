@@ -4,7 +4,7 @@ This repository follows the Conclave-SDK 3-agent conventions. Adapt this file to
 
 ## Goal
 
-The 35 system font families of Impossible OS: built from open fonts, improved, checked and published as one pinned pack that Impossible OS installs to `C:\Impossible\Fonts`.
+The system font families of Impossible OS: built from open fonts, improved, checked and published as one pinned pack that Impossible OS installs to `C:\Impossible\Fonts`.
 
 ## This repository
 

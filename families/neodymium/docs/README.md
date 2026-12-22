@@ -85,7 +85,7 @@ Per face (Regular SC shown; the other regions are the same size): 44,810 code po
 |-------|-------------|
 | CJK Unified Ideographs | 20,976 (all) |
 | CJK Extension A | 6,582 (all) |
-| CJK Extension B and later | 2,361 (the ones used in Hong Kong and Taiwan, plus common names) |
+| CJK Extension B and later | 2,365 (the ones used in Hong Kong and Taiwan, plus common names) |
 | Hangul syllables | 11,172 (all) |
 | Hiragana and Katakana | 189 |
 | Latin-1 Supplement | 96 (all) |

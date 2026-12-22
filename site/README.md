@@ -13,7 +13,7 @@ A ready-to-publish static site for the Impossible OS font collection: the collec
 | `<family>/OFL.txt`, `LICENSE` or the GUST, GPL or MIT licence files | The family's licence |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are, without running Jekyll |
 
-The 35 family folders are `argon`, `titanium`, `cobalt-mono`, `tellurium-mono`, `carbon`, `calcium`, `germanium`, `vanadium`, `selenium-ui`, `indium`, `nickel-mono`, `argon-narrow`, `platinum`, `gold`, `cesium`, `copper`, `manganese-math`, `iodine`, `neon`, `neodymium`, `tungsten-dings`, `rhodium-web`, `sulfur-symbol`, `molybdenum`, `thallium`, `terbium`, `lutetium-mono`, `iridium`, `francium`, `barium`, `argon-rounded`, `boron`, `cerium`, `silicon` and `bismuth`. Every link between pages is relative, so the site works at the root of a domain or under a project path such as `https://<user>.github.io/<repo>/`.
+The family folders are `argon`, `titanium`, `cobalt-mono`, `tellurium-mono`, `carbon`, `calcium`, `germanium`, `vanadium`, `selenium-ui`, `indium`, `nickel-mono`, `argon-narrow`, `platinum`, `gold`, `cesium`, `copper`, `manganese-math`, `iodine`, `neon`, `neodymium`, `tungsten-dings`, `rhodium-web`, `sulfur-symbol`, `molybdenum`, `thallium`, `terbium`, `lutetium-mono`, `iridium`, `francium`, `barium`, `argon-rounded`, `boron`, `cerium`, `silicon` and `bismuth`. Every link between pages is relative, so the site works at the root of a domain or under a project path such as `https://<user>.github.io/<repo>/`.
 
 ## Publish with GitHub Pages
 

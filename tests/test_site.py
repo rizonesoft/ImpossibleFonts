@@ -169,7 +169,8 @@ class Publication(unittest.TestCase):
         self.local = self.family / "specimen/f/Argon-VF.woff2"
         self.assets = self.root / "site/assets/fonts"
         self.index = self.root / "site/index.html"
-        for path in (CHECKER, "tools/site.py"):
+        for path in (CHECKER, "tools/site.py", "tools/facts.py", "tools/rebuild.py", "site/family.json",
+                     "families/argon/fonts/ttf/Argon-Regular.ttf"):
             (self.root / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, self.root / path)
         (self.root / "pack").mkdir()
@@ -179,11 +180,16 @@ class Publication(unittest.TestCase):
         shutil.copytree(ROOT / "families/argon/specimen", self.family / "specimen")
         shutil.copytree(ROOT / "families/argon/fonts/woff2", self.family / "fonts/woff2")
         shutil.copyfile(ROOT / "families/argon/OFL.txt", self.family / "OFL.txt")
-        self.index.parent.mkdir()
+        (self.root / "system").mkdir()
+        (self.root / "system/manifest.json").write_text('{"fonts": [{}, {}]}')
+        part = "<!-- facts:{} --><!-- /facts -->".format
+        (self.root / "README.md").write_text(" ".join(map(part, ("families", "files", "matches", "family-markdown"))))
         version = FAMILIES[0]["version"]
         self.index.write_text("""<style>@font-face{font-family:'Argon';src:url(assets/fonts/Argon-Regular.woff2)}</style>
 <article id="argon"><a href="argon/">Argon</a> <span class="file">Version 1.100</span></article>
-&lt;!-- Argon (1.100): sample --&gt;""".replace("1.100", version))
+&lt;!-- Argon (1.100): sample --&gt;""".replace("1.100", version) + " ".join(map(part, (
+            "families-in-words", "matches", "family-html", "family-footer",
+            "glyphs families/argon/fonts/ttf/Argon-Regular.ttf"))))
         self.run_site("build")
 
     def run_site(self, action, error=None):

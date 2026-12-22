@@ -161,7 +161,7 @@ class Limits(unittest.TestCase):
         cards = dict(re.findall(r'<article class="card[^>]*id="([^"]+)">(.*?)</article>', page, re.S))
         self.assertEqual(cards.keys(), {f["slug"] for f in json.loads((ROOT / "pack/families.json").read_text())["families"]})
         for slug, card in cards.items():
-            styles = re.search(r"<dt>Styles</dt><dd>(.*?)</dd>", card)[1]
+            styles = re.sub(r"<!-- /?facts[^>]*-->", "", re.search(r"<dt>Styles</dt><dd>(.*?)</dd>", card)[1])
             said = re.search(r"(?:([\d,]+) (?:to|or|and) )?([\d,]+) glyphs", styles)
             files = [f for f in (ROOT / "families" / slug / "fonts").rglob("*") if f.suffix in {".ttf", ".otf", ".ttc"}]
             counts = {TTFont(f, fontNumber=0, lazy=True)["maxp"].numGlyphs for f in files}

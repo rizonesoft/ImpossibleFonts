@@ -155,7 +155,7 @@ switched a new default back to the old shape as a side effect no longer do (66 s
 2,852 characters and 2,937 glyphs, the same as Inter 4.1: 919 Latin (Western, Central and Eastern
 European, Turkish, Vietnamese, African Latin, IPA), 340 Greek (monotonic and polytonic), 251 Cyrillic
 (Russian, Ukrainian, Belarusian, Bulgarian, Serbian, Macedonian and more), plus punctuation, currency,
-arrows, maths, box drawing, keyboard symbols (⌘ ⌥ ⇧ ⏎ ⌫), and 745 private-use code points that Inter uses
+arrows, maths, keyboard symbols (⌘ ⌥ ⇧ ⏎ ⌫), and 745 private-use code points that Inter uses
 for alternates. Not included: Arabic, Hebrew, Indic and CJK scripts.
 
 ## OpenType features

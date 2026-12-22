@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="identity/impossible-fonts/banner-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="identity/impossible-fonts/banner-light.png">
-  <img alt="Impossible Fonts: thirty-five system font families for Impossible OS, built from open fonts. Beside the name, a periodic table whose tiles are each set in the family they name, with Selenium UI highlighted." src="identity/impossible-fonts/banner-light.png" width="100%">
+  <img alt="Impossible Fonts: the system font families of Impossible OS, built from open fonts. Beside the name, a periodic table whose tiles are each set in the family they name, with Selenium UI highlighted." src="identity/impossible-fonts/banner-light.png" width="100%">
 </picture>
 
 # Impossible Fonts
@@ -11,16 +11,16 @@
 [![Licences](https://img.shields.io/badge/fonts-open%20licences-1B6FE0)](LICENSES.md)
 [![For Impossible OS](https://img.shields.io/badge/for-Impossible%20OS-1B6FE0)](https://github.com/rizonesoft/impossible-os)
 
-The 35 system font families of [Impossible OS](https://github.com/rizonesoft/impossible-os). Each one is built from an open font, improved, and named after a chemical element. Each stands in for a font that Windows programs and documents ask for, so a page keeps its look without a single proprietary file.
+The <!-- facts:families -->35<!-- /facts --> system font families of [Impossible OS](https://github.com/rizonesoft/impossible-os). Each one is built from an open font, improved, and named after a chemical element. Each stands in for a font that Windows programs and documents ask for, so a page keeps its look without a single proprietary file.
 
-[See every family live](https://fonts.impossibleos.co/) · [Downloads](#downloads) · [Impossible OS](https://impossibleos.co/) · [Impossible SDK](https://sdk.impossibleos.co/) · [Impossible Brand](https://rizonesoft.github.io/ImpossibleBrand/) · [Roadmap](todo/implementation-plan.md)
+[See every family live](https://fonts.impossibleos.co/) · [Downloads](#downloads) · <!-- facts:family-markdown -->[Impossible OS](https://impossibleos.co/) · [Impossible SDK](https://sdk.impossibleos.co/) · [Impossible Brand](https://brand.impossibleos.co/) · [Impossible Iodine](https://iodine.impossibleos.co/)<!-- /facts --> · [Roadmap](todo/implementation-plan.md)
 
 > [!NOTE]
 > **Status:** the fonts are ready to use today. Impossible OS does not install them yet: it still ships Selawik and Cascadia Code.
 
 ## Why another font collection?
 
-- **How closely do the widths match?** [11 families match every shared advance across directly compared styles](docs/widths.md). Kerning, shaping and fallback can still change line breaks.
+- **How closely do the widths match?** [<!-- facts:matches -->11<!-- /facts --> families match every shared advance across directly compared styles](docs/widths.md). Kerning, shaping and fallback can still change line breaks.
 - **One complete set.** Interface, documents, code, maths, symbols, icons, emoji, Chinese, Japanese and Korean.
 - **Open all the way down.** Every family carries its licence and its build scripts.
 - **One pack, one identity.** Impossible OS pins one folder by commit, so a changed byte is noticed.
@@ -66,7 +66,7 @@ The 35 system font families of [Impossible OS](https://github.com/rizonesoft/imp
 | [Argon Rounded](families/argon-rounded/docs/README.md) | Arial Rounded MT Bold | Argon 1.101 | OFL-1.1 |
 | [Boron](families/boron/docs/README.md) | Bookman Old Style | TeX Gyre Bonum and URW Bookman | LPPL-1.3c |
 | [Cerium](families/cerium/docs/README.md) | Century Schoolbook | TeX Gyre Schola and C059 | LPPL-1.3c |
-| [Silicon](families/silicon/docs/README.md) | Sitka (Small and others | Source Serif 4 | OFL-1.1 |
+| [Silicon](families/silicon/docs/README.md) | Sitka (Small, Text, Subheading, Heading, Display and Banner) | Source Serif 4 | OFL-1.1 |
 
 ### Maths and symbols
 
@@ -140,7 +140,7 @@ The collection-wide Linux configuration is in the repository only. Copy [substit
 
 ## How does Impossible OS use this repository?
 
-`system/` holds exactly what belongs in `C:\Impossible\Fonts`: 264 font files, their licences, the substitution list and `manifest.json`, which names every face, its hash and the default for each job. Impossible OS imports that folder at a pinned commit. `python3 tools/os_sync.py status` compares the two repositories, and a daily check turns red when the copy in the OS is not what its pin says.
+`system/` holds exactly what belongs in `C:\Impossible\Fonts`: <!-- facts:files -->264<!-- /facts --> font files, their licences, the substitution list and `manifest.json`, which names every face, its hash and the default for each job. Impossible OS imports that folder at a pinned commit. `python3 tools/os_sync.py status` compares the two repositories, and a daily check turns red when the copy in the OS is not what its pin says.
 
 Managing fonts (the catalog, the Fonts folder, the viewer and the Settings page) is part of Impossible OS itself, as it is in Windows.
 
@@ -170,7 +170,7 @@ To check Molybdenum against its released TTF and WOFF2 on Linux or WSL, run `uv 
 
 See [rebuilding measured families](docs/rebuild.md) for the 25 measured recipes, Indium and Bismuth, their inputs and comparisons against v2.004 through v2.007. The Linux integration tests require bubblewrap and uv. Tests use open fixtures and need no Windows fonts.
 
-The runner accepts several family slugs or `--all`. All 35 families have build commands. Argon Narrow and Bismuth also need the verified FontForge runtime described in the rebuild guide. Input hashes live in `pack/bases.json`. If a cached input fails verification, move the named file out of `build/bases/` and retry. A concurrent rebuild must finish before another can take the lock.
+The runner accepts several family slugs or `--all`. Every family has build commands. Argon Narrow and Bismuth also need the verified FontForge runtime described in the rebuild guide. Input hashes live in `pack/bases.json`. If a cached input fails verification, move the named file out of `build/bases/` and retry. A concurrent rebuild must finish before another can take the lock.
 
 Verify the [width ledger](docs/widths.md) with `uv run --no-project --with-requirements tools/requirements.txt python tools/widths.py` on the licensed host. Follow the [private measurement instructions](docs/private-metrics.md) to select a snapshot and retire it after the last dependent build.
 

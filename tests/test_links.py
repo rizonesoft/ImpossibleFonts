@@ -34,8 +34,14 @@ class Links(unittest.TestCase):
             '<meta http-equiv="refresh" content="0;url=icons.html">'
         )
         self.calls = []
+        self.silent = set()
 
     def read(self, url, accept):
+        if ".impossibleos.co/" in url or url == "https://impossibleos.co/":
+            self.assertEqual(accept, "text/html")
+            if url in self.silent:
+                raise OSError("no answer")
+            return "<p>page</p>"
         self.calls.append((url, accept))
         repo = url.split("/rizonesoft/")[1].split("/")[0]
         if url.endswith("/commits/main"):
@@ -67,6 +73,16 @@ class Links(unittest.TestCase):
         report = self.check(1)
         for key in PAGES:
             self.assertIn("/".join(key) + ": missing", report)
+
+    def test_silent_member(self):
+        linked = [one for one in json.loads(links.FAMILY.read_text()) if one["linked"]]
+        self.assertGreaterEqual(len(linked), 4)
+        for one in linked:
+            with self.subTest(name=one["name"]):
+                self.silent = {one["address"]}
+                self.assertIn(f"{one['name']}: no page at {one['address']}", self.check(2))
+        self.silent = set()
+        self.assertEqual(self.check(0).count("answers at"), len(linked))
 
     def test_destinations(self):
         self.assertTrue(

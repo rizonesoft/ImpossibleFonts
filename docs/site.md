@@ -17,9 +17,28 @@ The builder locks the checkout directory during publication. On failure, correct
 
 Release assets belong to the tagged commit. The README and each published specimen link to the latest stable release. The preview tracks main and can be newer. The release description and each family archive's `docs/README.md` identify what was downloaded. Keep the local specimens independent of GitHub and the index free of archive links.
 
-From the checkout root run `python3 tools/release_assets.py` to create the 35 family ZIPs, `system.zip` and `SHA256SUMS` in `build/release/`. Use `python3 tools/release_assets.py --check` for read-only comparison, or temporary verification when the output directory is absent. Move an older set aside before building another commit. Inspect unexpected entries and keep the old set until verification succeeds.
+From the checkout root run `python3 tools/release_assets.py` to create one ZIP for each family, `system.zip` and `SHA256SUMS` in `build/release/`. Use `python3 tools/release_assets.py --check` for read-only comparison, or temporary verification when the output directory is absent. Move an older set aside before building another commit. Inspect unexpected entries and keep the old set until verification succeeds.
 
 On green main, set `version` to the next unused number in the form `2.010` and `changes` to a single line describing the release. Run `uv run --no-project --with-requirements tools/requirements.txt python tools/os_sync.py release "$version" "$changes"` to check the pack, push the new annotated tag and notify Impossible OS. The workflow waits for completed job results even when GitHub already reports a successful run. The existing 75-minute deadline covers that wait. It verifies the tag and main jobs, reads all draft assets back, promotes the draft, and compares every public file again. On interruption, rerun the same workflow run. The publisher verifies ownership and existing assets before retrying. A conflict needs investigation. Never replace a version tag. A release failure leaves the public links pointing to the last stable release until promotion.
+
+## Numbers and links that keep themselves right
+
+`tools/facts.py` writes the parts of `README.md` and `site/index.html` that stand between `<!-- facts:NAME -->` and `<!-- /facts -->`: the number of families and font files, the number of families whose widths match, the glyphs on each tile, and the links to the rest of the family. `tools/site.py build` writes them and `check` refuses a stale one. Do not type into such a part. A tile that needs another number names its font: `<!-- facts:glyphs families/<slug>/fonts/ttf/<file>.ttf -->`.
+
+The family links come from `site/family.json`. Each record has a name, a short name for the menu, a repository, an address and `linked`. Set `linked` to false until the page answers. The daily job sets it to true when the repository is public and the page answers.
+
+## The live copy
+
+The Pages workflow writes `files.json` into the published site, with the commit it was made from and the digest of every file. From a checkout with its full history run:
+
+```sh
+python3 tools/site_live.py
+python3 tools/site_live.py about
+```
+
+The first compares every live file with the checkout. The second compares the About box on GitHub with `pack/about.json`, and `about --repair` sets it with your own GitHub login. Exit 0 means equal, 1 names each difference, and 2 means that something could not be read.
+
+`.github/workflows/site-live.yml` runs `tools/site_live.py repair` once a day. It may change `README.md`, `site/index.html`, `site/family.json` and the digests of these files under `docs/reviews/02-fonts/`, and it may start the Pages workflow. It commits as `github-actions[bot]`. If main moves on or a publication is under way, it leaves the work to the next run. What it cannot repair goes into one issue, which it updates each day and closes when all is right. To start it by hand run `gh workflow run site-live.yml`. To stop it run `gh workflow disable site-live.yml`.
 
 ## Reading and testing the pages
 
@@ -34,7 +53,7 @@ node tools/site/audit.mjs site
 python3 tests/site_label.py
 ```
 
-Each run renders the index and all 35 specimens in fresh offline Chromium contexts at 360 and 1280 CSS pixels in both colour schemes. A successful audit prints 144 distinct results. A diagnostic identifies the page, width, scheme, rule and element. Fix the family specimen and its generator or template together, rebuild and run the checks again. The audit only reads the site. Pack runs the fault tests and the audit. The separate label job removes the index sample label in a temporary copy and expects the CLI to exit 1 with findings for that control in all four combinations. Pages independently checks and audits the exact files before upload.
+Each run renders the index and every specimen in fresh offline Chromium contexts at 360 and 1280 CSS pixels in both colour schemes. A successful audit prints 144 distinct results. A diagnostic identifies the page, width, scheme, rule and element. Fix the family specimen and its generator or template together, rebuild and run the checks again. The audit only reads the site. Pack runs the fault tests and the audit. The separate label job removes the index sample label in a temporary copy and expects the CLI to exit 1 with findings for that control in all four combinations. Pages independently checks and audits the exact files before upload.
 
 The original axe scan found insufficient contrast on 18 pages, scrollable regions without keyboard access on 13, missing main landmarks on 26, content outside landmarks on all 35 published specimens and a skipped heading level in Selenium UI. The family styles now wrap long text or provide local scrolling for code, long single-line samples, formulas and bitmap grids. The three dark-only specimens gained light palettes. Tab reaches editable text, copy controls and the roadmap. The character browser moves focus into new results and symbol searches clear the previous selection when nothing matches.
 
@@ -86,6 +105,6 @@ At the first publication check, the only intended differences from its local spe
 
 ## Web fonts
 
-The 136 ordinary entries in `pack/site.json` use their own filenames under each family's `fonts/woff2/`. Six variable copies in Argon, Germanium and Gold replace the source suffix `[wght].woff2` with `-VF.woff2`. The remaining 119 specimen WOFF2 inputs are independent, including comparison fonts and Neodymium language samples. Add new duplicate paths to the mapping when adding a face.
+The 138 ordinary entries in `pack/site.json` use their own filenames under each family's `fonts/woff2/`. Six variable copies in Argon, Germanium and Gold replace the source suffix `[wght].woff2` with `-VF.woff2`. The remaining 119 specimen WOFF2 inputs are independent, including comparison fonts and Neodymium language samples. Add new duplicate paths to the mapping when adding a face.
 
 The index uses 35 regular samples plus Indium SemiBold, Indium Display SemiBold and Tungsten Dings 2 and 3. Bismuth uses Bismuth8x12 Regular, Francium uses Medium, Silicon uses SiliconText Regular and Neodymium uses the supplied NeodymiumSC specimen. Neon uses a colour subset of its family WOFF2 for the index sample, space and zero width joiner. The same 40 licences are also published with family prefixes under `site/assets/fonts/licences/`. Author lists and change logs remain in the family and pack.

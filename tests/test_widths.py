@@ -342,6 +342,8 @@ def publication_paths():
 def publication_digest(text):
     # Bind units, denominators, direction and qualifiers to their numbers.
     # Do not assume that two passages with identical numbers mean the same thing.
+    # The parts that tools/facts.py computes are checked there, against the fonts.
+    text = re.sub(r"<!-- facts:([^>]+) -->.*?<!-- /facts -->", r"{\1}", text)
     paragraphs = re.split(r"\n\s*\n", html.unescape(text))
     statements = [" ".join(block.split()) for block in paragraphs if NUMBERS.search(block)]
     return hashlib.sha256(w.measure.encode(statements)).hexdigest()
@@ -555,7 +557,8 @@ class Claims(unittest.TestCase):
                 name = family["name"] if slug != "tungsten-dings" else "Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3"
                 self.assertIn(f">{name}</td><td>{badge}</td>", index)
         for text in (index, registry, ledger, (ROOT / "README.md").read_text()):
-            self.assertIn(f"{count} families match every shared advance across directly compared styles", text)
+            seen = re.sub(r"<!-- /?facts[^>]*-->", "", text)  # The page as a reader sees it, without its markers.
+            self.assertIn(f"{count} families match every shared advance across directly compared styles", seen)
 
     def test_serif_cyrillic(self):
         import copy
