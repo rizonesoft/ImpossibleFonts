@@ -1,0 +1,362 @@
+{
+  "CHANGELOG.md": [
+    "3d87e4e91d16f312a728b45082243b66d1f64c7e645ffb3687642cff9328ee80",
+    "121ab7bb27330df9e48a03f7fc34720d078daef9552746490fc823fd17cbee7f"
+  ],
+  "README.md": [
+    "904044d6a6bdd941417650bc1e6ae576308c732304bbca36c6763fe6fbd37b6b",
+    "97351617eeecd1ee859613803d05e1e74b7ed1bcf012a75c5cdd4c9ee2762fc6"
+  ],
+  "docs/collection/README.md": [
+    "aedee2444f901d0a4dd95329544a765dff39ccb34f7896c1181f98d6006f1605",
+    "a347dc7d1bbf3b61baf91e57c288b4b98eb2e096ef597cdc063e6eb736579d17"
+  ],
+  "docs/quality/ledger.json": [
+    "41fc9cebebe35fe43317a7e97adbfb078fa55764910385b0049b1d61e56327a1",
+    "be2bdca0b4f9e97d499e9ee8d679e2138ea74f86effb2215b7a6fa8923af25e0"
+  ],
+  "docs/quality/nickel-mono.md": [
+    "57c5153a9e7e55f2df1d220e544e18d251fa8c08326f6b6a500c4748b94f9810",
+    "5530302240ff3cadb4e5b4813fa090f544347c6cdb50a4a86d86ec5f45821c91"
+  ],
+  "docs/rebuild.md": [
+    "f2f481023732957b1f35749495c9c3eee98950c49561431f6ede7481f4d775ec",
+    "bde12175b1052e9d25890f8dc9131a45c76ead2ab83e9764a90693bc4899f71b"
+  ],
+  "docs/reviews/02-fonts/calcium/publication.json": [
+    "bd0220b092d7c065e469408a22d14f9575e39b7ec2d479675d95166e725820ff",
+    "fd8f1b192c5140eee6142d0b2441c2197f33668e7b3e0130e07e49c715c42306"
+  ],
+  "docs/reviews/02-fonts/francium/publication.json": [
+    "14edbaec36b2fbdd3d3b3869ee0e7c6f2aebdc7ef6075e2a59e025c3b8435252",
+    "50514e95b22b822aad1823ae8848ec70dbdcb8cf1112597cc47684a18d54265a"
+  ],
+  "docs/reviews/02-fonts/germanium/publication.json": [
+    "ce58f76e4168cdc1a4952f22518b03657615d581b2897a316d7c395e1b161d3b",
+    "88afa4a33f7380ec99a5ef8b2eab03c178dbb478675b8868e8f1ef39e4f6da43"
+  ],
+  "docs/widths.md": [
+    "883df95c8c939814ef39216d5f33b15b023ea91ecabec3fa46aaca9545f9611d",
+    "fe4fe27f07329634666c9260b6019863c352d3a253a34747941d351ff60dcd1b"
+  ],
+  "families/nickel-mono/OFL.txt": [
+    "3a8bf23b766ef25d3750ac9220704b072f1818a41828ffdd79e21a9c2e6a7c65",
+    "0c02c101dc6aca74a3aa8dcdb49085961d12de429883eb437ffb083b665794c0"
+  ],
+  "families/nickel-mono/config/45-nickel-mono.conf": [
+    "c08ec1b10995325a1904bd42d5ffc3b4048a1b23791902546872fcd87ef63681",
+    "a1ad824ad92633c7626b6d810299fcb0353346bb9e0547f2f3558483a9386ad1"
+  ],
+  "families/nickel-mono/docs/README.md": [
+    "a944454df7423c2926c29ca4ee1852092acce8ccce86b45eb3b05be69ba4fe2c",
+    "b9de66eb33a9b6bdae29839d99af2a87c9f7eb97efd7db1f6126025d533a1e23"
+  ],
+  "families/nickel-mono/fonts/ttf/NickelMono-Black.ttf": [
+    "803cc80d9dc499c3bb5bb9117f13b52a09371a47b9bb02550978e44eaa226a2e",
+    "0fb5718b9432771caa640b280f809a8589a6397b35b3f8740d2265c2e1254b7d"
+  ],
+  "families/nickel-mono/fonts/ttf/NickelMono-BlackItalic.ttf": [
+    "c7023954ddd80ac2abe05369282192f4dcb5afcc5cef639f6bedb18c34bd5fbe",
+    "70ddc8f140fa713ca1e4ab73e2b2ca532269b13f3aafee461ae07909f23df141"
+  ],
+  "families/nickel-mono/fonts/ttf/NickelMono-Bold.ttf": [
+    "1b45e99db91e940cd9ae76da3246d6f3908cee9241b9be4aeee3abef16903714",
+    "51510647379a22ed3df2ef168f38664de9e2e09858b70e4fa0f2f59965391095"
+  ],
+  "families/nickel-mono/fonts/ttf/NickelMono-BoldItalic.ttf": [
+    "05379b6b2399971facae34c91299eac78a060a704576013b08e63480d3b34883",
+    "80745cd7d9502a2240a489569679a887af57251e8c27ef8d7048933cc4d8d785"
+  ],
+  "families/nickel-mono/fonts/ttf/NickelMono-ExtraBold.ttf": [
+    "d71aa1bffab9aef752095795e68ba90194ab4d707828a48ce4e62f4e7bfcaf36",
+    "12f5b678dac1facea90bbf206f6e47aaba8c246b2bc37099f5bf40c2d202cb98"
+  ],
+  "families/nickel-mono/fonts/ttf/NickelMono-ExtraBoldItalic.ttf": [
+    "f595474bc367cd269eaead6d31068eabcf78c8bb0bea29b05e095acdfb51e33d",
+    "ef540b025ecf032fff0452756bd95dad915f3e9c239828d090381511943ba6fe"
+  ],
+  "families/nickel-mono/fonts/ttf/NickelMono-ExtraLight.ttf": [
+    "405698689c159f4fa64dc636c37d7928cae3a9d0db3de7254c691ac92e703474",
+    "c0b60193816415a8be8f2f948b23900b04d4096829c35d98ca0e6d77629cd59b"
+  ],
+  "families/nickel-mono/fonts/ttf/NickelMono-ExtraLightItalic.ttf": [
+    "97295df2c2f57c9962b9650cb5e40412fa5c3f56deeab8cbaedc4d5927209a4d",
+    "e250478c7c23b8901c1c89a6e11510caabf5daba00cf54f55c9ad84ffce5c4d3"
+  ],
+  "families/nickel-mono/fonts/ttf/NickelMono-Italic.ttf": [
+    "c15d2ea2b70e0cc90203e7ed021b79b623c17a78bb280cba16bc0abcabbbeced",
+    "1f9840dbbf6479f66f9751bc26e5433c57b5f257e386b5e4ca23d31e7feea263"
+  ],
+  "families/nickel-mono/fonts/ttf/NickelMono-Light.ttf": [
+    "dd8afae63000ea958115040c7831c228d0a36579f7784feed7bb987ac8ea0b6a",
+    "fc579070910de736931bf8835d7e44e43213628b3f65501cff30ce94c1bb4d5e"
+  ],
+  "families/nickel-mono/fonts/ttf/NickelMono-LightItalic.ttf": [
+    "e42933638abbe42dd8ca064ed56db4d439bc1f4e6809f9f2e5a9c1c4f2bce93f",
+    "b2be56263265a9d4fb284aa7f1836e1843c63891e73af875100b695e2f936a46"
+  ],
+  "families/nickel-mono/fonts/ttf/NickelMono-Medium.ttf": [
+    "5a219d93bdd7293572b0dc5cb1cc72c5badb729985e96715999ec34723bb8449",
+    "91c6fc7b6f841254e2a0c7cfc471178827b3cd3b7f35893e34f56baae91a9023"
+  ],
+  "families/nickel-mono/fonts/ttf/NickelMono-MediumItalic.ttf": [
+    "6403579bc6058fddbb8faeb19774feaf6fbd3f1b4488816b8fa3d712b01a9327",
+    "46d4d6fead268b34c92ba5786f7313a09469ed6c768c0af0aa103ae62d01349c"
+  ],
+  "families/nickel-mono/fonts/ttf/NickelMono-Regular.ttf": [
+    "fb1afd13cb6f02c94fe697e055aa6e11c9d20ff74880633a8a654595704c5ff1",
+    "df69227a4ff3952632b9267c7eb7263db0dddb1e7185dcd63feead6a7bccd0e5"
+  ],
+  "families/nickel-mono/fonts/ttf/NickelMono-SemiBold.ttf": [
+    "6ccddf86afe8b98906734b46e24e184054d9674ff228af99bab2c3d4342fa59a",
+    "181ecc2a9f90b630ae1da8fbc94e92019a4542cb45372a53535f40fa8375ac3f"
+  ],
+  "families/nickel-mono/fonts/ttf/NickelMono-SemiBoldItalic.ttf": [
+    "aa7044a1ca75b026bade116837ba2c981ee1617b998f95d6e4739fa1d45805e5",
+    "c83fdd8678e64cf0f6592fce9e80ee7607dfbe1dfa10820bbfbdb917174c70be"
+  ],
+  "families/nickel-mono/fonts/variable/NickelMono-Italic[wght].ttf": [
+    "326ae8fe181478ebabb7124c8ebc12c7bf7bc049d3a17fa30351a158ac848389",
+    "c242a889a7ee50021fbdcb9fedcece68608a54971c020969fd3a07b2868b0d05"
+  ],
+  "families/nickel-mono/fonts/variable/NickelMono[wght].ttf": [
+    "15c6a50de70b28f139dba5f61eb36081f0ee27186307a529835b64ecb14340c8",
+    "af64b57ae8a5fe1b4da1e0c6678295d4a5a526ba398071336d8bde7013a8146d"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-Black.woff2": [
+    "a28c3b0ee7032993de042e9fb919542103088e7a17da2bc85d1f1381e737a247",
+    "32a99d685cdc5c79fcf213f4ebba19d722317b6066bdd28c1b07674eacd4701f"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-BlackItalic.woff2": [
+    "688afc0b3de1b18e94a4170e54862b5eb65a0b45590fd046a248752eb7aec716",
+    "473d05814c9ffff5579b93cf4beab11ec8f1ef2bd5c5debef18bd5196a8494f1"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-Bold.woff2": [
+    "ccaed81d928403719a19633646151ebb5ac2e5a31b3ed8fd1493b93ae4052879",
+    "73b6c584c6ee45942efa3b5c5df495bbad7aa3381d939ccf69b5bf7a1c8bb6e2"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-BoldItalic.woff2": [
+    "6e8e15970f111d20cc2c533e6295d55a5c48794d4f4a0ddc44db5a509993bacb",
+    "3721593784551a93fbc0e166de9959d35faa33438a6f3e1b8d0902e4ddba7bc2"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-ExtraBold.woff2": [
+    "5a801bad3a92815bdd2e8db5961f6bf394110ceb29c69b7dc08b32800a7d281b",
+    "f95313ecd1251365cbce4bf357a9c94ca3e312e7981a6191e0c35a18d15647c2"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-ExtraBoldItalic.woff2": [
+    "426dc52221fce27ba6c0ab730e56d959ea848335da639a0973d5fe53bd5676bd",
+    "9ca0c66e230772a4a114ed7d52d9400f66d70385f829275e4ec1de93b1d764f8"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-ExtraLight.woff2": [
+    "2a85e29f9b7de9c053b40ae4bb4df58af8add6686f167daaefd88508d23aa134",
+    "5481f3f15b5f7fd232177264383f77fdd412bdd8c7292b1e3658ddd31a9275a4"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-ExtraLightItalic.woff2": [
+    "095e684d57e04b5dbebd03ba8c4644511fd832ed6e5556678225e0f85442583e",
+    "abbf7e16399c0453f3f99d137736d744910e0fcc324f48d14d585b35b0dffe26"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-Italic.woff2": [
+    "63d79c20c1c56eb1c524a509b01bbaf3f2f016bb5c53d3e4390c98ce2383546d",
+    "27c5e3f5e85abc1c522978cb45d1eb7bd31edf91f378b65c2b248eaad2956e14"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-Light.woff2": [
+    "99fc19f6a68dd4eda4611abb20dc9f105de5e2bd139cd8de1be23c84a25302b5",
+    "07a11eb5734503ea2838ab14258b0f73be27edfeff392d148af549087b079739"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-LightItalic.woff2": [
+    "0441d5ee617e3ec7e4442f89afe9cf1e4ec2072df71d3b36819a63a5c4b0e1d9",
+    "21e47a5f02988ec1dfb4d30ef120402bad29977ae6a2139864655762bb49e714"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-Medium.woff2": [
+    "64618f41fc999a0f6d58bdfaab380cea59041d34868b35ed2566ba03af2058f1",
+    "0aa96b690796db978d0712f323134e4414c4a75205a018939a7be4a9730aa56e"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-MediumItalic.woff2": [
+    "202e18796f0c7840a5cd749f046bc7595b7dada4148add8b543f5637ad957a1b",
+    "5a8a70a2dc2c2babd9dcfc0620b7f8770589952fd638d92b4c409c93cb5d5394"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-Regular.woff2": [
+    "f687143065f81c0e1a42cecac34293e0dbc46793d9f93da7a2d80dfd1afb7397",
+    "828e3d4172be621052166a11daecc1debb1a1e05a0f941da6bbda115cccfbe74"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-SemiBold.woff2": [
+    "3fc40b5ed8241368a43023cc16ec545786da58bb3705fdf40b6693e9d9a5503b",
+    "b3b894fc6a8999efe6e8aadefff25ff750195d3c4f09a03d7c0c663f1d27d462"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-SemiBoldItalic.woff2": [
+    "7a0c635af45773f5aba62de34693f6a4bd3b9b6704f484fd33b1896a673e647d",
+    "31441fab5515d4475452ed5cc553b06b176c0bf8e9331b34cdee4f57b08225d5"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-Variable.woff2": [
+    "674005004d0f4c6bd46ee94999c0f43221b0401eab80c3d4c4f7a25e18c021f4",
+    "3ab2eca1dc8254586513ce3f6f10289dfd9aa7d82485475e59b49714cf58dca7"
+  ],
+  "families/nickel-mono/fonts/woff2/NickelMono-VariableItalic.woff2": [
+    "7766e9a0594b060a26c6884912e76de4c851654d90eb0f6ebc9524e708cc1599",
+    "85ab6b694f37aa424a63388a87b29c1ae3735d8a7ecf56c4a9a4af506d9d1e62"
+  ],
+  "families/nickel-mono/source/README.md": [
+    "731e496b3d9381bba7bee3cc5658928bc7daeca807f27c39fbede27ea900b28b",
+    "ff4642d1201d5972b6a0bed87b00105c1127bfe59635aa2d1cdf70a16060f5ba"
+  ],
+  "families/nickel-mono/source/base/SourceCodePro-OFL.txt": [
+    null,
+    "cb30d3086a8b3ce0b9e3690bf48d6620402b61160bc658076f95180ccd9e9dae"
+  ],
+  "families/nickel-mono/source/base/SourceCodePro[wght].ttf": [
+    null,
+    "b400fc584e10aff25d0e775ce181b4fc1c5ea1b5dc37b81aeb2084375b945790"
+  ],
+  "families/nickel-mono/source/tools/build_nickel.py": [
+    "390fe1ab142bf8cca6618e939e1eaab863f8609a4622f285e2b0b2de2752f93b",
+    "8dc2fb7ddd1ceaff5501c8083f9af6f7436377cc6cd6ef1d92e9c47884b30e61"
+  ],
+  "families/nickel-mono/source/tools/cyrillic.py": [
+    null,
+    "334ad9438dca9c0d70e00b1b3c351425b718984ceb5246cc852ef0d2cd0ba2a9"
+  ],
+  "families/nickel-mono/source/tools/finish_nickel.py": [
+    "5ad22a0d9a088ec6d4f283d0cc2533d21b60defbf20ed46f49f73b89f9203e07",
+    "86598f44093114f6c465f91e290a1c728cc4947b2fdb3c112c3593e72e78dfdd"
+  ],
+  "families/nickel-mono/source/tools/specimen.py": [
+    "87bcef46f5e128e2063d5dcebc7cd1578c49659b8fe8e43d3156785de45c9ba5",
+    "66970ae7555305461e1d4cfd453a35ea475b5b33e77d2eb9f0ad8afa034e42c1"
+  ],
+  "families/nickel-mono/specimen/fonts/NickelMono-Variable.woff2": [
+    "674005004d0f4c6bd46ee94999c0f43221b0401eab80c3d4c4f7a25e18c021f4",
+    "3ab2eca1dc8254586513ce3f6f10289dfd9aa7d82485475e59b49714cf58dca7"
+  ],
+  "families/nickel-mono/specimen/fonts/NickelMono-VariableItalic.woff2": [
+    "7766e9a0594b060a26c6884912e76de4c851654d90eb0f6ebc9524e708cc1599",
+    "85ab6b694f37aa424a63388a87b29c1ae3735d8a7ecf56c4a9a4af506d9d1e62"
+  ],
+  "families/nickel-mono/specimen/index.html": [
+    "b43e397628b36da53e4264de19a054f06923acc02f3226b594650fb6b9a66bb2",
+    "857e2dc81a2ba42385891257644e72fd6a973ee7ca6fc4839839cc7f92a73a33"
+  ],
+  "pack/bases.json": [
+    "19c89d9913813941350f4aa884a4d44627034bd097ed7a437132e1d02c7edc8f",
+    "009b2ddcab8a3a9f791cf6441f2cc21016b28c6a87bbc8b6973484bf3634fb97"
+  ],
+  "pack/families.json": [
+    "d9efe8d56d71764cb964190378290caacdc72b3e6ab2ccb122c9e02c0cfddf2b",
+    "4393e651a8d4f2f8aa207c0fbc79c0f40ddb4677a1ab3ef2961ed2881d324738"
+  ],
+  "site/assets/fonts/NickelMono-Regular.woff2": [
+    "f687143065f81c0e1a42cecac34293e0dbc46793d9f93da7a2d80dfd1afb7397",
+    "828e3d4172be621052166a11daecc1debb1a1e05a0f941da6bbda115cccfbe74"
+  ],
+  "site/assets/fonts/licences/NickelMono-OFL.txt": [
+    "3a8bf23b766ef25d3750ac9220704b072f1818a41828ffdd79e21a9c2e6a7c65",
+    "0c02c101dc6aca74a3aa8dcdb49085961d12de429883eb437ffb083b665794c0"
+  ],
+  "site/index.html": [
+    "9790bf972af738b7d08a6c0fa10afdb721d0e7a8b91173a375d96916d54ae656",
+    "805b76c698afa748d7717b73370bbad9481fb4975833de3f860becab2607934f"
+  ],
+  "site/nickel-mono/OFL.txt": [
+    "3a8bf23b766ef25d3750ac9220704b072f1818a41828ffdd79e21a9c2e6a7c65",
+    "0c02c101dc6aca74a3aa8dcdb49085961d12de429883eb437ffb083b665794c0"
+  ],
+  "site/nickel-mono/fonts/NickelMono-Variable.woff2": [
+    "674005004d0f4c6bd46ee94999c0f43221b0401eab80c3d4c4f7a25e18c021f4",
+    "3ab2eca1dc8254586513ce3f6f10289dfd9aa7d82485475e59b49714cf58dca7"
+  ],
+  "site/nickel-mono/fonts/NickelMono-VariableItalic.woff2": [
+    "7766e9a0594b060a26c6884912e76de4c851654d90eb0f6ebc9524e708cc1599",
+    "85ab6b694f37aa424a63388a87b29c1ae3735d8a7ecf56c4a9a4af506d9d1e62"
+  ],
+  "site/nickel-mono/index.html": [
+    "fc5df57374726474fc441adab24b4ccf76983825e93e704926085906c732d659",
+    "8cac3646f6e7f169638d5f133bf9f2dc062cc0d260d1740130ad3b59a36eb5a3"
+  ],
+  "substitution/45-impossible-os-fonts.conf": [
+    "e2170e899f99642528f765e95846af1385f35e3b7367261b9334321cc87f0077",
+    "8e7c0b655b88d681fbd0d6bbda19e16b575714936b85e65f6a5258ba70128384"
+  ],
+  "substitution/impossible-os-font-substitutes.reg": [
+    "e994da6d6aa19dc2b676e4cd8f22aafcd487355f3c017c97674f7c6a92fa5b30",
+    "47c4f668eee8960f5fe14c8511b4375f5381f4b41c644d783f049be82dac0f1d"
+  ],
+  "system/NickelMono-Black.ttf": [
+    "803cc80d9dc499c3bb5bb9117f13b52a09371a47b9bb02550978e44eaa226a2e",
+    "0fb5718b9432771caa640b280f809a8589a6397b35b3f8740d2265c2e1254b7d"
+  ],
+  "system/NickelMono-BlackItalic.ttf": [
+    "c7023954ddd80ac2abe05369282192f4dcb5afcc5cef639f6bedb18c34bd5fbe",
+    "70ddc8f140fa713ca1e4ab73e2b2ca532269b13f3aafee461ae07909f23df141"
+  ],
+  "system/NickelMono-Bold.ttf": [
+    "1b45e99db91e940cd9ae76da3246d6f3908cee9241b9be4aeee3abef16903714",
+    "51510647379a22ed3df2ef168f38664de9e2e09858b70e4fa0f2f59965391095"
+  ],
+  "system/NickelMono-BoldItalic.ttf": [
+    "05379b6b2399971facae34c91299eac78a060a704576013b08e63480d3b34883",
+    "80745cd7d9502a2240a489569679a887af57251e8c27ef8d7048933cc4d8d785"
+  ],
+  "system/NickelMono-ExtraBold.ttf": [
+    "d71aa1bffab9aef752095795e68ba90194ab4d707828a48ce4e62f4e7bfcaf36",
+    "12f5b678dac1facea90bbf206f6e47aaba8c246b2bc37099f5bf40c2d202cb98"
+  ],
+  "system/NickelMono-ExtraBoldItalic.ttf": [
+    "f595474bc367cd269eaead6d31068eabcf78c8bb0bea29b05e095acdfb51e33d",
+    "ef540b025ecf032fff0452756bd95dad915f3e9c239828d090381511943ba6fe"
+  ],
+  "system/NickelMono-ExtraLight.ttf": [
+    "405698689c159f4fa64dc636c37d7928cae3a9d0db3de7254c691ac92e703474",
+    "c0b60193816415a8be8f2f948b23900b04d4096829c35d98ca0e6d77629cd59b"
+  ],
+  "system/NickelMono-ExtraLightItalic.ttf": [
+    "97295df2c2f57c9962b9650cb5e40412fa5c3f56deeab8cbaedc4d5927209a4d",
+    "e250478c7c23b8901c1c89a6e11510caabf5daba00cf54f55c9ad84ffce5c4d3"
+  ],
+  "system/NickelMono-Italic.ttf": [
+    "c15d2ea2b70e0cc90203e7ed021b79b623c17a78bb280cba16bc0abcabbbeced",
+    "1f9840dbbf6479f66f9751bc26e5433c57b5f257e386b5e4ca23d31e7feea263"
+  ],
+  "system/NickelMono-Light.ttf": [
+    "dd8afae63000ea958115040c7831c228d0a36579f7784feed7bb987ac8ea0b6a",
+    "fc579070910de736931bf8835d7e44e43213628b3f65501cff30ce94c1bb4d5e"
+  ],
+  "system/NickelMono-LightItalic.ttf": [
+    "e42933638abbe42dd8ca064ed56db4d439bc1f4e6809f9f2e5a9c1c4f2bce93f",
+    "b2be56263265a9d4fb284aa7f1836e1843c63891e73af875100b695e2f936a46"
+  ],
+  "system/NickelMono-Medium.ttf": [
+    "5a219d93bdd7293572b0dc5cb1cc72c5badb729985e96715999ec34723bb8449",
+    "91c6fc7b6f841254e2a0c7cfc471178827b3cd3b7f35893e34f56baae91a9023"
+  ],
+  "system/NickelMono-MediumItalic.ttf": [
+    "6403579bc6058fddbb8faeb19774feaf6fbd3f1b4488816b8fa3d712b01a9327",
+    "46d4d6fead268b34c92ba5786f7313a09469ed6c768c0af0aa103ae62d01349c"
+  ],
+  "system/NickelMono-Regular.ttf": [
+    "fb1afd13cb6f02c94fe697e055aa6e11c9d20ff74880633a8a654595704c5ff1",
+    "df69227a4ff3952632b9267c7eb7263db0dddb1e7185dcd63feead6a7bccd0e5"
+  ],
+  "system/NickelMono-SemiBold.ttf": [
+    "6ccddf86afe8b98906734b46e24e184054d9674ff228af99bab2c3d4342fa59a",
+    "181ecc2a9f90b630ae1da8fbc94e92019a4542cb45372a53535f40fa8375ac3f"
+  ],
+  "system/NickelMono-SemiBoldItalic.ttf": [
+    "aa7044a1ca75b026bade116837ba2c981ee1617b998f95d6e4739fa1d45805e5",
+    "c83fdd8678e64cf0f6592fce9e80ee7607dfbe1dfa10820bbfbdb917174c70be"
+  ],
+  "system/impossible-os-font-substitutes.reg": [
+    "e994da6d6aa19dc2b676e4cd8f22aafcd487355f3c017c97674f7c6a92fa5b30",
+    "47c4f668eee8960f5fe14c8511b4375f5381f4b41c644d783f049be82dac0f1d"
+  ],
+  "system/licences/nickel-mono/OFL.txt": [
+    "3a8bf23b766ef25d3750ac9220704b072f1818a41828ffdd79e21a9c2e6a7c65",
+    "0c02c101dc6aca74a3aa8dcdb49085961d12de429883eb437ffb083b665794c0"
+  ],
+  "system/manifest.json": [
+    "e1f6b209d750e5d5ba59bb9c48f8393d2582285c4918641f916d1dad106058ea",
+    "b3a52b57b81766aec41cd32d15c2df439aab7a8f99434ea530bea44a62b8c6fa"
+  ],
+  "tests/publication_numbers.json": [
+    "c073dad8ebb3137b9523178021f7ef6a48a7f01bc36786c17507bf037a786e78",
+    "e214b5f5182d4f48997315c5768321f9afcdbe49be27d95aa49af39b73f34721"
+  ]
+}

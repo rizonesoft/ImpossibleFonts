@@ -96,7 +96,8 @@ class Publication(unittest.TestCase):
     def test_recovery(self):
         import francium
         import germanium
-        for publisher in (francium, germanium):
+        import nickel
+        for publisher in (francium, germanium, nickel):
             with self.subTest(publisher=publisher.__name__):
                 self.exercise_publisher(publisher)
 

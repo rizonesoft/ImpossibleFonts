@@ -1,4 +1,4 @@
-# Nickel Mono 1.001
+# Nickel Mono 1.002
 
 FontBakery 1.1.0 universal, offline. OTS 9.2.0. Indices start at zero.
 See the [check ledger](ledger.json) and [check order](../../tools/quality-profile.json).

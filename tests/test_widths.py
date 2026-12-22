@@ -507,6 +507,11 @@ class Claims(unittest.TestCase):
                     self.assertEqual(len(statics), 10)
                     self.assertCountEqual([s for s in body.splitlines() if "Cyrillic letters." in s],
                                           [f"{style} matches all 96 Cyrillic letters." for style in statics])
+                if slug == "nickel-mono":
+                    paired = [style for style, ref in inventory[slug].items() if ref]
+                    self.assertEqual(len(paired), 4)
+                    self.assertCountEqual([s for s in body.splitlines() if "Cyrillic letters." in s],
+                                          [f"{style} matches all 96 Cyrillic letters." for style in paired])
                 if slug == "cesium":
                     for style in inventory[slug]:
                         with TTFont(home / "fonts/ttf" / (style + ".ttf")) as font:
@@ -540,6 +545,21 @@ class Claims(unittest.TestCase):
                 self.assertIn(f">{name}</td><td>{badge}</td>", index)
         for text in (index, registry, ledger, (ROOT / "README.md").read_text()):
             self.assertIn(f"{count} families match every shared advance across directly compared styles", text)
+
+    def test_nickel_cyrillic(self):
+        import copy
+        for style in ("Regular", "Bold", "Italic", "BoldItalic"):
+            with self.subTest(style=style), TTFont(ROOT / f"families/nickel-mono/fonts/ttf/NickelMono-{style}.ttf") as font:
+                face = w.layout(font)
+                self.assertEqual(w.cyrillic_count(face, copy.deepcopy(face)), 96)
+                for letter in ("Ґ", "ѝ"):
+                    moved = copy.deepcopy(face)
+                    moved["widths"][str(ord(letter))] += 1
+                    with self.assertRaisesRegex(ValueError, "incomplete Cyrillic match"):
+                        w.cyrillic_count(face, moved)
+                    del moved["widths"][str(ord(letter))]
+                    with self.assertRaisesRegex(ValueError, "incomplete Cyrillic inventory"):
+                        w.cyrillic_count(face, moved)
 
     def test_specimen_counts(self):
         import re
@@ -672,15 +692,16 @@ class Claims(unittest.TestCase):
 
     def test_missing_cyrillic_claim(self):
         read = Path.read_text
+        for style in ("SeleniumUI-Light", "NickelMono-Italic"):
+            claim = f"{style} matches all 96 Cyrillic letters."
+            self.assertIn(claim, read(ROOT / "docs/widths.md", encoding="utf-8"))
 
-        def change(path, *args, **kwargs):
-            text = read(path, *args, **kwargs)
-            if path == ROOT / "docs/widths.md":
-                return text.replace("SeleniumUI-Light matches all 96 Cyrillic letters.", "")
-            return text
+            def change(path, *args, **kwargs):
+                text = read(path, *args, **kwargs)
+                return text.replace(claim, "") if path == ROOT / "docs/widths.md" else text
 
-        with patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
-            Claims("test_public_ledger").test_public_ledger()
+            with self.subTest(style=style), patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
+                Claims("test_public_ledger").test_public_ledger()
 
     def test_written_exception_mutation(self):
         read = Path.read_text

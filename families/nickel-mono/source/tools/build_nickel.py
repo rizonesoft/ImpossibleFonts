@@ -8,7 +8,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.designspaceLib import DesignSpaceDocument, SourceDescriptor, AxisDescriptor, InstanceDescriptor
 from fontTools import varLib
-import gen, kit, common
+import gen, kit, common, cyrillic
 
 S1, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
@@ -86,6 +86,8 @@ def in_upright(cp):
     return any(a <= cp <= b for a, b in UPRIGHT)
 
 masters = {w: TTFont(f"{S1}/master-{w}.ttf") for w in WEIGHTS}
+for w, f in masters.items():
+    cyrillic.extend(f, w, CELL, "base/SourceCodePro[wght].ttf")
 P = {w: params(masters[w]) for w in WEIGHTS}
 G = {w: generate(masters[w], P[w]) for w in WEIGHTS}
 report = dict(weight_invariant=[], varying=0)

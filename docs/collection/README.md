@@ -26,7 +26,7 @@ All 35 families now have [installed pack reports](../rebuild.md#checking-the-ins
 | 8 | Vanadium | Verdana | DejaVu Sans | Verdana: width and line-spacing match (4 styles). Tahoma now goes to Thallium | 1.100 | Bitstream Vera and Arev | `vanadium/` | `site/vanadium/` |
 | 9 | Selenium UI | Segoe UI | Selawik + 2 | Partial | 1.104 | OFL 1.1 | `selenium-ui/` | `site/selenium-ui/` |
 | 10 | Indium | Inter (and the default sans-serif) | Inter | Stands in for no Microsoft font; keeps Inter widths except I, l and some digits | 1.000 | OFL 1.1 | `indium/` | `site/indium/` |
-| 11 | Nickel Mono | Consolas | Inconsolata | Width match | 1.000 | OFL 1.1 | `nickel-mono/` | `site/nickel-mono/` |
+| 11 | Nickel Mono | Consolas | Inconsolata + Source Code Pro | Partial | 1.002 | OFL 1.1 | `nickel-mono/` | `site/nickel-mono/` |
 | 12 | Argon Narrow | Arial Narrow | Liberation Sans Narrow | Width match | 1.000 | GPL-2.0 with font exception | `argon-narrow/` | `site/argon-narrow/` |
 | 13 | Platinum | Palatino Linotype, Palatino, Book Antiqua | TeX Gyre Pagella | Width match | 1.000 | GUST Font License | `platinum/` | `site/platinum/` |
 | 14 | Gold | Garamond | EB Garamond | Line spacing only | 1.002 | OFL 1.1 | `gold/` | `site/gold/` |
@@ -96,7 +96,7 @@ These are waiting on a decision or a test. Each family's `docs/README.md` has it
 - Calcium 1.101 has Cambria's exact widths and line spacing in all four styles (it had Caladea's in 1.000, which differed for 430 of 611 characters).
 - Silicon and Gold keep their bases' widths on purpose, so documents set in Sitka or Garamond rewrap.
 - Calcium needs native-reader review of Greek and Cyrillic.
-- No Greek or Cyrillic in Iridium, Barium, Copper; no Cyrillic in Platinum, Boron, Cerium, Nickel Mono; no Greek in Francium.
+- No Greek or Cyrillic in Iridium, Barium, Copper; no Cyrillic in Platinum, Boron, Cerium; no Greek in Nickel Mono other than µ; no Greek in Francium.
 - Argon's README names Helvetica Neue as an optional stand-in, but no rule maps it.
 
 **Left as is from 1.100:**

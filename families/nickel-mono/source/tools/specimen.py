@@ -52,6 +52,15 @@ CODE = [
     "    // 0O 1lI| {}[]() => :: |> <!--",
     "}",
 ]
+CYRILLIC = [
+    "Съешь же ещё этих мягких французских булок.",
+    "Щастям б’єш жук їх глицю в фон й ґедзь пріч.",
+    "Ў рудога вераб’я ў сховішчы пад фатэлем ляжаць нейкія гаючыя зёлкі.",
+    "Жълтата дюля беше щастлива.",
+    "Љубазни фењерџија чађавог лица хоће да ми покаже штос.",
+    "Ѕидарски пејзаж: шугав билмез со чудење џвака ќофте.",
+    'if (привет == "мир") { return 0; }  // ок',
+]
 CHARTS = [
     "▁▂▃▄▅▆▇█  ▏▎▍▌▋▊▉█  ▀▄▌▐▖▗▘▝",
     "🬞🬭🬰🬹🬸🬴 🬀🬁🬂🬃🬄🬅🬆  sextants",
@@ -79,7 +88,7 @@ SUBST = {
 </alias>""",
 }
 LIC = {
-    "nickel": "Copyright 2006 The Inconsolata Project Authors (https://github.com/cyrealtype/Inconsolata). Modifications (c) 2026 Rizonetech / Impossible OS.",
+    "nickel": "Copyright 2006 The Inconsolata Project Authors (https://github.com/cyrealtype/Inconsolata). Copyright 2010, 2012 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'. Modifications (c) 2026 Rizonetech / Impossible OS.",
     "cobalt": "Copyright 2026 The Cousine Project Authors. Modifications (c) 2026 Rizonetech / Impossible OS.",
     "tellurium": "Copyright (c) 2019 - Present, Microsoft Corporation, with Reserved Font Name Cascadia Code. Modifications (c) 2026 Rizonetech / Impossible OS.",
 }
@@ -87,11 +96,11 @@ LIC = {
 F = {
  "nickel": dict(
     title="Nickel Mono specimen", name="Nickel Mono", base="Inconsolata", lh="normal",
-    replaces="Consolas", built="Inconsolata",
+    replaces="Consolas", built="Inconsolata, with Cyrillic from Source Code Pro",
     search=("A type specimen for Nickel Mono, the Impossible OS monospaced font for text set in Consolas, built on "
             "Inconsolata. Two terminal panes compare it with Inconsolata on the same text, with a weight slider, italic "
             "and feature switches, then a glyph map, weights, sizes and install notes. Font specimen, type tester."),
-    lede="Nickel Mono follows the Consolas grid for spacing characters. The 25 combining accents take no extra cell. Eight weights include obliques, box drawing, blocks, Braille and Powerline.",
+    lede="Nickel Mono follows the Consolas grid for spacing characters. The 25 combining accents take no extra cell. Eight weights include obliques, Cyrillic, box drawing, blocks, Braille and Powerline. No native reader has reviewed the Cyrillic letters.",
     newfiles=[("NickelMono-Variable", "200 900", "normal"), ("NickelMono-VariableItalic", "200 900", "italic")],
     basefiles=[("Inconsolata-VF", "200 900", "normal")],
     newcmap=Path(__file__).resolve().parents[2] / "fonts/variable/NickelMono[wght].ttf",
@@ -99,12 +108,13 @@ F = {
     weights=[(200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"),
              (700, "Bold"), (800, "ExtraBold"), (900, "Black")], variable=True,
     features=[("ss02", "Plain zero (ss02)"), ("ss01", "Raised * ~ ^ (ss01)"), ("ss03", "Slanted quotes (ss03)")],
-    stats=[("413", "characters added"), ("1", "cell per spacing glyph"), ("1,295", "characters per style"), ("16", "styles plus 2 variable fonts")],
+    stats=[("509", "characters added"), ("1", "cell per spacing glyph"), ("1,391", "characters per style"), ("16", "styles plus 2 variable fonts")],
     improve=[
         ("Consolas spacing comparison", "The shared spacing characters follow the terminal grid. Check combining accents separately when moving text between editors."),
         ("Box drawing on the Consolas cell", "All 128 box characters and 32 blocks redrawn to fill the full line, so frames and bars join between rows."),
         ("Braille and legacy symbols", "All 256 Braille patterns for terminal graphs, plus 118 sextants, fills and diagonals that Inconsolata lacked."),
         ("Powerline and prompts", "All 20 Powerline pieces and the prompt symbols shell themes use, at every weight."),
+        ("Cyrillic", "96 letters for Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian, with the Serbian and Macedonian form of б. There are no Bulgarian forms. No native reader has reviewed the Cyrillic letters."),
         ("Italics", "Nickel Mono adds an oblique style while keeping box and block characters upright."),
     ],
     colors=dict(bg="light-dark(#f4f5f3,#121514)", ink="light-dark(#151a18,#e6ebe8)", band="light-dark(#4b5752,#2b3430)",
@@ -176,12 +186,13 @@ def face(name, files):
 
 
 C = F["colors"]
-data = dict(dash=DASH, prompt=PROMPT, code=CODE, charts=CHARTS, base=sorted(base), glyphs=glyphs,
+data = dict(dash=DASH, prompt=PROMPT, code=CODE, charts=CHARTS, **(dict(cyrillic=CYRILLIC) if fam == "nickel" else {}), base=sorted(base), glyphs=glyphs,
             weights=F["weights"], variable=F["variable"], features=F["features"], name=F["name"], basename=F["base"])
 
 feat_html = "".join(f'<label class="chk"><input type="checkbox" data-f="{t}"> {html.escape(l)}</label>' for t, l in F["features"])
 stats_html = "".join(f'<div class="stat"><b>{n}</b><span>{html.escape(l)}</span></div>' for n, l in F["stats"])
 imp_html = "".join(f'<li><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></li>' for a, b in F["improve"])
+cyr_html = '<button data-s="cyrillic" aria-pressed="false">Cyrillic</button>' if fam == "nickel" else ""
 weight_ctl = (f'<label class="ctl">Weight <input id="wt" type="range" min="200" max="{900 if fam == 'nickel' else 700}" step="10" value="400"><output id="wto">400</output></label>'
               if F["variable"] else
               '<label class="ctl">Weight <select id="wt"><option value="400">Regular</option><option value="700">Bold</option></select></label>')
@@ -251,14 +262,14 @@ a{{color:var(--acc)}}
 <header><div class="wrap">
 <h1>{html.escape(F['name'])}</h1>
 <p>{html.escape(F['lede'])}</p>
-<p class="meta">Replaces {html.escape(F['replaces'])}. Built on {html.escape(F['built'])}. Version 1.001, SIL Open Font License 1.1.</p>
+<p class="meta">Replaces {html.escape(F['replaces'])}. Built on {html.escape(F['built'])}. Version 1.002, SIL Open Font License 1.1.</p>
 </div></header>
 <main>
 <section style="border-top:0;padding-top:22px"><div class="wrap">
 <div class="controls">
 <div class="tabs" role="group" aria-label="Sample">
 <button data-s="dash" aria-pressed="true">Dashboard</button><button data-s="prompt" aria-pressed="false">Prompt</button>
-<button data-s="code" aria-pressed="false">Code</button><button data-s="charts" aria-pressed="false">Blocks</button><button data-s="own" aria-pressed="false">Your text</button>
+<button data-s="code" aria-pressed="false">Code</button><button data-s="charts" aria-pressed="false">Blocks</button>{cyr_html}<button data-s="own" aria-pressed="false">Your text</button>
 </div>
 <label class="ctl">Size <input id="sz" type="range" min="10" max="28" value="15"><output id="szo">15 px</output></label>
 {weight_ctl}
@@ -268,7 +279,7 @@ a{{color:var(--acc)}}
 <textarea id="own" hidden spellcheck="false" aria-label="Your text"></textarea>
 <div class="panes" style="margin-top:12px">
 <div class="pane"><div class="bar"><b>{html.escape(F['base'])}</b><span>base, unmodified</span></div><div class="scr" tabindex="0"><pre id="pb" style="font-family:'{F['base']} base',monospace"></pre></div></div>
-<div class="pane"><div class="bar"><b>{html.escape(F['name'])}</b><span>1.001</span></div><div class="scr" tabindex="0"><pre id="pn" class="mono"></pre></div></div>
+<div class="pane"><div class="bar"><b>{html.escape(F['name'])}</b><span>1.002</span></div><div class="scr" tabindex="0"><pre id="pn" class="mono"></pre></div></div>
 </div>
 <p class="note">Both panes use the font's own line height, as a terminal does. Characters a font lacks show as a dashed box instead of falling back to another font. Feature switches apply to {html.escape(F['name'])} only.</p>
 </div></section>

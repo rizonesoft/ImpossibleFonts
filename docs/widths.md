@@ -1,6 +1,6 @@
 # Widths and line metrics
 
-Measured on 2026-12-21.
+Measured on 2026-12-22.
 
 11 families match every shared advance across directly compared styles. The counts cover the listed desktop and web pairs. Variable files use the default instance. A match does not guarantee the same line breaks. Kerning, shaping and fallback also affect layout.
 
@@ -8,7 +8,7 @@ Exact means every shared advance matches. Partial means at least one differs. Un
 
 Max em is the largest absolute advance difference as a fraction of an em. The nine line indicators use = for agreement and ! for a difference. Read them as hhea ascent, descent and gap, then typographic ascent, descent and gap, Windows ascent and descent, then the useTypoMetrics flag.
 
-Shared character coverage SHA-256 `02330aab93a7a2d9b8cfa8b707f0317ac7ba1de99e6e0d2e0637afa4af17c128`
+Shared character coverage SHA-256 `8284dd443a091f2993933884e447657b8626bc9e1fa5aa71dc7997d9f592ab9f`
 
 ## Argon 1.102 (exact)
 
@@ -195,30 +195,38 @@ SeleniumUI-SemilightItalic matches all 69 monotonic Greek letters.
 
 SeleniumUI-SemilightItalic matches all 96 Cyrillic letters.
 
-## Nickel Mono 1.001 (partial)
+## Nickel Mono 1.002 (partial)
 
-Public layout SHA-256 `21f57cb3e81339e9a655b2e19421b93b77e6ba5ddc86c9a8120ca76c3c612d2e`
+Public layout SHA-256 `a1ae9b0487e34dca913cbd0f02e816f41977887aad479f5e40def04cf5a5c28a`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
 | NickelMono-Black | unpaired | null | null | null | null |
 | NickelMono-BlackItalic | unpaired | null | null | null | null |
-| NickelMono-Bold | direct | 709 | 25 | 563/1024 | ========= |
-| NickelMono-BoldItalic | direct | 709 | 25 | 563/1024 | ========= |
+| NickelMono-Bold | direct | 805 | 25 | 563/1024 | ========= |
+| NickelMono-BoldItalic | direct | 805 | 25 | 563/1024 | ========= |
 | NickelMono-ExtraBold | unpaired | null | null | null | null |
 | NickelMono-ExtraBoldItalic | unpaired | null | null | null | null |
 | NickelMono-ExtraLight | unpaired | null | null | null | null |
 | NickelMono-ExtraLightItalic | unpaired | null | null | null | null |
-| NickelMono-Italic | direct | 797 | 25 | 563/1024 | ========= |
+| NickelMono-Italic | direct | 893 | 25 | 563/1024 | ========= |
 | NickelMono-Light | unpaired | null | null | null | null |
 | NickelMono-LightItalic | unpaired | null | null | null | null |
 | NickelMono-Medium | unpaired | null | null | null | null |
 | NickelMono-MediumItalic | unpaired | null | null | null | null |
-| NickelMono-Regular | direct | 797 | 25 | 563/1024 | ========= |
+| NickelMono-Regular | direct | 893 | 25 | 563/1024 | ========= |
 | NickelMono-SemiBold | unpaired | null | null | null | null |
 | NickelMono-SemiBoldItalic | unpaired | null | null | null | null |
 | NickelMono-Italic[wght] | unpaired | null | null | null | null |
 | NickelMono[wght] | unpaired | null | null | null | null |
+
+NickelMono-Bold matches all 96 Cyrillic letters.
+
+NickelMono-BoldItalic matches all 96 Cyrillic letters.
+
+NickelMono-Italic matches all 96 Cyrillic letters.
+
+NickelMono-Regular matches all 96 Cyrillic letters.
 
 ## Argon Narrow 1.001 (exact)
 

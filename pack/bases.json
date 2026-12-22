@@ -581,6 +581,12 @@
       "version": "3.001",
       "address": "families/nickel-mono/source/base/Inconsolata[wdth,wght].ttf",
       "sha256": "23ded25b447074d00659392bf9b1123d89df55cb07b0ad9bfef3366d199b5fcb"
+    },
+    {
+      "name": "SourceCodePro[wght].ttf",
+      "version": "1.026",
+      "address": "families/nickel-mono/source/base/SourceCodePro[wght].ttf",
+      "sha256": "b400fc584e10aff25d0e775ce181b4fc1c5ea1b5dc37b81aeb2084375b945790"
     }
   ],
   "argon-narrow": [

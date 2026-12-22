@@ -372,6 +372,8 @@ The font it replaces has these letters, so a document that uses them mixes two d
 
 ## 9. Cyrillic in Nickel Mono
 
+> **Started:** 2026-12-22T01:53Z
+
 The font it replaces has these letters, so a document that uses them mixes two designs today.
 
 **Phase:** 2
@@ -401,13 +403,13 @@ The contract:
 2. Extend the masters and rebuild. Done when: all 36 files pass the test.
 3. Refresh docs, specimens, reports and pack. Done when: the whole test suite and the pack check pass.
 
-- [ ] State in `families/nickel-mono/docs/README.md` which scripts and code pages Consolas covers, from [Microsoft's Consolas page](https://learn.microsoft.com/en-us/typography/font-list/consolas), apart from the letters added here, and correct the sentence that names Inconsolata LGC. Done when: the docs cite the source and both donors, and `OFL.txt` carries both copyright lines. Cheaper substitute: memory.
-- [ ] Pin the donor in `pack/bases.json` and draw the 96 letters in `families/nickel-mono/source/tools/cyrillic.py`. Done when: `tests/test_nickel.py` finds every letter with its own source drawing, one cell wide, 20 units inside the cell where the donor drew it, and inside the line box in all 16 desktop, 2 variable (at all eight weights) and 18 web fonts, and the isolated rebuild equals the published files. Cheaper substitute: Regular only.
-- [ ] Count the letters against Consolas in `tools/widths.py`. Done when: `docs/widths.md` says that each of the four paired styles matches all 96, and the test's one-unit change and missing measurement are refused. Cheaper substitute: the widths of the base.
-- [ ] Check accents, the regional form and the preserved glyphs with HarfBuzz in `tests/test_nickel.py`, and look at every style at 9 to 16 px and large. Done when: the test fails on a swapped letter, a planted wrong form, a planted kern, a wrong OS/2 bit and a moved existing point, and the sheets and what they show are in `docs/reviews/02-fonts/nickel-mono/`. Cheaper substitute: the font viewer.
-- [ ] Say in the docs and on both specimen pages that no native reader has reviewed the letters, and refresh the counts there. Done when: the test reads the sentence and the measured counts from all three. Cheaper substitute: silence.
-- [ ] Publish with `tools/nickel.py`. Done when: `tests/test_francium.py` runs its interrupted copy, full disk, failed read-back and edited file cases on this publisher too, and the reviewed inventory in `docs/reviews/02-fonts/nickel-mono/publication.json` covers every changed release file. Cheaper substitute: copy the files by hand.
-- [ ] Commit: `nickel-mono: Cyrillic`
+- [x] State in `families/nickel-mono/docs/README.md` which scripts and code pages Consolas covers, from [Microsoft's Consolas page](https://learn.microsoft.com/en-us/typography/font-list/consolas), apart from the letters added here, and correct the sentence that names Inconsolata LGC. Done when: the docs cite the source and both donors, and `OFL.txt` carries both copyright lines. Cheaper substitute: memory.
+- [x] Pin the donor in `pack/bases.json` and draw the 96 letters in `families/nickel-mono/source/tools/cyrillic.py`. Done when: `tests/test_nickel.py` finds every letter with its own source drawing, one cell wide, 20 units inside the cell where the donor drew it, and inside the line box in all 16 desktop, 2 variable (at all eight weights) and 18 web fonts, and the isolated rebuild equals the published files. Cheaper substitute: Regular only.
+- [x] Count the letters against Consolas in `tools/widths.py`. Done when: `docs/widths.md` says that each of the four paired styles matches all 96, and the test's one-unit change and missing measurement are refused. Cheaper substitute: the widths of the base.
+- [x] Check accents, the regional form and the preserved glyphs with HarfBuzz in `tests/test_nickel.py`, and look at every style at 9 to 16 px and large. Done when: the test fails on a swapped letter, a planted wrong form, a planted kern, a wrong OS/2 bit and a moved existing point, and the sheets and what they show are in `docs/reviews/02-fonts/nickel-mono/`. Cheaper substitute: the font viewer.
+- [x] Say in the docs and on both specimen pages that no native reader has reviewed the letters, and refresh the counts there. Done when: the test reads the sentence and the measured counts from all three. Cheaper substitute: silence.
+- [x] Publish with `tools/nickel.py`. Done when: `tests/test_francium.py` runs its interrupted copy, full disk, failed read-back and edited file cases on this publisher too, and the reviewed inventory in `docs/reviews/02-fonts/nickel-mono/publication.json` covers every changed release file. Cheaper substitute: copy the files by hand.
+- [x] Commit: `nickel-mono: Cyrillic`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p test_nickel.py` passes on the new fonts and rejects the released 1.001 fixtures, and `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0. On the committed release, `python3 tools/windows_fonts.py check` exits 0 on the licensed host with its desktop.
 

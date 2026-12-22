@@ -273,7 +273,7 @@
     {
       "slug": "nickel-mono",
       "width_claim": "partial",
-      "layout_sha256": "21f57cb3e81339e9a655b2e19421b93b77e6ba5ddc86c9a8120ca76c3c612d2e",
+      "layout_sha256": "a1ae9b0487e34dca913cbd0f02e816f41977887aad479f5e40def04cf5a5c28a",
       "build": [["python3", "-I", "/recipe.py", "nickel-mono"]],
       "measured_from": {
         "NickelMono-Black": null,
@@ -299,9 +299,9 @@
       "name": "Nickel Mono",
       "role": "document",
       "replaces": "Consolas",
-      "base": "Inconsolata",
-      "widths": "709 to 797 shared characters match in width per style across 4 directly compared styles. All line fields match.",
-      "version": "1.001",
+      "base": "Inconsolata and Source Code Pro",
+      "widths": "805 to 893 shared characters match in width per style across 4 directly compared styles. All line fields match.",
+      "version": "1.002",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"

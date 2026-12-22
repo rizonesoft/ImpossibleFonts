@@ -252,6 +252,10 @@ def report(root, records, day):
                     count_cyrl = cyrillic_count(face, records[style], grave_from_base=slug == "germanium")
                     shared = "shared " if slug == "germanium" else ""
                     entries.extend(["", f"{style} matches all {count_cyrl} {shared}Cyrillic letters."])
+        if slug == "nickel-mono":
+            for style, face in faces.items():
+                if family["measured_from"][style] is not None:
+                    entries.extend(["", f"{style} matches all {cyrillic_count(face, records[style])} Cyrillic letters."])
         if slug == "cesium":
             # The guide makes a separate per-style assertion for this alphabet.
             for style in faces:

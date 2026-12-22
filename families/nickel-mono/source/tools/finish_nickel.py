@@ -16,13 +16,15 @@ import sys
 references = METRICS
 CELL = references["NickelMono-Regular"]["widths"]["32"]
 SRC, OUT = sys.argv[1], sys.argv[2]
-FAMILY, PS, VERSION = "Nickel Mono", "NickelMono", "1.001"
+FAMILY, PS, VERSION = "Nickel Mono", "NickelMono", "1.002"
 VFAMILY, VPS = "Nickel Mono Variable", "NickelMonoVariable"
 COPY = ("Copyright 2006 The Inconsolata Project Authors (https://github.com/cyrealtype/Inconsolata). "
+        "Copyright 2010, 2012 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'. "
         "Modifications (c) 2026 Rizonetech / Impossible OS.")
 DESC = ("Nickel Mono is the Impossible OS monospaced font for code and terminals. It is a modified "
         "version of Inconsolata (SIL Open Font License 1.1) with fixed cell widths and matched line spacing, "
-        "with redrawn box drawing, block, braille, powerline and legacy computing characters and oblique italics.")
+        "with redrawn box drawing, block, braille, powerline and legacy computing characters and oblique italics. "
+        "Its Cyrillic letters are fitted from Source Code Pro or composed from the Latin ones.")
 LIC = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available "
        "with a FAQ at: https://openfontlicense.org")
 WEIGHTS = {200: "ExtraLight", 300: "Light", 400: "Regular", 500: "Medium", 600: "SemiBold",
@@ -34,8 +36,9 @@ def base_names(f, fam, sub, full, ps, typo=None):
     keep = [r for r in n.names if r.nameID >= 256]
     n.names = keep
     vals = {0: COPY, 1: fam, 2: sub, 3: f"{VERSION};RZNT;{ps}", 4: full, 5: f"Version {VERSION}", 6: ps,
-            8: "Rizonetech / Impossible OS (modifications); Inconsolata by Raph Levien and contributors",
-            9: "Raph Levien (Inconsolata); Rizonetech (Nickel Mono changes)", 10: DESC, 13: LIC,
+            8: "Rizonetech / Impossible OS (modifications); Inconsolata by Raph Levien and contributors; "
+               "Source Code Pro by Adobe",
+            9: "Raph Levien (Inconsolata); Paul D. Hunt (Source Code Pro); Rizonetech (Nickel Mono changes)", 10: DESC, 13: LIC,
             14: "https://openfontlicense.org"}
     if typo:
         vals[16], vals[17] = typo

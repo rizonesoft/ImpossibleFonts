@@ -51,7 +51,7 @@ The 35 system font families of [Impossible OS](https://github.com/rizonesoft/imp
 | [Germanium](families/germanium/docs/README.md) | Georgia | Gelasio and Source Serif 4 | OFL-1.1 |
 | [Vanadium](families/vanadium/docs/README.md) | Verdana | DejaVu Sans | Bitstream-Vera |
 | [Indium](families/indium/docs/README.md) | Inter (and the default sans-serif) | Inter | OFL-1.1 |
-| [Nickel Mono](families/nickel-mono/docs/README.md) | Consolas | Inconsolata | OFL-1.1 |
+| [Nickel Mono](families/nickel-mono/docs/README.md) | Consolas | Inconsolata and Source Code Pro | OFL-1.1 |
 | [Argon Narrow](families/argon-narrow/docs/README.md) | Arial Narrow | Liberation Sans Narrow | GPL-2.0-with-font-exception |
 | [Platinum](families/platinum/docs/README.md) | Palatino Linotype and others | TeX Gyre Pagella | LPPL-1.3c |
 | [Gold](families/gold/docs/README.md) | Garamond | EB Garamond | OFL-1.1 |

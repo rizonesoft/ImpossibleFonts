@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.022 (22 December 2026)
+
+- Nickel Mono 1.002 adds six Cyrillic alphabets, 96 letters on the one-cell grid, in all eight weights, their italics and both variable fonts. The 1,295 earlier characters are unchanged. No native reader has reviewed the additions.
+
 ## 2.021 (21 December 2026)
 
 - Germanium 1.103 adds monotonic Greek and six Cyrillic alphabets across all eight styles and both variable fonts. No native reader has reviewed the additions.
