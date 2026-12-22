@@ -7017,8 +7017,8 @@
   {
    "file": "Cesium-Bold.ttf",
    "slug": "cesium",
-   "bytes": 393380,
-   "sha256": "b830aa522c14c6f3348ecf541e25ecabbcd3a03d872b222946d7a54f9f50d82b",
+   "bytes": 393424,
+   "sha256": "e5ab2c328f114b336dd28a67ae9c9d1c0eae7b9370e0b5fde59d6b5b68475568",
    "faces": [
     {
      "family": "Cesium",
@@ -7093,8 +7093,8 @@
   {
    "file": "Cesium-BoldItalic.ttf",
    "slug": "cesium",
-   "bytes": 402932,
-   "sha256": "de495ab6fc91c7f7d8126d2dee41593dab62fa76688c515dcf57eb1fbda3ee85",
+   "bytes": 402976,
+   "sha256": "9c23ddeca8ac43c1798f404f632c002aa14330fb7a7e5ef92b9bc85c6dd47074",
    "faces": [
     {
      "family": "Cesium",
@@ -7169,8 +7169,8 @@
   {
    "file": "Cesium-Italic.ttf",
    "slug": "cesium",
-   "bytes": 411272,
-   "sha256": "b2932a9458630f46658379a511e1abee739b097a6f62eafc3cef5e3948a4f0cb",
+   "bytes": 411316,
+   "sha256": "1b23b7ada907ca12c6a413a2f29ab6b1b70ad36440584d437fa8d467416dc0dd",
    "faces": [
     {
      "family": "Cesium",
@@ -7245,8 +7245,8 @@
   {
    "file": "Cesium-Regular.ttf",
    "slug": "cesium",
-   "bytes": 400460,
-   "sha256": "d0aadb168f4b41848acda82b281dd261e3ad779f0bd895eaf20f2d2776e88b73",
+   "bytes": 400504,
+   "sha256": "1c13d6b8dcb1c00e50df9317aa25c7434a7f7ec35c7e6d36d2697efc8d9f3b7b",
    "faces": [
     {
      "family": "Cesium",

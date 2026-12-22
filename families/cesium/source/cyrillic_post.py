@@ -4,14 +4,14 @@ Adventor has no Cyrillic, so it has no Cyrillic kerning or anchors. Each Cyrilli
 whose side (or whole shape) it shares: the gap a kerned Latin pair leaves between its inks is kept for the Cyrillic
 pair that has the same sides, so Г А kerns like T A and у . like y . does. Accent anchors (for combining accents such
 as the stress mark) are copied from the same model letter, moved to the Cyrillic letter's centre and above
-its dots. An acute over і or ї composes to the Latin drawing of the same shape.
+its dots. An acute over і stands on the dotless i, and over ї it composes to the Latin drawing of the same shape.
 Works on the respaced font (2048 units per em)."""
 import io
 import math
 import uharfbuzz as hb
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
-from fontTools.otlLib.builder import buildPairPosGlyphs, buildLookup, buildValue
+from fontTools.otlLib.builder import buildCoverage, buildLookup, buildPairPosGlyphs, buildSingleSubstSubtable, buildValue
 from fontTools.ttLib.tables import otTables as ot
 
 # side models: (right side model, left side model), Latin characters; a space = no kerning on that side
@@ -32,7 +32,7 @@ LOW = {
     0x44F: 'n ', 0x452: ' h', 0x453: 'rn', 0x454: 'co', 0x455: 'ss', 0x456: 'ii', 0x457: 'ii', 0x458: 'jj',
     0x459: 'b ', 0x45A: 'bn', 0x45B: 'nh', 0x45C: 'kn', 0x45E: 'yy', 0x45F: 'nn', 0x491: 'rn',
 }
-PUNCT = '.,:;!?)]}»«"\'-–—’”“‘'
+PUNCT = '.,:;!?)]}»«"\'-\u2013\u2014’”“‘'
 ANCHOR = {**{cp: 'H' for cp in CAP}, **{cp: 'n' for cp in LOW}}
 ANCHOR.update({0x452: 'h', 0x45B: 'h', 0x402: 'T', 0x40B: 'T'})
 
@@ -169,13 +169,14 @@ def anchors(f, cyr_glyphs):
     return added
 
 
-STRESSED = {0x456: 0xED, 0x457: 0x1E2F, 0x407: 0x1E2E}
+STRESSED = {0x457: 0x1E2F, 0x407: 0x1E2E}
 
 
 def stressed(f):
-    """An acute over і, ї and Ї composes to the drawing that Latin has for the same shape.
+    """An acute replaces the dot of і, as Unicode asks, and stands above the two dots of ї and Ї.
 
-    The acute replaces the dot of і, as Unicode asks, and stands above the two dots of ї."""
+    ї and Ї compose to the drawings that Latin has for the same shapes. і becomes the dotless i, whose anchor holds the
+    accent where it stands over other letters. Latin í has it further to the left in the bold styles."""
     cm = f.getBestCmap()
     G = f['GSUB'].table
     ccmp = {i for r in G.FeatureList.FeatureRecord if r.FeatureTag == 'ccmp' for i in r.Feature.LookupListIndex}
@@ -185,6 +186,21 @@ def stressed(f):
         lig = ot.Ligature()
         lig.LigGlyph, lig.Component, lig.CompCount = cm[whole], [cm[0x301]], 2
         table.ligatures[cm[cp]] = [lig]
+    swap = buildLookup([buildSingleSubstSubtable({cm[0x456]: cm[0x131]})])
+    rule = ot.ChainContextSubst()
+    rule.Format, order = 3, f.getReverseGlyphMap()
+    rule.BacktrackCoverage, rule.BacktrackGlyphCount = [], 0
+    rule.InputCoverage, rule.InputGlyphCount = [buildCoverage([cm[0x456]], order)], 1
+    rule.LookAheadCoverage, rule.LookAheadGlyphCount = [buildCoverage([cm[0x301]], order)], 1
+    act = ot.SubstLookupRecord()
+    act.SequenceIndex, act.LookupListIndex = 0, len(G.LookupList.Lookup)
+    rule.SubstLookupRecord, rule.SubstCount = [act], 1
+    G.LookupList.Lookup += [swap, buildLookup([rule])]
+    G.LookupList.LookupCount = len(G.LookupList.Lookup)
+    for r in G.FeatureList.FeatureRecord:
+        if r.FeatureTag == 'ccmp':
+            r.Feature.LookupListIndex.append(act.LookupListIndex + 1)
+            r.Feature.LookupCount = len(r.Feature.LookupListIndex)
 
 
 def capital_spacing(f):

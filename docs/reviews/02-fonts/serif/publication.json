@@ -21,7 +21,7 @@
   ],
   "docs/quality/ledger.json": [
     "be2bdca0b4f9e97d499e9ee8d679e2138ea74f86effb2215b7a6fa8923af25e0",
-    "904cf5a6e7fe8cfcb06e62a9f8fd7fade94ca42d3c2f6aa0aa27fb050fbf4cff"
+    "a6750bab479986bf6edcc630fc5774aa509b4861c437269b393f79b482b0c43f"
   ],
   "docs/quality/platinum.md": [
     "590a48a9e449f68242ffd1cf40e994bebfe985bcb2bf24092c4ede06e3f29c6e",
@@ -33,19 +33,19 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "fd8f1b192c5140eee6142d0b2441c2197f33668e7b3e0130e07e49c715c42306",
-    "766bba5c9d7e5f9f762d4b905a4ed8417165ed8713fcab7579c389f4f895bb42"
+    "3196623cb9681e27adf854fe16be8c9de4c34c88757f981196ed30c3f378aed9"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "7ee96f508b4ad42b4905e02000d8a6b93790ee0cdf28998402ce95c7f3227203",
-    "012737c973e07ddd562d3f8539232e8ac0d0b1e099855c4853cc7aad898de422"
+    "25cc833feb5d91b7b282890fb8e1eec90448368b6660a0f4e50331b07f746fbb"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "b21d754be08bc7b24ee5fa0bafd7bc6094d1ae24c33631c1ab12c99bd7af1404",
-    "245d52bf7b5cac00cdf0bba1057c50daae3d15a51f5b334bdc51932a3bb6a92e"
+    "995305376a1cd6df1889cea548a3d8f5da2249948546cfaecd4e6b28fc69063f"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "c89c651f18439973ec064cf0f09b2254d895eb970a8882ed626fd17dc357f966",
-    "f335b8bab2f960251ca4a9c84f3d8875657ab44830fa48bfbef41c3e0d725e57"
+    "091498051887b744f7b936ec773c0736584e7ecfa495bfffa30389f94ab56615"
   ],
   "docs/widths.md": [
     "fe4fe27f07329634666c9260b6019863c352d3a253a34747941d351ff60dcd1b",
@@ -497,7 +497,7 @@
   ],
   "system/manifest.json": [
     "b3a52b57b81766aec41cd32d15c2df439aab7a8f99434ea530bea44a62b8c6fa",
-    "fcfa104dd2551eafbf150da380bf9e08862a134da5827891368395ce62a283d6"
+    "e594e29ea5165c4aa5332473f7b5324ef9c1edc9ac7527cca6ffbba63427b3ba"
   ],
   "tests/publication_numbers.json": [
     "e5e05fd1a4f819b4f3a1728ff0d708028592afc55093588f1618fb268cd4a59a",

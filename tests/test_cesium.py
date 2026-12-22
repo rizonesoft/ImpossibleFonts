@@ -9,6 +9,7 @@ import sys
 import unittest
 from unittest.mock import patch
 
+from fontTools.otlLib.builder import buildPairPosGlyphs, buildValue
 from fontTools.pens.basePen import decomposeQuadraticSegment
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
@@ -28,9 +29,10 @@ STYLES = "Regular", "Italic", "Bold", "BoldItalic"
 FACES = list(product(STYLES, ("ttf", "woff2")))
 LETTERS = {**cyrillic_post.CAP, **cyrillic_post.LOW}
 CYRILLIC = "".join(map(chr, sorted(LETTERS)))
-PUNCT = ".,:;!?)]»«\"-’”“"
+PUNCT = ".,:;!?)]}»«\"'-\u2013\u2014’”“‘"
+GREEK = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρςστυφχψωΆέΰ"
 VOWELS = "аеєиіїоуыэюя"
-COMPOSED = {"і": "iacute", "ї": "idieresisacute", "Ї": "Idieresisacute"}
+COMPOSED = {"ї": "idieresisacute", "Ї": "Idieresisacute"}
 FIGURES = "onum", "pnum", "zero"
 CLEAR = 60  # Least room between the inks of a kerned pair, in units of 2048 to the em.
 
@@ -109,20 +111,23 @@ def sides(glyphs, name):
 
 
 def released(font):
-    """Digests of every outline and advance, and of shaped Latin and Greek text with the features on and off."""
-    glyphs, cmap, drawn, text = font.getGlyphSet(), font.getBestCmap(), hashlib.sha256(), hashlib.sha256()
-    for cp in sorted(cmap):
+    """Digests of every outline and advance, also of glyphs without a character, and of shaped Latin and Greek text."""
+    glyphs, drawn, digests = font.getGlyphSet(), hashlib.sha256(), []
+    drawn.update(repr(sorted(font.getBestCmap().items())).encode())
+    for name in font.getGlyphOrder():
         pen = DecomposingRecordingPen(glyphs)
-        glyphs[cmap[cp]].draw(pen)
-        drawn.update(repr((cp, glyphs[cmap[cp]].width, pen.value)).encode())
+        glyphs[name].draw(pen)
+        drawn.update(repr((name, glyphs[name].width, pen.value)).encode())
     face, order = shaper(font), font.getGlyphOrder()
     latin = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,'-"
-    pairs = "".join(a + b for a, b in product(latin, repeat=2))
-    for sample in (pairs, "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ αβγδεζηθικλμνξοπρςστυφχψω Άέΰ", "1/2 0123456789 ffi fl Q\u0301 a\u0308"):
+    pairs, greek = ("".join(a + b for a, b in product(letters, repeat=2)) for letters in (latin, GREEK))
+    for sample in (pairs + " 1/2 0123456789 ffi fl Q\u0301 a\u0308 i\u0301 \u0131\u0301", greek):
+        text = hashlib.sha256()
         for features in ({}, {"smcp": True}, {"onum": True, "tnum": True}, {"frac": True, "zero": True}, {"cpsp": True}):
             run = [(order[gid], *rest) for gid, *rest in shape(face, sample, "en", **features)]
             text.update(repr(run).encode())
-    return [drawn.hexdigest(), text.hexdigest()]
+        digests.append(text.hexdigest())
+    return [drawn.hexdigest(), *digests]
 
 
 class Cesium(unittest.TestCase):
@@ -138,6 +143,7 @@ class Cesium(unittest.TestCase):
         for table in ("GSUB", "GPOS"):
             own, default = script_lookups(font, table, "cyrl"), dict(script_lookups(font, table, "DFLT"))
             self.assertEqual(len(own), len(dict(own)), "tag twice")
+            self.assertEqual(set(default) - set(dict(own)), set(), "features")
             for tag, lookups in default.items():
                 self.assertLessEqual(set(lookups), set(dict(own).get(tag, ())), (tag, "lookups"))
 
@@ -173,7 +179,21 @@ class Cesium(unittest.TestCase):
         wanted = {small: place(shape(face, c + "\u0301", "en"))[0] for small, c in ((True, "x"), (False, "H"))}
         for c in VOWELS + VOWELS.upper() + "ё":
             run = cyrillic(face, c + "\u0301")
+            if c == "і":
+                self.assertEqual(order[run[0][0]], "dotlessi", (c, "stress mark"))
+                self.assertEqual(run[0][1], font["hmtx"][font.getBestCmap()[ord(c)]][0], (c, "stress mark"))
             if c in COMPOSED:
+                parts = []
+                pen = DecomposingRecordingPen(glyphs)
+                glyphs[COMPOSED[c]].draw(pen)
+                for step in pen.value:
+                    if step[0] == "moveTo":
+                        parts.append(BoundsPen(glyphs))
+                    getattr(TransformPen(parts[-1], (1, 0, -slope, 1, 0, 0)), step[0])(*step[1])
+                parts = sorted((part.bounds for part in parts), key=lambda box: box[1])
+                self.assertEqual(len(parts), 4, (c, "stress mark"))
+                middle = (parts[-1][0] + parts[-1][2] - parts[0][0] - parts[0][2]) / 2
+                self.assertAlmostEqual(middle, wanted[c.islower()], delta=25, msg=(c, "stress mark"))
                 self.assertEqual([order[g[0]] for g in run], [COMPOSED[c]], (c, "stress mark"))
                 self.assertEqual(run[0][1], font["hmtx"][font.getBestCmap()[ord(c)]][0], (c, "stress mark"))
                 continue
@@ -222,7 +242,7 @@ class Cesium(unittest.TestCase):
             self.assertEqual(old["name"].getDebugName(5), "Version 2.001")
             with self.assertRaisesRegex(AssertionError, "no Cyrillic kerning"):
                 self.kerning(old, self.pairs("Regular"))
-            for check, message in ((self.script, "lookups"), (self.styles, "cpsp"), (self.stress, "stress mark")):
+            for check, message in ((self.script, "features"), (self.styles, "cpsp"), (self.stress, "stress mark")):
                 with self.assertRaisesRegex(AssertionError, message):
                     check(old)
             # The features that the script had keep their glyphs in Cyrillic text.
@@ -255,14 +275,16 @@ class Cesium(unittest.TestCase):
             cyrillic_post.kerning(font)
             with self.assertRaisesRegex(AssertionError, "pairs changed"):
                 self.kerning(font, wanted)
-        for table, tag in (("GPOS", "kern"), ("GPOS", "mark"), ("GPOS", "cpsp"), *(("GSUB", tag) for tag in FIGURES)):
+        for table, tag in (("GPOS", "kern"), ("GPOS", "mark"), ("GPOS", "cpsp"), ("GPOS", "size"), *(("GSUB", tag) for tag in FIGURES)):
             with self.subTest(tag=tag), face_at("Regular") as font:
                 t = font[table].table
                 [lang] = [r.Script.DefaultLangSys for r in t.ScriptList.ScriptRecord if r.ScriptTag == "cyrl"]
                 lang.FeatureIndex = [i for i in lang.FeatureIndex if t.FeatureList.FeatureRecord[i].FeatureTag != tag]
                 lang.FeatureCount = len(lang.FeatureIndex)
-                with self.assertRaisesRegex(AssertionError, "lookups"):
+                with self.assertRaisesRegex(AssertionError, "features"):
                     self.script(font)
+                if tag == "size":
+                    continue  # It has no lookup, so no text changes.
                 with self.assertRaisesRegex(AssertionError, "no Cyrillic kerning|stress mark|" + tag):
                     self.styles(font)
                     self.stress(font)
@@ -272,12 +294,12 @@ class Cesium(unittest.TestCase):
             lang.FeatureIndex.append(lang.FeatureIndex[0])
             with self.assertRaisesRegex(AssertionError, "tag twice"):
                 self.script(font)
-        for at, change in enumerate((self.move_point, self.drop_latin, self.move_advance, self.move_greek)):
+        for change, changed in ((self.move_point, [0]), (self.move_alternate, [0]), (self.move_advance, [0, 1]),
+                                (self.drop_latin, [1]), (self.move_greek, [2])):
             with self.subTest(change=change.__name__), face_at("Regular") as font:
                 before = released(font)
                 change(font)
-                after = released(font)
-                self.assertNotEqual(after[at % 2], before[at % 2])
+                self.assertEqual([i for i, (x, y) in enumerate(zip(released(font), before)) if x != y], changed)
 
     def move_point(self, font):
         points = font["glyf"]["H"].coordinates
@@ -291,10 +313,17 @@ class Cesium(unittest.TestCase):
         width, left = font["hmtx"]["H"]
         font["hmtx"]["H"] = width + 1, left
 
+    def move_alternate(self, font):
+        points = font["glyf"]["threequartersemdash"].coordinates
+        points[0] = points[0][0] + 1, points[0][1]
+
     def move_greek(self, font):
-        name = font.getBestCmap()[ord("Γ")]
-        width, left = font["hmtx"][name]
-        font["hmtx"][name] = width + 1, left
+        """The release kerns no Greek pair, so let the last kerning lookup move one."""
+        cmap, value = font.getBestCmap(), buildValue({"XAdvance": -1})
+        lookup = font["GPOS"].table.LookupList.Lookup[-1]
+        pairs = {(cmap[ord("Γ")], cmap[ord("Α")]): (value, None)}
+        lookup.SubTable = [*buildPairPosGlyphs(pairs, font.getReverseGlyphMap()), *lookup.SubTable]
+        lookup.SubTableCount = len(lookup.SubTable)
 
 
 if __name__ == "__main__":

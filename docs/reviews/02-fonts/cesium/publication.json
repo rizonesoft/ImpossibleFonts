@@ -13,27 +13,27 @@
   ],
   "docs/quality/ledger.json": [
     "d7ea9a5f894c14f6e501b9591e4ead25bbbc9cc6727664982e7ce0b60413d1e8",
-    "904cf5a6e7fe8cfcb06e62a9f8fd7fade94ca42d3c2f6aa0aa27fb050fbf4cff"
+    "a6750bab479986bf6edcc630fc5774aa509b4861c437269b393f79b482b0c43f"
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "685ab2592959c0c6e0588d3a2027f349aad29c7cc2be6111049510d17c2d9b78",
-    "766bba5c9d7e5f9f762d4b905a4ed8417165ed8713fcab7579c389f4f895bb42"
+    "3196623cb9681e27adf854fe16be8c9de4c34c88757f981196ed30c3f378aed9"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "8acf1d69e8d8bb72277482f25edbcb0af631b7ece72f8e901e42498e574fcb10",
-    "012737c973e07ddd562d3f8539232e8ac0d0b1e099855c4853cc7aad898de422"
+    "25cc833feb5d91b7b282890fb8e1eec90448368b6660a0f4e50331b07f746fbb"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "80503aece30f078f5c528babe73bc996bfff8d714e1eae38686b9899b0b70f91",
-    "245d52bf7b5cac00cdf0bba1057c50daae3d15a51f5b334bdc51932a3bb6a92e"
+    "995305376a1cd6df1889cea548a3d8f5da2249948546cfaecd4e6b28fc69063f"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "691590214d4772af7154d4e503204561f4f9ea7069a54f14ce11259f6e0b1d39",
-    "f335b8bab2f960251ca4a9c84f3d8875657ab44830fa48bfbef41c3e0d725e57"
+    "091498051887b744f7b936ec773c0736584e7ecfa495bfffa30389f94ab56615"
   ],
   "docs/reviews/02-fonts/serif/publication.json": [
     "d3e307f82974fbbcf075d038aa6c5105bbef0b4feb66578a26a0e5bab698045a",
-    "7591d1450c4cd8207204ad515527e50687577ef277c83ad35acb51bc28c0ef8f"
+    "6dd9eb6143220fa569754609badfb46af069d6fd5f518ac5d87df12feb56633b"
   ],
   "docs/widths.md": [
     "1665e740a809c978efd5665aa132a1427fffb7a9aa8be5f5444b36f43fa9c968",
@@ -49,35 +49,35 @@
   ],
   "families/cesium/fonts/ttf/Cesium-Bold.ttf": [
     "dfc33b84269e215b7816bd3abcc968c13de1e5d3283b3a6fce45159540002fed",
-    "b830aa522c14c6f3348ecf541e25ecabbcd3a03d872b222946d7a54f9f50d82b"
+    "e5ab2c328f114b336dd28a67ae9c9d1c0eae7b9370e0b5fde59d6b5b68475568"
   ],
   "families/cesium/fonts/ttf/Cesium-BoldItalic.ttf": [
     "5b62676f35dc45615d0d71b5b3c61fb10c00e633522261e57535b9a1aebcd7e4",
-    "de495ab6fc91c7f7d8126d2dee41593dab62fa76688c515dcf57eb1fbda3ee85"
+    "9c23ddeca8ac43c1798f404f632c002aa14330fb7a7e5ef92b9bc85c6dd47074"
   ],
   "families/cesium/fonts/ttf/Cesium-Italic.ttf": [
     "4a6bb1ef20d4266e5eb74a5e4a2e3b7a0fc5399a61e4320178f01e0f5def18d9",
-    "b2932a9458630f46658379a511e1abee739b097a6f62eafc3cef5e3948a4f0cb"
+    "1b23b7ada907ca12c6a413a2f29ab6b1b70ad36440584d437fa8d467416dc0dd"
   ],
   "families/cesium/fonts/ttf/Cesium-Regular.ttf": [
     "7b03bac58e782785037e3cf844de4385881fcc59f0aa6257414b5cbd42c1a61c",
-    "d0aadb168f4b41848acda82b281dd261e3ad779f0bd895eaf20f2d2776e88b73"
+    "1c13d6b8dcb1c00e50df9317aa25c7434a7f7ec35c7e6d36d2697efc8d9f3b7b"
   ],
   "families/cesium/fonts/woff2/Cesium-Bold.woff2": [
     "60fa5785ca71f40d4e2034041008996f7afa78528f1b7cb50e1196c54a559e17",
-    "9674310385e6653b8eac738c46f023345faf14ebaf502df91628b129ae42a389"
+    "f33d4b3ed85cc98772d9f318869d91f442559228de3200903abe1a06c54814bf"
   ],
   "families/cesium/fonts/woff2/Cesium-BoldItalic.woff2": [
     "226283d9d1eb8f299b368289553ec913234993206ed20284fffdfb11081503ad",
-    "c5a1605af1f357ad5d0180686cf0120cc3508d3a050b20d667118f14b95d3d80"
+    "45dbe78615fa04459ac538134b21ce64f84fd9765ea156ebc4069b6b62125e6d"
   ],
   "families/cesium/fonts/woff2/Cesium-Italic.woff2": [
     "98faa044b26239dca04f9f4c8ba5517eac3bf5d44bdcdf23b381175411259229",
-    "02cf8f83c2b514ff29bd9ee0d8c67e0cca6ac7f91a7cd7eb3f8cfa0b03e0b151"
+    "25b08db09be1fe323f8af6600d3943d8c8175624d660e3ac2f9ef322b5f508d5"
   ],
   "families/cesium/fonts/woff2/Cesium-Regular.woff2": [
     "0284b9b7ebce02296699125171e695c1eaa8303d45369033c571e7873225b7a6",
-    "c3d7ad33f2da526b7192f3a7165df6b196dbae983c6cca5bdcd66a2ca6769bbe"
+    "9aa6c08456e610462f26bf8eb19f0ea9bae5850d36cc11a06eb7efac7b1b76f3"
   ],
   "families/cesium/source/build_tg.py": [
     "4b9f303da1980997cc4aa587313bb2b233dd8e066f9479a0dff2e5df6078f6cb",
@@ -85,7 +85,7 @@
   ],
   "families/cesium/source/cyrillic_post.py": [
     "3701004af902310e22ffcee969b5b13e56f9dc10cfb0cc1d10da517a9741b2c6",
-    "59e89488633cd4b8b439acebeb1c9131eaa3252a44cadc876d142e8f0b476e04"
+    "bbd1ed839ad25ac0bf9c393f7473970ad013cb833ed65125f9d01f06b9e385e0"
   ],
   "families/cesium/source/specimen_cesium.py": [
     "8c5a7c707c543200a234d76a009af901a862a27e49e76e1992aa098dcc8bdaf9",
@@ -93,19 +93,19 @@
   ],
   "families/cesium/specimen/f/Cesium-Bold.woff2": [
     "60fa5785ca71f40d4e2034041008996f7afa78528f1b7cb50e1196c54a559e17",
-    "9674310385e6653b8eac738c46f023345faf14ebaf502df91628b129ae42a389"
+    "f33d4b3ed85cc98772d9f318869d91f442559228de3200903abe1a06c54814bf"
   ],
   "families/cesium/specimen/f/Cesium-BoldItalic.woff2": [
     "226283d9d1eb8f299b368289553ec913234993206ed20284fffdfb11081503ad",
-    "c5a1605af1f357ad5d0180686cf0120cc3508d3a050b20d667118f14b95d3d80"
+    "45dbe78615fa04459ac538134b21ce64f84fd9765ea156ebc4069b6b62125e6d"
   ],
   "families/cesium/specimen/f/Cesium-Italic.woff2": [
     "98faa044b26239dca04f9f4c8ba5517eac3bf5d44bdcdf23b381175411259229",
-    "02cf8f83c2b514ff29bd9ee0d8c67e0cca6ac7f91a7cd7eb3f8cfa0b03e0b151"
+    "25b08db09be1fe323f8af6600d3943d8c8175624d660e3ac2f9ef322b5f508d5"
   ],
   "families/cesium/specimen/f/Cesium-Regular.woff2": [
     "0284b9b7ebce02296699125171e695c1eaa8303d45369033c571e7873225b7a6",
-    "c3d7ad33f2da526b7192f3a7165df6b196dbae983c6cca5bdcd66a2ca6769bbe"
+    "9aa6c08456e610462f26bf8eb19f0ea9bae5850d36cc11a06eb7efac7b1b76f3"
   ],
   "families/cesium/specimen/index.html": [
     "b88c7fbfc4e75a5432b7a620a1f1170dd5d4a39fafa5df71037731cb853839dc",
@@ -117,23 +117,23 @@
   ],
   "site/assets/fonts/Cesium-Regular.woff2": [
     "0284b9b7ebce02296699125171e695c1eaa8303d45369033c571e7873225b7a6",
-    "c3d7ad33f2da526b7192f3a7165df6b196dbae983c6cca5bdcd66a2ca6769bbe"
+    "9aa6c08456e610462f26bf8eb19f0ea9bae5850d36cc11a06eb7efac7b1b76f3"
   ],
   "site/cesium/f/Cesium-Bold.woff2": [
     "60fa5785ca71f40d4e2034041008996f7afa78528f1b7cb50e1196c54a559e17",
-    "9674310385e6653b8eac738c46f023345faf14ebaf502df91628b129ae42a389"
+    "f33d4b3ed85cc98772d9f318869d91f442559228de3200903abe1a06c54814bf"
   ],
   "site/cesium/f/Cesium-BoldItalic.woff2": [
     "226283d9d1eb8f299b368289553ec913234993206ed20284fffdfb11081503ad",
-    "c5a1605af1f357ad5d0180686cf0120cc3508d3a050b20d667118f14b95d3d80"
+    "45dbe78615fa04459ac538134b21ce64f84fd9765ea156ebc4069b6b62125e6d"
   ],
   "site/cesium/f/Cesium-Italic.woff2": [
     "98faa044b26239dca04f9f4c8ba5517eac3bf5d44bdcdf23b381175411259229",
-    "02cf8f83c2b514ff29bd9ee0d8c67e0cca6ac7f91a7cd7eb3f8cfa0b03e0b151"
+    "25b08db09be1fe323f8af6600d3943d8c8175624d660e3ac2f9ef322b5f508d5"
   ],
   "site/cesium/f/Cesium-Regular.woff2": [
     "0284b9b7ebce02296699125171e695c1eaa8303d45369033c571e7873225b7a6",
-    "c3d7ad33f2da526b7192f3a7165df6b196dbae983c6cca5bdcd66a2ca6769bbe"
+    "9aa6c08456e610462f26bf8eb19f0ea9bae5850d36cc11a06eb7efac7b1b76f3"
   ],
   "site/cesium/index.html": [
     "c3713f67052fd499c53cbd89d32353ff06d3db2140f98824e4bd0e7488490f7c",
@@ -149,19 +149,19 @@
   ],
   "system/Cesium-Bold.ttf": [
     "dfc33b84269e215b7816bd3abcc968c13de1e5d3283b3a6fce45159540002fed",
-    "b830aa522c14c6f3348ecf541e25ecabbcd3a03d872b222946d7a54f9f50d82b"
+    "e5ab2c328f114b336dd28a67ae9c9d1c0eae7b9370e0b5fde59d6b5b68475568"
   ],
   "system/Cesium-BoldItalic.ttf": [
     "5b62676f35dc45615d0d71b5b3c61fb10c00e633522261e57535b9a1aebcd7e4",
-    "de495ab6fc91c7f7d8126d2dee41593dab62fa76688c515dcf57eb1fbda3ee85"
+    "9c23ddeca8ac43c1798f404f632c002aa14330fb7a7e5ef92b9bc85c6dd47074"
   ],
   "system/Cesium-Italic.ttf": [
     "4a6bb1ef20d4266e5eb74a5e4a2e3b7a0fc5399a61e4320178f01e0f5def18d9",
-    "b2932a9458630f46658379a511e1abee739b097a6f62eafc3cef5e3948a4f0cb"
+    "1b23b7ada907ca12c6a413a2f29ab6b1b70ad36440584d437fa8d467416dc0dd"
   ],
   "system/Cesium-Regular.ttf": [
     "7b03bac58e782785037e3cf844de4385881fcc59f0aa6257414b5cbd42c1a61c",
-    "d0aadb168f4b41848acda82b281dd261e3ad779f0bd895eaf20f2d2776e88b73"
+    "1c13d6b8dcb1c00e50df9317aa25c7434a7f7ec35c7e6d36d2697efc8d9f3b7b"
   ],
   "system/licences/cesium/CHANGES-Cesium.txt": [
     "e18c28512deb9e46d968309e9b1229640ded8554f2b81b2ab9befc7b30f62302",
@@ -169,7 +169,7 @@
   ],
   "system/manifest.json": [
     "9011afa10db49f2a8ff6b00ae70aef77af62eb2db68cba5ad0f497f9403cd593",
-    "fcfa104dd2551eafbf150da380bf9e08862a134da5827891368395ce62a283d6"
+    "e594e29ea5165c4aa5332473f7b5324ef9c1edc9ac7527cca6ffbba63427b3ba"
   ],
   "tests/publication_numbers.json": [
     "fadfb3ae7372bc6bae2b790e1f874366ea0902aaa9e49bd2f7de9d99dfffc222",

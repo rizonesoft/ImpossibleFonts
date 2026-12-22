@@ -14,7 +14,8 @@ The gaps in ТАТУ, УДАР and ХОР close and the words read as evenly as 
 ## What the build corrected
 
 - The recipe kerned л and љ like the Latin v, which slopes the other way. Once the kerning acted, л ran into the А before it in Алло. These two letters lost those pairs. All other released pairs act with their released values.
-- і, ї and Ї had no accent anchor, so an acute stood beside them. Every Cyrillic vowel now has an anchor of its own, measured along the slope in the italics.
+- і, ї and Ї had no accent anchor, so an acute stood beside them. Every Cyrillic vowel now places it, measured along the slope in the italics.
+- The first correction used the Latin í for a stressed і. In both bold styles its acute stands about 55 units further left than over the other vowels. The acute now stands on the dotless i, whose anchor puts it where the others have it.
 
 ## Limits
 
