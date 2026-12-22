@@ -667,6 +667,26 @@
     "9040e9089ce84b33dee671b75d5dc1b9d91cc9a9ed788e00464ac507c509069e",
     "805bb910b02d81d76ca693b456d8a0bc1596b7c6953454416b10394844bfbd2f"
   ],
+  "site/assets/fonts/licences/Barium-OFL.txt": [
+    "bc93e178c8f67a502d0bcd54abe102b312e7c8e111633cfe93bc8d93c68fb070",
+    "34dcd40ac5469770f2d950b9ad6bf7c7586de80fa7a60efb0c2248148d96f333"
+  ],
+  "site/assets/fonts/licences/Copper-OFL.txt": [
+    "7c38a22e5878e60fe423360553e63dd7be23d29f1f60336034935dbfc96e8320",
+    "99a6d7dfc9b358bc111560c41bc59d2dd1d4cdfae1a03b38484e90e4f51ec3ec"
+  ],
+  "site/assets/fonts/licences/Francium-OFL.txt": [
+    "d7a1a2755809f7658162ca667a0d573047ee78e8cb7d4de774ff44613153b7a6",
+    "9c295d49f3df4eae08b6f351ef10c17e8e089588eae293e5394089487bb2ea96"
+  ],
+  "site/assets/fonts/licences/Iridium-OFL.txt": [
+    "fe8a377ceb43fae900d374ba6b7a9b131600c7c193fbd4250e20e768c08c6753",
+    "61cb0d2c5d34b1cdff0becd1324eea7a462463f101ec03736c087bdc23aa140f"
+  ],
+  "site/barium/OFL.txt": [
+    "bc93e178c8f67a502d0bcd54abe102b312e7c8e111633cfe93bc8d93c68fb070",
+    "34dcd40ac5469770f2d950b9ad6bf7c7586de80fa7a60efb0c2248148d96f333"
+  ],
   "site/barium/f/Barium-Bold.woff2": [
     "50b60cd8cceca83c6aa549cc4e9be2f422fbfeff855d4ad0b6d8b387bb47cdac",
     "53e4fbfed0d3fb32a7c27d1c3c742c4d6d62f565a9ef3d6dc21990faee016ead"
@@ -731,6 +751,10 @@
     "400686e2b0fb351143024bece5677f207d094e00322a191c7356a568cbc177b0",
     "4f6b48cdf022db98a0f61485396f8fec4eed6a59d20e23176b44c0bd9749ab7f"
   ],
+  "site/copper/OFL.txt": [
+    "7c38a22e5878e60fe423360553e63dd7be23d29f1f60336034935dbfc96e8320",
+    "99a6d7dfc9b358bc111560c41bc59d2dd1d4cdfae1a03b38484e90e4f51ec3ec"
+  ],
   "site/copper/f/Copper-Bold.woff2": [
     "f076ea68ffb41425e96f4d7b58f8829a7398ef3ac1b0d00f5b8a6d6e7ef60ed5",
     "716def334ea8e3cb18e5a49c5d497cc50e27b68e8f79649f16a7cbc292ee2335"
@@ -758,6 +782,10 @@
   "site/copper/index.html": [
     "f973909d9e3794e51dabbb1d38ecbcbdadee50bc0371453a56585ecc62d569fe",
     "97325971523d6bcf51e525b0aa385f7e811669454e2ef708d818a9221fa12cf9"
+  ],
+  "site/francium/OFL.txt": [
+    "d7a1a2755809f7658162ca667a0d573047ee78e8cb7d4de774ff44613153b7a6",
+    "9c295d49f3df4eae08b6f351ef10c17e8e089588eae293e5394089487bb2ea96"
   ],
   "site/francium/f/Francium-Book.woff2": [
     "bbca73b68beada7d7315ff5fe18b606c6f7bb7dd68073b9f61c868278d02892d",
@@ -814,6 +842,10 @@
   "site/index.html": [
     "bba5dad28ba781b142e3610e468a71285a0f98acf6957818ff394f654a8d2cf8",
     "802d673fd16f8d7484a77b23addc5fa16ff0a016f873b6e8f46a9546f4f88725"
+  ],
+  "site/iridium/OFL.txt": [
+    "fe8a377ceb43fae900d374ba6b7a9b131600c7c193fbd4250e20e768c08c6753",
+    "61cb0d2c5d34b1cdff0becd1324eea7a462463f101ec03736c087bdc23aa140f"
   ],
   "site/iridium/f/Iridium-Regular.woff2": [
     "9040e9089ce84b33dee671b75d5dc1b9d91cc9a9ed788e00464ac507c509069e",

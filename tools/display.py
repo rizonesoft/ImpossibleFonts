@@ -41,6 +41,7 @@ for slug, styles in STYLES.items():
         f"docs/quality/{slug}.md", *(home + key for key in ("docs/README.md", "source/README.md", "specimen/index.html")),
         *(home + text for text in texts), *(f"system/licences/{slug}/{text}" for text in texts),
         home + f"source/build_{slug}.py", f"site/{slug}/index.html",
+        f"site/{slug}/OFL.txt", f"site/assets/fonts/licences/{name}-OFL.txt",
         f"site/assets/fonts/{name}-Regular.woff2", *(home + "source/" + key for key in DONORS[slug]),
     }
     if slug != "copper":
