@@ -32,7 +32,7 @@ Sections: 17 | Checklist items: 121
 
 ### Phase 2: Font quality
 
-Sections: 29 | Checklist items: 233
+Sections: 29 | Checklist items: 234
 
 | Status | Reference   | Deliverable                                          | Needs                         | Items |
 | ------ | ----------- | ---------------------------------------------------- | ----------------------------- | ----- |
@@ -50,7 +50,7 @@ Sections: 29 | Checklist items: 233
 | [x]    | D02 T01 §8  | Iodine built from the approved symbols               | none                          | 7     |
 | [x]    | D02 T01 §9  | Sync and drift detection with the SDK's symbols      | none                          | 8     |
 | [x]    | D02 T01 §10 | Iodine from the complete set of Impossible Symbols   | none                          | 10    |
-| [ ]    | D02 T01 §11 | The next SDK drawings in Iodine                      | none                          | 7     |
+| [ ]    | D02 T01 §11 | The next SDK drawings in Iodine                      | none                          | 8     |
 | [x]    | D02 T02 §1  | One checker run over all 35 families                 | none                          | 7     |
 | [ ]    | D02 T02 §2  | Greek and Cyrillic in Calcium                        | windows-host, third-party     | 6     |
 | [x]    | D02 T02 §3  | Symbols and equations in Word                        | windows-host, office          | 7     |
@@ -68,4 +68,4 @@ Sections: 29 | Checklist items: 233
 
 Progress: 34/46 verified sections, 1 withdrawn, 7 ready to run now.
 
-Checklist: 287/354 items completed (includes Commit items).
+Checklist: 288/355 items completed (includes Commit items).

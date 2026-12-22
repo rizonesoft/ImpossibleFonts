@@ -556,15 +556,20 @@ An older approved drawing that is refused now also needs a removal decision with
 
 Impossible SDK `9d471f88` and later commits changed 29 drawings since the pin `fc9dfce1` of section 10. And four code points of the Windows list still have no icon, because the SDK has not drawn them: `U+F614` DoublePortrait, `U+F615` DoubleLandscape, `U+F616` SinglePortrait and `U+F617` SingleLandscape. This section adopts the newest green SDK commit in one update. Section 3 holds the rules for judging, section 8 those for building and publishing, and section 10 the outcome table.
 
+**Read 2026-12-23:** the SDK drew the four icons, and at `6eefe868` it drew ten houses again, with one wide roof and a true point: Home, HomeSolid, HomeGroup, RoamingDomestic, HomeAdd, HomeCheckmark, HomeHeart, HomeMoney, HomeMore and HomePerson. The operator had asked at 01:24 why the squashed home icon still shows everywhere. All of it is in SDK `b0392d9d`. No name and no code point changed.
+
 **Phase:** 2
 **Needs:** none
 **Surface:** no
-**Requested-by:** the completion review of section 10, gap 4
+**Requested-by:** the completion review of section 10, gap 4, and impossible/apps for the operator (1797981970247470-9b65ac)
+
+**Threat model:** Linux and WSL with Python 3.13 and pinned dependencies, and Linux CI offline. The network input is the public SDK repository at one commit with a green Build, checked by the digests of its archive and files. Its drawings, names and paths are untrusted: a script, a link, a foreign element, a path outside the archive and a code point used twice are refused. One session drafts and installs under the lock of the pack. The publisher takes only a stage whose checks passed. An interrupted install or publication is recovered from its journal.
 
 **Rules:**
 
 1. The four names and their drawings come from the SDK. Fonts draws none of them, so that every program shows the same icon.
-2. When the SDK has no drawing for them yet, the 29 changed drawings are adopted without them, and the four stay in `gaps.csv` with the message that asked for them.
+2. When the SDK has no drawing for them yet, the changed drawings are adopted without them, and the four stay in `gaps.csv` with the message that asked for them.
+3. The home icon is looked at by itself at 16, 20, 24, 32 and 48 px, regular and filled, beside the released one: the roof must end in a point and the house must not look squashed.
 
 **Build order:**
 
@@ -572,11 +577,12 @@ Impossible SDK `9d471f88` and later commits changed 29 drawings since the pin `f
 2. Pin the newest green SDK commit and judge its new and changed drawings. Done when: every manifest entry has a recorded verdict.
 3. Build, compare and publish Iodine. Done when: the isolated rebuild equals the published files and the whole test suite passes.
 
-- [ ] Ask impossible/apps for `U+F614` to `U+F617` with their Windows names. Done when: `helio show` prints the request and its id is in `docs/reviews/02-fonts/D02-T01-s11.md`. Cheaper substitute: a line in a guide.
+- [x] Ask impossible/apps for `U+F614` to `U+F617` with their Windows names. Done when: `helio show` prints the request and its id is in `docs/reviews/02-fonts/D02-T01-s11.md`. Cheaper substitute: a line in a guide.
 - [ ] Pin the commit in `families/iodine/source/symbols.json` with `draft-pin`. Done when: its Build run is green and recorded, and the archive and file hashes agree. Cheaper substitute: a commit whose Build is still running.
 - [ ] Judge each new and changed drawing with `tools/symbols.py judge` and look at groups of the same meaning. Done when: a test counts one verdict for each manifest entry. Cheaper substitute: keep the old verdicts.
 - [ ] Build the font and update `families/iodine/docs/gaps.csv`, the guides and both specimens. Done when: the tests derive the gap list from the Windows lists, the manifest and the verdicts, and it holds only names that the SDK has not drawn. Cheaper substitute: edit the number by hand.
 - [ ] Look at each changed symbol in the built font at 16, 20 and 32 px beside the released one. Done when: the sheet and what it shows are in `docs/reviews/02-fonts/iodine/`. Cheaper substitute: judge the SVG files alone.
+- [ ] Look at the ten houses at the sizes of rule 3. Done when: `docs/reviews/02-fonts/iodine/` holds the picture, and a test finds one highest point in the middle of Home. Cheaper substitute: the sheet of all changes.
 - [ ] Publish with `tools/iodine.py`. Done when: an isolated rebuild equals the published files and `python3 tools/symbols.py status` reports no change. Cheaper substitute: copy the files by hand.
 - [ ] Commit: `iodine: the next SDK drawings and the orientation icons`
 
