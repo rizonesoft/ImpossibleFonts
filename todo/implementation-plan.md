@@ -32,7 +32,7 @@ Sections: 17 | Checklist items: 121
 
 ### Phase 2: Font quality
 
-Sections: 23 | Checklist items: 154
+Sections: 24 | Checklist items: 164
 
 | Status | Reference   | Deliverable                                         | Needs                         | Items |
 | ------ | ----------- | --------------------------------------------------- | ----------------------------- | ----- |
@@ -45,6 +45,7 @@ Sections: 23 | Checklist items: 154
 | [x]    | D02 T01 §7  | Molybdenum measured against Marlett                 | windows-host                  | 6     |
 | [x]    | D02 T01 §8  | Iodine built from the approved symbols              | none                          | 7     |
 | [x]    | D02 T01 §9  | Sync and drift detection with the SDK's symbols     | none                          | 8     |
+| [ ]    | D02 T01 §10 | Iodine from the complete set of Impossible Symbols  | none                          | 10    |
 | [x]    | D02 T02 §1  | One checker run over all 35 families                | none                          | 7     |
 | [ ]    | D02 T02 §2  | Greek and Cyrillic in Calcium                       | windows-host, third-party     | 6     |
 | [x]    | D02 T02 §3  | Symbols and equations in Word                       | windows-host, office          | 7     |
@@ -60,6 +61,6 @@ Sections: 23 | Checklist items: 154
 | [x]    | D02 T02 §13 | Germanium line breaks at the eight width exceptions | windows-host                  | 5     |
 | [ ]    | D02 T02 §14 | Cesium features reach Cyrillic text                 | windows-host, display-session | 6     |
 
-Progress: 31/40 verified sections, 1 withdrawn, 6 ready to run now.
+Progress: 31/41 verified sections, 1 withdrawn, 7 ready to run now.
 
-Checklist: 251/275 items completed (includes Commit items).
+Checklist: 251/285 items completed (includes Commit items).

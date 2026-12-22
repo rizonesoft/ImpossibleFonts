@@ -2,7 +2,7 @@
 schema_version: 1
 id: system-fonts
 domain: 02-fonts
-status: done
+status: active
 title: "TODO-01 -- System Fonts"
 ---
 
@@ -41,6 +41,7 @@ title: "TODO-01 -- System Fonts"
 | 7 | §7 | Molybdenum measured against Marlett | D01 T02 §2 | [x] |
 | 8 | §8 | Iodine built from the approved symbols | §3 | [x] |
 | 9 | §9 | Sync and drift detection with the SDK's symbols | §8 | [x] |
+| 10 | §10 | Iodine from the complete set of Impossible Symbols | §9 | [ ] |
 
 ## 1. Selenium UI at interface sizes
 
@@ -468,6 +469,37 @@ Watch for subsequent CalculatorBackspace changes through `behind`. Until the com
 
 > **Verified:** 2026-12-19 | §9 | 1ae132a6bde648986b11ed0c555b7161633b2aa4
 > **Review:** `docs/reviews/d02-t01-s9.json`
+
+## 10. Iodine from the complete set of Impossible Symbols
+
+Impossible SDK has drawn every name of the Segoe Fluent Icons list: 1,573 symbols and 14 legacy aliases at 1,587 code points. `python3 tools/symbols.py status` reports 1,369 new and 18 changed drawings against the pinned set of section 8. The five symbols that section 3 sent back were redrawn in SDK `23e53583`. Adopt `fc0f3bd2`, or the newest later commit of its main branch whose Build is green, so the work is done once. Section 3 holds the rules for judging and section 8 those for building and publishing; both apply here unless a line below says otherwise.
+
+**Requested-by:** impossible/apps 1797934345798507-23883a, which replaces 1797934333828052-0c9d71
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Threat model:** Linux and WSL with pinned dependencies, and Linux CI offline. The only network input is the public SDK archive at one immutable commit, checked by hash. Reject missing, changed, duplicate, linked and unrecognized inputs with a nonzero exit, and leave the tracked records as they were. No script or external resource of the archive runs. One writer holds the tree and the lock of `tools/iodine.py`. A full disk, an interruption or an edited destination returns the prior set, and a retry succeeds. Nothing is written to the SDK or OS checkouts.
+
+**Build order:**
+
+1. Fetch and pin the green commit. Done when: its manifest, aliases, artists and drawings are bound by hash and its Build run is recorded.
+2. Judge the 1,369 new, the 18 changed and the five redrawn drawings. Done when: every manifest entry has a recorded verdict.
+3. Build, compare and publish Iodine. Done when: the isolated rebuild equals the published files and the whole test suite passes.
+
+- [ ] Pin the SDK commit in the record that `tools/symbols.py` reads. Done when: `gh run list` shows a green Build for that commit, `python3 tools/symbols.py status` names it, and a changed byte in the archive is refused. Cheaper substitute: a pin of a commit whose Build is still running.
+- [ ] Render the new and changed drawings with `tools/symbols.py` beside today's Iodine glyph, on both backgrounds at 16, 20 and 32 px. Done when: a card exists for each of them, and an empty slot is labelled as empty. Cheaper substitute: a sample.
+- [ ] Record a verdict for each drawing by the reviewer in `.conclave/reviewers.toml`, with the five answers and a reason, and a final look by the runner at groups of the same meaning. Done when: a test counts one verdict for each manifest entry and refuses a verdict whose drawing changed. Cheaper substitute: the verdicts of the SDK's own review.
+- [ ] Send each refused drawing back to impossible/apps as one finding with its name and reason. Done when: each refusal in the record holds a message id, and Iodine keeps its present glyph for that name. Cheaper substitute: one message without names.
+- [ ] Build Iodine from the approved drawings in `families/iodine/source/`. Done when: every approved entry and alias maps to its own drawing, each remaining Fluent glyph keeps its outline and advance, and a swapped, shifted or missing drawing fails the test. Cheaper substitute: compare glyph counts.
+- [ ] Fill the documented gaps in `families/iodine/docs/`: the 557 code points that had no icon. Done when: a test compares the gap list with the font, and the docs, the collection guide and both specimens state the measured counts. Cheaper substitute: edit the number by hand.
+- [ ] Look at every new symbol in the built font at 16, 20 and 32 px beside Selenium UI. Done when: the sheets and what they show are in `docs/reviews/02-fonts/iodine/`. Cheaper substitute: judge the SVG files alone.
+- [ ] Publish with `tools/iodine.py`, with version, change log, quality report and pack. Done when: an isolated rebuild equals the published files and `python3 tools/symbols.py status` reports no change. Cheaper substitute: copy the files by hand.
+- [ ] Show the new set on a private artifact page, as the owner asked on 2026-12-22 for new assets. Done when: the page is open in the owner's browser. Cheaper substitute: a list of names.
+- [ ] Commit: `iodine: the complete set of Impossible Symbols`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p "test_symbol*.py"` passes on the new font and rejects the released one, and `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0.
 
 ## Verification
 
