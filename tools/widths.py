@@ -162,7 +162,7 @@ def cyrillic_count(face, reference, *, grave_from_base=False):
     upper = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯЂЃЄЅІЇЈЉЊЋЌЍЎЏҐ"
     required = {str(ord(char)) for char in upper + upper.lower()}
     if grave_from_base:
-        # Georgia has no Cyrillic I with grave. Audit the two unpaired
+        # Georgia, Bookman Old Style and Century Schoolbook have no Cyrillic I with grave. Audit the two unpaired
         # advances independently before counting shared letters.
         widths = face["widths"].copy()
         for accented, base in zip("Ѝѝ", "Ии"):
@@ -256,6 +256,11 @@ def report(root, records, day):
             for style, face in faces.items():
                 if family["measured_from"][style] is not None:
                     entries.extend(["", f"{style} matches all {cyrillic_count(face, records[style])} Cyrillic letters."])
+        if slug in ("platinum", "boron", "cerium"):
+            for style, face in faces.items():
+                total = cyrillic_count(face, records[style], grave_from_base=slug != "platinum")
+                shared = "" if slug == "platinum" else "shared "
+                entries.extend(["", f"{style} matches all {total} {shared}Cyrillic letters."])
         if slug == "cesium":
             # The guide makes a separate per-style assertion for this alphabet.
             for style in faces:
@@ -377,6 +382,30 @@ def audit_breaks(root, records):
         raise Discrepancy("published Germanium line breaks differ from the comparison")
 
 
+SERIF_KERNING = "docs/reviews/02-fonts/serif/kerning.json"
+
+
+def verify_serif(rows, kerning):
+    from serif_text import TEXTS
+    if rows != [[style, language, True, True, kerning[style][language]] for style in sorted(kerning) for language in TEXTS]:
+        raise Discrepancy("serif Cyrillic lines changed")
+
+
+def audit_serif(root, records):
+    """Set Cyrillic text in the 12 serif styles and their originals, with kerning off and on."""
+    from serif import FAMILIES, PROOF
+    from serif_text import TEXTS
+    inventory = measure.inventory()
+    styles = {style: (slug, ref["file"]) for slug in FAMILIES for style, ref in sorted(inventory[slug].items()) if ref}
+    kerning = json.loads(measure.regular_input(root / SERIF_KERNING).read_bytes(), object_pairs_hook=measure.unique)
+    if len(styles) != 12 or styles.keys() != kerning.keys():
+        raise Discrepancy("serif paired styles changed")
+    rows, _ = compare_installed(
+        root, "serif", "tools/serif_windows.py", PROOF, dict(sorted(styles.items())),
+        [f"families/{slug}/docs/README.md" for slug in FAMILIES], dict(texts=TEXTS), records)
+    verify_serif(rows, kerning)
+
+
 def audit(root, records, *, emit=True):
     saved = measure.regular_input(root / "docs/widths.md").read_text(encoding="utf-8")
     day = saved.splitlines()[2].removeprefix("Measured on ").removesuffix(".")
@@ -387,6 +416,7 @@ def audit(root, records, *, emit=True):
         raise Discrepancy("width ledger or public layout differs" + (" for " + ", ".join(errors) if errors else ""))
 
     audit_breaks(root, records)
+    audit_serif(root, records)
 
 
 def main(argv):

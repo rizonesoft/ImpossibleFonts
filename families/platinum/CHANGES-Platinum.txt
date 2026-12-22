@@ -1,4 +1,4 @@
-Platinum 1.000 (15 December 2026): notice of changes, as the LaTeX Project Public License 1.3c
+Platinum 1.002 (22 December 2026): notice of changes, as the LaTeX Project Public License 1.3c
 (clause 6) asks of a modified version of the Work.
 
 Platinum is a MODIFIED VERSION of TeX Gyre Pagella 2.501 by the GUST e-foundry
@@ -25,3 +25,14 @@ Changes made by Rizonetech / Impossible OS:
 The build scripts in source/ make every change above from the unmodified original; see source/build_platinum.py.
 
 1.001 corrects the embedded description and release identifiers without changing glyph drawings or spacing.
+
+1.002 adds 96 Cyrillic letters and maps U+02BC to the right single quote.
+The letters are a MODIFIED VERSION of letters from P052 1.00 by URW++:
+(URW)++,Copyright 2014 by (URW)++ Design & Development
+P052 is used under the LaTeX Project Public License 1.3c, one of the three licences offered at
+https://github.com/twardoch/urw-core35-fonts/tree/a082838f2d2fabd376db60a50708a73cb13c1995
+by authorization of URW++. The unmodified files are in source/base/ and at that address.
+Changes to the letters: converted to TrueType outlines, scaled from 1000 to 2048 units per em, set to the advance widths
+of Palatino Linotype, narrowed where the ink did not fit, kerned for the new side bearings and hinted with ttfautohint.
+The letter U+045D is composed from the donor's U+0438 and its grave accent.
+URW++ does not support Platinum.

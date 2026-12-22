@@ -8,7 +8,7 @@ Exact means every shared advance matches. Partial means at least one differs. Un
 
 Max em is the largest absolute advance difference as a fraction of an em. The nine line indicators use = for agreement and ! for a difference. Read them as hhea ascent, descent and gap, then typographic ascent, descent and gap, Windows ascent and descent, then the useTypoMetrics flag.
 
-Shared character coverage SHA-256 `8284dd443a091f2993933884e447657b8626bc9e1fa5aa71dc7997d9f592ab9f`
+Shared character coverage SHA-256 `9d58a3f0aa96c4c8bdcb7d14a0874ff0c28fc05e3b85bcd70b75f32a9bc4eef2`
 
 ## Argon 1.102 (exact)
 
@@ -239,16 +239,24 @@ Public layout SHA-256 `0944ed892d182e39708bc4e7c2be143f40e1440010d6d0e4f9769a0e4
 | ArgonNarrow-Italic | direct | 656 | 0 | 0 | ========= |
 | ArgonNarrow-Regular | direct | 656 | 0 | 0 | ========= |
 
-## Platinum 1.001 (exact)
+## Platinum 1.002 (exact)
 
-Public layout SHA-256 `93676e39a05548589075adfd6d22bdff9ad78b8b3dcb19d549b62fa7349e6e3c`
+Public layout SHA-256 `84ec943e72fefb14e917a75c4208d3d8adea84cf016aeb53dcb5c896c9baa937`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
-| Platinum-Bold | direct | 663 | 0 | 0 | ========= |
-| Platinum-BoldItalic | direct | 663 | 0 | 0 | ========= |
-| Platinum-Italic | direct | 663 | 0 | 0 | ========= |
-| Platinum-Regular | direct | 663 | 0 | 0 | ========= |
+| Platinum-Bold | direct | 759 | 0 | 0 | ========= |
+| Platinum-BoldItalic | direct | 759 | 0 | 0 | ========= |
+| Platinum-Italic | direct | 759 | 0 | 0 | ========= |
+| Platinum-Regular | direct | 759 | 0 | 0 | ========= |
+
+Platinum-Bold matches all 96 Cyrillic letters.
+
+Platinum-BoldItalic matches all 96 Cyrillic letters.
+
+Platinum-Italic matches all 96 Cyrillic letters.
+
+Platinum-Regular matches all 96 Cyrillic letters.
 
 ## Gold 1.002 (partial)
 
@@ -442,27 +450,43 @@ Public layout SHA-256 `e217a9215655ed8003909a61b9652185841296bdaf05b1c815db24013
 | ArgonRounded-Regular | unpaired | null | null | null | null |
 | ArgonRounded-SemiBold | unpaired | null | null | null | null |
 
-## Boron 1.001 (partial)
+## Boron 1.002 (partial)
 
-Public layout SHA-256 `bb039af130d54e928932518fda62c8e855aad738e2fa32200d5f15206f7c76e9`
-
-| Style | Source | Equal | Different | Max em | Lines |
-| --- | --- | ---: | ---: | ---: | --- |
-| Boron-Bold | direct | 553 | 5 | 83/512 | ======!!= |
-| Boron-BoldItalic | direct | 552 | 6 | 235/2048 | ========= |
-| Boron-Italic | direct | 553 | 5 | 273/2048 | ========= |
-| Boron-Regular | direct | 555 | 3 | 213/2048 | ======!!= |
-
-## Cerium 1.001 (partial)
-
-Public layout SHA-256 `c23d938c4a464e6a3c645707179b42d4a9b8fe3ccde16c6ef9109f4ee9202ed7`
+Public layout SHA-256 `b841364cc773d34cea285600cdb9e462f448e7ca46225f7c9a0225c576de5787`
 
 | Style | Source | Equal | Different | Max em | Lines |
 | --- | --- | ---: | ---: | ---: | --- |
-| Cerium-Bold | direct | 551 | 7 | 389/2048 | ========= |
-| Cerium-BoldItalic | direct | 542 | 16 | 571/2048 | ========= |
-| Cerium-Italic | direct | 547 | 11 | 227/1024 | ========= |
-| Cerium-Regular | direct | 554 | 4 | 223/1024 | ========= |
+| Boron-Bold | direct | 647 | 5 | 83/512 | ======!!= |
+| Boron-BoldItalic | direct | 646 | 6 | 235/2048 | ========= |
+| Boron-Italic | direct | 647 | 5 | 273/2048 | ========= |
+| Boron-Regular | direct | 649 | 3 | 213/2048 | ======!!= |
+
+Boron-Bold matches all 94 shared Cyrillic letters.
+
+Boron-BoldItalic matches all 94 shared Cyrillic letters.
+
+Boron-Italic matches all 94 shared Cyrillic letters.
+
+Boron-Regular matches all 94 shared Cyrillic letters.
+
+## Cerium 1.002 (partial)
+
+Public layout SHA-256 `78bdc24880e595c9e7a582edf437f239bf504c2a3c23452d6b57b5bd48711b6f`
+
+| Style | Source | Equal | Different | Max em | Lines |
+| --- | --- | ---: | ---: | ---: | --- |
+| Cerium-Bold | direct | 645 | 7 | 389/2048 | ========= |
+| Cerium-BoldItalic | direct | 636 | 16 | 571/2048 | ========= |
+| Cerium-Italic | direct | 641 | 11 | 227/1024 | ========= |
+| Cerium-Regular | direct | 648 | 4 | 223/1024 | ========= |
+
+Cerium-Bold matches all 94 shared Cyrillic letters.
+
+Cerium-BoldItalic matches all 94 shared Cyrillic letters.
+
+Cerium-Italic matches all 94 shared Cyrillic letters.
+
+Cerium-Regular matches all 94 shared Cyrillic letters.
 
 ## Silicon 1.001 (partial)
 

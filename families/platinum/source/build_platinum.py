@@ -11,17 +11,20 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from respace import load_targets, make_plan, plan_scaling, apply_plan, apply_scaling, side_changes, rekern_exact, \
     set_vertical, sidebearing_report
 from additions import Builder
+from cyrillic_urw import extend
 
 # Keep the creation times of the original release.
 CREATED = {'Platinum-Bold': 3880186811, 'Platinum-BoldItalic': 3880186813, 'Platinum-Italic': 3880186809, 'Platinum-Regular': 3880186807}
-VERSION = "1.001"
+VERSION = "1.002"
+DONORS = {"Regular": "P052-Roman", "Italic": "P052-Italic", "Bold": "P052-Bold", "Bold Italic": "P052-BoldItalic"}
 STYLES = [("regular", "Regular", "PALA", 400), ("italic", "Italic", "PALAI", 400),
           ("bold", "Bold", "PALAB", 700), ("bolditalic", "Bold Italic", "PALABI", 700)]
 COPYRIGHT = ("Copyright 2006-2018 for TeX Gyre extensions by B. Jackowski, J.M. Nowacki, et al. (on behalf of TeX "
              "USERS GROUPS). Vietnamese characters were added by Han The Thanh. Modifications (c) 2026 Rizonetech / "
-             "Impossible OS.")
+             "Impossible OS. Cyrillic letters from P052: (URW)++,Copyright 2014 by (URW)++ Design & Development.")
 DESC = ("Platinum is the Impossible OS book serif. It is a modified version of TeX Gyre Pagella 2.501 "
         "(GUST Font License), renamed as that licence asks, with monotonic Greek, superscripts, subscripts, more fractions and TrueType hinting added. "
+        "Its Cyrillic letters come from P052 by URW++, under the LaTeX Project Public License 1.3c. "
         "It is not the original TeX Gyre Pagella and its authors do not support it.")
 LICENSE = ("This font is a modified version of TeX Gyre Pagella and is distributed under the GUST Font License "
            "(LaTeX Project Public License 1.3c with the GUST naming request). The unmodified TeX Gyre Pagella is "
@@ -152,7 +155,7 @@ def set_names(f, style, weight):
     nm.names = []
     rec = {0: COPYRIGHT, 1: fam, 2: style, 3: f'{VERSION};RZNT;{ps}', 4: f'{fam} {style}', 5: f'Version {VERSION}',
            6: ps, 8: 'Rizonetech / Impossible OS (modifications); GUST e-foundry (original TeX Gyre Pagella)',
-           9: 'B. Jackowski, J.M. Nowacki, et al. (TeX Gyre Pagella, after URW Palladio); Impossible OS modifications',
+           9: 'B. Jackowski, J.M. Nowacki, et al. (TeX Gyre Pagella, after URW Palladio); URW++ (Cyrillic, from P052); Impossible OS modifications',
            10: DESC, 11: 'https://rizonetech.com', 13: LICENSE,
            14: 'https://www.latex-project.org/lppl/'}
     for i, s in rec.items():
@@ -198,6 +201,8 @@ def main(src, metrics, out):
         flat = flatten_nested(f)
         marks = fix_mark_classes(f)
         set_vertical(f, refdata)
+        pairs = extend(f, {int(k): v for k, v in refdata['widths'].items()}, os.path.join(src, DONORS[style] + '.otf'))
+        log.append(f"  96 Cyrillic letters from {DONORS[style]}, {len(pairs)} kerned pairs")
         f['OS/2'].recalcAvgCharWidth(f)
         set_names(f, style, wt)
         log.append(f"  widths from {ref}: {len(tg)} glyphs for Palatino Linotype's characters, "

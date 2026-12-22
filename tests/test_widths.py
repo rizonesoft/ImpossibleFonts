@@ -507,6 +507,11 @@ class Claims(unittest.TestCase):
                     self.assertEqual(len(statics), 10)
                     self.assertCountEqual([s for s in body.splitlines() if "Cyrillic letters." in s],
                                           [f"{style} matches all 96 Cyrillic letters." for style in statics])
+                if slug in ("platinum", "boron", "cerium"):
+                    counted = "all 96" if slug == "platinum" else "all 94 shared"
+                    self.assertEqual(len(inventory[slug]), 4)
+                    self.assertCountEqual([s for s in body.splitlines() if "Cyrillic letters." in s],
+                                          [f"{style} matches {counted} Cyrillic letters." for style in inventory[slug]])
                 if slug == "nickel-mono":
                     paired = [style for style, ref in inventory[slug].items() if ref]
                     self.assertEqual(len(paired), 4)
@@ -545,6 +550,32 @@ class Claims(unittest.TestCase):
                 self.assertIn(f">{name}</td><td>{badge}</td>", index)
         for text in (index, registry, ledger, (ROOT / "README.md").read_text()):
             self.assertIn(f"{count} families match every shared advance across directly compared styles", text)
+
+    def test_serif_cyrillic(self):
+        import copy
+        for slug, grave in (("platinum", False), ("boron", True), ("cerium", True)):
+            for style in ("Regular", "Italic", "Bold", "BoldItalic"):
+                path = ROOT / f"families/{slug}/fonts/ttf/{slug.title()}-{style}.ttf"
+                with self.subTest(slug=slug, style=style), TTFont(path) as font:
+                    face = w.layout(font)
+                    original = copy.deepcopy(face)
+                    if grave:
+                        for letter in "Ѝѝ":
+                            del original["widths"][str(ord(letter))]
+                    self.assertEqual(w.cyrillic_count(face, original, grave_from_base=grave), 94 if grave else 96)
+                    for letter in "Ґя":
+                        moved = copy.deepcopy(original)
+                        moved["widths"][str(ord(letter))] += 1
+                        with self.assertRaisesRegex(ValueError, "incomplete Cyrillic match"):
+                            w.cyrillic_count(face, moved, grave_from_base=grave)
+                        del moved["widths"][str(ord(letter))]
+                        with self.assertRaisesRegex(ValueError, "incomplete Cyrillic inventory"):
+                            w.cyrillic_count(face, moved, grave_from_base=grave)
+                    if grave:
+                        moved = copy.deepcopy(face)
+                        moved["widths"][str(ord("ѝ"))] += 1
+                        with self.assertRaisesRegex(ValueError, "incorrect Cyrillic I with grave"):
+                            w.cyrillic_count(moved, original, grave_from_base=grave)
 
     def test_nickel_cyrillic(self):
         import copy
@@ -718,7 +749,7 @@ class Claims(unittest.TestCase):
         def change(path, *args, **kwargs):
             text = read(path, *args, **kwargs)
             if path == ROOT / "families/boron/docs/README.md":
-                return text.replace("| Regular | 555 of 558 |", "| Regular | 558 of 558 |")
+                return text.replace("| Regular | 649 of 652 |", "| Regular | 652 of 652 |")
             return text
         with patch.object(Path, "read_text", change), self.assertRaises(AssertionError):
             Claims("test_public_ledger").test_public_ledger()

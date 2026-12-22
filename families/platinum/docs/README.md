@@ -1,15 +1,16 @@
-# Platinum 1.001
+# Platinum 1.002
 
 [Current pack checks](../../../docs/quality/platinum.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
-[Measured widths](../../../docs/widths.md). 663 of 663 shared characters match in width across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
+[Measured widths](../../../docs/widths.md). 759 of 759 shared characters match in width across 4 directly compared styles. All line fields match. Shaping and fallback can change line breaks.
 
 Platinum is a calligraphic book serif for reports, letters and books that ask for **Palatino Linotype**.
 
-- Version: 1.001 (16 December 2026).
+- Version: 1.002 (22 December 2026).
 - Base: **TeX Gyre Pagella** 2.501 by the GUST e-foundry (B. Jackowski, J.M. Nowacki and others), itself
   based on URW Palladio. Taken unmodified from the `fonts-texgyre` 20180621 package, which carries the GUST
   release; the four OpenType files are in `source/base/`.
+- Cyrillic: **P052** 1.00 by URW++, taken unmodified from [the repository that carries the URW++ authorization](https://github.com/twardoch/urw-core35-fonts/tree/a082838f2d2fabd376db60a50708a73cb13c1995) and used under its LaTeX Project Public License 1.3c choice. The files P052-Roman, P052-Italic, P052-Bold and P052-BoldItalic are in `source/base/`.
 - Licence: **GUST Font License** (see `GUST-FONT-LICENSE.txt`), which is the LaTeX Project Public License
   1.3c (`lppl.txt`) plus a request to rename modified versions. Checked:
   - Modifying and redistributing is allowed under LPPL 1.3c.
@@ -51,7 +52,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
    already had nearly the same widths, but its punctuation, brackets, math signs, Greek and Vietnamese horn
    letters did not: 172 of the 571 characters the two fonts shared differed in Regular (157 to 192 in the
    other styles), 121 of them by more than 2% of an em. Text with quotes, brackets or numbers therefore ran
-   to different lengths. Now all 663 shared characters match.
+   to different lengths. Now all 759 shared characters match.
    ![](images/platinum-1-widths.png)
 2. **88 new glyphs per style**, for characters Palatino Linotype has and Pagella lacked, which used to fall
    back to another font:
@@ -79,9 +80,9 @@ proportional figures, fractions, slashed zero, ligatures and its stylistic sets.
 
 The private comparison checks shared advances and vertical spacing. The reference fonts and their measurements remain on the licensed host.
 
-- **Advance widths.** All 663 characters that Platinum and Palatino Linotype share take Palatino Linotype's
-  exact width in each of the four styles (663 of 663 in every style). Palatino Linotype has 400 more
-  characters that Platinum does not (Cyrillic, polytonic Greek and a few others, see Coverage).
+- **Advance widths.** All 759 characters that Platinum and Palatino Linotype share take Palatino Linotype's
+  exact width in each of the four styles (759 of 759 in every style). Palatino Linotype has 304 more
+  characters that Platinum does not (polytonic Greek, rare Cyrillic letters and a few others, see Coverage).
 - **Line spacing.** All four styles use their Palatino Linotype line measurements.
 - **How.** Only the space around each glyph changed: each outline moved sideways, with the width change shared
   between its side bearings in proportion to them. Accented letters follow their base letter. Mark
@@ -107,13 +108,21 @@ The private comparison checks shared advances and vertical spacing. The referenc
 
 ## Coverage
 
-1,291 characters per style (Pagella has 1,199): Western, Central and Eastern European Latin, Vietnamese,
-modern Greek, figures, currency, punctuation, arrows and a wide set of math symbols.
+1,388 characters per style (Pagella has 1,199): Western, Central and Eastern European Latin, Vietnamese,
+modern Greek, Cyrillic, figures, currency, punctuation, arrows and a wide set of math symbols.
+
+### Cyrillic
+
+[Microsoft's page for Palatino Linotype](https://learn.microsoft.com/en-us/typography/font-list/palatino-linotype) lists Latin, Greek and Cyrillic scripts and code page 1251. Platinum 1.002 adds the 96 letters of Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian in all four styles, and the Ukrainian apostrophe U+02BC.
+
+The letters come from [P052](https://github.com/twardoch/urw-core35-fonts/tree/a082838f2d2fabd376db60a50708a73cb13c1995), the later URW++ release of the design that TeX Gyre Pagella is based on. H and x have the same size in both, so the letters needed no change of scale or weight. Each one takes the advance of Palatino Linotype. A letter too wide for that advance is narrowed, and a narrower one grows by up to 15 percent. The upright strokes keep their weight either way. The narrowest is Ф in Regular, drawn at 89 percent of its natural width. The kerning is the donor's own, corrected so that each pair keeps its gap. In P052 Roman and Bold the letter ѝ lacks a serif that и has, so every style sets the donor's grave over its и instead. Kerning is the one thing that can move a line break against Palatino Linotype, in an application that has kerning turned on.
+
+The donor has no regional forms, so Bulgarian, Serbian and Macedonian text shows the Russian shapes. No native reader has reviewed the Cyrillic letters.
+
+### Not covered
 
 Not covered, though Palatino Linotype has them:
-- **Cyrillic** (about 150 characters). Pagella has none, and adding a Cyrillic alphabet to a Palladio design is
-  a design job, not a build step. Use **Gold** or **Titanium** as the fallback for Cyrillic (fallback list
-  `Platinum, Gold, serif`).
+- The rarer Cyrillic letters outside the six languages above.
 - Polytonic Greek (breathings and perispomeni), archaic Greek letters (ϐ Ϛ Ϝ Ϟ Ϡ, ͵ ͺ), Ə Ʒ ʒ, a few rare
   currency signs (₠ ₢ ₧), the ligatures ﬅ ﬆ, U+0312 and U+FFFC.
 
@@ -126,7 +135,7 @@ ss10, tnum, zero, plus kerning and mark positioning from Pagella.
   changed (257 to 302 per style) on before/after sheets with the advance marked.
 - The new Greek, fraction, superscript and punctuation glyphs were set in running text and at 120 px.
 - Text at 9 to 16 px with the Windows hinting: `docs/checks/waterfall-*.png`.
-- `source/verify_respace.py` against Palatino Linotype's widths: 663 of 663 widths match, 0 mark placement
+- `source/verify_respace.py` against Palatino Linotype's widths: 759 of 759 widths match, 0 mark placement
   differences, every kerned pair keeps its spacing, in all four styles.
 - OTS (the font sanitiser browsers use): all four fonts pass.
 - Fontbakery (`check-universal`, report in `docs/checks/fontbakery.txt`). What remains:
@@ -204,6 +213,7 @@ See [the source instructions](../source/README.md) for the pinned inputs, privat
 
 ## Version history
 
+- 1.002 adds the 96 Cyrillic letters and the Ukrainian apostrophe. The earlier characters keep their outlines, widths, kerning and features.
 - 1.001 corrects the embedded description and release identifiers without changing glyph drawings or spacing.
 
 - **1.000 (15 December 2026):** first release.

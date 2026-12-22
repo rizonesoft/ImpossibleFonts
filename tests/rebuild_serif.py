@@ -1,8 +1,10 @@
 """Exercise measured serif and handwriting builds with two open layout samples."""
 
+import copy
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -17,7 +19,25 @@ from rebuild_sans import ROOT, m, rb
 
 FAMILIES = "calcium germanium platinum boron cerium cesium copper gold silicon".split()
 LINE_ONLY = {"gold", "silicon"}
+CYRILLIC = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯЂЃЄЅІЇЈЉЊЋЌЍЎЏҐ"
+CYRILLIC += CYRILLIC.lower()
+GRAVE = {"Ѝ": "И", "ѝ": "и"}
+# The donor of each style. Palatino Linotype has every letter. The other two originals lack the letters with grave.
+DONORS = {
+    "platinum": dict(Regular="P052-Roman", Italic="P052-Italic", Bold="P052-Bold", BoldItalic="P052-BoldItalic"),
+    "boron": dict(Regular="URWBookman-Light", Italic="URWBookman-LightItalic", Bold="URWBookman-Demi",
+                  BoldItalic="URWBookman-DemiItalic"),
+    "cerium": dict(Regular="C059-Roman", Italic="C059-Italic", Bold="C059-Bold", BoldItalic="C059-BdIta"),
+}
 SIZES = dict(Small=8, Text=11, Subheading=16.739, Heading=21.043, Display=24.63, Banner=27.5)
+
+
+def cyrillic_widths(slug, name, shift):
+    """Open widths for the letters that the original has, moved by a different amount in every style."""
+    with TTFont(ROOT / f"families/{slug}/source/base/{DONORS[slug][name.split('-')[1]]}.otf") as donor:
+        cmap, metrics = donor.getBestCmap(), donor["hmtx"]
+        return {str(ord(c)): round(metrics[cmap[ord(c)]][0] * 2.048) + shift + i % 7
+                for i, c in enumerate(CYRILLIC) if slug == "platinum" or c not in GRAVE}
 
 
 def sample(delta):
@@ -38,6 +58,9 @@ def sample(delta):
                     for point, glyph in font.getBestCmap().items():
                         if point == 0x02BC or 0x370 <= point < 0x500:
                             widths[str(point)] = font["hmtx"][glyph][0] + shift
+                if slug in DONORS:
+                    widths = {k: v for k, v in widths.items() if chr(int(k)) not in CYRILLIC and k != "700"}
+                    widths.update(cyrillic_widths(slug, name, shift))
                 widths["65"] += shift
                 scale = 2 if slug in LINE_ONLY else 1
                 upm = font["head"].unitsPerEm
@@ -89,6 +112,12 @@ def check_widths(font, slug, name, records, work):
         with TTFont(work / f"base/Gelasio{suffix}[wght].ttf") as variable:
             fraction = variable.normalizeLocation({"wght": font["OS/2"].usWeightClass})["wght"]
             fraction = floatToFixedToFloat(fraction, 14)
+    if slug in DONORS:
+        cmap, metrics = font.getBestCmap(), font["hmtx"]
+        for c in CYRILLIC:
+            key = str(ord(c) if slug == "platinum" else ord(GRAVE.get(c, c)))
+            assert metrics[cmap[ord(c)]][0] == record["widths"][key], (name, c)
+        assert metrics[cmap[0x2BC]][0] == metrics[cmap[0x2019]][0], (name, "apostrophe")
     for code in codes:
         expected = record["widths"][str(code)]
         if slug == "germanium":
@@ -153,10 +182,34 @@ def batch(root, delta):
         exercise(root, slug, delta, data, path)
 
 
+def refuse_incomplete(root, slug, data, recipe, items):
+    """The isolated recipe must stop when the measurements lack one letter."""
+    short = copy.deepcopy(data)
+    first = next(iter(short["families"][slug].values()))
+    del first["widths"][str(ord("щ"))]
+    with tempfile.TemporaryDirectory(dir=root) as folder:
+        os.chmod(folder, 0o700)
+        path = m.publish(Path(folder), m.encode(short))
+        with (
+            patch.object(m, "directory", return_value=Path(folder)),
+            patch.object(m, "collect", return_value=short),
+            patch.dict(os.environ, IMPOSSIBLE_METRICS=path.stem),
+            patch.object(rb.runpy, "run_path", return_value={"selected": m.selected, "directory": m.directory}),
+        ):
+            try:
+                rb.rebuild(root, slug, recipe, items)
+            except (ValueError, subprocess.SubprocessError) as error:
+                assert not any(line.endswith(": hhea") for line in str(error).splitlines()), "built without a width"
+            else:
+                raise AssertionError("built without a width")
+
+
 def exercise(root, slug, delta, data, path):
     private = path.parent
     records = data["families"][slug]
     recipes, bases = rb.catalogue(ROOT)
+    if slug in DONORS and delta == 11:
+        refuse_incomplete(root, slug, data, recipes[slug], bases[slug])
     with (
         patch.object(m, "directory", return_value=private),
         patch.object(m, "collect", return_value=data),

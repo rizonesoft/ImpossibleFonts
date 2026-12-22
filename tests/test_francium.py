@@ -97,7 +97,8 @@ class Publication(unittest.TestCase):
         import francium
         import germanium
         import nickel
-        for publisher in (francium, germanium, nickel):
+        import serif
+        for publisher in (francium, germanium, nickel, serif):
             with self.subTest(publisher=publisher.__name__):
                 self.exercise_publisher(publisher)
 
@@ -144,6 +145,14 @@ class Publication(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "unreviewed|changed"):
                         publish()
                     p.write_bytes(saved)
+                # An edit of the last destination stops the publisher before it moves or writes anything.
+                (root / "c.ttf").write_bytes(b"edited")
+                with patch.object(tx, "replace", side_effect=AssertionError("replaced")), \
+                        self.assertRaisesRegex(ValueError, "changed"):
+                    publish()
+                self.assertEqual([tx.optional(root, key) for key in keys], [None, b"prior", b"edited"])
+                self.assertFalse((root / f.JOURNAL).exists())
+                (root / "c.ttf").write_bytes(b"prior")
                 temporary = os.fdopen
 
                 def short(*args, **kwargs):

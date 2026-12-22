@@ -335,7 +335,7 @@
     {
       "slug": "platinum",
       "width_claim": "exact",
-      "layout_sha256": "93676e39a05548589075adfd6d22bdff9ad78b8b3dcb19d549b62fa7349e6e3c",
+      "layout_sha256": "84ec943e72fefb14e917a75c4208d3d8adea84cf016aeb53dcb5c896c9baa937",
       "build": [["python3", "-I", "/recipe.py", "platinum"]],
       "measured_from": {
         "Platinum-Bold": {"file": "palab.ttf"},
@@ -347,9 +347,9 @@
       "name": "Platinum",
       "role": "document",
       "replaces": "Palatino Linotype, Palatino, Book Antiqua",
-      "base": "TeX Gyre Pagella",
-      "widths": "663 of 663 shared characters match in width across 4 directly compared styles. All line fields match.",
-      "version": "1.001",
+      "base": "TeX Gyre Pagella and P052",
+      "widths": "759 of 759 shared characters match in width across 4 directly compared styles. All line fields match.",
+      "version": "1.002",
       "licence": "LPPL-1.3c",
       "licence_files": [
         "CHANGES-Platinum.txt",
@@ -797,7 +797,7 @@
     {
       "slug": "boron",
       "width_claim": "partial",
-      "layout_sha256": "bb039af130d54e928932518fda62c8e855aad738e2fa32200d5f15206f7c76e9",
+      "layout_sha256": "b841364cc773d34cea285600cdb9e462f448e7ca46225f7c9a0225c576de5787",
       "build": [["python3", "-I", "/recipe.py", "boron"]],
       "measured_from": {
         "Boron-Bold": {"file": "BOOKOSB.TTF"},
@@ -809,9 +809,9 @@
       "name": "Boron",
       "role": "document",
       "replaces": "Bookman Old Style",
-      "base": "TeX Gyre Bonum",
-      "widths": "552 to 555 of 558 shared characters match in width across 4 directly compared styles. Some line fields differ.",
-      "version": "1.001",
+      "base": "TeX Gyre Bonum and URW Bookman",
+      "widths": "646 to 649 of 652 shared characters match in width across 4 directly compared styles. Some line fields differ.",
+      "version": "1.002",
       "licence": "LPPL-1.3c",
       "licence_files": [
         "CHANGES-Boron.txt",
@@ -822,7 +822,7 @@
     {
       "slug": "cerium",
       "width_claim": "partial",
-      "layout_sha256": "c23d938c4a464e6a3c645707179b42d4a9b8fe3ccde16c6ef9109f4ee9202ed7",
+      "layout_sha256": "78bdc24880e595c9e7a582edf437f239bf504c2a3c23452d6b57b5bd48711b6f",
       "build": [["python3", "-I", "/recipe.py", "cerium"]],
       "measured_from": {
         "Cerium-Bold": {"file": "SCHLBKB.TTF"},
@@ -834,9 +834,9 @@
       "name": "Cerium",
       "role": "document",
       "replaces": "Century Schoolbook",
-      "base": "TeX Gyre Schola",
-      "widths": "542 to 554 of 558 shared characters match in width across 4 directly compared styles. All line fields match.",
-      "version": "1.001",
+      "base": "TeX Gyre Schola and C059",
+      "widths": "636 to 648 of 652 shared characters match in width across 4 directly compared styles. All line fields match.",
+      "version": "1.002",
       "licence": "LPPL-1.3c",
       "licence_files": [
         "CHANGES-Cerium.txt",

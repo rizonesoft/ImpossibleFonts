@@ -974,7 +974,7 @@
    "name": "Boron",
    "role": "document",
    "replaces": "Bookman Old Style",
-   "version": "1.001",
+   "version": "1.002",
    "licence": "LPPL-1.3c",
    "protected": false
   },
@@ -1001,7 +1001,7 @@
    "name": "Cerium",
    "role": "document",
    "replaces": "Century Schoolbook",
-   "version": "1.001",
+   "version": "1.002",
    "licence": "LPPL-1.3c",
    "protected": false
   },
@@ -1145,7 +1145,7 @@
    "name": "Platinum",
    "role": "document",
    "replaces": "Palatino Linotype, Palatino, Book Antiqua",
-   "version": "1.001",
+   "version": "1.002",
    "licence": "LPPL-1.3c",
    "protected": false
   },
@@ -5729,8 +5729,8 @@
   {
    "file": "Boron-Bold.ttf",
    "slug": "boron",
-   "bytes": 364404,
-   "sha256": "b4fcdcd8658822ab8abd1d9579ae721cfb667505a6c3129260b7b9d73d3d3667",
+   "bytes": 402884,
+   "sha256": "5a98b4b5c3250bb197e1f431bd7b0ba22558f65c441ccb7dec76031fd621c504",
    "faces": [
     {
      "family": "Boron",
@@ -5750,12 +5750,16 @@
      "code_page_bits": [
       0,
       1,
+      2,
       4,
       7,
       8,
-      29
+      29,
+      49,
+      57
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -5786,7 +5790,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1235,
+     "characters": 1332,
      "embedding": 0,
      "index": 0
     }
@@ -5796,8 +5800,8 @@
   {
    "file": "Boron-BoldItalic.ttf",
    "slug": "boron",
-   "bytes": 400468,
-   "sha256": "55222a97b32acd645e36170e3170d811d4f7a4735eb09393fdc2d647b58a199a",
+   "bytes": 439260,
+   "sha256": "63a639654cdac3ec1f6fd2491e34025bbc31a576ecc2876210d1bb6b7b11ffd4",
    "faces": [
     {
      "family": "Boron",
@@ -5817,12 +5821,16 @@
      "code_page_bits": [
       0,
       1,
+      2,
       4,
       7,
       8,
-      29
+      29,
+      49,
+      57
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -5853,7 +5861,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1235,
+     "characters": 1332,
      "embedding": 0,
      "index": 0
     }
@@ -5863,8 +5871,8 @@
   {
    "file": "Boron-Italic.ttf",
    "slug": "boron",
-   "bytes": 370412,
-   "sha256": "6bb3445b103c1aecdfe8a54d86f305b0704a365b0708a9f7b088ddf8a6967c94",
+   "bytes": 409824,
+   "sha256": "d66def46c74912c67b912d360c1b979273a77905f2a977a8f1aa140927a7d3c6",
    "faces": [
     {
      "family": "Boron",
@@ -5884,12 +5892,16 @@
      "code_page_bits": [
       0,
       1,
+      2,
       4,
       7,
       8,
-      29
+      29,
+      49,
+      57
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -5920,7 +5932,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1235,
+     "characters": 1332,
      "embedding": 0,
      "index": 0
     }
@@ -5930,8 +5942,8 @@
   {
    "file": "Boron-Regular.ttf",
    "slug": "boron",
-   "bytes": 353708,
-   "sha256": "e144a6de241fca4f08f63d0c8665a6f80d5d87534c723ef7dcef6fdb1f275a49",
+   "bytes": 389812,
+   "sha256": "6038e45937683e7edfbb926ac4dede2f73bf63d21e946128398f5a2d4e6d4654",
    "faces": [
     {
      "family": "Boron",
@@ -5951,12 +5963,16 @@
      "code_page_bits": [
       0,
       1,
+      2,
       4,
       7,
       8,
-      29
+      29,
+      49,
+      57
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -5987,7 +6003,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1235,
+     "characters": 1332,
      "embedding": 0,
      "index": 0
     }
@@ -6717,8 +6733,8 @@
   {
    "file": "Cerium-Bold.ttf",
    "slug": "cerium",
-   "bytes": 418492,
-   "sha256": "cacb53fe6285ad54eb9b24d3a1af15b3f102f0a8dd59b2f5d1e673041cbf0c55",
+   "bytes": 460372,
+   "sha256": "a28a13a5145a5aecd08825374daa49badeadeb1241466c6d29deee9247ef3552",
    "faces": [
     {
      "family": "Cerium",
@@ -6738,12 +6754,16 @@
      "code_page_bits": [
       0,
       1,
+      2,
       4,
       7,
       8,
-      29
+      29,
+      49,
+      57
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -6774,7 +6794,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1235,
+     "characters": 1332,
      "embedding": 0,
      "index": 0
     }
@@ -6784,8 +6804,8 @@
   {
    "file": "Cerium-BoldItalic.ttf",
    "slug": "cerium",
-   "bytes": 432932,
-   "sha256": "d9bb1646305ec040ae6a9500f132b8a176dd633a351b2d5e139c9f042522bcb2",
+   "bytes": 471492,
+   "sha256": "ede4e78d4ab5b866c876e06c152858a688db136181cc2ac9b4b754224b3e40bc",
    "faces": [
     {
      "family": "Cerium",
@@ -6805,12 +6825,16 @@
      "code_page_bits": [
       0,
       1,
+      2,
       4,
       7,
       8,
-      29
+      29,
+      49,
+      57
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -6841,7 +6865,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1235,
+     "characters": 1332,
      "embedding": 0,
      "index": 0
     }
@@ -6851,8 +6875,8 @@
   {
    "file": "Cerium-Italic.ttf",
    "slug": "cerium",
-   "bytes": 411604,
-   "sha256": "6cd1c7c7f112bec39bf5df3d488da2a5a74aac46eb9301743e87d32b30d3a356",
+   "bytes": 448932,
+   "sha256": "fae2bb98556b359d0fbe7a208b35cdd05a3fe3340ca3797eebab63899c1a782b",
    "faces": [
     {
      "family": "Cerium",
@@ -6872,12 +6896,16 @@
      "code_page_bits": [
       0,
       1,
+      2,
       4,
       7,
       8,
-      29
+      29,
+      49,
+      57
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -6908,7 +6936,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1235,
+     "characters": 1332,
      "embedding": 0,
      "index": 0
     }
@@ -6918,8 +6946,8 @@
   {
    "file": "Cerium-Regular.ttf",
    "slug": "cerium",
-   "bytes": 385152,
-   "sha256": "febcc6dbb9d4a8711bfbef0f4d5d13d0f7e6edf06b0bef4faa2131c4671dfe58",
+   "bytes": 424360,
+   "sha256": "e7deb891f77866ac2751d1df1d2641d48081419e7154a314b824349134d0f5ec",
    "faces": [
     {
      "family": "Cerium",
@@ -6939,12 +6967,16 @@
      "code_page_bits": [
       0,
       1,
+      2,
       4,
       7,
       8,
-      29
+      29,
+      49,
+      57
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -6975,7 +7007,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1235,
+     "characters": 1332,
      "embedding": 0,
      "index": 0
     }
@@ -21468,8 +21500,8 @@
   {
    "file": "Platinum-Bold.ttf",
    "slug": "platinum",
-   "bytes": 490520,
-   "sha256": "e74446fbcd2fb48f8625870158cdd9969bdc11bfb799945dfd38de9f1e22cc91",
+   "bytes": 537852,
+   "sha256": "99a4d30444567b40e1b7b9efb076cdbe384825099d87833a7ce4ea693be8ab1e",
    "faces": [
     {
      "family": "Platinum",
@@ -21489,6 +21521,7 @@
      "code_page_bits": [
       0,
       1,
+      2,
       4,
       7,
       8,
@@ -21503,6 +21536,7 @@
       59
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -21533,7 +21567,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1291,
+     "characters": 1388,
      "embedding": 0,
      "index": 0
     }
@@ -21543,8 +21577,8 @@
   {
    "file": "Platinum-BoldItalic.ttf",
    "slug": "platinum",
-   "bytes": 524676,
-   "sha256": "376d0d241ca4303641c3d474c630a5149ce9322f76f921b44e03a051c8ddd87f",
+   "bytes": 571012,
+   "sha256": "7d92bcef125051b80dc4a27ba6566a7dd5947bdc230a11154388b9a253ae6cc3",
    "faces": [
     {
      "family": "Platinum",
@@ -21564,6 +21598,7 @@
      "code_page_bits": [
       0,
       1,
+      2,
       4,
       7,
       8,
@@ -21578,6 +21613,7 @@
       59
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -21608,7 +21644,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1291,
+     "characters": 1388,
      "embedding": 0,
      "index": 0
     }
@@ -21618,8 +21654,8 @@
   {
    "file": "Platinum-Italic.ttf",
    "slug": "platinum",
-   "bytes": 495236,
-   "sha256": "a9666ae2d99cbd81c046224236d8a36d13e7601ad903567c56b6846dabf1eda3",
+   "bytes": 542412,
+   "sha256": "b9386bfc9dd5706964090d2071e512592f208676d0f4b1079d1b564a346bb04a",
    "faces": [
     {
      "family": "Platinum",
@@ -21639,6 +21675,7 @@
      "code_page_bits": [
       0,
       1,
+      2,
       4,
       7,
       8,
@@ -21653,6 +21690,7 @@
       59
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -21683,7 +21721,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1291,
+     "characters": 1388,
      "embedding": 0,
      "index": 0
     }
@@ -21693,8 +21731,8 @@
   {
    "file": "Platinum-Regular.ttf",
    "slug": "platinum",
-   "bytes": 540496,
-   "sha256": "f893cffdb7dd13a9338831d26672b7808b78520539ee0e4c2fece7b5f94b1771",
+   "bytes": 588096,
+   "sha256": "4215a6a303c6bdf63c1c793255efbcb8ea7911a7d6f4a9bf76663b31dc7c1319",
    "faces": [
     {
      "family": "Platinum",
@@ -21714,6 +21752,7 @@
      "code_page_bits": [
       0,
       1,
+      2,
       4,
       7,
       8,
@@ -21728,6 +21767,7 @@
       59
      ],
      "scripts": [
+      "Cyrl",
       "Grek",
       "Latn"
      ],
@@ -21758,7 +21798,7 @@
        "assigned": 65
       }
      ],
-     "characters": 1291,
+     "characters": 1388,
      "embedding": 0,
      "index": 0
     }

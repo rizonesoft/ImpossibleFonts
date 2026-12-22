@@ -28,7 +28,7 @@ All 35 families now have [installed pack reports](../rebuild.md#checking-the-ins
 | 10 | Indium | Inter (and the default sans-serif) | Inter | Stands in for no Microsoft font; keeps Inter widths except I, l and some digits | 1.000 | OFL 1.1 | `indium/` | `site/indium/` |
 | 11 | Nickel Mono | Consolas | Inconsolata + Source Code Pro | Partial | 1.002 | OFL 1.1 | `nickel-mono/` | `site/nickel-mono/` |
 | 12 | Argon Narrow | Arial Narrow | Liberation Sans Narrow | Width match | 1.000 | GPL-2.0 with font exception | `argon-narrow/` | `site/argon-narrow/` |
-| 13 | Platinum | Palatino Linotype, Palatino, Book Antiqua | TeX Gyre Pagella | Width match | 1.000 | GUST Font License | `platinum/` | `site/platinum/` |
+| 13 | Platinum | Palatino Linotype, Palatino, Book Antiqua | TeX Gyre Pagella + P052 | Width match | 1.002 | GUST Font License | `platinum/` | `site/platinum/` |
 | 14 | Gold | Garamond | EB Garamond | Line spacing only | 1.002 | OFL 1.1 | `gold/` | `site/gold/` |
 | 15 | Cesium | Century Gothic | TeX Gyre Adventor | Line spacing, and widths for 98.8 to 99.7% of shared characters, Cyrillic included | 2.000 | GUST Font License | `cesium/` | `site/cesium/` |
 | 16 | Copper | Comic Sans MS, Comic Sans | Comic Neue | Line spacing, and widths for about 97 to 98% of shared characters | 1.000 | OFL 1.1 | `copper/` | `site/copper/` |
@@ -47,8 +47,8 @@ All 35 families now have [installed pack reports](../rebuild.md#checking-the-ins
 | 29 | Francium | Franklin Gothic | Libre Franklin | Static match | 1.002 | OFL 1.1 | francium | site/francium |
 | 30 | Barium | Bahnschrift | Barlow | Width match | 1.000 | OFL 1.1 | `barium/` | `site/barium/` |
 | 31 | Argon Rounded | Arial Rounded MT Bold | Argon 1.100 | Bold: width match (240 of 241); other weights keep Argon widths | 1.000 | OFL 1.1 | `argon-rounded/` | `site/argon-rounded/` |
-| 32 | Boron | Bookman Old Style | TeX Gyre Bonum | Width match | 1.000 | GUST Font License | `boron/` | `site/boron/` |
-| 33 | Cerium | Century Schoolbook | TeX Gyre Schola | Width match | 1.000 | GUST Font License | `cerium/` | `site/cerium/` |
+| 32 | Boron | Bookman Old Style | TeX Gyre Bonum + URW Bookman | Partial | 1.002 | GUST Font License | `boron/` | `site/boron/` |
+| 33 | Cerium | Century Schoolbook | TeX Gyre Schola + C059 | Partial | 1.002 | GUST Font License | `cerium/` | `site/cerium/` |
 | 34 | Silicon | Sitka (Small, Text, Subheading, Heading, Display, Banner) | Source Serif 4 | Line spacing only; Source Serif 4 widths (text rewraps 1 to 15%) | 1.000 | OFL 1.1 | `silicon/` | `site/silicon/` |
 | 35 | Bismuth | Terminal | Terminus, misc-fixed | 10 cells, CP437 | 1.001 | OFL 1.1 | `bismuth/` | `site/bismuth/` |
 
@@ -96,7 +96,7 @@ These are waiting on a decision or a test. Each family's `docs/README.md` has it
 - Calcium 1.101 has Cambria's exact widths and line spacing in all four styles (it had Caladea's in 1.000, which differed for 430 of 611 characters).
 - Silicon and Gold keep their bases' widths on purpose, so documents set in Sitka or Garamond rewrap.
 - Calcium needs native-reader review of Greek and Cyrillic.
-- No Greek or Cyrillic in Iridium, Barium, Copper; no Cyrillic in Platinum, Boron, Cerium; no Greek in Nickel Mono other than µ; no Greek in Francium.
+- No Greek or Cyrillic in Iridium, Barium, Copper; no Greek in Nickel Mono other than µ; no Greek in Francium.
 - Argon's README names Helvetica Neue as an optional stand-in, but no rule maps it.
 
 **Left as is from 1.100:**

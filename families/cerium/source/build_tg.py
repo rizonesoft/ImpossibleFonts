@@ -11,14 +11,17 @@ from respace import plan_scaling, load_targets, make_plan, apply_plan, apply_sca
 from tgbuild import otf_to_ttf, scale_symbols, NO_SCALE, ALWAYS_SCALE, repack_greek_caps, flatten_nested, fix_mark_classes
 from additions_tg import TGBuilder
 import wgl4
+from cyrillic_urw import extend
 
 # Keep the creation times of the original release.
 CREATED = {'Cerium-Bold': 3880189861, 'Cerium-BoldItalic': 3880189863, 'Cerium-Italic': 3880189860, 'Cerium-Regular': 3880189858}
-VERSION = "1.001"
+VERSION = "1.002"
 
 FAMILIES = {
     'boron': dict(
         family='Boron', base='texgyrebonum', base_name='TeX Gyre Bonum', base_version='2.004', ref_name='Bookman Old Style',
+        donor='URW Bookman', letters=dict(regular='URWBookman-Light', italic='URWBookman-LightItalic',
+                                          bold='URWBookman-Demi', bolditalic='URWBookman-DemiItalic'),
         styles=[("regular", "Regular", "BOOKOS", 400), ("italic", "Italic", "BOOKOSI", 400),
                 ("bold", "Bold", "BOOKOSB", 700), ("bolditalic", "Bold Italic", "BOOKOSBI", 700)],
         copyright=("Copyright 2006, 2009 for TeX Gyre extensions by B. Jackowski and J.M. Nowacki (on behalf of TeX "
@@ -28,6 +31,7 @@ FAMILIES = {
         what='the Impossible OS warm, sturdy book serif'),
     'cerium': dict(
         family='Cerium', base='texgyreschola', base_name='TeX Gyre Schola', base_version='2.005', ref_name='Century Schoolbook',
+        donor='C059', letters=dict(regular='C059-Roman', italic='C059-Italic', bold='C059-Bold', bolditalic='C059-BdIta'),
         styles=[("regular", "Regular", "CENSCBK", 400), ("italic", "Italic", "SCHLBKI", 400),
                 ("bold", "Bold", "SCHLBKB", 700), ("bolditalic", "Bold Italic", "SCHLBKBI", 700)],
         copyright=("Copyright 2006, 2009 for TeX Gyre extensions by B. Jackowski and J.M. Nowacki (on behalf of TeX "
@@ -184,9 +188,11 @@ def set_names(f, cfg, style, weight):
            f"available from https://www.gust.org.pl/projects/e-foundry/tex-gyre and CTAN.")
     nm = f['name']
     nm.names = []
-    rec = {0: cfg['copyright'], 1: fam, 2: style, 3: f'{VERSION};RZNT;{ps}', 4: f'{fam} {style}', 5: f'Version {VERSION}',
+    desc += f" Its Cyrillic letters come from {cfg['donor']} by URW++, under the LaTeX Project Public License 1.3c."
+    credit = f" Cyrillic letters from {cfg['donor']}: (URW)++,Copyright 2014 by (URW)++ Design & Development."
+    rec = {0: cfg['copyright'] + credit, 1: fam, 2: style, 3: f'{VERSION};RZNT;{ps}', 4: f'{fam} {style}', 5: f'Version {VERSION}',
            6: ps, 8: f"Rizonetech / Impossible OS (modifications); GUST e-foundry (original {cfg['base_name']})",
-           9: cfg['designer'], 10: desc, 11: 'https://rizonetech.com', 13: lic, 14: 'https://www.latex-project.org/lppl/'}
+           9: f"{cfg['designer']}; URW++ (Cyrillic, from {cfg['donor']})", 10: desc, 11: 'https://rizonetech.com', 13: lic, 14: 'https://www.latex-project.org/lppl/'}
     for i, s in rec.items():
         nm.setName(s, i, 3, 1, 0x409)
     os2 = f['OS/2']
@@ -260,6 +266,8 @@ def main(key, src, metrics, out):
         widths = {int(k): v for k, v in refdata['widths'].items()}
         drawn = wgl4.add_all(f, widths, (f['OS/2'].usWinAscent, f['OS/2'].usWinDescent))
         draw_notdef(f)
+        pairs = extend(f, widths, os.path.join(src, cfg['letters'][fn] + '.otf'))
+        log.append(f"  96 Cyrillic letters from {cfg['letters'][fn]}, {len(pairs)} kerned pairs")
         f['OS/2'].recalcAvgCharWidth(f)
         set_names(f, cfg, style, wt)
         log.append(f"  widths from {ref}: {len(tg)} glyphs for {cfg['ref_name']}'s characters, "

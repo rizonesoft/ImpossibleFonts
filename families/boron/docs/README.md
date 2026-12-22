@@ -1,15 +1,16 @@
-# Boron 1.001
+# Boron 1.002
 
 [Current pack checks](../../../docs/quality/boron.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
-[Measured widths](../../../docs/widths.md). 552 to 555 of 558 shared characters match in width across 4 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
+[Measured widths](../../../docs/widths.md). 646 to 649 of 652 shared characters match in width across 4 directly compared styles. Some line fields differ. Shaping and fallback can change line breaks.
 
 Boron is a sturdy old-style serif for headings, school documents and posters that ask for **Bookman Old Style**.
 
-- Version: 1.001 (16 December 2026).
+- Version: 1.002 (22 December 2026).
 - Base: **TeX Gyre Bonum** 2.004 by the GUST e-foundry (B. Jackowski, J.M. Nowacki and others), itself based on
   URW Bookman (URW Bookman L). Taken unmodified from the `fonts-texgyre` 20180621 package, which carries the GUST release; the four
   OpenType files are in `source/base/`.
+- Cyrillic: **URW Bookman** 1.00 by URW++, taken unmodified from [the repository that carries the URW++ authorization](https://github.com/twardoch/urw-core35-fonts/tree/a082838f2d2fabd376db60a50708a73cb13c1995) and used under its LaTeX Project Public License 1.3c choice. The files URWBookman-Light, URWBookman-LightItalic, URWBookman-Demi and URWBookman-DemiItalic are in `source/base/`.
 - Licence: **GUST Font License** (see `GUST-FONT-LICENSE.txt`), which is the LaTeX Project Public License 1.3c
   (`lppl.txt`) plus a request to rename modified versions. Checked:
   - Modifying and redistributing is allowed under LPPL 1.3c.
@@ -47,7 +48,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
    Bookman Old Style's widths, so ordinary text ran to the same length. Its arrows, math signs, Greek, № and a few rare
    letters did not: 39 to 68 of the 429 characters the two fonts shared differed per style
    (31 to 59 of them by more than 2% of an em), and the 129 characters TeX Gyre Bonum lacked fell back to other fonts.
-   Now 552 to 555 of the 558 shared characters match in each style.
+   Now 646 to 649 of the 652 shared characters match in each style.
    ![](images/boron-1-widths.png)
 2. **108 new glyphs per style** built from TeX Gyre Bonum's own parts, for characters Bookman Old Style has and TeX Gyre Bonum lacked:
    - modern Greek with accents: ά έ ή ί ό ύ ώ, ϊ ϋ ΐ ΰ, Ά Έ Ή Ί Ό Ύ Ώ, Ϊ Ϋ, the tonos ΄ and dialytika tonos ΅,
@@ -72,16 +73,16 @@ figures, fractions, slashed zero, ligatures and its stylistic sets.
 
 The private comparison checks shared advances and vertical spacing. The reference fonts and their measurements remain on the licensed host.
 
-- **Advance widths.** Of the 558 characters Boron and Bookman Old Style share:
+- **Advance widths.** Of the 652 characters Boron and Bookman Old Style share:
 
   | Style | Same width as Bookman Old Style | Keep their own width |
   |-------|------|------|
-  | Regular | 555 of 558 | Γ γ µ |
-  | Italic | 553 of 558 | Ĳ Π λ χ µ |
-  | Bold | 553 of 558 | Δ Σ ŀ ſ µ |
-  | Bold Italic | 552 of 558 | Ĳ Π λ μ ℓ µ |
+  | Regular | 649 of 652 | Γ γ µ |
+  | Italic | 647 of 652 | Ĳ Π λ χ µ |
+  | Bold | 647 of 652 | Δ Σ ŀ ſ µ |
+  | Bold Italic | 646 of 652 | Ĳ Π λ μ ℓ µ |
 
-  Bookman Old Style has about 113 more characters that Boron does not: Cyrillic and a few control and private-use codes (see Coverage).
+  Bookman Old Style has about 19 more characters that Boron does not, among them a few control and private-use codes (see Coverage).
 - **Line spacing.** All four styles preserve the reference line height. Regular and Bold shift the Windows line box down to protect descenders.
 - **How.** Only the space around each glyph changed: each outline moved sideways, with the width change shared
   between its side bearings in proportion to them. Accented letters follow their base letter. Component
@@ -100,12 +101,20 @@ The private comparison checks shared advances and vertical spacing. The referenc
 
 ## Coverage
 
-1,235 characters per style (TeX Gyre Bonum has 1,053): Western, Central and Eastern European Latin, Vietnamese, modern
-Greek, figures, currency, punctuation, arrows, math symbols, and the WGL4 box drawing and symbol set.
+1,332 characters per style (TeX Gyre Bonum has 1,053): Western, Central and Eastern European Latin, Vietnamese, modern
+Greek, Cyrillic, figures, currency, punctuation, arrows, math symbols, and the WGL4 box drawing and symbol set.
+
+### Cyrillic
+
+[Microsoft's page for Bookman Old Style](https://learn.microsoft.com/en-us/typography/font-list/bookman-old-style) lists code page 1251 and the DOS Cyrillic pages 855 and 866. Boron 1.002 adds the 96 letters of Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian in all four styles, and the Ukrainian apostrophe U+02BC.
+
+The letters come from [URW Bookman](https://github.com/twardoch/urw-core35-fonts/tree/a082838f2d2fabd376db60a50708a73cb13c1995), the later URW++ release of the design that TeX Gyre Bonum is based on. H and x have the same size in both, so the letters needed no change of scale or weight. Each one takes the advance of Bookman Old Style. A letter too wide for that advance is narrowed, and a narrower one grows by up to 15 percent. The upright strokes keep their weight either way. The narrowest is Љ in Regular, drawn at 76 percent of its natural width. Bookman Old Style has no Ѝ ѝ, so they take the widths of И и. The kerning is the donor's own, corrected so that each pair keeps its gap. Kerning is the one thing that can move a line break against Bookman Old Style, in an application that has kerning turned on.
+
+The donor has no regional forms, so Bulgarian, Serbian and Macedonian text shows the Russian shapes. No native reader has reviewed the Cyrillic letters.
+
+### Not covered
 
 Not covered, though Bookman Old Style has them:
-- **Cyrillic** (94 characters). TeX Gyre Bonum has none, and drawing a Cyrillic alphabet to match it is a design job, not
-  a build step. Use **Titanium** or **Gold** as the fallback for Cyrillic (fallback list `Boron, Titanium, serif`).
 - A few control and private-use code points.
 
 OpenType features: aalt, c2sc, dlig, frac, liga, lnum, locl, onum, pnum, salt, smcp, ss01 to ss04, tnum, zero,
@@ -133,7 +142,7 @@ plus kerning and mark positioning from TeX Gyre Bonum.
 - **Clipping in older Windows apps.** Bookman Old Style's win limits are lower or shallower than some of TeX Gyre Bonum's glyphs:
   Ǻ Ǘ Ǚ Ǜ and the stacked Vietnamese capitals (Ẩ Ể Ổ, up to about 290 units above), Å in Regular and Bold, and comma-below and cedilla letters (Ģ Ķ Ļ Ņ Ŗ Ș Ț), ą ę and a few Greek letters below. GDI apps that clip to those limits can cut them; browsers, DirectWrite, macOS and Linux do not clip.
 - The Greek accents and the new superscripts, subscripts and fractions were placed by rule from TeX Gyre Bonum's own parts
-  and have not been reviewed by a native Greek reader. No Cyrillic or polytonic Greek.
+  and have not been reviewed by a native Greek reader. No polytonic Greek.
 - The box drawing and symbol glyphs are plain geometric drawings, drawn to sit with TeX Gyre Bonum's letters but not in its own hand.
 - Hinting is ttfautohint's, not hand-tuned.
 
@@ -168,6 +177,10 @@ Windows registry (`substitution/boron-font-substitutes.reg`, under
 ## Building
 
 See [the source instructions](../source/README.md) for the pinned inputs, private selection and isolated rebuild command.
+
+## Release 1.002
+
+1.002 adds the 96 Cyrillic letters and the Ukrainian apostrophe. The earlier characters keep their outlines, widths, kerning and features.
 
 ## Release 1.001
 

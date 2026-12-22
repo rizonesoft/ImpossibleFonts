@@ -67,6 +67,8 @@ command -p python3 -I tools/rebuild.py calcium germanium platinum boron cerium c
 
 Each family also builds on its own. The source README lists inputs and a measured runtime. Gold and Silicon keep the advances of their open bases. Gold uses Regular for upright weights other than the directly measured Bold, and Italic for slanted weights. Its modern line box uses the selected horizontal header metrics, with extra room for descenders in GDI. Silicon uses its own mapped record for each size and weight and both variable defaults. The two published variable web files retain the VF suffix.
 
+Platinum, Boron and Cerium 1.002 keep the TeX Gyre outlines and add Cyrillic from the pinned P052, URW Bookman and C059 files before hinting. All three recipes use [one module](../families/platinum/source/cyrillic_urw.py), which the launcher stages for Boron and Cerium.
+
 Nickel Mono 1.002 keeps the Inconsolata masters and adds Cyrillic from the pinned Source Code Pro roman before the italics are slanted. See its [recipe](../families/nickel-mono/source/README.md).
 
 Germanium 1.103 retains the Gelasio masters and adds Greek and Cyrillic from both pinned Source Serif 4 sources before cutting the static weights. See its [recipe](../families/germanium/source/README.md).

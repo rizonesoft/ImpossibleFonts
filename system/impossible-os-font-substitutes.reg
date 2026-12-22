@@ -1,6 +1,6 @@
 Windows Registry Editor Version 5.00
 
-; Impossible OS fonts 2.022: FontSubstitutes entries for 34 families (22 December 2026).
+; Impossible OS fonts 2.023: FontSubstitutes entries for 34 families (22 December 2026).
 ; IMPORTANT: Windows applies a substitute even when the original font is installed.
 ; Import this file only on a system (such as Impossible OS) where the fonts named on the left are NOT
 ; installed. On a stock Windows PC, delete the lines for fonts that are present before importing.
