@@ -400,16 +400,18 @@ The operator decided on 2026-12-22 at 20:44: "Speed tests and low resource usage
 
 **Measured 2026-12-22 on commit 23ef66c, with the computer busy, as a first look:** the least processor time of seven runs. One file and 13 glyphs at 16 px load in 0.08 to 0.71 ms. A text of 1,940 characters is laid out in 0.05 to 0.52 ms, and in 2.25 ms for Neodymium. The fonts of one family take from 0.01 MB (Molybdenum) to 115.76 MB (Neodymium), and the 264 files of the pack take 172 MB. The seven families from Neon to Vanadium were not timed. The GitHub check of 94658fa took 44 minutes from start to end, and its longest job 42.
 
+**Corrected 2026-12-22 after the plan review:** the first version gave every limit a tenth, refused a zero, asked seven runs of a build and held no limit for all builds together. These rules replace it.
+
 **Rules:**
 
-1. Each family has its limits in one file, `tests/fixtures/speed.json`. A family without limits fails, and so does a limit without a family.
-2. A limit is the measured value plus a tenth. A larger one needs a reason beside it.
-3. Processor time counts, never the clock, and the least of seven runs counts. Each time is divided by that of a fixed task run beside it, so a slow or busy computer changes both.
-4. Work is counted where time is not steady enough: bytes of each file, glyphs, layout lookups, points of the largest glyph and instructions. These are the same on every computer.
-5. Sizes are held for every file of `fonts/`. Load and layout are timed on the installed formats: TTF, OTF and TTC, each face of a collection.
-6. `tools/speed.py` writes nothing. `measure` prints the values as JSON in the form of the fixture, and a person puts them there. `check` exits 0 when all hold, 1 with one line for each value over its limit, and 2 when it cannot measure.
-7. The time of a build is the processor time of its process tree, `resource.RUSAGE_CHILDREN`, divided by the same fixed task. It is compared after the fonts are, so a slow build never hides a wrong font, and nothing that was built is taken away.
-8. The time of the full build is taken from the runs that happen anyway, `tools/rebuild.py --all` and the Pack workflow. No extra build runs for it.
+1. A family has one budget. Each value below is the most that any face of the family costs, or the sum over its files, so a slower face counts wherever it stands in a collection. A small file that grows inside the budget is no fault.
+2. `tests/fixtures/speed.json` holds what was measured, as `measure` prints it. `check` computes the limits. A count or a size may grow by a tenth, rounded up to a whole number. A time may double. A measured zero stays zero: a family without layout lookups or instructions fails when it gets one. Raising a budget is a changed line in that file, with the reason in the commit.
+3. Work is counted: bytes of the installed files in `system/`, bytes of the web fonts, glyphs, layout lookups, points of the largest glyph with its components, and bytes of instructions. Points of CFF and CFF2 glyphs are counted from their drawn outline, and their instructions are 0. A bitmap-only file has 0 points. These counts are the same on every computer and find gradual growth.
+4. Load and layout are timed on each installed face. Load opens the face in FreeType and renders the first 13 mapped glyphs at 16 px, or at the only size of a bitmap font. Layout shapes one text for each script with 20 or more characters in the font, each with its own script and direction, made of 400 characters of that script in a fixed shuffled order. A symbol font is shaped as one text of the script `Zyyy`.
+5. A time is processor time, the least of seven, divided by the least of seven of the same work on the reference font `tests/fixtures/symbols/Iodine-Regular.ttf`. A family over its time is measured again, and it fails only when three rounds in a row are over.
+6. A build is one sample. `tools/rebuild.py` takes the processor time of each family's process tree from `resource.RUSAGE_CHILDREN` and divides it by a fixed hashing task that it times at the start. A build may take double its measured value, and the whole of `--all` one and a half times the measured sum. All families are built and compared first. Then an overrun ends the run with 1 and names each value. It never stops a comparison or a retirement, and it prints a family name and two numbers only.
+7. `tools/speed.py` writes nothing. `check` exits 0 when all hold, 1 with one line for each value over its limit, and 2 when an input is missing, linked, damaged or doubled, or a value is absent, negative, not finite or not a number. It prints no traceback.
+8. The unit tests run `check` on the published fonts, so each Pack run compares them.
 
 **Phase:** 2
 **Needs:** none
@@ -417,21 +419,25 @@ The operator decided on 2026-12-22 at 20:44: "Speed tests and low resource usage
 
 **Threat model:** Linux and WSL with pinned dependencies, and Linux CI. The inputs are the published fonts of this checkout and the fixture of limits. One reader, no network and no change to any font. A missing font, a linked or special file, an unreadable fixture, a doubled key, a limit of zero or a value that is not a number stops the check with a nonzero exit. A busy computer must not turn a good font red: the counts decide, and a time must be over its limit in three rounds before it fails. No private measurement and no Windows font is read.
 
+**Corrected 2026-12-22, the threat model of the build part:** the paragraph above describes `tools/speed.py`. The time limit of builds lives inside `tools/rebuild.py`, which reads private measurements and Windows references for some families and may fetch a pinned base. It keeps its own isolation and lock. The timing adds no input to a recipe and no path, digest or measured width to its output.
+
 **Build order:**
 
-1. Measure all 35 families and write the limits. Done when: the fixture holds a value for each file size, count and time, and a second measurement stays below every limit.
+1. Measure all 35 families and write the budget. Done when: the fixture holds every value for every family, and a second measurement stays below every limit.
 2. Add the check and its planted faults. Done when: each fault fails its own limit and the published fonts pass.
-3. Hold the time of the full build and of the workflow jobs. Done when: a build that takes too long is reported as a failure with its family.
+3. Hold the time of each build, of all builds and of the workflow jobs. Done when: an overrun is reported after all fonts are compared.
 
-- [ ] Write `tools/speed.py` with `measure` and `check`. Done when: `measure` prints for each family its bytes, glyphs, lookups, points, instructions, load time and layout time, for each file of `families/*/fonts/`. Cheaper substitute: one style of each family.
-- [ ] Lay out text of the family's own scripts and symbols in `tools/speed.py`, with kerning and marks on. Done when: a test shows that every script of a font's layout table occurs in its text. Cheaper substitute: the same English sentence for all.
-- [ ] Record the limits in `tests/fixtures/speed.json`. Done when: a test finds one entry for each family of `pack/families.json`, refuses a missing or extra one, and three measurements in a row stay below. Cheaper substitute: one limit for all families.
-- [ ] Add `tests/test_speed.py` to the suite that GitHub runs. Done when: the Pack run is green with it, and it takes less than two minutes there. Cheaper substitute: a command that somebody runs by hand.
-- [ ] Plant a fault for file size in `tests/test_speed.py`: a font with a padded table. Done when: the check names the family, the value and the limit. Cheaper substitute: a changed limit.
-- [ ] Plant a fault for load time and one for layout time in `tests/test_speed.py`: a glyph with 200,000 points, and a layout rule that runs 2,000 lookups on each letter. Done when: each fails on its count and on its time. Cheaper substitute: a pause in the test.
-- [ ] Hold the time of each family's build in `tools/rebuild.py`. Done when: each build prints its processor time, a family over its limit in `tests/fixtures/speed.json` ends the run with a nonzero exit after the fonts are compared, and a planted slow recipe shows it. Cheaper substitute: the time of the whole run alone.
-- [ ] Set `timeout-minutes` of each job in `.github/workflows/pack.yml` from its measured time. Done when: each one is at most twice the longest of the last ten green runs, and a test reads the file and refuses a job without one. Cheaper substitute: keep 60 minutes for all.
-- [ ] Tell a contributor in `docs/rebuild.md` how to measure and when a limit may rise. Done when: the page names the two commands and the reason that a rise needs. Cheaper substitute: a comment in the fixture.
+- [ ] Write `tools/speed.py` with `measure`, which prints the six counts and two times of each family. Done when: a test copies the output into a fixture and `check` accepts it. Cheaper substitute: one style of each family.
+- [ ] Shape each script by itself in `tools/speed.py`. Done when: a test shows that every script with 20 characters occurs, that all its characters are in the font, and that the text changes its width when kerning is off in each family that has kerning. Cheaper substitute: the same English sentence for all.
+- [ ] Record `tests/fixtures/speed.json`. Done when: three checks in a row pass on a busy computer. Cheaper substitute: one limit for all families.
+- [ ] Refuse a damaged input in `check`. Done when: a missing and an extra family, a missing value, a doubled key, a Boolean, a negative and an infinite number, a linked, a missing and a damaged font each give exit 2 and one line. Cheaper substitute: the family names alone.
+- [ ] Run `check` on the published fonts in `tests/test_speed.py`. Done when: the test calls the command, the Pack run is green with it, and it takes less than two minutes there. Cheaper substitute: a command that somebody runs by hand.
+- [ ] Plant a fault for each count in `tests/test_speed.py`: a padded table, an added glyph, a lookup, a glyph with 60,000 points and added instructions, one of them in the last face of a collection, and a first lookup in a font without any. Done when: each one fails its own value alone, and a value at exactly its limit passes. Cheaper substitute: a changed limit.
+- [ ] Plant a fault for load time and one for layout time in `tests/test_speed.py`, with the counts of the faulty font as the budget: a glyph with 60,000 points among the first 13, and 2,000 lookups on each letter. Done when: each fails on its time alone, one slow round passes, and three slow rounds fail. Cheaper substitute: a pause in the test.
+- [ ] Time each family's build in `tools/rebuild.py` and pass the module to the staged copies of the tests. Done when: a planted slow recipe is named, a sum over its limit fails while each family passes, and a wrong font after a slow family is still reported. Cheaper substitute: the time of the whole run alone.
+- [ ] Measure the build of all 35 families once and record it in `tests/fixtures/speed.json`. Done when: the file holds a value for each family and the sum. Cheaper substitute: the open families alone.
+- [ ] Set `timeout-minutes` of each job in `.github/workflows/pack.yml` from the longest time in its green runs, up to ten, as recorded in `tests/fixtures/speed.json`. Done when: a test refuses a job without a limit, a job without a record, and a limit over double the record rounded up to five minutes, the Windows job and every matrix part included. Cheaper substitute: keep 60 minutes for all.
+- [ ] Tell a contributor in `docs/rebuild.md` how to measure and when a budget may rise. Done when: the page names the two commands and where the reason goes. Cheaper substitute: a comment in the fixture.
 - [ ] Commit: `tests: speed and size limits of every family`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest tests.test_speed` passes on the published fonts and rejects each planted fault, and `uv run --no-project --with-requirements tools/requirements.txt python tools/speed.py check` exits 0.

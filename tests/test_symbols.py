@@ -1,9 +1,11 @@
 """Offline checks for reviewed SDK drawings and the historical comparison face."""
+import contextlib
 from contextlib import redirect_stderr
 import io
 import json
 import os
 from pathlib import Path
+import resource
 import subprocess
 import sys
 import tempfile
@@ -371,6 +373,7 @@ class JudgedSymbols(unittest.TestCase):
         self.review = s.symbol_review
         self.names = [f"N{i}" for i in range(30)]
         self.cards = {n: n.encode() for n in self.names}
+        self.subjects = {n: s.digest(card) for n, card in self.cards.items()}
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.folder = Path(folder.name) / "answers"
@@ -382,7 +385,7 @@ class JudgedSymbols(unittest.TestCase):
                                   reason=f"The drawing of {n} is clear and even") for n in names]}
 
     def run_judge(self, ask=None, **options):
-        return self.review.judge(ROOT, self.folder, self.names, self.cards, ask=ask or self.answer, workers=1, **options)
+        return self.review.judge(ROOT, self.folder, self.cards, self.subjects, ask=ask or self.answer, workers=1, **options)
 
     def test_faulty_batches(self):
         names = self.names[:3]
@@ -414,10 +417,60 @@ class JudgedSymbols(unittest.TestCase):
         (self.folder / "half.json.partial").write_bytes(b'{"verdicts": [')
         self.assertEqual(self.run_judge().keys(), set(self.names))
         self.assertEqual(sorted(self.asked), sorted(self.names))
-        self.cards["N3"] = b"redrawn"
+        self.subjects["N3"] = s.digest(b"redrawn")
         del self.asked[:]
         self.run_judge()
         self.assertEqual(self.asked, ["N3"])
+
+    def test_disk_full_while_saving(self):
+        """The system itself cuts the write of a batch short, whatever way the file is written."""
+        soft, hard = resource.getrlimit(resource.RLIMIT_FSIZE)
+        resource.setrlimit(resource.RLIMIT_FSIZE, (1000, hard))
+        try:
+            with self.assertRaises(OSError):
+                self.run_judge()
+        finally:
+            resource.setrlimit(resource.RLIMIT_FSIZE, (soft, hard))
+        self.assertTrue(self.asked)
+        self.assertEqual(list(self.folder.glob("*.json")), [])
+        self.assertEqual(self.run_judge().keys(), set(self.names))
+
+    def test_links_and_doubled_fields_are_refused(self):
+        outside = self.folder.with_name("outside")
+        outside.mkdir()
+        self.folder.symlink_to(outside)
+        with self.assertRaisesRegex(ValueError, "unsafe"):
+            self.run_judge()
+        self.assertEqual((list(outside.iterdir()), self.asked), ([], []))
+        self.folder.unlink()
+        target = outside / "kept"
+        target.write_bytes(b"kept")
+        for name in ("approvals.json", "approvals.json.partial"):
+            link = outside / name
+            link.symlink_to(target)
+            with self.assertRaisesRegex(ValueError, "unsafe"):
+                self.review.save(outside / "approvals.json", b"new")
+            link.unlink()
+        self.assertEqual(target.read_bytes(), b"kept")
+        self.run_judge()
+        saved = min(self.folder.glob("*.json"))
+        data = saved.read_bytes()
+        saved.write_bytes(data.replace(b'"judgment": "approve"', b'"judgment": "refuse", "judgment": "approve"', 1))
+        with self.assertRaisesRegex(ValueError, "duplicate judgment"):
+            self.run_judge()
+        target.write_bytes(data)
+        saved.unlink()
+        saved.symlink_to(target)
+        with self.assertRaisesRegex(ValueError, "unsafe"):
+            self.run_judge()
+
+    def test_subject(self):
+        row, svg = {"name": "Add", "codepoint": "U+E710"}, b"<svg/>"
+        full = (row, "Claude Opus", {}, svg, b"card")
+        self.assertEqual(self.review.subject(*full), self.review.subject(*full))
+        for i, other in enumerate((dict(row, codepoint="U+E711"), "Claude", {"U+E70C": "Add"}, svg + b" ", b"other")):
+            self.assertNotEqual(self.review.subject(*full), self.review.subject(*full[:i], other, *full[i + 1:]))
+        self.assertEqual(self.review.subject(*full), self.review.subject(row, "Claude Opus", {"U+E70C": "Back"}, svg, b"card"))
 
     def test_repeated_reason_is_asked_again(self):
         def repeat(pinned, names, cards, notes):
@@ -456,11 +509,14 @@ class JudgedSymbols(unittest.TestCase):
         pin = {"files": {s.drawing(n): n * 64 for n in rows}}
         artists = dict.fromkeys(rows, "Claude Opus")
         old = {"A": dict(entry=rows["A"], artist="Claude Opus", sha256="A" * 64, reason="kept")}
-        self.assertEqual(self.review.worklist(pin, rows, artists, old), ["B", "C"])
+        fresh = self.review.worklist(pin, rows, artists, old, {}, {})
+        self.assertEqual(fresh, ["B", "C"])
+        for now, then in (({"U+E70C": "A"}, {}), ({}, {"U+E70C": "A"}), ({"U+E70C": "A"}, {"U+E70D": "A"})):
+            self.assertEqual(self.review.worklist(pin, rows, artists, old, now, then), ["A", "B", "C"])
         found = {v["name"]: v for v in self.answer(None, ["B", "C"], None, "")["verdicts"]}
         cards = {"B": b"b", "C": b"c"}
         def join(vetoes):
-            return self.review.records(pin, rows, artists, old, found, cards, vetoes, [], "2026-12-22",
+            return self.review.records(pin, rows, artists, old, fresh, found, cards, vetoes, [], "2026-12-22",
                                        lambda *a: {"id": "sent"})
         result = join({"C": "Reads as the letter D"})
         self.assertIs(result["A"], old["A"])
@@ -468,6 +524,47 @@ class JudgedSymbols(unittest.TestCase):
         self.assertEqual((result["C"]["judgment"], result["C"]["message"]), ("approve", "sent"))
         with self.assertRaisesRegex(ValueError, "veto"):
             join({"A": "unchanged"})
+        for reason in (None, "", " ", 0, False, []):
+            with self.assertRaisesRegex(ValueError, "veto of C without a reason"):
+                join({"C": reason})
+
+    def test_draft_with_two_artists_passes_the_installer(self):
+        """A fresh draft goes through with the files that the command writes itself, and nobody judges own work."""
+        names = ("Add", "Cancel", "Settings")
+        vendored = s.decode(s.input_file(s.SOURCE / "approvals.json"))
+        rows = {n: vendored[n]["entry"] for n in names}
+        artists = {"Add": "Claude Opus", "Cancel": "Claude Opus", "Settings": "Codex"}
+        files = {s.drawing(n): s.input_file(s.SOURCE / "sdk" / s.drawing(n)) for n in names}
+        files |= {"icons/README.md": b"", "icons/legacy-aliases.json": b'{"U+E70C": "Add"}'}
+        pin = {"sdk": "0" * 40, "files": {k: s.digest(v) for k, v in files.items()}}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            draft, source = root / "build/draft", root / "families/iodine/source"
+            draft.mkdir(parents=True)
+            (source / "sdk/icons").mkdir(parents=True)
+            (root / ".conclave").mkdir()
+            (root / ".conclave/reviewers.toml").write_bytes((ROOT / ".conclave/reviewers.toml").read_bytes())
+            (source / "sdk/icons/legacy-aliases.json").write_text("{}")
+            old = {n: dict(vendored[n], artist="Claude Opus") for n in ("Add", "Cancel")}
+            (source / "approvals.json").write_text(json.dumps(old))
+            (draft / "symbols.json").write_text(json.dumps(pin))
+            baseline = (FIX / "Iodine-Regular.ttf").read_bytes()
+            with patch.object(s, "ROOT", root), patch.object(s, "SOURCE", source), \
+                    patch.object(s, "historical_baseline"), \
+                    patch.object(s, "proposed_inputs", return_value=(files, rows, artists, baseline)), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaisesRegex(ValueError, "Claude's verdicts on Settings"):
+                    s.judge_draft(draft, self.answer)
+                self.assertEqual(self.asked, [])
+                own = self.answer(None, ["Settings"], None, "")
+                (draft / "claude.json").write_text(json.dumps(own))
+                del self.asked[:]
+                s.judge_draft(draft, self.answer)
+                self.assertEqual(self.asked, ["Add"])
+                records, receipts = (s.decode(s.input_file(draft / n)) for n in ("approvals.json", "receipts.json"))
+                self.assertEqual({n: r["judge"] for n, r in records.items()},
+                                 {"Add": "Codex", "Cancel": "Codex", "Settings": "Claude"})
+                self.assertEqual(s.decisions(pin, rows, artists, records, receipts), list(names))
 
 
 class ImportedSymbols(unittest.TestCase):

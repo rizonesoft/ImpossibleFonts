@@ -40,7 +40,7 @@ SIZES = (16, 20, 24, 32, 48, 80)
 THEMES = (("#F3F3F3", "#1B1B1B"), ("#202020", "#FFFFFF"))
 sys.path.insert(0, str(SOURCE))
 from iodine_inputs import (METADATA, QUESTIONS, decisions, delivery_key, decode, digest, drawing, finding,
-                           inventory, reconcile, require, svg_mask, validate_svg, check_slots)
+                           inventory, judge_of, reconcile, require, svg_mask, validate_svg, check_slots)
 from names import slots
 import sdk_history
 import symbol_review
@@ -252,7 +252,7 @@ def dispositions(previous, records, pin):
     require(receipts.keys() == ended, "missing or unexpected removal decisions")
     for name, r in receipts.items():
         require(r["previous"] == previous[name]["sha256"] and r["sdk"] == pin["sdk"]
-                and r["judge"] == "Codex" and r["verdict"] == "remove"
+                and r["judge"] == records.get(name, {}).get("judge", "Codex") and r["verdict"] == "remove"
                 and isinstance(r["reason"], str) and r["reason"].strip(), f"invalid removal {name}")
 
 
@@ -292,34 +292,47 @@ def render_draft(draft, action, output):
     ramp.publish(output, images)
 
 
-def judge_draft(draft):
+def judge_draft(draft, ask=symbol_review.ask):
     """Judge the new and changed drawings of a draft and write its approvals and removal decisions."""
     require(draft.parent == ROOT / "build" and draft.name != "..", "expected build subdirectory")
     pin = decode(input_file(draft / "symbols.json"))
     previous = decode(input_file(SOURCE / "approvals.json"))
     historical_baseline(pin)
     files, rows, artists, baseline = proposed_inputs(pin)
-    names = symbol_review.worklist(pin, rows, artists, previous)
+    aliases = decode(files["icons/legacy-aliases.json"])
+    names = symbol_review.worklist(pin, rows, artists, previous, aliases,
+                                   decode(input_file(SOURCE / "sdk/icons/legacy-aliases.json")))
     face = ft.Face(io.BytesIO(baseline))
     cards = {n: card(rows[n], files[drawing(n)], face) for n in names}
+    subjects = {n: symbol_review.subject(rows[n], artists[n], aliases, files[drawing(n)], cards[n]) for n in names}
     used = [r["reason"] for n, r in previous.items() if n in rows and n not in cards]
-    found = symbol_review.judge(ROOT, draft / "answers", names, cards, files["icons/README.md"].decode(), used)
 
     def optional(name, empty):
-        return decode(input_file(draft / name)) if (draft / name).exists() else empty
+        return decode(input_file(draft / name)) if os.path.lexists(draft / name) else empty
+
+    # The reviewer judges Claude's drawings. Claude, the runner, judges the others and saves the verdicts itself.
+    own = [n for n in names if judge_of(artists[n]) == "Claude"]
+    given = optional("claude.json", {"verdicts": []})
+    require([v["name"] for v in given["verdicts"]] == own,
+            f"claude.json must hold Claude's verdicts on {', '.join(own) or 'nothing'}, in this order")
+    found = {v["name"]: v for v in symbol_review.check(own, given)}
+    found |= symbol_review.judge(ROOT, draft / "answers", {n: c for n, c in cards.items() if n not in found}, subjects,
+                                 files["icons/README.md"].decode(), aliases,
+                                 [*used, *(v["reason"] for v in found.values())], ask)
 
     # The runner's own refusals after the group view, by name with the reason.
     vetoes = optional("vetoes.json", {})
     receipts = optional("receipts.json", [])
-    records = symbol_review.records(pin, rows, artists, previous, found, cards, vetoes, receipts,
+    records = symbol_review.records(pin, rows, artists, previous, names, found, cards, vetoes, receipts,
                                     date.today().isoformat(), reconcile)
     refused = {n: r for n, r in records.items() if r["verdict"] == "refuse"}
-    pin["removals"] = [dict(name=n, previous=old["sha256"], sdk=pin["sdk"], judge="Codex", verdict="remove",
+    pin["removals"] = [dict(name=n, previous=old["sha256"], sdk=pin["sdk"], judge=records[n]["judge"], verdict="remove",
                             reason=records[n]["reopened"] or records[n]["reason"])
                        for n, old in previous.items() if old["verdict"] == "approve" and n in refused]
     evidence = {n + ".png": cards[n] for n in refused if n in cards}
     for name, data in {"symbols.json": (json.dumps(pin, indent=2) + "\n").encode(),
-                       "approvals.json": (json.dumps(records, indent=2) + "\n").encode(), **evidence}.items():
+                       "approvals.json": (json.dumps(records, indent=2) + "\n").encode(),
+                       "receipts.json": (json.dumps(receipts, indent=2) + "\n").encode(), **evidence}.items():
         symbol_review.save(draft / name, data)
     unsent = [n for n, r in refused.items() if not r["message"]]
     print(f"{len(names)} judged, {len(rows) - len(refused)} of {len(rows)} approved, {len(refused)} refused, "

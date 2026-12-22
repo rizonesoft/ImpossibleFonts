@@ -171,6 +171,11 @@ def reconcile(messages, name, record):
     return {k: matches[0][k] for k in ("id", "key", "from", "to", "kind", "body")}
 
 
+def judge_of(artist):
+    """No model judges its own drawing."""
+    return "Codex" if re.search(r"\bclaude\b", artist, re.I) else "Claude"
+
+
 def decisions(pin, rows, artists, records, receipts):
     require(records.keys() == rows.keys() == artists.keys(), "missing or unexpected verdict")
     ids = unique((msg["id"], msg) for msg in receipts)
@@ -179,7 +184,7 @@ def decisions(pin, rows, artists, records, receipts):
         r = records[name]
         require(r["entry"] == row and r["sha256"] == pin["files"][drawing(name)], f"stale verdict {name}")
         require(
-            r["artist"] == artists[name] and r["judge"] == ("Codex" if re.search(r"\bclaude\b", artists[name], re.I) else "Claude"),
+            r["artist"] == artists[name] and r["judge"] == judge_of(artists[name]),
             f"wrong artist or judge for {name}",
         )
         require(
