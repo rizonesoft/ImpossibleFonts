@@ -542,6 +542,12 @@ The contract:
 5. Before publication: the licensed width audit, the isolated rebuild of Lutetium Mono equal to the staged files, the pack and site checks, the quality report without a new finding, and a look at the accents from 9 to 16 px and large. The retirement that proves sections 9 to 11 and 14 covers this release too.
 6. A **Planned** row names a section that exists and is still open, which the test reads from `todo/`. The findings file names the commit of each closure and the document that holds each dated decision of the owner.
 
+**Corrected 2026-12-22 after round 1:** Lutetium Mono 1.003 goes further than the third point above.
+
+1. Every combining accent of Latin, Greek and Cyrillic has a place on every letter, digit and sign in all four styles, and takes no cell. DejaVu's own places stay. The rest follow its rule: the middle of the cell, at the top or the foot of the letter.
+2. The letters i and j, Cyrillic ones too, lose their dot under an accent. Underlines join from cell to cell, and a tie spans two letters.
+3. No outline moves by more than one unit of 2048 in any style.
+
 **Build order:**
 
 1. Collect them. Done when: `docs/limits.md` has one row for each.
