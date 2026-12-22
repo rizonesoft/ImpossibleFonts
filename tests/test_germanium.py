@@ -376,61 +376,72 @@ class GermaniumWrapping(unittest.TestCase):
                 widths.check_marks(face, dict(other, widths=changed))
 
     @staticmethod
-    def wide_marks():
-        """Open stand-in for Georgia: Germanium whose eight marks take space, as spacing glyphs."""
+    def style(name):
+        return checked(ROOT / f"families/germanium/fonts/ttf/{name}.ttf")
+
+    @classmethod
+    def wide_marks(cls, name):
+        """Open stand-in for one Georgia style: our font whose eight marks take space, as spacing glyphs."""
         import io
-        font = TTFont(ROOT / "families/germanium/fonts/ttf/Germanium-Regular.ttf")
+        import widths
+        font = TTFont(io.BytesIO(cls.style(name)))
         cmap, classes = font.getBestCmap(), font["GDEF"].table.GlyphClassDef.classDefs
-        for cp in (768, 769, 770, 774, 776, 779, 780, 806):
+        for cp in widths.GERMANIUM_MARKS:
             classes[cmap[cp]] = 1
             font["hmtx"][cmap[cp]] = 900, font["hmtx"][cmap[cp]][1]
         stream = io.BytesIO()
         font.save(stream)
         return stream.getvalue()
 
-    def expected_rows(self, rows):
-        import widths
-        full = [[style, *row[1:]] for style in widths.GERMANIUM_STYLES for row in rows]
-        widths.verify_breaks(full)
-        return full
+    def width_of(self, data, spoil=lambda text: text):
+        font = hb.Font(hb.Face(data))
+
+        def width(text):
+            buf = hb.Buffer()
+            buf.add_str(spoil(text))
+            buf.guess_segment_properties()
+            hb.shape(font, buf)
+            self.assertTrue(all(info.codepoint for info in buf.glyph_infos))
+            return sum(position.x_advance for position in buf.glyph_positions)
+        return width
 
     def test_boundary_matrix(self):
+        """17 samples in each of the four styles, all shaped from that style's own font."""
         import germanium_windows as native
         import widths
+        words, styles = widths.GERMANIUM_WORDS, widths.GERMANIUM_STYLES
+        self.assertEqual((len(words), len(set(words)), len(styles)), (17, 17, 4))
+        self.assertEqual(len({self.style(name) for name in styles}), 4)
+        fonts = {name: (self.style(name), self.wide_marks(name)) for name in styles}
 
-        def measure(data, spoil=lambda text: text):
-            font = hb.Font(hb.Face(data))
+        def matrix(changed=None, faces=None):
+            rows = []
+            for name in styles:
+                pair = faces(*fonts[name]) if name == changed else map(self.width_of, fonts[name])
+                rows += native.rows(name, words, list(pair))
+            return rows
 
-            def width(text):
-                buf = hb.Buffer()
-                buf.add_str(spoil(text))
-                buf.guess_segment_properties()
-                hb.shape(font, buf)
-                self.assertTrue(all(info.codepoint for info in buf.glyph_infos))
-                return sum(position.x_advance for position in buf.glyph_positions)
-            return width
+        def unmarked(text):
+            return "".join(c for c in text if ord(c) not in widths.GERMANIUM_MARKS)
 
-        ours = checked(ROOT / "families/germanium/fonts/ttf/Germanium-Regular.ttf")
-        wide = self.wide_marks()
-        words = widths.GERMANIUM_WORDS
-        self.assertEqual((len(words), len(set(words))), (17, 17))
-        good = native.rows("Germanium-Regular", words, [measure(ours), measure(wide)])
-        full = self.expected_rows(good)
-
-        for label, faces in (
-                ("dropped mark", [measure(ours), measure(wide, lambda text: "".join(c for c in text if ord(c) not in widths.GERMANIUM_MARKS))]),
-                ("same font twice", [measure(ours), measure(ours)]),
-                ("swapped fonts", [measure(wide), measure(ours)])):
-            with self.subTest(label), self.assertRaises(widths.Discrepancy):
-                self.expected_rows(native.rows("Germanium-Regular", words, faces))
+        full = matrix()
+        widths.verify_breaks(full)
+        for name in styles:
+            for label, faces in (
+                    ("dropped mark", lambda ours, wide: [self.width_of(ours), self.width_of(wide, unmarked)]),
+                    ("same font twice", lambda ours, wide: [self.width_of(ours), self.width_of(ours)]),
+                    ("swapped fonts", lambda ours, wide: [self.width_of(wide), self.width_of(ours)])):
+                with self.subTest(label, style=name), self.assertRaises(widths.Discrepancy):
+                    widths.verify_breaks(matrix(name, faces))
+        ours, wide = fonts["Germanium-Italic"]
         with self.assertRaisesRegex(ValueError, "invalid wrap control"):
-            native.rows("Germanium-Regular", words, [measure(ours, lambda text: text.replace(" today", "")), measure(wide)])
+            native.rows("Germanium-Italic", words, [self.width_of(ours, lambda text: text.replace(" today", "")), self.width_of(wide)])
         for changed in (full[:-1], full + full[:1], full[::-1], full[:1] + full[:1] + full[2:]):
             with self.assertRaises(widths.Discrepancy):
                 widths.verify_breaks(changed)
 
     def test_windows_helper_on_open_fonts(self):
-        """The real helper in DirectWrite, with an open font in place of Georgia."""
+        """The real helper in DirectWrite, with open fonts in place of the four Georgia styles."""
         import base64
         import json
         import widths
@@ -439,17 +450,17 @@ class GermaniumWrapping(unittest.TestCase):
         python = windows_host.python()
         if not python or not windows_host.met("windows"):
             self.skipTest("needs a Windows host")
-        ours = base64.b64encode(checked(ROOT / "families/germanium/fonts/ttf/Germanium-Regular.ttf")).decode()
-        wide = base64.b64encode(self.wide_marks()).decode()
         helper = win.support(["wslpath", "-w", str(ROOT / "tools/germanium_windows.py")], text=True).strip()
-        for original, equal in ((wide, True), (ours, False)):
-            packet = dict(pairs=[["Germanium-Regular", original, ours]], words=widths.GERMANIUM_WORDS)
-            rows = win.invoke([python, "-I", "-B", helper, "--open"], json.dumps(packet).encode())
-            if equal:
-                self.expected_rows(rows)
-            else:
-                with self.assertRaises(widths.Discrepancy):
-                    self.expected_rows(rows)
+
+        def compare(spoiled=None):
+            pairs = [[name, *(base64.b64encode(data).decode() for data in (
+                self.style(name) if name == spoiled else self.wide_marks(name), self.style(name)))]
+                     for name in widths.GERMANIUM_STYLES]
+            return win.invoke([python, "-I", "-B", helper, "--open"],
+                              json.dumps(dict(pairs=pairs, words=widths.GERMANIUM_WORDS)).encode())
+        widths.verify_breaks(compare())
+        with self.assertRaises(widths.Discrepancy):
+            widths.verify_breaks(compare("Germanium-BoldItalic"))
 
     def test_replaced_reference(self):
         import germanium_windows as native
