@@ -32,8 +32,8 @@ GREEK = ("ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλ
          "\u0384\u0385")
 SAME = {0x37E: 0x3B, 0x387: 0xB7}  # The Greek question mark and the raised dot are the Latin glyphs.
 APOSTROPHE = {0x2BC: 0x2019}
-PUNCT = ".,:;!?)]}»«\"'-\u2013\u2014’”“‘"
-QUOTES = "\"'’”“‘"
+PUNCT = ".,:;!?)]}»«\"'-\u2013\u2014’”“‘\u02bc"
+QUOTES = "\"'’”“‘\u02bc"
 PLAIN = {"Ѝ": "И", "ѝ": "и"}
 SINGLE = "т"  # Its Bulgarian and Serbian form has three stems, which close up in the cell of the standard letter.
 PAGES = {2: "cp1251", 3: "cp1253", 48: "cp869", 49: "cp866", 57: "cp855", 60: "cp737"}  # OS/2 bit of each page.
@@ -638,7 +638,7 @@ def extend(font, widths, path, letters, log, plain=()):
                 script_record(font[key].table, tag)
     if forms:
         offer(font, forms)
-    pairs = kerning(font, masters, letters, names, theirs, forms, variable)
+    pairs = kerning(font, masters, letters, names, theirs, forms, cmap, variable)
     mapped = font.getBestCmap().keys()
     blocks = {bit for bit, wanted in ((7, GREEK), (9, CYRILLIC)) if {ord(c) for c in wanted} <= mapped}
     font["OS/2"].setUnicodeRanges(font["OS/2"].getUnicodeRanges() | blocks)
@@ -647,11 +647,11 @@ def extend(font, widths, path, letters, log, plain=()):
     log.append(f"  {len(added)} characters added, {sum(map(len, forms.values()))} regional shapes, {pairs} kerned pairs")
 
 
-def kerning(font, masters, letters, names, theirs, forms, variable):
-    """Append the donor's kerning as one lookup of the kern feature."""
+def kerning(font, masters, letters, names, theirs, forms, before, variable):
+    """Append the donor's kerning as one lookup of the kern feature. Two characters of the release keep their spacing."""
     cmap, known = font.getBestCmap(), dict(names)
     for c in PUNCT:
-        if ord(c) in cmap and ord(c) in theirs:
+        if ord(c) in cmap and ord(c) in theirs and (c not in "\u02bc" or cmap[ord(c)] != cmap[ord("’")]):
             known[c] = cmap[ord(c)]
             for master in masters:
                 master.kept(c, theirs[ord(c)], "lower")
@@ -659,7 +659,7 @@ def kerning(font, masters, letters, names, theirs, forms, variable):
     for group in (GREEK, CYRILLIC):
         members = [c for c in letters if c in group]
         for a, b in product([*members, *(c for c in PUNCT if c in known)], repeat=2):
-            if a in PUNCT and b in PUNCT:
+            if a in PUNCT and b in PUNCT or ord(a) in before and ord(b) in before:
                 continue
             given = [master.kern(a, b) for master in masters]
             found = [0] * len(masters)
@@ -678,7 +678,7 @@ def kerning(font, masters, letters, names, theirs, forms, variable):
                 found = [value + more for value, more in zip(found, need)]
             elif a in QUOTES or b in QUOTES:
                 # Between small letters the apostrophe is part of a word, and no letter may slide under it.
-                inside = "’" in (a, b) and (a + b).replace("’", "").islower()
+                inside = bool({a, b} & {"’", "\u02bc"}) and (a + b).strip("’\u02bc").islower()
                 around = len(masters[0].rows) if inside else round(NEAR * font["head"].unitsPerEm / 2)
                 found = [value + master.short(known[a], known[b], kern, value, around)
                          for master, kern, value in zip(masters, given, found)]

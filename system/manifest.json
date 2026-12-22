@@ -3812,8 +3812,8 @@
   {
    "file": "Barium-Bold.ttf",
    "slug": "barium",
-   "bytes": 209952,
-   "sha256": "b3b3633af1168a1bf2fe22c4672ea51a9ad6239546d3df1e836609aea2d75ab4",
+   "bytes": 209936,
+   "sha256": "d7264a46845fd9c17beb136fe0a46a41f953a407cd3abcb1261d0f5f0e132028",
    "faces": [
     {
      "family": "Barium",
@@ -3877,8 +3877,8 @@
   {
    "file": "Barium-BoldCondensed.ttf",
    "slug": "barium",
-   "bytes": 199220,
-   "sha256": "eb7ee93aeed958137dc6d8656ba182f584ab00298a5a1c43b157d1388ddef96f",
+   "bytes": 199284,
+   "sha256": "d6dd3d9e9692e11950a8059c42cd13ffe522834c3d62aae15a9312a2faa3f772",
    "faces": [
     {
      "family": "Barium",
@@ -3942,8 +3942,8 @@
   {
    "file": "Barium-BoldSemiCondensed.ttf",
    "slug": "barium",
-   "bytes": 208428,
-   "sha256": "d0988a2ccb5a8a1b45affc03364ab280bab39ec5515a2229094068dfff8574b0",
+   "bytes": 208412,
+   "sha256": "f9e28f4b8136870333b695ac6a6c867912a1cd2166aa6252588bc06293240bd9",
    "faces": [
     {
      "family": "Barium",
@@ -4007,8 +4007,8 @@
   {
    "file": "Barium-Condensed.ttf",
    "slug": "barium",
-   "bytes": 195500,
-   "sha256": "0345ec5dc378b14e3a5256035e72d2188664659181a59d0893ce68f3de4fffa8",
+   "bytes": 195644,
+   "sha256": "5f28218be6ae8375c4353acb53f7c6b9f82d75bdd755e7c915dd2214f1d16137",
    "faces": [
     {
      "family": "Barium",
@@ -4072,8 +4072,8 @@
   {
    "file": "Barium-Light.ttf",
    "slug": "barium",
-   "bytes": 200988,
-   "sha256": "6d10ef1489b243fd529a9f055277029ba4837ccc7712580e9cfb49e02688c38f",
+   "bytes": 200964,
+   "sha256": "a21f720e480198d18191366c4b07feecee0a0c3c1963b90bf4407b00e1a2f6f5",
    "faces": [
     {
      "family": "Barium",
@@ -4137,8 +4137,8 @@
   {
    "file": "Barium-LightCondensed.ttf",
    "slug": "barium",
-   "bytes": 185524,
-   "sha256": "7e174228d3e404a2547ae81768a9d4a6953ec0070b0007680b97fbcbab9c4470",
+   "bytes": 185552,
+   "sha256": "f6c5f807c0657b103efef0379e33aadfe167a52f5d090f30e514d8087b960645",
    "faces": [
     {
      "family": "Barium",
@@ -4202,8 +4202,8 @@
   {
    "file": "Barium-LightSemiCondensed.ttf",
    "slug": "barium",
-   "bytes": 199048,
-   "sha256": "8085ccdcfcae44d515357cd1bad3eff617b64969bbff32709cc3cdb056bf802e",
+   "bytes": 199044,
+   "sha256": "92699df580341adc51696c4e57de35aa3d9135f2e51fc00781a37dcb6a78321b",
    "faces": [
     {
      "family": "Barium",
@@ -4267,8 +4267,8 @@
   {
    "file": "Barium-Regular.ttf",
    "slug": "barium",
-   "bytes": 202484,
-   "sha256": "240bdf343bb3be4837e4e830fed001636710d0c1e90f37076e92877c14990c78",
+   "bytes": 202440,
+   "sha256": "5b33e870aaa8306952cd4e4bff0bc9b4ce80f722ee208310bf5f95e064a0161b",
    "faces": [
     {
      "family": "Barium",
@@ -4332,8 +4332,8 @@
   {
    "file": "Barium-SemiBold.ttf",
    "slug": "barium",
-   "bytes": 205952,
-   "sha256": "f86845a538ea761bfb6363c019546ca8bcc4e7751bd302ca4e42685756af830d",
+   "bytes": 205968,
+   "sha256": "42abb66bbe60f033a8460fa3bed6f30d6579eb94b243f42a034c4e43c47f33e3",
    "faces": [
     {
      "family": "Barium",
@@ -4397,8 +4397,8 @@
   {
    "file": "Barium-SemiBoldCondensed.ttf",
    "slug": "barium",
-   "bytes": 195736,
-   "sha256": "55f8ff03bd4fe50c19c4547452cbda1e20d468b98ea21542b7d797363b609eff",
+   "bytes": 195844,
+   "sha256": "64963cfcdc34a7b6fa5a157879430c7a4e39a8b7c2151ebe7d9122e7ec42b9e2",
    "faces": [
     {
      "family": "Barium",
@@ -4462,8 +4462,8 @@
   {
    "file": "Barium-SemiBoldSemiCondensed.ttf",
    "slug": "barium",
-   "bytes": 202296,
-   "sha256": "30fbf51c762763fc66d41fe5a3156e511bdaf701c2171c15bc8d906f2be4e29a",
+   "bytes": 202328,
+   "sha256": "1a27cc1098ff7f35badac5f1244e63343119175e84bfd87f653ebeb880e623e8",
    "faces": [
     {
      "family": "Barium",
@@ -4527,8 +4527,8 @@
   {
    "file": "Barium-SemiCondensed.ttf",
    "slug": "barium",
-   "bytes": 197440,
-   "sha256": "b517c775e1d141c5e4084aa3ebfdca723dcde476ce7547c8f4e93900b9bbbc6b",
+   "bytes": 197544,
+   "sha256": "a554f7f7b13f393941cb10acea6b8fd8b675c523a5f057c2444be00578fdf7be",
    "faces": [
     {
      "family": "Barium",
@@ -4592,8 +4592,8 @@
   {
    "file": "Barium-SemiLight.ttf",
    "slug": "barium",
-   "bytes": 199528,
-   "sha256": "4b336c48a86df124b890f77c45c83620eaa0b75e14bdfe428c433643aa435c6c",
+   "bytes": 199524,
+   "sha256": "69d5c89edf7990e53e850054150b784c6615d2d5b8dcec1386c810868bf47e32",
    "faces": [
     {
      "family": "Barium",
@@ -4657,8 +4657,8 @@
   {
    "file": "Barium-SemiLightCondensed.ttf",
    "slug": "barium",
-   "bytes": 192740,
-   "sha256": "1160f1635d01b7fa8c5dc1a3459f3fa9858496bf54001ccac7e1812893edf510",
+   "bytes": 192808,
+   "sha256": "d5f157729637ab686c189da500d684bc2a2239532588f4d0c90af44f200493f7",
    "faces": [
     {
      "family": "Barium",
@@ -4722,8 +4722,8 @@
   {
    "file": "Barium-SemiLightSemiCondensed.ttf",
    "slug": "barium",
-   "bytes": 200512,
-   "sha256": "72932e46734dce3c32a2aaea47eed570bb658cc71845ab9b99bc7aa25c0eadb2",
+   "bytes": 200544,
+   "sha256": "093ebf88e7c4bb53e1c82ee4416582b9657d9008d562162f5b50b568c177a147",
    "faces": [
     {
      "family": "Barium",
@@ -8419,8 +8419,8 @@
   {
    "file": "Francium-Book.ttf",
    "slug": "francium",
-   "bytes": 206952,
-   "sha256": "a67edbfedb510269859dfa73dc84717d4af13ecf5a0bcb66ca8a724d0cb306ad",
+   "bytes": 206948,
+   "sha256": "6a22833b799751ab9dd8e366028c1d0a8ebc8962e96c9e500d344c5733556e83",
    "faces": [
     {
      "family": "Francium",
@@ -8498,8 +8498,8 @@
   {
    "file": "Francium-BookItalic.ttf",
    "slug": "francium",
-   "bytes": 221744,
-   "sha256": "07e86b087c1048af63000a0c04e3d44232d1df1e1c8fcfe26b26f69209f78305",
+   "bytes": 221728,
+   "sha256": "56077d618158a4692cbcff2f34a9d841373d748f9b1d9f771eba7feb8d92c63c",
    "faces": [
     {
      "family": "Francium",
@@ -8577,8 +8577,8 @@
   {
    "file": "Francium-Demi.ttf",
    "slug": "francium",
-   "bytes": 210412,
-   "sha256": "6b958530854410554d2c598cd3c9a6918d0e7c53f36f08649c7d837e631ed943",
+   "bytes": 210396,
+   "sha256": "3ecea7f267a82426b37c458794d9fe49bc7657facf452cb18e096ae7511078a9",
    "faces": [
     {
      "family": "Francium",
@@ -8656,8 +8656,8 @@
   {
    "file": "Francium-DemiCond.ttf",
    "slug": "francium",
-   "bytes": 210788,
-   "sha256": "8515615b1c2e542d1dfd2f4ca3f6d43dab47d47cc2a0a8adc5b76ec6bdb2b433",
+   "bytes": 210776,
+   "sha256": "2d24e45d24c87c3882371ce5ec5e5bfeee11bf5a75b40cc016c61830d7fea21b",
    "faces": [
     {
      "family": "Francium",
@@ -8735,8 +8735,8 @@
   {
    "file": "Francium-DemiItalic.ttf",
    "slug": "francium",
-   "bytes": 226832,
-   "sha256": "65182ba7ebb6d5e6c353e1400056bcd7e9868124d80946112b5b4468605e5211",
+   "bytes": 226828,
+   "sha256": "84b1025c96c9dc68777579ef24a781f0ecc5d89e38875594a794dd4efd176a67",
    "faces": [
     {
      "family": "Francium",
@@ -8814,8 +8814,8 @@
   {
    "file": "Francium-Heavy.ttf",
    "slug": "francium",
-   "bytes": 208404,
-   "sha256": "967c544d87739762614b36cc0d8f827dd4ee7d2777954c7c5b6b9c74d08fea73",
+   "bytes": 208408,
+   "sha256": "f5a197c2c12afe66d796777f75bd85afa343278bd179fe945f2e8a13d06e4626",
    "faces": [
     {
      "family": "Francium",
@@ -8893,8 +8893,8 @@
   {
    "file": "Francium-HeavyItalic.ttf",
    "slug": "francium",
-   "bytes": 231548,
-   "sha256": "78e2c0cf7880cad159ec13ebbbe1b24e69898325c7c27dec99bfcb56b533cb87",
+   "bytes": 231536,
+   "sha256": "48c1442f972d3e50895809395ccbfb3f370667f3d2c0754f48871d3e1bb32c78",
    "faces": [
     {
      "family": "Francium",
@@ -8972,8 +8972,8 @@
   {
    "file": "Francium-Medium.ttf",
    "slug": "francium",
-   "bytes": 206852,
-   "sha256": "eeff9d93b119767a76e363a94e40c6df72b3ac6493051e151cb1bca8bf5e5995",
+   "bytes": 206840,
+   "sha256": "2d8c24a2eb4588b944df50aba25d6e44eaa3e05fad89fc3dcdf70dea1f406572",
    "faces": [
     {
      "family": "Francium",
@@ -9051,8 +9051,8 @@
   {
    "file": "Francium-MediumCond.ttf",
    "slug": "francium",
-   "bytes": 209036,
-   "sha256": "53389bb88f6713d18beb42b55853b397b33ecf3108f0595b8b96dc360f9fffce",
+   "bytes": 209032,
+   "sha256": "0412c2243423de73c77ecce0c6406196a9de7260aa9b33809adeaa35ec4329ee",
    "faces": [
     {
      "family": "Francium",
@@ -9130,8 +9130,8 @@
   {
    "file": "Francium-MediumItalic.ttf",
    "slug": "francium",
-   "bytes": 225980,
-   "sha256": "1b603d7d7ff3c7655078ff9d7c1d3ce9c3a43c7f5454f99159bb78ea4d6fd87e",
+   "bytes": 225972,
+   "sha256": "4faa4d9912fe8e88199ebc2eb59e93187751cd35335b61fd075797e8ac8648af",
    "faces": [
     {
      "family": "Francium",
@@ -14611,8 +14611,8 @@
   {
    "file": "Iridium-Regular.ttf",
    "slug": "iridium",
-   "bytes": 256516,
-   "sha256": "8e057d2b0d725c76cac99995fe0b9a78cb86d54671920ae3fb55d9289ca1b3fb",
+   "bytes": 256428,
+   "sha256": "a9774a9b9b2cfac713e112fa40d48fdf526c89c20613e79a1f59e6fd085e6968",
    "faces": [
     {
      "family": "Iridium",

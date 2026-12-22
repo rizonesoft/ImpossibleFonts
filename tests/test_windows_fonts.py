@@ -191,6 +191,11 @@ class NativeRefusals(unittest.TestCase):
                 found[path] = len(gids) - len({cmap[c] for c in cmap if 0x370 <= c < 0x530 and chr(c).isalpha()})
                 font["glyf"][cmap[ord("я")]] = Glyph()
                 self.assertEqual(wf.script_letters(font), gids)
+        with TTFont(ROOT / "families/indium/fonts/ttf/IndiumDisplay-SemiBold.ttf") as font:
+            gids, cmap = wf.script_letters(font), font.getBestCmap()
+            polytonic = {font.getGlyphID(name) for cp, name in cmap.items() if 0x1F00 <= cp < 0x2000 and chr(cp).isalpha()}
+            self.assertGreater(len(polytonic), 200)
+            self.assertLessEqual(polytonic, set(gids))
         self.assertTrue(any(count > 0 for count in found.values()), found)
 
     def test_regional_target(self):

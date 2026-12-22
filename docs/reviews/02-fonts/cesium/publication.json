@@ -13,27 +13,27 @@
   ],
   "docs/quality/ledger.json": [
     "d7ea9a5f894c14f6e501b9591e4ead25bbbc9cc6727664982e7ce0b60413d1e8",
-    "7453314ea4d69c413dc03f04d5374616e332b388f0157a3ce4722ca3d67d198a"
+    "44e3cdd8e3c947f86d55ddb4ec21af9fa6bac4f81e2f641f9fa26aa581a30c12"
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "685ab2592959c0c6e0588d3a2027f349aad29c7cc2be6111049510d17c2d9b78",
-    "41401222ddc7f22893fb05c80cb933116c6665b52b2cb9a3892f19bffc52f6ae"
+    "ce999cc3b05c2f9b1fc295e0450dbc1e44b8cbc1330bee3b8e7924ce400acb04"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "8acf1d69e8d8bb72277482f25edbcb0af631b7ece72f8e901e42498e574fcb10",
-    "651d2c7e842106027d18355c9416498da7db1e28dbe2666dc9a075d9896231fe"
+    "714d3c67c37dd61dca0299443bf8f39e97d173fbe175990de2f32a44761219a7"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "80503aece30f078f5c528babe73bc996bfff8d714e1eae38686b9899b0b70f91",
-    "6c0d40a4f2001668e02d21b1e222c40112df589a50b606586cc57cc9259e1bde"
+    "ce7ba55dca1914bad658c006781860df8b351908809734571f3512d77fd5ff7c"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "691590214d4772af7154d4e503204561f4f9ea7069a54f14ce11259f6e0b1d39",
-    "578f1005af4666572a28988b86554b6b244007a13aa5cd6c857712822153427a"
+    "3f313611dc25d4d11032ca857b3ba5641330f19d5ff329cbebee12fcada990a3"
   ],
   "docs/reviews/02-fonts/serif/publication.json": [
     "d3e307f82974fbbcf075d038aa6c5105bbef0b4feb66578a26a0e5bab698045a",
-    "005c245bbb3e9c191b1e2ab28e0481b87a7808c26384ee63bc4325f9a172fa6f"
+    "c1d879345f60ff5b0ec74570b1b59cbe497d7fb2477958927b0495d7a2263b1c"
   ],
   "docs/widths.md": [
     "1665e740a809c978efd5665aa132a1427fffb7a9aa8be5f5444b36f43fa9c968",
@@ -169,7 +169,7 @@
   ],
   "system/manifest.json": [
     "9011afa10db49f2a8ff6b00ae70aef77af62eb2db68cba5ad0f497f9403cd593",
-    "1cbd05ec91e2c49a2084b6026a511334fe4bc6cda700155fa548b03dc2a063fc"
+    "dd06a52685fe33ad0bce4a94c9a4ae8a8059f864f095040711be4e7346bedfcd"
   ],
   "tests/publication_numbers.json": [
     "fadfb3ae7372bc6bae2b790e1f874366ea0902aaa9e49bd2f7de9d99dfffc222",

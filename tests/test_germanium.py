@@ -281,6 +281,9 @@ class Germanium(unittest.TestCase):
                                      (prior, "a46488e8a39935ac36ed210cca126719b0fb6802"),
                                      (stage, "7a3598705afd8bf3a4d7d7fd899263a03a57b9a3")):
                 commit(folder, revision, keys)
+            # The amendment leaves the rest of the inventory alone, and still has to find it as it was reviewed.
+            proof = json.loads((prior / germanium.PROOF).read_bytes())
+            commit(live, "a46488e8a39935ac36ed210cca126719b0fb6802", proof.keys() - set(keys))
 
             def state(folder):
                 return [(folder / key).read_bytes() for key in keys]
@@ -292,6 +295,14 @@ class Germanium(unittest.TestCase):
                 germanium.revise(live, prior, stage)
             self.assertEqual((live / page).read_bytes(), old[0] + b"edit")
             (live / page).write_bytes(old[0])
+            font = live / "families/germanium/fonts/ttf/Germanium-Regular.ttf"
+            data = font.read_bytes()
+            font.write_bytes(data + b"edit")
+            with self.assertRaisesRegex(ValueError, "changed since publication .*Germanium-Regular.ttf"):
+                germanium.revise(live, prior, stage)
+            self.assertEqual((state(live), font.read_bytes()), (old, data + b"edit"))
+            self.assertFalse((live / germanium.AMENDMENT).exists())
+            font.write_bytes(data)
             (stage / page).write_bytes(new[0] + b"edit")
             with self.assertRaisesRegex(ValueError, "unreviewed bytes"):
                 germanium.revise(live, prior, stage)

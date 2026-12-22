@@ -264,7 +264,8 @@ def script_letters(tt):
     """The glyph of every Greek and Cyrillic letter, with the forms that a language selects."""
     import unicodedata
     names = {name for cp, name in (tt.getBestCmap() or {}).items()
-             if 0x370 <= cp < 0x530 and unicodedata.category(chr(cp)).startswith("L")}
+             if unicodedata.name(chr(cp), "").startswith(("GREEK ", "COPTIC ", "CYRILLIC "))
+             and unicodedata.category(chr(cp)).startswith("L")}
     if "GSUB" in tt and tt["GSUB"].table.FeatureList:
         table = tt["GSUB"].table
         lookups = {i for r in table.FeatureList.FeatureRecord if r.FeatureTag == "locl" for i in r.Feature.LookupListIndex}

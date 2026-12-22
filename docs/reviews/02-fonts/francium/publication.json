@@ -17,7 +17,7 @@
   ],
   "docs/quality/ledger.json": [
     "98fcdc60487cced3761277c26d6ed15846e351e1df3b5aae0ac7c9b1cf45b759",
-    "7453314ea4d69c413dc03f04d5374616e332b388f0157a3ce4722ca3d67d198a"
+    "44e3cdd8e3c947f86d55ddb4ec21af9fa6bac4f81e2f641f9fa26aa581a30c12"
   ],
   "docs/rebuild.md": [
     "aa173859b3cde6b0623ac24a27b173a8e5764d45f435a54a060435a86daf197b",
@@ -25,7 +25,7 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "efa7bdd6e91c167f899fa36366454f1fd72250852f5c66f313428576e518e6a5",
-    "41401222ddc7f22893fb05c80cb933116c6665b52b2cb9a3892f19bffc52f6ae"
+    "ce999cc3b05c2f9b1fc295e0450dbc1e44b8cbc1330bee3b8e7924ce400acb04"
   ],
   "docs/widths.md": [
     "48853db91b5496272d3eef467b7e15e7032170cba2f3368e618d8d683f8e881f",
@@ -49,99 +49,99 @@
   ],
   "families/francium/fonts/ttf/Francium-Book.ttf": [
     null,
-    "a67edbfedb510269859dfa73dc84717d4af13ecf5a0bcb66ca8a724d0cb306ad"
+    "6a22833b799751ab9dd8e366028c1d0a8ebc8962e96c9e500d344c5733556e83"
   ],
   "families/francium/fonts/ttf/Francium-BookItalic.ttf": [
     null,
-    "07e86b087c1048af63000a0c04e3d44232d1df1e1c8fcfe26b26f69209f78305"
+    "56077d618158a4692cbcff2f34a9d841373d748f9b1d9f771eba7feb8d92c63c"
   ],
   "families/francium/fonts/ttf/Francium-Demi.ttf": [
     "e136b945bc44fcd3a70efa9f1af69b3513676d36760688711c05c1d4436971f9",
-    "6b958530854410554d2c598cd3c9a6918d0e7c53f36f08649c7d837e631ed943"
+    "3ecea7f267a82426b37c458794d9fe49bc7657facf452cb18e096ae7511078a9"
   ],
   "families/francium/fonts/ttf/Francium-DemiCond.ttf": [
     "89fb95dc0561e9bc2ef752d9ab5e5396221dc5d5b5812aae5c8b76bb7fd129d6",
-    "8515615b1c2e542d1dfd2f4ca3f6d43dab47d47cc2a0a8adc5b76ec6bdb2b433"
+    "2d24e45d24c87c3882371ce5ec5e5bfeee11bf5a75b40cc016c61830d7fea21b"
   ],
   "families/francium/fonts/ttf/Francium-DemiItalic.ttf": [
     "d2e484adf27328b5b8c31a1c7ad3adb1c5a8ec8ff111f8bd4b28ed4052c83792",
-    "65182ba7ebb6d5e6c353e1400056bcd7e9868124d80946112b5b4468605e5211"
+    "84b1025c96c9dc68777579ef24a781f0ecc5d89e38875594a794dd4efd176a67"
   ],
   "families/francium/fonts/ttf/Francium-Heavy.ttf": [
     "a891165d0fcdda7a59047521fe6b82bbdef4eaa13f55e5a3ae542262e5a1ad0b",
-    "967c544d87739762614b36cc0d8f827dd4ee7d2777954c7c5b6b9c74d08fea73"
+    "f5a197c2c12afe66d796777f75bd85afa343278bd179fe945f2e8a13d06e4626"
   ],
   "families/francium/fonts/ttf/Francium-HeavyItalic.ttf": [
     "d44a2843bb26b15166937d8ab46fb8152f5c17a1a07252fcfdc67c3005f7082e",
-    "78e2c0cf7880cad159ec13ebbbe1b24e69898325c7c27dec99bfcb56b533cb87"
+    "48c1442f972d3e50895809395ccbfb3f370667f3d2c0754f48871d3e1bb32c78"
   ],
   "families/francium/fonts/ttf/Francium-Medium.ttf": [
     "d977a15a70cebe9344dd45f1a30c1c751ff18e440a5121135b686bf6a9176f97",
-    "eeff9d93b119767a76e363a94e40c6df72b3ac6493051e151cb1bca8bf5e5995"
+    "2d8c24a2eb4588b944df50aba25d6e44eaa3e05fad89fc3dcdf70dea1f406572"
   ],
   "families/francium/fonts/ttf/Francium-MediumCond.ttf": [
     "0087c84a86e6308e11b9323377947be8ab8a32321dae502648842df0dbd4a999",
-    "53389bb88f6713d18beb42b55853b397b33ecf3108f0595b8b96dc360f9fffce"
+    "0412c2243423de73c77ecce0c6406196a9de7260aa9b33809adeaa35ec4329ee"
   ],
   "families/francium/fonts/ttf/Francium-MediumItalic.ttf": [
     "4333b13dc7bb6414136f28f79e66fda5326a9342816a65a4d451c8365bbcd5d6",
-    "1b603d7d7ff3c7655078ff9d7c1d3ce9c3a43c7f5454f99159bb78ea4d6fd87e"
+    "4faa4d9912fe8e88199ebc2eb59e93187751cd35335b61fd075797e8ac8648af"
   ],
   "families/francium/fonts/variable/FranciumVariable-Italic[wght].ttf": [
     "19ffb06a19599773b8615df0a71a2ebf051caf55a718b12c4e0b45ff30a4a830",
-    "81fb779ce193ee1a16dd089858d03d849e4e621f52b4c927c24406cf39bd472e"
+    "e8ac95c29ede118a5b7f20f5377eeb05b1cc214bab31ad1e4dcd6ff066ac0cc2"
   ],
   "families/francium/fonts/variable/FranciumVariable[wght].ttf": [
     "bd66272166aa20190290dc21248196ec387946d279d03a335b8d927d3109b409",
-    "06c7eb42dd01ed89e0b0b990f47d5f7007a476ec684f02a8567b433cc23d7c3f"
+    "c0f622532c6917b72b67114499d8e6c33899dc7e84b041baf5909993bb4a0015"
   ],
   "families/francium/fonts/woff2/Francium-Book.woff2": [
     null,
-    "f1172ab9512d8bc89af8fa0f69a1b5027ed22beb5fba12b3d96867dd50ea1795"
+    "003ed75e9a74a10c6a86c52b5db7c78128239af6056003176ee0ff0748eab957"
   ],
   "families/francium/fonts/woff2/Francium-BookItalic.woff2": [
     null,
-    "8e3551d70c44d53c831386a140d8052818fc1c78665ef55f47488c6e0d7ba3d1"
+    "c2c139c125b8fb7dfe3a522eef2a4f66bd8b296837370d972b8f80d70977241d"
   ],
   "families/francium/fonts/woff2/Francium-Demi.woff2": [
     "b28ef0561da79a749c06e8cf9394eab9c389949b1c772b3b0ca57544045139df",
-    "f9878a4bc2405c99146b7bc4dbb6e5535d79b9c7a0383fea01df0eecc9721650"
+    "f0c69071a1031e36ccc77aa43b37491ae03c33a905355a3f6d2053635428ea61"
   ],
   "families/francium/fonts/woff2/Francium-DemiCond.woff2": [
     "6871ef23d96b7b5549ca54df1c4d054e41753f0af689521d99791ccd6bd7a807",
-    "1e2f3ab4c77ee97ca736a1518b93cc24e0dfd4f4a58f781256ae7f916098591c"
+    "d84bbe38edfd84d1cb93fe76e11d52f7c6984df319e63f81641cd591dcd023ea"
   ],
   "families/francium/fonts/woff2/Francium-DemiItalic.woff2": [
     "5d882aabd0906a7eeb5a7f1eba8906087a06ca57b204685e8167381e355d9be2",
-    "fdb846a626bf43ac75d9299a20ff665ab0d8bb21ebc057e4ac859856fa273d40"
+    "de181d82edd4e7178e02533b66dea47a378b906153749695091c26de125904d6"
   ],
   "families/francium/fonts/woff2/Francium-Heavy.woff2": [
     "96826a23728457f9345c118e912eb380a05ef65312ed2e3871fec0b326562568",
-    "1fabcde14a9526d59997b12f41c995f4ef5abed5328557738568dec20975c9c0"
+    "3e359362bc18583a3ddb593fb1a2b4ee36469aacb6c37e19a8f30d97cbb1d8d6"
   ],
   "families/francium/fonts/woff2/Francium-HeavyItalic.woff2": [
     "07a3bbf2e4f4ba55cfd46985404c4f4874d18eeeaedd1ffe20e60a4e43534a91",
-    "7dd2d5b1efe050efee5a4ee33c5d188a825072791993b2ca7aa364cc547d0a89"
+    "0a9d1fa7d58b5391b519ce729647d5c7e5ddfb980a2edcf5088f1d06d649a7a2"
   ],
   "families/francium/fonts/woff2/Francium-Medium.woff2": [
     "3a4b1703e046e5991bb7663e357dcd0b57b7ea2447b339463653dba99a21f38a",
-    "03e0f6517571e7ac846f0535457f6f12afe58b751c1080878d49d9ed2dc5f8a8"
+    "d3ff6353d6a43d73c53838839deb2bbde566d4f063fd1386c7bc9f6e59cc69ef"
   ],
   "families/francium/fonts/woff2/Francium-MediumCond.woff2": [
     "1ac8ad245d3c6bfe57da061ff07e0f1a19ea69268382f1111ffd3d925156f7f0",
-    "0c64fd394a50977a8fd6721c0e196739fc3f967c437f8e5390dec219bde59227"
+    "b2f2fe418a2792a2990e9dc325cb7c7b82b1a5ba1559dd020439ba71f4df9481"
   ],
   "families/francium/fonts/woff2/Francium-MediumItalic.woff2": [
     "90ca4d1c72d5536562fe40fd4f0aac688868c2a8dda92cd9757c13c102e192ab",
-    "b8a1b145d23baade6e56a4d9e754857e02ed3c2ee10d72ca741e42d79af7309e"
+    "5e31b96282ea8f94cb598f15cae467e67bff6b4e3dedfde312c2811adfcc5667"
   ],
   "families/francium/fonts/woff2/FranciumVariable-Italic[wght].woff2": [
     "b9528485c74889030900bd66a1816f3958d85db72e93dc50877b2424c39cc284",
-    "042669db60d678a801011a1233f7ab892a6671a577255f2188579005da4b71fb"
+    "e48462ea0051737773b5f2532c110a1c4f192c11007f952ec4b2ef6e3e0b10e6"
   ],
   "families/francium/fonts/woff2/FranciumVariable[wght].woff2": [
     "a5aabc1e258239cf6e7ad88bd6fc8e6bf01c129191f7ebfb715e9feeeeef90f5",
-    "68aa43d6b0eb4799afe038fda0328be2d9ecda4bea6ec800618ff678b403a1ca"
+    "026636548153dbe358863b5b0c4717a22d7822487a2e3ad11271c67ff644652a"
   ],
   "families/francium/source/README.md": [
     "751721a227d3ce9ebbcd8903ee3bc2372eb10d836a813abbdd4909d2aa5cb059",
@@ -161,51 +161,51 @@
   ],
   "families/francium/specimen/f/Francium-Book.woff2": [
     null,
-    "f1172ab9512d8bc89af8fa0f69a1b5027ed22beb5fba12b3d96867dd50ea1795"
+    "003ed75e9a74a10c6a86c52b5db7c78128239af6056003176ee0ff0748eab957"
   ],
   "families/francium/specimen/f/Francium-BookItalic.woff2": [
     null,
-    "8e3551d70c44d53c831386a140d8052818fc1c78665ef55f47488c6e0d7ba3d1"
+    "c2c139c125b8fb7dfe3a522eef2a4f66bd8b296837370d972b8f80d70977241d"
   ],
   "families/francium/specimen/f/Francium-Demi.woff2": [
     "b28ef0561da79a749c06e8cf9394eab9c389949b1c772b3b0ca57544045139df",
-    "f9878a4bc2405c99146b7bc4dbb6e5535d79b9c7a0383fea01df0eecc9721650"
+    "f0c69071a1031e36ccc77aa43b37491ae03c33a905355a3f6d2053635428ea61"
   ],
   "families/francium/specimen/f/Francium-DemiCond.woff2": [
     "6871ef23d96b7b5549ca54df1c4d054e41753f0af689521d99791ccd6bd7a807",
-    "1e2f3ab4c77ee97ca736a1518b93cc24e0dfd4f4a58f781256ae7f916098591c"
+    "d84bbe38edfd84d1cb93fe76e11d52f7c6984df319e63f81641cd591dcd023ea"
   ],
   "families/francium/specimen/f/Francium-DemiItalic.woff2": [
     "5d882aabd0906a7eeb5a7f1eba8906087a06ca57b204685e8167381e355d9be2",
-    "fdb846a626bf43ac75d9299a20ff665ab0d8bb21ebc057e4ac859856fa273d40"
+    "de181d82edd4e7178e02533b66dea47a378b906153749695091c26de125904d6"
   ],
   "families/francium/specimen/f/Francium-Heavy.woff2": [
     "96826a23728457f9345c118e912eb380a05ef65312ed2e3871fec0b326562568",
-    "1fabcde14a9526d59997b12f41c995f4ef5abed5328557738568dec20975c9c0"
+    "3e359362bc18583a3ddb593fb1a2b4ee36469aacb6c37e19a8f30d97cbb1d8d6"
   ],
   "families/francium/specimen/f/Francium-HeavyItalic.woff2": [
     "07a3bbf2e4f4ba55cfd46985404c4f4874d18eeeaedd1ffe20e60a4e43534a91",
-    "7dd2d5b1efe050efee5a4ee33c5d188a825072791993b2ca7aa364cc547d0a89"
+    "0a9d1fa7d58b5391b519ce729647d5c7e5ddfb980a2edcf5088f1d06d649a7a2"
   ],
   "families/francium/specimen/f/Francium-Medium.woff2": [
     "3a4b1703e046e5991bb7663e357dcd0b57b7ea2447b339463653dba99a21f38a",
-    "03e0f6517571e7ac846f0535457f6f12afe58b751c1080878d49d9ed2dc5f8a8"
+    "d3ff6353d6a43d73c53838839deb2bbde566d4f063fd1386c7bc9f6e59cc69ef"
   ],
   "families/francium/specimen/f/Francium-MediumCond.woff2": [
     "1ac8ad245d3c6bfe57da061ff07e0f1a19ea69268382f1111ffd3d925156f7f0",
-    "0c64fd394a50977a8fd6721c0e196739fc3f967c437f8e5390dec219bde59227"
+    "b2f2fe418a2792a2990e9dc325cb7c7b82b1a5ba1559dd020439ba71f4df9481"
   ],
   "families/francium/specimen/f/Francium-MediumItalic.woff2": [
     "90ca4d1c72d5536562fe40fd4f0aac688868c2a8dda92cd9757c13c102e192ab",
-    "b8a1b145d23baade6e56a4d9e754857e02ed3c2ee10d72ca741e42d79af7309e"
+    "5e31b96282ea8f94cb598f15cae467e67bff6b4e3dedfde312c2811adfcc5667"
   ],
   "families/francium/specimen/f/FranciumVariable-Italic[wght].woff2": [
     "b9528485c74889030900bd66a1816f3958d85db72e93dc50877b2424c39cc284",
-    "042669db60d678a801011a1233f7ab892a6671a577255f2188579005da4b71fb"
+    "e48462ea0051737773b5f2532c110a1c4f192c11007f952ec4b2ef6e3e0b10e6"
   ],
   "families/francium/specimen/f/FranciumVariable[wght].woff2": [
     "a5aabc1e258239cf6e7ad88bd6fc8e6bf01c129191f7ebfb715e9feeeeef90f5",
-    "68aa43d6b0eb4799afe038fda0328be2d9ecda4bea6ec800618ff678b403a1ca"
+    "026636548153dbe358863b5b0c4717a22d7822487a2e3ad11271c67ff644652a"
   ],
   "families/francium/specimen/index.html": [
     "826717a1125d19aedc8ab88e0a4d912104cea045001a24b8071989c79b432d98",
@@ -233,55 +233,55 @@
   ],
   "site/assets/fonts/Francium-Regular.woff2": [
     "3a4b1703e046e5991bb7663e357dcd0b57b7ea2447b339463653dba99a21f38a",
-    "f1172ab9512d8bc89af8fa0f69a1b5027ed22beb5fba12b3d96867dd50ea1795"
+    "003ed75e9a74a10c6a86c52b5db7c78128239af6056003176ee0ff0748eab957"
   ],
   "site/francium/f/Francium-Book.woff2": [
     null,
-    "f1172ab9512d8bc89af8fa0f69a1b5027ed22beb5fba12b3d96867dd50ea1795"
+    "003ed75e9a74a10c6a86c52b5db7c78128239af6056003176ee0ff0748eab957"
   ],
   "site/francium/f/Francium-BookItalic.woff2": [
     null,
-    "8e3551d70c44d53c831386a140d8052818fc1c78665ef55f47488c6e0d7ba3d1"
+    "c2c139c125b8fb7dfe3a522eef2a4f66bd8b296837370d972b8f80d70977241d"
   ],
   "site/francium/f/Francium-Demi.woff2": [
     "b28ef0561da79a749c06e8cf9394eab9c389949b1c772b3b0ca57544045139df",
-    "f9878a4bc2405c99146b7bc4dbb6e5535d79b9c7a0383fea01df0eecc9721650"
+    "f0c69071a1031e36ccc77aa43b37491ae03c33a905355a3f6d2053635428ea61"
   ],
   "site/francium/f/Francium-DemiCond.woff2": [
     "6871ef23d96b7b5549ca54df1c4d054e41753f0af689521d99791ccd6bd7a807",
-    "1e2f3ab4c77ee97ca736a1518b93cc24e0dfd4f4a58f781256ae7f916098591c"
+    "d84bbe38edfd84d1cb93fe76e11d52f7c6984df319e63f81641cd591dcd023ea"
   ],
   "site/francium/f/Francium-DemiItalic.woff2": [
     "5d882aabd0906a7eeb5a7f1eba8906087a06ca57b204685e8167381e355d9be2",
-    "fdb846a626bf43ac75d9299a20ff665ab0d8bb21ebc057e4ac859856fa273d40"
+    "de181d82edd4e7178e02533b66dea47a378b906153749695091c26de125904d6"
   ],
   "site/francium/f/Francium-Heavy.woff2": [
     "96826a23728457f9345c118e912eb380a05ef65312ed2e3871fec0b326562568",
-    "1fabcde14a9526d59997b12f41c995f4ef5abed5328557738568dec20975c9c0"
+    "3e359362bc18583a3ddb593fb1a2b4ee36469aacb6c37e19a8f30d97cbb1d8d6"
   ],
   "site/francium/f/Francium-HeavyItalic.woff2": [
     "07a3bbf2e4f4ba55cfd46985404c4f4874d18eeeaedd1ffe20e60a4e43534a91",
-    "7dd2d5b1efe050efee5a4ee33c5d188a825072791993b2ca7aa364cc547d0a89"
+    "0a9d1fa7d58b5391b519ce729647d5c7e5ddfb980a2edcf5088f1d06d649a7a2"
   ],
   "site/francium/f/Francium-Medium.woff2": [
     "3a4b1703e046e5991bb7663e357dcd0b57b7ea2447b339463653dba99a21f38a",
-    "03e0f6517571e7ac846f0535457f6f12afe58b751c1080878d49d9ed2dc5f8a8"
+    "d3ff6353d6a43d73c53838839deb2bbde566d4f063fd1386c7bc9f6e59cc69ef"
   ],
   "site/francium/f/Francium-MediumCond.woff2": [
     "1ac8ad245d3c6bfe57da061ff07e0f1a19ea69268382f1111ffd3d925156f7f0",
-    "0c64fd394a50977a8fd6721c0e196739fc3f967c437f8e5390dec219bde59227"
+    "b2f2fe418a2792a2990e9dc325cb7c7b82b1a5ba1559dd020439ba71f4df9481"
   ],
   "site/francium/f/Francium-MediumItalic.woff2": [
     "90ca4d1c72d5536562fe40fd4f0aac688868c2a8dda92cd9757c13c102e192ab",
-    "b8a1b145d23baade6e56a4d9e754857e02ed3c2ee10d72ca741e42d79af7309e"
+    "5e31b96282ea8f94cb598f15cae467e67bff6b4e3dedfde312c2811adfcc5667"
   ],
   "site/francium/f/FranciumVariable-Italic[wght].woff2": [
     "b9528485c74889030900bd66a1816f3958d85db72e93dc50877b2424c39cc284",
-    "042669db60d678a801011a1233f7ab892a6671a577255f2188579005da4b71fb"
+    "e48462ea0051737773b5f2532c110a1c4f192c11007f952ec4b2ef6e3e0b10e6"
   ],
   "site/francium/f/FranciumVariable[wght].woff2": [
     "a5aabc1e258239cf6e7ad88bd6fc8e6bf01c129191f7ebfb715e9feeeeef90f5",
-    "68aa43d6b0eb4799afe038fda0328be2d9ecda4bea6ec800618ff678b403a1ca"
+    "026636548153dbe358863b5b0c4717a22d7822487a2e3ad11271c67ff644652a"
   ],
   "site/francium/index.html": [
     "eea6700aae38009548422e11e66de5d5e37780d58f5d0671e57c49e39648eabf",
@@ -301,43 +301,43 @@
   ],
   "system/Francium-Book.ttf": [
     null,
-    "a67edbfedb510269859dfa73dc84717d4af13ecf5a0bcb66ca8a724d0cb306ad"
+    "6a22833b799751ab9dd8e366028c1d0a8ebc8962e96c9e500d344c5733556e83"
   ],
   "system/Francium-BookItalic.ttf": [
     null,
-    "07e86b087c1048af63000a0c04e3d44232d1df1e1c8fcfe26b26f69209f78305"
+    "56077d618158a4692cbcff2f34a9d841373d748f9b1d9f771eba7feb8d92c63c"
   ],
   "system/Francium-Demi.ttf": [
     "e136b945bc44fcd3a70efa9f1af69b3513676d36760688711c05c1d4436971f9",
-    "6b958530854410554d2c598cd3c9a6918d0e7c53f36f08649c7d837e631ed943"
+    "3ecea7f267a82426b37c458794d9fe49bc7657facf452cb18e096ae7511078a9"
   ],
   "system/Francium-DemiCond.ttf": [
     "89fb95dc0561e9bc2ef752d9ab5e5396221dc5d5b5812aae5c8b76bb7fd129d6",
-    "8515615b1c2e542d1dfd2f4ca3f6d43dab47d47cc2a0a8adc5b76ec6bdb2b433"
+    "2d24e45d24c87c3882371ce5ec5e5bfeee11bf5a75b40cc016c61830d7fea21b"
   ],
   "system/Francium-DemiItalic.ttf": [
     "d2e484adf27328b5b8c31a1c7ad3adb1c5a8ec8ff111f8bd4b28ed4052c83792",
-    "65182ba7ebb6d5e6c353e1400056bcd7e9868124d80946112b5b4468605e5211"
+    "84b1025c96c9dc68777579ef24a781f0ecc5d89e38875594a794dd4efd176a67"
   ],
   "system/Francium-Heavy.ttf": [
     "a891165d0fcdda7a59047521fe6b82bbdef4eaa13f55e5a3ae542262e5a1ad0b",
-    "967c544d87739762614b36cc0d8f827dd4ee7d2777954c7c5b6b9c74d08fea73"
+    "f5a197c2c12afe66d796777f75bd85afa343278bd179fe945f2e8a13d06e4626"
   ],
   "system/Francium-HeavyItalic.ttf": [
     "d44a2843bb26b15166937d8ab46fb8152f5c17a1a07252fcfdc67c3005f7082e",
-    "78e2c0cf7880cad159ec13ebbbe1b24e69898325c7c27dec99bfcb56b533cb87"
+    "48c1442f972d3e50895809395ccbfb3f370667f3d2c0754f48871d3e1bb32c78"
   ],
   "system/Francium-Medium.ttf": [
     "d977a15a70cebe9344dd45f1a30c1c751ff18e440a5121135b686bf6a9176f97",
-    "eeff9d93b119767a76e363a94e40c6df72b3ac6493051e151cb1bca8bf5e5995"
+    "2d8c24a2eb4588b944df50aba25d6e44eaa3e05fad89fc3dcdf70dea1f406572"
   ],
   "system/Francium-MediumCond.ttf": [
     "0087c84a86e6308e11b9323377947be8ab8a32321dae502648842df0dbd4a999",
-    "53389bb88f6713d18beb42b55853b397b33ecf3108f0595b8b96dc360f9fffce"
+    "0412c2243423de73c77ecce0c6406196a9de7260aa9b33809adeaa35ec4329ee"
   ],
   "system/Francium-MediumItalic.ttf": [
     "4333b13dc7bb6414136f28f79e66fda5326a9342816a65a4d451c8365bbcd5d6",
-    "1b603d7d7ff3c7655078ff9d7c1d3ce9c3a43c7f5454f99159bb78ea4d6fd87e"
+    "4faa4d9912fe8e88199ebc2eb59e93187751cd35335b61fd075797e8ac8648af"
   ],
   "system/impossible-os-font-substitutes.reg": [
     "2e6e2fa624fa6cfdf92fc12c8b9456610cba3103e3387b1936743c3665048c41",
@@ -349,7 +349,7 @@
   ],
   "system/manifest.json": [
     "3dc10e1f1d06f0916da6c683e1db0d275bd4d66c3ceeddfe2192fd10274e3617",
-    "1cbd05ec91e2c49a2084b6026a511334fe4bc6cda700155fa548b03dc2a063fc"
+    "dd06a52685fe33ad0bce4a94c9a4ae8a8059f864f095040711be4e7346bedfcd"
   ],
   "tests/publication_numbers.json": [
     "21821c4df0dcfa1f5ee707252324a15291a2065d3aa86f2d05dafae88f83b623",

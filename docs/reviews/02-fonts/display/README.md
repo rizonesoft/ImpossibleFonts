@@ -14,9 +14,11 @@ I saw no missing letters and no clipped marks in these samples. Weight and x-hei
 
 - The first outlines ran the wrong way round, so upright strokes thinned where they should have thickened. The drawing test now compares the ink of every letter with the donor's at 49 heights.
 - Seven accented letters of Iridium passed the line box. The recipes now set the final line box before they fit the letters, and no new letter passes it.
-- In the condensed and bold styles of Barium and in Iridium the apostrophe touched the dots of ї, as it does in the donor. Quotes now always keep the least room from the letters beside them. `test_apostrophe` measures 70 Ukrainian and Belarusian combinations in every static style, and refused those builds.
+- In the condensed and bold styles of Barium and in Iridium the apostrophe touched the dots of ї, as it does in the donor. Quotes now always keep the least room from the letters beside them. `test_apostrophe` measures 70 Ukrainian and Belarusian combinations with each of the two apostrophes, U+2019 and U+02BC, in every static style, and refused those builds.
 
 ## Spacing
+
+Two characters that the release already had keep its spacing. The first build kerned such pairs, for example Δπ in Barium.
 
 Kerning comes from the donor and opens the pairs that would otherwise stand closer than they do there. The spacing test measures every pair of letters. It allows 8 units of 2048, because it samples the outline and fits the donor's weight by itself. At weights between the masters of Francium's variable files it allows 16.
 

@@ -87,6 +87,9 @@ def amend(root, before, stage, inventory, proof_path, journal):
         paths = [key for key in sorted(proofs[0]) if proofs[0][key][1] != proofs[1][key][1]]
         if not paths:
             raise ValueError("nothing to amend")
+        for key, (_, digest) in proofs[0].items():
+            if transaction.digest(transaction.read(root, key, limit=64 * 1024**2)) != digest:
+                raise ValueError(f"changed since publication {key}")
         old, new = {}, {}
         for key in (*paths, proof_path):
             old[key], new[key] = (transaction.read(folder, key, limit=64 * 1024**2) for folder in (before, stage))

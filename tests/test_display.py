@@ -1,4 +1,5 @@
 """Coverage, drawing, spacing, language and preservation checks for Barium, Copper, Iridium and Francium."""
+import copy
 from functools import lru_cache
 import hashlib
 import io
@@ -14,6 +15,7 @@ from fontTools.otlLib.builder import buildLookup, buildPairPosGlyphs, buildValue
 from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables import otTables as ot
 import numpy as np
 import pathops
 from test_calcium import CHARS, CYRILLIC, GREEK, shape, shaper
@@ -226,8 +228,15 @@ def released(font, chars, location=None):
     return digest.hexdigest()
 
 
-def layout_digests(font):
-    """For each Latin feature, one digest over shaped text, so that a lost feature shows by its name."""
+def released_chars(slug, font):
+    """The code points that the release of this file mapped."""
+    return json.loads(read(ROOT, f"{OLD}/characters.json"))[slug + ("v" if "fvar" in font else "")]
+
+
+def layout_digests(font, chars):
+    """For each Latin feature, one digest over shaped text, so that a lost feature shows by its name.
+
+    The last ones hold every pair of released characters with a Greek letter or sign in it, with kerning and without."""
     face, order = shaper(font), font.getGlyphOrder()
     latin = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,'-"
     text = "".join(a + b for a, b in product(latin, repeat=2)) + " 1/2 0123456789 ffi fl (H) Q\u0301 a\u0308 \u1ebf"
@@ -237,6 +246,12 @@ def layout_digests(font):
         for on in (True, False):
             run = [(order[gid], *rest) for gid, *rest in shape(face, text, "en", **({} if tag == "none" else {tag: on}))]
             result[f"{tag} {on}"] = hashlib.sha256(repr(run).encode()).hexdigest()[:16]
+    greek = [chr(c) for c in chars if 0x370 <= c < 0x400]
+    others = [*greek, *(chr(c) for c in chars if 0x20 < c < 0x7F or c in (0xAB, 0xBB, 0x2BC) or 0x2010 < c < 0x2020)]
+    text = " ".join(x + y for a, b in product(greek, others) for x, y in ((a, b), (b, a)))
+    for on in (True, False):
+        run = [(order[gid], *rest) for gid, *rest in shape(face, text, "el", kern=on)]
+        result[f"Greek pairs {on}"] = hashlib.sha256(repr(run).encode()).hexdigest()[:16]
     return result
 
 
@@ -251,8 +266,8 @@ def kept(key):
     """What a released file looks like, for the fixture and for the comparison."""
     with font_at(key) as font:
         places = [{"wght": w} for w in PLACES] if "fvar" in font else [None]
-        chars = json.loads(read(ROOT, f"{OLD}/characters.json"))[key.split("/")[1] + ("v" if "fvar" in font else "")]
-        return dict(drawings=[released(font, chars, place) for place in places], layout=layout_digests(font),
+        chars = released_chars(key.split("/")[1], font)
+        return dict(drawings=[released(font, chars, place) for place in places], layout=layout_digests(font, chars),
                     metrics=metrics(font))
 
 
@@ -392,7 +407,7 @@ class Display(unittest.TestCase):
             # With kerning on, a language tag moves nothing in any pair of letters.
             text = " ".join(a + b for a, b in product(CYRILLIC, repeat=2))
             standard = [glyph[1] for glyph in shape(face, text, "ru")]
-            for lang in FORMS[slug]:
+            for lang in LANGUAGES:
                 self.assertEqual([glyph[1] for glyph in shape(face, text, lang)], standard, (lang, "language kerning"))
         for c in GREEK:
             self.assertEqual(shape(face, c, "el"), shape(face, unicodedata.normalize("NFD", c), "el"), (c, "NFD"))
@@ -412,8 +427,10 @@ class Display(unittest.TestCase):
         """A pair that the donor kerns keeps the donor's gap, and no pair stands closer than the donor's.
 
         Letters that the donor keeps apart keep a bearing of 2/100 em, or the donor's own room where that is less.
-        Kerning opens a pair that far and no further."""
+        Kerning opens a pair that far and no further. Two released letters keep the spacing of the release, which
+        layout_digests holds."""
         import uharfbuzz as hb
+        before = {chr(c) for c in released_chars(slug, font)}
         cmap, slant = font.getBestCmap(), slant_of(font)
         base, forms = source_names(path, slug)
         own, theirs = shaper(font), hb.Font(hb.Face(read(ROOT, path, limit=2**22)))
@@ -454,6 +471,8 @@ class Display(unittest.TestCase):
                             for face in (own, theirs)]
                     sizes = [fits["lower" if c.islower() else "upper"][1] for c in group]
                     for j, (y, found, wanted) in enumerate(zip(group, *gaps, strict=True)):
+                        if {x, y} <= before:
+                            continue
                         wanted *= sum(fits["lower" if c.islower() else "upper"][1] for c in x + y) / 2
                         spare = []
                         for lang, (mine, donors) in distances.items():
@@ -480,17 +499,18 @@ class Display(unittest.TestCase):
     def apostrophe(self, font):
         """In Ukrainian and Belarusian words the apostrophe stands clear of the letters beside it, and none is under it."""
         em, glyphs, face = font["head"].unitsPerEm, font.getGlyphSet(), shaper(font)
-        ink = {c: traced(recorded(glyphs, font.getBestCmap()[ord(c)]), 16) for c in "бпвмфркдзшяюєїеёі’"}
+        ink = {c: traced(recorded(glyphs, font.getBestCmap()[ord(c)]), 16) for c in "бпвмфркдзшяюєїеёі’\u02bc"}
         upright = {c: points[:, 0] - points[:, 1] * math.tan(slant_of(font)) for c, points in ink.items()}
 
         def clearance(a, b, advance):
             return np.hypot(*(ink[a][:, None] - ink[b][None] - (advance, 0)).transpose(2, 0, 1)).min()
 
-        for before, after in product("бпвмфркдзш", "яюєїеёі"):
-            first, second, _ = [glyph[1] for glyph in shape(face, before + "’" + after, "uk")]
-            for a, b, advance in ((before, "’", first), ("’", after, second)):
-                self.assertGreater(clearance(a, b, advance), 0.015 * em, (before + "’" + after, "apostrophe"))
-                self.assertGreater(advance + upright[b].min() - upright[a].max(), 0.015 * em, (before + "’" + after, "apostrophe"))
+        for before, sign, after in product("бпвмфркдзш", "’\u02bc", "яюєїеёі"):
+            word = before + sign + after
+            first, second, _ = [glyph[1] for glyph in shape(face, word, "uk")]
+            for a, b, advance in ((before, sign, first), (sign, after, second)):
+                self.assertGreater(clearance(a, b, advance), 0.015 * em, (word, "apostrophe"))
+                self.assertGreater(advance + upright[b].min() - upright[a].max(), 0.015 * em, (word, "apostrophe"))
 
     def names(self, font, slug):
         name = font["name"]
@@ -706,6 +726,27 @@ class Display(unittest.TestCase):
                 self.refuse(slug, style, form, "form", lambda f: self.languages(f, slug))
                 self.refuse(slug, style, lambda f: form(f, True), "form advance", lambda f: self.languages(f, slug))
                 self.refuse(slug, style, pair, "language kerning", lambda f: self.languages(f, slug))
+
+                def ukrainian(font):
+                    """A kern that only Ukrainian text gets, through a language system of its own."""
+                    table, order = font["GPOS"].table, font.getGlyphOrder()
+                    ids = [shape(shaper(font), c, "uk")[0][0] for c in "дк"]
+                    table.LookupList.Lookup.append(buildLookup(buildPairPosGlyphs(
+                        {tuple(order[i] for i in ids): (buildValue({"XAdvance": 9}), None)}, font.getReverseGlyphMap())))
+                    table.LookupList.LookupCount += 1
+                    [script] = [r.Script for r in table.ScriptList.ScriptRecord if r.ScriptTag == "cyrl"]
+                    record = ot.LangSysRecord()
+                    record.LangSysTag, record.LangSys = "UKR ", copy.deepcopy(script.DefaultLangSys)
+                    script.LangSysRecord = sorted([*script.LangSysRecord, record], key=lambda r: r.LangSysTag)
+                    script.LangSysCount = len(script.LangSysRecord)
+                    [at] = [i for i in record.LangSys.FeatureIndex if table.FeatureList.FeatureRecord[i].FeatureTag == "kern"]
+                    kern = copy.deepcopy(table.FeatureList.FeatureRecord[at])
+                    kern.Feature.LookupListIndex.append(table.LookupList.LookupCount - 1)
+                    kern.Feature.LookupCount += 1
+                    table.FeatureList.FeatureRecord.append(kern)
+                    table.FeatureList.FeatureCount += 1
+                    record.LangSys.FeatureIndex[record.LangSys.FeatureIndex.index(at)] = table.FeatureList.FeatureCount - 1
+                self.refuse(slug, style, ukrainian, "'uk', 'language kerning'", lambda f: self.languages(f, slug))
 
     def test_moved_point(self):
         """A moved point of a released letter changes the digest in every family."""
