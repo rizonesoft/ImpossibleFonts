@@ -32,13 +32,14 @@ Sections: 17 | Checklist items: 121
 
 ### Phase 2: Font quality
 
-Sections: 27 | Checklist items: 200
+Sections: 28 | Checklist items: 211
 
 | Status | Reference   | Deliverable                                          | Needs                         | Items |
 | ------ | ----------- | ---------------------------------------------------- | ----------------------------- | ----- |
 | [ ]    | D01 T02 §8  | Speed and size limits of every family                | none                          | 12    |
 | [ ]    | D01 T03 §6  | README, site and family links that repair themselves | none                          | 11    |
 | [ ]    | D01 T03 §7  | Periodic table that shows every family and style     | none                          | 13    |
+| [ ]    | D01 T03 §8  | Family map rows and sources of the guides            | none                          | 11    |
 | [x]    | D02 T01 §1  | Selenium UI at interface sizes                       | windows-host                  | 7     |
 | [x]    | D02 T01 §2  | Greek in Selenium UI                                 | windows-host                  | 6     |
 | [x]    | D02 T01 §3  | SDK symbols judged one by one                        | none                          | 7     |
@@ -64,6 +65,6 @@ Sections: 27 | Checklist items: 200
 | [x]    | D02 T02 §13 | Germanium line breaks at the eight width exceptions  | windows-host                  | 5     |
 | [ ]    | D02 T02 §14 | Cesium features reach Cyrillic text                  | windows-host, display-session | 6     |
 
-Progress: 31/44 verified sections, 1 withdrawn, 9 ready to run now.
+Progress: 31/45 verified sections, 1 withdrawn, 9 ready to run now.
 
-Checklist: 275/321 items completed (includes Commit items).
+Checklist: 275/332 items completed (includes Commit items).

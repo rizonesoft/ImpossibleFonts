@@ -37,6 +37,7 @@ title: "TODO-03 -- Site and Releases"
 | 5 | §4 | Guide for people who want to help | -- | [x] |
 | 6 | §6 | README, site and family links that repair themselves | §2 | [ ] |
 | 7 | §7 | Periodic table that shows every family and style | §6 | [ ] |
+| 8 | §8 | Family map rows and sources of the guides | §6 | [ ] |
 
 ## 1. One source for the specimens
 
@@ -355,6 +356,48 @@ The operator asked on 2026-12-22 at 21:57: "its GitHub pages should showcase all
 - [ ] Commit: `site: a periodic table that shows every family and style`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/site.py check`, `node tools/site/audit.mjs site` and `python3 tools/site_live.py` exit 0, and `uv run --no-project --with-requirements tools/requirements.txt python -m unittest tests.test_site_live` passes.
+
+## 8. Family map rows and sources of the guides
+
+The operator asked on 2026-12-22 at 22:03: "between the repos, like Fonts, Brand, SDK, Iodine, Apps, etc., everything should be kept in sync, and there should be no drift", and: "We also need to implement mechanisms for doc and GitHub pages drift." Impossible SDK owns one map, `family.json`, and one tool, `family_sync.py`. This section holds what is ours: our rows, our checks reading those rows instead of a second list, and guides that name their sources. §6 owns the live site and its repair.
+
+**Read 2026-12-22 on commit b294fa4:** three checks know one pair each: `tools/symbols.py status` (drawings from the SDK), `tools/os_sync.py status` (the pack in Impossible OS, which has no entry for it yet) and `tools/links.py` (links of the siblings). The social picture, the icon and the banner come from `identity/`, with the wallpaper of Brand. No guide names its sources.
+
+**Rules:**
+
+1. `pack/family-rows.json` holds each thing that this repository takes from another or gives to it: owner, path, consumer, path there and kind (`copy`, `pin`, `made`, `live` or `docs`). The SDK's map reads it from our main branch. Until that map exists, our tools read the file by themselves, and moving over changes no row.
+2. A copied file without a row fails the check, and so does a row without a file.
+3. This repository repairs only itself. An owner or a consumer that is behind gets one message, and the message is not repeated while it is open.
+4. A fetch that fails keeps the last good copy. It is reported when it lasts a day.
+5. A guide names its sources in a comment at its head: files, commands and settings, with one digest of them all at its last review. A changed source makes the guide stale until somebody has read it and set the digest anew. No tool sets it by itself, and no tool rewrites prose.
+6. A fact that can be computed is generated, as §6 has it, and is no source.
+7. A repair never touches a file that a working session has changed. The session gets it as its next small task.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+
+**Threat model:** Linux and WSL with CPython 3.13 and 3.14, and GitHub Actions. The files of the siblings are untrusted data from public HTTPS addresses at one resolved commit, bounded in time and size, never run and never followed further. Paths in rows are relative, stay inside their repository and name no link or special file. Many readers may run at once. The only writer is the job of §6 with a token for this repository alone. No credential, private measurement or Windows font is read or named.
+
+**Build order:**
+
+1. Write the rows. Done when: each copied, pinned, made and live thing of this repository has one.
+2. Let the three tools read them. Done when: none holds an address or path of a sibling of its own.
+3. Name the sources of each guide and find a stale one. Done when: a changed command makes its guide fail by name.
+
+- [ ] Write `pack/family-rows.json` with the rows for the symbols, the pack in Impossible OS, the font in Iodine, the Brand wallpaper, the README pictures, the site and the About box. Done when: `tests/test_family_rows.py` refuses a missing, doubled or unknown field, a path outside its repository and an unknown kind. Cheaper substitute: a list in the guide.
+- [ ] Find a copied file without a row in `tools/family_rows.py`. Done when: a planted copy of a sibling's file and a row without a file are both named with exit 1. Cheaper substitute: read the folder by eye.
+- [ ] Let `tools/os_sync.py`, `tools/links.py` and `tools/symbols.py` read their sibling from the rows. Done when: their tests pass unchanged, and a changed row changes what each one reads. Cheaper substitute: a test that compares two lists.
+- [ ] Print every row in `tools/family_rows.py status` as in step, behind, changed or unreachable. Done when: each state is planted and shown, unreachable ends with 2, and the run takes less than a minute. Cheaper substitute: three commands.
+- [ ] Name the sources of `README.md`, `CONTRIBUTING.md`, each guide in `docs/` and each family guide in a comment at its head. Done when: a test refuses a guide without sources and a source that does not exist. Cheaper substitute: the guides in `docs/` alone.
+- [ ] Find a stale guide in `tools/guides.py`. Done when: a changed option, path, version and setting each name the guide and the source, and `tools/guides.py reviewed <guide>` sets the digest of that one guide. Cheaper substitute: the date of the last commit.
+- [ ] Check the commands and links in the guides in `tools/guides.py`. Done when: a renamed option, a missing file and a dead link are named by file and line, and an unreachable host gives exit 2. Cheaper substitute: the links alone.
+- [ ] Read each stale guide against its source and correct it. Done when: `tools/guides.py check` exits 0 on main. Cheaper substitute: set all digests at once.
+- [ ] Run both checks in `.github/workflows/pack.yml`, and once a day in `.github/workflows/site-live.yml`. Done when: a planted stale guide makes the run red, and the daily job opens one issue that names it. Cheaper substitute: the daily job alone.
+- [ ] Tell `impossible/apps` where the rows are, and explain both tools in `docs/site.md`. Done when: the message is sent and the guide names each command and state. Cheaper substitute: the message alone.
+- [ ] Commit: `sync: rows of the family map, and guides that name their sources`
+
+**Test checkpoint:** `python3 tools/family_rows.py check` and `python3 tools/guides.py check` exit 0, and `uv run --no-project --with-requirements tools/requirements.txt python -m unittest tests.test_family_rows tests.test_guides` passes.
 
 ## Verification
 
