@@ -474,6 +474,19 @@ Watch for subsequent CalculatorBackspace changes through `behind`. Until the com
 
 Impossible SDK has drawn every name of the Segoe Fluent Icons list: 1,573 symbols and 14 legacy aliases at 1,587 code points. `python3 tools/symbols.py status` reports 1,369 new and 18 changed drawings against the pinned set of section 8. The five symbols that section 3 sent back were redrawn in SDK `23e53583`. Adopt `fc0f3bd2`, or the newest later commit of its main branch whose Build is green, so the work is done once. Section 3 holds the rules for judging and section 8 those for building and publishing; both apply here unless a line below says otherwise.
 
+**Read 2026-12-22 from SDK `3026b6c0`:** its `icons` tree equals that of `fc0f3bd2`. The manifest has 1,573 names, all with a Regular drawing and all by Claude Opus, so Codex is the judge. The tool chain of `tools/symbols.py` (`draft-pin`, `draft-cards`, `draft-sheets`, `install`, `status`, `recover`) and `tools/iodine.py publish` and `recover` stay the only writers.
+
+**Rules added for this larger set:**
+
+1. The comparison face stays Iodine at Fonts `b5ed8bfd`, by hash, as in section 3. The published 1.002 face is the baseline for every glyph that is not replaced.
+2. Codex judges one card at a time inside a batch, with five answers and its own reason for each name. A batch that misses a name, repeats one or repeats a reason word for word is refused and sent again. The answers are stored per batch in `build/`, so an interrupted review continues where it stopped.
+3. An unchanged drawing keeps its verdict only when its entry, artist and SVG hash are equal. The 18 changed ones are judged again.
+4. If a changed drawing is refused and its older drawing was approved, the name returns to its Fluent glyph with a recorded removal decision. It never keeps an SDK drawing that the pin no longer has.
+5. Each refusal goes to impossible/apps once, by its delivery key. A second run finds the message and sends nothing.
+6. The counts in the tests, the guides, `sources.csv` and both specimens come from the manifest, the approvals and the font. No number of the old set stays in a test.
+7. The five redrawn symbols (Color, HardDrive, Important, SkipBack10, SkipForward30) are judged like the others. An approval replaces the old refusal and its receipt.
+8. Exact 20 px coverage, the outline tolerance of 2.5% at 200 px and the planted faults of section 8 apply to every approved glyph, in the desktop, web, specimen, site and pack copies.
+
 **Requested-by:** impossible/apps 1797934345798507-23883a, which replaces 1797934333828052-0c9d71
 
 **Phase:** 2
