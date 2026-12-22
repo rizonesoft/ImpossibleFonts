@@ -2,11 +2,13 @@
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
 import sys
 import unicodedata
 import unittest
 
+import numpy as np
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
@@ -26,6 +28,7 @@ LANGUAGES = "ru", "uk", "be", "bg", "sr", "mk"
 # accent borrowed from another Latin letter, or the donor's own letter for every one not listed.
 LATIN = {**dict(zip("АВЕКМНОРСТХЅІЈЁЇаеорсухѕіјёї", "ABEKMHOPCTXSIJËÏaeopcyxsijëï", strict=True)), "Ќ": "K", "ў": "y"}
 ACCENT = {"Ќ": ("Ń", "N"), "ў": ("ŭ", "u")}
+INK = 15000  # Rounded points leave up to 11,202 square units. A swapped or bent letter leaves far more.
 MASTERS = {200: 200, 400: 400, 900: 800}
 DONOR = FAMILY / "source/base/SourceCodePro[wght].ttf"
 RELEASED = {
@@ -33,6 +36,9 @@ RELEASED = {
     "NickelMono-Regular.ttf": "fb1afd13cb6f02c94fe697e055aa6e11c9d20ff74880633a8a654595704c5ff1",
     "NickelMono[wght].ttf": "15c6a50de70b28f139dba5f61eb36081f0ee27186307a529835b64ecb14340c8",
 }
+PRIOR, PUBLISHED = "8551e2c9def1c0af20b71482cb2640a878339730", "45028dfbe943438c0cc61972036fa4ba9cac28b6"
+LATIN_FEATURES = (("0", "ss02"), ("*~^", "ss01"), ("'\"", "ss03"), ("0", "zero"), ("=> != ===", "dlig"),
+                  ("1/2 13/47", "frac"), ("Ḱá",))
 REVIEW = "No native reader has reviewed the Cyrillic letters."
 
 
@@ -73,15 +79,62 @@ def released(font):
     return result
 
 
-def area(record):
-    """Ink of a drawing with its overlaps joined, plus its box."""
-    import pathops
-    path = pathops.Path()
-    pen = path.getPen()
+def edges(record):
+    """Straight pieces of a drawing, as arrays of start and end points."""
+    pieces = []
+    for contour in contours(record):
+        pieces.append(np.stack([contour, np.roll(contour, -1, axis=0)], axis=1))
+    return np.concatenate(pieces)
+
+
+def contours(record, steps=8):
+    """Points along each closed contour of a TrueType drawing."""
+    result, t = [], np.arange(1, steps + 1)[:, None] / steps
     for op, args in record:
-        getattr(pen, op)(*args)
-    path.simplify()
-    return [abs(path.area) ** 0.5, *path.bounds]
+        if op == "moveTo":
+            result.append([np.array(args, float)])
+        elif op == "lineTo":
+            result[-1].append(np.array(args, float))
+        elif op == "qCurveTo":
+            controls = [np.array(p, float) for p in args[:-1]]
+            ends = [(a + b) / 2 for a, b in zip(controls, controls[1:])] + [np.array(args[-1], float)]
+            for control, end in zip(controls, ends, strict=True):
+                begin = result[-1][-1][-1]
+                result[-1].append((1 - t) ** 2 * begin + 2 * t * (1 - t) * control + t ** 2 * end)
+        elif op != "closePath":
+            raise ValueError(f"unexpected {op}")
+    return [np.concatenate(contour) for contour in result]
+
+
+def spans(pieces, height):
+    """Left and right ends of the ink along one horizontal line, overlaps joined."""
+    (x0, y0), (x1, y1) = pieces[:, 0].T, pieces[:, 1].T
+    cut = (y0 > height) != (y1 > height)
+    x = x0[cut] + (height - y0[cut]) * (x1[cut] - x0[cut]) / (y1[cut] - y0[cut])
+    order = np.argsort(x, kind="stable")
+    ends = np.flatnonzero(np.cumsum(np.sign(y1 - y0)[cut][order]) == 0)
+    return np.concatenate([x[order][ends], x[order][np.concatenate([[0], ends[:-1] + 1])]]) if len(ends) else x[:0]
+
+
+def differing(a, b, step=10):
+    """Area that only one of two drawings inks, summed over horizontal lines."""
+    a, b = edges(a), edges(b)
+    low, high = (f([f(p[..., 1]) for p in (a, b)]) for f in (np.min, np.max))
+    total = 0
+    for height in np.arange(low + 0.37, high, step):
+        both = np.sort(np.concatenate([spans(a, height), spans(b, height)]))
+        total += (both[1::2] - both[::2]).sum() * step
+    return total
+
+
+def drawn(tt):
+    """Glyph name of each letter, and of the б that Serbian and Macedonian text really gets."""
+    font, cmap = shaper(tt), tt.getBestCmap()
+    names = {c: cmap[ord(c)] for c in CYRILLIC}
+    for lang in ("sr", "mk"):
+        (glyph, *_), = shape(font, "б", lang)
+        names["б " + lang] = tt.getGlyphName(glyph)
+    return names
 
 
 class Nickel(unittest.TestCase):
@@ -90,11 +143,12 @@ class Nickel(unittest.TestCase):
         cmap = font.getBestCmap()
         self.assertEqual([c for c in CYRILLIC if ord(c) not in cmap], [], "missing Cyrillic")
         os2, italic = font["OS/2"], font["post"].italicAngle != 0
-        places = [{"wght": w} for w in WEIGHTS] if "fvar" in font else [{}]
+        places, names = [{"wght": w} for w in WEIGHTS] if "fvar" in font else [{}], drawn(font)
+        self.assertEqual(names["б sr"], names["б mk"], "regional form")
+        self.assertNotEqual(names["б sr"], names["б"], "regional form")
         for place in places:
             glyphs = font.getGlyphSet(location=place)
-            for c in CYRILLIC:
-                name = cmap[ord(c)]
+            for c, name in names.items():
                 self.assertEqual(glyphs[name].width, CELL, (c, place))
                 box = bounds(glyphs, name)
                 self.assertIsNotNone(box, (c, place))
@@ -149,25 +203,29 @@ class Nickel(unittest.TestCase):
             for x, y in zip(a, b):
                 self.assertAlmostEqual(x - min(a), (y - min(b)) * scale, delta=2.5, msg=(label, "source"))
 
-    def masks(self, old, new):
-        extra = [(set(getattr(new["OS/2"], f)()) ^ set(getattr(old["OS/2"], f)()))
-                 for f in ("getUnicodeRanges", "getCodePageRanges")]
-        self.assertEqual(extra, [{9}, {2}], "OS/2 coverage")
-
-    def features(self, old, new):
-        a, b = shaper(old), shaper(new)
-        for text, features in (("0", {"ss02": True}), ("*~^", {"ss01": True}), ("'\"", {"ss03": True}), ("0", {"zero": True}),
-                               ("=> != ===", {"dlig": True}), ("1/2 13/47", {"frac": True}), ("Ḱá", {})):
-            names = [[f.getGlyphName(g) for g, *_ in shape(s, text, "en", **features)] for f, s in ((old, a), (new, b))]
-            self.assertEqual(*names, (text, features))
+    @staticmethod
+    def features(tt):
+        """The glyphs that each Latin feature of the release gives."""
+        font = shaper(tt)
+        return [[tt.getGlyphName(g) for g, *_ in shape(font, text, "en", **{tag: True for tag in tags})]
+                for text, *tags in LATIN_FEATURES]
 
     @staticmethod
     def metrics(tt):
-        """Line box and coverage masks, without the two bits that Cyrillic adds."""
         h, o = tt["hhea"], tt["OS/2"]
         return [h.ascent, h.descent, h.lineGap, o.usWinAscent, o.usWinDescent, o.sTypoAscender, o.sTypoDescender,
-                o.sTypoLineGap, o.xAvgCharWidth, o.sxHeight, o.sCapHeight,
-                sorted(o.getUnicodeRanges() - {9}), sorted(set(o.getCodePageRanges()) - {2})]
+                o.sTypoLineGap, o.xAvgCharWidth, o.sxHeight, o.sCapHeight]
+
+    @staticmethod
+    def masks(tt):
+        return [sorted(tt["OS/2"].getUnicodeRanges()), sorted(tt["OS/2"].getCodePageRanges())]
+
+    def kept(self, tt, release):
+        """One file keeps the features, line box and masks of its release. Cyrillic adds one bit to each mask."""
+        self.assertEqual(self.features(tt), release["features"], "features")
+        self.assertEqual(self.metrics(tt), release["metrics"], "metrics")
+        ranges, pages = release["masks"]
+        self.assertEqual(self.masks(tt), [sorted([*ranges, 9]), sorted([*pages, 2])], "OS/2 coverage")
 
     def names(self, tt):
         name = tt["name"]
@@ -188,7 +246,7 @@ class Nickel(unittest.TestCase):
                 self.layout(tt)
                 key = path.relative_to(HOME).as_posix()
                 self.assertEqual(released(tt), baseline[key]["digests"], "released characters")
-                self.assertEqual(self.metrics(tt), baseline[key]["metrics"])
+                self.kept(tt, baseline[key])
                 self.assertEqual(len(tt.getBestCmap()), 1391)
                 self.names(tt)
 
@@ -202,42 +260,68 @@ class Nickel(unittest.TestCase):
                     with self.assertRaisesRegex(AssertionError, "missing Cyrillic"):
                         self.coverage(old)
 
-    def test_kept(self):
-        for name in RELEASED:
-            folder = "variable" if "[" in name else "ttf"
-            with self.subTest(name=name), font_at(OLD / name) as old, font_at(HOME / folder / name) as new:
-                self.features(old, new)
-                self.masks(old, new)
-
     def test_sources(self):
-        for name in ("NickelMono[wght].ttf", "NickelMono-Italic[wght].ttf"):
-            with font_at(HOME / "variable" / name) as tt, font_at(DONOR) as donor:
-                if "Italic" not in name:
-                    self.sources(tt, donor)
-                    self.regional(tt, donor)
-                self.statics(tt, "Italic" if "Italic" in name else "")
+        with font_at(HOME / "variable/NickelMono[wght].ttf") as roman, font_at(DONOR) as donor, \
+                font_at(HOME / "variable/NickelMono-Italic[wght].ttf") as italic:
+            self.sources(roman, donor)
+            self.regional(roman, donor)
+            self.slanted(roman, italic)
+
+    def test_statics(self):
+        labels = dict(zip(WEIGHTS, "ExtraLight Light Regular Medium SemiBold Bold ExtraBold Black".split()))
+        for slope in ("", "Italic"):
+            with font_at(HOME / f"variable/NickelMono{'-' * bool(slope)}{slope}[wght].ttf") as tt:
+                for w, label in labels.items():
+                    style = slope if slope and w == 400 else label + slope
+                    with self.subTest(style=style), font_at(HOME / f"ttf/NickelMono-{style}.ttf") as fixed:
+                        self.same_ink(tt, w, fixed)
+
+    def test_web(self):
+        pairs = {p.stem: p for p in (HOME / "ttf").glob("*.ttf")}
+        pairs["NickelMono-Variable"] = HOME / "variable/NickelMono[wght].ttf"
+        pairs["NickelMono-VariableItalic"] = HOME / "variable/NickelMono-Italic[wght].ttf"
+        self.assertEqual({p.stem for p in (HOME / "woff2").iterdir()}, set(pairs))
+        self.assertEqual(len(pairs), 18)
+        for stem, path in pairs.items():
+            with self.subTest(stem=stem), font_at(path) as tt, font_at(HOME / f"woff2/{stem}.woff2") as web:
+                self.same_file(tt, web)
 
     def regional(self, tt, donor):
-        """The regional letter is the donor's Serbian form."""
-        own, given = (f.getGlyphName(shape(shaper(f), "б", "sr")[0][0]) for f in (tt, donor))
-        for target, source in MASTERS.items():
-            self.fitted(points(outline(tt.getGlyphSet(location={"wght": target}), own)),
-                        points(outline(donor.getGlyphSet(location={"wght": source}), given)), "regional б")
+        """The regional letter of both languages is the donor's Serbian form."""
+        given = drawn(donor)["б sr"]
+        for lang in ("sr", "mk"):
+            own = drawn(tt)["б " + lang]
+            for target, source in MASTERS.items():
+                self.fitted(points(outline(tt.getGlyphSet(location={"wght": target}), own)),
+                            points(outline(donor.getGlyphSet(location={"wght": source}), given)), "regional б")
 
-    def statics(self, tt, slope):
-        """Every static letter has the ink and box of the variable font's letter at its weight."""
-        labels = dict(zip(WEIGHTS, "ExtraLight Light Regular Medium SemiBold Bold ExtraBold Black".split()))
-        for w, label in labels.items():
-            style = slope if slope and w == 400 else label + slope
-            with font_at(HOME / f"ttf/NickelMono-{style}.ttf") as fixed:
-                self.same_ink(tt.getGlyphSet(location={"wght": w}), tt, fixed, style)
+    def slanted(self, roman, italic):
+        """Each italic letter is the upright one, sheared about half the x-height."""
+        slope, pivot = math.tan(math.radians(-italic["post"].italicAngle)), 468
+        upright, leaning = drawn(roman), drawn(italic)
+        for w in MASTERS:
+            a, b = (f.getGlyphSet(location={"wght": w}) for f in (roman, italic))
+            for c in upright:
+                expected, found = points(outline(a, upright[c])), points(outline(b, leaning[c]))
+                self.assertEqual(len(expected), len(found), (c, w, "slant"))
+                for (x, y), (u, v) in zip(expected, found):
+                    self.assertAlmostEqual(y, v, delta=0.6, msg=(c, w, "slant"))
+                    self.assertAlmostEqual(x + slope * (y - pivot), u, delta=1.6, msg=(c, w, "slant"))
 
-    def same_ink(self, whole, tt, fixed, style):
-        flat = fixed.getGlyphSet()
-        for c in CYRILLIC:
-            a, b = (area(outline(g, f.getBestCmap()[ord(c)])) for g, f in ((whole, tt), (flat, fixed)))
-            for x, y in zip(a, b):
-                self.assertAlmostEqual(x, y, delta=3, msg=(style, c, "static"))
+    def same_ink(self, tt, w, fixed):
+        """Every static letter inks the area of the variable font's letter at its weight."""
+        whole, flat, a, b = tt.getGlyphSet(location={"wght": w}), fixed.getGlyphSet(), drawn(tt), drawn(fixed)
+        for c in a:
+            self.assertLess(differing(outline(whole, a[c]), outline(flat, b[c])), INK, (c, "static"))
+
+    def same_file(self, tt, web):
+        """A web font draws every letter exactly as its desktop file."""
+        a, b = drawn(tt), drawn(web)
+        self.assertEqual(a, b, "web")
+        for place in [{"wght": w} for w in WEIGHTS] if "fvar" in tt else [{}]:
+            left, right = (f.getGlyphSet(location=place) for f in (tt, web))
+            for c in a:
+                self.assertEqual(drawing(outline(left, a[c])), drawing(outline(right, b[c])), (c, place, "web"))
 
     def test_planted_faults(self):
         path = HOME / "ttf/NickelMono-Regular.ttf"
@@ -247,8 +331,9 @@ class Nickel(unittest.TestCase):
             with self.assertRaises(AssertionError):
                 self.coverage(tt)
         with font_at(path) as tt:
-            glyph = tt["glyf"][tt.getBestCmap()[ord("щ")]]
-            glyph.coordinates.translate((60, 0))
+            name = tt.getBestCmap()[ord("щ")]
+            tt["glyf"][name].coordinates.translate((60, 0))
+            tt["hmtx"][name] = CELL, tt["hmtx"][name][1] + 60
             with self.assertRaises(AssertionError):
                 self.coverage(tt)
         variable = HOME / "variable/NickelMono[wght].ttf"
@@ -259,19 +344,7 @@ class Nickel(unittest.TestCase):
             with self.assertRaisesRegex(AssertionError, "source"):
                 self.sources(tt, donor)
             with font_at(path) as fixed, self.assertRaisesRegex(AssertionError, "static"):
-                self.same_ink(tt.getGlyphSet(location={"wght": 400}), tt, fixed, "Regular")
-        with font_at(variable) as tt, font_at(DONOR) as donor:
-            for lookup in tt["GSUB"].table.LookupList.Lookup:
-                for sub in lookup.SubTable:
-                    mapping = getattr(sub, "mapping", {})
-                    if "uni0431" in mapping:
-                        mapping["uni0431"] = "uni0432"
-            with self.assertRaisesRegex(AssertionError, "regional"):
-                self.regional(tt, donor)
-        with font_at(OLD / path.name) as old, font_at(path) as tt:
-            tt["OS/2"].ulCodePageRange1 |= 1 << 3
-            with self.assertRaisesRegex(AssertionError, "coverage"):
-                self.masks(old, tt)
+                self.same_ink(tt, 400, fixed)
         with font_at(path) as tt:
             from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
             addOpenTypeFeaturesFromString(tt, "languagesystem cyrl dflt; feature kern { pos uni0413 uni0410 -50; } kern;",
@@ -282,6 +355,91 @@ class Nickel(unittest.TestCase):
             before = released(tt)
             tt["glyf"]["A"].coordinates[0] = tuple(v + 1 for v in tt["glyf"]["A"].coordinates[0])
             self.assertNotEqual(released(tt), before)
+
+    def test_planted_drawings(self):
+        """A fault in one italic, static or web font fails, although it keeps its cell, box and advance."""
+        def bent(tt, name="uni0436"):
+            """Move one inner point of a letter."""
+            glyph = tt["glyf"][name]
+            xs, ys = zip(*glyph.coordinates)
+            inner = [i for i, (x, y) in enumerate(glyph.coordinates) if min(xs) < x < max(xs) and min(ys) < y < max(ys)]
+            x, y = glyph.coordinates[inner[0]]
+            glyph.coordinates[inner[0]] = x + 150, y
+        roman, italic = (HOME / f"variable/NickelMono{x}[wght].ttf" for x in ("", "-Italic"))
+        with font_at(roman) as a, font_at(italic) as b:
+            bent(b)
+            with self.assertRaisesRegex(AssertionError, "slant"):
+                self.slanted(a, b)
+        for style in ("Black", "BoldItalic"):
+            source, w = (italic, 700) if "Italic" in style else (roman, 900)
+            with font_at(source) as tt, font_at(HOME / f"ttf/NickelMono-{style}.ttf") as fixed:
+                bent(fixed)
+                with self.assertRaisesRegex(AssertionError, "static"):
+                    self.same_ink(tt, w, fixed)
+        for stem in ("ttf/NickelMono-BoldItalic", "variable/NickelMono-Italic[wght]"):
+            web = "NickelMono-VariableItalic" if "variable" in stem else Path(stem).name
+            with font_at(HOME / f"{stem}.ttf") as tt, font_at(HOME / f"woff2/{web}.woff2") as copy:
+                bent(copy)
+                with self.assertRaisesRegex(AssertionError, "web"):
+                    self.same_file(tt, copy)
+
+    def test_planted_layout(self):
+        """One language with a wrong б, one lost feature and one lost mask bit each fail."""
+        baseline = json.loads(read(ROOT, "tests/fixtures/nickel-mono/released.json"))
+        with font_at(HOME / "ttf/NickelMono-BoldItalic.ttf") as tt:
+            table = tt["GSUB"].table
+            cyrillic = next(r.Script for r in table.ScriptList.ScriptRecord if r.ScriptTag == "cyrl")
+            kept = cyrillic.LangSysRecord
+            for tag in ("MKD ", "SRB "):
+                cyrillic.LangSysRecord = [r for r in kept if r.LangSysTag != tag]
+                self.assertEqual(len(cyrillic.LangSysRecord), len(kept) - 1)
+                with self.assertRaisesRegex(AssertionError, "regional"):
+                    self.coverage(tt)
+        with font_at(HOME / "variable/NickelMono[wght].ttf") as tt, font_at(DONOR) as donor:
+            for lookup in tt["GSUB"].table.LookupList.Lookup:
+                for sub in lookup.SubTable:
+                    mapping = getattr(sub, "mapping", {})
+                    if "uni0431" in mapping:
+                        mapping["uni0431"] = "uni0432"
+            with self.assertRaisesRegex(AssertionError, "regional"):
+                self.regional(tt, donor)
+        for key in ("ttf/NickelMono-BoldItalic.ttf", "woff2/NickelMono-Light.woff2"):
+            for tag in ("ss01", "ss02", "ss03", "zero", "dlig", "frac"):
+                with self.subTest(key=key, tag=tag), font_at(HOME / key) as tt:
+                    for record in tt["GSUB"].table.FeatureList.FeatureRecord:
+                        if record.FeatureTag == tag:
+                            record.Feature.LookupListIndex, record.Feature.LookupCount = [], 0
+                    with self.assertRaisesRegex(AssertionError, "features"):
+                        self.kept(tt, baseline[key])
+            for field, bit in (("ulUnicodeRange1", 9), ("ulCodePageRange1", 2), ("ulCodePageRange1", 3)):
+                with self.subTest(key=key, bit=bit), font_at(HOME / key) as tt:
+                    setattr(tt["OS/2"], field, getattr(tt["OS/2"], field) ^ 1 << bit)
+                    with self.assertRaisesRegex(AssertionError, "coverage"):
+                        self.kept(tt, baseline[key])
+
+    def test_publication_from_release(self):
+        """The reviewed inventory replays from the 1.001 release and gives exactly the committed 1.002 files."""
+        import subprocess
+        import tempfile
+        import nickel
+        proof = json.loads(read(ROOT, nickel.PROOF, limit=1024**2))
+        self.assertEqual(proof.keys(), nickel.OUTPUTS)
+
+        def commit(folder, revision):
+            for key, digests in proof.items():
+                (folder / key).parent.mkdir(parents=True, exist_ok=True)
+                if revision == PRIOR and digests[0] is None:
+                    continue
+                (folder / key).write_bytes(subprocess.check_output(["git", "cat-file", "blob", f"{revision}:{key}"], cwd=ROOT))
+        with tempfile.TemporaryDirectory() as tmp:
+            live, prior, stage = (Path(tmp) / name for name in ("live", "prior", "stage"))
+            for folder, revision in ((live, PRIOR), (prior, PRIOR), (stage, PUBLISHED)):
+                commit(folder, revision)
+            (live / nickel.PROOF).parent.mkdir(parents=True)
+            (live / nickel.PROOF).write_bytes(read(ROOT, nickel.PROOF))
+            nickel.run(live, prior, stage)
+            for key, (_, digest) in proof.items():
+                self.assertEqual(hashlib.sha256((live / key).read_bytes()).hexdigest(), digest, key)
 
     def test_words(self):
         for path in (FAMILY / "docs/README.md", FAMILY / "specimen/index.html", ROOT / "site/nickel-mono/index.html"):

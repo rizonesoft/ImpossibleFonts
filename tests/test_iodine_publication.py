@@ -10,6 +10,7 @@ from unittest import TestCase, mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import iodine
+from test_molybdenum_publication import dying_rollback
 
 
 class Publication(TestCase):
@@ -64,11 +65,12 @@ class Publication(TestCase):
                 def interrupted(path, data):
                     if path == root / last and data == after[last]:
                         raise failure
-                    if path == root / first and data == before[first] and isinstance(failure, PermissionError):
-                        raise PermissionError("sharing denial on rollback")
                     put(path, data)
 
-                with mock.patch.object(iodine.transaction, "replace", interrupted), self.assertRaises(type(failure)):
+                # Only the last failure also denies the return of the first original.
+                target = root / first if isinstance(failure, PermissionError) else Path()
+                with mock.patch.object(iodine.transaction, "replace", interrupted), \
+                        dying_rollback(PermissionError, target), self.assertRaises(type(failure)):
                     iodine.run(root, prior, stage)
                 if isinstance(failure, PermissionError):
                     (root / first).write_bytes(b"edited")

@@ -14,7 +14,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -57,6 +59,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -75,7 +118,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -118,6 +163,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -136,7 +222,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -179,6 +267,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -197,7 +326,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -240,6 +371,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -258,7 +430,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -301,6 +475,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -319,7 +534,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -362,6 +579,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -380,7 +638,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -423,6 +683,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -441,7 +742,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -484,6 +787,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -502,7 +846,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -545,6 +891,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -563,7 +950,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -606,6 +995,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -624,7 +1054,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -667,6 +1099,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -685,7 +1158,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -728,6 +1203,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -746,7 +1262,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -789,6 +1307,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -807,7 +1366,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -850,6 +1411,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -868,7 +1470,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -912,6 +1516,47 @@
     62,
     63
    ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
+   ]
   ]
  },
  "ttf/NickelMono-SemiBoldItalic.ttf": {
@@ -929,7 +1574,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -972,6 +1619,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -997,7 +1685,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -1040,6 +1730,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -1065,7 +1796,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -1108,6 +1841,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -1126,7 +1900,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -1169,6 +1945,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -1187,7 +2004,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -1230,6 +2049,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -1248,7 +2108,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -1291,6 +2153,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -1309,7 +2212,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -1352,6 +2257,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -1370,7 +2316,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -1413,6 +2361,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -1431,7 +2420,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -1474,6 +2465,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -1492,7 +2524,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -1535,6 +2569,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -1553,7 +2628,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -1596,6 +2673,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -1614,7 +2732,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -1657,6 +2777,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -1675,7 +2836,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -1718,6 +2881,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -1736,7 +2940,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -1779,6 +2985,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -1797,7 +3044,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -1840,6 +3089,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -1858,7 +3148,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -1901,6 +3193,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -1919,7 +3252,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -1962,6 +3297,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -1980,7 +3356,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -2024,6 +3402,47 @@
     62,
     63
    ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
+   ]
   ]
  },
  "woff2/NickelMono-SemiBoldItalic.woff2": {
@@ -2041,7 +3460,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -2084,6 +3505,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  },
@@ -2109,7 +3571,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -2153,6 +3617,47 @@
     62,
     63
    ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
+   ]
   ]
  },
  "woff2/NickelMono-VariableItalic.woff2": {
@@ -2177,7 +3682,9 @@
    350,
    1126,
    936,
-   1276,
+   1276
+  ],
+  "masks": [
    [
     0,
     1,
@@ -2220,6 +3727,47 @@
     59,
     62,
     63
+   ]
+  ],
+  "features": [
+   [
+    "zero.ss02"
+   ],
+   [
+    "asterisk.ss01",
+    "asciitilde.ss01",
+    "asciicircum.ss01"
+   ],
+   [
+    "quotesingle.ss03",
+    "quotedbl.ss03"
+   ],
+   [
+    "zero.zero"
+   ],
+   [
+    "equal_greater.dlig",
+    "space",
+    "exclam",
+    "equal",
+    "space",
+    "equal_equal_equal.dlig"
+   ],
+   [
+    "one.numr",
+    "fraction",
+    "two.dnom",
+    "space",
+    "one.numr",
+    "three.numr",
+    "fraction",
+    "four.dnom",
+    "seven.dnom"
+   ],
+   [
+    "K",
+    "acutecomb.case",
+    "aacute"
    ]
   ]
  }

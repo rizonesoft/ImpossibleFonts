@@ -338,11 +338,12 @@ class Calcium(unittest.TestCase):
                 self.assertEqual({p: transaction.read(root, p) for p in paths}, before)
 
             def interrupt(path, data):
-                if path == root / paths[-1] or data.startswith(b"previous "):
+                if path == root / paths[-1]:
                     raise KeyboardInterrupt
                 replace(path, data)
 
-            with mock.patch.object(transaction, "replace", interrupt), self.assertRaises(KeyboardInterrupt):
+            from test_molybdenum_publication import dying_rollback
+            with mock.patch.object(transaction, "replace", interrupt), dying_rollback(), self.assertRaises(KeyboardInterrupt):
                 publish()
             edited = root / paths[0]
             edited.write_bytes(b"concurrent edit")

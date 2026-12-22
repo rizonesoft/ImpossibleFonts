@@ -12,6 +12,17 @@ sys.path.insert(0, str(ROOT / "tools"))
 import molybdenum as publication
 
 
+def dying_rollback(failure=KeyboardInterrupt, only=None):
+    """Fail the move that puts a retired original back, for every file or for ONLY."""
+    move = publication.move_new
+
+    def fail(src, dest):
+        if src.parent.name.startswith("retired-") and not src.name.endswith("-candidate") and only in (None, dest):
+            raise failure
+        move(src, dest)
+    return mock.patch.object(publication, "move_new", fail)
+
+
 class Publication(TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
@@ -34,13 +45,11 @@ class Publication(TestCase):
         put = publication.replace
 
         def fail(path, data):
-            if data == b"before":
-                raise KeyboardInterrupt
             if path.suffix == ".woff2":
                 raise PermissionError
             put(path, data)
 
-        with mock.patch.object(publication, "replace", fail), self.assertRaises(KeyboardInterrupt):
+        with mock.patch.object(publication, "replace", fail), dying_rollback(), self.assertRaises(KeyboardInterrupt):
             self.publish()
         with self.assertRaises(ValueError):
             self.publish()

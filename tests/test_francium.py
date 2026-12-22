@@ -103,6 +103,7 @@ class Publication(unittest.TestCase):
 
     def exercise_publisher(self, f):
         import molybdenum as tx
+        from test_molybdenum_publication import dying_rollback
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             prior, stage = root / "prior", root / "stage"
@@ -129,10 +130,8 @@ class Publication(unittest.TestCase):
                     raise OSError(28, "disk full")
                 replace(path, data)
 
-            def interrupt(path, data):
-                if data == b"prior":
-                    raise KeyboardInterrupt
-                fail(path, data)
+            def full(path, data):
+                raise OSError(28, "disk full")
 
             with patch.object(f, "OUTPUTS", set(keys)):
                 from calcium import locked
@@ -174,13 +173,29 @@ class Publication(unittest.TestCase):
                 with patch.object(tx, "replace", fail), self.assertRaises(OSError):
                     publish()
                 original()
+
+                # The disk fills at the last file and stays full to the end of the rollback.
+                room, folder = [True], tx.tempfile.mkdtemp
+
+                def filling(path, data):
+                    room[0] = room[0] and path != root / "c.ttf"
+                    (replace if room[0] else full)(path, data)
+
+                def directory(**options):
+                    return folder(**options) if room[0] else full(None, None)
+                with patch.object(tx, "replace", filling), patch.object(tx.tempfile, "mkdtemp", directory), \
+                        self.assertRaisesRegex(OSError, "disk full"):
+                    publish()
+                self.assertFalse(room[0])
+                original()
+                self.assertFalse((root / f.JOURNAL).exists())
                 journal = root / f.JOURNAL
                 with journal.open("wb") as stream:
                     stream.truncate(4097)
                 with patch.object(tx, "JOURNAL_LIMIT", 4096, create=True), self.assertRaisesRegex(ValueError, "oversized"):
                     f.run(root)
                 journal.unlink()
-                with patch.object(tx, "replace", interrupt), self.assertRaises(KeyboardInterrupt):
+                with patch.object(tx, "replace", fail), dying_rollback(), self.assertRaises(KeyboardInterrupt):
                     publish()
                 p = root / keys[0]
                 p.write_bytes(b"editor")
@@ -188,7 +203,7 @@ class Publication(unittest.TestCase):
                     f.run(root)
                 self.assertEqual(p.read_bytes(), b"editor")
                 p.unlink()
-                with patch.object(tx, "read", wraps=tx.read) as reads:
+                with patch.object(tx, "read", wraps=tx.read) as reads, patch.object(tx, "replace", full):
                     f.run(root)
                 self.assertEqual(sum(call.args[1] == f.JOURNAL for call in reads.call_args_list), 1)
                 original()

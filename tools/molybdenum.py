@@ -151,17 +151,26 @@ def recover(root, journal_name=JOURNAL, outputs=OUTPUTS, *, proof=None):
     for name, data in original.items():
         current = optional(root, name)
         if current != data:
+            retired = rebuild.child(root, records[name][4]) if len(records[name]) == 5 else None
             if current is not None:
                 if digest(current) != records[name][2]:
                     raise ValueError(f"intervening change to {name}")
-                saved = Path(tempfile.mkdtemp(dir=root / "build", prefix="rollback-"))
-                retire(root, name, digest(current), saved / Path(name).name)
+                if retired and retired.parent.is_dir():
+                    saved = retired.with_name(retired.name + "-candidate")
+                else:
+                    saved = Path(tempfile.mkdtemp(dir=root / "build", prefix="rollback-")) / Path(name).name
+                retire(root, name, digest(current), saved)
             if data is not None:
                 try:
-                    replace(root / name, data)
+                    # The retired original is still on the disk. Moving it back
+                    # needs no room for its data, so a full disk cannot stop it.
+                    if retired and fingerprint(optional(retired.parent, retired.name)) == records[name][1]:
+                        move_new(retired, root / name)
+                    else:
+                        replace(root / name, data)
                 except BaseException:
                     if current is not None and optional(root, name) is None:
-                        move_new(saved / Path(name).name, root / name)
+                        move_new(saved, root / name)
                     raise
     complete(root, original, journal_name)
 
