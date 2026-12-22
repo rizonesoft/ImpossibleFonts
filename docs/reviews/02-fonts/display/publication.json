@@ -1,11 +1,11 @@
 {
   "CHANGELOG.md": [
     "3c074c449ffe49ad55a4fc94cc9132ea7a450ddb4d2a64b9b78452b586e1221a",
-    "58cb842de788c1baa4c1153358cad7cfb8a10e12e26c4bd0a82cd09cfe07f4ed"
+    "64054fb3c81708030496c0ed40f7d359318dff63a2f1b9e569fa2886f801a1d6"
   ],
   "README.md": [
     "7dccde8cdb166205cb14072ce2b090d61f6d87c8c9d4a21a5e6707552f2bc179",
-    "6281841ffe0b621de9e146c2ab1683905cd718910664b7ebc7f7ff3489aae6ec"
+    "9a3427d9cdf20ef9478f538fc0d29879efb86c6c881abce0d49d61a0914ec7c8"
   ],
   "docs/collection/README.md": [
     "54b75b43e7734bbc400df6938a5b68634181ae72a30e2482bf6475031e647198",
@@ -29,7 +29,7 @@
   ],
   "docs/quality/ledger.json": [
     "a6750bab479986bf6edcc630fc5774aa509b4861c437269b393f79b482b0c43f",
-    "ad8e557076794883176a8b69164f1edc09fe658b5c2c826bc0183d0df910e9c5"
+    "af27e38c8cef87fc5a3d901e775ee556ecdf9f03bde1bcd2f51d1c8984852bc1"
   ],
   "docs/rebuild.md": [
     "8f28b6fdd46e60417a2b7165756ef51dae8b08bc4e2ebb5b37b9eb817c192090",
@@ -37,27 +37,27 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "3196623cb9681e27adf854fe16be8c9de4c34c88757f981196ed30c3f378aed9",
-    "e14777f1ece8d8ae7f6c518b5b36c80014787f936ae37146fa52408c63a79691"
+    "7ecc0410e8ae5570840417b465bdc366fe45cba24d84c547baf72442720041fe"
   ],
   "docs/reviews/02-fonts/cesium/publication.json": [
     "6da844cd6b86f33eea508d2becb9c98378b2e402e892db2f9aea4019872e5eca",
-    "d3b647c1ac88a20ba3bf7aee5ccb7d1454fb1e41e86649529983aed07505a257"
+    "2f6667e82b2c7ca5244fd849f1c86e4ea91a543775d39f90d6e7654a28727583"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "25cc833feb5d91b7b282890fb8e1eec90448368b6660a0f4e50331b07f746fbb",
-    "fede3152e8b11fdee87cbf550761e6c281f60f7f5d26325a8fa4fe3a61aefd3e"
+    "daf3309f2a10367705d60f681c9188775a65d80e58b381b0eebd19659e095f77"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "995305376a1cd6df1889cea548a3d8f5da2249948546cfaecd4e6b28fc69063f",
-    "2c90977813cf9c54df62e73c96b61a2d70e2c83d0eed21b9fdd410ed60619eda"
+    "da0d2189644936e8e8cac060825dd0aa07b2da5d60e1773d187b6ade9c32cf99"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "091498051887b744f7b936ec773c0736584e7ecfa495bfffa30389f94ab56615",
-    "d43cf637a7d8f14694f849837d7e44aeb26f7b3abb5b23e514337e0b612d963e"
+    "edfe905caf8ad6824207d5f414a81697df417e788a962c24f2a211f55c7860f6"
   ],
   "docs/reviews/02-fonts/serif/publication.json": [
     "6dd9eb6143220fa569754609badfb46af069d6fd5f518ac5d87df12feb56633b",
-    "30c0fbbea8959102ba54dae476c31c8450dbd08601babd3cc138fd040f059a23"
+    "aa18b1a5c031ab15ab825a24ce4bc508f27723c9deecb9e85d5a9e65521bf16d"
   ],
   "docs/widths.md": [
     "620f22a87aefc482e3d389e948e84fc13f2d023182cfca6726ca6f90786fe749",
@@ -649,7 +649,7 @@
   ],
   "pack/families.json": [
     "f0a95f4df83841ed87550edd88d4857770fb3edf747010b5e7d17f8ca991a303",
-    "f581d8e3f08d0ff865bc63e8d5a7253af957a33a0bd0ecd0d2d3a156c201f38d"
+    "f9e00f8f4db8e7fb363c7187a71f6265ec1051a327864f84fa4800c2bcb4b609"
   ],
   "site/assets/fonts/Barium-Regular.woff2": [
     "ffb30efe8663a1b949c17b58db6b86b3482033ff09718f925c6db5ddf46a3abb",
@@ -841,7 +841,7 @@
   ],
   "site/index.html": [
     "bba5dad28ba781b142e3610e468a71285a0f98acf6957818ff394f654a8d2cf8",
-    "9fe65799ff0fb6cc5a03b77bfc1be4632414094df3a831805bd87774c9818b2d"
+    "47363928a85b57013c1db83b9448606e987b6486630e7a6085634883e4bab321"
   ],
   "site/iridium/OFL.txt": [
     "fe8a377ceb43fae900d374ba6b7a9b131600c7c193fbd4250e20e768c08c6753",
@@ -1017,10 +1017,10 @@
   ],
   "system/manifest.json": [
     "e594e29ea5165c4aa5332473f7b5324ef9c1edc9ac7527cca6ffbba63427b3ba",
-    "6c127a2247a18b18ac5682ebd13f8912bf2ce12a4b369550230a8c9d055b65e0"
+    "0acc0a13b40a751a723456006d6737aebf16a1431b723e6f4896e8f6c68bc352"
   ],
   "tests/publication_numbers.json": [
     "1ef5f67257895c13cd9a4b14674f874087a6afb7c7bbf253cbdf9231b02a98bb",
-    "bc9f4ef482669eb5311e21d7d6f0e325473ae7c752460ba04459e0c15dac562f"
+    "e16f3495e5feae595f47931f585e0c2232895317700bb98f2d8e026cca7a66fb"
   ]
 }

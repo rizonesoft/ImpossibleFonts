@@ -154,6 +154,20 @@ class Limits(unittest.TestCase):
         table = re.findall(r"^\| \d+ \| (.+?) \|.* \| (\d\.\d{3}) \|", (ROOT / "docs/collection/README.md").read_text(), re.M)
         self.assertEqual({name.split(",")[0]: version for name, version in table}, versions)
 
+    def test_glyph_counts_of_the_site(self):
+        """The glyph count on a family's tile is that of one of its fonts."""
+        from fontTools.ttLib import TTFont
+        page = (ROOT / "site/index.html").read_text()
+        cards = dict(re.findall(r'<article class="card[^>]*id="([^"]+)">(.*?)</article>', page, re.S))
+        self.assertEqual(cards.keys(), {f["slug"] for f in json.loads((ROOT / "pack/families.json").read_text())["families"]})
+        for slug, card in cards.items():
+            styles = re.search(r"<dt>Styles</dt><dd>(.*?)</dd>", card)[1]
+            said = re.search(r"(?:([\d,]+) (?:to|or|and) )?([\d,]+) glyphs", styles)
+            files = [f for f in (ROOT / "families" / slug / "fonts").rglob("*") if f.suffix in {".ttf", ".otf", ".ttc"}]
+            counts = {TTFont(f, fontNumber=0, lazy=True)["maxp"].numGlyphs for f in files}
+            with self.subTest(family=slug, says=styles):
+                self.assertTrue(said and {int(n.replace(",", "")) for n in said.groups() if n} <= counts, counts)
+
     def test_one_list(self):
         guide = (ROOT / "docs/collection/README.md").read_text()
         self.assertTrue("(../limits.md)" in guide, "the collection guide does not link the limits")

@@ -472,6 +472,8 @@ Watch for subsequent CalculatorBackspace changes through `behind`. Until the com
 
 ## 10. Iodine from the complete set of Impossible Symbols
 
+> **Started:** 2026-12-22T12:54Z
+
 Impossible SDK has drawn every name of the Segoe Fluent Icons list: 1,573 symbols and 14 legacy aliases at 1,587 code points. `python3 tools/symbols.py status` reports 1,369 new and 18 changed drawings against the pinned set of section 8. The five symbols that section 3 sent back were redrawn in SDK `23e53583`. Adopt `fc0f3bd2`, or the newest later commit of its main branch whose Build is green, so the work is done once. Section 3 holds the rules for judging and section 8 those for building and publishing; both apply here unless a line below says otherwise.
 
 **Read 2026-12-22 from SDK `3026b6c0`:** its `icons` tree equals that of `fc0f3bd2`. The manifest has 1,573 names, all with a Regular drawing and all by Claude Opus, so Codex is the judge. The tool chain of `tools/symbols.py` (`draft-pin`, `draft-cards`, `draft-sheets`, `install`, `status`, `recover`) and `tools/iodine.py publish` and `recover` stay the only writers.
@@ -525,7 +527,7 @@ An older approved drawing that is refused now also needs a removal decision with
 13. The artifact page carries the candidate font inside it, is private, and is checked in a browser first: the font loads, and the number of drawn cells equals the number of approved symbols. Its access setting is read back.
 14. The test checkpoint also runs `tests/test_iodine_publication.py`. The negative run puts the released 1.002 font at each destination while the new records stay, and must fail on glyph or source differences.
 
-**Corrected 2026-12-22 after the review of the drawings:** The reviewer refused 24 of the 1,573 drawings, 14 of them at a code point that had no icon. So 539 of the 557 gaps are filled and 18 stay open: these 14 and `U+F614` to `U+F617`. The other ten refused names keep their Fluent glyph.
+**Corrected 2026-12-22 after the review of the drawings:** The reviewer refused 24 of the 1,573 drawings, 14 of them at a code point that had no icon. So 539 of the 557 gaps are filled and 18 stay open: these 14 and `U+F614` to `U+F617`. The other ten refused names keep their Fluent glyph. The SDK then drew these 24 again in `fc9dfce1`, and the reviewer approved all of them. The release therefore fills 553 of the 557 gaps, and only `U+F614` to `U+F617` stay open.
 
 **Build order:**
 

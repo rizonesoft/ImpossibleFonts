@@ -1530,10 +1530,10 @@
  "E82D": {
   "segoe": "Dictionary",
   "mdl2": "Dictionary",
-  "glyph": "BookLetter.regular",
-  "source": "BookLetter20Regular",
+  "glyph": "sdk.Dictionary",
+  "source": "Dictionary",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E82E": {
   "segoe": "DictionaryAdd",
@@ -2506,10 +2506,10 @@
  "E8D1": {
   "segoe": "GotoToday",
   "mdl2": "GotoToday",
-  "glyph": "CalendarToday.regular",
-  "source": "CalendarToday20Regular",
+  "glyph": "sdk.GotoToday",
+  "source": "GotoToday",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E8D2": {
   "segoe": "Font",
@@ -3298,10 +3298,10 @@
  "E950": {
   "segoe": "Component",
   "mdl2": "Component",
-  "glyph": "PuzzlePiece.regular",
-  "source": "PuzzlePiece20Regular",
+  "glyph": "sdk.Component",
+  "source": "Component",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "E952": {
   "segoe": "Dock",
@@ -4242,10 +4242,10 @@
  "EA90": {
   "segoe": "PDF",
   "mdl2": "PDF",
-  "glyph": "DocumentPdf.regular",
-  "source": "DocumentPdf20Regular",
+  "glyph": "sdk.PDF",
+  "source": "PDF",
   "transform": "",
-  "how": "prefix"
+  "how": "SDK"
  },
  "EA91": {
   "segoe": "ThoughtBubble",
@@ -5170,10 +5170,10 @@
  "EC27": {
   "segoe": "MyNetwork",
   "mdl2": "MyNetwork",
-  "glyph": "People.regular",
-  "source": "People20Regular",
+  "glyph": "sdk.MyNetwork",
+  "source": "MyNetwork",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "EC31": {
   "segoe": "KeyboardFull",
@@ -5802,10 +5802,10 @@
  "ED3D": {
   "segoe": "SkipForward30",
   "mdl2": "SkipForward30",
-  "glyph": "SkipForward30.regular",
-  "source": "SkipForward3020Regular",
+  "glyph": "sdk.SkipForward30",
+  "source": "SkipForward30",
   "transform": "",
-  "how": "exact"
+  "how": "SDK"
  },
  "ED41": {
   "segoe": "TreeFolderFolder",
@@ -6474,10 +6474,10 @@
  "EF60": {
   "segoe": "TextEdit",
   "mdl2": null,
-  "glyph": "TextEditStyle.regular",
-  "source": "TextEditStyle20Regular",
+  "glyph": "sdk.TextEdit",
+  "source": "TextEdit",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "EF6B": {
   "segoe": "LandscapeOrientation",
@@ -6978,10 +6978,10 @@
  "F143": {
   "segoe": "StatusCircleSync",
   "mdl2": "StatusCircleSync",
-  "glyph": "ArrowSyncCircle.regular",
-  "source": "ArrowSyncCircle20Regular",
+  "glyph": "sdk.StatusCircleSync",
+  "source": "StatusCircleSync",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "F160": {
   "segoe": "Emoji3",
@@ -7450,10 +7450,10 @@
  "F42F": {
   "segoe": "SpeedHigh2",
   "mdl2": null,
-  "glyph": "TopSpeed.regular",
-  "source": "TopSpeed20Regular",
+  "glyph": "sdk.SpeedHigh2",
+  "source": "SpeedHigh2",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "F432": {
   "segoe": "BatterySaver",
@@ -8122,10 +8122,10 @@
  "F8B1": {
   "segoe": "MicrophoneSolidBold",
   "mdl2": "MicrophoneSolidBold",
-  "glyph": "Mic.filled",
-  "source": "Mic20Filled",
+  "glyph": "sdk.MicrophoneSolidBold",
+  "source": "MicrophoneSolidBold",
   "transform": "",
-  "how": "whole"
+  "how": "SDK"
  },
  "F8B2": {
   "segoe": "SpeechSolidBold",
@@ -9159,6 +9159,22 @@
   "transform": "",
   "how": "SDK"
  },
+ "F588": {
+  "segoe": "DuplexPortraitTwoSidedShortEdge",
+  "mdl2": "DuplexPortraitTwoSidedShortEdge",
+  "glyph": "sdk.DuplexPortraitTwoSidedShortEdge",
+  "source": "DuplexPortraitTwoSidedShortEdge",
+  "transform": "",
+  "how": "SDK"
+ },
+ "F589": {
+  "segoe": "DuplexPortraitTwoSidedShortEdgeMirrored",
+  "mdl2": "DuplexPortraitTwoSidedShortEdgeMirrored",
+  "glyph": "sdk.DuplexPortraitTwoSidedShortEdgeMirrored",
+  "source": "DuplexPortraitTwoSidedShortEdgeMirrored",
+  "transform": "",
+  "how": "SDK"
+ },
  "F57B": {
   "segoe": "CollateLandscape",
   "mdl2": "CollateLandscape",
@@ -9255,6 +9271,22 @@
   "transform": "",
   "how": "SDK"
  },
+ "F14D": {
+  "segoe": "Dial8",
+  "mdl2": "Dial8",
+  "glyph": "sdk.Dial8",
+  "source": "Dial8",
+  "transform": "",
+  "how": "SDK"
+ },
+ "F14E": {
+  "segoe": "Dial9",
+  "mdl2": "Dial9",
+  "glyph": "sdk.Dial9",
+  "source": "Dial9",
+  "transform": "",
+  "how": "SDK"
+ },
  "F14F": {
   "segoe": "Dial10",
   "mdl2": "Dial10",
@@ -9276,6 +9308,22 @@
   "mdl2": "Dial12",
   "glyph": "sdk.Dial12",
   "source": "Dial12",
+  "transform": "",
+  "how": "SDK"
+ },
+ "F152": {
+  "segoe": "Dial13",
+  "mdl2": "Dial13",
+  "glyph": "sdk.Dial13",
+  "source": "Dial13",
+  "transform": "",
+  "how": "SDK"
+ },
+ "F153": {
+  "segoe": "Dial14",
+  "mdl2": "Dial14",
+  "glyph": "sdk.Dial14",
+  "source": "Dial14",
   "transform": "",
   "how": "SDK"
  },
@@ -10015,6 +10063,14 @@
   "transform": "",
   "how": "SDK"
  },
+ "F7B6": {
+  "segoe": "OverwriteWordsFill",
+  "mdl2": "OverwriteWordsFill",
+  "glyph": "sdk.OverwriteWordsFill",
+  "source": "OverwriteWordsFill",
+  "transform": "",
+  "how": "SDK"
+ },
  "F7B7": {
   "segoe": "AddNewLine",
   "mdl2": "AddNewLine",
@@ -10068,6 +10124,14 @@
   "mdl2": "HWPStrikeThrough",
   "glyph": "sdk.HWPStrikeThrough",
   "source": "HWPStrikeThrough",
+  "transform": "",
+  "how": "SDK"
+ },
+ "F463": {
+  "segoe": "HWPScratchOut",
+  "mdl2": "HWPScratchOut",
+  "glyph": "sdk.HWPScratchOut",
+  "source": "HWPScratchOut",
   "transform": "",
   "how": "SDK"
  },
@@ -10452,6 +10516,14 @@
   "mdl2": "CaretBottomRightSolidCenter8",
   "glyph": "sdk.CaretBottomRightSolidCenter8",
   "source": "CaretBottomRightSolidCenter8",
+  "transform": "",
+  "how": "SDK"
+ },
+ "F0EB": {
+  "segoe": "SpatialVolume0",
+  "mdl2": "SpatialVolume0",
+  "glyph": "sdk.SpatialVolume0",
+  "source": "SpatialVolume0",
   "transform": "",
   "how": "SDK"
  },
@@ -11199,6 +11271,14 @@
   "transform": "",
   "how": "SDK"
  },
+ "F180": {
+  "segoe": "Lexicon",
+  "mdl2": "Lexicon",
+  "glyph": "sdk.Lexicon",
+  "source": "Lexicon",
+  "transform": "",
+  "how": "SDK"
+ },
  "F6A9": {
   "segoe": "ComposeMode",
   "mdl2": "ComposeMode",
@@ -11903,6 +11983,14 @@
   "transform": "",
   "how": "SDK"
  },
+ "F1B1": {
+  "segoe": "PowerButtonUpdate2",
+  "mdl2": null,
+  "glyph": "sdk.PowerButtonUpdate2",
+  "source": "PowerButtonUpdate2",
+  "transform": "",
+  "how": "SDK"
+ },
  "F0F6": {
   "segoe": "ProjectToDeviceSettings",
   "mdl2": null,
@@ -11916,6 +12004,14 @@
   "mdl2": "CompanionDeviceFramework",
   "glyph": "sdk.CompanionDeviceFramework",
   "source": "CompanionDeviceFramework",
+  "transform": "",
+  "how": "SDK"
+ },
+ "ED5C": {
+  "segoe": "ConnectApp",
+  "mdl2": "ConnectApp",
+  "glyph": "sdk.ConnectApp",
+  "source": "ConnectApp",
   "transform": "",
   "how": "SDK"
  },
@@ -12239,6 +12335,14 @@
   "transform": "",
   "how": "SDK"
  },
+ "EC19": {
+  "segoe": "PLAP",
+  "mdl2": "PLAP",
+  "glyph": "sdk.PLAP",
+  "source": "PLAP",
+  "transform": "",
+  "how": "SDK"
+ },
  "ECA7": {
   "segoe": "PartyLeader",
   "mdl2": "PartyLeader",
@@ -12452,6 +12556,14 @@
   "mdl2": "SmartScreen",
   "glyph": "sdk.SmartScreen",
   "source": "SmartScreen",
+  "transform": "",
+  "how": "SDK"
+ },
+ "F8B4": {
+  "segoe": "CopilotVoice",
+  "mdl2": null,
+  "glyph": "sdk.CopilotVoice",
+  "source": "CopilotVoice",
   "transform": "",
   "how": "SDK"
  },

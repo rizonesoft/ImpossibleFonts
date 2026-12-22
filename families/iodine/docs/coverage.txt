@@ -1,19 +1,10 @@
-Iodine covers 1560 of 1578 documented Segoe slots.
-13 additional legacy aliases, 1568 CSS names.
-1559 distinct drawings.
+Iodine covers 1574 of 1578 documented Segoe slots.
+13 additional legacy aliases, 1582 CSS names.
+1573 distinct drawings.
 
 Documented matches
-1550  SDK
-  18  gap
-   8  whole
-   1  prefix
-   1  exact
+1574  SDK
+   4  gap
 
 Gaps by group
-   7  Other Windows-specific
-   4  Phone and dialer
-   2  Handwriting and text editing panel
-   2  Printing
-   1  Media and playback
-   1  Battery and charging
-   1  Sparkle and AI features
+   4  Other Windows-specific

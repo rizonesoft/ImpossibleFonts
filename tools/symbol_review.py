@@ -1,9 +1,11 @@
 """Ask the pinned reviewer for a verdict on each new or changed symbol card, and keep every answer."""
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 import tomllib
 
@@ -87,6 +89,17 @@ def reviewer(root):
     return pinned
 
 
+def outside():
+    """The environment without this tool's own Python, which the reviewer's helper servers must not run on."""
+    def own(folder):
+        base = Path(folder).parent
+        return (base / "pyvenv.cfg").exists() or base == Path(sys.base_prefix) != Path("/usr")
+
+    path = [p for p in os.environ.get("PATH", os.defpath).split(os.pathsep) if not own(p)]
+    return {**{k: v for k, v in os.environ.items() if k not in ("VIRTUAL_ENV", "PYTHONPATH", "PYTHONHOME")},
+            "PATH": os.pathsep.join(path)}
+
+
 def ask(pinned, names, cards, notes):
     fields = {"name": {"type": "string"}, **{q: {"type": "boolean"} for q in QUESTIONS},
               "judgment": {"type": "string", "enum": ["approve", "refuse"]}, "reason": {"type": "string"}}
@@ -110,7 +123,7 @@ def ask(pinned, names, cards, notes):
                         f'model_reasoning_effort="{pinned.get("effort", "medium")}"', "-s", "read-only",
                         "--skip-git-repo-check", "--ephemeral", "-C", str(work), "--output-schema",
                         str(tmp / "schema.json"), "-o", str(out), *images, "-"],
-                       input=prompt, text=True, capture_output=True, timeout=900, check=True)
+                       input=prompt, text=True, capture_output=True, timeout=900, check=True, env=outside())
         return json.loads(out.read_bytes())
 
 
@@ -127,7 +140,8 @@ def judge(root, folder, names, cards, readme="", used=(), ask=ask, workers=5, tr
                 break
             except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as exc:
                 if attempt == tries - 1:
-                    return f"{batch[0]}: {exc}"
+                    said = str(getattr(exc, "stderr", None) or "").strip()  # The reviewer's own words, not its command line.
+                    return f"{batch[0]}: {said[-300:] or exc}"
         answer["cards"] = {n: digest(cards[n]) for n in batch}
         data = (json.dumps(answer, indent=1) + "\n").encode()
         save(folder / (digest(data)[:16] + ".json"), data)

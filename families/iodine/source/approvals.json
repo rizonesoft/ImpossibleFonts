@@ -1631,7 +1631,7 @@
       ],
       "mirror": false
     },
-    "sha256": "61fd44cd402f3bd2de3c4d12eda3ca91421c623bd33451ad0f4a6bc9a0fb0e36",
+    "sha256": "206c7d7a3ab637ac4d500e933ba589c530d0460d8777052b8912e410bc117e2a",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
@@ -1643,11 +1643,11 @@
       "comparison": true
     },
     "judgment": "approve",
-    "reason": "The counterclockwise arrow wraps around a readable ten with a distinct arrowhead and an open zero.",
+    "reason": "The counterclockwise arrow wraps neatly around the clearly separated digits of 10.",
     "reopened": null,
     "runner": "approve",
     "verdict": "approve",
-    "card_sha256": "d7367b684272a270aa316e6913800756648ee9a0d354febfefb7ba389bd4a6f6",
+    "card_sha256": "a5e751d7a25326dc71355856ccdab71f32eba2b7acade0365be6c18176612d6f",
     "message": null
   },
   "SkipForward30": {
@@ -1661,24 +1661,24 @@
       ],
       "mirror": false
     },
-    "sha256": "57c55c3f808b22c9558f9a5aad79249d16b45be807be744f4952550c7f742df2",
+    "sha256": "cbc19246c3fe2fc17d72a83609a2a49a59aaa7639a5197bd6446500132605c59",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
       "meaning": true,
       "weight": true,
-      "sharp16": false,
+      "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The compressed digits become difficult to distinguish at 16 pixels and need more room inside the clockwise arrow.",
+    "judgment": "approve",
+    "reason": "The clockwise arrow communicates forward movement and the narrow zero remains distinguishable at 16 pixels.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "3fc15e594553ec372913e4167b2b768d51cd6c80bb2009509b089c67784fbd48",
-    "message": "1797944648336055-a9cf2a"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "d9751453ab96eab9914f4587795e5a93751d92507b754fb1748151bf8f74a52d",
+    "message": null
   },
   "StatusCircleOuter": {
     "entry": {
@@ -7057,7 +7057,7 @@
     "entry": {
       "name": "Dictionary",
       "codepoint": "U+E82D",
-      "meaning": "a dictionary, a book",
+      "meaning": "a dictionary: a book with a letter A on its cover",
       "styles": [
         "regular",
         "filled",
@@ -7065,7 +7065,7 @@
       ],
       "mirror": false
     },
-    "sha256": "f1b5b571dd660adb3a505f0ff79c8cabb5c0fcc05980af7a03215b991f32e1ce",
+    "sha256": "c1ba1fcc05d6b77e29c2819c4eb6046096ad33ceb58a59a219ef294fbf597305",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
@@ -7074,15 +7074,15 @@
       "weight": true,
       "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The plain cover loses the distinctive letter that identifies a dictionary, so restore a legible letter on the cover.",
+    "judgment": "approve",
+    "reason": "The capital A sits comfortably on the cover above a clearly defined book spine.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "02a517544f80c40a9b3c9ad610719d12fde6c2a191ded53937e3cbef8239f1fc",
-    "message": "1797944654976581-d44354"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "2834622d2ecf61f53a08c2869d9731136a8ddb396dc4f147162ead6990c472a1",
+    "message": null
   },
   "CalendarDay": {
     "entry": {
@@ -13575,7 +13575,7 @@
       ],
       "mirror": false
     },
-    "sha256": "e03b84e0622267e0e2473e2c23700d9cd86087739c1ed01860b707ea959221c9",
+    "sha256": "ddeec185af6d51bf482acb4ead5ac12cafd2ce9e4cb5bf9dc56b0711788a3a07",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
@@ -13587,11 +13587,11 @@
       "comparison": true
     },
     "judgment": "approve",
-    "reason": "The meridian meets the globe rim cleanly and the separate cross makes the offline state clear.",
+    "reason": "The lower right cross remains distinct from the globe and clearly signals lost connectivity.",
     "reopened": null,
     "runner": "approve",
     "verdict": "approve",
-    "card_sha256": "dba057b99ec843505a19373c021567bf12724e3a75b29e5d58d199776a9a597b",
+    "card_sha256": "eca967f13577090dcc453c1cf2fa2c470bb62b7bab36da59c173f387c5d14714",
     "message": null
   },
   "NetworkConnectedCheckmark": {
@@ -13606,7 +13606,7 @@
       ],
       "mirror": false
     },
-    "sha256": "9cdd12860bf79281801f7281e936f10657bda3918a4370f070b8e34fa76ba513",
+    "sha256": "7fc4b3891b0b022d1d920c32c39e1044d11c6f55a519932eda588048babf23bd",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
@@ -13618,11 +13618,11 @@
       "comparison": true
     },
     "judgment": "approve",
-    "reason": "The tick has enough space beneath the globe to remain recognizable on both backgrounds.",
+    "reason": "The globe leaves enough space for a recognizable checkmark confirming internet access.",
     "reopened": null,
     "runner": "approve",
     "verdict": "approve",
-    "card_sha256": "960c855af1e3c49e8493017a06dc65f58610647a6b1c1218f2c98df03afcff94",
+    "card_sha256": "1deb9030b942db11f23e1c4f1d1a2922e9f1e18c164047bb8b01eedc63904236",
     "message": null
   },
   "EthernetAni1": {
@@ -14315,24 +14315,24 @@
       ],
       "mirror": false
     },
-    "sha256": "a6024961d903abdf447afdf1ca90aa816bb93e0eba422477579eb6c3ee410919",
+    "sha256": "90942d8152750b079c7f126e1783566bc72614b73089900c88efd652f3e9fd86",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
       "meaning": true,
       "weight": true,
-      "sharp16": false,
+      "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The thin turning arrows become indistinct at 16 px and need heavier strokes with simpler arrowheads.",
+    "judgment": "approve",
+    "reason": "The solid arrowheads preserve both turning directions inside the filled status disc at small sizes.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "d65eecc6058b9b5d09a0a9968b558cfb4d3b553981f3ffdbbc40132eaa0d1795",
-    "message": "1797944655080831-409396"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "a062ebe01e7f78b2eee632f5f30e4835901847401479f57766b503c20ac9a583",
+    "message": null
   },
   "StatusCircleLeft": {
     "entry": {
@@ -15208,30 +15208,30 @@
     "entry": {
       "name": "MicrophoneSolidBold",
       "codepoint": "U+F8B1",
-      "meaning": "a microphone, solid in every state",
+      "meaning": "a microphone, solid in every state, with a stroke of 2 px",
       "styles": [
         "regular"
       ],
       "mirror": false
     },
-    "sha256": "3f934f8c5748199c4fe1f8b429edf8c0740d0b770c57b3dcf1afe1fc309c3d80",
+    "sha256": "d0e6521b6ea23e81f5449f41c43fbefe43f8a23fd1501f077f97c4d5e1ecde21",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
       "meaning": true,
-      "weight": false,
-      "sharp16": false,
+      "weight": true,
+      "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The cradle and stand become hairlines at sixteen pixels and need the prescribed bold stroke to remain distinct.",
+    "judgment": "approve",
+    "reason": "The solid capsule and bold curved support form a balanced microphone with a distinct base.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "67a2f98c8fa52e7b878f7f5fb81a1fd3205a980d57d9fad05c18236a8a7533b8",
-    "message": "1797944655166917-bfc997"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "becf83bcafec0472e5fbe84a785f1beac51b79444121d804df8f5dd2643105bf",
+    "message": null
   },
   "Pinned": {
     "entry": {
@@ -15923,7 +15923,7 @@
       ],
       "mirror": false
     },
-    "sha256": "ac8de0c3f415c0b07c8a6aad06ec37b0e8756cf3572580c89cb1f84817c08045",
+    "sha256": "2314010c0c0f7adf6223238fd364f17b4de87052b37030f52363301638519b69",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
@@ -15935,11 +15935,11 @@
       "comparison": true
     },
     "judgment": "approve",
-    "reason": "The pointed droplet and rounded lower curve remain identifiable with clear space around the diagonal.",
+    "reason": "The diagonal strike remains separate from both visible portions of the colour droplet.",
     "reopened": null,
     "runner": "approve",
     "verdict": "approve",
-    "card_sha256": "9e9b21f0c66027166c04f4cb869c16d22bcc7db656a3ff1f534c7e96ff64b4d9",
+    "card_sha256": "bacdad9398deca34985b696294f994c17c79bae73ca218928448c0ab41b21ec2",
     "message": null
   },
   "PhoneSoundOff": {
@@ -19871,24 +19871,24 @@
       ],
       "mirror": true
     },
-    "sha256": "f07a6638c8cdf92d4b03e4e0289265892f75f1a5aad658fb7e013237f8b39d13",
+    "sha256": "d6b0c38bd1ebe3171f37237a52030e8a8d636afc48c96775608ba62543d84eb2",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
       "meaning": true,
       "weight": true,
-      "sharp16": false,
+      "sharp16": true,
       "geometry": true,
       "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "At 16 pixels the narrow pages reduce the text to indistinct specks, so widen both panels to preserve readable lines.",
+    "judgment": "approve",
+    "reason": "The horizontal division and two groups of left aligned text convey portrait printing along the short edge.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "bd9c70175bc95f5999ed812d067c15f3a750b185cf6706acef62fb57dc915b34",
-    "message": "1797944721811316-afe55b"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "38cc9996774c3b0e8c64b4db7a71bf08be4cb2d4612ac7beb591d0bc8a195cdf",
+    "message": null
   },
   "DuplexPortraitTwoSidedShortEdgeMirrored": {
     "entry": {
@@ -19901,24 +19901,24 @@
       ],
       "mirror": false
     },
-    "sha256": "98b285e5d8cc3a5fcdbc62a012bb62939ae2dd5474963906bf32177c8c664559",
+    "sha256": "4beab64e734c1f3bae6c70b31401d4b7d60126e685a22f6395469f6dde315de8",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
       "meaning": true,
       "weight": true,
-      "sharp16": false,
+      "sharp16": true,
       "geometry": true,
       "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The mirrored text becomes indistinguishable at 16 pixels, so give each stacked page enough width to show its right alignment.",
+    "judgment": "approve",
+    "reason": "The shorter text lines align to the right while the portrait frame and horizontal division remain unchanged.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "ddf9baccc6beb4508d920b9b074ed0e22e7a1d0e277f01b22cae84673d25e9c3",
-    "message": "1797944721843186-0bcca8"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "db58d64f6098f0e4320aca3a9c5a15b2ae7e7239090ed08477af752b8de06901",
+    "message": null
   },
   "CollateLandscape": {
     "entry": {
@@ -20171,7 +20171,7 @@
       ],
       "mirror": false
     },
-    "sha256": "58a533174c950052b218e1aac670442d8d8712d433cd117ddc45ff231e582a0c",
+    "sha256": "a33edde458d4c39967cfa21cd7a00ab258c56e8736b77e1f4eccb2b2eac2590d",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
@@ -20183,11 +20183,11 @@
       "comparison": true
     },
     "judgment": "approve",
-    "reason": "The horizontal pointer sits just below the midpoint and remains distinct from the rim.",
+    "reason": "The pointer angles slightly below the left horizontal and stays clearly inside the circular rim.",
     "reopened": null,
     "runner": "approve",
     "verdict": "approve",
-    "card_sha256": "75d8adbba87c6420f4464db23236430056d7397ea82625bbc179db0b93124c7d",
+    "card_sha256": "eae56c794d165a9e7677c96d43837ba59a29ce6e54b2c1a9fc9c886aaa05eb42",
     "message": null
   },
   "Dial4": {
@@ -20201,7 +20201,7 @@
       ],
       "mirror": false
     },
-    "sha256": "b75b751969dbb6f42c324a87bdef6c812ab82eec04be0a39c67ca761882eafe1",
+    "sha256": "04b5313f71b7e03c2b6e887603ec1ba2e23641cda69d548c9348f9864d8da632",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
@@ -20213,11 +20213,11 @@
       "comparison": true
     },
     "judgment": "approve",
-    "reason": "The leftward pointer sits just above the horizontal centre of the evenly drawn circle.",
+    "reason": "The pointer rises slightly above the left horizontal, making the next dial position distinguishable.",
     "reopened": null,
     "runner": "approve",
     "verdict": "approve",
-    "card_sha256": "6da3eea5324f0ca2d2c6c7f672b0b5c8d7c338ac35fc6431092b88a5254bfa54",
+    "card_sha256": "328bd8a3145c82c9e3be068f7a1bcb827b65c70ee2a22d6a9a20aea8b9f1212e",
     "message": null
   },
   "Dial5": {
@@ -20321,24 +20321,24 @@
       ],
       "mirror": false
     },
-    "sha256": "77af47826067a1a987bc5b34c0a384542f54f8a977f4b524ec4777940f179824",
+    "sha256": "da12fbc0ce9ff06bf426863aba530715237700dff0171f2d34dc7c17e02be06b",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
-      "meaning": false,
+      "meaning": true,
       "weight": true,
-      "sharp16": false,
+      "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The vertical pointer looks like position nine and should lean slightly left of twelve o'clock.",
+    "judgment": "approve",
+    "reason": "The needle leans slightly left of twelve inside a clean circular outline.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "0569f3fedab235355635713a4b15c7ac946350323fef75ea656b9fc19f93a35d",
-    "message": "1797944721876845-745f56"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "a436be8af86d98769a807729132bc1efb2d18d2fc14d44d71a7f7f10bc373162",
+    "message": null
   },
   "Dial9": {
     "entry": {
@@ -20351,24 +20351,24 @@
       ],
       "mirror": false
     },
-    "sha256": "28d2555ebfa94462c0469a346d5e337ea84b6cb1ce5c859ac0ed1ef66d020857",
+    "sha256": "85978e7043690fe7be9c0c3b06237765b4e9b73ef252b8c712a66804de0fa6fc",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
-      "meaning": false,
+      "meaning": true,
       "weight": true,
-      "sharp16": false,
+      "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The upright pointer duplicates position eight and should tilt slightly towards the upper right.",
+    "judgment": "approve",
+    "reason": "The slight clockwise tilt of the needle clearly distinguishes this setting from Dial8.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "5bea87b48a99fcbecf54a364fe3a799f1ed67b6aab612354838007e27b81cf0e",
-    "message": "1797944721908259-a5ed9c"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "ae78749b703c557158ee06ed8801eeb49dee9a9bb637b211d80cc3a2ace4d83d",
+    "message": null
   },
   "Dial10": {
     "entry": {
@@ -20471,24 +20471,24 @@
       ],
       "mirror": false
     },
-    "sha256": "93d35139fb388582d9a06fd0c89b20028bc72ef5165d9f7161695010c4d514bd",
+    "sha256": "35673bdffa570f2f73fc8c2ff724ba26aa5be5e7d1122ecb5c30073d61e84027",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
-      "meaning": false,
+      "meaning": true,
       "weight": true,
-      "sharp16": false,
+      "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The horizontal pointer resembles position fourteen and should slope slightly upwards towards the right.",
+    "judgment": "approve",
+    "reason": "The needle points just above horizontal and leaves a clear gap before the rim.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "54d2ea0d3f4ed25019846dc2f81e85626ba6aa0eb1703854a72f9cea979bfd33",
-    "message": "1797944721942464-1c380f"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "eccf841086bb26ef1c66d8c941c673d52782b37843577de0e45f3c99e8efbbd0",
+    "message": null
   },
   "Dial14": {
     "entry": {
@@ -20501,24 +20501,24 @@
       ],
       "mirror": false
     },
-    "sha256": "db62dcbd930d7556f7fbbfff27940f9ca993652411833ab86cd8f1bf62f5c820",
+    "sha256": "9a1937b1d61e07fd8c96609676d70caa340a013be0f0f4dbacba4744e4ffd75f",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
-      "meaning": false,
+      "meaning": true,
       "weight": true,
-      "sharp16": false,
+      "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The pointer repeats the horizontal direction of position thirteen and should angle slightly downwards.",
+    "judgment": "approve",
+    "reason": "The shallow downward angle remains visible against both backgrounds at the smallest size.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "d36aef9b577adb27bb9e64f75e20855876b069778b981053a81a21330203da85",
-    "message": "1797944721974516-c9a9f3"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "1c19a317b24aef975933373ed09a20f9e42380f8442b13a3ef71b9630ec9460d",
+    "message": null
   },
   "Dial15": {
     "entry": {
@@ -24685,24 +24685,24 @@
       ],
       "mirror": false
     },
-    "sha256": "f41794a59e6e4eb7d0ee50b6686415da5dd749b9ab85bce053e5ebe3613c9148",
+    "sha256": "e6b45a1b7680ed0df0d1330403823e7525f592ed2e403b04968a1ca8a506acf8",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
-      "meaning": false,
+      "meaning": true,
       "weight": true,
       "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The downward arrow above a solid bar reads as download and needs a visible lettering cue to convey overwriting.",
+    "judgment": "approve",
+    "reason": "The downward arrow points squarely at the solid word block with two distinct letter shapes.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "570124692d6b35e75084517342c11c4c2925a938b603b75235992f62e1c01a34",
-    "message": "1797944722035513-b3f545"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "8251e22f1cf3cce0c529c68109515e67d2d24681638eec01c998e9bf8776ebad",
+    "message": null
   },
   "AddNewLine": {
     "entry": {
@@ -24925,24 +24925,24 @@
       ],
       "mirror": false
     },
-    "sha256": "96de5a219f5b388ef2aabc2f210d8b8df1fd0bc3804bd9c4240214a2e6752acd",
+    "sha256": "e44ab2dc114fe1ea86e886660b25f7c8927f5fc03b7fac85e870ca9d70072f74",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
-      "meaning": false,
+      "meaning": true,
       "weight": true,
       "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The isolated zigzag resembles a waveform and needs visible text beneath its crossings to establish the scratch gesture.",
+    "judgment": "approve",
+    "reason": "The central zigzag interrupts the middle text line while the surrounding lines establish the handwriting gesture.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "6561724de4bc2abb7dcd56c88b13c9ec7c3da0c0cd113d0752d8dc6591570679",
-    "message": "1797944722093192-d959c7"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "c14242d16d5a80163c181098b4470b14f7587f43c168e9732e07d21591abea45",
+    "message": null
   },
   "HWPSplit": {
     "entry": {
@@ -26901,24 +26901,24 @@
       ],
       "mirror": false
     },
-    "sha256": "27d12d643363fdb3e7706a75065e7a4cad0b9d4660925e4339b3aa0c9109ab7d",
+    "sha256": "8958b8904530cd28b3b48e659b46a9d8d50663c5582a52401d7079a05ca720cd",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
       "meaning": true,
       "weight": true,
-      "sharp16": false,
+      "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The broken arcs and central dot nearly disappear at 16 pixels and need stronger visible marks on both grounds.",
+    "judgment": "approve",
+    "reason": "Six separated marks surround the central dot and remain distinct without active sound waves.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "70e84cad434be5c966ecef94d2583f09a64dd9c7d9cf24338d2e28afc8ec66ee",
-    "message": "1797944722125427-fbdb7e"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "a0d65d8fbf436c7c4cb31207da83758ba4e79fe0513655ae39b31d97bbde1b1a",
+    "message": null
   },
   "SpatialVolume1": {
     "entry": {
@@ -27410,7 +27410,7 @@
       ],
       "mirror": false
     },
-    "sha256": "a04dc2c39616993566136c28278926c13ae287d6032ebbfde5193254958b1c49",
+    "sha256": "3b7dd9e558c8aa61c23c59876c02baeb6339130fcfc014dfa90442fef29e8c4c",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
@@ -27418,16 +27418,16 @@
       "meaning": true,
       "weight": true,
       "sharp16": true,
-      "geometry": false,
-      "comparison": false
+      "geometry": true,
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The horizontal needle runs along the bottom of its square pivot and should emerge through its vertical centre.",
+    "judgment": "approve",
+    "reason": "The horizontal needle reaches toward the high end of the gauge and retains a distinct pivot.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "c50cc6745a4a8e362d8ce21e62aee089cd937bc47ced617c8b5e10f057ffd58e",
-    "message": "1797944722166835-bea7d1"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "e388e4a31dfcdf528a54b5d2720ccf60c4788865e210eaa7c55c3023ed17e11f",
+    "message": null
   },
   "PlaybackRateOther": {
     "entry": {
@@ -36447,24 +36447,24 @@
       ],
       "mirror": false
     },
-    "sha256": "f11b55ff0d9532ef61dd2ca1c335822f830482d362565354df56fb1877f0bfad",
+    "sha256": "70ac9b33b98650819fd2c41291d05f3d71953fdf093615b5380dae2414a094f2",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
-      "meaning": false,
+      "meaning": true,
       "weight": true,
-      "sharp16": false,
+      "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The upright sides and peaked roof make the letter resemble a house, so use a conventional A beside the cursor.",
+    "judgment": "approve",
+    "reason": "The prominent text cursor beside the framed capital A makes field editing immediately recognizable.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "db6814cc0b1bd5033cba5a3b413e0215df9d793e3e303fe0d06725667c4073ce",
-    "message": "1797944722200016-aeca54"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "1649bd12006c37c7fd9a95f38510dff571355f35edfc56c07273ee2a9f9393d4",
+    "message": null
   },
   "GrammarOptions": {
     "entry": {
@@ -36507,24 +36507,24 @@
       ],
       "mirror": false
     },
-    "sha256": "630808d8cdd1c1ac39858bf114ea504566d3c987f3e28e0114eae9672e92a54c",
+    "sha256": "2701b9f02a8d8c006ead93a3f3cbd03a46435c40cad370b44af5e2476d39f48a",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
-      "meaning": false,
+      "meaning": true,
       "weight": true,
-      "sharp16": false,
+      "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The book cover appears to carry a house symbol, where a recognizable letter A would convey a dictionary.",
+    "judgment": "approve",
+    "reason": "The capital A sits clearly inside the book cover with enough space beside the spine.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "a5599d6db29ec4bd3264552e64ac0664c92c5eb25e06e94d7d10c55f5002fce2",
-    "message": "1797944722240858-c88c71"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "1fc6dcf17287da7ca7e3a76dbd47580ac0de2fea631e57ebab61d3b5d8813ffc",
+    "message": null
   },
   "ComposeMode": {
     "entry": {
@@ -36688,24 +36688,24 @@
       ],
       "mirror": false
     },
-    "sha256": "b26c6c42e7100b75d264cabcad1c614c6c576ee6556e85166491f0a7c04b4dd3",
+    "sha256": "033d4f8722f9249184da4cfea8292f21df3a14ad58b7252700ddebfd6d93e24e",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
       "meaning": true,
       "weight": true,
-      "sharp16": false,
+      "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The PDF lettering becomes difficult to separate at 16 pixels and needs taller letters with clearer internal spaces.",
+    "judgment": "approve",
+    "reason": "The folded page outline leaves room for three recognizable letters across the lower half.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "91c0a708dbd7113d800d221f1d57952db8ee904fa922b7fa62c59baf2847e09e",
-    "message": "1797944722279336-e59737"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "849f2fdee33bece7749c9bf7c3d0bbcc7a4c0ed32c7250af015ea3d9dfd7715b",
+    "message": null
   },
   "RTTLogo": {
     "entry": {
@@ -37080,7 +37080,7 @@
       ],
       "mirror": false
     },
-    "sha256": "6e0e26c16621ebd11659487365942a4f889f69d08b64c1bd6ec4d528ccfed2fd",
+    "sha256": "81b1b94010b8c6643366378f4caff5c02b011ba733cb94f4d8dd168ad34d23c7",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
@@ -37092,11 +37092,11 @@
       "comparison": true
     },
     "judgment": "approve",
-    "reason": "The package outline and clearly separated removal cross communicate uninstalling software more precisely than the bin.",
+    "reason": "The package and removal cross communicate software removal more specifically than the previous wastebasket.",
     "reopened": null,
     "runner": "approve",
     "verdict": "approve",
-    "card_sha256": "6fb9534873434d147b5eef67dd00f9fcbdd6a7859d841b3e57f848ab16385e3a",
+    "card_sha256": "7a533bd328258bfc77c83b5d0fe3d6e68ca4375e002d31e70ba329ab12950f27",
     "message": null
   },
   "DisconnectDisplay": {
@@ -38908,24 +38908,24 @@
       ],
       "mirror": false
     },
-    "sha256": "3c00dd86943f5b36571a1e1b299609c875c0b5166e9c58e5d01001b347582ce0",
+    "sha256": "658bad6a058e23f2455a0ed987a30e9d10aa94f3719c49a44ce9ff1cf5830b65",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
-      "meaning": false,
+      "meaning": true,
       "weight": true,
       "sharp16": true,
-      "geometry": false,
-      "comparison": false
+      "geometry": true,
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The right branch ends in an unfinished outline and needs a recognizable personal network badge.",
+    "judgment": "approve",
+    "reason": "The connected computers and person clearly distinguish a personal network from a group of contacts.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "a9e5e5f41989c4972c95ca9ce586fe7770d007fac52928a8371891424e47222c",
-    "message": "1797944722316347-ff3c06"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "94a1a26b122ec8011ba241383bec56308493f90d7a581bb7b4ff09e1efaf1361",
+    "message": null
   },
   "QuarentinedItems": {
     "entry": {
@@ -42103,37 +42103,6 @@
     "card_sha256": "3ad82e209c95bb5cd4ecb859ccb9d540ea43dfc0f5c49672357bedcd5870c84c",
     "message": null
   },
-  "GotoToday": {
-    "entry": {
-      "name": "GotoToday",
-      "codepoint": "U+E8D1",
-      "meaning": "go to today",
-      "styles": [
-        "regular",
-        "filled",
-        "accent"
-      ],
-      "mirror": false
-    },
-    "sha256": "e54126c1f66fcbc85829a71a04f6bc5a17cb13a9e103f350c34e53987ed72c28",
-    "artist": "Claude Opus",
-    "judge": "Codex",
-    "date": "2026-12-22",
-    "answers": {
-      "meaning": false,
-      "weight": true,
-      "sharp16": true,
-      "geometry": true,
-      "comparison": false
-    },
-    "judgment": "refuse",
-    "reason": "The two bullets and outgoing arrow suggest opening a list, so use a calendar with one visibly marked current date.",
-    "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "66058e46b00f2cb469c7a5a4ec8ab4faaa9543572b51f19601e44fa1f9b6c4ff",
-    "message": "1797944722348935-1cded9"
-  },
   "ProjectToDevice": {
     "entry": {
       "name": "ProjectToDevice",
@@ -42226,36 +42195,6 @@
     "card_sha256": "fbf8a62a55544565138460caa81ad38cf0f73781ebdbb144bfce7a8ed00cc1c2",
     "message": null
   },
-  "PowerButtonUpdate2": {
-    "entry": {
-      "name": "PowerButtonUpdate2",
-      "codepoint": "U+F1B1",
-      "meaning": "shut down: an update is waiting",
-      "styles": [
-        "regular",
-        "accent"
-      ],
-      "mirror": false
-    },
-    "sha256": "e6f21113b7dce6b24ed7b57f01c1a1e4261c4b44c30fda9727dedafe5e026ad4",
-    "artist": "Claude Opus",
-    "judge": "Codex",
-    "date": "2026-12-22",
-    "answers": {
-      "meaning": true,
-      "weight": true,
-      "sharp16": false,
-      "geometry": true,
-      "comparison": false
-    },
-    "judgment": "refuse",
-    "reason": "The exclamation mark loses its distinct dot at 16 pixels and needs clearer separation between the stem and dot.",
-    "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "a0a4c99edb38582740c486cf97072606bee35d1c1288af6e601586d2fd8324e8",
-    "message": "1797944722379695-7b2859"
-  },
   "RestartUpdate2": {
     "entry": {
       "name": "RestartUpdate2",
@@ -42344,6 +42283,67 @@
     "runner": "approve",
     "verdict": "approve",
     "card_sha256": "2609cb25e2d679a063b0e0569667d1e1e13453930b7eb856b5b736d40f5a1be9",
+    "message": null
+  },
+  "PowerButtonUpdate2": {
+    "entry": {
+      "name": "PowerButtonUpdate2",
+      "codepoint": "U+F1B1",
+      "meaning": "shut down: an update is waiting",
+      "styles": [
+        "regular",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "edb22cbd64e581f95e6ddbbd90c4b86813ed104691e72064db40d1840e7babd3",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-22",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The exclamation mark fits neatly beside the open power symbol and remains distinct at small sizes.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "448e89552caa8c7dcc3f398e39f0d75bbb15ea16fcefd1328eff24adb38937fb",
+    "message": null
+  },
+  "GotoToday": {
+    "entry": {
+      "name": "GotoToday",
+      "codepoint": "U+E8D1",
+      "meaning": "go to today: a calendar with one day marked",
+      "styles": [
+        "regular",
+        "filled",
+        "accent"
+      ],
+      "mirror": false
+    },
+    "sha256": "4e6734107ea542a7fda5fc0bb908adc309ef3e7d3a1930d2700bb67c0e99067e",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-22",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The enlarged date square stands out clearly among the smaller calendar entries on both backgrounds.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "ce20e700b77203d118248a0864a8b165ccc55332cdba4c55d61b9883e21c4501",
     "message": null
   },
   "ProjectToDeviceSettings": {
@@ -42451,24 +42451,24 @@
       ],
       "mirror": false
     },
-    "sha256": "43a439de46ed04f0cd25877e070ee6696541d506ee7ddfa5a70e1c3c68c8e308",
+    "sha256": "cf6f16acea08a9c8f494607eb5aa4808df14aa932e51c5bed7f33f2b90c8610f",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
-      "meaning": false,
+      "meaning": true,
       "weight": true,
-      "sharp16": false,
+      "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The bare branching lines resemble an unfinished diagram and need recognizable connection endpoints that survive at 16 pixels.",
+    "judgment": "approve",
+    "reason": "The window frame leaves enough room for the branching network symbol without losing its familiar shape.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "333117cf31db6fecd4087c09a3361237ccf842cc21884648b3c1d443474b7122",
-    "message": "1797944722412958-7a898e"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "97636ec6f6a4e8feb50ba50dfdb646b85b4aa03bbc1036aebcda0503c51a4dfb",
+    "message": null
   },
   "TaskbarPhone": {
     "entry": {
@@ -43702,30 +43702,30 @@
     "entry": {
       "name": "Component",
       "codepoint": "U+E950",
-      "meaning": "a part that others plug into",
+      "meaning": "a part that others plug into: a piece of a puzzle",
       "styles": [
         "regular"
       ],
       "mirror": false
     },
-    "sha256": "2e9282bace20fa7e3d67c4a47bc37640bf8de49f9cb2eaa9b307c0b0f6905e97",
+    "sha256": "5cdd6b17bf1959ee405f5ad441ae29c4cf1ec73d5feca135c96cd6d78c8d42ee",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
-      "meaning": false,
+      "meaning": true,
       "weight": true,
       "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The two floating lines resemble motion marks, while a puzzle piece would clearly convey an interlocking component.",
+    "judgment": "approve",
+    "reason": "The rounded tabs and matching recess give the puzzle piece a clear and balanced silhouette.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "335d277b9379323b7aeb2bd2f91afe257b4275c907b0d8166698aeac90421fa6",
-    "message": "1797944722444788-8ebf19"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "ea473549c0a1d354b87f17c6edc23579986b4cf84371cf1ad7ce05c773bbaf6c",
+    "message": null
   },
   "DMC": {
     "entry": {
@@ -45373,24 +45373,24 @@
       ],
       "mirror": false
     },
-    "sha256": "5b9817e4374d48e02ed31f4a68ee4e8ec4d4e83585218396b013be630b040bfd",
+    "sha256": "d43ba40cd728a88b4766de17a800445543f6e65f7cdc72a718aa6336234077c0",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
-      "meaning": false,
+      "meaning": true,
       "weight": true,
       "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The circled plus reads as adding a person and needs a more recognizable network symbol to convey network access.",
+    "judgment": "approve",
+    "reason": "The user outline and network branches remain visually separate and convey network access at sign in.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "86e54bde11e0ada25fc3cebb4334a853e0eda500dffbf2dd31316c1be04ec17e",
-    "message": "1797944722485290-1254b0"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "016284ea1593d4b57bb97a02359bfdef877991effc6ab7e0ff9def821ab7a240",
+    "message": null
   },
   "Badge": {
     "entry": {
@@ -47023,24 +47023,24 @@
       ],
       "mirror": false
     },
-    "sha256": "6125e1c4f38ef8689caaea519aa405476aa63cc917c200121ecabf0687209753",
+    "sha256": "db6612247765b5f80434b570d25fb2e2ce3aa1107821141c21ab90059c80bbc4",
     "artist": "Claude Opus",
     "judge": "Codex",
     "date": "2026-12-22",
     "answers": {
-      "meaning": false,
+      "meaning": true,
       "weight": true,
       "sharp16": true,
       "geometry": true,
-      "comparison": false
+      "comparison": true
     },
-    "judgment": "refuse",
-    "reason": "The two identical vertical strokes frame a sparkle without clearly conveying speech and should form a recognizable voice waveform.",
+    "judgment": "approve",
+    "reason": "The central sparkle and paired sound bars combine the assistant and voice cues in a compact shape.",
     "reopened": null,
-    "runner": "refuse",
-    "verdict": "refuse",
-    "card_sha256": "132814ad5987eaf7bc68b408b392953f480a3569dfc31e6c3a935920c0049939",
-    "message": "1797944722518541-a62c65"
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "93e0b576eb2aa0caa3aa711c8597be49ed04949285bb38867db40f2e901cc1f5",
+    "message": null
   },
   "SignalBarsVPNRoaming3": {
     "entry": {

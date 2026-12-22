@@ -114,7 +114,7 @@ fb.setupHorizontalHeader(ascent=UPM,descent=0,lineGap=0)
 cr='Copyright (c) 2020 Microsoft Corporation (Fluent UI System Icons, MIT License). Copyright (c) 2026 Rizonesoft (Impossible SDK, MIT License). Modifications (c) 2026 Rizonetech / Impossible OS.'
 fb.setupNameTable({'copyright':cr,'familyName':'Iodine','styleName':'Regular','uniqueFontIdentifier':'%s;RZNT;Iodine-Regular'%VERSION,
   'fullName':'Iodine Regular','version':'Version %s'%VERSION,'psName':'Iodine-Regular','manufacturer':'Rizonetech / Impossible OS',
-  'designer':'Rizonesoft and Microsoft Corporation (icon designs); Rizonetech / Impossible OS (mapping and font)','description':'Icon font for Impossible OS. Private-use symbols from Impossible SDK and Fluent UI System Icons.',
+  'designer':'Rizonesoft and Microsoft Corporation (icon designs); Rizonetech / Impossible OS (mapping and font)','description':'Icon font for Impossible OS. Private-use symbols from Impossible SDK.',
   'vendorURL':'https://rizonetech.com','licenseDescription':files['LICENSE'].decode().replace('Copyright (c) 2026 Rizonesoft', cr),'licenseInfoURL':'https://opensource.org/license/mit'},mac=False)
 fb.setupOS2(achVendID='RZNT',usWeightClass=400,usWidthClass=5,fsType=0,fsSelection=0x40,sTypoAscender=UPM,sTypoDescender=0,sTypoLineGap=0,
   usWinAscent=UPM,usWinDescent=0,sxHeight=UPM,sCapHeight=UPM,ulCodePageRange1=1,ulCodePageRange2=0,version=4,usDefaultChar=0,usBreakChar=32,

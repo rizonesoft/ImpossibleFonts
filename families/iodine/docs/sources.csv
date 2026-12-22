@@ -237,7 +237,7 @@ E829,SDK,sdk.InkingToolFill2,InkingToolFill2,base
 E82A,SDK,sdk.HighlightFill2,HighlightFill2,base
 E82B,SDK,sdk.EraseToolFill,EraseToolFill,base
 E82C,SDK,sdk.EraseToolFill2,EraseToolFill2,base
-E82D,Fluent,BookLetter.regular,BookLetter20Regular,base
+E82D,SDK,sdk.Dictionary,Dictionary,base
 E82E,SDK,sdk.DictionaryAdd,DictionaryAdd,base
 E82F,SDK,sdk.ToolTip,ToolTip,base
 E830,SDK,sdk.ChromeBack,ChromeBack,base
@@ -396,7 +396,7 @@ E8CD,SDK,sdk.DisconnectDrive,DisconnectDrive,base
 E8CE,SDK,sdk.MapDrive,MapDrive,base
 E8CF,SDK,sdk.ContactPresence,ContactPresence,base
 E8D0,SDK,sdk.Priority,Priority,base
-E8D1,Fluent,CalendarToday.regular,CalendarToday20Regular,base
+E8D1,SDK,sdk.GotoToday,GotoToday,base
 E8D2,SDK,sdk.Font,Font,base
 E8D3,SDK,sdk.FontColor,FontColor,base
 E8D4,SDK,sdk.Contact2,Contact2,base
@@ -506,7 +506,7 @@ E94C,SDK,sdk.CalculatorPercentage,CalculatorPercentage,base
 E94D,SDK,sdk.CalculatorNegate,CalculatorNegate,base
 E94E,SDK,sdk.CalculatorEqualTo,CalculatorEqualTo,base
 E94F,SDK,sdk.CalculatorBackspace,CalculatorBackspace,base
-E950,Fluent,PuzzlePiece.regular,PuzzlePiece20Regular,base
+E950,SDK,sdk.Component,Component,base
 E951,SDK,sdk.DMC,DMC,base
 E952,SDK,sdk.Dock,Dock,base
 E953,SDK,sdk.MultimediaDMS,MultimediaDMS,base
@@ -675,7 +675,7 @@ EA8C,SDK,sdk.ContactSolid,ContactSolid,base
 EA8D,SDK,sdk.ConstructionSolid,ConstructionSolid,base
 EA8E,SDK,sdk.AccidentSolid,AccidentSolid,base
 EA8F,SDK,sdk.Ringer,Ringer,base
-EA90,Fluent,DocumentPdf.regular,DocumentPdf20Regular,base
+EA90,SDK,sdk.PDF,PDF,base
 EA91,SDK,sdk.ThoughtBubble,ThoughtBubble,base
 EA92,SDK,sdk.HeartBroken,HeartBroken,base
 EA93,SDK,sdk.BatteryCharging10,BatteryCharging10,base
@@ -845,14 +845,14 @@ EC13,SDK,sdk.SliderThumb,SliderThumb,base
 EC14,SDK,sdk.ToggleThumb,ToggleThumb,base
 EC15,SDK,sdk.MiracastLogoSmall,MiracastLogoSmall,base
 EC16,SDK,sdk.MiracastLogoLarge,MiracastLogoLarge,base
-EC19,empty,,,base
+EC19,SDK,sdk.PLAP,PLAP,base
 EC1B,SDK,sdk.Badge,Badge,base
 EC1E,SDK,sdk.SignalRoaming,SignalRoaming,base
 EC20,SDK,sdk.MobileLocked,MobileLocked,base
 EC24,SDK,sdk.InsiderHubApp,InsiderHubApp,base
 EC25,SDK,sdk.PersonalFolder,PersonalFolder,base
 EC26,SDK,sdk.HomeGroup,HomeGroup,base
-EC27,Fluent,People.regular,People20Regular,base
+EC27,SDK,sdk.MyNetwork,MyNetwork,base
 EC31,SDK,sdk.KeyboardFull,KeyboardFull,base
 EC32,SDK,sdk.Cafe,Cafe,base
 EC34,SDK,sdk.FormatText,FormatText,base
@@ -971,7 +971,7 @@ ED37,SDK,sdk.SearchSparkle,SearchSparkle,base
 ED39,SDK,sdk.KeyboardBrightnessHigh,KeyboardBrightnessHigh,base
 ED3A,SDK,sdk.KeyboardBrightnessLow,KeyboardBrightnessLow,base
 ED3C,SDK,sdk.SkipBack10,SkipBack10,base
-ED3D,Fluent,SkipForward30.regular,SkipForward3020Regular,base
+ED3D,SDK,sdk.SkipForward30,SkipForward30,base
 ED41,SDK,sdk.TreeFolderFolder,TreeFolderFolder,base
 ED42,SDK,sdk.TreeFolderFolderFill,TreeFolderFolderFill,base
 ED43,SDK,sdk.TreeFolderFolderOpen,TreeFolderFolderOpen,base
@@ -988,7 +988,7 @@ ED58,SDK,sdk.EmojiTabSymbols,EmojiTabSymbols,base
 ED59,SDK,sdk.EmojiTabTextSmiles,EmojiTabTextSmiles,base
 ED5A,SDK,sdk.EmojiTabFavorites,EmojiTabFavorites,base
 ED5B,SDK,sdk.EmojiSwatch,EmojiSwatch,base
-ED5C,empty,,,base
+ED5C,SDK,sdk.ConnectApp,ConnectApp,base
 ED5D,SDK,sdk.CompanionDeviceFramework,CompanionDeviceFramework,base
 ED5E,SDK,sdk.Ruler,Ruler,base
 ED5F,SDK,sdk.FingerInking,FingerInking,base
@@ -1103,7 +1103,7 @@ EF3F,SDK,sdk.SignatureCapture,SignatureCapture,base
 EF40,SDK,sdk.ChipCardCreditCardReader,ChipCardCreditCardReader,base
 EF42,SDK,sdk.MarketDown,MarketDown,base
 EF58,SDK,sdk.PlayerSettings,PlayerSettings,base
-EF60,Fluent,TextEditStyle.regular,TextEditStyle20Regular,base
+EF60,SDK,sdk.TextEdit,TextEdit,base
 EF6B,SDK,sdk.LandscapeOrientation,LandscapeOrientation,base
 EF90,SDK,sdk.Flow,Flow,base
 EF91,SDK,sdk.PauseDurationVoice,PauseDurationVoice,base
@@ -1168,7 +1168,7 @@ F0E7,SDK,sdk.OutlineHalfStarLeft,OutlineHalfStarLeft,base
 F0E8,SDK,sdk.OutlineHalfStarRight,OutlineHalfStarRight,base
 F0E9,SDK,sdk.OutlineThreeQuarterStarLeft,OutlineThreeQuarterStarLeft,base
 F0EA,SDK,sdk.OutlineThreeQuarterStarRight,OutlineThreeQuarterStarRight,base
-F0EB,empty,,,base
+F0EB,SDK,sdk.SpatialVolume0,SpatialVolume0,base
 F0EC,SDK,sdk.SpatialVolume1,SpatialVolume1,base
 F0ED,SDK,sdk.SpatialVolume2,SpatialVolume2,base
 F0EE,SDK,sdk.SpatialVolume3,SpatialVolume3,base
@@ -1217,7 +1217,7 @@ F13F,SDK,sdk.StatusCircleInfo,StatusCircleInfo,base
 F140,SDK,sdk.StatusCircleBlock,StatusCircleBlock,base
 F141,SDK,sdk.StatusCircleBlock2,StatusCircleBlock2,base
 F142,SDK,sdk.StatusCircleQuestionMark,StatusCircleQuestionMark,base
-F143,Fluent,ArrowSyncCircle.regular,ArrowSyncCircle20Regular,base
+F143,SDK,sdk.StatusCircleSync,StatusCircleSync,base
 F146,SDK,sdk.Dial1,Dial1,base
 F147,SDK,sdk.Dial2,Dial2,base
 F148,SDK,sdk.Dial3,Dial3,base
@@ -1225,13 +1225,13 @@ F149,SDK,sdk.Dial4,Dial4,base
 F14A,SDK,sdk.Dial5,Dial5,base
 F14B,SDK,sdk.Dial6,Dial6,base
 F14C,SDK,sdk.Dial7,Dial7,base
-F14D,empty,,,base
-F14E,empty,,,base
+F14D,SDK,sdk.Dial8,Dial8,base
+F14E,SDK,sdk.Dial9,Dial9,base
 F14F,SDK,sdk.Dial10,Dial10,base
 F150,SDK,sdk.Dial11,Dial11,base
 F151,SDK,sdk.Dial12,Dial12,base
-F152,empty,,,base
-F153,empty,,,base
+F152,SDK,sdk.Dial13,Dial13,base
+F153,SDK,sdk.Dial14,Dial14,base
 F154,SDK,sdk.Dial15,Dial15,base
 F155,SDK,sdk.Dial16,Dial16,base
 F156,SDK,sdk.DialShape1,DialShape1,base
@@ -1257,7 +1257,7 @@ F175,SDK,sdk.StatusPause7,StatusPause7,base
 F178,SDK,sdk.StatusDiamondOuter,StatusDiamondOuter,base
 F179,SDK,sdk.StatusDiamondInner,StatusDiamondInner,base
 F17F,SDK,sdk.CharacterAppearance,CharacterAppearance,base
-F180,empty,,,base
+F180,SDK,sdk.Lexicon,Lexicon,base
 F182,SDK,sdk.ScreenTime,ScreenTime,base
 F191,SDK,sdk.HeadlessDevice,HeadlessDevice,base
 F193,SDK,sdk.NetworkSharing,NetworkSharing,base
@@ -1267,7 +1267,7 @@ F19E,SDK,sdk.ToggleLeft,ToggleLeft,base
 F19F,SDK,sdk.ToggleRight,ToggleRight,base
 F1A2,SDK,sdk.FullView,FullView,base
 F1AD,SDK,sdk.WindowsInsider,WindowsInsider,base
-F1B1,empty,,,base
+F1B1,SDK,sdk.PowerButtonUpdate2,PowerButtonUpdate2,base
 F1B9,SDK,sdk.LassoSparkle,LassoSparkle,base
 F1BA,SDK,sdk.SquareSparkle,SquareSparkle,base
 F1BB,SDK,sdk.TextCursor2,TextCursor2,base
@@ -1340,7 +1340,7 @@ F40B,SDK,sdk.FindMyPhone,FindMyPhone,base
 F413,SDK,sdk.CopyTo,CopyTo,base
 F427,SDK,sdk.IDBadge,IDBadge,base
 F429,SDK,sdk.ChatAdd,ChatAdd,base
-F42F,Fluent,TopSpeed.regular,TopSpeed20Regular,base
+F42F,SDK,sdk.SpeedHigh2,SpeedHigh2,base
 F432,SDK,sdk.BatterySaver,BatterySaver,base
 F439,SDK,sdk.DynamicLock,DynamicLock,base
 F45E,SDK,sdk.PenTips,PenTips,base
@@ -1348,7 +1348,7 @@ F45F,SDK,sdk.PenTipsMirrored,PenTipsMirrored,base
 F460,SDK,sdk.HWPJoin,HWPJoin,base
 F461,SDK,sdk.HWPInsert,HWPInsert,base
 F462,SDK,sdk.HWPStrikeThrough,HWPStrikeThrough,base
-F463,empty,,,base
+F463,SDK,sdk.HWPScratchOut,HWPScratchOut,base
 F464,SDK,sdk.HWPSplit,HWPSplit,base
 F465,SDK,sdk.HWPNewLine,HWPNewLine,base
 F466,SDK,sdk.HWPOverwrite,HWPOverwrite,base
@@ -1399,8 +1399,8 @@ F584,SDK,sdk.DuplexPortraitOneSided,DuplexPortraitOneSided,base
 F585,SDK,sdk.DuplexPortraitOneSidedMirrored,DuplexPortraitOneSidedMirrored,base
 F586,SDK,sdk.DuplexPortraitTwoSidedLongEdge,DuplexPortraitTwoSidedLongEdge,base
 F587,SDK,sdk.DuplexPortraitTwoSidedLongEdgeMirrored,DuplexPortraitTwoSidedLongEdgeMirrored,base
-F588,empty,,,base
-F589,empty,,,base
+F588,SDK,sdk.DuplexPortraitTwoSidedShortEdge,DuplexPortraitTwoSidedShortEdge,base
+F589,SDK,sdk.DuplexPortraitTwoSidedShortEdgeMirrored,DuplexPortraitTwoSidedShortEdgeMirrored,base
 F58A,SDK,sdk.PPSOneLandscape,PPSOneLandscape,base
 F58B,SDK,sdk.PPSTwoLandscape,PPSTwoLandscape,base
 F58C,SDK,sdk.PPSTwoPortrait,PPSTwoPortrait,base
@@ -1543,7 +1543,7 @@ F7B2,SDK,sdk.InstertWordsFill,InstertWordsFill,base
 F7B3,SDK,sdk.JoinWords,JoinWords,base
 F7B4,SDK,sdk.JoinWordsFill,JoinWordsFill,base
 F7B5,SDK,sdk.OverwriteWords,OverwriteWords,base
-F7B6,empty,,,base
+F7B6,SDK,sdk.OverwriteWordsFill,OverwriteWordsFill,base
 F7B7,SDK,sdk.AddNewLine,AddNewLine,base
 F7B8,SDK,sdk.AddNewLineFill,AddNewLineFill,base
 F7B9,SDK,sdk.OverwriteWordsKorean,OverwriteWordsKorean,base
@@ -1573,10 +1573,10 @@ F8AD,SDK,sdk.ForwardSolidBold,ForwardSolidBold,base
 F8AE,SDK,sdk.PauseBold,PauseBold,base
 F8AF,SDK,sdk.ClickSolid,ClickSolid,base
 F8B0,SDK,sdk.SettingsSolid,SettingsSolid,base
-F8B1,Fluent,Mic.filled,Mic20Filled,base
+F8B1,SDK,sdk.MicrophoneSolidBold,MicrophoneSolidBold,base
 F8B2,SDK,sdk.SpeechSolidBold,SpeechSolidBold,base
 F8B3,SDK,sdk.ClickedOutLoudSolidBold,ClickedOutLoudSolidBold,base
-F8B4,empty,,,base
+F8B4,SDK,sdk.CopilotVoice,CopilotVoice,base
 F8C0,SDK,sdk.VPNOverlay,VPNOverlay,base
 F8C1,SDK,sdk.VPNRoamingOverly,VPNRoamingOverly,base
 F8C2,SDK,sdk.WifiVPN3,WifiVPN3,base

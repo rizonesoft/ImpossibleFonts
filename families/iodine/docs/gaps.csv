@@ -1,19 +1,5 @@
 codepoint,segoe_fluent_name,mdl2_name,group
-EC19,PLAP,PLAP,Other Windows-specific
-ED5C,ConnectApp,ConnectApp,Other Windows-specific
-F0EB,SpatialVolume0,SpatialVolume0,Media and playback
-F14D,Dial8,Dial8,Phone and dialer
-F14E,Dial9,Dial9,Phone and dialer
-F152,Dial13,Dial13,Phone and dialer
-F153,Dial14,Dial14,Phone and dialer
-F180,Lexicon,Lexicon,Other Windows-specific
-F1B1,PowerButtonUpdate2,,Battery and charging
-F463,HWPScratchOut,HWPScratchOut,Handwriting and text editing panel
-F588,DuplexPortraitTwoSidedShortEdge,DuplexPortraitTwoSidedShortEdge,Printing
-F589,DuplexPortraitTwoSidedShortEdgeMirrored,DuplexPortraitTwoSidedShortEdgeMirrored,Printing
 F614,,DoublePortrait,Other Windows-specific
 F615,,DoubleLandscape,Other Windows-specific
 F616,,SinglePortrait,Other Windows-specific
 F617,,SingleLandscape,Other Windows-specific
-F7B6,OverwriteWordsFill,OverwriteWordsFill,Handwriting and text editing panel
-F8B4,CopilotVoice,,Sparkle and AI features

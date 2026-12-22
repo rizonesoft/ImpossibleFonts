@@ -2,7 +2,9 @@
 from contextlib import redirect_stderr
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -432,6 +434,22 @@ class JudgedSymbols(unittest.TestCase):
             raise OSError("offline")
         with self.assertRaisesRegex(ValueError, "N0: offline"):
             self.run_judge(broken)
+
+    def test_failure_tells_what_the_reviewer_said(self):
+        def broken(*args):
+            raise subprocess.CalledProcessError(1, ["codex", "exec"], stderr="helper servers failed to initialize\n")
+        with self.assertRaisesRegex(ValueError, "no answer: N0: helper servers failed to initialize;"):
+            self.run_judge(broken)
+
+    def test_reviewer_runs_outside_the_own_python(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "pyvenv.cfg").touch()
+            path = os.pathsep.join([str(Path(tmp) / "bin"), str(Path(tmp) / "base/bin"), "/usr/bin"])
+            with patch.dict(os.environ, {"PATH": path, "VIRTUAL_ENV": tmp, "PYTHONPATH": "tools"}), \
+                    patch.object(sys, "base_prefix", str(Path(tmp) / "base")):
+                env = s.symbol_review.outside()
+        self.assertEqual(env["PATH"], "/usr/bin")
+        self.assertFalse({"VIRTUAL_ENV", "PYTHONPATH"} & env.keys())
 
     def test_records(self):
         rows = {n: {"name": n} for n in "ABC"}

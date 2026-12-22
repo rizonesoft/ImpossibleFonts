@@ -844,6 +844,7 @@
 .iodine-ToggleThumb::before{content:"\ec14"}
 .iodine-MiracastLogoSmall::before{content:"\ec15"}
 .iodine-MiracastLogoLarge::before{content:"\ec16"}
+.iodine-PLAP::before{content:"\ec19"}
 .iodine-Badge::before{content:"\ec1b"}
 .iodine-SignalRoaming::before{content:"\ec1e"}
 .iodine-MobileLocked::before{content:"\ec20"}
@@ -988,6 +989,7 @@
 .iodine-EmojiTabTextSmiles::before{content:"\ed59"}
 .iodine-EmojiTabFavorites::before{content:"\ed5a"}
 .iodine-EmojiSwatch::before{content:"\ed5b"}
+.iodine-ConnectApp::before{content:"\ed5c"}
 .iodine-CompanionDeviceFramework::before{content:"\ed5d"}
 .iodine-Ruler::before{content:"\ed5e"}
 .iodine-FingerInking::before{content:"\ed5f"}
@@ -1166,6 +1168,7 @@
 .iodine-OutlineHalfStarRight::before{content:"\f0e8"}
 .iodine-OutlineThreeQuarterStarLeft::before{content:"\f0e9"}
 .iodine-OutlineThreeQuarterStarRight::before{content:"\f0ea"}
+.iodine-SpatialVolume0::before{content:"\f0eb"}
 .iodine-SpatialVolume1::before{content:"\f0ec"}
 .iodine-SpatialVolume2::before{content:"\f0ed"}
 .iodine-SpatialVolume3::before{content:"\f0ee"}
@@ -1222,9 +1225,13 @@
 .iodine-Dial5::before{content:"\f14a"}
 .iodine-Dial6::before{content:"\f14b"}
 .iodine-Dial7::before{content:"\f14c"}
+.iodine-Dial8::before{content:"\f14d"}
+.iodine-Dial9::before{content:"\f14e"}
 .iodine-Dial10::before{content:"\f14f"}
 .iodine-Dial11::before{content:"\f150"}
 .iodine-Dial12::before{content:"\f151"}
+.iodine-Dial13::before{content:"\f152"}
+.iodine-Dial14::before{content:"\f153"}
 .iodine-Dial15::before{content:"\f154"}
 .iodine-Dial16::before{content:"\f155"}
 .iodine-DialShape1::before{content:"\f156"}
@@ -1250,6 +1257,7 @@
 .iodine-StatusDiamondOuter::before{content:"\f178"}
 .iodine-StatusDiamondInner::before{content:"\f179"}
 .iodine-CharacterAppearance::before{content:"\f17f"}
+.iodine-Lexicon::before{content:"\f180"}
 .iodine-ScreenTime::before{content:"\f182"}
 .iodine-HeadlessDevice::before{content:"\f191"}
 .iodine-NetworkSharing::before{content:"\f193"}
@@ -1259,6 +1267,7 @@
 .iodine-ToggleRight::before{content:"\f19f"}
 .iodine-FullView::before{content:"\f1a2"}
 .iodine-WindowsInsider::before{content:"\f1ad"}
+.iodine-PowerButtonUpdate2::before{content:"\f1b1"}
 .iodine-LassoSparkle::before{content:"\f1b9"}
 .iodine-SquareSparkle::before{content:"\f1ba"}
 .iodine-TextCursor2::before{content:"\f1bb"}
@@ -1339,6 +1348,7 @@
 .iodine-HWPJoin::before{content:"\f460"}
 .iodine-HWPInsert::before{content:"\f461"}
 .iodine-HWPStrikeThrough::before{content:"\f462"}
+.iodine-HWPScratchOut::before{content:"\f463"}
 .iodine-HWPSplit::before{content:"\f464"}
 .iodine-HWPNewLine::before{content:"\f465"}
 .iodine-HWPOverwrite::before{content:"\f466"}
@@ -1389,6 +1399,8 @@
 .iodine-DuplexPortraitOneSidedMirrored::before{content:"\f585"}
 .iodine-DuplexPortraitTwoSidedLongEdge::before{content:"\f586"}
 .iodine-DuplexPortraitTwoSidedLongEdgeMirrored::before{content:"\f587"}
+.iodine-DuplexPortraitTwoSidedShortEdge::before{content:"\f588"}
+.iodine-DuplexPortraitTwoSidedShortEdgeMirrored::before{content:"\f589"}
 .iodine-PPSOneLandscape::before{content:"\f58a"}
 .iodine-PPSTwoLandscape::before{content:"\f58b"}
 .iodine-PPSTwoPortrait::before{content:"\f58c"}
@@ -1525,6 +1537,7 @@
 .iodine-JoinWords::before{content:"\f7b3"}
 .iodine-JoinWordsFill::before{content:"\f7b4"}
 .iodine-OverwriteWords::before{content:"\f7b5"}
+.iodine-OverwriteWordsFill::before{content:"\f7b6"}
 .iodine-AddNewLine::before{content:"\f7b7"}
 .iodine-AddNewLineFill::before{content:"\f7b8"}
 .iodine-OverwriteWordsKorean::before{content:"\f7b9"}
@@ -1557,6 +1570,7 @@
 .iodine-MicrophoneSolidBold::before{content:"\f8b1"}
 .iodine-SpeechSolidBold::before{content:"\f8b2"}
 .iodine-ClickedOutLoudSolidBold::before{content:"\f8b3"}
+.iodine-CopilotVoice::before{content:"\f8b4"}
 .iodine-VPNOverlay::before{content:"\f8c0"}
 .iodine-VPNRoamingOverly::before{content:"\f8c1"}
 .iodine-WifiVPN3::before{content:"\f8c2"}

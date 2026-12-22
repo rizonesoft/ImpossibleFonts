@@ -156,9 +156,8 @@ Every known limit of the collection, and why it stays. Each line says what you m
 
 ## Iodine
 
-1. 18 of the 1,578 documented icons show an empty box or another font's icon. **Kept.** Four have no drawing. 14 drawings were refused and went back to Impossible SDK, each with its reason, and a later release takes the ones that pass.
-2. Ten icons are a little rounder than the rest. **Kept.** Their new drawings were refused and went back to Impossible SDK, so Fluent's stay until better ones pass.
-3. Icons look like Windows 11's in Windows 10 apps. **Kept.** At 16 px the lines stay one pixel wide, as in Windows 11.
+1. Four of the 1,578 documented icons, U+F614 to U+F617, show an empty box or another font's icon. **Kept.** They stand for printing on one or two sides, and Impossible SDK has no drawing for them.
+2. Icons look like Windows 11's in Windows 10 apps. **Kept.** At 16 px the lines stay one pixel wide, as in Windows 11.
 
 ## Iridium
 

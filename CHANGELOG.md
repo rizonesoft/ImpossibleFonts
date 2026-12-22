@@ -2,7 +2,7 @@
 
 ## 2.027 (22 December 2026)
 
-- Iodine 1.003 carries the complete set of Impossible Symbols. It fills 1,560 of the 1,578 documented icons, up from 1,021, and 1,550 of them now have an SDK drawing. 24 drawings were refused in review and went back to be drawn again. Ten of those icons keep the Fluent drawing and 14 stay empty.
+- Iodine 1.003 carries the complete set of Impossible Symbols. It fills 1,574 of the 1,578 documented icons, up from 1,021, all with an SDK drawing. 24 drawings were refused in review, drawn again and then approved. Four icons have no drawing yet.
 
 ## 2.026 (22 December 2026)
 

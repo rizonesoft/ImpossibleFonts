@@ -414,7 +414,8 @@ def verify_assignments(files, rows, approved, table, data):
                                 drawing=name, inventory="base" if point in slots else "alias"),
                     f"changed SDK row {name}")
         else:
-            require(row["source"] != "SDK" and not row["iodine_glyph"].startswith("sdk."), "extra SDK row")
+            require(row["source"] != "SDK" and not row["iodine_glyph"].startswith("sdk."),
+                    f"extra SDK row {row['drawing'] or row['codepoint']}")
     require(expected.keys() <= seen, "missing SDK row")
     with TTFont(io.BytesIO(data)) as font:
         cmap = font.getBestCmap()

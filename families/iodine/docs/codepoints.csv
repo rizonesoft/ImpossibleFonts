@@ -224,7 +224,7 @@ E829,,InkingToolFill2,InkingToolFill2,sdk.InkingToolFill2,,,SDK
 E82A,,HighlightFill2,HighlightFill2,sdk.HighlightFill2,,,SDK
 E82B,,EraseToolFill,EraseToolFill,sdk.EraseToolFill,,,SDK
 E82C,,EraseToolFill2,EraseToolFill2,sdk.EraseToolFill2,,,SDK
-E82D,,Dictionary,Dictionary,BookLetter.regular,BookLetter20Regular,,whole
+E82D,,Dictionary,Dictionary,sdk.Dictionary,,,SDK
 E82E,,DictionaryAdd,DictionaryAdd,sdk.DictionaryAdd,,,SDK
 E82F,,ToolTip,ToolTip,sdk.ToolTip,,,SDK
 E830,,ChromeBack,ChromeBack,sdk.ChromeBack,,,SDK
@@ -383,7 +383,7 @@ E8CD,,DisconnectDrive,DisconnectDrive,sdk.DisconnectDrive,,,SDK
 E8CE,,MapDrive,MapDrive,sdk.MapDrive,,,SDK
 E8CF,,ContactPresence,ContactPresence,sdk.ContactPresence,,,SDK
 E8D0,,Priority,Priority,sdk.Priority,,,SDK
-E8D1,,GotoToday,GotoToday,CalendarToday.regular,CalendarToday20Regular,,whole
+E8D1,,GotoToday,GotoToday,sdk.GotoToday,,,SDK
 E8D2,,Font,Font,sdk.Font,,,SDK
 E8D3,,FontColor,FontColor,sdk.FontColor,,,SDK
 E8D4,,Contact2,Contact2,sdk.Contact2,,,SDK
@@ -493,7 +493,7 @@ E94C,,CalculatorPercentage,CalculatorPercentage,sdk.CalculatorPercentage,,,SD
 E94D,,CalculatorNegate,CalculatorNegate,sdk.CalculatorNegate,,,SDK
 E94E,,CalculatorEqualTo,CalculatorEqualTo,sdk.CalculatorEqualTo,,,SDK
 E94F,,CalculatorBackspace,CalculatorBackspace,sdk.CalculatorBackspace,,,SDK
-E950,,Component,Component,PuzzlePiece.regular,PuzzlePiece20Regular,,whole
+E950,,Component,Component,sdk.Component,,,SDK
 E951,,DMC,DMC,sdk.DMC,,,SDK
 E952,,Dock,Dock,sdk.Dock,,,SDK
 E953,,MultimediaDMS,MultimediaDMS,sdk.MultimediaDMS,,,SDK
@@ -662,7 +662,7 @@ EA8C,,ContactSolid,ContactSolid,sdk.ContactSolid,,,SDK
 EA8D,,ConstructionSolid,ConstructionSolid,sdk.ConstructionSolid,,,SDK
 EA8E,,AccidentSolid,AccidentSolid,sdk.AccidentSolid,,,SDK
 EA8F,,Ringer,Ringer,sdk.Ringer,,,SDK
-EA90,,PDF,PDF,DocumentPdf.regular,DocumentPdf20Regular,,prefix
+EA90,,PDF,PDF,sdk.PDF,,,SDK
 EA91,,ThoughtBubble,ThoughtBubble,sdk.ThoughtBubble,,,SDK
 EA92,,HeartBroken,HeartBroken,sdk.HeartBroken,,,SDK
 EA93,,BatteryCharging10,BatteryCharging10,sdk.BatteryCharging10,,,SDK
@@ -832,14 +832,14 @@ EC13,,SliderThumb,SliderThumb,sdk.SliderThumb,,,SDK
 EC14,,ToggleThumb,ToggleThumb,sdk.ToggleThumb,,,SDK
 EC15,,MiracastLogoSmall,MiracastLogoSmall,sdk.MiracastLogoSmall,,,SDK
 EC16,,MiracastLogoLarge,MiracastLogoLarge,sdk.MiracastLogoLarge,,,SDK
-EC19,,PLAP,PLAP,,,,gap
+EC19,,PLAP,PLAP,sdk.PLAP,,,SDK
 EC1B,,Badge,Badge,sdk.Badge,,,SDK
 EC1E,,SignalRoaming,SignalRoaming,sdk.SignalRoaming,,,SDK
 EC20,,MobileLocked,MobileLocked,sdk.MobileLocked,,,SDK
 EC24,,InsiderHubApp,InsiderHubApp,sdk.InsiderHubApp,,,SDK
 EC25,,PersonalFolder,PersonalFolder,sdk.PersonalFolder,,,SDK
 EC26,,HomeGroup,HomeGroup,sdk.HomeGroup,,,SDK
-EC27,,MyNetwork,MyNetwork,People.regular,People20Regular,,whole
+EC27,,MyNetwork,MyNetwork,sdk.MyNetwork,,,SDK
 EC31,,KeyboardFull,KeyboardFull,sdk.KeyboardFull,,,SDK
 EC32,,Cafe,Cafe,sdk.Cafe,,,SDK
 EC34,,FormatText,,sdk.FormatText,,,SDK
@@ -958,7 +958,7 @@ ED37,,SearchSparkle,,sdk.SearchSparkle,,,SDK
 ED39,,KeyboardBrightnessHigh,KeyboardBrightness,sdk.KeyboardBrightnessHigh,,,SDK
 ED3A,,KeyboardBrightnessLow,KeyboardLowerBrightness,sdk.KeyboardBrightnessLow,,,SDK
 ED3C,,SkipBack10,SkipBack10,sdk.SkipBack10,,,SDK
-ED3D,,SkipForward30,SkipForward30,SkipForward30.regular,SkipForward3020Regular,,exact
+ED3D,,SkipForward30,SkipForward30,sdk.SkipForward30,,,SDK
 ED41,,TreeFolderFolder,TreeFolderFolder,sdk.TreeFolderFolder,,,SDK
 ED42,,TreeFolderFolderFill,TreeFolderFolderFill,sdk.TreeFolderFolderFill,,,SDK
 ED43,,TreeFolderFolderOpen,TreeFolderFolderOpen,sdk.TreeFolderFolderOpen,,,SDK
@@ -975,7 +975,7 @@ ED58,,EmojiTabSymbols,EmojiTabSymbols,sdk.EmojiTabSymbols,,,SDK
 ED59,,EmojiTabTextSmiles,EmojiTabTextSmiles,sdk.EmojiTabTextSmiles,,,SDK
 ED5A,,EmojiTabFavorites,EmojiTabFavorites,sdk.EmojiTabFavorites,,,SDK
 ED5B,,EmojiSwatch,EmojiSwatch,sdk.EmojiSwatch,,,SDK
-ED5C,,ConnectApp,ConnectApp,,,,gap
+ED5C,,ConnectApp,ConnectApp,sdk.ConnectApp,,,SDK
 ED5D,,CompanionDeviceFramework,CompanionDeviceFramework,sdk.CompanionDeviceFramework,,,SDK
 ED5E,,Ruler,Ruler,sdk.Ruler,,,SDK
 ED5F,,FingerInking,FingerInking,sdk.FingerInking,,,SDK
@@ -1090,7 +1090,7 @@ EF3F,,SignatureCapture,SignatureCapture,sdk.SignatureCapture,,,SDK
 EF40,,ChipCardCreditCardReader,ChipCardCreditCardReader,sdk.ChipCardCreditCardReader,,,SDK
 EF42,,MarketDown,,sdk.MarketDown,,,SDK
 EF58,,PlayerSettings,PlayerSettings,sdk.PlayerSettings,,,SDK
-EF60,,TextEdit,,TextEditStyle.regular,TextEditStyle20Regular,,whole
+EF60,,TextEdit,,sdk.TextEdit,,,SDK
 EF6B,,LandscapeOrientation,LandscapeOrientation,sdk.LandscapeOrientation,,,SDK
 EF90,,Flow,Flow,sdk.Flow,,,SDK
 EF91,,PauseDurationVoice,,sdk.PauseDurationVoice,,,SDK
@@ -1155,7 +1155,7 @@ F0E7,,OutlineHalfStarLeft,OutlineHalfStarLeft,sdk.OutlineHalfStarLeft,,,SDK
 F0E8,,OutlineHalfStarRight,OutlineHalfStarRight,sdk.OutlineHalfStarRight,,,SDK
 F0E9,,OutlineThreeQuarterStarLeft,OutlineThreeQuarterStarLeft,sdk.OutlineThreeQuarterStarLeft,,,SDK
 F0EA,,OutlineThreeQuarterStarRight,OutlineThreeQuarterStarRight,sdk.OutlineThreeQuarterStarRight,,,SDK
-F0EB,,SpatialVolume0,SpatialVolume0,,,,gap
+F0EB,,SpatialVolume0,SpatialVolume0,sdk.SpatialVolume0,,,SDK
 F0EC,,SpatialVolume1,SpatialVolume1,sdk.SpatialVolume1,,,SDK
 F0ED,,SpatialVolume2,SpatialVolume2,sdk.SpatialVolume2,,,SDK
 F0EE,,SpatialVolume3,SpatialVolume3,sdk.SpatialVolume3,,,SDK
@@ -1204,7 +1204,7 @@ F13F,,StatusCircleInfo,StatusCircleInfo,sdk.StatusCircleInfo,,,SDK
 F140,,StatusCircleBlock,StatusCircleBlock,sdk.StatusCircleBlock,,,SDK
 F141,,StatusCircleBlock2,StatusCircleBlock2,sdk.StatusCircleBlock2,,,SDK
 F142,,StatusCircleQuestionMark,StatusCircleQuestionMark,sdk.StatusCircleQuestionMark,,,SDK
-F143,,StatusCircleSync,StatusCircleSync,ArrowSyncCircle.regular,ArrowSyncCircle20Regular,,whole
+F143,,StatusCircleSync,StatusCircleSync,sdk.StatusCircleSync,,,SDK
 F146,,Dial1,Dial1,sdk.Dial1,,,SDK
 F147,,Dial2,Dial2,sdk.Dial2,,,SDK
 F148,,Dial3,Dial3,sdk.Dial3,,,SDK
@@ -1212,13 +1212,13 @@ F149,,Dial4,Dial4,sdk.Dial4,,,SDK
 F14A,,Dial5,Dial5,sdk.Dial5,,,SDK
 F14B,,Dial6,Dial6,sdk.Dial6,,,SDK
 F14C,,Dial7,Dial7,sdk.Dial7,,,SDK
-F14D,,Dial8,Dial8,,,,gap
-F14E,,Dial9,Dial9,,,,gap
+F14D,,Dial8,Dial8,sdk.Dial8,,,SDK
+F14E,,Dial9,Dial9,sdk.Dial9,,,SDK
 F14F,,Dial10,Dial10,sdk.Dial10,,,SDK
 F150,,Dial11,Dial11,sdk.Dial11,,,SDK
 F151,,Dial12,Dial12,sdk.Dial12,,,SDK
-F152,,Dial13,Dial13,,,,gap
-F153,,Dial14,Dial14,,,,gap
+F152,,Dial13,Dial13,sdk.Dial13,,,SDK
+F153,,Dial14,Dial14,sdk.Dial14,,,SDK
 F154,,Dial15,Dial15,sdk.Dial15,,,SDK
 F155,,Dial16,Dial16,sdk.Dial16,,,SDK
 F156,,DialShape1,DialShape1,sdk.DialShape1,,,SDK
@@ -1244,7 +1244,7 @@ F175,,StatusPause7,StatusPause7,sdk.StatusPause7,,,SDK
 F178,,StatusDiamondOuter,,sdk.StatusDiamondOuter,,,SDK
 F179,,StatusDiamondInner,,sdk.StatusDiamondInner,,,SDK
 F17F,,CharacterAppearance,CharacterAppearance,sdk.CharacterAppearance,,,SDK
-F180,,Lexicon,Lexicon,,,,gap
+F180,,Lexicon,Lexicon,sdk.Lexicon,,,SDK
 F182,,ScreenTime,ScreenTime,sdk.ScreenTime,,,SDK
 F191,,HeadlessDevice,HeadlessDevice,sdk.HeadlessDevice,,,SDK
 F193,,NetworkSharing,NetworkSharing,sdk.NetworkSharing,,,SDK
@@ -1254,7 +1254,7 @@ F19E,,ToggleLeft,ToggleLeft,sdk.ToggleLeft,,,SDK
 F19F,,ToggleRight,ToggleRight,sdk.ToggleRight,,,SDK
 F1A2,,FullView,,sdk.FullView,,,SDK
 F1AD,,WindowsInsider,WindowsInsider,sdk.WindowsInsider,,,SDK
-F1B1,,PowerButtonUpdate2,,,,,gap
+F1B1,,PowerButtonUpdate2,,sdk.PowerButtonUpdate2,,,SDK
 F1B9,,LassoSparkle,,sdk.LassoSparkle,,,SDK
 F1BA,,SquareSparkle,,sdk.SquareSparkle,,,SDK
 F1BB,,TextCursor2,,sdk.TextCursor2,,,SDK
@@ -1327,7 +1327,7 @@ F40B,,FindMyPhone,,sdk.FindMyPhone,,,SDK
 F413,,CopyTo,CopyTo,sdk.CopyTo,,,SDK
 F427,,IDBadge,,sdk.IDBadge,,,SDK
 F429,,ChatAdd,,sdk.ChatAdd,,,SDK
-F42F,,SpeedHigh2,,TopSpeed.regular,TopSpeed20Regular,,whole
+F42F,,SpeedHigh2,,sdk.SpeedHigh2,,,SDK
 F432,,BatterySaver,,sdk.BatterySaver,,,SDK
 F439,,DynamicLock,DynamicLock,sdk.DynamicLock,,,SDK
 F45E,,PenTips,PenTips,sdk.PenTips,,,SDK
@@ -1335,7 +1335,7 @@ F45F,,PenTipsMirrored,PenTipsMirrored,sdk.PenTipsMirrored,,,SDK
 F460,,HWPJoin,HWPJoin,sdk.HWPJoin,,,SDK
 F461,,HWPInsert,HWPInsert,sdk.HWPInsert,,,SDK
 F462,,HWPStrikeThrough,HWPStrikeThrough,sdk.HWPStrikeThrough,,,SDK
-F463,,HWPScratchOut,HWPScratchOut,,,,gap
+F463,,HWPScratchOut,HWPScratchOut,sdk.HWPScratchOut,,,SDK
 F464,,HWPSplit,HWPSplit,sdk.HWPSplit,,,SDK
 F465,,HWPNewLine,HWPNewLine,sdk.HWPNewLine,,,SDK
 F466,,HWPOverwrite,HWPOverwrite,sdk.HWPOverwrite,,,SDK
@@ -1386,8 +1386,8 @@ F584,,DuplexPortraitOneSided,DuplexPortraitOneSided,sdk.DuplexPortraitOneSide
 F585,,DuplexPortraitOneSidedMirrored,DuplexPortraitOneSidedMirrored,sdk.DuplexPortraitOneSidedMirrored,,,SDK
 F586,,DuplexPortraitTwoSidedLongEdge,DuplexPortraitTwoSidedLongEdge,sdk.DuplexPortraitTwoSidedLongEdge,,,SDK
 F587,,DuplexPortraitTwoSidedLongEdgeMirrored,DuplexPortraitTwoSidedLongEdgeMirrored,sdk.DuplexPortraitTwoSidedLongEdgeMirrored,,,SDK
-F588,,DuplexPortraitTwoSidedShortEdge,DuplexPortraitTwoSidedShortEdge,,,,gap
-F589,,DuplexPortraitTwoSidedShortEdgeMirrored,DuplexPortraitTwoSidedShortEdgeMirrored,,,,gap
+F588,,DuplexPortraitTwoSidedShortEdge,DuplexPortraitTwoSidedShortEdge,sdk.DuplexPortraitTwoSidedShortEdge,,,SDK
+F589,,DuplexPortraitTwoSidedShortEdgeMirrored,DuplexPortraitTwoSidedShortEdgeMirrored,sdk.DuplexPortraitTwoSidedShortEdgeMirrored,,,SDK
 F58A,,PPSOneLandscape,PPSOneLandscape,sdk.PPSOneLandscape,,,SDK
 F58B,,PPSTwoLandscape,PPSTwoLandscape,sdk.PPSTwoLandscape,,,SDK
 F58C,,PPSTwoPortrait,PPSTwoPortrait,sdk.PPSTwoPortrait,,,SDK
@@ -1530,7 +1530,7 @@ F7B2,,InstertWordsFill,InstertWordsFill,sdk.InstertWordsFill,,,SDK
 F7B3,,JoinWords,JoinWords,sdk.JoinWords,,,SDK
 F7B4,,JoinWordsFill,JoinWordsFill,sdk.JoinWordsFill,,,SDK
 F7B5,,OverwriteWords,OverwriteWords,sdk.OverwriteWords,,,SDK
-F7B6,,OverwriteWordsFill,OverwriteWordsFill,,,,gap
+F7B6,,OverwriteWordsFill,OverwriteWordsFill,sdk.OverwriteWordsFill,,,SDK
 F7B7,,AddNewLine,AddNewLine,sdk.AddNewLine,,,SDK
 F7B8,,AddNewLineFill,AddNewLineFill,sdk.AddNewLineFill,,,SDK
 F7B9,,OverwriteWordsKorean,OverwriteWordsKorean,sdk.OverwriteWordsKorean,,,SDK
@@ -1560,10 +1560,10 @@ F8AD,,ForwardSolidBold,ForwardSolidBold,sdk.ForwardSolidBold,,,SDK
 F8AE,,PauseBold,PauseBold,sdk.PauseBold,,,SDK
 F8AF,,ClickSolid,ClickSolid,sdk.ClickSolid,,,SDK
 F8B0,,SettingsSolid,SettingsSolid,sdk.SettingsSolid,,,SDK
-F8B1,,MicrophoneSolidBold,MicrophoneSolidBold,Mic.filled,Mic20Filled,,whole
+F8B1,,MicrophoneSolidBold,MicrophoneSolidBold,sdk.MicrophoneSolidBold,,,SDK
 F8B2,,SpeechSolidBold,SpeechSolidBold,sdk.SpeechSolidBold,,,SDK
 F8B3,,ClickedOutLoudSolidBold,ClickedOutLoudSolidBold,sdk.ClickedOutLoudSolidBold,,,SDK
-F8B4,,CopilotVoice,,,,,gap
+F8B4,,CopilotVoice,,sdk.CopilotVoice,,,SDK
 F8C0,,VPNOverlay,,sdk.VPNOverlay,,,SDK
 F8C1,,VPNRoamingOverly,,sdk.VPNRoamingOverly,,,SDK
 F8C2,,WifiVPN3,,sdk.WifiVPN3,,,SDK

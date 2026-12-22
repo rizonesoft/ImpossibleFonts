@@ -55,8 +55,8 @@
    [
     [
      "Iodine",
-     "18 of the 1,578 documented icons show an empty box or another font's i",
-     "5bac3eda982019f9"
+     "Four of the 1,578 documented icons, U+F614 to U+F617, show an empty bo",
+     "1e7a038d21bfdede"
     ],
     [
      "Whole collection",
@@ -735,16 +735,10 @@
   ],
   "Iodine": [
    [
-    "18 documented code points are gaps (above). Apps show an empty box the",
-    "a73b15e75cd5f86f",
-    "18 of the 1,578 documented icons show an empty box or another font's i",
-    "5bac3eda982019f9"
-   ],
-   [
-    "Ten icons still use Fluent's drawing, which is a little rounder than t",
-    "2e9616d7c4e92d56",
-    "Ten icons are a little rounder than the rest. **Kept.** Their new draw",
-    "7545cfe02965c588"
+    "Four documented code points are gaps (above). Apps show an empty box t",
+    "9508dbb20e79938d",
+    "Four of the 1,578 documented icons, U+F614 to U+F617, show an empty bo",
+    "1e7a038d21bfdede"
    ],
    [
     "At 16 px the lines stay one pixel wide, so on Windows 10 style apps th",
