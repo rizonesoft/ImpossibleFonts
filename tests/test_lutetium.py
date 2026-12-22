@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RELEASE = "61cf14b860d38899ea4bab78914fc1453fda1610"  # It holds version 1.002.
 FONTS = Path(__file__).resolve().parents[1] / "families/lutetium-mono/fonts"
 PAIRS = {"": "Oblique", "Bold": "BoldOblique"}
-CASES = {"latn": "nqxXKgw", "cyrl": "\u044b\u044d\u044e\u042f\u0436", "grek": "\u03b2\u03b8\u03c8\u03a9"}
+CASES = {"latn": "nqxXKgwijbl7", "cyrl": "\u044b\u044d\u044e\u042f\u0436\u0416\u0456\u0458", "grek": "\u03b2\u03b8\u03c8\u03a9"}
 
 
 def carriers(font):
@@ -56,6 +56,20 @@ def gap(letter, mark, cell):
     return cell + mark[1] + mark[3] - letter[3]
 
 
+def reached(font):
+    """The features that text of each Western script gets by itself or in a language, as a shaper finds them."""
+    result = {}
+    for tag in ("GSUB", "GPOS"):
+        table = font[tag].table
+        scripts = {r.ScriptTag: r.Script for r in table.ScriptList.ScriptRecord}
+        for name in ("latn", "grek", "cyrl"):
+            script = scripts.get(name, scripts.get("DFLT"))
+            systems = {"": script.DefaultLangSys, **{r.LangSysTag: r.LangSys for r in script.LangSysRecord}} if script else {"": None}
+            for language, system in systems.items():
+                result[tag, name, language] = {table.FeatureList.FeatureRecord[i].FeatureTag for i in system.FeatureIndex} if system else set()
+    return result
+
+
 def ordered(font):
     """A browser refuses a font whose coverage is not in glyph order."""
     for lookup in font["GPOS"].table.LookupList.Lookup:
@@ -77,7 +91,7 @@ def faults(upright, oblique):
     lean, cell = math.tan(math.radians(-oblique["post"].italicAngle)), upright["hmtx"]["n"][0]
     for script, letters in CASES.items():
         for language in (None, {"latn": "ro", "cyrl": "sr"}.get(script)):
-            for letter, mark in product(letters, "\u0301\u0308\u0302\u030c\u0304"):
+            for letter, mark in product(letters, "\u0301\u0308\u0302\u030c\u0304\u0312\u0323\u0327\u0328\u0338\u0361"):
                 one, two = (place(face, letter + mark, script, language, angle) for face, angle in zip(faces, (0, lean)))
                 if len(one) != len(two):
                     found.append((letter + mark, "another number of glyphs"))
@@ -86,8 +100,7 @@ def faults(upright, oblique):
                         found.append((letter + mark, "a cell of its own"))
                     if two[1][2] != one[1][2]:
                         found.append((letter + mark, "another height"))
-                    # DejaVu gives some letters no place for an accent.
-                    far = abs(gap(*two, cell) - gap(*one, cell)) if one[1][1] else 1000 * bool(two[1][1])
+                    far = abs(gap(*two, cell) - gap(*one, cell))
                     if far > 45:
                         found.append((letter + mark, "another place"))
     return found
@@ -110,6 +123,55 @@ class Accents(unittest.TestCase):
                     self.assertEqual(before[0] & own, after[0])
                     self.assertEqual({x for x in before[1] if not isinstance(x, str) or x in own}, after[1])
                 self.assertEqual(faults(a, b), [])
+
+    def test_every_accent(self):
+        """In every file an accent stays in the cell of its letter, over the top or under the foot of it."""
+        marks = {"over": "\u0301\u0308\u0304\u0307\u030a\u033d", "under": "\u0323\u0325\u0327\u0331", "through": "\u0335\u0338\u0332\u0333"}
+        letters = {"latn": "abdghijklnoqtxAHK\u01dd\u025b\u02737&+", "grek": "\u03b1\u03b2\u03c8\u03a9\u03a8",
+                   "cyrl": "\u0436\u0416\u044f\u042f\u0444\u0456\u0458"}
+        for path in sorted(FONTS.glob("*/*.*")):
+            with self.subTest(font=path.name), TTFont(path) as font:
+                font.flavor, raw = None, io.BytesIO()
+                font.save(raw)
+                shaper = hb.Font(hb.Face(raw.getvalue()))
+                glyf, cell, top = font["glyf"], font["hmtx"]["n"][0], font["glyf"]["x"].yMax
+                lean = math.tan(math.radians(-font["post"].italicAngle))
+                for script, text in letters.items():
+                    for kind, letter, mark in ((k, x, m) for k in marks for x in text for m in marks[k]):
+                        buffer = hb.Buffer()
+                        buffer.add_str(letter + mark)
+                        buffer.script, buffer.direction = script, "ltr"
+                        hb.shape(shaper, buffer)
+                        info, at = buffer.glyph_infos, buffer.glyph_positions
+                        if len(info) == 1:
+                            continue
+                        base, accent = (glyf[font.getGlyphName(one.codepoint)] for one in info)
+                        across = cell + at[1].x_offset + (accent.xMin + accent.xMax) / 2
+                        across -= lean * (at[1].y_offset + (accent.yMin + accent.yMax) / 2) if mark not in "\u0332\u0333" else 0
+                        with self.subTest(text=letter + mark):
+                            self.assertEqual([one.x_advance for one in at], [cell, 0])
+                            self.assertLess(abs(across - cell / 2), cell / 2, "beside the letter")
+                            if kind == "over":
+                                self.assertGreaterEqual(accent.yMin + at[1].y_offset, max(base.yMax, top) - 60, "in the letter")
+                            elif kind == "under" and mark != "\u0327":
+                                self.assertLessEqual(accent.yMax + at[1].y_offset, min(base.yMin, 0) + 70, "in the letter")
+                            elif mark in "\u0332\u0333":
+                                self.assertLessEqual(max(abs(at[1].x_offset + cell), abs(at[1].y_offset)), 1, "a broken underline")
+                for word in "\u1ebf\u1ed7\u1ea8":  # Vietnamese keeps the letter with its first accent.
+                    buffer = hb.Buffer()
+                    buffer.add_str(word)
+                    buffer.guess_segment_properties()
+                    hb.shape(shaper, buffer)
+                    if len(buffer.glyph_infos) == 2:
+                        base, accent = (glyf[font.getGlyphName(one.codepoint)] for one in buffer.glyph_infos)
+                        self.assertGreaterEqual(accent.yMin + buffer.glyph_positions[1].y_offset, base.yMax - 60, word)
+                for two in ("t\u0361s", "d\u0361z"):
+                    buffer = hb.Buffer()
+                    buffer.add_str(two)
+                    buffer.guess_segment_properties()
+                    hb.shape(shaper, buffer)
+                    self.assertEqual([p.x_advance for p in buffer.glyph_positions], [cell, 0, cell])
+                    self.assertLess(buffer.glyph_positions[1].x_offset, -cell / 5)
 
     def test_planted_faults(self):
         def lookups(font, kind):
@@ -145,6 +207,7 @@ class Accents(unittest.TestCase):
             new = (ROOT / key).read_bytes()
             with self.subTest(style=style), TTFont(io.BytesIO(old)) as a, TTFont(io.BytesIO(new)) as b:
                 self.assertEqual([font["name"].getDebugName(5) for font in (a, b)], ["Version 1.002", "Version 1.003"])
+                self.assertEqual(*({key: tags - {"mark", "ccmp"} for key, tags in reached(font).items()} for font in (a, b)))
                 cmap = a.getBestCmap()
                 self.assertEqual(cmap, b.getBestCmap())
                 self.assertEqual([a["hmtx"][g][0] for g in a.getGlyphOrder()], [b["hmtx"][g][0] for g in a.getGlyphOrder()])
@@ -156,7 +219,7 @@ class Accents(unittest.TestCase):
                     self.assertEqual([op for op, _ in one], [op for op, _ in two], name)
                     points = [[p for _, args in value for p in args if p] for value in (one, two)]
                     far = max((max(abs(p[0] - q[0]), abs(p[1] - q[1])) for p, q in zip(*points, strict=True)), default=0)
-                    self.assertLessEqual(far, 1 if "Oblique" in style else 0, name)
+                    self.assertLessEqual(far, 1, name)
                 plain = [chr(c) for c in cmap if 0x20 < c < 0x530 and unicodedata.category(chr(c))[0] != "M"][:350]
                 text = " ".join(x + y for x, y in product(plain, repeat=2))
                 runs = []

@@ -1,7 +1,7 @@
 {
   "CHANGELOG.md": [
     "b1d84a1697ae005e526bdc685c2a91dbb923a671928f1a979e7b276264cbfbb8",
-    "877983eee5cea2ac1de3cf28b729106e54574be0a8c2965f4d853726468f76e5"
+    "caa3f8491af93d8207453cd02a7d8f7c615723937953e3fa7eeba00df130e113"
   ],
   "README.md": [
     "f5521473feb7f5c489332c971e6ab262e3173bf38bfe2f373e48a12239343fd0",
@@ -9,7 +9,7 @@
   ],
   "docs/collection/README.md": [
     "0889a6c519bf423c78edf8ebf2f7f3529b3a143590b6c8c0004291445473e790",
-    "02e28883de62d90b71fad771ae7bddceea70bfc62d219fd625dfe83e0e589f70"
+    "7bf01f01c5442f0fe2a5278223e1cb435a7bc5d43c4625f851ad3b18605c7064"
   ],
   "docs/quality/germanium.md": [
     "c9720a40ba421f8b298302203110cd0c7c1d6d90a00602acc135fbdfdb314106",
@@ -17,7 +17,7 @@
   ],
   "docs/quality/ledger.json": [
     "79721d47daacff314135b8e4ff537b044b97745105252e23a2deda29d433593c",
-    "154379601b537073468c09e044c7055d24a83d3b98a47bc2ad7bd0c3aafa8278"
+    "5ddaa7dfffbf9d08403b62a0ea5718f8ee05b2cf1a0031817459c0429b9a9dc2"
   ],
   "docs/rebuild.md": [
     "763337cd86cfaa7d76955b2b60ec8be59bcab9d1231b12b8510fc39eec37bd96",
@@ -25,11 +25,11 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "c0124dd8bf132d14a8946726b40817ce9c4a93ecb57a97eec21a415e50fe7686",
-    "ddffb4249db6c83c7bdd009312163138a3cc695b129577138dd61e7d5e884448"
+    "809ea3fdec7074745efe9b0d7488af027339127df9006dbcd01916e26a2213d3"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "d89fb592527817372478b56df9b49dc603fd0f9f36195283217f0518d7e9bc35",
-    "42a9a194c298e54e154756385df2605e3ea6398eeed8eca4d9e1234b876c009e"
+    "fab6233ba9d162eec2e1407cd120be29a80136a9a88b1c8b21a3f7785e0c41cf"
   ],
   "docs/reviews/02-fonts/windows/README.md": [
     "c3b5124001cef321faa6ed6dc445c66a8f9a00666043342147c59272347d457b",
@@ -249,11 +249,11 @@
   ],
   "system/manifest.json": [
     "e0a79a6c5ca1a3d3f53ced847dec195b0abb831fff13a0779b13aae9133b8472",
-    "88e08ea5a551b4d823dda8069557fcc9e0215e1963c7f283e1a9f4f5f2800ac4"
+    "18cbaa93e5e4f827fae035a2d60cfae0afa37fcf66f3497521c52d19c7d7de08"
   ],
   "tests/publication_numbers.json": [
     "8fe4a5cd29f02ac56734bbe8ef1d7b845c50e92ff792073811409065bb7a1d81",
-    "05f6e3f8d30bf4b144f1afd2e09255e432644a6dd7cddb17d4f7f881a23ff66b"
+    "8ec9b97d801c0398b2d8747b036f40b4ca86f992218183565a46930db8b5d682"
   ],
   "tests/variable_baseline.json": [
     "e8bf839363a921dc58e4680b7b3d52981c7b41f64fb22bfef82a607a342915a7",

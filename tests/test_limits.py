@@ -38,9 +38,19 @@ def sources():
     return result
 
 
-def answers():
-    text = (ROOT / "docs/limits.md").read_text()
-    return {name: entries(part(text, name)) for name in re.findall(r"^## (.+)$", text, re.M)}
+def answers(text=None):
+    text = text or (ROOT / "docs/limits.md").read_text()
+    names = re.findall(r"^## (.+)$", text, re.M)
+    if len(set(names)) != len(names):
+        raise ValueError("repeated family")
+    return {name: entries(part(text, name)) for name in names}
+
+
+def second_list(guide):
+    """What the collection guide says of limits beyond its one link. Its headings are all known."""
+    known = {"Current checks", "The families", "Substitution files", "Install", "Limits", "Licences"}
+    limits = part(guide, "Limits").strip()
+    return [h for h in re.findall(r"^#{2,} (.+)$", guide, re.M) if h not in known] + limits.split("\n")[1:] + ENTRY.findall(limits)
 
 
 def collection_points():
@@ -100,6 +110,9 @@ class Limits(unittest.TestCase):
         def unanswer(pairs, guides, rows, points):
             pairs["collection"][4][2] = [["Neon", *label("Another limit.")]]
 
+        text = (ROOT / "docs/limits.md").read_text()
+        with self.assertRaisesRegex(ValueError, "repeated family"):
+            answers(text + "\n## Neon\n" + part(text, "Neon"))
         for plant in (drop, repeat, swap, reword, lose, unanswer):
             with self.subTest(fault=plant.__name__):
                 changed = copy.deepcopy(state)
@@ -144,12 +157,17 @@ class Limits(unittest.TestCase):
     def test_one_list(self):
         guide = (ROOT / "docs/collection/README.md").read_text()
         self.assertTrue("(../limits.md)" in guide, "the collection guide does not link the limits")
-        self.assertEqual([p for p in ("## Open points", "Waiting on", "Not yet tested", "Known gaps") if p in guide], [])
+        self.assertEqual(second_list(guide), [])
+        for heading, point in (("Remaining limits", "- One more."), ("Open points", "One more.")):
+            self.assertEqual(second_list(f"{guide}\n## {heading}\n\n{point}\n"), [heading])
+        self.assertTrue(second_list(guide.replace("\n## Licences", "\n- One more.\n\n## Licences")))
+        rows = [line for line in guide.split("\n") if line.startswith("|") and len(line) > 120]
+        self.assertEqual(rows, [], "a table row wraps")
 
     def test_default_faces(self):
         """fontconfig, with only our fonts installed, answers each generic name."""
         self.assertTrue(shutil.which("fc-match"), "fontconfig is required")
-        prefer = "<alias{}><family>serif</family><prefer><family>Gold</family></prefer></alias>"
+        prefer = '<alias binding="same"><family>{}</family><prefer><family>Gold</family></prefer></alias>'
         with tempfile.TemporaryDirectory() as folder:
             work = Path(folder)
 
@@ -169,13 +187,12 @@ class Limits(unittest.TestCase):
             for generic, family in DEFAULTS.items():
                 with self.subTest(generic=generic):
                     self.assertEqual(match(generic), family)
-            same = prefer.format(' binding="same"')
+                    self.assertEqual(match(generic, later=prefer.format(generic)), family, "a later file took over")
             for name, found, wanted in (
                     ("a named serif that is installed", match("Platinum,serif"), "Platinum"),
                     ("a named serif that is missing", match("Georgia,serif"), "Germanium"),
                     ("an unknown name", match("Nobody,serif"), "Titanium"),
-                    ("a choice made in an earlier file", match("serif", earlier=same), "Gold"),
-                    ("a choice made in a later file", match("serif", later=same), "Titanium"),
+                    ("a choice made in an earlier file", match("serif", earlier=prefer.format("serif")), "Gold"),
                     ("Chinese text", match("sans-serif:lang=zh\\-cn".replace("\\-", "-")), "Neodymium SC")):
                 with self.subTest(case=name):
                     self.assertEqual(found, wanted)

@@ -14690,8 +14690,8 @@
   {
    "file": "LutetiumMono-Bold.ttf",
    "slug": "lutetium-mono",
-   "bytes": 326308,
-   "sha256": "e6234f4b5c20799391d43098ac442f170618dfc84ce520c17e0ba086cfdcaef6",
+   "bytes": 355256,
+   "sha256": "fbf005faa3d7042dd72b88149354769eb5abb1e62a9bac5c320328f4e5085a15",
    "faces": [
     {
      "family": "Lutetium Mono",
@@ -14841,8 +14841,8 @@
   {
    "file": "LutetiumMono-BoldOblique.ttf",
    "slug": "lutetium-mono",
-   "bytes": 309344,
-   "sha256": "16cfff57b6efbfb7024864f52d04c50da4ec0387cd0b788dcc639714e890fbc6",
+   "bytes": 347064,
+   "sha256": "b15b94be4843e785f042ed5957177f7c3b0fb54503f28a915a46d92d909bda63",
    "faces": [
     {
      "family": "Lutetium Mono",
@@ -14983,8 +14983,8 @@
   {
    "file": "LutetiumMono-Oblique.ttf",
    "slug": "lutetium-mono",
-   "bytes": 317992,
-   "sha256": "835bf53b33462e1b04a20d44ed3cfff3da28eb0c5e59000840ef94bb47c65912",
+   "bytes": 352172,
+   "sha256": "21aa67e51ba98bc961de98febe84b047bf5b0234fced5e7dcc8173f36c879fa3",
    "faces": [
     {
      "family": "Lutetium Mono",
@@ -15125,8 +15125,8 @@
   {
    "file": "LutetiumMono-Regular.ttf",
    "slug": "lutetium-mono",
-   "bytes": 330952,
-   "sha256": "bfd6f5b59791e5f8645218e43212bd2285f3e77319d8a434fbe0c0d801e421f8",
+   "bytes": 359492,
+   "sha256": "415d6a5098fd401be0d47017bd0cbe6a3e4f0159a09ec44ff187f7ec5551c513",
    "faces": [
     {
      "family": "Lutetium Mono",

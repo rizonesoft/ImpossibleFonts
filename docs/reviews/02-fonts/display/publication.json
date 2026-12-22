@@ -1,7 +1,7 @@
 {
   "CHANGELOG.md": [
     "3c074c449ffe49ad55a4fc94cc9132ea7a450ddb4d2a64b9b78452b586e1221a",
-    "877983eee5cea2ac1de3cf28b729106e54574be0a8c2965f4d853726468f76e5"
+    "caa3f8491af93d8207453cd02a7d8f7c615723937953e3fa7eeba00df130e113"
   ],
   "README.md": [
     "7dccde8cdb166205cb14072ce2b090d61f6d87c8c9d4a21a5e6707552f2bc179",
@@ -9,7 +9,7 @@
   ],
   "docs/collection/README.md": [
     "54b75b43e7734bbc400df6938a5b68634181ae72a30e2482bf6475031e647198",
-    "02e28883de62d90b71fad771ae7bddceea70bfc62d219fd625dfe83e0e589f70"
+    "7bf01f01c5442f0fe2a5278223e1cb435a7bc5d43c4625f851ad3b18605c7064"
   ],
   "docs/quality/barium.md": [
     "4aa98e23c0bfa0e97263ba95567ccaddaca600d8ac967771270acbf055b91009",
@@ -29,7 +29,7 @@
   ],
   "docs/quality/ledger.json": [
     "a6750bab479986bf6edcc630fc5774aa509b4861c437269b393f79b482b0c43f",
-    "154379601b537073468c09e044c7055d24a83d3b98a47bc2ad7bd0c3aafa8278"
+    "5ddaa7dfffbf9d08403b62a0ea5718f8ee05b2cf1a0031817459c0429b9a9dc2"
   ],
   "docs/rebuild.md": [
     "8f28b6fdd46e60417a2b7165756ef51dae8b08bc4e2ebb5b37b9eb817c192090",
@@ -37,27 +37,27 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "3196623cb9681e27adf854fe16be8c9de4c34c88757f981196ed30c3f378aed9",
-    "ddffb4249db6c83c7bdd009312163138a3cc695b129577138dd61e7d5e884448"
+    "809ea3fdec7074745efe9b0d7488af027339127df9006dbcd01916e26a2213d3"
   ],
   "docs/reviews/02-fonts/cesium/publication.json": [
     "6da844cd6b86f33eea508d2becb9c98378b2e402e892db2f9aea4019872e5eca",
-    "1ea4b6a5f97840fb6a4522f77488941352342875fa1dd3045e70539f7c7429e9"
+    "2d582cc401f86e65a6d812234648e28143d35263ee966342817b09001d21442c"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "25cc833feb5d91b7b282890fb8e1eec90448368b6660a0f4e50331b07f746fbb",
-    "42a9a194c298e54e154756385df2605e3ea6398eeed8eca4d9e1234b876c009e"
+    "fab6233ba9d162eec2e1407cd120be29a80136a9a88b1c8b21a3f7785e0c41cf"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "995305376a1cd6df1889cea548a3d8f5da2249948546cfaecd4e6b28fc69063f",
-    "60c84fae7be8b472d82a93c5d7fd2c3337f8fa08becfd1fdbf48b61796076c75"
+    "54212516a225a2da45d1a1435605e73db36ff1b2c1015afed29e0bc5e0fcc859"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "091498051887b744f7b936ec773c0736584e7ecfa495bfffa30389f94ab56615",
-    "d10afb5a0b713a5ce86b6e6d13e7de2d6947ae30493de9916fdeb7f835ed9b79"
+    "390247e8bc11e237c920c39c3e5c2839ff2fc84b94f54d88ad1d3976f58616ec"
   ],
   "docs/reviews/02-fonts/serif/publication.json": [
     "6dd9eb6143220fa569754609badfb46af069d6fd5f518ac5d87df12feb56633b",
-    "d3e342c64e8aac55ea05bc435c79de287e824014d4d1b137f5257c05df308de4"
+    "009d4b02dedb41d38a9b330855fde35b550f48d9072985286e14c39ca48f0367"
   ],
   "docs/widths.md": [
     "620f22a87aefc482e3d389e948e84fc13f2d023182cfca6726ca6f90786fe749",
@@ -1017,10 +1017,10 @@
   ],
   "system/manifest.json": [
     "e594e29ea5165c4aa5332473f7b5324ef9c1edc9ac7527cca6ffbba63427b3ba",
-    "88e08ea5a551b4d823dda8069557fcc9e0215e1963c7f283e1a9f4f5f2800ac4"
+    "18cbaa93e5e4f827fae035a2d60cfae0afa37fcf66f3497521c52d19c7d7de08"
   ],
   "tests/publication_numbers.json": [
     "1ef5f67257895c13cd9a4b14674f874087a6afb7c7bbf253cbdf9231b02a98bb",
-    "05f6e3f8d30bf4b144f1afd2e09255e432644a6dd7cddb17d4f7f881a23ff66b"
+    "8ec9b97d801c0398b2d8747b036f40b4ca86f992218183565a46930db8b5d682"
   ]
 }

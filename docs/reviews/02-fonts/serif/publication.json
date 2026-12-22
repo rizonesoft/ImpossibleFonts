@@ -1,7 +1,7 @@
 {
   "CHANGELOG.md": [
     "121ab7bb27330df9e48a03f7fc34720d078daef9552746490fc823fd17cbee7f",
-    "877983eee5cea2ac1de3cf28b729106e54574be0a8c2965f4d853726468f76e5"
+    "caa3f8491af93d8207453cd02a7d8f7c615723937953e3fa7eeba00df130e113"
   ],
   "README.md": [
     "97351617eeecd1ee859613803d05e1e74b7ed1bcf012a75c5cdd4c9ee2762fc6",
@@ -9,7 +9,7 @@
   ],
   "docs/collection/README.md": [
     "a347dc7d1bbf3b61baf91e57c288b4b98eb2e096ef597cdc063e6eb736579d17",
-    "02e28883de62d90b71fad771ae7bddceea70bfc62d219fd625dfe83e0e589f70"
+    "7bf01f01c5442f0fe2a5278223e1cb435a7bc5d43c4625f851ad3b18605c7064"
   ],
   "docs/quality/boron.md": [
     "b325fb6cb04f92b954e72cc5d3b640a83228716e3a5f08b674cd48aa916d618a",
@@ -21,7 +21,7 @@
   ],
   "docs/quality/ledger.json": [
     "be2bdca0b4f9e97d499e9ee8d679e2138ea74f86effb2215b7a6fa8923af25e0",
-    "154379601b537073468c09e044c7055d24a83d3b98a47bc2ad7bd0c3aafa8278"
+    "5ddaa7dfffbf9d08403b62a0ea5718f8ee05b2cf1a0031817459c0429b9a9dc2"
   ],
   "docs/quality/platinum.md": [
     "590a48a9e449f68242ffd1cf40e994bebfe985bcb2bf24092c4ede06e3f29c6e",
@@ -33,19 +33,19 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "fd8f1b192c5140eee6142d0b2441c2197f33668e7b3e0130e07e49c715c42306",
-    "ddffb4249db6c83c7bdd009312163138a3cc695b129577138dd61e7d5e884448"
+    "809ea3fdec7074745efe9b0d7488af027339127df9006dbcd01916e26a2213d3"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "7ee96f508b4ad42b4905e02000d8a6b93790ee0cdf28998402ce95c7f3227203",
-    "42a9a194c298e54e154756385df2605e3ea6398eeed8eca4d9e1234b876c009e"
+    "fab6233ba9d162eec2e1407cd120be29a80136a9a88b1c8b21a3f7785e0c41cf"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "b21d754be08bc7b24ee5fa0bafd7bc6094d1ae24c33631c1ab12c99bd7af1404",
-    "60c84fae7be8b472d82a93c5d7fd2c3337f8fa08becfd1fdbf48b61796076c75"
+    "54212516a225a2da45d1a1435605e73db36ff1b2c1015afed29e0bc5e0fcc859"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "c89c651f18439973ec064cf0f09b2254d895eb970a8882ed626fd17dc357f966",
-    "d10afb5a0b713a5ce86b6e6d13e7de2d6947ae30493de9916fdeb7f835ed9b79"
+    "390247e8bc11e237c920c39c3e5c2839ff2fc84b94f54d88ad1d3976f58616ec"
   ],
   "docs/widths.md": [
     "fe4fe27f07329634666c9260b6019863c352d3a253a34747941d351ff60dcd1b",
@@ -497,10 +497,10 @@
   ],
   "system/manifest.json": [
     "b3a52b57b81766aec41cd32d15c2df439aab7a8f99434ea530bea44a62b8c6fa",
-    "88e08ea5a551b4d823dda8069557fcc9e0215e1963c7f283e1a9f4f5f2800ac4"
+    "18cbaa93e5e4f827fae035a2d60cfae0afa37fcf66f3497521c52d19c7d7de08"
   ],
   "tests/publication_numbers.json": [
     "e5e05fd1a4f819b4f3a1728ff0d708028592afc55093588f1618fb268cd4a59a",
-    "05f6e3f8d30bf4b144f1afd2e09255e432644a6dd7cddb17d4f7f881a23ff66b"
+    "8ec9b97d801c0398b2d8747b036f40b4ca86f992218183565a46930db8b5d682"
   ]
 }

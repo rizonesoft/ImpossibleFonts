@@ -6,10 +6,10 @@ See the [check ledger](ledger.json) and [check order](../../tools/quality-profil
 | File and index or family | OTS | Pass | Skip | Info | Warn | Fail |
 | --- | --- | --- | --- | --- | --- | --- |
 | Lutetium Mono | Family | 9 | 2 | 0 | 0 | 1 |
-| LutetiumMono-Bold.ttf#0 | PASS | 60 | 35 | 3 | 9 | 8 |
+| LutetiumMono-Bold.ttf#0 | PASS | 59 | 35 | 3 | 10 | 8 |
 | LutetiumMono-BoldOblique.ttf#0 | PASS | 57 | 40 | 3 | 8 | 7 |
 | LutetiumMono-Oblique.ttf#0 | PASS | 56 | 40 | 3 | 8 | 8 |
-| LutetiumMono-Regular.ttf#0 | PASS | 60 | 35 | 3 | 9 | 8 |
+| LutetiumMono-Regular.ttf#0 | PASS | 59 | 35 | 3 | 10 | 8 |
 
 ## Findings
 

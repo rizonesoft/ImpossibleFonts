@@ -168,7 +168,7 @@ Every known limit of the collection, and why it stays. Each line says what you m
 
 ## Lutetium Mono
 
-1. A combining accent on a few letters, such as Ж, Ω and ψ, stands after the letter. **Kept.** DejaVu Sans Mono has no accent position for them in any style.
+1. Two accents typed over a letter that has no finished form with one of them, such as x, overlap. **Kept.** A second one would rise above Lucida Console's compact line, where Windows cuts it. Vietnamese is not affected, because its letters keep one finished accent.
 2. Old Windows apps can cut the tops of accented capitals, and of i and j in Bold. **Kept.** The GDI limits are Lucida Console's compact line.
 3. The obliques are slanted romans. **Kept.** Lucida Console has no italic either.
 

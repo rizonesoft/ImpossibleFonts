@@ -44,7 +44,7 @@ data was taken, and no Lucida Console file or number read from it is part of thi
 | Cell width | Regular matches 643 of 644 shared advances. The euro keeps the common cell width. |
 | Kept different on purpose | The euro sign: Lucida Console's is very slightly wider than its other characters, which would break the strict monospace grid, so Lutetium Mono keeps it on the common cell. |
 | Line spacing | Regular matches the hhea and typo fields. Windows limits differ. Tall accents can clip. |
-| How | Only the space around each glyph changed: each outline moved sideways to stay centred in the wider cell; combining accents take the same cell with their outlines and anchors unmoved. DejaVu's hand hinting is kept. |
+| How | Only the space around each glyph changed: each outline moved sideways to stay centred in the wider cell; combining accents are drawn in the same cell and take no width when they follow a letter. DejaVu's hand hinting is kept. |
 
 ## What improved compared with DejaVu Sans Mono
 
@@ -55,7 +55,7 @@ data was taken, and no Lucida Console file or number read from it is part of thi
 | Fractions (`frac`) | None | Type 1/2 or 3/8 and get a fraction that still fits the cell |
 | Superscript and subscript (`sups`, `subs`, `sinf`, `numr`, `dnom`, `ordn`) | None | x², H₂O, 1st, nº, each on the cell |
 | Currency | No bitcoin or manat sign | ₿ and ₼ added |
-| Accents typed after a letter in the obliques | Stand after the letter | Stand over or under it, as in the uprights |
+| Accents typed after a letter | Beside it in the obliques, and after many letters in the uprights | On the letter |
 | Obliques | About 260 symbols and dingbats and the maths letters missing | Symbols and dingbats copied upright, as DejaVu's own obliques do (263 in Oblique, 264 in Bold Oblique); maths letters and digits whose style Unicode fixes copied from the upright (62 in Oblique); 2 or 3 Latin letters slanted from the upright |
 
 DejaVu Sans Mono already marks 0, I and l clearly, so no stylistic sets were needed.
@@ -76,7 +76,7 @@ Kept from DejaVu: `ccmp`, `mark`, `mkmk`, `liga`, `dlig`, `locl`, `case`, `rtbd`
 
 ## Known rough edges
 
-- A combining accent typed after some letters, such as Ж, Ω and ψ, stands after the letter. DejaVu Sans Mono has no accent position for them in any style. Finished letters such as ñ and Ώ are fine.
+- Two accents typed over a letter that has no finished form with one of them, such as x, overlap. A second one would rise above Lucida Console's compact line, where Windows cuts it. Vietnamese is not affected, because its letters keep one finished accent.
 - In Windows GDI apps, glyphs taller than Lucida Console's compact line can lose a sliver at the top: accented
   capitals, the backtick, and the dots of i and j in Bold. Everything else in ASCII fits. Apps that use DirectWrite,
   browsers, macOS and Linux don't clip.
@@ -128,7 +128,7 @@ See `../source/README.md`.
 
 ## Release 1.003
 
-A combining accent typed after a letter now stands in its place in both obliques, for Latin, Greek and Cyrillic. The accent positions are those of the uprights, slanted with the drawing of each letter. In all styles an accent now takes no width at all. It took one unit before. No letter width changed, and no outline moves by more than one unit of 2048.
+Every combining accent now stands on the letter, digit or sign before it, in all four styles, and takes no width. DejaVu Sans Mono places part of them in the upright styles, in the middle of the cell and at the height of the letter. Its places stay, and the rest follow the same rule. The obliques get the places of the uprights, slanted with the drawing of each letter. Underlines join from cell to cell, a tie spans two letters, and i and j lose their dot under an accent. No letter width changed, and no outline moves by more than one unit of 2048.
 
 ## Release 1.001
 
