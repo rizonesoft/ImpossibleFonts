@@ -1,7 +1,7 @@
 {
   "CHANGELOG.md": [
     "b11f034adbed214b223f371d60c80bfccb8d2b3e15cb3cd46e052424867c9d07",
-    "caa3f8491af93d8207453cd02a7d8f7c615723937953e3fa7eeba00df130e113"
+    "63c334b648aa1cf70ca17e43129850bc32213b89be704155e0df07e501d5c971"
   ],
   "README.md": [
     "af8ae452eecf91914ed1794e1247779db66f7a377289ed1ba3713651c76707bd",
@@ -17,7 +17,7 @@
   ],
   "docs/quality/ledger.json": [
     "98fcdc60487cced3761277c26d6ed15846e351e1df3b5aae0ac7c9b1cf45b759",
-    "5ddaa7dfffbf9d08403b62a0ea5718f8ee05b2cf1a0031817459c0429b9a9dc2"
+    "5c5afa6e82a50e6bd36409dadbeee0425f94478db3cd65daa6efbbc831769a7e"
   ],
   "docs/rebuild.md": [
     "aa173859b3cde6b0623ac24a27b173a8e5764d45f435a54a060435a86daf197b",
@@ -25,7 +25,7 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "efa7bdd6e91c167f899fa36366454f1fd72250852f5c66f313428576e518e6a5",
-    "809ea3fdec7074745efe9b0d7488af027339127df9006dbcd01916e26a2213d3"
+    "11e1c837f36387d090b3a0dbe9f7ed9ef77889263325b818e4266b3dff8d3587"
   ],
   "docs/widths.md": [
     "48853db91b5496272d3eef467b7e15e7032170cba2f3368e618d8d683f8e881f",
@@ -33,11 +33,11 @@
   ],
   "families/argon-rounded/source/make_specimen.py": [
     "fa7e92b00c1db4edb296880074c8a7353dc07a64adf3a1ace9afa09848af1042",
-    "a9ef3922e0c5fab816bdd2c57f7a3511e7c763610d70599f07acd7e643729171"
+    "4718ef8050859559c56fd4778f8c7477beb4f5a3bad6745b6dfa1ddfdf766d3c"
   ],
   "families/barium/source/make_specimen.py": [
     "785347174d471bf2c67965c13deb0302a04e463ad7dcd425e6e26bf2d56a9505",
-    "01f77ebea535471ffcd7c5a7c501d9f9dc700417d0f7c28694284b9801d95b4d"
+    "49d09d1141ca9a6eb8b5123e246fef6ed4503b93b85fbe5cf885f229a221553a"
   ],
   "families/francium/CHANGES-Francium.txt": [
     "b87bf83101a010add35c440a7d308c976e7c940648448156a5a5feeb76db542b",
@@ -157,7 +157,7 @@
   ],
   "families/francium/source/make_specimen.py": [
     "785347174d471bf2c67965c13deb0302a04e463ad7dcd425e6e26bf2d56a9505",
-    "01f77ebea535471ffcd7c5a7c501d9f9dc700417d0f7c28694284b9801d95b4d"
+    "49d09d1141ca9a6eb8b5123e246fef6ed4503b93b85fbe5cf885f229a221553a"
   ],
   "families/francium/specimen/f/Francium-Book.woff2": [
     null,
@@ -209,7 +209,7 @@
   ],
   "families/francium/specimen/index.html": [
     "826717a1125d19aedc8ab88e0a4d912104cea045001a24b8071989c79b432d98",
-    "1b41ea60f35df9d7ca63cb53a4a80f85c72982ec0f62a1e1112258dc5e55ab1c"
+    "dfa8fe0e6ed64d2e920d076f8537cf46ab2a42afeb08553c4477ecfacd2f8cdd"
   ],
   "families/francium/substitution/46-impossible-os-francium.conf": [
     "f23e78b341fc44e97b2fe67146f81d3bbd746c5ebba8a0b39f637bcc41ea0345",
@@ -221,7 +221,7 @@
   ],
   "families/iridium/source/make_specimen.py": [
     "785347174d471bf2c67965c13deb0302a04e463ad7dcd425e6e26bf2d56a9505",
-    "01f77ebea535471ffcd7c5a7c501d9f9dc700417d0f7c28694284b9801d95b4d"
+    "49d09d1141ca9a6eb8b5123e246fef6ed4503b93b85fbe5cf885f229a221553a"
   ],
   "pack/families.json": [
     "2fef4db3de273181394e0628a3890bab67b5dcc5756f83845d0316fabc44ffee",
@@ -285,7 +285,7 @@
   ],
   "site/francium/index.html": [
     "eea6700aae38009548422e11e66de5d5e37780d58f5d0671e57c49e39648eabf",
-    "0d91a87794c043fb3cbfc1430389798d81aa2f4baf782556ea3df04d7a494b52"
+    "dee1d0841bc93bc584a650fe659f0a73f0ef9ac39bd157bf286d3bb790414822"
   ],
   "site/index.html": [
     "85c7b974564d8b8609eea282bf284e079efc6dbc22f6c4992c98b3ed299667a4",
@@ -349,11 +349,11 @@
   ],
   "system/manifest.json": [
     "3dc10e1f1d06f0916da6c683e1db0d275bd4d66c3ceeddfe2192fd10274e3617",
-    "18cbaa93e5e4f827fae035a2d60cfae0afa37fcf66f3497521c52d19c7d7de08"
+    "a5a96b639778ec00aaf1ed8b03d1caa2af909489735b5ad6976731e1628e70f5"
   ],
   "tests/publication_numbers.json": [
     "21821c4df0dcfa1f5ee707252324a15291a2065d3aa86f2d05dafae88f83b623",
-    "8ec9b97d801c0398b2d8747b036f40b4ca86f992218183565a46930db8b5d682"
+    "34da4e2af7f67a14caafd8870a00731926441160f1b5f1d6659d5e65b14805f0"
   ],
   "tools/measure.py": [
     "a721b173ab627b56e0601e53850f5be39dea79e73333b6f025a89d198ca76ce3",

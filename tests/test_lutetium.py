@@ -62,7 +62,7 @@ def reached(font):
     for tag in ("GSUB", "GPOS"):
         table = font[tag].table
         scripts = {r.ScriptTag: r.Script for r in table.ScriptList.ScriptRecord}
-        for name in ("latn", "grek", "cyrl"):
+        for name in ("latn", "grek", "cyrl", "armn", "geor"):
             script = scripts.get(name, scripts.get("DFLT"))
             systems = {"": script.DefaultLangSys, **{r.LangSysTag: r.LangSys for r in script.LangSysRecord}} if script else {"": None}
             for language, system in systems.items():
@@ -120,9 +120,40 @@ class Accents(unittest.TestCase):
                 # Every letter that carries an accent in the upright carries it in the oblique, if both have it.
                 own = set(b.getGlyphOrder())
                 for before, after in zip(carriers(a), carriers(b), strict=True):
-                    self.assertEqual(before[0] & own, after[0])
+                    self.assertEqual(before[0] & own, after[0] & set(a.getGlyphOrder()))
                     self.assertEqual({x for x in before[1] if not isinstance(x, str) or x in own}, after[1])
                 self.assertEqual(faults(a, b), [])
+
+    def test_every_base(self):
+        """Every letter, digit, sign and symbol that is written left to right carries an accent in its own cell."""
+        own = {"Arabic": range(0x600, 0x700), "Lao": range(0xE80, 0xF00)}  # These have accents of their own.
+        for path in sorted(FONTS.glob("*/*.*")):
+            with TTFont(path) as font:
+                font.flavor, raw = None, io.BytesIO()
+                font.save(raw)
+                shaper, cmap, glyf = hb.Font(hb.Face(raw.getvalue())), font.getBestCmap(), font["glyf"]
+                cell, lean = font["hmtx"]["n"][0], math.tan(math.radians(-font["post"].italicAngle))
+                chars = [chr(cp) for cp in cmap if unicodedata.category(chr(cp))[0] in "LNPS" and font["hmtx"][cmap[cp]][0]
+                         and unicodedata.bidirectional(chr(cp)) not in ("R", "AL") and not any(cp in r for r in own.values())]
+                self.assertGreater(len(chars), 2300)
+                self.assertLessEqual(set("\u2605\u2665\u2500\u2588\u2192\u2713\u0531\u10d0\ufb01\u0e3f"), set(chars))
+                lost = []
+                for char, mark in product(chars, "\u0301\u033d\u0323\u0332"):
+                    buffer = hb.Buffer()
+                    buffer.add_str(char + mark)
+                    buffer.guess_segment_properties()
+                    hb.shape(shaper, buffer)
+                    if len(buffer.glyph_infos) == 1:
+                        continue
+                    at = buffer.glyph_positions[1]
+                    accent = glyf[font.getGlyphName(buffer.glyph_infos[1].codepoint)]
+                    across = cell + at.x_offset + (accent.xMin + accent.xMax) / 2
+                    across -= lean * (at.y_offset + (accent.yMin + accent.yMax) / 2) if mark != "\u0332" else 0
+                    if at.x_advance or not 0 < across < cell or (
+                            unicodedata.category(char) == "So" and not -1000 < accent.yMin + at.y_offset < accent.yMax + at.y_offset < 2230):
+                        lost.append(char + mark)
+                with self.subTest(font=path.name):
+                    self.assertEqual(lost, [])
 
     def test_every_accent(self):
         """In every file an accent stays in the cell of its letter, over the top or under the foot of it."""

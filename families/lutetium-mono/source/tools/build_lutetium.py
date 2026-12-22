@@ -33,7 +33,7 @@ STYLES = [
     ("DejaVuSansMono-BoldOblique.ttf", "LutetiumMono-BoldOblique", "DejaVuSansMono-Bold.ttf", "Lutetium Mono", "Bold Italic", "Bold Oblique", 700),
 ]
 
-WESTERN = ("DFLT", "latn", "grek", "cyrl")
+WESTERN = ("DFLT", "latn", "grek", "cyrl", "armn", "geor")
 MARKS = ("over", "under", "through", "two", "cedilla", "line")
 
 
@@ -45,6 +45,15 @@ def kind_of_mark(cp):
     if not place or not (cp < 0x530 or 0x1AB0 <= cp < 0x1B00 or 0x1DC0 <= cp < 0x1E00 or 0x20D0 <= cp < 0x2100):
         return None
     return {1: "through", 202: "under", 216: "through", 220: "under", 233: "under", 234: "two", 240: "under"}.get(place, "over")
+
+
+def carries(cp):
+    """Whether an accent can follow this character: every letter, digit, sign and symbol that is written left to right.
+
+    Arabic and Lao have accents of their own, in lookups that DejaVu already has."""
+    char = chr(cp)
+    return (unicodedata.category(char)[0] in "LNPS" and unicodedata.bidirectional(char) not in ("R", "AL")
+            and not 0x600 <= cp < 0x700 and not 0xE80 <= cp < 0xF00)
 
 
 def add_feature(font, tag, name, lookups):
@@ -123,8 +132,8 @@ def place_marks(font):
                         if places.BaseAnchor[one.Class] is not None:
                             place = places.BaseAnchor[one.Class]
                             given[base, marks[glyph]] = place.XCoordinate, place.YCoordinate
-    signs = {cmap[cp] for cp in cmap if unicodedata.category(chr(cp))[0] in "LNPS" and font["hmtx"][cmap[cp]][0]
-             and (cp < 0x530 or 0x1D00 <= cp < 0x2500 or 0x2C60 <= cp < 0x2C80 or 0xA640 <= cp < 0xA800)}
+    drawn = {cmap[cp] for cp in cmap if unicodedata.category(chr(cp)) == "So"}
+    signs = {cmap[cp] for cp in cmap if carries(cp) and font["hmtx"][cmap[cp]][0]}
     bases = sorted((signs | {base for base, _ in given} | {"dotlessj"}) - set(marks), key=font.getGlyphID)
 
     def place(base, kind):
@@ -134,6 +143,8 @@ def place_marks(font):
         top, foot = (glyph.yMax, glyph.yMin) if glyph.numberOfContours else (small, 0)
         top = next((line for line in (small, tall) if abs(top - line) <= 40), top)
         over = given[base, "over"][1] if (base, "over") in given else max(top, small)
+        if base in drawn:
+            over = min(over, 1600)  # Lines and blocks fill the whole cell, and an accent above it would leave the line.
         foot = 0 if foot > -40 else foot
         return anchor(*{"over": (middle, over), "under": (middle, foot), "through": (middle, 0), "line": (middle, 0),
                         "two": (cell, over), "cedilla": (middle, foot)}[kind])
@@ -204,6 +215,8 @@ def slanted_marks(font, upright):
     scripts = {r.ScriptTag: r.Script.DefaultLangSys for r in source.ScriptList.ScriptRecord}
     numbers = [i for k in scripts["latn"].FeatureIndex if source.FeatureList.FeatureRecord[k].FeatureTag == "mark"
                for i in source.FeatureList.FeatureRecord[k].Feature.LookupListIndex]
+    cmap, theirs = font.getBestCmap(), upright.getBestCmap()
+    extra = {cmap[cp]: theirs[cp - 1] for cp in cmap if carries(cp) and cp not in theirs and cp - 1 in theirs}
     added, carriers = [], set()
     # The font must say which glyphs are accents.
     classes = upright["GDEF"].table.GlyphClassDef.classDefs
@@ -223,14 +236,17 @@ def slanted_marks(font, upright):
                 continue
             for coverage, array, record in ((sub.MarkCoverage, sub.MarkArray, "MarkRecord"),
                                             (sub.BaseCoverage, sub.BaseArray, "BaseRecord")):
-                pairs = sorted(((g, one) for g, one in zip(coverage.glyphs, getattr(array, record)) if g in glyphs),
-                               key=order)
+                known = dict(zip(coverage.glyphs, getattr(array, record)))
+                pairs = [(g, one) for g, one in known.items() if g in glyphs]
+                if record == "BaseRecord":  # A character that only the oblique has takes the place of the one before it.
+                    pairs += [(g, copy.deepcopy(known[like])) for g, like in extra.items() if like in known]
+                pairs.sort(key=order)
                 coverage.glyphs = [g for g, _ in pairs]
                 setattr(array, record, [one for _, one in pairs])
                 setattr(array, record[:4] + "Count", len(pairs))
                 for glyph, one in pairs:
                     # The obliques do not all lean around the same height, so follow the drawing.
-                    shift = middle(font, glyph, slant) - middle(upright, glyph)
+                    shift = middle(font, glyph, slant) - middle(upright, extra.get(glyph, glyph))
                     places = {one.Class: one.MarkAnchor} if record == "MarkRecord" else dict(enumerate(one.BaseAnchor))
                     for kind, anchor in places.items():
                         if anchor is not None and MARKS[kind] != "line":  # An underline is level and stays in its cell.

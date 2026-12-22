@@ -2,9 +2,10 @@
 
 ## 2.026 (22 December 2026)
 
-- Lutetium Mono 1.003 places every combining accent on its letter, digit or sign, in all four styles. Before, the obliques put it in the next cell, and so did the upright styles for letters such as Ж, Ω and ψ and for underlines and ties. The letters i and j lose their dot under an accent. Characters, advances and spacing are unchanged, and no outline moves by more than one unit of 2048.
+- Lutetium Mono 1.003 places every combining accent on its letter, digit or sign, in all four styles. Before, the obliques put it in the next cell, and so did the upright styles for letters such as Ж, Ω and ψ, for symbols and box drawing, and for underlines and ties. The letters i and j lose their dot under an accent. Characters, advances and spacing are unchanged, and no outline moves by more than one unit of 2048.
 - Titanium is now the default for `serif` on Impossible OS.
 - [Known limits](docs/limits.md) lists every limit of all 35 families on one page.
+- The copyright line in the Nickel Mono fonts names Source Code Pro, and the pages of Barium and Francium state how many widths match.
 
 ## 2.025 (22 December 2026)
 

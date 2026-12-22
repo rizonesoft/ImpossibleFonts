@@ -629,9 +629,11 @@ class Display(unittest.TestCase):
                 equal = [int(row.split("|")[3]) for row in ledger.splitlines() if "| direct |" in row]
                 self.assertIn(str(min(equal)), counts[slug])
                 self.assertIn(str(max(equal)), counts[slug])
-                if slug == "copper":
-                    for text in (docs, *pages):
-                        self.assertIn(f"{min(equal)} to {max(equal)} of 598 shared", text)
+                shared = {"barium": "All 647 characters", "copper": f"{min(equal)} to {max(equal)} of 598 shared",
+                          "francium": f"{min(equal)} to {max(equal)} shared characters", "iridium": f"all {max(equal)} characters"}
+                for text in pages:
+                    self.assertIn(shared[slug], text)
+                self.assertTrue(slug != "barium" or set(equal) == {647})
 
     def test_planted_drawings(self):
         """In every style, a bent letter and a letter of the next style are refused."""

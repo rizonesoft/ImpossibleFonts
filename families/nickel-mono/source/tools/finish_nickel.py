@@ -20,6 +20,7 @@ FAMILY, PS, VERSION = "Nickel Mono", "NickelMono", "1.002"
 VFAMILY, VPS = "Nickel Mono Variable", "NickelMonoVariable"
 COPY = ("Copyright 2006 The Inconsolata Project Authors (https://github.com/cyrealtype/Inconsolata). "
         "Copyright 2010, 2012 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'. "
+        "The Cyrillic letters come from Source Code Pro. "
         "Modifications (c) 2026 Rizonetech / Impossible OS.")
 DESC = ("Nickel Mono is the Impossible OS monospaced font for code and terminals. It is a modified "
         "version of Inconsolata (SIL Open Font License 1.1) with fixed cell widths and matched line spacing, "

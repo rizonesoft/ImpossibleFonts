@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 HOME = ROOT / "families/francium"
 STYLES = ("Book", "Medium", "Demi", "Heavy", "Medium Cond", "Demi Cond")
-RELEASES = {"serif": ("b32a5da04c4544e8f286d1f215efb3ceb7a6559d", "8dcc2bdc6df826ba95225f7c86efcef52e94270b"),
+RELEASES = {"nickel": ("8551e2c9def1c0af20b71482cb2640a878339730", "45028dfbe943438c0cc61972036fa4ba9cac28b6"),
+            "serif": ("b32a5da04c4544e8f286d1f215efb3ceb7a6559d", "8dcc2bdc6df826ba95225f7c86efcef52e94270b"),
             "cesium": ("c260456ece9ccf7113a2e753d846d0ac16a9003f", "8566ffe181d36df5afef758756e63fc7a16425d8"),
             "display": ("61cf14b860d38899ea4bab78914fc1453fda1610", "694988f295aaa7601e5669ee13d8ba1e7fa21726"),
             "limits": ("ac78465f6e7ec19c49272dba60899d493998b3b8", "abe1d2343dd69ef59283e8be192758b5457766a3")}
@@ -137,6 +138,30 @@ class Publication(unittest.TestCase):
                 f.run(live, prior, stage)
                 for key, (_, digest) in proof.items():
                     self.assertEqual(hashlib.sha256((live / key).read_bytes()).hexdigest(), digest, key)
+
+    def test_published_corrections(self):
+        """Every commit that changed an inventory after its release replays as an amendment, up to the newest one."""
+        for name, (_, release) in RELEASES.items():
+            f = importlib.import_module(name)
+
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=ROOT)
+
+            commits = git("rev-list", "--reverse", f"{release}..HEAD", "--", f.PROOF).decode().split()
+            for commit in commits:
+                proofs = [json.loads(git("cat-file", "blob", f"{commit}{parent}:{f.PROOF}")) for parent in ("^", "")]
+                self.assertEqual(proofs[0].keys(), proofs[1].keys())
+                changed = [key for key in proofs[0] if proofs[0][key][1] != proofs[1][key][1]]
+                with self.subTest(publisher=name, commit=commit), tempfile.TemporaryDirectory() as tmp:
+                    self.assertTrue(changed)
+                    live, prior, stage = (Path(tmp) / part for part in ("live", "prior", "stage"))
+                    for folder, parent in ((live, "^"), (prior, "^"), (stage, "")):
+                        for key in (*(proofs[0] if folder == live else changed), f.PROOF):
+                            (folder / key).parent.mkdir(parents=True, exist_ok=True)
+                            (folder / key).write_bytes(git("cat-file", "blob", f"{commit}{parent}:{key}"))
+                    f.revise(live, prior, stage)
+                    for key, (_, digest) in proofs[1].items():
+                        self.assertEqual(hashlib.sha256((live / key).read_bytes()).hexdigest(), digest, key)
 
     def exercise_publisher(self, f):
         import molybdenum as tx

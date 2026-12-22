@@ -244,7 +244,9 @@ class Nickel(unittest.TestCase):
     def names(self, tt):
         name = tt["name"]
         for key in (0, 8, 9, 10):
-            self.assertIn("Adobe" if key in (0, 8) else "Source Code Pro", name.getDebugName(key))
+            self.assertIn("Source Code Pro", name.getDebugName(key))
+        for holder in ("Inconsolata Project Authors", "Adobe Systems Incorporated"):
+            self.assertIn(holder, name.getDebugName(0))
         for key in (1, 4, 6, 16, 25):
             self.assertNotIn("Source", name.getDebugName(key) or "")
         self.assertEqual(name.getDebugName(5), "Version 1.002")
@@ -477,7 +479,9 @@ class Nickel(unittest.TestCase):
                 self.assertIn("1,391", text)
                 self.assertIn("Source Code Pro", text)
         notice = (FAMILY / "OFL.txt").read_text(encoding="utf-8")
-        self.assertIn("Reserved Font Name 'Source'", notice)
+        for line in ("Copyright 2006 The Inconsolata Project Authors (https://github.com/cyrealtype/Inconsolata)",
+                     "Copyright 2010, 2012 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'."):
+            self.assertIn(line, notice.splitlines()[:2])
         for copy in ("site/nickel-mono/OFL.txt", "system/licences/nickel-mono/OFL.txt"):
             self.assertEqual((ROOT / copy).read_text(encoding="utf-8"), notice, copy)
         guide = (ROOT / "docs/collection/README.md").read_text(encoding="utf-8")
