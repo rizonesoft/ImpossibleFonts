@@ -267,6 +267,8 @@ The tag job in `.github/workflows/pre-commit-commits.yml` fails on new tags. In 
 
 ## 6. README, site and family links that repair themselves
 
+> **Started:** 2026-12-22T20:48Z
+
 The operator asked on 2026-12-22 at 20:53: "make sure the existing pages are correct, up to date, and properly interlinked", and "For all of this, implement drift detection and automatic repair." T01 §4 holds the links that the sibling sites owe this one, with `tools/links.py`. This section holds what this repository owes: its own README, site, docs and About box, its links to the family, and the repair.
 
 **Read 2026-12-22 on commit 23ef66c:**
@@ -354,12 +356,13 @@ The operator asked on 2026-12-22 at 21:57: "its GitHub pages should showcase all
 17. The README picture shows fifteen families in one style each. `identity/impossible-fonts/inputs.json` lists the digest of everything drawn in it: the fonts, the Brand wallpaper at one commit, and the wordmark font. A changed input makes the banner old, and `tools/identity.py banner` draws the two banners alone. A fault in any other style is said to be outside the picture.
 18. The repair job of §6 may commit these files more: `site/index.html`, `site/<family>/index.html`, `site/type/`, the table subsets, the two banners and the inventories that hold their digests. A font, a specimen, a guide text and a version stay refused.
 19. Every generated file is written beside its place, read back and then moved. A full disk, a refused right, a locked file and a stop in the middle leave whole files, name the file, and the next run finishes.
+20. The threat model in full: Current Chromium, Firefox and Safari as readers, on Windows, Linux, macOS and phones. Linux and WSL with CPython 3.13 and 3.14 and Node 22, and GitHub Actions for the repair, as builders. The inputs are this repository's fonts, catalogue and templates, and for the banner the Brand wallpaper at one commit and one wordmark font, each checked by digest. The visitor's text stays in the page and is written as text, never as markup. The address fragment and the names of local fonts are untrusted and are matched against the catalogue. A link, a special file or a path outside the repository is refused. One builder holds the lock of `tools/site.py`, and a second one ends with a message. A full disk, a refused right and an interrupted build leave whole files, and the check names what is missing. The page sends no request to another host.
 
 **Phase:** 2
 **Needs:** none
 **Surface:** no
 
-**Threat model:** Current Chromium, Firefox and Safari as readers, on Windows, Linux, macOS and phones. Linux and WSL with CPython 3.13 and 3.14 and Node 22, and GitHub Actions for the repair, as builders. The inputs are this repository's fonts, catalogue and templates, and for the banner the Brand wallpaper at one commit and one wordmark font, each checked by digest. The visitor's text stays in the page and is written as text, never as markup. The address fragment and the names of local fonts are untrusted and are matched against the catalogue. A link, a special file or a path outside the repository is refused. One builder holds the lock of `tools/site.py`, and a second one ends with a message. A full disk, a refused right and an interrupted build leave whole files, and the check names what is missing. The page sends no request to another host.
+**Threat model:** Current Chromium, Firefox and Safari as readers, and Linux and WSL with pinned Python and Node as builder. The inputs are this repository's fonts, catalogue and templates. The visitor's text stays in the page and is written as text, never as markup. The address fragment and the names of local fonts are untrusted and are matched against the catalogue. One builder holds the lock of `tools/site.py`. An interrupted build leaves complete files, and the check names what is missing. No request goes to another host.
 
 **Build order:**
 
@@ -422,12 +425,13 @@ The operator asked on 2026-12-22 at 22:03: "between the repos, like Fonts, Brand
 18. Links are asked for over HTTPS only, with a bound on time and size, and never at a private address. 404 and 410 are dead, and other failures are unreachable. A pull request runs the checks without a token and without the net.
 19. The guides are inputs of the publication inventories. The commit that adds the comments refreshes `docs/reviews/02-fonts/*/publication.json`, and every publication test runs.
 20. A red row or guide and a red page have an issue each, so a clean page never closes an open row.
+21. The threat model in full: Linux and WSL with CPython 3.13 and 3.14, and GitHub Actions. The files of the siblings are untrusted data from public HTTPS addresses at one resolved commit, bounded in time and size, never run and never followed further. The guides, their sources, commands and links are untrusted too, because a pull request may change them: they are read, never run, and a pull request has no token. Paths in rows and guides are relative, stay inside their repository and name no link or special file. Many readers may run at once. There are two writers: the job of §6 with a token for this repository alone, and `tools/guides.py reviewed` on a person's computer, which writes one guide beside its place, reads it back and moves it, and refuses when the guide has changed since it was read. A full disk, a refused right and a stop leave the old file. No credential, private measurement or Windows font is read or named.
 
 **Phase:** 2
 **Needs:** none
 **Surface:** no
 
-**Threat model:** Linux and WSL with CPython 3.13 and 3.14, and GitHub Actions. The files of the siblings are untrusted data from public HTTPS addresses at one resolved commit, bounded in time and size, never run and never followed further. The guides, their sources, commands and links are untrusted too, because a pull request may change them: they are read, never run, and a pull request has no token. Paths in rows and guides are relative, stay inside their repository and name no link or special file. Many readers may run at once. There are two writers: the job of §6 with a token for this repository alone, and `tools/guides.py reviewed` on a person's computer, which writes one guide beside its place, reads it back and moves it, and refuses when the guide has changed since it was read. A full disk, a refused right and a stop leave the old file. No credential, private measurement or Windows font is read or named.
+**Threat model:** Linux and WSL with CPython 3.13 and 3.14, and GitHub Actions. The files of the siblings are untrusted data from public HTTPS addresses at one resolved commit, bounded in time and size, never run and never followed further. Paths in rows are relative, stay inside their repository and name no link or special file. Many readers may run at once. The only writer is the job of §6 with a token for this repository alone. No credential, private measurement or Windows font is read or named.
 
 **Build order:**
 
