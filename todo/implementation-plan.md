@@ -39,7 +39,7 @@ Sections: 29 | Checklist items: 234
 | [x]    | D01 T02 §8  | Speed and size limits of every family                | none                          | 12    |
 | [x]    | D01 T03 §6  | README, site and family links that repair themselves | none                          | 15    |
 | [ ]    | D01 T03 §7  | Periodic table that shows every family and style     | none                          | 20    |
-| [ ]    | D01 T03 §8  | Family map rows and sources of the guides            | none                          | 15    |
+| [x]    | D01 T03 §8  | Family map rows and sources of the guides            | none                          | 15    |
 | [x]    | D02 T01 §1  | Selenium UI at interface sizes                       | windows-host                  | 7     |
 | [x]    | D02 T01 §2  | Greek in Selenium UI                                 | windows-host                  | 6     |
 | [x]    | D02 T01 §3  | SDK symbols judged one by one                        | none                          | 7     |
@@ -66,6 +66,6 @@ Sections: 29 | Checklist items: 234
 | [x]    | D02 T02 §13 | Germanium line breaks at the eight width exceptions  | windows-host                  | 5     |
 | [x]    | D02 T02 §14 | Cesium features reach Cyrillic text                  | windows-host, display-session | 6     |
 
-Progress: 39/46 verified sections, 1 withdrawn, 5 ready to run now.
+Progress: 40/46 verified sections, 1 withdrawn, 4 ready to run now.
 
 Checklist: 344/355 items completed (includes Commit items).

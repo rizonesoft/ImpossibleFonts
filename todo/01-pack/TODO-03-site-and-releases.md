@@ -37,7 +37,7 @@ title: "TODO-03 -- Site and Releases"
 | 5 | §4 | Guide for people who want to help | -- | [x] |
 | 6 | §6 | README, site and family links that repair themselves | §2 | [x] |
 | 7 | §7 | Periodic table that shows every family and style | §6 | [ ] |
-| 8 | §8 | Family map rows and sources of the guides | §6 | [ ] |
+| 8 | §8 | Family map rows and sources of the guides | §6 | [x] |
 
 ## 1. One source for the specimens
 
@@ -488,6 +488,9 @@ The operator asked on 2026-12-22 at 22:03: "between the repos, like Fonts, Brand
 - [x] Commit: `sync: rows of the family map, and guides that name their sources`
 
 **Test checkpoint:** `python3 tools/family_rows.py check` and `python3 tools/guides.py check` exit 0, and `uv run --no-project --with-requirements tools/requirements.txt python -m unittest tests.test_family_rows tests.test_guides tests.test_nickel tests.test_calcium` passes.
+
+> **Verified:** 2026-12-23 | §8 | 346f281092ec398a8368688c0c2cd83499cf997d
+> **Review:** `docs/reviews/d01-t03-s8.json`
 
 ## Verification
 
