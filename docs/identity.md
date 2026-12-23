@@ -1,4 +1,4 @@
-<!-- guide: sources="tools/identity.py" digest=8f59a02d reviewed=2026-12-23 -->
+<!-- guide: sources="tools/identity.py" digest=a14d9bfb reviewed=2026-12-23 -->
 # The Impossible Fonts identity
 
 A tile of the periodic table, because every family is named after an element. It carries the number of families and the letters Aa in Selenium UI, with a second tile behind it for the collection. The owner chose it on 2026-12-15 from three directions (element, letterpress type, letter outline).

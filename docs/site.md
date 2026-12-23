@@ -1,4 +1,4 @@
-<!-- guide: sources="tools/site.py tools/facts.py tools/site_live.py tools/showcase.py tools/web.py .github/workflows/site-live.yml tools/family_rows.py tools/guides.py tools/siblings.py pack/family-rows.json" digest=f2f33ec633a6caf3524013b3e5b1fc051a0533d5f4d79b1aee7fc2b4eac8d5fb2ef9a206ccebe59c reviewed=2026-12-23 -->
+<!-- guide: sources="tools/site.py tools/facts.py tools/site_live.py tools/showcase.py tools/web.py .github/workflows/site-live.yml tools/family_rows.py tools/guides.py tools/siblings.py pack/family-rows.json" digest=f2f33ec6ff0d096aeca888f3e5b1fc051a0533d5f4d79b1aee611091eac8d5fb2ef9a20661bcbe3e reviewed=2026-12-23 -->
 # Publishing the specimen site
 
 Install the matching Chromium headless shell once with `uv run --no-project --with-requirements tools/requirements.txt python -m playwright install --only-shell chromium`. The checker reads the static index at 360 and 1280 pixels with scripts and network disabled. Keep every part of a version label visible and accessible, including inline formatting.
