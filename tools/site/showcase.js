@@ -233,7 +233,7 @@
   const dress = one => {
     out.style.fontFamily = `'${one.family}'`;
     // The field shows plain letters. Chromium draws signs for private use in the first font alone, so they get one of their own.
-    input.style.fontFamily = `${signs ? `'${one.family}-signs', ` : ''}system-ui, '${one.family}'`;
+    input.style.fontFamily = `${signs ? `'${one.family}-signs', ` : ''}SiteUI, system-ui, '${one.family}'`;
     out.style.fontVariationSettings = settings(one) || 'normal';
   };
 

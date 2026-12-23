@@ -508,6 +508,30 @@ class Browsers(unittest.TestCase):
         self.assertIn("equally wide", page.part("difference").inner_text())
         self.assertEqual(page.faults, [])
 
+    def test_the_view_has_the_look_of_its_page(self):
+        """The colours of the page in light and dark, those of its own switch included, and Selenium UI for the words."""
+        look = """() => { const host = document.getElementById('ifv'), part = name => host.shadowRoot.querySelector(name), of = e => getComputedStyle(e);
+            const page = of(document.body), bar = document.querySelector('[aria-label=Collection]');
+            return {page: [page.backgroundColor, page.color], view: [of(host).backgroundColor, of(host).color],
+                    words: [bar, host, part('h2'), part('select'), part('button')].map(e => of(e).fontFamily.split(',')[0]),
+                    loaded: [...document.fonts].filter(f => f.family === 'SiteUI').map(f => f.status)}; }"""
+        for name in BROWSERS:
+            for slug in ("argon", "gold", "tellurium-mono", "francium"):
+                seen = set()
+                for scheme in ("light", "dark"):
+                    with self.subTest(browser=name, slug=slug, scheme=scheme):
+                        page = self.view(name, slug)
+                        page.emulate_media(color_scheme=scheme)
+                        found = page.evaluate(look)
+                        self.assertEqual(found["view"], found["page"])
+                        self.assertEqual(found["words"], ["SiteUI"] * 5)
+                        self.assertEqual(found["loaded"], ["loaded", "loaded"])
+                        seen.add(tuple(found["view"]))
+                        page.evaluate("dark => document.documentElement.style.colorScheme = dark ? 'dark' : 'light'", scheme == "light")
+                        found = page.evaluate(look)
+                        self.assertEqual(found["view"], found["page"])
+                self.assertEqual(len(seen), 2)
+
     def test_the_field_shows_signs_for_private_use(self):
         """Chromium draws such a sign in the first font alone, and an empty box when that font lacks it."""
         for name in BROWSERS:
@@ -519,7 +543,7 @@ class Browsers(unittest.TestCase):
                         const context = document.createElement('canvas').getContext('2d');
                         const wide = (family, text) => { context.font = `100px ${family}`; return context.measureText(text).width; };
                         const family = getComputedStyle(e).fontFamily;
-                        return [wide(family, sign), wide("'IFV-0'", sign), wide(family, 'Settings'), wide('system-ui', 'Settings')];
+                        return [wide(family, sign), wide("'IFV-0'", sign), wide(family, 'Settings'), wide('SiteUI', 'Settings')];
                     }""", sign)
                     self.assertAlmostEqual(field, ours, places=2)
                     self.assertAlmostEqual(letters, plain, places=2)

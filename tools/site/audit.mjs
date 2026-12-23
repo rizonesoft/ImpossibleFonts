@@ -211,7 +211,8 @@ export function weigh(slug, loaded, report, specimen = new Set()) {
   const own = loaded.filter(([name]) => !specimen.has(name));
   const total = own.reduce((sum, [, size]) => sum + size, 0), limit = slug ? LIMITS.view : LIMITS.start;
   if (total > limit) report('weight', file(slug), total + ' bytes before a choice, the limit is ' + limit);
-  const fonts = own.filter(([name]) => name.endsWith('.woff2') && name !== 'assets/none.woff2');
+  // The bar and the view are set in two faces of Selenium UI. They count for the bytes and are no style of the family.
+  const fonts = own.filter(([name]) => name.endsWith('.woff2') && !/^assets\/(?:none|fonts\/SeleniumUI-(?:Regular|Semibold))\.woff2$/.test(name));
   if (slug && fonts.length > 1) report('weight', file(slug), 'more than one style before a choice: ' + fonts.map(([name]) => name));
 }
 

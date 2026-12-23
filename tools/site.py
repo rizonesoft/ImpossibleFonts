@@ -26,13 +26,16 @@ import facts
 import showcase
 
 ROOT = Path(__file__).resolve().parents[1]
-NAV = ('\n<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px">'
+NAV = ('\n<div role="navigation" aria-label="Collection" style="font:14px/1.4 SiteUI,system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px">'
        '<a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a>'
        '<span><a style="color:inherit;text-decoration:underline" '
        'href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/{slug}.zip">'
        'Download {name} (ZIP)</a> from the latest release. The preview may be newer.</span></div>')
 REGULAR = {"bismuth": "Bismuth8x12-Regular", "francium": "Francium-Book", "silicon": "SiliconText-Regular"}
-EXTRA = {"indium": ["Indium-SemiBold", "IndiumDisplay-SemiBold"],
+# The bar and the family view are set in Selenium UI. A shadow root takes its fonts from the page around it.
+FACES = ("<style>@font-face{font-family:SiteUI;src:url(../assets/fonts/SeleniumUI-Regular.woff2) format('woff2');font-display:swap}\n"
+         "@font-face{font-family:SiteUI;src:url(../assets/fonts/SeleniumUI-Semibold.woff2) format('woff2');font-weight:600;font-display:swap}</style>\n")
+EXTRA = {"indium": ["Indium-SemiBold", "IndiumDisplay-SemiBold"], "selenium-ui": ["SeleniumUI-Semibold"],
          "tungsten-dings": ["TungstenDings2-Regular", "TungstenDings3-Regular"]}
 LICENCES = {"OFL.txt", "LICENSE", "LICENSE.txt", "License.txt", "COPYING", "GUST-FONT-LICENSE.txt", "lppl.txt"}
 
@@ -114,7 +117,7 @@ class Specimen(HTMLParser):
         metadata = (f'<meta name="description" content="Explore the {name} type specimen for Impossible OS. '
                     f'See the lettering and try {name} in your browser.">\n'
                     f'<link rel="canonical" href="https://fonts.impossibleos.co/{slug}/">\n'
-                    '<meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">\n')
+                    '<meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">\n' + FACES)
         result = text[:head] + metadata + text[head:offset] + NAV.format(slug=slug, name=name)
         end = text.rfind("</body>")
         end = len(text) if end < offset else end

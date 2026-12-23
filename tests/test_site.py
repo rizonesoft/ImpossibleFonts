@@ -122,7 +122,7 @@ class Publication(unittest.TestCase):
     def test_asset_inventory(self):
         assets = ROOT / "site/assets/fonts"
         names = {f["name"].replace(" ", "") + "-Regular.woff2" for f in FAMILIES}
-        names.update(["Indium-SemiBold.woff2", "IndiumDisplay-SemiBold.woff2",
+        names.update(["SeleniumUI-Semibold.woff2", "Indium-SemiBold.woff2", "IndiumDisplay-SemiBold.woff2",
                       "TungstenDings2-Regular.woff2", "TungstenDings3-Regular.woff2"])
         self.assertEqual(names, {p.name for p in assets.glob("*.woff2")})
         # Independent of the site recipe. The inventory in docs/site.md names the exceptions.
