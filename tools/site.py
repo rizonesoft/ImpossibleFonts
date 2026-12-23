@@ -385,7 +385,8 @@ def check_links(page, data, paths, checker):
 
 def leftovers():
     """What a build that was stopped left beside its places."""
-    return [path for folder in (ROOT, ROOT / "site") for path in (folder.glob if folder == ROOT else folder.rglob)(".site-*.tmp") if plain(path)]
+    places = [*ROOT.glob(".site-*.tmp"), *(ROOT / "site").rglob(".site-*.tmp"), *ROOT.glob("families/*/specimen/**/.site-*.tmp")]
+    return [path for path in places if plain(path)]
 
 
 def publish(path, data):
@@ -409,9 +410,10 @@ def publish(path, data):
 
 def run(build):
     site = ROOT / "site"
-    if build:
-        for path in leftovers():
-            path.unlink()
+    left = leftovers()
+    require(build or not left, left[:1], "a build stopped here, and the next one removes this file")
+    for path in left:
+        path.unlink()
     directories = set()
     existing = set(files(site, directories))
     outputs, managed = sources()
