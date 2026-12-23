@@ -2,7 +2,7 @@
 schema_version: 1
 id: system-fonts
 domain: 02-fonts
-status: active
+status: done
 title: "TODO-01 -- System Fonts"
 ---
 
@@ -42,7 +42,7 @@ title: "TODO-01 -- System Fonts"
 | 8 | §8 | Iodine built from the approved symbols | §3 | [x] |
 | 9 | §9 | Sync and drift detection with the SDK's symbols | §8 | [x] |
 | 10 | §10 | Iodine from the complete set of Impossible Symbols | §9 | [x] |
-| 11 | §11 | The next SDK drawings in Iodine | §10 | [ ] |
+| 11 | §11 | The next SDK drawings in Iodine | §10 | [x] |
 
 ## 1. Selenium UI at interface sizes
 
@@ -602,6 +602,9 @@ Impossible SDK `9d471f88` and later commits changed 29 drawings since the pin `f
 - [x] Commit: `iodine: the next SDK drawings and the orientation icons`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p "test_symbol*.py"` passes on the new font and rejects the released one in each of the five copies.
+
+> **Verified:** 2026-12-23 | §11 | 803ea0bdf386c579f9c5976a3c5394d35f5f079f
+> **Review:** `docs/reviews/d02-t01-s11.json`
 
 ## Verification
 
