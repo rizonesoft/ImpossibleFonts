@@ -806,7 +806,8 @@ class Sync(unittest.TestCase):
         self.assertIn({"cron": "17 4 * * *"}, workflow["on"]["schedule"])
         steps = workflow["jobs"]["check"]["steps"]
         step, = [item for item in steps if "tools/symbols.py status" in item.get("run", "")]
-        self.assertEqual(step, {"if": "github.event_name != 'pull_request'", "run": "python3 tools/symbols.py status"})
+        self.assertEqual(step, {"if": "github.event_name != 'pull_request'", "env": {"GH_TOKEN": "${{ github.token }}"},
+                                "run": "python3 tools/symbols.py status"})
         self.assertLess(steps.index(step), next(i for i, item in enumerate(steps) if "unittest" in item.get("run", "")))
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
