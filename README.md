@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/about.json system/manifest.json tools/pack.py" digest=56376faa340bb402603d2468 reviewed=2026-12-23 -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="identity/impossible-fonts/banner-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="identity/impossible-fonts/banner-light.png">
@@ -73,8 +74,8 @@ The <!-- facts:families -->35<!-- /facts --> system font families of [Impossible
 | Family | Stands in for | Built from | Licence |
 | --- | --- | --- | --- |
 | [Manganese Math](families/manganese-math/docs/README.md) | Cambria Math | STIX Two Math | OFL-1.1 |
-| [Tungsten Dings](families/tungsten-dings/docs/README.md) | Wingdings and others | Noto Sans Symbols 2 | OFL-1.1 |
-| [Rhodium Web](families/rhodium-web/docs/README.md) | Webdings | Noto Sans Symbols 2 | OFL-1.1 |
+| [Tungsten Dings](families/tungsten-dings/docs/README.md) | Wingdings and others | Noto Sans Symbols 2 and other Noto fonts | OFL-1.1 |
+| [Rhodium Web](families/rhodium-web/docs/README.md) | Webdings | Noto Sans Symbols 2 and other Noto fonts | OFL-1.1 |
 | [Sulfur Symbol](families/sulfur-symbol/docs/README.md) | Symbol | STIX Two Math | OFL-1.1 |
 
 ## Downloads
@@ -159,9 +160,10 @@ Managing fonts (the catalog, the Fonts folder, the viewer and the Settings page)
 
 ## How do I change a font?
 
-Change the family's build source, rebuild the font, then rebuild the pack. The checks need Python 3.12 or newer and [uv](https://docs.astral.sh/uv/):
+Change the family's build source, rebuild the font, then rebuild the pack. The checks need Python 3.12 or newer, [uv](https://docs.astral.sh/uv/) and three browsers, which the first command installs:
 
 ```sh
+uv run --no-project --with-requirements tools/requirements.txt python -m playwright install --only-shell chromium firefox webkit
 uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py build
 uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests
 ```

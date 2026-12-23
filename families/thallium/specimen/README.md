@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.thallium" digest=79ad35b3 reviewed=2026-12-23 -->
 # Thallium specimen
 
 Online (private until shared): https://claude.ai/artifact/JhjAa1UQwxhjK482xE7GnT

@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.cesium pack/bases.json#cesium families/cesium/source/build_tg.py families/cesium/source/cyrillic.py families/cesium/source/cyrillic_post.py families/cesium/source/respace.py families/cesium/source/tgbuild.py" digest=4ac3f63bca8653772a1a327a222db7efbbd1ed830542e19b8edbca50 reviewed=2026-12-23 -->
 # Building Cesium
 
 The open base is TeX Gyre Adventor. The [input catalogue](../../../pack/bases.json) records each source, version and SHA-256 digest. Retain the Cyrillic expansion. Shift the Windows line box down for descenders without changing its height.

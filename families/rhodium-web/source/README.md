@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.rhodium-web pack/bases.json#rhodium-web" digest=7fd739a6a181b4bc reviewed=2026-12-23 -->
 # Building Rhodium Web
 
 The open inputs come from Noto Sans Symbols 2, Noto Sans Symbols, Noto Sans Math and Noto Emoji. The [shared source](../../tungsten-dings/source/) contains the builder, mappings and specimen scripts. Use only the Rhodium record. The [base catalogue](../../../pack/bases.json) records the URLs, versions and required SHA-256 digests.

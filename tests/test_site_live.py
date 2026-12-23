@@ -769,7 +769,7 @@ class Workflows(unittest.TestCase):
         self.assertEqual(flow["concurrency"], {"group": "site-live", "cancel-in-progress": False})
         job = flow["jobs"]["repair"]
         self.assertEqual(job["if"], "github.ref == 'refs/heads/main'")
-        self.assertEqual(job["steps"][-1], {"run": "python3 tools/site_live.py repair"})
+        self.assertIn({"run": "python3 tools/site_live.py repair"}, job["steps"])
         self.assertEqual(job["steps"][0]["with"], {"ref": "main", "fetch-depth": 0})
 
     def test_publication_names_its_files(self):

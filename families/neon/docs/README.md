@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.neon pack/bases.json#neon families/neon/source/build_neon.py" digest=3558d7d2bd4ce837aa21f6ae reviewed=2026-12-23 -->
 # Neon 1.000
 
 [Current pack checks](../../../docs/quality/neon.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

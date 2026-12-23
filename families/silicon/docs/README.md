@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.silicon pack/bases.json#silicon families/silicon/source/build_silicon.py families/silicon/source/tgbuild.py" digest=a3f860337a525f8f3626c019b1f8ea0d reviewed=2026-12-23 -->
 # Silicon 1.001
 
 [Current pack checks](../../../docs/quality/silicon.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

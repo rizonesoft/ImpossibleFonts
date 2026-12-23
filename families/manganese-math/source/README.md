@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.manganese-math pack/bases.json#manganese-math families/manganese-math/source/build_manganese.py" digest=7726cd409826824c3089d1b0 reviewed=2026-12-23 -->
 # Building Manganese Math
 
 The open inputs come from STIX Two Math 2.12 from @expo-google-fonts/stix-two-math 0.4.0. The upstream static release has a different glyph inventory despite the same version. Keep the STIX advances and Windows box, scale dimensional MATH constants and line fields to the STIX em, and preserve percentages. The [base catalogue](../../../pack/bases.json) records the URLs, versions and required SHA-256 digests.

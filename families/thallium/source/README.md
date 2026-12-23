@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.thallium pack/bases.json#thallium families/thallium/source/tools/build_thallium.py families/thallium/source/tools/respace.py" digest=79ad35b37f6142f4547d35e40ff0f6f9 reviewed=2026-12-23 -->
 # Rebuild Thallium 1.001
 
 DejaVu Sans Condensed 2.37 and DejaVu Sans Regular for the missing keyboard symbols. Obliques share the corresponding upright widths. See [the input pins](../../../pack/bases.json) for versions, addresses and SHA-256 checksums.

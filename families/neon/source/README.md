@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.neon pack/bases.json#neon families/neon/source/build_neon.py" digest=3558d7d2bd4ce837aa21f6ae reviewed=2026-12-23 -->
 # Building Neon
 
 The base comes from Noto Emoji 3.002 variable and Noto Color Emoji 2.057 in bitmap and COLRv1 formats (OFL). The recipe matches the colour and monochrome glyphs and builds the desktop and web fonts.

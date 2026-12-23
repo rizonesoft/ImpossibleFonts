@@ -1,3 +1,4 @@
+<!-- guide: sources="families/tungsten-dings/source/gen_specimen.py" digest=b378ec09 reviewed=2026-12-23 -->
 # Tungsten Dings specimen
 
 Private specimen page: https://claude.ai/artifact/DQiojQ9kc5RnUSALkehEsj

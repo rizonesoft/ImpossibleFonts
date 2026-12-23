@@ -5,11 +5,11 @@
   ],
   "README.md": [
     "af8ae452eecf91914ed1794e1247779db66f7a377289ed1ba3713651c76707bd",
-    "d136b80049463d235d74c7165c8b031d573c12913d9f7d3dce0343ad4279139c"
+    "b101c4713b317b4769aece316298d342cd221dc0872b8801d00ffec1a31ac7da"
   ],
   "docs/collection/README.md": [
     "abcb0cc34cdfbb2d8199e77b36ef3951d9aaab46893103e01b2fcb101a93a98f",
-    "cbc77d4ca74fbb1f570dcbaced9be36eca1ecf86e982095341b512630fdbcaad"
+    "020312ffdb75f657eb42d62bbf2bc0651dd06ab2f50be5c09f4fd4ebbf0d4985"
   ],
   "docs/quality/francium.md": [
     "f6dc2b5d1ac538674ac22789b24e89e9cb6f12bad07d9c77ab02bdf4901a887a",
@@ -21,11 +21,11 @@
   ],
   "docs/rebuild.md": [
     "aa173859b3cde6b0623ac24a27b173a8e5764d45f435a54a060435a86daf197b",
-    "70a561f1b79382774ffcccebc108de8abe5d2bc03cff97461257ffcd77c81a8d"
+    "41f9a599051b84380dbb3c1e5bc1f5880d5fbdc740c0b48befc17fe518ef3ea6"
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "efa7bdd6e91c167f899fa36366454f1fd72250852f5c66f313428576e518e6a5",
-    "a9f45288ed9bb4ca644e40b800a896aa97fa0af1664ab611a2e2d0ae0e0e246a"
+    "e77a49723e9d1f73392f03b464f483811d8e9d756a8893e371a030f427ba12cf"
   ],
   "docs/widths.md": [
     "48853db91b5496272d3eef467b7e15e7032170cba2f3368e618d8d683f8e881f",
@@ -45,7 +45,7 @@
   ],
   "families/francium/docs/README.md": [
     "4c0db0535d108b20e98bf4ab5d631d1c92dcf7ef26f113df885180ec2d71a5cb",
-    "a6f681d417c916a64e1e5331d821070701ff10e0125ffc71bf0a0f134c5cf753"
+    "c7c6c35a455aed230f619bfdeb15215bd926e3b16e9e1d801c3cb6623dcc1ac3"
   ],
   "families/francium/fonts/ttf/Francium-Book.ttf": [
     null,
@@ -145,7 +145,7 @@
   ],
   "families/francium/source/README.md": [
     "751721a227d3ce9ebbcd8903ee3bc2372eb10d836a813abbdd4909d2aa5cb059",
-    "f9accd98eb3fa1e48594339b500b3ccb80ff58a6796e2c28bd075c7559e0bb38"
+    "b999a73f576a9e7aab0911643f38bac8a95dfc2b8495c2ece44f6cf829182ecd"
   ],
   "families/francium/source/build_francium.py": [
     "4cb29a30149a43a5488ec60f1a90c9f3c59094c076cafbef72aa5a3309736b5e",
@@ -353,7 +353,7 @@
   ],
   "tests/publication_numbers.json": [
     "21821c4df0dcfa1f5ee707252324a15291a2065d3aa86f2d05dafae88f83b623",
-    "48ee4c439aaeb36812e7ad14ef73993361d89a82bad84901a8e38b64994b52cd"
+    "f32249a14d49d22018a062f1de900189e26ca29c75e47cf3cf829b8f456243a2"
   ],
   "tools/measure.py": [
     "a721b173ab627b56e0601e53850f5be39dea79e73333b6f025a89d198ca76ce3",

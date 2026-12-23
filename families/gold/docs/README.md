@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.gold pack/bases.json#gold families/gold/source/build_gold.py" digest=2cdd4c794933d593d4e89f5f reviewed=2026-12-23 -->
 # Gold 1.002
 
 [Current pack checks](../../../docs/quality/gold.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

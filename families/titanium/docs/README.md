@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.titanium pack/bases.json#titanium families/titanium/source/build_titanium.py" digest=0178e3be41bf36561e5ece82 reviewed=2026-12-23 -->
 # Titanium 1.002
 
 [Current pack checks](../../../docs/quality/titanium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -178,4 +179,4 @@ Changed when the ten families were checked against each other:
 - The zip was rebuilt with one top folder, as for every family in the collection.
 - Checked by script afterwards: every other font table is byte for byte the same, and no outline or advance width changed.
 
-The collection index is `README.md` in the parent `impossible-fonts` folder.
+The collection index is the [README](../../../README.md) at the repository root.

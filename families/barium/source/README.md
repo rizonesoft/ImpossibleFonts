@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.barium pack/bases.json#barium families/barium/source/build_barium.py families/barium/source/respace.py" digest=5a9981d5347d27519d9ce3ea97fc0732 reviewed=2026-12-23 -->
 # Rebuild Barium 1.002
 
 Barlow, Barlow Semi Condensed and Barlow Condensed with currency symbols from freshly built Argon faces. Greek and Cyrillic come from three widths of Sofia Sans: Semi Condensed for the normal styles, Condensed for SemiCondensed and Extra Condensed for Condensed, because those need the least change of width. `source/display_scripts.py` fits them. See [the input pins](../../../pack/bases.json) for versions, addresses and SHA-256 checksums.

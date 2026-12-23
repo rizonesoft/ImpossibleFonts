@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.vanadium pack/bases.json#vanadium families/vanadium/source/build_vanadium.py families/vanadium/source/build_vanadium_1100.py families/vanadium/source/respace.py" digest=992ed8a7f367e73672867653f4e219b5833834e3 reviewed=2026-12-23 -->
 # Vanadium 1.101
 
 [Current pack checks](../../../docs/quality/vanadium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -150,7 +151,7 @@ Added: `frac sups subs sinf numr dnom ordn zero ss01` (ExtraLight: `zero ss01` o
   (g j y by 12 units, Ģ ķ) can lose a pixel at the edge. DirectWrite, macOS and Linux do not clip.
 - **ExtraLight symbols are Book weight.** The 778 copied glyphs are noticeably heavier than ExtraLight text. They are
   far better than empty boxes, but a light redraw would look better. Some symbols that differ between Book and Bold (for
-  example ● ⇒ ⚀) and all Arabic are still missing from ExtraLight.
+  example ● ⇒ ⚀) and all Arabic but U+066D and U+0674 are still missing from ExtraLight.
 - **ExtraLight has no fraction or superscript features**, because DejaVu ExtraLight lacks superior figures 5 to 9.
 - **Obliques still lack Arabic and N'Ko.** Slanting a right-to-left script is not good practice, so those were left out.
 - **New glyphs are not hinted.** DejaVu's hand hinting covers every original glyph; the few new ones rely on the
@@ -219,7 +220,7 @@ Changed when the ten families were checked against each other:
 - The zip was rebuilt with one top folder, as for every family in the collection.
 - Checked by script afterwards: every other font table is byte for byte the same, and no outline or advance width changed.
 
-The collection index is `README.md` in the parent `impossible-fonts` folder.
+The collection index is the [README](../../../README.md) at the repository root.
 
 ## Version history
 

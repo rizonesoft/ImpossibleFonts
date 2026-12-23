@@ -1,3 +1,4 @@
+<!-- guide: sources="AGENTS.md .github/workflows/pack.yml tools/requirements.txt" digest=958d6322ae4f8cc09e6961ac reviewed=2026-12-23 -->
 # Contributing to Impossible Fonts
 
 ## Is a character wrong?
@@ -31,7 +32,7 @@ Run the staged build with the repository's tracked files in place. It reads curr
 ```bash
 set -eu
 check_fonts() { uv run --no-project --with-requirements tools/requirements.txt python "$@"; }
-check_fonts -m playwright install --only-shell chromium
+check_fonts -m playwright install --only-shell chromium firefox webkit
 python3 tools/molybdenum.py build
 command -p python3 -I tools/rebuild.py molybdenum
 check_fonts tools/site.py check

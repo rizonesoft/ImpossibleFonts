@@ -1,3 +1,4 @@
+<!-- guide: sources="families/tungsten-dings/source/make_docs.py" digest=d9cc3079 reviewed=2026-12-23 -->
 # Tungsten Dings 2: slot map
 
 Each row is one Wingdings 2 slot. Type the character in the first column with Tungsten Dings 2 selected (or use the symbol code point) to get the symbol. "Unicode" is the standard character it stands for.

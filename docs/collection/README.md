@@ -1,6 +1,7 @@
+<!-- guide: sources="pack/families.json system/manifest.json" digest=f9e00f8f340bb402 reviewed=2026-12-23 -->
 # Impossible OS system fonts 2.000
 
-> As delivered on 15 December 2026 with version 2.000. In this repository a family folder such as `argon/` is `families/argon/`, the substitution files are in `substitution/`, and the family zips are not kept. The current overview is the [README](../../README.md).
+> As delivered on 15 December 2026 with version 2.000. In this repository a family folder such as `argon/` is `families/argon/`, the substitution files are in `substitution/`, and the family zips are not kept. The current overview is the [README](../../README.md), and the [width audit](../widths.md) has the measured widths.
 
 Thirty-five system font families for Impossible OS by Rizonetech, named after chemical elements. Each is built from an open-source base (one, Molybdenum, is drawn from scratch) and stands in for a font that Windows apps and documents ask for. 20 keep the exact advance widths of the font they replace, so documents keep their line breaks; the table says how close the others come.
 

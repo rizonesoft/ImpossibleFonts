@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.copper pack/bases.json#copper families/copper/source/build_copper.py families/copper/source/respace.py" digest=c870865e532e9401425016189b0933aa reviewed=2026-12-23 -->
 # Copper 1.002
 
 [Current pack checks](../../../docs/quality/copper.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

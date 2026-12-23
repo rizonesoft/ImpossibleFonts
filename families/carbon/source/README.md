@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.carbon pack/bases.json#carbon families/carbon/source/build_calcium.py families/carbon/source/build_carbon.py families/carbon/source/finish_new.py" digest=c491a5cb9d80f753b8a2e017875b571f10b0bfa8 reviewed=2026-12-23 -->
 # Building Carbon
 
 The base comes from the four Carlito 1.104 styles (OFL). The Carbon recipe runs independently. The older joint build.sh and Calcium utilities below are outside this recipe.

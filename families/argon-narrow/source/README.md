@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.argon-narrow pack/bases.json#argon-narrow families/argon-narrow/source/tools/build_argon_narrow.py" digest=242a64a87188ff34c17eac3f reviewed=2026-12-23 -->
 # Argon Narrow source
 
 Follow [the private measurement procedure](../../../docs/private-metrics.md) before building. Set `IMPOSSIBLE_METRICS` to the verified snapshot digest.

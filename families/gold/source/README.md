@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.gold pack/bases.json#gold families/gold/source/build_gold.py" digest=2cdd4c794933d593d4e89f5f reviewed=2026-12-23 -->
 # Building Gold
 
 The open base is EB Garamond. The [input catalogue](../../../pack/bases.json) records each source, version and SHA-256 digest. Retain EB Garamond advances. Use Regular line spacing for upright styles except Bold, which has its own measurements. Italic supplies all slanted weights. Keep the taller Windows line box for descenders.

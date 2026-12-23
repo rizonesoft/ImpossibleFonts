@@ -359,23 +359,23 @@ def publish():
     raise OSError("the publication did not end in time")
 
 
-def tell(faults):
-    """One issue with a fixed title holds what is still wrong. Only its number and author are read."""
+def tell(faults, title=TITLE, tool="site_live.py repair"):
+    """One issue with a fixed title for each check holds what is still wrong. Only its number and author are read."""
     numbers, page = [], 1
     while True:
         rows = api(f"{REPO}/issues?state=open&creator={quote(AUTHOR)}&sort=created&direction=asc&per_page=100&page={page}")
         numbers += [str(int(one["number"])) for one in rows
-                    if one["title"] == TITLE and one["user"]["login"] == AUTHOR and "pull_request" not in one]
+                    if one["title"] == title and one["user"]["login"] == AUTHOR and "pull_request" not in one]
         if len(rows) < 100:
             break
         page += 1
     if faults:
-        body = "This text is replaced by each run of `site-live.yml`.\n\n" + "".join(f"- {fault}\n" for fault in faults[:50])
+        body = f"This text is replaced by each run of `{tool}` in `site-live.yml`.\n\n" + "".join(f"- {fault}\n" for fault in faults[:50])
         body += f"\n{len(faults)} in all. `docs/site.md` explains the check.\n"
         if numbers:
             gh("issue", "edit", numbers[0], "-R", REPO, "--body", body)
         else:
-            gh("issue", "create", "-R", REPO, "--title", TITLE, "--body", body)
+            gh("issue", "create", "-R", REPO, "--title", title, "--body", body)
     for number in numbers[1:] if faults else numbers:
         gh("issue", "close", number, "-R", REPO)
 

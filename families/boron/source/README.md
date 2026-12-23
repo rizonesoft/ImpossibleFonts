@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.boron pack/bases.json#boron families/boron/source/build_tg.py families/boron/source/respace.py families/boron/source/tgbuild.py" digest=80b107cdae1d75935249cbdc0542e19b8edbca50 reviewed=2026-12-23 -->
 # Building Boron
 
 The open base is TeX Gyre Bonum. The [input catalogue](../../../pack/bases.json) records each source, version and SHA-256 digest. Preserve the line height while shifting the Windows line box down for Regular and Bold to protect descenders.

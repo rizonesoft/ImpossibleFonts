@@ -80,7 +80,7 @@ def fetch(pin):
         require(digest(data) == sha, f"{name}: changed cache hash")
         return data
 
-    archive = download(f"https://codeload.github.com/rizonesoft/ImpossibleSDK/zip/{revision}",
+    archive = download(f"https://codeload.github.com/rizonesoft/{sdk_history.SDK}/zip/{revision}",
                        pin["archive_sha256"], "SDK")
     baseline = download(f"https://raw.githubusercontent.com/rizonesoft/ImpossibleFonts/{old['commit']}/{old['path']}",
                         old["sha256"], "Iodine")
@@ -88,7 +88,7 @@ def fetch(pin):
 
 
 def sources(pin, archive):
-    prefix = "ImpossibleSDK-" + pin["sdk"] + "/"
+    prefix = f"{sdk_history.SDK}-{pin['sdk']}/"
     result = {}
     with zipfile.ZipFile(archive) as z:
         entries = rebuild.unique((e.filename[len(prefix):], e) for e in z.infolist()
@@ -460,7 +460,7 @@ def descriptors(count):
 
 
 def archive_digest(pin):
-    url = "https://codeload.github.com/rizonesoft/ImpossibleSDK/zip/" + pin["sdk"]
+    url = f"https://codeload.github.com/rizonesoft/{sdk_history.SDK}/zip/{pin['sdk']}"
     with tempfile.TemporaryDirectory() as tmp:
         file = Path(tmp) / "archive.zip"
         try:

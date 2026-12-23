@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.lutetium-mono pack/bases.json#lutetium-mono families/lutetium-mono/source/tools/build_lutetium.py families/lutetium-mono/source/tools/respace.py" digest=7d632adef0b09614e203c43920831486 reviewed=2026-12-23 -->
 # Building Lutetium Mono
 
 The open inputs come from DejaVu Sans Mono 2.37 in four styles, plus DejaVu Sans 2.37 for keyboard symbol proportions. All four styles take the modal Regular advance. Keep zero advances at zero and repeat the selected line spacing, moving the Windows box to fit descenders if needed. Combining accents with an existing cell keep a cell. The [base catalogue](../../../pack/bases.json) records the URLs, versions and required SHA-256 digests.

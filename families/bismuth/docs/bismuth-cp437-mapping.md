@@ -1,3 +1,4 @@
+<!-- guide: sources="families/bismuth/source/make_docs.py" digest=537ed6b8 reviewed=2026-12-23 -->
 # Bismuth: byte to Unicode table (IBM code page 437, graphic form)
 
 The FON and PSF files use the 256 slots below. The BDF, PCF and OTB files use Unicode and include additional characters from the open bases. The TTF and WOFF2 files omit the null control.

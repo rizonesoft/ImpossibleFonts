@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.vanadium pack/bases.json#vanadium families/vanadium/source/build_vanadium.py families/vanadium/source/build_vanadium_1100.py families/vanadium/source/respace.py" digest=992ed8a7f367e73672867653f4e219b5833834e3 reviewed=2026-12-23 -->
 # Rebuild Vanadium 1.101
 
 DejaVu Sans 2.37, including Condensed and ExtraLight. ExtraLight borrows Regular measurements and the condensed styles retain their own spacing. See [the input pins](../../../pack/bases.json) for versions, addresses and SHA-256 checksums.

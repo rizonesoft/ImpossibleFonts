@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.manganese-math pack/bases.json#manganese-math families/manganese-math/source/build_manganese.py" digest=7726cd409826824c3089d1b0 reviewed=2026-12-23 -->
 # Manganese Math 1.001
 
 [Current pack checks](../../../docs/quality/manganese-math.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -9,8 +10,8 @@ and OneNote use for equations, so documents with equations open with working str
 roots and limits on a system that doesn't have Cambria Math.
 
 - Version: 1.001 (16 December 2026).
-- Base: **STIX Two Math 2.12** (build b168a) by The STIX Fonts Project Authors, from the official
-  `stix-fonts` npm package (the same files as github.com/stipub/stixfonts).
+- Base: **STIX Two Math 2.12** (build b168a) by The STIX Fonts Project Authors, from the
+  `@expo-google-fonts/stix-two-math` 0.4.0 npm package.
 - Licence: SIL Open Font License 1.1 (see `../OFL.txt`). STIX Two Math reserves the font name **"TM Math"**,
   and "STIX Fonts" is a trademark of the IEEE. Manganese Math uses neither in any of its names; the
   trademark notice (name ID 7) is dropped from the font because it no longer applies to the name. The STIX

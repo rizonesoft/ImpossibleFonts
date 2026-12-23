@@ -1,6 +1,7 @@
+<!-- guide: sources="pack/families.json#families.iodine pack/bases.json#iodine families/iodine/source/build_iodine.py" digest=0b77896d8f0c9f93f5fad5d1 reviewed=2026-12-23 -->
 # Building Iodine
 
-The base comes from Fluent UI System Icons Regular and Filled from @fluentui/react-icons 2.0.348 (MIT). The map selects the open drawings. The scale depends on their bounds and the available cell.
+The drawings are Impossible Symbols, copied from Impossible SDK into `sdk/`. Fluent UI System Icons Regular and Filled from @fluentui/react-icons 2.0.348 (MIT) are read for the scale and stand in for a drawing that was refused. The scale depends on their bounds and the available cell.
 
 Run from the repository root. Allow about 2 seconds with cached inputs. The first run also downloads the bases pinned in `pack/bases.json`. The runner verifies their hashes, builds in scratch with the pinned Python environment and compares the results with the family fonts.
 

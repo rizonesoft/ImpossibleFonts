@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.argon-rounded pack/bases.json#argon-rounded families/argon-rounded/source/build_argon_rounded.py families/argon-rounded/source/respace.py" digest=cd99c11c4f53cda164b3c22e97fc0732 reviewed=2026-12-23 -->
 # Argon Rounded 1.001
 
 [Current pack checks](../../../docs/quality/argon-rounded.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -11,7 +12,7 @@ Argon Rounded is a rounded sans for signs, labels and buttons. Bold substitutes 
 - Version: 1.001 (16 December 2026).
 - Base: **Argon** 1.101, the collection's own Arial stand-in, which is a modified version of **Arimo** by
   Steve Matteson (Google Fonts). Arial Rounded MT Bold is Arial with its corners rounded, so the closest match
-  is Argon with its corners rounded. The four Argon files used are in `source/argon/`. (Nunito, a rounded OFL
+  is Argon with its corners rounded. The rebuild makes the four upright Argon faces that it needs, and `source/argon/` holds their licence. (Nunito, a rounded OFL
   sans, was also tried and set aside: its letter shapes are not Arial's.)
 - Licence: **SIL Open Font License 1.1** (see `OFL.txt`). Checked:
   - Modifying and redistributing is allowed under the OFL.

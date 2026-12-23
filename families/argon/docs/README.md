@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.argon pack/bases.json#argon families/argon/source/build_argon.py families/argon/source/build_argon_1100.py families/argon/source/respace.py" digest=a9162a770426ba658c81984a6a26a89b833834e3 reviewed=2026-12-23 -->
 # Argon 1.102
 
 [Current pack checks](../../../docs/quality/argon.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -180,7 +181,7 @@ Choose Argon Variable for adjustable weight. Static names stay the same. Replace
 
 Argon stands in for Arial **only when Arial is not installed**.
 
-fontconfig (`/etc/fonts/conf.d/30-impossible-argon.conf`):
+fontconfig (`substitution/46-impossible-os-argon.conf`, copied to `/etc/fonts/conf.d/`):
 
 ```xml
 <?xml version="1.0"?>
@@ -222,7 +223,7 @@ Changed when the ten families were checked against each other:
 - The zip was rebuilt with one top folder, as for every family in the collection.
 - Checked by script afterwards: every other font table is byte for byte the same, and no outline or advance width changed.
 
-The collection index is `README.md` in the parent `impossible-fonts` folder.
+The collection index is the [README](../../../README.md) at the repository root.
 
 ## Version history
 

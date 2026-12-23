@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.cesium pack/bases.json#cesium families/cesium/source/build_tg.py families/cesium/source/cyrillic.py families/cesium/source/cyrillic_post.py families/cesium/source/respace.py families/cesium/source/tgbuild.py" digest=4ac3f63bca8653772a1a327a222db7efbbd1ed830542e19b8edbca50 reviewed=2026-12-23 -->
 # Cesium 2.002
 
 [Current pack checks](../../../docs/quality/cesium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -59,7 +60,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
    shares with Century Gothic, only 342 to 346 per style had Century Gothic's width, and 109 to 119 differed by more
    than 2 % of an em; Adventor's lines were also much closer together (0.93 em against Century Gothic's 1.23 em). Now
    644 to 650 of the 652 shared characters match in each style, Cyrillic included.
-2. **146 new characters per style**, for characters Century Gothic has and Adventor lacked. Most are built from
+2. **146 new characters per style**, for characters Adventor lacked. Century Gothic has some of them. Most are built from
    Adventor's own parts:
    - modern Greek with accents: ά έ ή ί ό ύ ώ, ϊ ϋ ΐ ΰ, Ά Έ Ή Ί Ό Ύ Ώ, Ϊ Ϋ, the tonos ΄ and dialytika tonos ΅, the
      Greek question mark ; and ano teleia · (Adventor had the Greek letters but no precomposed accented ones);

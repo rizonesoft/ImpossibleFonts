@@ -1,3 +1,4 @@
+<!-- guide: sources="families/sulfur-symbol/source/make_docs.py" digest=5c4bc243 reviewed=2026-12-23 -->
 # Sulfur Symbol: slot map
 
 Each row is one Symbol slot. Type the character in the "Type" column with Sulfur Symbol selected (or use the symbol code point) to get the symbol. "Unicode" is the standard character it stands for; U+F6xx and U+F8xx values are the private-use codes Adobe and Apple give to pieces that have no standard character (bracket and arrow extenders, serif and sans ® © ™). Slots and widths come from Adobe's published Symbol font metrics (the Core 14 AFM). Slots 0x7F to 0x9F are empty in Symbol and here.

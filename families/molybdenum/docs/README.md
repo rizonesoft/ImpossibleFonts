@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.molybdenum pack/bases.json#molybdenum families/molybdenum/source/build_molybdenum.py families/molybdenum/source/finish.py" digest=4d13561f4f53cda100c8c29269090f09 reviewed=2026-12-23 -->
 # Molybdenum 1.001
 
 [Current pack checks](../../../docs/quality/molybdenum.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

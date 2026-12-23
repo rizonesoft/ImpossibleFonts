@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.selenium-ui pack/bases.json#selenium-ui families/selenium-ui/source/build.py families/selenium-ui/source/prep.py families/selenium-ui/source/recipe.py families/selenium-ui/source/respace.py" digest=be759cab4d24ae0ab2322b5f352668f7241910597c37ca81 reviewed=2026-12-23 -->
 # Rebuild Selenium UI 1.104
 
 Use the Selawik Glyphs source, the Noto Sans 2.015 variable font and both Source Sans 3 version 3.052 variable fonts. Convert to UFO, interpolate Semilight and Semibold, fit each master, kern, compile and hint. The default masters supply variable line metrics. See [the input pins](../../../pack/bases.json) for versions, addresses and SHA-256 checksums.

@@ -1,3 +1,4 @@
+<!-- guide: sources="families/tellurium-mono/source/tools/gen.py families/tellurium-mono/source/tools/specimen.py" digest=96209f14b2dd2505 reviewed=2026-12-23 -->
 # Tellurium Mono specimen
 
 Online (private until shared): https://claude.ai/artifact/XgRT7D2TvqdVYvYwwuXVz7

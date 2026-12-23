@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.argon-narrow pack/bases.json#argon-narrow families/argon-narrow/source/tools/build_argon_narrow.py" digest=242a64a87188ff34c17eac3f reviewed=2026-12-23 -->
 # Argon Narrow 1.001
 
 [Current pack checks](../../../docs/quality/argon-narrow.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

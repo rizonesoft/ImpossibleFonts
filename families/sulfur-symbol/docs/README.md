@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.sulfur-symbol pack/bases.json#sulfur-symbol families/sulfur-symbol/source/build_sulfur.py families/sulfur-symbol/source/finish.py" digest=360670fe9826824c68f1b20dbcc458b7 reviewed=2026-12-23 -->
 # Sulfur Symbol 1.002
 
 [Current pack checks](../../../docs/quality/sulfur-symbol.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

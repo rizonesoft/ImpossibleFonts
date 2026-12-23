@@ -18,42 +18,33 @@ SHA = "f" * 40
 BRAND = "ImpossibleBrand"
 OS = "impossible-os"
 SDK = "ImpossibleSDK"
-PAGES = [(repo, "README.md") for repo in (OS, SDK, BRAND)] + [
-    (OS, "gh-pages/index.html"),
-    (SDK, "site/home.html"),
-    (BRAND, "site/icons.html"),
-]
+IODINE = "Iodine"
+HOMES = {OS: "https://impossibleos.co/", SDK: "https://sdk.impossibleos.co/", BRAND: "https://brand.impossibleos.co/",
+         IODINE: "https://iodine.impossibleos.co/"}
+READMES = [f"{repo}/README.md" for repo in HOMES]
+PAGES = READMES + list(HOMES.values())
 
 
 class Links(unittest.TestCase):
     def setUp(self):
         self.sources = dict.fromkeys(PAGES, GOOD)
-        self.sources[OS, "gh-pages/index.html"] = GOOD.replace(URL, "{{fonts_url}}/")
-        self.sources[OS, "project.json"] = json.dumps({"fonts_url": URL.rstrip("/")})
-        self.sources[BRAND, "site/index.html"] = (
-            '<meta http-equiv="refresh" content="0;url=icons.html">'
-        )
         self.calls = []
         self.silent = set()
 
     def read(self, url, accept):
-        if ".impossibleos.co/" in url or url == "https://impossibleos.co/":
+        if not url.startswith("https://api.github.com/"):
             self.assertEqual(accept, "text/html")
             if url in self.silent:
                 raise OSError("no answer")
-            return "<p>page</p>"
-        self.calls.append((url, accept))
-        repo = url.split("/rizonesoft/")[1].split("/")[0]
-        if url.endswith("/commits/main"):
-            return json.dumps({"sha": SHA})
-        self.assertIn(SHA, url)
-        if "/readme?" in url:
-            self.assertEqual(accept, "application/vnd.github.html+json")
-            path = "README.md"
+            source = self.sources[url]
         else:
-            self.assertEqual(accept, "application/vnd.github.raw+json")
-            path = url.split("/contents/")[1].split("?ref=")[0]
-        source = self.sources[repo, path]
+            self.calls.append((url, accept))
+            repo = url.split("/rizonesoft/")[1].split("/")[0]
+            if url.endswith("/commits/main"):
+                return json.dumps({"sha": SHA})
+            self.assertTrue(url.endswith("/readme?ref=" + SHA), url)
+            self.assertEqual(accept, "application/vnd.github.html+json")
+            source = self.sources[f"{repo}/README.md"]
         if isinstance(source, Exception):
             raise source
         return source
@@ -66,14 +57,14 @@ class Links(unittest.TestCase):
 
     def test_each_page(self):
         self.check(0)
-        self.assertEqual(sum(url.endswith("/commits/main") for url, _ in self.calls), 3)
+        self.assertEqual(sum(url.endswith("/commits/main") for url, _ in self.calls), 4)
         for key in PAGES:
             with self.subTest(key=key), patch.dict(self.sources, {key: "<p>Fonts</p>"}):
-                self.assertIn("/".join(key) + ": missing", self.check(1))
+                self.assertIn(key + ": missing", self.check(1))
         self.sources.update(dict.fromkeys(PAGES, URL))
         report = self.check(1)
         for key in PAGES:
-            self.assertIn("/".join(key) + ": missing", report)
+            self.assertIn(key + ": missing", report)
 
     def test_silent_member(self):
         linked = [one for one in links.facts.members(links.CHECKOUT) if one["linked"]]
@@ -83,7 +74,7 @@ class Links(unittest.TestCase):
                 self.silent = {one["address"]}
                 self.assertIn(f"{one['name']}: no page at {one['address']}", self.check(2))
         self.silent = set()
-        with patch.object(links.facts, "document", return_value=[dict(linked[0], address="https://example.org/")]):
+        with patch.object(links.facts, "members", side_effect=ValueError("record 0 has an invalid address")):
             self.assertIn("site/family.json: refused", self.check(2))
         self.assertEqual(self.check(0).count("answers at"), len(linked))
 
@@ -112,24 +103,32 @@ class Links(unittest.TestCase):
         ]:
             self.assertFalse(links.linked(page))
 
-    def test_sources(self):
-        for content in ["", '<meta http-equiv="refresh" content="0;url=wrong.html">']:
-            with patch.dict(self.sources, {(BRAND, "site/index.html"): content}):
-                self.assertIn("ImpossibleBrand/site/index.html: missing", self.check(1))
-        self.sources[OS, "project.json"] = '{"fonts_url":"https://other.example"}'
-        self.assertIn("impossible-os/gh-pages/index.html: missing", self.check(1))
+    def test_a_start_page_that_sends_the_reader_on(self):
+        self.sources[HOMES[BRAND]] = '<meta http-equiv="refresh" content="0;url=icons.html">'
+        self.sources[HOMES[BRAND] + "icons.html"] = GOOD
+        self.check(0)
+        self.sources[HOMES[BRAND] + "icons.html"] = "no link"
+        self.assertIn(HOMES[BRAND] + ": missing", self.check(1))
+        for content in ("0;url=https://example.org/", "0;url=../x.html", "9"):
+            self.sources[HOMES[BRAND]] = f'<meta http-equiv="refresh" content="{content}">'
+            self.assertIn(HOMES[BRAND] + ": sends the reader to another place", self.check(1))
+
+    def test_the_pages_come_from_the_rows(self):
+        rows = json.loads((links.CHECKOUT / "pack/family-rows.json").read_text())
+        self.assertEqual(links.pages(), HOMES)
+        for row in rows:
+            if row["to"] == HOMES[SDK]:
+                row["to"] = "https://other.impossibleos.co/"
+        document = links.facts.document
+        with patch.object(links.facts, "document", side_effect=lambda root, name, kind, data=None: rows if name.startswith("pack/family-rows")
+                          else document(root, name, kind, data)):
+            self.assertEqual(links.pages()[SDK], "https://other.impossibleos.co/")
 
     def test_mixed_and_retry(self):
-        with patch.dict(
-            self.sources,
-            {
-                (SDK, "README.md"): TimeoutError("deadline"),
-                (SDK, "site/home.html"): "no link",
-            },
-        ):
+        with patch.dict(self.sources, {READMES[1]: TimeoutError("deadline"), HOMES[SDK]: "no link"}):
             report = self.check(2)
             self.assertIn("ImpossibleSDK/README.md: unreadable", report)
-            self.assertIn("ImpossibleSDK/site/home.html: missing", report)
+            self.assertIn(HOMES[SDK] + ": missing", report)
         self.check(0)
 
     def test_bounds(self):
@@ -144,7 +143,7 @@ class Links(unittest.TestCase):
             ):
                 links.read(URL, "text/html")
         with self.assertRaisesRegex(ValueError, "not allowed"):
-            links.read("https://raw.githubusercontent.com/x", "text/html")
+            links.read("https://example.org/x", "text/html")
         with (
             patch.object(links, "DEADLINE", 0.05),
             patch.object(links.web, "opener", side_effect=lambda *_a, **_k: time.sleep(1)),

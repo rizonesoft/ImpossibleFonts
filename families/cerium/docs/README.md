@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.cerium pack/bases.json#cerium families/cerium/source/build_tg.py families/cerium/source/respace.py families/cerium/source/tgbuild.py" digest=14c3f9c20deba2fb0984bece0542e19b8edbca50 reviewed=2026-12-23 -->
 # Cerium 1.002
 
 [Current pack checks](../../../docs/quality/cerium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -50,7 +51,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
    (48 to 57 of them by more than 2% of an em), and the 129 characters TeX Gyre Schola lacked fell back to other fonts.
    Now 636 to 648 of the 652 shared characters match in each style.
    ![](images/cerium-1-widths.png)
-2. **108 new glyphs per style** built from TeX Gyre Schola's own parts, for characters Century Schoolbook has and TeX Gyre Schola lacked:
+2. **108 new glyphs per style** built from TeX Gyre Schola's own parts, for characters TeX Gyre Schola lacked. Century Schoolbook has some of them:
    - modern Greek with accents: ά έ ή ί ό ύ ώ, ϊ ϋ ΐ ΰ, Ά Έ Ή Ί Ό Ύ Ώ, Ϊ Ϋ, the tonos ΄ and dialytika tonos ΅,
      the Greek question mark ; and ano teleia · (TeX Gyre Schola had the Greek letters but no precomposed accented ones);
    - superscripts ⁰ ⁴ to ⁹ and ⁺ ⁻ ⁼ ⁽ ⁾ ⁿ, subscripts ₀ to ₉ and ₊ ₋ ₌ ₍ ₎, modifier letters ᵃ ᵇ ᵈ ᵉ ᵍ ᵏ ᵐ ᵒ ᵖ ᵗ ᵘ ᵛ;
@@ -140,7 +141,7 @@ plus kerning from TeX Gyre Schola. Accented letters are drawn whole. A combining
 ## Known rough edges
 
 - **Clipping in older Windows apps.** Century Schoolbook's win limits are lower or shallower than some of TeX Gyre Schola's glyphs:
-  Ǻ Ǘ Ǚ Ǜ and the stacked Vietnamese capitals (up to about 300 units above), and ¡ ¿, comma-below and cedilla letters (Ģ Ķ Ļ Ņ Ŗ Ș Ț, and Ç ç in Bold), ą ę, Ŋ ŋ and several Greek letters below. GDI apps that clip to those limits can cut them; browsers, DirectWrite, macOS and Linux do not clip.
+  Ǻ Ǘ Ǚ Ǜ and the stacked Vietnamese capitals (up to about 420 units above), and ¡ ¿, comma-below and cedilla letters (Ģ Ķ Ļ Ņ Ŗ Ș Ț, and Ç ç in Bold), ą ę, Ŋ ŋ and several Greek letters below. GDI apps that clip to those limits can cut them; browsers, DirectWrite, macOS and Linux do not clip.
 - The Greek accents and the new superscripts, subscripts and fractions were placed by rule from TeX Gyre Schola's own parts
   and have not been reviewed by a native Greek reader. No polytonic Greek.
 - The box drawing and symbol glyphs are plain geometric drawings, drawn to sit with TeX Gyre Schola's letters but not in its own hand.

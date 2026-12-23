@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/about.json" digest=56376faa reviewed=2026-12-23 -->
 # Report a font or tool security problem
 
 If opening a font file crashes a program or you suspect a security problem, send a private email to the [repository owner](mailto:derick@rizonetech.com) with the subject “Impossible Fonts security”. Do not post the report, crash dump or sample in a public issue or pull request.

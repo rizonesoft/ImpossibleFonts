@@ -1,3 +1,4 @@
+<!-- guide: sources="families/nickel-mono/source/tools/gen.py families/nickel-mono/source/tools/specimen.py" digest=96209f1466970ae7 reviewed=2026-12-23 -->
 # Nickel Mono specimen
 
 Online (private until shared): https://claude.ai/artifact/9yywvjU1EYn4eoNNhv6kWL

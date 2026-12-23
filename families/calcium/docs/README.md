@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.calcium pack/bases.json#calcium families/calcium/source/build_calcium.py families/calcium/source/build_calcium_1100.py families/calcium/source/build_carbon.py families/calcium/source/finish_new.py families/calcium/source/respace.py" digest=41f7830a0c0ee63fd7d6f346dc48f9d6d171381d10b0bfa8bfddeee5 reviewed=2026-12-23 -->
 # Calcium 1.101
 
 [Current pack checks](../../../docs/quality/calcium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -289,7 +290,7 @@ Changed when the ten families were checked against each other:
 - The zip was rebuilt with one top folder, as for every family in the collection.
 - Checked by script afterwards: every other font table is byte for byte the same, and no outline or advance width changed.
 
-The collection index is `README.md` in the parent `impossible-fonts` folder.
+The collection index is the [README](../../../README.md) at the repository root.
 
 ## Version history
 

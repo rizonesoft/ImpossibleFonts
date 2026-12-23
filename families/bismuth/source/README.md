@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.bismuth pack/bases.json#bismuth families/bismuth/source/build_bismuth.py families/bismuth/source/finish_otb.py" digest=f4f046e230076a2c43c139415b034e91 reviewed=2026-12-23 -->
 # Building Bismuth 1.002
 
 Use Linux x86-64 with bubblewrap, uv in ~/.local/bin, Python 3.13 available to uv and bdftopcf 1.1 from xfonts-utils in /usr/bin. Check with `bdftopcf -version`. No private selection is required. From the repository root run the following.

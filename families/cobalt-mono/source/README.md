@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.cobalt-mono pack/bases.json#cobalt-mono families/cobalt-mono/source/tools/build_cobalt.py" digest=b9c9d2cd773b7c7ebc50da7a reviewed=2026-12-23 -->
 # Building Cobalt Mono
 
 The base comes from the four Cousine 1.241 styles (OFL). The recipe builds and checks all four TTF styles and writes their WOFF2 copies.

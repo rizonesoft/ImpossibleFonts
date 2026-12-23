@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.terbium pack/bases.json#terbium families/terbium/source/tools/build_terbium.py families/terbium/source/tools/respace.py" digest=25178843e95878398a3481110ff0f6f9 reviewed=2026-12-23 -->
 # Terbium 1.002
 
 [Current pack checks](../../../docs/quality/terbium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

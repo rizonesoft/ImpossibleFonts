@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.terbium pack/bases.json#terbium families/terbium/source/tools/build_terbium.py families/terbium/source/tools/respace.py" digest=25178843e95878398a3481110ff0f6f9 reviewed=2026-12-23 -->
 # Rebuild Terbium 1.002
 
 Fira Sans static faces. The four directly matched styles provide width ratios for other weights. See [the input pins](../../../pack/bases.json) for versions, addresses and SHA-256 checksums.

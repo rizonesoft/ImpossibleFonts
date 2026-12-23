@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.sulfur-symbol pack/bases.json#sulfur-symbol families/sulfur-symbol/source/build_sulfur.py families/sulfur-symbol/source/finish.py" digest=360670fe9826824c68f1b20dbcc458b7 reviewed=2026-12-23 -->
 # Building Sulfur Symbol
 
 The open inputs come from STIX Two Math 2.12 from @expo-google-fonts/stix-two-math 0.4.0. Use the public Adobe slot widths, apply the selected Windows line spacing, build the symbol and Mac character maps, then hint with ttfautohint. The [base catalogue](../../../pack/bases.json) records the URLs, versions and required SHA-256 digests.

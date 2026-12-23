@@ -1,3 +1,4 @@
+<!-- guide: sources="families/manganese-math/source/gen_specimen.py" digest=49e0a48d reviewed=2026-12-23 -->
 # Manganese Math specimen
 
 Private specimen page: https://claude.ai/artifact/PZYXnzwoLEn2WocnNRhJRp

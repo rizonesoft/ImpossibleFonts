@@ -1,3 +1,4 @@
+<!-- guide: sources="families/calcium/source/gen.py" digest=e30cda07 reviewed=2026-12-23 -->
 # Calcium specimen
 
 Private specimen page: https://claude.ai/artifact/Anj39Mtpirr9v2ZEhiFWxJ

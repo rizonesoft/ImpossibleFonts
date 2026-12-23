@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.cobalt-mono pack/bases.json#cobalt-mono families/cobalt-mono/source/tools/build_cobalt.py" digest=b9c9d2cd773b7c7ebc50da7a reviewed=2026-12-23 -->
 # Cobalt Mono 1.001
 
 [Current pack checks](../../../docs/quality/cobalt-mono.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -166,4 +167,4 @@ Changed when the ten families were checked against each other:
 
 - The zip was rebuilt with one top folder, as for every family in the collection. It also picks up the current check and doc images, which were newer than the old zip. The fonts themselves did not change.
 
-The collection index is `README.md` in the parent `impossible-fonts` folder.
+The collection index is the [README](../../../README.md) at the repository root.

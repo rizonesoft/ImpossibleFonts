@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.francium pack/bases.json#francium families/francium/source/build_francium.py families/francium/source/respace.py" digest=374630168637f872cfa8ec2497fc0732 reviewed=2026-12-23 -->
 # Francium 1.003
 
 [Current pack checks](../../../docs/quality/francium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

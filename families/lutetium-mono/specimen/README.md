@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.lutetium-mono" digest=7d632ade reviewed=2026-12-23 -->
 # Lutetium Mono specimen
 
 Online (private until shared): https://claude.ai/artifact/ALzKa1gNVB9UA3atw8Y3PC

@@ -1,3 +1,4 @@
+<!-- guide: sources="families/argon-narrow/source/tools/specimen_gen.py" digest=ca05dcc0 reviewed=2026-12-23 -->
 # Argon Narrow specimen
 
 `index.html` is a self-contained type specimen: open it in a browser, or publish this folder with

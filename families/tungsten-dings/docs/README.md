@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.tungsten-dings pack/bases.json#tungsten-dings families/tungsten-dings/source/build_dings.py" digest=2542e521ef0814e7c871a423 reviewed=2026-12-23 -->
 # Tungsten Dings 1.002
 
 [Current pack checks](../../../docs/quality/tungsten-dings.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

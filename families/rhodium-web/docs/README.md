@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.rhodium-web pack/bases.json#rhodium-web" digest=7fd739a6a181b4bc reviewed=2026-12-23 -->
 # Rhodium Web 1.002
 
 [Current pack checks](../../../docs/quality/rhodium-web.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

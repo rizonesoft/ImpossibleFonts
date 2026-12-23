@@ -1,3 +1,4 @@
+<!-- guide: sources="tools/site.py tools/facts.py tools/site_live.py tools/showcase.py tools/web.py .github/workflows/site-live.yml" digest=6a34e8135cf4f4ef524013b3bb9abf85f360ba42f4d79b1a reviewed=2026-12-23 -->
 # Publishing the specimen site
 
 Install the matching Chromium headless shell once with `uv run --no-project --with-requirements tools/requirements.txt python -m playwright install --only-shell chromium`. The checker reads the static index at 360 and 1280 pixels with scripts and network disabled. Keep every part of a version label visible and accessible, including inline formatting.
@@ -15,14 +16,15 @@ The builder locks the checkout directory during publication. On failure, correct
 
 ## The periodic table and the family views
 
-`tools/showcase.py` generates the start page's table, its list and the part of each family page above the specimen. `tools/site.py build` writes them, and `check` refuses a stale one. Everything comes from `pack/families.json`, `system/manifest.json` and the fonts. One file is written by hand: `site/elements.json`, with the place of all 118 elements, and for each family its element, its group and the style that its tile shows. A new family needs one entry there, or the build stops and names it.
+`tools/showcase.py` generates the start page's table, its list and the part of each family page above the specimen. `tools/site.py build` writes them, and `check` refuses a stale one. Everything comes from `pack/families.json`, `system/manifest.json` and the fonts. One file is written by hand: `site/elements.json`, with the place of all 118 elements, and for each family its element, its group and the style that its tile shows. A new family needs one entry there, or the build stops and names it. A script button names the styles that hold its letters when another style lacks them, and then brings the first of them along.
 
-The build writes four kinds of files. Do not edit them.
+The build writes five kinds of files. Do not edit them.
 
 | Files | What they are |
 | --- | --- |
 | `site/assets/tiles/` | A small font for each family with the letters of its tile |
 | `site/type/<family>/` | Each web font that the specimen of the family does not already publish, and the Mono faces of Neodymium in some letters |
+| `site/assets/none.woff2` | A font in which each letter is empty and very wide. The view finds the letters that another font lacks with it |
 | `site/assets/showcase.js`, `showcase.css` | Copies of the sources in `tools/site/` |
 | `site/<family>/index.html` | The view and the specimen between two markers |
 
@@ -42,9 +44,9 @@ On green main, set `version` to the next unused number in the form `2.010` and `
 
 ## Numbers and links that keep themselves right
 
-`tools/facts.py` writes the parts of `README.md` and `site/index.html` that stand between `<!-- facts:NAME -->` and `<!-- /facts -->`: the number of families and font files, the number of families whose widths match, the glyphs on each tile, the head of each card with its Windows names, and the links to the rest of the family. `tools/site.py build` writes them and `check` refuses a stale one. Do not type into such a part. Each family has one card, in the group that `site/elements.json` names. The number of families must be the same in `pack/families.json` and `system/manifest.json`, or nothing is written. A tile that needs another number names its font: `<!-- facts:glyphs families/<slug>/fonts/ttf/<file>.ttf -->`.
+`tools/facts.py` writes the parts of `README.md` and `site/index.html` that stand between `<!-- facts:NAME -->` and `<!-- /facts -->`: the number of families and font files, the number of families whose widths match, the glyphs on each tile, the head of each card with its Windows names, and the links to the rest of the family. `tools/site.py build` writes them and `check` refuses a stale one. Do not type into such a part. Each family has one card, in the group that `site/elements.json` names. The number of families must be the same in `pack/families.json` and `system/manifest.json`, or nothing is written. The marker of a tile names the font that it counts: `<!-- facts:glyphs families/<slug>/fonts/ttf/<file>.ttf -->`. A family whose tile counts another font than its Regular stands in `COUNTED` in the same tool.
 
-The family links come from `site/family.json`. Each record has a name, a short name for the menu, a repository, an address and `linked`. Set `linked` to false until the page answers. The daily job sets it to true when the repository is public and the page answers. It never takes a link away: a linked member that is silent in three tries, has moved or is no longer public is reported. The guide of Iodine names one of these addresses by hand, and `check` refuses it when it differs from the list. `tools/web.py` reads all these pages: HTTPS on `impossibleos.co` and `api.github.com` only, no redirect, with a limit for size and for the whole time.
+The family links come from `site/family.json`. Each record has a name, a short name for the menu, a repository, an address and `linked`. Set `linked` to false until the page answers. The daily job sets it to true when the repository is public and the page answers. It never takes a link away: a linked member that is silent in three tries, has moved or is no longer public is reported. The guide of Iodine names one of these addresses by hand, and `check` refuses it when it differs from the list. `tools/web.py` reads all these pages: HTTPS on `impossibleos.co` and two hosts of GitHub only, no redirect, with a limit for size and for the whole time.
 
 ## The live copy
 
@@ -58,6 +60,37 @@ python3 tools/site_live.py about
 The first compares every live file with the checkout, and names the family and style of a font. `python3 tools/site_live.py styles` compares each web font with its desktop font, table by table and outline by outline, which takes some minutes, and tells whether the README picture shows that style and is still true. The five web fonts of Neodymium are regional parts of one large font, so there the names, axes, widths and drawings are compared at both ends of the axis. `CHARACTERS` in `tools/showcase.py` holds a digest of the characters of each. A release that changes them changes that line. A desktop font without a web font is a fault too. The second command compares the About box on GitHub with `pack/about.json`, and `about --repair` sets it with your own GitHub login. Exit 0 means equal, 1 names each difference, and 2 means that something could not be read.
 
 `.github/workflows/site-live.yml` runs `tools/site_live.py repair` once a day. It builds the site and the README pictures again. It may change `README.md`, `site/index.html`, `site/family.json`, the family pages, `site/type/`, the tile fonts, the two copies of the showcase, the two banners with their `inputs.json`, and the digests of these files under `docs/reviews/02-fonts/`. It may start the Pages workflow. A wrong font, specimen, guide or version is never touched: it goes into the issue with its family and style. While a font is wrong the job generates and publishes nothing, because a copy would spread it. A part that cannot be made leaves nothing behind. It commits as `github-actions[bot]`. If main moves on or a publication is under way, it leaves the work to the next run. Such a run ends with the line `DEFERRED` and has checked nothing. A run that did the comparison ends with `VERIFIED` and the commit. The whole work has 70 minutes, and writing the issue ten more. It waits for the publication that it started itself, which it knows by the name of the run, and that one must succeed for the commit that the job checked. What it cannot repair goes into one issue, which it updates each day and closes when all is right. A run that stops early names the place in the same issue. To start it by hand run `gh workflow run site-live.yml`. To stop it run `gh workflow disable site-live.yml`.
+
+## The family map and the sources of the guides
+
+`pack/family-rows.json` has a row for each thing that this repository takes from another one of the family or gives to it. It has the form of the rows in Impossible SDK's `site/family.json`: kind, owner, path there, consumer and path here. A sibling is named by its repository in `site/family.json` of this repository, and a row holds no other address than that of a public page.
+
+| Kind | In step means |
+| --- | --- |
+| `copy` | The bytes equal the owner's at the pinned commit. `site/family.json` is compared with that of Impossible SDK, field by field, with its rows about us |
+| `pin` | The commit is on the owner's main, and the path has not changed since |
+| `made` | The tool in `from` would write the same again. Reports about the fonts are compared by version |
+| `live` | The public page is the one of this checkout, or links to this site |
+| `docs` | Each guide in that place fits its sources |
+
+```sh
+uv run --no-project --with-requirements tools/requirements.txt python tools/family_rows.py check
+uv run --no-project --with-requirements tools/requirements.txt python tools/family_rows.py status
+uv run --no-project --with-requirements tools/requirements.txt python tools/family_rows.py tell
+```
+
+`check` needs no network. It names what has no row and each row without its thing. `status` asks the siblings and prints each row as in step, behind, changed or unreachable, and the copy in Impossible OS in the words of `tools/os_sync.py`. Exit 0 means that all is in step, 1 that something is behind or changed, and 2 that something could not be read and nothing is known to be wrong. `tell` sends a sibling one message for each new state on its side. No tool here changes a sibling, and what we are behind in ourselves is our own next task.
+
+Each guide names its sources on its first line: files, or a value in a JSON file such as `pack/families.json#families.argon`. The digest has eight characters for each source. When one changes, `check` names the guide and the source. Read the guide against it, correct and commit it, and then write the digest that `check` showed. No tool does that by itself. A publication record under `docs/reviews/02-fonts/` that lists the guide needs its new digest in the same commit, and the tests name the record that lacks it.
+
+```sh
+python3 tools/guides.py check
+python3 tools/guides.py links
+```
+
+`check` also reads each command and each link inside the repository and runs nothing. A command of an unknown form is named too, so add its form to `tools/guides.py` or write the command in a known one. `links` asks for the pages of other sites. A page that answers 404 or 410 is dead, and any other failure is unreachable, with exit 2. `docs/quality/` and `docs/widths.md` are written by their tools and have a row of kind `made` instead.
+
+Pack runs both checks. The daily job runs `tools/family_rows.py daily` after the repair, and keeps what it finds in an issue of its own. A sibling that is silent counts after a day.
 
 ## Reading and testing the pages
 
@@ -126,4 +159,4 @@ At the first publication check, the only intended differences from its local spe
 
 The 138 ordinary entries in `pack/site.json` use their own filenames under each family's `fonts/woff2/`. Six variable copies in Argon, Germanium and Gold replace the source suffix `[wght].woff2` with `-VF.woff2`. The remaining 119 specimen WOFF2 inputs are independent, including comparison fonts and Neodymium language samples. Add new duplicate paths to the mapping when adding a face.
 
-The index uses 35 regular samples plus Selenium UI Semibold for the family views, Indium SemiBold, Indium Display SemiBold and Tungsten Dings 2 and 3. Bismuth uses Bismuth8x12 Regular, Francium uses Medium, Silicon uses SiliconText Regular and Neodymium uses the supplied NeodymiumSC specimen. Neon uses a colour subset of its family WOFF2 for the index sample, space and zero width joiner. The same 40 licences are also published with family prefixes under `site/assets/fonts/licences/`. Author lists and change logs remain in the family and pack.
+The index uses 35 regular samples plus Selenium UI Semibold for the family views, Indium SemiBold, Indium Display SemiBold and Tungsten Dings 2 and 3. Bismuth uses Bismuth8x12 Regular, Francium uses Book, Silicon uses SiliconText Regular and Neodymium uses the supplied NeodymiumSC specimen. Neon uses a colour subset of its family WOFF2 for the index sample, space and zero width joiner. The same 40 licences are also published with family prefixes under `site/assets/fonts/licences/`. Author lists and change logs remain in the family and pack.

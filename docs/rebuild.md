@@ -1,3 +1,4 @@
+<!-- guide: sources="tools/rebuild.py tools/stage.py tools/speed.py" digest=f396795807ebf30b3a4eb9a4 reviewed=2026-12-23 -->
 # Rebuilding measured families
 
 ## Run the sans build
@@ -249,7 +250,7 @@ For an intentional change, inspect the source and regenerated copies, verify eac
 
 The isolated recipe uses two verified Fluent fonts and the reviewed SDK source under the family. See [the Iodine recipe](../families/iodine/source/README.md). The desktop and web builds include scalable outlines and a 20 ppem grayscale strike for approved drawings.
 
-To adopt a later set, draft its pin and cards with `python tools/symbols.py`, then run `python tools/symbols.py judge build/DRAFT`. It sends the cards to the reviewer in batches of twelve, checks every answer and continues where an interrupted run stopped. `python tools/symbols.py install build/DRAFT` writes the reviewed inputs. Until the new font is published, `python tools/symbols.py status` exits nonzero.
+To adopt a later set, draft its pin with `python tools/symbols.py draft-pin` and its cards with `python tools/symbols.py draft-cards`, then run `python tools/symbols.py judge build/DRAFT`. It sends the cards to the reviewer in batches of twelve, checks every answer and continues where an interrupted run stopped. `python tools/symbols.py install build/DRAFT` writes the reviewed inputs. Until the new font is published, `python tools/symbols.py status` exits nonzero.
 
 Keep a copy of the prior outputs in a separate directory. Build a second full candidate with the regenerated family, both specimens, documentation, catalogue, site and pack. Run the isolated rebuild, symbol tests, site and pack checks there. Inspect all changed outputs and record the verified SHA-256 values for the files in `tools/iodine.py` in the writer's [publication inventory](reviews/02-fonts/iodine/publication.json). Review these together with the pin and licence evidence. Never take the inventory from the staging directory. The publisher requires the complete set of reviewed Iodine files and checks any changed shared output against the same inventory.
 
@@ -276,7 +277,7 @@ uv run --no-project --with-requirements tools/requirements.txt python tools/spee
 
 A family over its budget is named with the value and the limit. First look for the cause: a doubled table, an outline that lost its curves, a lookup for each letter. Raise the budget only when the font is meant to cost more, such as a new script. Copy the changed lines of that family from `measure` into the file, and give the reason in the commit message.
 
-`tools/rebuild.py` prints the build time of each family, in units of a fixed hashing task. A family may take double its recorded time, and `--all` one and a half times the sum. A family without a recorded time counts as over it. The run compares every font first and then ends with 1. The same file holds the longest minutes of each job in `.github/workflows/pack.yml`, and a test keeps every job's limit within double of them.
+`tools/rebuild.py` prints the build time of each family, in units of a fixed hashing task. A family may take double its recorded time, and `--all` one and a half times the sum. A family without a recorded time counts as over it. The run compares every font first and then ends with 1. The same file holds the longest minutes of each job in `.github/workflows/pack.yml`, and a test keeps every job's limit above them and at most double, rounded up to five minutes.
 
 ## Checking the installed pack
 
@@ -291,7 +292,7 @@ To refresh the reports, inspect each new finding privately, update the relevant 
 
 FontBakery checks sibling styles together. OTS checks each desktop outline file and each separately extracted TTC face. The collection also goes through OTS as a container. Neither outline checker accepts Windows bitmap libraries, so each Bismuth FON strike is decoded and compared to the BDF source across all 256 CP437 slots. The FontBakery 1.1 workarounds read Windows symbol maps when there is no Unicode map, treat absent optional MATH coverage as empty in the reachability check and enumerate the CFF glyph order for the monospace width check. No font bytes change. FreeType separately renders every mapped symbol with the symbol map selected.
 
-In CI, shard 0 handles standalone fonts, container checks and FON. Shards 1 through 5 handle Japanese, Korean, Simplified Chinese, Traditional Chinese and Hong Kong TTC faces respectively. All six jobs must pass. Each shard reports only the groups and outline faces it scanned. Only the full command can write reports. A write reuses a complete group when its family, file names, indices, face hashes and checker inputs match the prior ledger. Changing a face or adding or removing a member rescans its whole group. The ledger stores SHA-256 hashes of quality_worker.py, quality-profile.json, quality-notes.json and requirements-quality.txt. A missing or different checker fingerprint invalidates all groups. The initial fingerprints for this migration came from the exact ledger and four inputs at b9ee602. Container and bitmap checks still run on every write. An explicit check always scans its full selection, including unchanged groups.
+In CI, shard 0 handles standalone fonts, container checks and FON. Shards 1 through 5 handle Japanese, Korean, Simplified Chinese, Traditional Chinese and Hong Kong TTC faces respectively. All six jobs must pass. Each shard reports only the groups and outline faces it scanned. Only the full command can write reports. A write reuses a complete group when its family, file names, indices, face hashes and checker inputs match the prior ledger. Changing a face or adding or removing a member rescans its whole group. The ledger stores SHA-256 hashes of quality_worker.py, quality-profile.json, quality-notes.json and requirements-quality.txt. A missing or different fingerprint of the first, second or last invalidates all groups. The notes explain results and change none. The initial fingerprints for this migration came from the exact ledger and four inputs at b9ee602. Container and bitmap checks still run on every write. An explicit check always scans its full selection, including unchanged groups.
 
 To recheck a repaired family, append `--group "Neodymium Mono JP"` to the first command, using the exact group name from the ledger. This runs the sibling and face checks for that group and rechecks all TTC and FON containers. Other groups retain their recorded results until their shard or the full check runs.
 
@@ -309,21 +310,14 @@ Run `python.exe tools/variable_windows.py` from WSL with Windows Python 3.14 and
 
 ## Francium publication and recovery
 
-The checkout already contains the promoted result. To reproduce the transaction, run the candidate publisher against a disposable copy of the prior pack on Linux with an ext4 filesystem, /proc and the pinned dependencies. Select the commit containing the Francium publication record and its corresponding output files as CANDIDATE. Use the same prior revision for both the read-only input and the initial destination. From the checkout root run the following in Bash.
+The checkout already contains the promoted result. To publish a later one, commit the new files in a worktree of their own, and commit its [publication record](reviews/02-fonts/francium/publication.json) in the checkout first. Use Linux with an ext4 filesystem and /proc. From the checkout root run the following in Bash, with the commit of the new files as `$candidate`.
 
 ~~~sh
-set -euo pipefail
-CANDIDATE=$(git rev-parse HEAD)
 scratch=$(mktemp -d)
-mkdir "$scratch"/{prior,candidate,live}
-git archive fa9bafa | tar -xf - -C "$scratch/prior"
-git archive "$CANDIDATE" | tar -xf - -C "$scratch/candidate"
-cp -a "$scratch/prior/." "$scratch/live/"
-cp -a "$scratch/candidate/docs/reviews/02-fonts/francium" "$scratch/live/docs/reviews/02-fonts/"
-run_publisher() {
-  uv run --no-project --with-requirements "$scratch/candidate/tools/requirements.txt" python "$scratch/candidate/tools/francium.py" --root "$scratch/live" "$@"
-}
-run_publisher publish "$scratch/prior" "$scratch/candidate"
+git worktree add --detach "$scratch/prior" HEAD
+git worktree add --detach "$scratch/candidate" "$candidate"
+bosun run -- python tools/stage.py check "$scratch/candidate"
+uv run --no-project --with-requirements tools/requirements.txt python tools/francium.py publish "$scratch/prior" "$scratch/candidate"
 ~~~
 
-The command takes the destination lock and checks both sides and the installed result against docs/reviews/02-fonts/francium/publication.json. A null prior hash denotes a new file. An interrupted write uses an unnamed inode until the bytes are verified. If live/build/francium-recovery.json exists, preserve intervening edits separately, resolve any conflicting path with its owner and run `run_publisher recover` in the same shell. Recovery verifies the reviewed pairs and restores the complete prior set including absence of new files. Compare the reviewed paths with the retained prior directory before retrying. Keep the inputs until pack, site, quality, archive and isolated builds have passed.
+The command takes the destination lock and checks both sides and the installed result against docs/reviews/02-fonts/francium/publication.json. A null prior hash denotes a new file. An interrupted write uses an unnamed inode until the bytes are verified. If `build/francium-recovery.json` exists, preserve intervening edits separately, resolve any conflicting path with its owner and run `uv run --no-project --with-requirements tools/requirements.txt python tools/francium.py recover`. Recovery verifies the reviewed pairs and restores the complete prior set including absence of new files. Compare the reviewed paths with the retained prior directory before retrying. Keep the inputs until pack, site, quality, archive and isolated builds have passed.

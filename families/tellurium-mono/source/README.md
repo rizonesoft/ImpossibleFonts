@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.tellurium-mono pack/bases.json#tellurium-mono families/tellurium-mono/source/tools/build_tellurium.py" digest=06bcf429a1a0067def3850dc reviewed=2026-12-23 -->
 # Building Tellurium Mono
 
 The base comes from Cascadia Code 2407.024 upright and italic variable fonts (OFL). This produces the two variable fonts and ten static instances. The intermediate report stays in build/.

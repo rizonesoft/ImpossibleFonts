@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.titanium pack/bases.json#titanium families/titanium/source/build_titanium.py" digest=0178e3be41bf36561e5ece82 reviewed=2026-12-23 -->
 # Building Titanium
 
 The base comes from the four Tinos 1.340 styles (OFL). The recipe builds four TTF styles and their WOFF2 copies.

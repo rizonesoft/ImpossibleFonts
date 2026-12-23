@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.bismuth pack/bases.json#bismuth families/bismuth/source/build_bismuth.py families/bismuth/source/finish_otb.py" digest=f4f046e230076a2c43c139415b034e91 reviewed=2026-12-23 -->
 # Bismuth 1.002
 
 [Current pack checks](../../../docs/quality/bismuth.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -79,7 +80,8 @@ exact cell, so they always meet their neighbours.
    pixels at the matching size.
 6. **More than code page 437 where the format allows it.** The BDF, PCF, OTB, TTF and WOFF2 files
    keep the rest of the base fonts' characters: 833 characters at 4x6, 1,314 at the 8-pixel sizes,
-   1,254 at the other sizes (Latin, Greek, Cyrillic, arrows, maths and more). The `.fon` and console
+   1,254 at the other sizes (Latin, Greek, Cyrillic, arrows, maths and more). TTF and WOFF2 have one fewer,
+   because they leave out the null control. The `.fon` and console
    files hold the 256 code page 437 characters, as their formats expect.
 
 ## Coverage

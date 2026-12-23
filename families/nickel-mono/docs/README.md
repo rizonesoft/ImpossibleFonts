@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.nickel-mono pack/bases.json#nickel-mono families/nickel-mono/source/tools/build_nickel.py families/nickel-mono/source/tools/cyrillic.py families/nickel-mono/source/tools/finish_nickel.py families/nickel-mono/source/tools/prep.py" digest=62fead60a63f7db68dc2fb7d334ad9432f4dd5ceba05af4e reviewed=2026-12-23 -->
 # Nickel Mono 1.002
 
 [Current pack checks](../../../docs/quality/nickel-mono.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

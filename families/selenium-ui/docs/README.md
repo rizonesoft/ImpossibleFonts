@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.selenium-ui pack/bases.json#selenium-ui families/selenium-ui/source/build.py families/selenium-ui/source/prep.py families/selenium-ui/source/recipe.py families/selenium-ui/source/respace.py" digest=be759cab4d24ae0ab2322b5f352668f7241910597c37ca81 reviewed=2026-12-23 -->
 # Selenium UI 1.104
 
 [Current pack checks](../../../docs/quality/selenium-ui.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -193,7 +194,7 @@ Private specimen page: https://claude.ai/artifact/6AqXEe683fUnBnPsTnu1Am
 
 ## Substitution rule (Segoe UI → Selenium UI)
 
-fontconfig (`/etc/fonts/conf.d/45-impossible-os-selenium-ui.conf`). Segoe UI is still used where installed,
+fontconfig (`substitution/46-impossible-os-selenium-ui.conf`, copied to `/etc/fonts/conf.d/`). Segoe UI is still used where installed,
 because `accept` adds Selenium UI after it:
 
 ```xml
@@ -229,4 +230,4 @@ Changed when the ten families were checked against each other:
 - Checked by script afterwards: every other font table is byte for byte the same, and no outline or advance width changed.
 - (These were in 1.000. 1.100 keeps the vendor ID and the one-folder zip.)
 
-The collection index is `README.md` in the parent `impossible-fonts` folder.
+The collection index is the [README](../../../README.md) at the repository root.

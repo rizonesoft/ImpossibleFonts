@@ -1,4 +1,4 @@
-"""Read one page of the family or of the API of GitHub: HTTPS, two hosts, no redirect, bounded in size and time."""
+"""Read one page of the family or of the API of GitHub: HTTPS, three hosts, no redirect, bounded in size and time."""
 import re
 import socket
 import ssl
@@ -7,7 +7,7 @@ from http.client import HTTPConnection, HTTPException, HTTPSConnection  # noqa: 
 from urllib.error import HTTPError
 from urllib.request import HTTPHandler, HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 
-ALLOWED = re.compile(r"https://(?:(?:[a-z0-9]+\.)?impossibleos\.co|api\.github\.com)/[ -~]*")
+ALLOWED = re.compile(r"https://(?:(?:[a-z0-9]+\.)?impossibleos\.co|api\.github\.com|raw\.githubusercontent\.com)/[ -~]*")
 API = "https://api.github.com/"
 STEP = 30  # Seconds in which the next byte must come.
 

@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.bismuth" digest=f4f046e2 reviewed=2026-12-23 -->
 # Bismuth specimen
 
 Private specimen page: https://claude.ai/artifact/N7ocoxhuSF6LXLNmokk9wS

@@ -353,7 +353,8 @@ def publication_inventory():
     result = {}
     for path in sorted(set(publication_paths())):
         # Read complete sources, including templates, JS data and metadata.
-        text = path.read_text(encoding="utf-8")
+        # The line about the sources of a guide has digests and a date, and tools/guides.py checks it.
+        text = re.sub(r"\A<!-- guide: .*? -->\n", "", path.read_text(encoding="utf-8"))
         result[path.relative_to(ROOT).as_posix()] = publication_digest(text)
     return result
 

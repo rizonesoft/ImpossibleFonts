@@ -443,6 +443,14 @@ The operator asked on 2026-12-22 at 22:03: "between the repos, like Fonts, Brand
 20. A red row or guide and a red page have an issue each, so a clean page never closes an open row.
 21. The threat model in full: Linux and WSL with CPython 3.13 and 3.14, and GitHub Actions. The files of the siblings are untrusted data from public HTTPS addresses at one resolved commit, bounded in time and size, never run and never followed further. The guides, their sources, commands and links are untrusted too, because a pull request may change them: they are read, never run, and a pull request has no token. Paths in rows and guides are relative, stay inside their repository and name no link or special file. Many readers may run at once. There are two writers: the job of §6 with a token for this repository alone, and `tools/guides.py reviewed` on a person's computer, which writes one guide beside its place, reads it back and moves it, and refuses when the guide has changed since it was read. A full disk, a refused right and a stop leave the old file. No credential, private measurement or Windows font is read or named.
 
+**Corrected 2026-12-23 while building:**
+
+22. The SDK's map exists since 1756caaa as `site/family.json` with `members` and `rows`, so our rows have the fields of its rows and `site/family.json` is a row of kind `copy`.
+23. A sibling's start page is read where a visitor sees it, at its public address, and no longer in its source: the source in Impossible SDK became a template without the links. The cases of `tests/test_links.py` stay, and its planted pages are the public ones.
+24. Impossible Iodine reads our font from the latest release at each run and keeps no copy and no commit of it, so there is nothing that could fall behind and no row. Its link to us has one.
+25. A report about the fonts (`docs/widths.md`, `docs/quality/`) is of kind `made` and compared by version, because making it again needs the checkers or a licensed Windows. A guide that a tool writes whole names no sources.
+26. Impossible SDK asked on 2026-12-23 (message 1798015428959996-1c393f) for our rows in its list, for one list, and for its daily repair. Our rows go to its lane in a message, because this session never writes in a sibling. Each row about us there is compared with ours by `tools/family_rows.py`, so two lists cannot say two things. The rows of the symbols carry `review`, because a new drawing is taken only after it was judged. The daily repair of Impossible SDK is not called: `.github/workflows/site-live.yml` already repairs the site, and nothing else here may move without a judgement.
+
 **Phase:** 2
 **Needs:** none
 **Surface:** no

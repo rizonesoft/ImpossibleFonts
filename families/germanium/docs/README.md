@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.germanium pack/bases.json#germanium families/germanium/source/build_germanium.py families/germanium/source/build_germanium_1100.py families/germanium/source/respace.py" digest=0d0b2fc062052c4cb6afa77922e7624cbfddeee5 reviewed=2026-12-23 -->
 # Germanium 1.103
 
 [Current pack checks](../../../docs/quality/germanium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -198,7 +199,7 @@ Changed when the ten families were checked against each other:
 - The zip was rebuilt with one top folder, as for every family in the collection.
 - Checked by script afterwards: every other font table is byte for byte the same, and no outline or advance width changed.
 
-The collection index is `README.md` in the parent `impossible-fonts` folder.
+The collection index is the [README](../../../README.md) at the repository root.
 
 ## Version history
 

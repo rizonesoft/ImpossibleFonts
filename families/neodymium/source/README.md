@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.neodymium pack/bases.json#neodymium families/neodymium/source/build_neodymium.py" digest=f81fcc0bb4b986affa2d48a8 reviewed=2026-12-23 -->
 # Building Neodymium
 
 The base comes from Noto Sans CJK 2.004 (OFL). The nine inputs are the Light, Regular and Bold collections, the variable collection and the HK, JP, KR, SC and TC variable OTFs. The comparison covers every collection face and the regional web fonts.

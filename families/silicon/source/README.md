@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.silicon pack/bases.json#silicon families/silicon/source/build_silicon.py families/silicon/source/tgbuild.py" digest=a3f860337a525f8f3626c019b1f8ea0d reviewed=2026-12-23 -->
 # Building Silicon
 
 The open base is Source Serif 4. The [input catalogue](../../../pack/bases.json) records each source, version and SHA-256 digest. Keep Source Serif 4 advances at the selected optical size and weight. Use the mapped line measurements for all 36 static styles and both variable defaults.

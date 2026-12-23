@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.iridium pack/bases.json#iridium families/iridium/source/build_iridium.py families/iridium/source/respace.py" digest=63d5612bd00131e64061bf3097fc0732 reviewed=2026-12-23 -->
 # Rebuild Iridium 1.002
 
 Anton Regular with symbols from freshly built Argon Bold. The selected cap height sets the vertical scale. Greek and Cyrillic come from Sofia Sans Extra Condensed, fitted by `families/barium/source/display_scripts.py`, which the isolated build copies in. See [the input pins](../../../pack/bases.json) for versions, addresses and SHA-256 checksums.

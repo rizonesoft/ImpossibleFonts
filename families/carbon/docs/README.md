@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.carbon pack/bases.json#carbon families/carbon/source/build_calcium.py families/carbon/source/build_carbon.py families/carbon/source/finish_new.py" digest=c491a5cb9d80f753b8a2e017875b571f10b0bfa8 reviewed=2026-12-23 -->
 # Carbon 1.000
 
 [Current pack checks](../../../docs/quality/carbon.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -181,4 +182,4 @@ Changed when the ten families were checked against each other:
 - The zip was rebuilt with one top folder, as for every family in the collection.
 - Checked by script afterwards: every other font table is byte for byte the same, and no outline or advance width changed.
 
-The collection index is `README.md` in the parent `impossible-fonts` folder.
+The collection index is the [README](../../../README.md) at the repository root.

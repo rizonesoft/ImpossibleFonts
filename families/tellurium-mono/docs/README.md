@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.tellurium-mono pack/bases.json#tellurium-mono families/tellurium-mono/source/tools/build_tellurium.py" digest=06bcf429a1a0067def3850dc reviewed=2026-12-23 -->
 # Tellurium Mono 1.001
 
 [Current pack checks](../../../docs/quality/tellurium-mono.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -215,4 +216,4 @@ Changed when the ten families were checked against each other:
 - The zip was rebuilt with one top folder, as for every family in the collection. It also picks up the current check and doc images, which were newer than the old zip.
 - Checked by script afterwards: every other font table is byte for byte the same, and no outline or advance width changed.
 
-The collection index is `README.md` in the parent `impossible-fonts` folder.
+The collection index is the [README](../../../README.md) at the repository root.

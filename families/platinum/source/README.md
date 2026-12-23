@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.platinum pack/bases.json#platinum families/platinum/source/build_platinum.py families/platinum/source/cyrillic_urw.py families/platinum/source/respace.py" digest=5f0b9611833eb1bbf056ef22884e22b20542e19b reviewed=2026-12-23 -->
 # Building Platinum
 
 The open base is TeX Gyre Pagella. The [input catalogue](../../../pack/bases.json) records each source, version and SHA-256 digest. Convert the four Pagella sources to TrueType, fit their metrics and hint the results.

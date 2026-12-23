@@ -1,3 +1,4 @@
+<!-- guide: sources="tools/limits.py substitution/45-impossible-os-fonts.conf" digest=ac28d5ed765fa9ad reviewed=2026-12-23 -->
 # Limits
 
 Every known limit of the collection, and why it stays. Each line says what you may notice, then the answer. The [family guides](../families/) describe the same limits in more detail, and a test keeps both lists the same length.
@@ -20,7 +21,7 @@ Every known limit of the collection, and why it stays. Each line says what you m
 11. The vendor code RZNT is not confirmed with Microsoft. **Kept.** Registration is optional and changes nothing in use.
 12. Weight names differ between families, such as Semilight in Selenium UI and Oblique in Vanadium. **Kept.** Each follows the font it stands in for, because documents ask by name.
 13. Some family folders keep checker reports from version 1.000 that show an older vendor code. **Kept.** They record what was tested then. The [pack reports](rebuild.md#checking-the-installed-pack) are current.
-14. On Linux, a rule file that is read after ours cannot replace our four default faces, only follow them. **Kept.** The number 45 puts our file before the user files. Remove the four rules at its end, or give your own file a lower number.
+14. On Linux, a rule file that is read after ours cannot replace our four default faces, only follow them. **Kept.** The number 45 puts our file before the user files. Remove the four `prefer` rules for the generic names near its end, or give your own file a lower number.
 
 ## Argon
 

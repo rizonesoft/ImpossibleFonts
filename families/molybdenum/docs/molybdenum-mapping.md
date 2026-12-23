@@ -1,3 +1,4 @@
+<!-- guide: sources="families/molybdenum/source/make_docs.py" digest=5c4bc243 reviewed=2026-12-23 -->
 # Molybdenum: slot map
 
 Each row is one Marlett slot. Type the character in the "Type" column with Molybdenum selected (or use the symbol code point). "Looks like" is the nearest standard Unicode character, for reference only: Molybdenum maps only the symbol code points, as Marlett does. The slot list comes from public descriptions of Marlett (see README.md); every drawing is new. Every glyph is one em wide and fills the em from the baseline up, so a 13 px font fills a 13 px button.

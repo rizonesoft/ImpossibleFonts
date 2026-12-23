@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.indium pack/bases.json#indium families/indium/source/finish.py families/indium/source/freeze.py" digest=4fb122d9f76bf52b470c8b3f94466aa9 reviewed=2026-12-23 -->
 # Indium 1.000
 
 [Current pack checks](../../../docs/quality/indium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -22,8 +23,8 @@ any Microsoft font.
 
 | Font        | Use it for |
 |-------------|------------|
-| Selenium UI | The system's own chrome: menus, title bars, buttons, dialogs, tabs, tooltips, notifications. Segoe UI stand-in. Latin only. |
-| Indium      | Content inside apps: forms, tables, data, settings values, file names, any text where I, l and 1 must not be confused, and anything in Greek, Cyrillic or Vietnamese. Indium Display for large headings. |
+| Selenium UI | The system's own chrome: menus, title bars, buttons, dialogs, tabs, tooltips, notifications. Segoe UI stand-in. Latin, monotonic Greek and Cyrillic. |
+| Indium      | Content inside apps: forms, tables, data, settings values, file names, any text where I, l and 1 must not be confused, and anything in Vietnamese. Indium Display for large headings. |
 
 Rule of thumb: if the system draws it, use Selenium UI; if the user wrote it or reads it as content, use Indium.
 The two are deliberately different in feel: Selenium UI is narrower and calmer for dense chrome,
@@ -106,9 +107,9 @@ the kerning class of its base shape, but only where Inter had none, so every pai
 
 ### 5. Windows no longer clips tall and deep characters
 
-Inter's Windows clipping box (usWinAscent/usWinDescent) is its line height, 1984/494 units, but 108
-characters reach above it (Å, Ǘ, the Vietnamese stacked capitals Ấ Ầ Ẩ Ẫ Ắ … Ố Ồ Ổ Ỗ, circled numbers) and 83
-reach below it. In GDI-based Windows apps those are cut off. Indium sets the box to the tallest and
+Inter's Windows clipping box (usWinAscent/usWinDescent) is its line height, 1984/494 units, but in Regular 134
+characters reach above it (Å, Ǘ, the Vietnamese stacked capitals Ấ Ầ Ẩ Ẫ Ắ … Ố Ồ Ổ Ỗ, circled numbers) and 109
+reach below it, private-use characters not counted. In GDI-based Windows apps those are cut off. Indium sets the box to the tallest and
 deepest glyph in the whole family (2314/706). Line spacing does not change, because the fonts use the
 typographic line metrics (USE_TYPO_METRICS), which stay exactly as Inter has them.
 
@@ -243,7 +244,7 @@ Microsoft font to replace. Impossible OS should name Indium directly in its own 
 rules are useful:
 
 1. Make Indium the system's default sans-serif for content (fontconfig
-   `/etc/fonts/conf.d/45-impossible-os-indium.conf`). `prefer` puts Indium first for the generic name
+   `substitution/46-impossible-os-indium.conf`, copied to `/etc/fonts/conf.d/`). `prefer` puts Indium first for the generic name
    only; any font an app names explicitly is still used:
 
 ```xml
@@ -290,4 +291,4 @@ Changed when the ten families were checked against each other:
 - The zip was rebuilt with one top folder, as for every family in the collection.
 - Checked by script afterwards: every other font table is byte for byte the same, and no outline or advance width changed.
 
-The collection index is `README.md` in the parent `impossible-fonts` folder.
+The collection index is the [README](../../../README.md) at the repository root.

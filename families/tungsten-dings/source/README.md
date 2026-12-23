@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.tungsten-dings pack/bases.json#tungsten-dings families/tungsten-dings/source/build_dings.py" digest=2542e521ef0814e7c871a423 reviewed=2026-12-23 -->
 # Building Tungsten Dings
 
 The open inputs come from Noto Sans Symbols 2, Noto Sans Symbols, Noto Sans Math, Noto Sans and Noto Emoji. Use the three Tungsten records only. The [base catalogue](../../../pack/bases.json) records the URLs, versions and required SHA-256 digests.

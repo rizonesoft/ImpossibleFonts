@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.indium pack/bases.json#indium families/indium/source/finish.py families/indium/source/freeze.py" digest=4fb122d9f76bf52b470c8b3f94466aa9 reviewed=2026-12-23 -->
 # Building Indium
 
 The open inputs come from Inter 4.1, using 36 static fonts and two variable fonts. The launcher verifies the archive and individual members and stages them in a flat directory. It runs freeze.py for each face and finish.py on the entire family. The serif I, tailed l and open digits are defaults. Use cv08, cv05 and ss01 respectively to recover the original shapes. The [base catalogue](../../../pack/bases.json) records the URLs, versions and required SHA-256 digests.

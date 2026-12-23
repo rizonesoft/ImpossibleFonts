@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.iridium pack/bases.json#iridium families/iridium/source/build_iridium.py families/iridium/source/respace.py" digest=63d5612bd00131e64061bf3097fc0732 reviewed=2026-12-23 -->
 # Iridium 1.002
 
 [Current pack checks](../../../docs/quality/iridium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

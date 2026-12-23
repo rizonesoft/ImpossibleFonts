@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.neodymium pack/bases.json#neodymium families/neodymium/source/build_neodymium.py" digest=f81fcc0bb4b986affa2d48a8 reviewed=2026-12-23 -->
 # Neodymium 1.001
 
 [Current pack checks](../../../docs/quality/neodymium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -27,11 +28,11 @@ Japan, Korea, mainland China, Taiwan and Hong Kong (compare 直 骨 角 写 遍 
 |--------|---------------|--------------|
 | Neodymium SC | Microsoft YaHei, DengXian (Simplified Chinese) | 1.448 em, as the base |
 | Neodymium TC | Microsoft JhengHei (Traditional Chinese, Taiwan) | 1.448 em |
-| Neodymium HK | Microsoft JhengHei with HK forms, MingLiU_HKSCS (Hong Kong) | 1.448 em |
+| Neodymium HK | Hong Kong forms, chosen by the language tags zh-HK and zh-MO | 1.448 em |
 | Neodymium JP | Meiryo, Yu Gothic (Japanese) | 1.448 em |
 | Neodymium KR | Malgun Gothic (Korean) | 1.448 em |
 | Neodymium UI SC / TC / HK / JP / KR | Microsoft YaHei UI, JhengHei UI, Meiryo UI, Yu Gothic UI | **1.32 em** (new) |
-| Neodymium Mono SC / TC / HK / JP / KR | MS Gothic, NSimSun, MingLiU, GulimChe (fixed-width) | 1.448 em (Regular and Bold only) |
+| Neodymium Mono SC / TC / HK / JP / KR | MS Gothic, NSimSun, MingLiU, MingLiU_HKSCS, GulimChe (fixed-width) | 1.448 em (Regular and Bold only) |
 
 ## Files
 
@@ -100,7 +101,7 @@ Ideographic Description Characters, vertical forms and Vietnamese Latin.
 
 Substitution (GSUB): `locl` (picks regional forms by language tag), `vert`/`vrt2` (vertical writing),
 `ccmp`, `liga`, `dlig`, `calt`, `aalt`, `hist`, `ruby`, `fwid`/`hwid`/`pwid` (full, half and
-proportional widths), `ljmo`/`vjmo`/`tjmo` (old Hangul jamo).
+proportional widths), `ljmo`/`vjmo`/`tjmo` (old Hangul jamo). The JP faces also have `jp78`, `jp83`, `jp90` (older Japanese forms) and `nlck`.
 Positioning (GPOS): `kern` and `vkrn`, `palt`/`vpal` (proportional CJK punctuation), `halt`/`vhal`
 (half-width punctuation), `mark`. All as the base.
 

@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.rhodium-web" digest=7fd739a6 reviewed=2026-12-23 -->
 # Rhodium Web: slot map
 
 Each row is one Webdings slot. Type the character in the first column with Rhodium Web selected (or use the symbol code point) to get the symbol. "Unicode" is the standard character it stands for.

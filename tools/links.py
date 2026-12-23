@@ -14,11 +14,13 @@ ROOT = "https://fonts.impossibleos.co"
 CHECKOUT = Path(__file__).resolve().parents[1]
 LIMIT = 8 * 1024 * 1024
 DEADLINE = 15
-PAGES = {
-    "impossible-os": "gh-pages/index.html",
-    "ImpossibleSDK": "site/home.html",
-    "ImpossibleBrand": "site/icons.html",
-}
+OWNER, OURS = "rizonesoft/", "ImpossibleFonts"
+
+
+def pages():
+    """The published start page of each sibling that links to this site, by its repository, from pack/family-rows.json."""
+    return {row["consumer"]: row["to"] for row in facts.document(CHECKOUT, "pack/family-rows.json", list)
+            if row["kind"] == "live" and row["owner"] == OURS and row["consumer"] != OURS}
 
 
 def read(url, accept):
@@ -111,11 +113,32 @@ def members():
     return result
 
 
+def start(address, get):
+    """What is missing on a published start page, or None. One that sends the reader on to a page beside it is followed once."""
+    source = get(address)
+    onward = Page(source).redirects
+    if onward:
+        beside = re.fullmatch(r"0\s*;\s*(?i:url)=([a-z0-9-]+\.html)", onward[0])
+        if len(onward) != 1 or not beside:
+            return "sends the reader to another place"
+        source = get(address + beside[1])
+    return None if linked(source) else f"missing {ROOT}/"
+
+
+def look(row, family):
+    """(state, sentence) of the README and the published start page of one sibling, for tools/family_rows.py."""
+    name = OWNER + row["consumer"]
+    readme = family.read(f"{web.API}repos/{name}/readme?ref={family.head(name)}", "application/vnd.github.html+json").decode("utf-8")
+    faults = [] if linked(readme) else [f"{row['consumer']}/README.md: missing {ROOT}/"]
+    fault = start(row["to"], lambda address: family.read(address, "text/html").decode("utf-8"))
+    faults += [f"{row['to']}: {fault}"] if fault else []
+    return ("changed", "; ".join(faults)) if faults else ("in step", "")
+
+
 def main():
     result = members()
-    for repo, home in PAGES.items():
-        api = f"https://api.github.com/repos/rizonesoft/{repo}"
-        path = "main"
+    for repo, home in pages().items():
+        api = f"{web.API}repos/{OWNER}{repo}"
         try:
             commit = json.loads(
                 read(api + "/commits/main", "application/vnd.github+json")
@@ -135,42 +158,15 @@ def main():
             continue
         print(f"{repo} main {commit}")
 
-        def raw(name):
-            return read(f"{api}/contents/{name}?ref={commit}", "application/vnd.github.raw+json")
-
-        for path in ("README.md", home):
+        for place, ask in ((f"{repo}/README.md", lambda: None if linked(read(f"{api}/readme?ref={commit}", "application/vnd.github.html+json"))
+                            else f"missing {ROOT}/"),
+                           (home, lambda: start(home, lambda address: read(address, "text/html")))):
             try:
-                project = None
-                if path == "README.md":
-                    source = read(
-                        f"{api}/readme?ref={commit}", "application/vnd.github.html+json"
-                    )
-                else:
-                    if repo == "ImpossibleBrand":
-                        path = "site/index.html"
-                        redirects = Page(raw(path)).redirects
-                        if len(redirects) != 1 or not re.fullmatch(
-                            r"0\s*;\s*(?i:url)=icons\.html", redirects[0]
-                        ):
-                            print(f"{repo}/{path}: missing redirect to icons.html")
-                            result = max(result, 1)
-                            continue
-                    if repo == "impossible-os":
-                        path = "project.json"
-                        project = json.loads(raw(path))
-                        if not isinstance(project, dict) or not isinstance(
-                            project.get("fonts_url", ""), str
-                        ):
-                            raise ValueError("invalid project metadata")
-                    path = home
-                    source = raw(path)
-                if linked(source, project):
-                    print(f"{repo}/{path}: linked")
-                else:
-                    print(f"{repo}/{path}: missing {ROOT}/")
-                    result = max(result, 1)
+                fault = ask()
+                print(f"{place}: {fault or 'linked'}")
+                result = max(result, int(bool(fault)))
             except (OSError, HTTPException, ValueError, RecursionError) as e:
-                print(f"{repo}/{path}: unreadable ({e})")
+                print(f"{place}: unreadable ({e})")
                 result = 2
     return result
 

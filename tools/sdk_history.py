@@ -4,12 +4,14 @@ from pathlib import Path
 import re
 import resource
 import rebuild
+import siblings
 import subprocess
 import tempfile
 
 from iodine_inputs import METADATA, require
 
-REMOTE = "https://github.com/rizonesoft/ImpossibleSDK.git"
+SDK = siblings.repository("families/iodine/source/symbols.json")
+REMOTE = f"https://github.com/rizonesoft/{SDK}.git"
 LIMIT = 64 << 20
 
 

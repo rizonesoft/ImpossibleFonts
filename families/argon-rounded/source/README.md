@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.argon-rounded pack/bases.json#argon-rounded families/argon-rounded/source/build_argon_rounded.py families/argon-rounded/source/respace.py" digest=cd99c11c4f53cda164b3c22e97fc0732 reviewed=2026-12-23 -->
 # Rebuild Argon Rounded 1.001
 
 Four freshly built Argon upright faces. The Bold measurement supplies line metrics across weights and widths for Bold. See [the input pins](../../../pack/bases.json) for versions, addresses and SHA-256 checksums.

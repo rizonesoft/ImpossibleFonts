@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.cerium pack/bases.json#cerium families/cerium/source/build_tg.py families/cerium/source/respace.py families/cerium/source/tgbuild.py" digest=14c3f9c20deba2fb0984bece0542e19b8edbca50 reviewed=2026-12-23 -->
 # Building Cerium
 
 The open base is TeX Gyre Schola. The [input catalogue](../../../pack/bases.json) records each source, version and SHA-256 digest. Use the four direct records. Preserve the Windows line box of each style.

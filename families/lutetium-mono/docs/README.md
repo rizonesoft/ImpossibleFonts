@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.lutetium-mono pack/bases.json#lutetium-mono families/lutetium-mono/source/tools/build_lutetium.py families/lutetium-mono/source/tools/respace.py" digest=7d632adef0b09614e203c43920831486 reviewed=2026-12-23 -->
 # Lutetium Mono 1.003
 
 [Current pack checks](../../../docs/quality/lutetium-mono.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

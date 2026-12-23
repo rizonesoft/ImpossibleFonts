@@ -1,3 +1,4 @@
+<!-- guide: sources="families/carbon/source/gen.py" digest=7ca3c3d0 reviewed=2026-12-23 -->
 # Carbon specimen
 
 Private specimen page: https://claude.ai/artifact/Sba7bBbn96odMmtDfBZQG4

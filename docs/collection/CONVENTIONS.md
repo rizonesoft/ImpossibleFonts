@@ -1,4 +1,7 @@
+<!-- guide: sources=".claude/skills/font-family-builder/SKILL.md" digest=815ec4cb reviewed=2026-12-23 -->
 # Impossible OS font collection: shared conventions (Dec 15, set by the main chat)
+
+> The build brief of 15 December 2026, kept as a record. Folders, versions and bases have changed since. The current overview is the [README](../../README.md).
 
 Derick asked (Dec 15) for the full Impossible OS system font set, built on open-source bases,
 "real improvements", "hand check everything", "full docs and specimens for each".

@@ -39,3 +39,17 @@ jobs:
       - run: python3 -m pip install --quiet -r tools/requirements.txt
       - run: python3 -m playwright install --only-shell chromium
       - run: python3 tools/site_live.py repair
+      # The rows and guides have an issue of their own, so a clean site never closes it, and they run after a red site too.
+      - if: always()
+        uses: actions/cache/restore@v6
+        with:
+          path: build/family-state.json
+          key: family-state-${{ github.run_id }}
+          restore-keys: family-state-
+      - if: always()
+        run: python3 tools/family_rows.py daily --state build/family-state.json
+      - if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: build/family-state.json
+          key: family-state-${{ github.run_id }}

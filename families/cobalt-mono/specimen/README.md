@@ -1,3 +1,4 @@
+<!-- guide: sources="families/cobalt-mono/source/tools/gen.py families/cobalt-mono/source/tools/specimen.py" digest=96209f14bede5bd2 reviewed=2026-12-23 -->
 # Cobalt Mono specimen
 
 Online (private until shared): https://claude.ai/artifact/4XJME1rvCQAfrW32xcbNcs

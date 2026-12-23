@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.iodine pack/bases.json#iodine families/iodine/source/build_iodine.py" digest=0b77896d8f0c9f93f5fad5d1 reviewed=2026-12-23 -->
 # Iodine 1.003
 
 [Current pack checks](../../../docs/quality/iodine.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

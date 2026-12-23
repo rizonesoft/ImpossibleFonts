@@ -25,9 +25,12 @@ import sys
 import tempfile
 from pathlib import Path
 
+import siblings
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "impossible-fonts"
-OS_REMOTE = "https://github.com/rizonesoft/impossible-os.git"
+OS = siblings.repository("todo/imports.json")
+OS_REMOTE = f"https://github.com/rizonesoft/{OS}.git"
 
 
 class SyncError(RuntimeError):
@@ -75,6 +78,21 @@ def compare(fonts, main, system, os_main):
 def verdict(state, imported=False):
     """The exit code: `imported` asks whether a sound copy is there, `status` only whether something is wrong."""
     return int(state not in ("current", "behind")) if imported else int(state == "drift")
+
+
+def look(root, family):
+    """(state, sentence) at the commit of the OS that the caller has resolved, for tools/family_rows.py."""
+    commit = family.head(f"rizonesoft/{OS}")
+    try:
+        with tempfile.TemporaryDirectory(prefix="fonts-os-") as scratch:
+            git(scratch, "init", "--quiet", "--bare", "os.git")
+            there = Path(scratch) / "os.git"
+            git(there, "remote", "add", "origin", OS_REMOTE)
+            git(there, "config", "remote.origin.promisor", "true")
+            git(there, "fetch", "--quiet", "--depth", "1", "--filter=blob:none", "origin", commit)
+            return compare(root, "HEAD", there, commit)
+    except (SyncError, subprocess.TimeoutExpired) as error:
+        raise siblings.Unreachable(str(error)) from None
 
 
 def status(imported=False):

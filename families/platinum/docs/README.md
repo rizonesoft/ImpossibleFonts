@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.platinum pack/bases.json#platinum families/platinum/source/build_platinum.py families/platinum/source/cyrillic_urw.py families/platinum/source/respace.py" digest=5f0b9611833eb1bbf056ef22884e22b20542e19b reviewed=2026-12-23 -->
 # Platinum 1.002
 
 [Current pack checks](../../../docs/quality/platinum.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

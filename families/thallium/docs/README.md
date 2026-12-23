@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.thallium pack/bases.json#thallium families/thallium/source/tools/build_thallium.py families/thallium/source/tools/respace.py" digest=79ad35b37f6142f4547d35e40ff0f6f9 reviewed=2026-12-23 -->
 # Thallium 1.001
 
 [Current pack checks](../../../docs/quality/thallium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.

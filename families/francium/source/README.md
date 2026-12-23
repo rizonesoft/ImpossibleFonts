@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.francium pack/bases.json#francium families/francium/source/build_francium.py families/francium/source/respace.py" digest=374630168637f872cfa8ec2497fc0732 reviewed=2026-12-23 -->
 # Rebuild Francium 1.003
 
 The two Libre Franklin variable fonts and symbols from the freshly built Argon SemiBold and Bold faces. Greek comes from Commissioner, fitted by `families/barium/source/display_scripts.py`, which the isolated build copies in. See [the input pins](../../../pack/bases.json) for versions, addresses and SHA-256 checksums.

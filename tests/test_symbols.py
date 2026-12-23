@@ -813,8 +813,9 @@ class Sync(unittest.TestCase):
             shutil.copytree(ROOT / "tools", root / "tools", ignore=shutil.ignore_patterns("node_modules", "__pycache__"))
             for name in ("families/iodine", "docs/reviews/02-fonts/iodine"):
                 shutil.copytree(ROOT / name, root / name)
-            (root / "system").mkdir()
-            shutil.copyfile(ROOT / "system/Iodine-Regular.ttf", root / "system/Iodine-Regular.ttf")
+            for name in ("system/Iodine-Regular.ttf", "pack/family-rows.json"):
+                (root / name).parent.mkdir()
+                shutil.copyfile(ROOT / name, root / name)
             pin = root / "families/iodine/source/symbols.json"
             pin.write_text('{"sdk":"main"}')
             result = subprocess.run(["bash", "-e", "-c", step["run"]], cwd=root,

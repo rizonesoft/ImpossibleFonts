@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.argon pack/bases.json#argon families/argon/source/build_argon.py families/argon/source/build_argon_1100.py families/argon/source/respace.py" digest=a9162a770426ba658c81984a6a26a89b833834e3 reviewed=2026-12-23 -->
 # Rebuild Argon 1.102
 
 Arimo upright and italic variable fonts. Both 1.000 intermediates are generated before fitting and hinting the eight static styles. See [the input pins](../../../pack/bases.json) for versions, addresses and SHA-256 checksums.

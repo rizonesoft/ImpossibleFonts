@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.barium pack/bases.json#barium families/barium/source/build_barium.py families/barium/source/respace.py" digest=5a9981d5347d27519d9ce3ea97fc0732 reviewed=2026-12-23 -->
 # Barium 1.002
 
 [Current pack checks](../../../docs/quality/barium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
@@ -62,7 +63,7 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
 2. **Bahnschrift's weights.** Barlow's weights do not line up with Bahnschrift's, so each Barium style starts
    from the nearest Barlow weight and width and its strokes were made slightly thinner or thicker, chosen by
    rendering the two side by side, until the text has the same darkness as the Bahnschrift style it replaces.
-3. **38 new characters per style**, for text that used to fall back to another font:
+3. **38 new signs and Latin letters per style**, for text that used to fall back to another font. The Greek and Cyrillic letters came later and have a part of their own:
    - 28 currency signs (₹ ₦ ₵ ₴ ₸ ₺ ₽ ₿ ₩ ₪ ₫ and others), taken from Argon and scaled to Barium's weight;
    - №, ⁰, ― (horizontal bar), ∶ (ratio), Ṣ ṣ and the African Latin letters Ɔ ɔ Ǝ ǝ, built from Barlow's own
      letters and marks.
@@ -72,14 +73,14 @@ A copy of the page and its web fonts is in `specimen/` (open `specimen/index.htm
 
 ## Metric compatibility with Bahnschrift
 
-Checked by script against the fifteen named Bahnschrift styles. Results are in
-`docs/checks/metric-check-1.000.txt`.
+Checked by script against the fifteen named Bahnschrift styles. The current results are in
+[the width audit](../../../docs/widths.md). `docs/checks/metric-check-1.000.txt` records the first build, before Greek and Cyrillic.
 
 - **Advance widths.** All 647 characters that Barium and Bahnschrift share have the same width, in all fifteen styles. That includes every Greek and Cyrillic letter of Barium.
 - **Line spacing.** The eight numeric fields agree with Bahnschrift. The useTypoMetrics flag differs, so applications may choose different metrics.
 - **How.** Each outline moved sideways, with the width change shared between its side bearings. Where a style
   was on the whole narrower than its Barlow width, the letters were first narrowed with their stems kept at
-  weight. Where a single character's width was too narrow (34 to 59 glyphs per style, mostly J T W Y, %,
+  weight. Where a single character's width was too narrow (34 to 100 glyphs per style, mostly J T W Y, %,
   fractions and currency signs, listed in `docs/checks/build-log-1.000.txt`), it was narrowed the same way.
   Kerning was adjusted so kerned pairs keep their spacing.
 - **Where matching Bahnschrift would harm Barlow's design:** nothing was left unmatched.
