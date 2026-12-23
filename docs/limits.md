@@ -1,4 +1,4 @@
-<!-- guide: sources="tools/limits.py substitution/45-impossible-os-fonts.conf" digest=ac28d5ed765fa9ad reviewed=2026-12-23 -->
+<!-- guide: sources="tools/limits.py substitution/45-impossible-os-fonts.conf" digest=ac28d5ed1895ad84 reviewed=2026-12-23 -->
 # Limits
 
 Every known limit of the collection, and why it stays. Each line says what you may notice, then the answer. The [family guides](../families/) describe the same limits in more detail, and a test keeps both lists the same length.
@@ -157,8 +157,7 @@ Every known limit of the collection, and why it stays. Each line says what you m
 
 ## Iodine
 
-1. Four of the 1,578 documented icons, U+F614 to U+F617, show an empty box or another font's icon. **Kept.** They stand for printing on one or two sides, and Impossible SDK has no drawing for them.
-2. Icons look like Windows 11's in Windows 10 apps. **Kept.** At 16 px the lines stay one pixel wide, as in Windows 11.
+1. Icons look like Windows 11's in Windows 10 apps. **Kept.** At 16 px the lines stay one pixel wide, as in Windows 11.
 
 ## Iridium
 

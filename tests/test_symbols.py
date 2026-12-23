@@ -270,7 +270,7 @@ class Symbols(unittest.TestCase):
                 shutil.copyfile(s.SOURCE / name, src / name)
             # The pictures of the finished font, named here and not taken from the tool.
             pictures = {name: f"picture {name}".encode() for name in
-                        ("icons16.png", "icons20.png", "icons32.png", "icons48.png", "changed.png")}
+                        ("icons16.png", "icons20.png", "icons32.png", "icons48.png", "changed.png", "houses.png")}
             for name, data in pictures.items():
                 (review / name).write_bytes(data)
 
@@ -640,7 +640,7 @@ class ImportedSymbols(unittest.TestCase):
         base = TTFont(desktop)
         for font in (base, TTFont(web)):
             self.assertEqual(font.getBestCmap(), expected)
-            self.assertEqual(font["name"].getDebugName(5), "Version 1.003")
+            self.assertEqual(font["name"].getDebugName(5), "Version 1.004")
             for notice in ("Copyright (c) 2020 Microsoft Corporation", "Copyright (c) 2026 Rizonesoft"):
                 for field in (0, 13):
                     self.assertIn(notice, font["name"].getDebugName(field))
@@ -659,6 +659,59 @@ class ImportedSymbols(unittest.TestCase):
                 self.assertEqual(font["EBDT"].strikeData[0][name].imageData,
                                  base["EBDT"].strikeData[0][name].imageData)
 
+    COPIES = {"desktop": "families/iodine/fonts/ttf/Iodine-Regular.ttf", "web": "families/iodine/fonts/woff2/Iodine-Regular.woff2",
+              "specimen": "families/iodine/specimen/f/Iodine-Regular.woff2", "site": "site/iodine/f/Iodine-Regular.woff2",
+              "pack": "system/Iodine-Regular.ttf"}
+    RELEASED = "025a9fb4ff2f683a32141d9376eb4b6365b0971c"  # Iodine 1.003.
+
+    @staticmethod
+    def released(path):
+        return subprocess.run(["git", "show", f"{ImportedSymbols.RELEASED}:{path}"], cwd=ROOT, check=True, capture_output=True).stdout
+
+    def test_the_font_before_is_refused_in_each_copy(self):
+        from fontTools.ttLib import TTFont
+        right = TTFont(ROOT / self.COPIES["desktop"])
+        points = {n[4:]: p for p, n in right.getBestCmap().items() if n.startswith("sdk.")}
+
+        def differs(data):
+            """Drawings of a copy that are not those of the desktop font, which the SDK pictures check above."""
+            with TTFont(io.BytesIO(data)) as font:
+                known, table = font.getBestCmap(), font["glyf"]
+                return {n for n, p in points.items() if p not in known or
+                        table[known[p]].getCoordinates(table) != right["glyf"]["sdk." + n].getCoordinates(right["glyf"])}
+
+        for label, path in self.COPIES.items():
+            with self.subTest(copy=label):
+                self.assertEqual(differs((ROOT / path).read_bytes()), set())
+                self.assertEqual(differs(self.released(path)) & {"Home", "HomeSolid", "HomeGroup", "RoamingDomestic", "SinglePortrait"},
+                                 {"Home", "HomeSolid", "HomeGroup", "RoamingDomestic", "SinglePortrait"})
+        with self.assertRaisesRegex(ValueError, "Home"):
+            self.check_ink(s.ft.Face(io.BytesIO(self.released(self.COPIES["desktop"]))))
+
+    def test_houses_have_a_point_and_a_full_width(self):
+        from fontTools.ttLib import TTFont
+
+        def faults(font, name, press=1):
+            glyph, table = font["glyf"]["sdk." + name], font["glyf"]
+            points = [(x, y * press) for x, y in glyph.getCoordinates(table)[0]]
+            xs, ys = zip(*points)
+            wide, high = max(xs) - min(xs), max(ys) - min(ys)
+            top = [x for x, y in points if y > max(ys) - high * 0.03]
+            found = []
+            if max(top) - min(top) > wide * 0.08 or abs(sum(top) / len(top) - (max(xs) + min(xs)) / 2) > wide * 0.02:
+                found.append("no point in the middle")
+            if not 1.04 < wide / high < 1.2:
+                found.append(f"width {wide / high:.2f} of the height")
+            return found
+
+        font, old = TTFont(ROOT / self.COPIES["desktop"]), TTFont(io.BytesIO(self.released(self.COPIES["desktop"])))
+        for name in ("Home", "HomeSolid"):
+            with self.subTest(name=name):
+                self.assertEqual(faults(font, name), [])
+                self.assertTrue(faults(old, name))
+                self.assertTrue(faults(font, name, 0.85))
+                self.assertTrue(faults(font, name, 1.15))
+
     def test_specimen_coverage(self):
         import csv
         home = s.SOURCE.parent
@@ -675,7 +728,11 @@ class ImportedSymbols(unittest.TestCase):
         filled |= {p[2:] for p, n in aliases.items() if n in approved}
         face = s.ft.Face(str(FIX / "Iodine-Regular.ttf"))
         self.assertEqual(gaps, {f"{p:04X}" for p in s.slots if f"{p:04X}" not in filled and not face.get_char_index(p)})
-        self.assertLessEqual({"F614", "F615", "F616", "F617"}, gaps)
+        manifest_names = {r["codepoint"][2:]: r["name"] for r in manifest}
+        orientations = {"F614": "DoublePortrait", "F615": "DoubleLandscape", "F616": "SinglePortrait", "F617": "SingleLandscape"}
+        for point, name in orientations.items():
+            self.assertEqual((manifest_names[point], slots[point]["mdl2_name"]), (name, name))
+            self.assertEqual(slots[point]["iodine_glyph"], "sdk." + name if name in approved else "")
         self.assertEqual(gaps, {k for k, v in slots.items() if not v["iodine_glyph"]})
         with (home / "docs/sources.csv").open() as f:
             rows = {int(r["codepoint"], 16): r for r in csv.DictReader(f)}
@@ -725,7 +782,7 @@ class ImportedSymbols(unittest.TestCase):
         import runpy
         import shutil
         mapping = json.loads((s.SOURCE.parent / "docs/iodine-map.json").read_text())
-        returned = {"E9AE", "EC57", "ED1F", "F136"}
+        returned = {"E9AE", "EC57", "ED1F", "F136", "F616"}  # The last is an orientation icon that a reviewer refuses.
         with (s.SOURCE.parent / "docs/codepoints.csv").open() as stream:
             s_points = {int(r["codepoint"], 16) for r in csv.DictReader(stream)}
         for cp in returned:
@@ -741,6 +798,8 @@ class ImportedSymbols(unittest.TestCase):
             self.assertEqual(gaps["E9AE"], "IME and keyboard keys")
             self.assertEqual(gaps["F136"], "Status overlays and badges")
             self.assertEqual(gaps["ED1F"], gaps["EC57"])
+            self.assertIn("F616", gaps)
+            self.assertNotIn("F617", gaps)
 
 class Sync(unittest.TestCase):
     def test_status_and_real_history(self):

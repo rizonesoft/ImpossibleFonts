@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.028 (23 December 2026)
+
+- Iodine 1.004 fills all 1,578 documented icons. The four that were empty, DoublePortrait, DoubleLandscape, SinglePortrait and SingleLandscape, have their own drawings. Home and three other house icons are wider, with a point at the top, so that they no longer look squashed. OverwriteWordsFill and PinyinIMELogo2 have small corrections.
+
 ## 2.027 (22 December 2026)
 
 - Iodine 1.003 carries the complete set of Impossible Symbols. It fills 1,574 of the 1,578 documented icons, up from 1,021, all with an SDK drawing. 24 drawings were refused in review, drawn again and then approved. Four icons have no drawing yet.

@@ -202,7 +202,7 @@ def exclusive():
 
 JOURNAL = "build/symbols-recovery.json"
 # Pictures of the finished font. They belong to its review, so installing a new set keeps them.
-FINISHED = {"icons16.png", "icons20.png", "icons32.png", "icons48.png", "changed.png"}
+FINISHED = {"icons16.png", "icons20.png", "icons32.png", "icons48.png", "changed.png", "houses.png"}
 
 
 def installed():

@@ -1456,10 +1456,10 @@ F605,,VerticalBatteryCharging8,VerticalBatteryCharging8,sdk.VerticalBatteryCh
 F606,,VerticalBatteryCharging9,VerticalBatteryCharging9,sdk.VerticalBatteryCharging9,,,SDK
 F607,,VerticalBatteryCharging10,VerticalBatteryCharging10,sdk.VerticalBatteryCharging10,,,SDK
 F608,,VerticalBatteryUnknown,VerticalBatteryUnknown,sdk.VerticalBatteryUnknown,,,SDK
-F614,,,DoublePortrait,,,,gap
-F615,,,DoubleLandscape,,,,gap
-F616,,,SinglePortrait,,,,gap
-F617,,,SingleLandscape,,,,gap
+F614,,,DoublePortrait,sdk.DoublePortrait,,,SDK
+F615,,,DoubleLandscape,sdk.DoubleLandscape,,,SDK
+F616,,,SinglePortrait,sdk.SinglePortrait,,,SDK
+F617,,,SingleLandscape,sdk.SingleLandscape,,,SDK
 F618,,SIMError,SIMError,sdk.SIMError,,,SDK
 F619,,SIMMissing,SIMMissing,sdk.SIMMissing,,,SDK
 F61A,,SIMLock,SIMLock,sdk.SIMLock,,,SDK

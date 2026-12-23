@@ -1469,6 +1469,10 @@
 .iodine-VerticalBatteryCharging9::before{content:"\f606"}
 .iodine-VerticalBatteryCharging10::before{content:"\f607"}
 .iodine-VerticalBatteryUnknown::before{content:"\f608"}
+.iodine-DoublePortrait::before{content:"\f614"}
+.iodine-DoubleLandscape::before{content:"\f615"}
+.iodine-SinglePortrait::before{content:"\f616"}
+.iodine-SingleLandscape::before{content:"\f617"}
 .iodine-SIMError::before{content:"\f618"}
 .iodine-SIMMissing::before{content:"\f619"}
 .iodine-SIMLock::before{content:"\f61a"}

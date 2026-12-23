@@ -5685,10 +5685,10 @@
       ],
       "mirror": false
     },
-    "sha256": "2a2ea95567e786222a25499f3dc862132ce4d9aa8bf91b90634b1afd05637c21",
+    "sha256": "b5ed9d1e4bee47cc3ee0403a5bc198f9b1d77295135efd58d8fd1ec131d5e23d",
     "artist": "Claude Opus",
     "judge": "Codex",
-    "date": "2026-12-17",
+    "date": "2026-12-23",
     "answers": {
       "meaning": true,
       "weight": true,
@@ -5697,11 +5697,11 @@
       "comparison": true
     },
     "judgment": "approve",
-    "reason": "Projecting eaves and an open door make the small house immediately recognizable.",
+    "reason": "The pitched roof and open doorway form a clear house silhouette at every size.",
     "reopened": null,
     "runner": "approve",
     "verdict": "approve",
-    "card_sha256": "bd16a0c27079c2a71c72fcb8a1b7973161aad20b2a8d9f49da3fd35228d8d5a2",
+    "card_sha256": "72eb67ffb1853484a9bc5ac4f782ca32d20a22ec1816d7b140d47e34cdf0544b",
     "message": null
   },
   "Play": {
@@ -14895,10 +14895,10 @@
       ],
       "mirror": false
     },
-    "sha256": "870083cde0acabc9e35775d6bcb6ff190c63c291b61f4527198c90b48bbe7107",
+    "sha256": "216776b16fbdcde6ba62ba54134b08d96bda9b30097522a816ecb7fa5b898f45",
     "artist": "Claude Opus",
     "judge": "Codex",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "answers": {
       "meaning": true,
       "weight": true,
@@ -14907,11 +14907,11 @@
       "comparison": true
     },
     "judgment": "approve",
-    "reason": "The pitched roof and open doorway give the house a clear silhouette even at sixteen pixels.",
+    "reason": "The solid house retains a distinct doorway and evenly projecting eaves on both grounds.",
     "reopened": null,
     "runner": "approve",
     "verdict": "approve",
-    "card_sha256": "7e254b4fee5bc944c367eed0b7bf3bfb72287ea9921dbf4a00a4aa84eeb5eae2",
+    "card_sha256": "12b197f121e596d400f9c8f2193ad0967ca398958148d8b58cae9ab306b55de5",
     "message": null
   },
   "ContactSolid": {
@@ -24685,10 +24685,10 @@
       ],
       "mirror": false
     },
-    "sha256": "e6b45a1b7680ed0df0d1330403823e7525f592ed2e403b04968a1ca8a506acf8",
+    "sha256": "727625d03d12b6d0c7236cb1a8a09b7a649cd29d8658b62c61534fe2bfd2fc8f",
     "artist": "Claude Opus",
     "judge": "Codex",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "answers": {
       "meaning": true,
       "weight": true,
@@ -24697,11 +24697,11 @@
       "comparison": true
     },
     "judgment": "approve",
-    "reason": "The downward arrow points squarely at the solid word block with two distinct letter shapes.",
+    "reason": "The downward arrow points clearly into the solid word block with its two contrasting letters.",
     "reopened": null,
     "runner": "approve",
     "verdict": "approve",
-    "card_sha256": "8251e22f1cf3cce0c529c68109515e67d2d24681638eec01c998e9bf8776ebad",
+    "card_sha256": "d94c120edf9a270ee2180a4736c510578e3838c540a9cfc172fdfef2b99b2e45",
     "message": null
   },
   "AddNewLine": {
@@ -35878,10 +35878,10 @@
       ],
       "mirror": false
     },
-    "sha256": "f2e5858237da2bbd87a6d90ec3d41a382157f9ea8f57e169f96e53ae2022ab58",
+    "sha256": "0664314697e56316cadbc2f304df4caaca8751f1f65d57f541b377e64f19e743",
     "artist": "Claude Opus",
     "judge": "Codex",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "answers": {
       "meaning": true,
       "weight": true,
@@ -35890,11 +35890,11 @@
       "comparison": true
     },
     "judgment": "approve",
-    "reason": "The reversed Pinyin letter stands out clearly against the solid square on both backgrounds.",
+    "reason": "The lowercase a and its horizontal tone mark remain distinct inside the filled square.",
     "reopened": null,
     "runner": "approve",
     "verdict": "approve",
-    "card_sha256": "e9225fe6896a97e4fe74cb6554d752b3091cac1fa71b1e1ea79999815d2b2136",
+    "card_sha256": "05afd19bccc8005a9f7b5b58466bbdd3341baa6500110b5408f95fec354d6a39",
     "message": null
   },
   "FuzzyReading": {
@@ -37235,10 +37235,10 @@
       ],
       "mirror": false
     },
-    "sha256": "01e06f7cd76403225a81a074fea4f15f5f73c4b5d5849088e023534039f22b31",
+    "sha256": "5db740c1d1443508068e7fb326220b204d16d55226a858f1ba117c778d979b80",
     "artist": "Claude Opus",
     "judge": "Codex",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "answers": {
       "meaning": true,
       "weight": true,
@@ -37247,11 +37247,11 @@
       "comparison": true
     },
     "judgment": "approve",
-    "reason": "The house silhouette and separate roaming letter remain readable together at the smallest size.",
+    "reason": "The roaming R occupies the lower right corner of the house with clear separation from the walls.",
     "reopened": null,
     "runner": "approve",
     "verdict": "approve",
-    "card_sha256": "04f8c207a21a4dc67eee62e6a457fdaae04042418ed1dc279ffcac3a7137bf89",
+    "card_sha256": "53a425b9399d3b83ee63eef6805415afdcbdd866cfd427199012556e81c0dba6",
     "message": null
   },
   "HomeGroup": {
@@ -37266,10 +37266,10 @@
       ],
       "mirror": false
     },
-    "sha256": "f15f3dce9a20cae6cf994bd4c9efa704c9fdd198f8309869d3f536ea8cbd0068",
+    "sha256": "6461b5745e27c1ee2b621c5fb9dbf47ccb6c48d52138788a2bf66ccc941ecd2f",
     "artist": "Claude Opus",
     "judge": "Codex",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "answers": {
       "meaning": true,
       "weight": true,
@@ -37278,11 +37278,11 @@
       "comparison": true
     },
     "judgment": "approve",
-    "reason": "The network branch beneath the roof communicates a home network more directly than the previous person symbol.",
+    "reason": "The branching network symbol communicates a home network more precisely than the previous person silhouette.",
     "reopened": null,
     "runner": "approve",
     "verdict": "approve",
-    "card_sha256": "f8efaf15976af57b6779415e31e002d9b2719346d41a99d14357d0552bda382d",
+    "card_sha256": "5009e78b29edb4add490c728d25fb3f6adff28b490e96a12f77379438ef09699",
     "message": null
   },
   "AddRemoteDevice": {
@@ -41496,6 +41496,122 @@
     "runner": "approve",
     "verdict": "approve",
     "card_sha256": "5adbea2ed55b37731b903b17865089014b52d9efa11e775eee42055c82d561ba",
+    "message": null
+  },
+  "SinglePortrait": {
+    "entry": {
+      "name": "SinglePortrait",
+      "codepoint": "U+F616",
+      "meaning": "one page, upright",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "145b26d4a381d906a5b3da3f27c6b59bcdc4b1c381e5d7728cf4a02140b3e676",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-23",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The tall rectangular outline has balanced margins and an unmistakable portrait orientation.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "c86317c99b74b6bbdef00c480727d878bfc23bcab64688577d457a3d1cea3484",
+    "message": null
+  },
+  "SingleLandscape": {
+    "entry": {
+      "name": "SingleLandscape",
+      "codepoint": "U+F617",
+      "meaning": "one page, on the side",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "2f4715e385de0784f6ba22fad17c1b4aa14145be5aff465fc0e5ced2503b575c",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-23",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The wide page outline stays centred with consistent edges and a generous open interior.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "a2012f85d20efe65638c8c589eb04fd15e64578d7f2e6f47882b287640598f52",
+    "message": null
+  },
+  "DoublePortrait": {
+    "entry": {
+      "name": "DoublePortrait",
+      "codepoint": "U+F614",
+      "meaning": "two pages, upright",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "7a8564c0092b0e1f531f2cb13b5f62d8a2d3e7ec9a25c76b27a02b05f6151d18",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-23",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "Two matching upright pages sit side by side with a visible gap even at sixteen pixels.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "d19bf7ee9a6080e955e184edc8ec7a7e0e36eea4ad7ac7e4f7e663fad118dc8e",
+    "message": null
+  },
+  "DoubleLandscape": {
+    "entry": {
+      "name": "DoubleLandscape",
+      "codepoint": "U+F615",
+      "meaning": "two pages, on the side",
+      "styles": [
+        "regular"
+      ],
+      "mirror": false
+    },
+    "sha256": "d7770bfc99503fe7dc77123aa3a12a536ad05a3c98d9ce9012c9cf2b34bbfcba",
+    "artist": "Claude Opus",
+    "judge": "Codex",
+    "date": "2026-12-23",
+    "answers": {
+      "meaning": true,
+      "weight": true,
+      "sharp16": true,
+      "geometry": true,
+      "comparison": true
+    },
+    "judgment": "approve",
+    "reason": "The stacked horizontal pages have aligned edges and enough space between them to read separately.",
+    "reopened": null,
+    "runner": "approve",
+    "verdict": "approve",
+    "card_sha256": "25f7003ef6b478a5d6607b889171068df26044b00051cd175f022fc10ce85cc2",
     "message": null
   },
   "LandscapeOrientation": {

@@ -76,10 +76,10 @@ pre{background:var(--soft);border-radius:8px;padding:14px;overflow-x:auto;font-s
 <h2>Every Segoe icon code point</h2>
 <div class="ctl">
 <label style="flex:1 1 300px">Search by name or code point<input id="q" placeholder="Settings, Wifi, E713"></label>
-<label>Show<select id="show"><option value="all">All code points</option><option value="filled">Filled only</option><option value="gap">Gaps only</option></select></label>
+<label>Show<select id="show"><option value="all">All code points</option><option value="filled">Filled only</option>{{GAPOPTION}}</select></label>
 <label>Size <span id="szv">32 px</span><input id="sz" type="range" min="16" max="64" value="32"></label>
 </div>
-<p class="note"><span class="key2"></span>Gap: no icon yet, so apps show an empty box or another font's icon there. The list shows Segoe names, plus SDK names for legacy aliases. Search also accepts SDK drawing names.</p>
+<p class="note">{{GAPKEY}}The list shows Segoe names, plus SDK names for legacy aliases. Search also accepts SDK drawing names.</p>
 <p id="count" class="note" role="status"></p>
 <div class="tiles" id="tiles"></div>
 <p style="text-align:center"><button id="more" style="font:600 15px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer">Show more</button></p>
@@ -97,8 +97,8 @@ pre{background:var(--soft);border-radius:8px;padding:14px;overflow-x:auto;font-s
 <h2>Coverage</h2>
 <div class="cols"><div>
 <p>Microsoft Learn documents {{TOTAL}} icon code points across the two Segoe fonts. Iodine fills {{FILLED}} of them ({{PCT}}%). {{SDK}} use approved Impossible SDK drawings. Search also covers {{ALIASES}} legacy aliases outside those lists.</p>
-<div class="bar"><i style="width:{{PCTW}}%"></i></div><p class="note">{{FILLED}} filled, the rest are gaps.</p>
-<p>Impossible SDK has no drawing for the rest. The full list is in docs/gaps.csv. Code points below U+E700 that Segoe fills but Microsoft doesn't document are not targeted.</p>
+<div class="bar"><i style="width:{{PCTW}}%"></i></div><p class="note">{{REST}}</p>
+<p>Code points below U+E700 that Segoe fills but Microsoft doesn't document are not targeted.</p>
 </div><div>
 <h3>Files in the docs folder</h3>
 <p>codepoints.csv lists all {{TOTAL}} code points with both Segoe names, the Iodine glyph and the Fluent source where applicable. sources.csv includes SDK names and legacy aliases. gaps.csv lists the missing ones by group. iodine.css gives a class for every filled name. coverage.txt has the counts.</p>
@@ -123,7 +123,7 @@ pre{background:var(--soft);border-radius:8px;padding:14px;overflow-x:auto;font-s
 <footer class="band"><div class="wrap">
 <h3>Licence and files</h3>
 <p>Iodine is built from Impossible SDK, Copyright (c) 2026 Rizonesoft, and Fluent UI System Icons, Copyright (c) 2020 Microsoft Corporation, under the MIT License, kept in the font and in LICENSE.txt. No outlines come from Segoe Fluent Icons or Segoe MDL2 Assets; only Microsoft's public list of code points and names was used to place the icons.</p>
-<p>The font (TrueType and WOFF2), docs, build scripts and the substitution rule are in the Impossible OS font folder under Iodine. Version 1.003 carries the complete set of Impossible Symbols.</p>
+<p>The font (TrueType and WOFF2), docs, build scripts and the substitution rule are in the Impossible OS font folder under Iodine. Version 1.004 carries the complete set of Impossible Symbols.</p>
 </div></footer>
 
 <script>

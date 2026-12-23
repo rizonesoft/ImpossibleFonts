@@ -67,8 +67,8 @@
   "families/gold/substitution/46-impossible-os-gold.conf": "fec256c04d8e89b19cdfa40b0330fbdda0881e755a53687c656dfb4579f2d44c",
   "families/indium/source/gen.py": "0de6ca37b867c967ac68b1f1906ad076eb27b16dcb16caa06c89322b1b95a641",
   "families/indium/source/template.html": "b34da949f3733572cd5987690713e411fb687b027d78518bedf31a6525ffe710",
-  "families/iodine/source/gen_specimen.py": "0901a86dcfe4521db21dc4e18a2a82433ff2ab94ec560ea7fcf5f86f6ff82edc",
-  "families/iodine/source/specimen_template.html": "129c8c0f2000d8f07444405749030ba8a3c639b06e90ce831134226edaa743e7",
+  "families/iodine/source/gen_specimen.py": "3bd093c79d33b6f06ec3cee783ddb65e4b7f5c21a1a614d1e6756f488be32071",
+  "families/iodine/source/specimen_template.html": "26ee19224b9b14e78d77a5074e64f9085652bc5ff1e7069ac3751e57f7a563ca",
   "families/iridium/docs/README.md": "507480a38de33ea3a3b682ca3fc11aec76be7fbff884f4a8a5b75eacaecfbece",
   "families/iridium/source/make_specimen.py": "a970e72b8bc605855506ddb7f707051069b7bf150012c9bca76a230c2afd97c8",
   "families/iridium/specimen/index.html": "953a9f7801017e1908712a29a0428fe8ac3345196900338ad13661702e0e9d71",
@@ -146,7 +146,7 @@
   "site/francium/index.html": "a85b3d5c3f990124c0c8d407bda15273cafff92d4f749852e6df6642605c5a62",
   "site/germanium/index.html": "49119f2bac3024973d542d6a9b1d1e2d78a3c6e915fdfc918f01b0b1b5d584c5",
   "site/gold/index.html": "854091e7b4b83bf9ec21a46ec868abe5b97c5ae77968e6025d42a1581743a8fe",
-  "site/index.html": "1829f5946110d7890093fba37d855e814e7cea8dd91b43ab536f01df1626b638",
+  "site/index.html": "b09b02adf8cf4b6988351313a076e527b29be76cf7282bc08b2c35de08a2fc63",
   "site/iridium/index.html": "4038b49c6926c655fce64eade3309cc8ccf0e8fe0db09ed9881439470b8e53cd",
   "site/lutetium-mono/index.html": "f73aaa3d790bd03c918797279ae00c63181c85bf3b7600633d034110663abd1d",
   "site/manganese-math/index.html": "aed02cf82bfd5f8f330457b025daf9971162ac4c5317c1354c90dc538a88b4d1",
@@ -161,7 +161,7 @@
   "site/titanium/index.html": "57b893d4a12dc6d06ad07a66db0d13ab125aa0257eac8f266e4900467d5cad65",
   "site/tungsten-dings/index.html": "e42425c6a048de9aba44bacfaf2efe5eed020c5836c3e659c51e28d1a99e8acc",
   "site/vanadium/index.html": "a5aa83932a03bcf6bfa1801982c8e55e8d53d02f0dd34ffdd6af8d6e746db8e6",
-  "substitution/45-impossible-os-fonts.conf": "57c9a4b2015db9fd647fe8e925635ab97857a1dd0af163a95bf7227a4b5f80c8",
-  "substitution/impossible-os-font-substitutes.reg": "aa2ac35da24f4272abe396d6e1ad044585eebe7753e26de184c51c2afc568780",
-  "system/impossible-os-font-substitutes.reg": "aa2ac35da24f4272abe396d6e1ad044585eebe7753e26de184c51c2afc568780"
+  "substitution/45-impossible-os-fonts.conf": "91cf0fe64afbaea9e440a3e6a126fdd1285d3db6c6f06907787c95278d640aa9",
+  "substitution/impossible-os-font-substitutes.reg": "d456af35c6da2fbc0da94b5f5cbfbf2d328987aee1317fdc3865e190e96a3a2a",
+  "system/impossible-os-font-substitutes.reg": "d456af35c6da2fbc0da94b5f5cbfbf2d328987aee1317fdc3865e190e96a3a2a"
 }

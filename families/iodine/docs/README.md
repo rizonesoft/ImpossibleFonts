@@ -1,5 +1,5 @@
-<!-- guide: sources="pack/families.json#families.iodine pack/bases.json#iodine families/iodine/source/build_iodine.py" digest=0b77896d8f0c9f93f5fad5d1 reviewed=2026-12-23 -->
-# Iodine 1.003
+<!-- guide: sources="pack/families.json#families.iodine pack/bases.json#iodine families/iodine/source/build_iodine.py" digest=64eceb808f0c9f938864b305 reviewed=2026-12-23 -->
+# Iodine 1.004
 
 [Current pack checks](../../../docs/quality/iodine.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
@@ -9,13 +9,13 @@ those fonts for a private-use code point, such as U+E713 for Settings or U+E8BB 
 icon at the same code points, so those apps show a matching picture instead of an empty box.
 [iodine.impossibleos.co](https://iodine.impossibleos.co/) shows every symbol with its name.
 
-- Version: 1.003 (22 December 2026).
+- Version: 1.004 (23 December 2026).
 - Base: **Impossible Symbols**, the icons of Impossible SDK (MIT, Copyright (c) 2026 Rizonesoft). Until version 1.002 most code points used **Fluent UI System Icons** by Microsoft, from the `@fluentui/react-icons` npm package 2.0.348. The recipe still reads them, to fall back on when a drawing fails review.
 - Licence: MIT (see `../LICENSE.txt`). Fluent UI System Icons is Copyright (c) 2020 Microsoft Corporation
   under the MIT License; that notice is kept in the font's copyright field and in LICENSE.txt, with
   "Modifications (c) 2026 Rizonetech / Impossible OS" added. MIT has no reserved names.
 - Manufacturer Rizonetech / Impossible OS (rizonetech.com), vendor ID `RZNT`, embedding allowed (fsType 0),
-  font revision 1.003.
+  font revision 1.004.
 - Microsoft Learn supplies the documented Segoe code points and names. Iodine sets an em advance for each icon and fits the open drawing to that cell. The build uses no Segoe font files or measurements.
 
 ## Styles
@@ -41,23 +41,23 @@ Microsoft Learn documents 1,578 icon code points across the two fonts.
 | | Documented | Filled in Iodine |
 |---|---|---|
 | Segoe Fluent Icons | 1,574 | 1,574 (100%) |
-| Segoe MDL2 Assets | 1,386 | 1,382 (99.7%) |
-| Both lists combined | 1,578 | **1,574 (99.7%)** |
+| Segoe MDL2 Assets | 1,386 | 1,386 (100%) |
+| Both lists combined | 1,578 | **1,578 (100%)** |
 
-Version 1.002 filled 1,021 of them. Impossible SDK now supplies all 1,574 assignments with 1,573 drawings: Windows lists DefenderApp at two code points. No Fluent drawing is left. Thirteen additional legacy aliases share approved glyphs outside the documented lists.
+Version 1.002 filled 1,021 of them. Impossible SDK now supplies all 1,578 assignments with 1,577 drawings: Windows lists DefenderApp at two code points. No Fluent drawing is left. Thirteen additional legacy aliases share approved glyphs outside the documented lists.
 
 See `sources.csv` for every source and alias, `codepoints.csv` for the two documented name lists, `gaps.csv` for the missing slots, `coverage.txt` for the counts and `iodine-map.json` for the mapping.
 
-### Gaps (4)
+### No gaps
 
-DoublePortrait, DoubleLandscape, SinglePortrait and SingleLandscape (U+F614 to U+F617) are empty, because Impossible SDK has no drawing for them.
+Every documented code point has its icon. The last four, DoublePortrait, DoubleLandscape, SinglePortrait and SingleLandscape (U+F614 to U+F617), came with version 1.004.
 
 ## What Iodine adds over its sources
 
 The SDK draws the symbols for its own programs. Iodine makes them a font that Windows programs can ask for by Segoe code point:
 
 1. Each approved drawing stands at the code points that Microsoft documents for its name.
-2. Every new or changed drawing was judged on its own at 16 to 80 px, on light and dark, by a reviewer of another model family than the artist. 24 of 1,573 were sent back and drawn again, and all passed the second time.
+2. Every new or changed drawing was judged on its own at 16 to 80 px, on light and dark, by a reviewer of another model family than the artist. 24 of the first 1,573 were sent back and drawn again, and all passed the second time. Version 1.004 draws six symbols again, among them Home with a wider house, and adds four.
 3. A **space** stands at U+0020 and U+00A0, as in the Segoe fonts.
 
 ## OpenType features
@@ -67,7 +67,7 @@ are the names of Impossible Symbols (for example `sdk.Settings`), so tools that 
 
 ## How it was checked
 
-Version 1.003 passed the coverage check at 20 px for every SDK drawing, in the desktop and web font: each pixel equals the SDK rendering. The [review sheets](../../../docs/reviews/02-fonts/iodine/) show every approved symbol at 16, 20, 32 and 48 px.
+Version 1.004 passed the coverage check at 20 px for every SDK drawing, in the desktop and web font: each pixel equals the SDK rendering. The [review sheets](../../../docs/reviews/02-fonts/iodine/) show every approved symbol at 16, 20, 32 and 48 px.
 
 Version 1.001 passed OTS for both formats. FreeType placed all mapped icons inside their horizontal cells at 9 through 16 px and at 20, 24, 32 and 64 px. The following review history describes version 1.000.
 
@@ -90,14 +90,12 @@ font named **Safe Iodine**, which shares the word but not the name; it won't be 
 
 ## Known rough edges
 
-- Four documented code points are gaps (above). Apps show an empty box there, or another installed icon
-  font's icon.
 - At 16 px the lines stay one pixel wide, so on Windows 10 style apps the icons look like Windows 11's.
 
 ## Specimen
 
 `../specimen/index.html` (open from a local web server so the font loads): search every Segoe code point by
-name, see what's filled and what's a gap. The same page is published as a private Claude page, linked from
+name, see its icon and where the icon comes from. The same page is published as a private Claude page, linked from
 `../specimen/README.md`.
 
 ## Install
@@ -108,7 +106,7 @@ name, see what's filled and what's a gap. The same page is published as a privat
 - **Web:** link `iodine.css` (adjust the font path inside it) and write
   `<span class="iodine iodine-Settings" aria-hidden="true"></span>`, or set `font-family: Iodine` and use
   the code point (`&#xE713;`). The CSS has a class for every Segoe Fluent Icons and Segoe MDL2 name that
-  Iodine fills (1,582 names).
+  Iodine fills (1,586 names).
 
 ## Substitution rule
 

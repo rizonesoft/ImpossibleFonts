@@ -146,12 +146,13 @@ def exercise(test, root, work, step):
             build()
             test.assertEqual((root / "system/Iodine-Regular.ttf").read_bytes(), original)
 
-        old = records.pop("Add")
+        # Every documented point is taken, so two of them become free before the fixture has names of its own there.
+        gone = {name: records.pop(name) for name in ("Add", "DoubleLandscape", "DoublePortrait")}
+        old = gone["Add"]
         for path in list(files):
-            if "/Add." in path:
+            if Path(path).name.split(".")[0] in gone:
                 files.pop(path)
                 (repo / path).unlink()
-        # The SDK has no drawing for U+F614 to U+F617.
         row = dict(old["entry"], name="FixturePlus", codepoint="U+F614", styles=["regular"])
         files[s.drawing("FixturePlus")] = (src / "sdk" / s.drawing("Add")).read_bytes()
         files["icons/regular/FixturePlus.svg"] = files[s.drawing("FixturePlus")].replace(b"0 0 20 20", b"0 0 16 16")
@@ -169,12 +170,12 @@ def exercise(test, root, work, step):
         files["icons/review/artists.json"] = json.dumps({k: r["artist"] for k, r in records.items()}).encode()
         snapshot()
         status("new (2): FixturePlus, FixtureSecond")
-        status("removed (1): Add")
+        status("removed (3): Add, DoubleLandscape, DoublePortrait")
         (draft / "approvals.json").write_text(json.dumps(records))
         with test.assertRaisesRegex(ValueError, "removal"):
             s.install(draft)
-        pin["removals"] = [dict(name="Add", sdk=pin["sdk"], previous=old["sha256"], judge="Codex",
-                                verdict="remove", reason="Fixture removal")]
+        pin["removals"] = [dict(name=name, sdk=pin["sdk"], previous=record["sha256"], judge="Codex",
+                                verdict="remove", reason="Fixture removal") for name, record in gone.items()]
         (draft / "symbols.json").write_text(json.dumps(pin))
         approved = [n for n, r in records.items() if r["verdict"] == "approve"]
         cards = root / "build/review-cards"
@@ -233,12 +234,12 @@ def exercise(test, root, work, step):
         population.setUp()
         population.test_pinned_population()
         test.assertEqual(len(s.decode((src / "approvals.json").read_bytes())), len(s.decode(previous[
-            "families/iodine/source/approvals.json"])) + 1)
+            "families/iodine/source/approvals.json"])) - 1)
         # Between the two publication steps the old font does not match the new records.
         error = io.StringIO()
         with contextlib.redirect_stderr(error):
             test.assertEqual(s.main(["status"]), 1)
-        test.assertRegex(error.getvalue(), "Add|Fixture")
+        test.assertRegex(error.getvalue(), "Add|Double|Fixture")
         build()
         status("current 0")
         with TTFont(root / "system/Iodine-Regular.ttf") as font:

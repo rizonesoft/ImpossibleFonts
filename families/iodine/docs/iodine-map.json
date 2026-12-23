@@ -11871,6 +11871,38 @@
   "transform": "",
   "how": "SDK"
  },
+ "F616": {
+  "segoe": null,
+  "mdl2": "SinglePortrait",
+  "glyph": "sdk.SinglePortrait",
+  "source": "SinglePortrait",
+  "transform": "",
+  "how": "SDK"
+ },
+ "F617": {
+  "segoe": null,
+  "mdl2": "SingleLandscape",
+  "glyph": "sdk.SingleLandscape",
+  "source": "SingleLandscape",
+  "transform": "",
+  "how": "SDK"
+ },
+ "F614": {
+  "segoe": null,
+  "mdl2": "DoublePortrait",
+  "glyph": "sdk.DoublePortrait",
+  "source": "DoublePortrait",
+  "transform": "",
+  "how": "SDK"
+ },
+ "F615": {
+  "segoe": null,
+  "mdl2": "DoubleLandscape",
+  "glyph": "sdk.DoubleLandscape",
+  "source": "DoubleLandscape",
+  "transform": "",
+  "how": "SDK"
+ },
  "ECCD": {
   "segoe": "ExploreContent",
   "mdl2": "ExploreContent",

@@ -31,6 +31,10 @@ for alias in aliases:
 page = open(sys.argv[2], encoding='utf-8').read()
 for k, v in stats.items():
     page = page.replace('{{%s}}' % k.upper(), '{:,}'.format(v))
+gaps = len(rows) - filled
+page = page.replace('{{GAPOPTION}}', '<option value="gap">Gaps only</option>' if gaps else '')
+page = page.replace('{{GAPKEY}}', '<span class="key2"></span>Gap: no icon yet, so apps show an empty box or another font\'s icon there. ' if gaps else '')
+page = page.replace('{{REST}}', f'{filled:,} filled. The other {gaps} are listed in docs/gaps.csv.' if gaps else 'Every documented code point has its icon.')
 page = page.replace('{{DATA}}', json.dumps(D, separators=(',', ':')))
 page = page.replace('{{PCTW}}', str(round(100 * filled / len(rows), 1)))
 open(sys.argv[3], 'w', encoding='utf-8').write(page)

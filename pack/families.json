@@ -470,7 +470,7 @@
       "replaces": "Segoe Fluent Icons, Segoe MDL2 Assets",
       "base": "Impossible SDK",
       "widths": "One em per icon with ink inside the cell",
-      "version": "1.003",
+      "version": "1.004",
       "licence": "MIT",
       "licence_files": [
         "LICENSE.txt"

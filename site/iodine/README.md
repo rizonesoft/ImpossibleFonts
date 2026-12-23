@@ -1,4 +1,4 @@
-<!-- guide: sources="families/iodine/source/gen_specimen.py" digest=be2ac478 reviewed=2026-12-23 -->
+<!-- guide: sources="families/iodine/source/gen_specimen.py" digest=054b8b38 reviewed=2026-12-23 -->
 # Iodine specimen
 
 Private specimen page: https://claude.ai/artifact/CiE5wXMZG8i1EhKCBvXqUJ

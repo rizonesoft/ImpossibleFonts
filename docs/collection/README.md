@@ -1,4 +1,4 @@
-<!-- guide: sources="pack/families.json system/manifest.json" digest=f9e00f8f340bb402 reviewed=2026-12-23 -->
+<!-- guide: sources="pack/families.json system/manifest.json" digest=cfa3e7ade99bae2e reviewed=2026-12-23 -->
 # Impossible OS system fonts 2.000
 
 > As delivered on 15 December 2026 with version 2.000. In this repository a family folder such as `argon/` is `families/argon/`, the substitution files are in `substitution/`, and the family zips are not kept. The current overview is the [README](../../README.md), and the [width audit](../widths.md) has the measured widths.
@@ -34,7 +34,7 @@ All 35 families now have [installed pack reports](../rebuild.md#checking-the-ins
 | 15 | Cesium | Century Gothic | TeX Gyre Adventor | 98.8 to 99.7% | 2.002 | GUST |
 | 16 | Copper | Comic Sans MS, Comic Sans | Comic Neue, Playpen Sans | 98 to 99% | 1.002 | OFL 1.1 |
 | 17 | Manganese Math | Cambria Math | STIX Two Math | Line spacing only | 1.001 | OFL 1.1 |
-| 18 | Iodine | Segoe Fluent Icons, MDL2 Assets | SDK, Fluent | 1 em | 1.003 | MIT |
+| 18 | Iodine | Segoe Fluent Icons, MDL2 Assets | SDK, Fluent | 1 em | 1.004 | MIT |
 | 19 | Neon | Segoe UI Emoji | Noto Color Emoji | Its own | 1.000 | OFL 1.1 |
 | 20 | Neodymium | 15 CJK fonts | Noto Sans CJK | See below | 1.001 | OFL 1.1 |
 | 21 | Tungsten Dings, 2 and 3 | Wingdings, 2 and 3 | Noto symbol fonts | Width match | 1.002 | OFL 1.1 |

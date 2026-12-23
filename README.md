@@ -1,4 +1,4 @@
-<!-- guide: sources="pack/about.json system/manifest.json tools/pack.py" digest=56376faa340bb402603d2468 reviewed=2026-12-23 -->
+<!-- guide: sources="pack/about.json system/manifest.json tools/pack.py" digest=56376faae99bae2e603d2468 reviewed=2026-12-23 -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="identity/impossible-fonts/banner-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="identity/impossible-fonts/banner-light.png">

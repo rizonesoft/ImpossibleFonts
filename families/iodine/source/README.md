@@ -1,4 +1,4 @@
-<!-- guide: sources="pack/families.json#families.iodine pack/bases.json#iodine families/iodine/source/build_iodine.py" digest=0b77896d8f0c9f93f5fad5d1 reviewed=2026-12-23 -->
+<!-- guide: sources="pack/families.json#families.iodine pack/bases.json#iodine families/iodine/source/build_iodine.py" digest=64eceb808f0c9f938864b305 reviewed=2026-12-23 -->
 # Building Iodine
 
 The drawings are Impossible Symbols, copied from Impossible SDK into `sdk/`. Fluent UI System Icons Regular and Filled from @fluentui/react-icons 2.0.348 (MIT) are read for the scale and stand in for a drawing that was refused. The scale depends on their bounds and the available cell.
