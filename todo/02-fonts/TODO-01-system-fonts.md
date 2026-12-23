@@ -599,7 +599,7 @@ Impossible SDK `9d471f88` and later commits changed 29 drawings since the pin `f
 - [x] Look at each changed symbol in the built font at 16, 20 and 32 px beside the released one. Done when: the sheet holds exactly the changed and new names, new ones beside an empty place, and it and what it shows are in `docs/reviews/02-fonts/iodine/`, where a later install keeps them. Cheaper substitute: judge the SVG files alone.
 - [x] Look at the ten houses at the sizes of rule 3. Done when: `docs/reviews/02-fonts/iodine/` holds the picture, and the test of rule 11 passes for Home and HomeSolid. Cheaper substitute: the sheet of all changes.
 - [x] Publish with `tools/iodine.py`. Done when: an isolated rebuild equals the published files, the fault tests of both writers pass, and `python3 tools/symbols.py status` reports the pin without drift. Cheaper substitute: copy the files by hand.
-- [ ] Commit: `iodine: the next SDK drawings and the orientation icons`
+- [x] Commit: `iodine: the next SDK drawings and the orientation icons`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p "test_symbol*.py"` passes on the new font and rejects the released one in each of the five copies.
 
