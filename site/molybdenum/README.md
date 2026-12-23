@@ -1,3 +1,4 @@
+<!-- guide: sources="families/molybdenum/source/gen_specimen.py" digest=64e22fc8 reviewed=2026-12-23 -->
 # Molybdenum specimen
 
 Private specimen page: https://claude.ai/artifact/L7jovc58Fnz32xHjBwwxpT

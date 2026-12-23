@@ -1,11 +1,14 @@
 """The rows of the family map: their form, what lacks one, each state of each kind, and one message for each state."""
 import copy
+import importlib.util
 import io
 import json
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -24,6 +27,14 @@ import web  # noqa: E402
 
 ROWS = json.loads((ROOT / tool.ROWS).read_text())
 OLD, NEW, TREE = "a" * 40, "b" * 40, "c" * 40
+
+
+def load(name):
+    """A second copy of a tool, made with the rows of the moment."""
+    spec = importlib.util.spec_from_file_location("second_" + name, ROOT / f"tools/{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 class Net:
@@ -168,8 +179,26 @@ class Rows(unittest.TestCase):
         with self.assertRaises(ValueError):
             tool.rows(self.root)
 
+    def test_no_row_can_go_unseen(self):
+        """Every row, whatever its kind and side, is found again without looking at it."""
+        for number, row in enumerate(ROWS):
+            with self.subTest(row=tool.label(row)):
+                self.assertNotEqual(tool.without(self.root, ROWS[:number] + ROWS[number + 1:]), [])
+
+    def test_an_address_has_one_home(self):
+        page = next(row for row in ROWS if row["to"] == "https://sdk.impossibleos.co/")
+        self.write([{**page, "to": "https://other.impossibleos.co/"}])
+        with self.assertRaisesRegex(ValueError, "site/family.json"):
+            tool.rows(self.root)
+        text = (self.root / facts.FAMILY).read_text()
+        (self.root / facts.FAMILY).write_text(text.replace("https://sdk.", "https://other."))
+        self.assertEqual(len(tool.rows(self.root)), 1)
+
     def test_a_thing_without_a_row_and_a_row_without_its_thing(self):
         self.assertEqual(tool.without(self.root, ROWS), [])
+        with patch.object(tool, "things", wraps=tool.things) as counted:
+            tool.without(self.root, ROWS)
+        self.assertEqual(counted.call_count, 1)
         for gone, words in ((0, "pin families/iodine/source/symbols.json sdk: no row"),
                             ([n for n, r in enumerate(ROWS) if r["to"].endswith("sdk/icons")][0], "copy families/iodine/source/sdk/icons/manifest.json: no row"),
                             ([n for n, r in enumerate(ROWS) if r["to"] == "https://fonts.impossibleos.co/"][0], "live https://fonts.impossibleos.co/: no row"),
@@ -209,7 +238,7 @@ class Rows(unittest.TestCase):
 
 class States(Rows):
     """Each kind in each state, with the siblings planted."""
-    test_form = test_a_thing_without_a_row_and_a_row_without_its_thing = test_equal_file_of_a_sibling = None
+    test_form = test_no_row_can_go_unseen = test_an_address_has_one_home = test_a_thing_without_a_row_and_a_row_without_its_thing = test_equal_file_of_a_sibling = None
 
     def look(self, row, net):
         return tool.Look(self.root, ROWS, siblings.Siblings(get=net, token="")).one(row)
@@ -235,10 +264,17 @@ class States(Rows):
     def test_the_copy_in_the_system(self):
         import os_sync
         row = self.row("pin", "todo/imports.json")
-        with patch.object(os_sync, "look", return_value=("not-registered", "x")):
+        with patch.object(os_sync, "compare", return_value=("not-registered", "x")):
             self.assertEqual(self.look(row, Net()), ("not-registered", "x"))
-        with patch.object(os_sync, "git", side_effect=os_sync.SyncError("no route")):
-            self.assertEqual(self.look(row, Net()), ("unreachable", "no route"))
+        net = Net()
+        net.heads["impossible-os"] = OSError("no route")
+        self.assertEqual(self.look(row, net)[0], "unreachable")
+        net = Net()
+        self.assertEqual(self.look(row, net)[0], "changed")  # The file with the pins is gone.
+        net.files["impossible-os", NEW, "todo/imports.json"] = b'{"sources": {}}'
+        net.trees["impossible-os", NEW] = {"a": TREE}
+        self.assertEqual(self.look(row, net)[0], "not-registered")
+        self.assertTrue(all(limit == siblings.LIMIT and seconds <= siblings.REQUEST for _, limit, seconds in net.asked))
 
     def test_copy(self):
         row, net = self.row("copy", "families/iodine/source/sdk/icons"), Net()
@@ -251,6 +287,37 @@ class States(Rows):
         net.trees["ImpossibleSDK", pin] = HTTPError("x", 500, "", Message(), None)
         self.assertEqual(self.look(row, net)[0], "unreachable")
 
+    def test_a_copy_outside_the_pinned_path_follows_main(self):
+        """The licence of the owner may change while the pinned drawings stand still."""
+        row, net = self.row("copy", "families/iodine/source/sdk/LICENSE"), Net()
+        pin = json.loads((self.root / ROWS[0]["to"]).read_text())["sdk"]
+        blob = self.git("rev-parse", "HEAD:" + row["to"]).strip()
+        net.trees.update({("ImpossibleSDK", pin): {"LICENSE": blob, "icons": OLD}, ("ImpossibleSDK", NEW): {"LICENSE": blob, "icons": OLD}})
+        self.assertEqual(self.look(row, net), ("in step", ""))
+        net.trees["ImpossibleSDK", NEW] = {"LICENSE": TREE, "icons": OLD}
+        self.assertEqual(self.look(row, net)[0], "changed")
+
+    def test_a_link_in_the_place_of_a_copy(self):
+        row, net = self.row("copy", "families/iodine/source/sdk/LICENSE"), Net()
+        place = self.root / row["to"]
+        net.trees["ImpossibleSDK", NEW] = {"LICENSE": self.git("rev-parse", "HEAD:" + row["to"]).strip()}
+        (self.root / "outside").write_bytes(place.read_bytes())
+        place.unlink()
+        place.symlink_to(self.root / "outside")
+        self.assertEqual(self.look(row, net)[0], "changed")
+        self.assertIn("a row without its file", "\n".join(tool.without(self.root, ROWS)))
+
+    def test_a_damaged_map_stops_no_other_row(self):
+        row, net = self.row("copy", "site/family.json"), Net()
+        good = {"name": "A", "repository": None, "site": None}
+        for damaged in ([], {}, {"members": [{"repository": 123}], "rows": []}, {"members": [{**good, "site": []}], "rows": []}, {"members": [good], "rows": [1]},
+                        {"members": [good], "rows": [{"kind": ["pin"], "owner": "ImpossibleFonts", "consumer": "x", "to": "y"}]}, {"members": {}, "rows": {}}, {"members": [good]}):
+            with self.subTest(damaged=damaged):
+                net.files["ImpossibleSDK", NEW, "site/family.json"] = json.dumps(damaged).encode()
+                self.assertEqual(self.look(row, net)[0], "changed")
+        with patch.object(tool.Look, "map", side_effect=AttributeError("odd")):
+            self.assertEqual(self.look(row, net), ("changed", "AttributeError: odd"))
+
     def test_the_map(self):
         row, net = self.row("copy", "site/family.json"), Net()
         self.assertEqual(self.look(row, net)[0], "in step")  # There is no map yet.
@@ -261,7 +328,14 @@ class States(Rows):
         def said():
             net.files["ImpossibleSDK", NEW, "site/family.json"] = json.dumps({"members": members, "rows": theirs}).encode()
             return self.look(row, net)
+        state, sentence = said()  # They know nothing of us, and each of our rows is missing.
+        self.assertEqual(state, "changed")
+        self.assertIn(f"{len(ROWS)} differences", sentence)
+        theirs += copy.deepcopy(ROWS)
         self.assertEqual(said(), ("in step", ""))
+        gone = theirs.pop()
+        self.assertIn(f"{tool.label(gone)}: a row in our list and none in theirs", said()[1])
+        theirs.append(gone)
         right = copy.deepcopy(members)
         for field, value, words in (("site", "https://new.impossibleos.co/", "address is"), ("site", None, "linked is"), ("name", "Other", "name is"),
                                     ("repository", "https://github.com/rizonesoft/Other", "only in our list")):
@@ -271,8 +345,9 @@ class States(Rows):
                 self.assertEqual(state, "changed")
                 self.assertIn(words, sentence)
                 members[:] = copy.deepcopy(right)
-        page = next(row for row in ROWS if row["kind"] == "live")
-        theirs += [dict(ROWS[0]), {**page, "from": "tools/site.py", "args": ["{out}"]}, {**ROWS[0], "consumer": "Iodine", "to": "elsewhere"}]
+        page = next(row for row in theirs if row["kind"] == "live")
+        page.update({"from": "tools/site.py", "args": ["{out}"]})
+        theirs.append({**ROWS[0], "consumer": "Iodine", "to": "elsewhere"})
         self.assertEqual(said(), ("in step", ""))
         for change, words in (({"key": ["other"]}, "key is ['sdk'] here"), ({"from": "icons/regular"}, "from is 'icons' here"),
                               ({"review": None}, "review is True here"), ({"to": "families/iodine/other"}, "a row in their list and none in ours")):
@@ -304,6 +379,14 @@ class States(Rows):
         page = self.root / "docs/widths.md"
         page.write_text(page.read_text().replace("## Argon ", "## Argon 9", 1))
         self.assertIn("Argon is version", self.look(row, Net())[1])
+        page.write_text("")  # Half a report is no report.
+        state, sentence = self.look(row, Net())
+        self.assertEqual(state, "changed")
+        self.assertIn("docs/widths.md says nothing", sentence)
+        for faults, state in (([], "in step"), (["site/argon/index.html"], "changed")):
+            with patch.object(tool, "site_tool") as site:
+                site.return_value.drift.return_value = (faults, 41)
+                self.assertEqual(self.look(self.row("made", "site"), Net())[0], state)
 
     def test_live(self):
         import links
@@ -353,7 +436,7 @@ class States(Rows):
         import site_live
         started = time.monotonic()
         with patch.object(site_live, "listing", return_value={}), patch.object(site_live, "tried", side_effect=TimeoutError("silence")), \
-                patch.object(os_sync, "OS_REMOTE", "file:///nowhere"):
+                patch.object(os_sync, "git", side_effect=AssertionError("the OS is read through the siblings alone")):
             found, extra = tool.status(self.root, family)
         self.assertLess(time.monotonic() - started, 60)
         self.assertEqual(len(found), len(ROWS) + 1)
@@ -372,17 +455,20 @@ class States(Rows):
         self.assertEqual([message[0] for message in sent], ["impossible-os"])
         tool.tell([(theirs, "changed", "no link")], send, folder)
         self.assertEqual(len(sent), 1)
+        tool.tell([(theirs, "changed", "another sentence")], send, folder)
+        self.assertEqual(len(sent), 1)  # The same state in other words is no news.
         works[0] = False
-        self.assertEqual(tool.tell([(theirs, "changed", "another")], send, folder), [tool.label(theirs)])
+        self.assertEqual(tool.tell([(theirs, "drift", "x")], send, folder), [tool.label(theirs)])
         works[0] = True
-        self.assertEqual(tool.tell([(theirs, "changed", "another")], send, folder), [])
+        self.assertEqual(tool.tell([(theirs, "drift", "x")], send, folder), [])
         self.assertEqual(len(sent), 3)
         tool.tell([(theirs, "unreachable", "silence")], send, folder)
-        tool.tell([(theirs, "changed", "another")], send, folder)
+        tool.tell([(theirs, "drift", "x")], send, folder)
         self.assertEqual(len(sent), 3)  # Silence in between is no new state.
         tool.tell([(theirs, "in step", "")], send, folder)
-        tool.tell([(theirs, "changed", "another")], send, folder)
+        tool.tell([(theirs, "drift", "x")], send, folder)
         self.assertEqual(len(sent), 4)
+        self.assertEqual(len({message[3] for message in sent}), 3)  # The message that failed keeps its key, and each new one has its own.
         self.assertEqual(set(tool.LANES), {row["consumer"] if row["owner"] == tool.OURS else row["owner"] for row in ROWS} - {tool.OURS})
 
     def test_an_outage_counts_after_a_day(self):
@@ -425,11 +511,106 @@ class States(Rows):
         rows[0]["owner"] = "Iodine"
         next(row for row in rows if row["to"] == "todo/imports.json")["consumer"] = "Iodine"
         self.write(rows)
-        self.assertEqual(siblings.repository("families/iodine/source/symbols.json", self.root), "Iodine")
-        self.assertEqual(siblings.repository("todo/imports.json", self.root), "Iodine")
+        self.assertEqual(siblings.row(self.root, kind="pin", to="families/iodine/source/symbols.json")["owner"], "Iodine")
+        self.assertEqual(siblings.row(self.root, kind="pin", owner="ImpossibleFonts")["consumer"], "Iodine")
+        with self.assertRaises(ValueError):
+            siblings.row(self.root, kind="pin", to="gone")
+        moved = [{**row, "from": "drawings"} if row["to"].endswith("symbols.json") else {**row, "to": "other/pins.json"} if row["to"] == "todo/imports.json" else row for row in ROWS]
+        with patch.object(siblings, "row", side_effect=lambda **want: next(row for row in moved if all(row.get(k) == v for k, v in want.items()))):
+            self.assertEqual((load("sdk_history").ICONS, load("os_sync").IMPORTS), ("drawings", "other/pins.json"))
         for name in ("os_sync", "sdk_history", "symbols", "links"):
             text = (ROOT / f"tools/{name}.py").read_text()
+            self.assertNotIn("todo/imports.json\")", text, name)
             self.assertNotRegex(text, r"rizonesoft/(?:ImpossibleSDK|impossible-os|ImpossibleBrand)", name)
+
+
+class Time(unittest.TestCase):
+    """The slow paths themselves: a server that says a letter now and then, and a net that never answers."""
+
+    def drip(self, first=b""):
+        server = socket.create_server(("127.0.0.1", 0))
+        self.addCleanup(server.close)
+
+        def serve():
+            while True:
+                try:
+                    line, _ = server.accept()
+                except OSError:
+                    return
+                threading.Thread(target=talk, args=(line,), daemon=True).start()
+
+        def talk(line):
+            with line:
+                try:
+                    line.sendall(first)
+                    for _ in range(200):
+                        line.sendall(b"x")
+                        time.sleep(0.05)
+                except OSError:
+                    pass
+        threading.Thread(target=serve, daemon=True).start()
+        return server.getsockname()[1]
+
+    def test_the_number_that_was_checked_is_the_one_that_is_called(self):
+        """A name that means another number a moment later leads nowhere else."""
+        numbers, called = iter(("1.1.1.1", "127.0.0.1", "127.0.0.1")), []
+
+        def resolve(host, *_, **__):
+            return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (next(numbers), 443))]
+
+        def connect(place, *_, **__):
+            called.append(place)
+            raise ConnectionRefusedError("planted")
+        with patch.object(web.socket, "getaddrinfo", resolve), patch.object(web.socket, "create_connection", connect), self.assertRaises(ConnectionRefusedError):
+            web.visit("https://example.org/", 5)
+        self.assertEqual(called, [("1.1.1.1", 443)])
+        self.assertEqual(next(numbers), "127.0.0.1")
+
+    def plain(self, port):
+        class Known(web.Plain):
+            def __init__(self, host, numbers, line, timeout):
+                super().__init__("127.0.0.1", port, timeout=timeout)
+                self.owner = line
+        return patch.object(web, "Known", Known)
+
+    def test_a_redirect_is_checked_and_its_body_is_not_read(self):
+        port = self.drip(b"HTTP/1.1 302 Found\r\nLocation: https://127.0.0.1/\r\nContent-Length: 1000000\r\n\r\n")
+        begin = time.monotonic()
+        with self.plain(port), self.assertRaisesRegex(ValueError, "private"):
+            web.visit("https://1.1.1.1/", 5)
+        port = self.drip(b"HTTP/1.1 302 Found\r\nLocation: https://1.1.1.1/on\r\nContent-Length: 1000000\r\n\r\n")
+        with self.plain(port), self.assertRaisesRegex(OSError, "too many"):
+            web.visit("https://1.1.1.1/", 5)
+        self.assertLess(time.monotonic() - begin, 4)
+
+    def test_a_visit_ends_in_time(self):
+        for what, port, more in (("headers", self.drip(b"HTTP/1.1 200 OK\r\nX: "), self.plain), ("handshake", self.drip(), None)):
+            with self.subTest(what=what):
+                begin, real = time.monotonic(), socket.create_connection
+                held = more(port) if more else patch.object(web.socket, "create_connection", lambda _place, *rest, **named: real(("127.0.0.1", port), *rest, **named))
+                with held, self.assertRaises((OSError, web.HTTPException)):
+                    web.visit("https://1.1.1.1/", 0.5)
+                self.assertLess(time.monotonic() - begin, 2.5)
+
+    def test_a_stalled_net_ends_the_whole_look(self):
+        """Every reader below status shares its time: siblings, links, the system and the live site."""
+        import site_live
+        asked, clock = [], time.monotonic
+
+        def stall(url, limit, seconds, *_, **__):
+            asked.append(seconds)
+            time.sleep(min(seconds, 0.2))
+            raise TimeoutError("stall")
+        family = siblings.Siblings(get=stall, token="")
+        family.end = clock() + 1
+        begin, before = clock(), site_live.end
+        with patch.object(web, "read", stall), patch.object(site_live, "PAUSE", 0), patch.object(tool.Look, "made", return_value=("in step", "")), \
+                patch.object(tool.Look, "docs", return_value=("in step", "")):
+            found, _ = tool.status(ROOT, family)
+        self.assertLess(clock() - begin, 15)
+        self.assertLessEqual(max(asked), 1)
+        self.assertEqual(site_live.end, before)
+        self.assertEqual([(tool.label(row), sentence) for row, state, sentence in found if row["kind"] in ("pin", "copy", "live") and state != "unreachable"], [])
 
 
 class Workflows(unittest.TestCase):

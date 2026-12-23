@@ -10,6 +10,7 @@ Exit 0: all in step. 1: something is behind or changed. 2: something could not b
 Nothing is repaired here, and no sibling is ever changed."""
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -17,7 +18,6 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from functools import partial
 from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError
@@ -31,9 +31,12 @@ ROOT = Path(__file__).resolve().parents[1]
 ROWS, OURS, OWNER = "pack/family-rows.json", "ImpossibleFonts", "rizonesoft/"
 NEED = {"copy": {"from"}, "pin": {"from", "key"}, "made": {"from"}, "live": set(), "docs": set()}
 MAY = {"copy": {"part", "review"}, "pin": {"review"}, "made": {"args"}}  # review: it moves only after a judgement.
+GOOD = {"in step", "current"}
 WRONG = {"behind", "changed", "missing", "drift"}
 ADDRESS = re.compile(r"https://(?:[a-z0-9]+\.)?impossibleos\.co/|https://github\.com/rizonesoft/[A-Za-z0-9-]+")
 DAY = 24 * 3600
+REPORTS = ("docs/widths.md", "docs/quality")
+PACK = ("impossible-os", "todo/imports.json", ("sources", "impossible-fonts", "commit"))  # Where Impossible OS notes the pack that it took.
 
 
 def git(root, *arguments):
@@ -48,8 +51,15 @@ def names(root):
     return {OURS} | {one["repository"].removeprefix(OWNER) for one in facts.members(root)}
 
 
+def homes(root):
+    """The public addresses of each repository. An address changes in site/family.json, and a row that has another one is refused."""
+    found = {one["repository"].removeprefix(OWNER): [one["address"]] for one in facts.members(root)}
+    found[OURS] = [facts.document(root, "pack/about.json", dict)["homepage"]]
+    return {name: [*some, f"https://github.com/{OWNER}{name}"] for name, some in found.items()}
+
+
 def rows(root, data=None):
-    found, known, seen = facts.document(root, ROWS, list, data), names(root), set()
+    found, known, seen, at = facts.document(root, ROWS, list, data), names(root), set(), homes(root)
     for number, row in enumerate(found):
         where, kind = f"{ROWS}: row {number}", row.get("kind") if isinstance(row, dict) else None
         if kind not in NEED:
@@ -66,6 +76,8 @@ def rows(root, data=None):
             public = kind == "live" and field == "to" and isinstance(row["to"], str) and ADDRESS.fullmatch(row["to"])
             if field in row and not public and not safe(row[field]):
                 raise ValueError(f"{where}: {row[field]!r} is no path inside a repository")
+        if kind == "live" and row["to"] not in at[row["consumer"]]:
+            raise ValueError(f"{where}: {row['to']!r} is not where {facts.FAMILY} has {row['consumer']}")
         for field in ("key", "args"):
             if field in row and not (isinstance(row[field], list) and row[field] and all(isinstance(one, str) and one for one in row[field])):
                 raise ValueError(f"{where}: {field} is a list of words")
@@ -102,54 +114,57 @@ def commits(document, short, key=(), said=()):
 
 
 def things(root):
-    """(kind, place, key) of each thing here that comes from a sibling or is made, public or a guide."""
+    """(kind, consumer, place, key) of each thing that comes from a sibling, goes to one, or is made, public or a guide."""
     root, found = Path(root), []
     tracked = git(root, "ls-files", "-z").split("\0")[:-1]
     short = {one["short"].lower() for one in facts.members(root)}
     for name in tracked:
         if name.startswith(("docs/", "todo/", "tests/", "scripts/", "system/licences/", ".")) or name == ROWS:
             continue
-        if name.endswith(".json") and (root / name).stat().st_size < 2**21:
-            found += [("pin", name, key) for key in commits(json.loads((root / name).read_text(encoding="utf-8")), short)]
+        if name.endswith(".json") and (root / name).lstat().st_size < 2**21:
+            found += [("pin", name, key) for key in commits(json.loads(guides.plain(root, name)), short)]
         if name.rsplit("/", 1)[-1] == "inputs.json":
             found.append(("made", name.rpartition("/")[0], None))
         parts = name.split("/")[2 if name.startswith(("families/", "site/")) else 0:-1]  # We have a family Iodine of our own.
         if any(part in short for part in parts):
             found.append(("copy", name, None))
-    found += [("made", page, None) for page in facts.PARTS]
-    about = facts.document(root, "pack/about.json", dict)
-    found += [("live", about["homepage"], None), ("live", f"https://github.com/{OWNER}{OURS}", None)]
-    found += [("docs", name, None) for name in guides.found(root)]
-    return sorted(set((kind, place, tuple(key or ())) for kind, place, key in found))
+    found += [("made", page, None) for page in (*facts.PARTS, *REPORTS)] + [("copy", facts.FAMILY, None)]
+    at = homes(root)
+    found += [("live", address, None) for address in at[OURS]] + [("docs", name, None) for name in guides.found(root)]
+    # What we give stands in the repositories of others, so nothing here shows it, and it is named.
+    given = [("pin", *PACK)] + [("live", one["repository"].removeprefix(OWNER), one["address"], ()) for one in facts.members(root) if one["linked"]]
+    return sorted({(kind, OURS, place, tuple(key or ())) for kind, place, key in found} | set(given))
+
+
+def fits(row, thing):
+    kind, consumer, place, key = thing
+    return (row["kind"], row["consumer"]) == (kind, consumer) and (place + "/").startswith(row["to"].rstrip("/") + "/") and (kind != "pin" or tuple(row["key"]) == key)
 
 
 def without(root, listed):
     """What has no row, and each row about this repository whose thing is not there."""
-    faults = []
-    for kind, place, key in things(root):
-        if not any(row["kind"] == kind and row["consumer"] == OURS and (place == row["to"] or place.startswith(row["to"].rstrip("/") + "/"))
-                   and (kind != "pin" or tuple(row["key"]) == key) for row in listed):
-            faults.append(f"{kind} {place}{' ' + '.'.join(key) if key else ''}: no row in {ROWS}")
-    there = things(root)
+    faults, there = [], things(root)
+    for thing in there:
+        if not any(fits(row, thing) for row in listed):
+            kind, consumer, place, key = thing
+            faults.append(f"{kind} {place if consumer == OURS else consumer + ' ' + place}{' ' + '.'.join(key) if key else ''}: no row in {ROWS}")
     for row in listed:
-        if row["consumer"] == OURS and not row["to"].startswith("https://") and not (Path(root) / row["to"]).exists():
+        if row["consumer"] == OURS and not row["to"].startswith("https://") and not guides.there(root, row["to"]):
             faults.append(f"{label(row)}: a row without its file")
-        elif row["consumer"] == OURS and row["kind"] in ("live", "pin", "docs") and not any(
-                kind == row["kind"] and (place == row["to"] or place.startswith(row["to"].rstrip("/") + "/"))
-                and (kind != "pin" or key == tuple(row["key"])) for kind, place, key in there):
+        elif not any(fits(row, thing) for thing in there):
             faults.append(f"{label(row)}: a row without its thing")
-        if row["owner"] == OURS and "from" in row and not (Path(root) / row["from"]).exists():
+        if row["owner"] == OURS and "from" in row and not guides.there(root, row["from"]):
             faults.append(f"{label(row)}: {row['from']} is not in this repository")
     return faults
 
 
 def equal_files(root, listed, family):
     """Files here that a sibling has with the same bytes. A file that a kit installed belongs to the kit."""
-    kits = set(json.loads((Path(root) / ".conclave/kits.json").read_text(encoding="utf-8"))["files"]) if (Path(root) / ".conclave/kits.json").is_file() else set()
+    kits = set(json.loads(guides.plain(root, guides.KITS))["files"]) if guides.there(root, guides.KITS) else set()
     ours = {}
     for line in git(root, "ls-files", "-s", "-z").split("\0")[:-1]:
         head, _, name = line.partition("\t")
-        if name not in kits and not name.startswith((".", "tests/", "scripts/")) and (Path(root) / name).stat().st_size > 200:  # A tiny file can be equal by chance, and a sample of a test stays as it was.
+        if name not in kits and not name.startswith((".", "tests/", "scripts/")) and (Path(root) / name).lstat().st_size > 200:  # A tiny file can be equal by chance, and a sample of a test stays as it was.
             ours.setdefault(head.split()[1], []).append(name)
     faults = []
     for one in facts.members(root):
@@ -169,6 +184,27 @@ def equal_files(root, listed, family):
     return sorted(faults)
 
 
+def foreign(data):
+    """(rows, members by repository) of the map of a sibling, when each has the form that is used here."""
+    if not isinstance(data, dict):
+        raise ValueError("their map is no object")
+    members, listed = data.get("members"), data.get("rows")
+    for what, some, need in (("members", members, ("name",)), ("rows", listed, ("kind", "owner", "consumer", "to"))):
+        if not isinstance(some, list) or not all(isinstance(one, dict) and all(isinstance(one.get(field), str) for field in need) for one in some):
+            raise ValueError(f"their {what} have another form")
+    if not all(isinstance(one.get(field), (str, type(None))) for one in members for field in ("repository", "site")):
+        raise ValueError("their members have another form")
+    return listed, {one["repository"].removeprefix("https://github.com/"): one for one in members if one["repository"]}
+
+
+def site_tool():
+    """tools/site.py has the name of a module of Python, so it is loaded by its place."""
+    spec = importlib.util.spec_from_file_location("publish_site", ROOT / "tools/site.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 # One comparison for each kind: (state, what a person needs to know)
 
 class Look:
@@ -182,13 +218,15 @@ class Look:
             return "unreachable", str(error)
         except Missing as error:
             return "changed", f"not there: {error}"
-        except (OSError, ValueError, KeyError, TypeError) as error:
-            return "changed", f"{type(error).__name__}: {error}"
+        except ImportError as error:
+            return "unreachable", f"{error}. Run it with tools/requirements.txt"
+        except (OSError, ValueError, LookupError, TypeError, AttributeError, RecursionError, subprocess.SubprocessError, RuntimeError) as error:
+            return "changed", f"{type(error).__name__}: {error}"  # One bad record is a finding of its own row and stops no other.
 
     def pin(self, row):
         if row["owner"] == OURS:
             import os_sync
-            return os_sync.look(self.root, self.family)
+            return os_sync.compare(self.root, "HEAD", self.family)
         repository = OWNER + row["owner"]
         pin = value(facts.document(self.root, row["to"], dict), row["key"])
         if not isinstance(pin, str) or not SHA.fullmatch(pin):
@@ -205,12 +243,14 @@ class Look:
         if row["to"] == facts.FAMILY:
             return self.map(row)
         repository, commit = OWNER + row["owner"], None
-        pin = next((one for one in self.rows if one["kind"] == "pin" and one["owner"] == row["owner"] and one["consumer"] == OURS), None)
+        # A pin counts for its own path. Any other copy is compared with the main of its owner.
+        pin = next((one for one in self.rows if one["kind"] == "pin" and one["owner"] == row["owner"] and one["consumer"] == OURS
+                    and (row["from"] + "/").startswith(one["from"] + "/")), None)
         if pin:
             commit = value(facts.document(self.root, pin["to"], dict), pin["key"])
         theirs, faults, count = self.family.tree(repository, commit), [], 0
         for line in git(self.root, "ls-files", "-z", "--", row["to"]).split("\0")[:-1]:
-            data = (self.root / line).read_bytes()
+            data = guides.plain(self.root, line)
             blob = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
             count += 1
             if theirs.get(row["from"] + line.removeprefix(row["to"])) != blob:
@@ -225,10 +265,7 @@ class Look:
             data = json.loads(self.family.file(OWNER + row["owner"], row["from"]))
         except Missing:
             return "in step", f"{row['owner']} has no map yet"
-        theirs = {}
-        for one in data["members"]:
-            if one["repository"]:
-                theirs[one["repository"].removeprefix("https://github.com/")] = one
+        listed, theirs = foreign(data)
         ours, faults = {one["repository"]: one for one in facts.members(self.root)}, []
         for name in sorted((theirs.keys() | ours.keys()) - {OWNER + OURS}):
             if name not in ours or name not in theirs:
@@ -244,16 +281,17 @@ class Look:
         # Their rows about us say the same as ours. How a page is built or read is each side's own.
         fields = ("kind", "owner", "from", "key", "consumer", "to", "part", "review")
         mine = {(row["kind"], row["consumer"], row["to"]): row for row in self.rows}
-        for other in data.get("rows", []):
-            if OURS not in (other["owner"], other["consumer"]):
-                continue
+        about = [other for other in listed if OURS in (other["owner"], other["consumer"])]
+        said = {(other["kind"], other["consumer"], other["to"]) for other in about}
+        faults += [f"{label(mine[place])}: a row in our list and none in theirs" for place in mine if place not in said]
+        for other in about:
             row = mine.get((other["kind"], other["consumer"], other["to"]))
             if row is None:
                 faults.append(f"{label(other)}: a row in their list and none in ours")
             else:
                 faults += [f"{label(other)}: {field} is {row.get(field)!r} here and {other.get(field)!r} there"
                            for field in fields if (field != "from" or row["kind"] != "live") and row.get(field) != other.get(field)]
-        return ("changed", "; ".join(faults)[:400]) if faults else ("in step", "")
+        return ("changed", f"{len(faults)} differences: " + "; ".join(faults)[:400]) if faults else ("in step", "")
 
     def made(self, row):
         if row["from"] == "tools/identity.py":
@@ -261,19 +299,23 @@ class Look:
             faults = identity.stale()
         elif row["to"].startswith("docs/"):
             return self.report(row)
-        else:  # The slow parts, copies and fonts, are the work of tools/site.py check in Pack.
+        elif row["to"] == "site":
+            faults, cut = site_tool().drift()
+            return ("changed", "; ".join(faults)[:400]) if faults else ("in step", f"without the outlines of {cut} fonts that are cut from others; tools/site.py check makes them again in Pack")
+        else:
             faults = [path.relative_to(self.root).as_posix() for path, data in facts.pages(self.root).items()
-                      if path.read_bytes() != data and (path.relative_to(self.root).as_posix() + "/").startswith(row["to"] + "/")]
+                      if guides.plain(self.root, path.relative_to(self.root).as_posix()) != data and (path.relative_to(self.root).as_posix() + "/").startswith(row["to"] + "/")]
         return ("changed", "; ".join(faults)[:400]) if faults else ("in step", "")
 
     def report(self, row):
         """The reports about the fonts. Making them again needs the checkers or a licensed Windows, so here only the versions are compared."""
+        import measure  # It knows which families have a font of Windows beside them.
         faults = []
         for family in facts.document(self.root, "pack/families.json", dict)["families"]:
-            page = self.root / row["to"] / f"{family['slug']}.md" if row["to"] == "docs/quality" else self.root / row["to"]
-            text = page.read_text(encoding="utf-8") if page.is_file() else ""
+            page = f"{row['to']}/{family['slug']}.md" if row["to"] == "docs/quality" else row["to"]
+            text = guides.plain(self.root, page).decode("utf-8") if guides.there(self.root, page) else ""
             said = re.search(rf"^#+ {re.escape(family['name'])} (\d+\.\d+)(?: \([a-z]+\))?$", text, re.M)
-            if (said or row["to"] == "docs/quality") and (not said or said[1] != family["version"]):
+            if (said or row["to"] == "docs/quality" or family["slug"] in measure.REFERENCE_FAMILIES) and (not said or said[1] != family["version"]):
                 faults.append(f"{family['name']} is version {family['version']}, and {row['to']} says {said[1] if said else 'nothing'}")
         return ("changed", "; ".join(faults)[:400]) if faults else ("in step", f"compared by version; {row['from']} checks the rest")
 
@@ -282,7 +324,7 @@ class Look:
         import site_live
         if row["consumer"] != OURS:
             return links.look(row, self.family)
-        ask = site_live.about if row["to"].startswith("https://github.com/") else partial(site_live.listed, site_live.listing(self.root / "site"))
+        ask = site_live.about if row["to"].startswith("https://github.com/") else (lambda: site_live.listed(site_live.listing(self.root / "site")))
         try:
             faults = ask()
         except (OSError, HTTPException) as error:
@@ -298,9 +340,18 @@ class Look:
 
 def status(root=ROOT, family=None):
     """(row, state, sentence) of each row, and what a sibling has too without a row."""
+    import site_live
     listed = rows(root)
     family = family or siblings.Siblings()
-    look = Look(root, listed, family)
+    look, before = Look(root, listed, family), site_live.end
+    site_live.end = min(before, time.monotonic() + family.end - family.clock())  # The live site is read in the same time as the siblings.
+    try:
+        return _status(root, listed, family, look)
+    finally:
+        site_live.end = before
+
+
+def _status(root, listed, family, look):
     with ThreadPoolExecutor(6) as pool:
         list(pool.map(lambda name: _quiet(family, name), sorted({OWNER + one for row in listed for one in (row["owner"], row["consumer"])} - {OWNER + OURS})))
         found = [(row, *answer) for row, answer in zip(listed, pool.map(look.one, listed))]
@@ -330,17 +381,17 @@ def tell(found, send, folder):
     book, failed = folder / "family-told.json", []
     said = json.loads(book.read_text(encoding="utf-8")) if book.is_file() else {}
     for row, state, sentence in found:
-        other = row["owner"] if row["consumer"] == OURS else row["consumer"]
-        name, mark = label(row), hashlib.sha256(f"{state} {sentence}".encode()).hexdigest()[:16]
-        if state not in WRONG or other == OURS or row["consumer"] == OURS:
-            said.pop(name, None) if state == "in step" else None
-            continue  # What we have to put right ourselves is our own next task, and no message.
-        if said.get(name) == mark:
-            continue
-        if send(other, f"{state}: {row['to']}", sentence, f"fonts-row {name} {mark}"):
-            said[name] = mark
-        else:
-            failed.append(name)
+        other, name = row["owner"] if row["consumer"] == OURS else row["consumer"], label(row)
+        if other == OURS or row["consumer"] == OURS or state not in WRONG | GOOD:
+            continue  # What we have to put right ourselves is our own next task, and silence is no state.
+        last, number = said.get(name, ["", 0])
+        if state in GOOD:
+            said[name] = ["", number]
+        elif last != state:  # The sentence may change while the state stands, and that is no news.
+            if send(other, f"{state}: {row['to']}", sentence, f"fonts-row {name} {number + 1}"):
+                said[name] = [state, number + 1]
+            else:
+                failed.append(name)
     draft = book.with_suffix(".tmp")
     draft.write_text(json.dumps(said, indent=1) + "\n", encoding="utf-8")
     os.replace(draft, book)

@@ -11,33 +11,37 @@ A guide that a tool writes whole names no sources: it has a row of kind made in 
 
 Exit 0: all right. 1: a guide is stale or wrong. 2: a site could not be reached. Commands are read and never run."""
 import argparse
+import ast
 import datetime
 import hashlib
-import ipaddress
 import json
 import os
 import re
 import shlex
-import socket
 import subprocess
 import sys
 import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor
+from http.client import HTTPException
 from pathlib import Path
-from urllib.error import HTTPError
-from urllib.parse import unquote, urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.parse import unquote
+
+import web
 
 ROOT = Path(__file__).resolve().parents[1]
+KITS, ROWS = ".conclave/kits.json", "pack/family-rows.json"
 HEAD = re.compile(r"<!-- guide: (.*?) -->\n")
 FIELD = re.compile(r'(\w+)=(?:"([^"]*)"|(\S+))')
 PART = re.compile(r"(<!-- facts:[^>]*? -->).*?(<!-- /facts -->)", re.S)
+WHOLE = 240  # Seconds for the links of all guides.
 SAFE = re.compile(r"[A-Za-z0-9_.][A-Za-z0-9_.\[\],@ -]*(?:/[A-Za-z0-9_.][A-Za-z0-9_.\[\],@ -]*)*")
 # Not for a reader: instructions for agents, plans, reviews, records and foreign text.
 OTHER = re.compile(r"docs/(?:reviews|phase-runs|plans|specs)/|docs/[^/]*-prompt\.md|families/[^/]+/source/.+/")
 # Programs that are not ours. Their words are not checked.
 OUTSIDE = {"git", "gh", "npm", "cd", "sudo", "curl", "sha256sum", "unzip", "fc-cache", "fc-match", "mkdir", "cp", "chmod", "umask", "install",
            "tar", "wsl", "rsvg-convert", "set", "wsl.exe", "mv", "rm", "ls", "printf", "echo", "test", "export", "read", "unset", "reg", "tmux", "mktemp", "head", "tail", "tee"}
+SHELL = {"sh", "bash", "shell", "zsh", "console", "terminal", "shell-session", "shellsession", "sh-session", "powershell", "pwsh", "ps1", "cmd", "bat"}
 WORDS = {"for", "do", "done", "if", "then", "else", "fi", "while", "{", "}", "in"}  # Of the shell itself.
 START = re.compile(r"(?:[A-Z_]+=\S* )*(?:command -p )?(?:python3?|uv|uvx|node|bash|sh|\$HOME/\.local/bin/uv|~/\.local/bin/uv)(?: |$)")
 WITH = {"--with-requirements", "--with", "--python", "-p", "--project", "--directory", "--index-url", "--from"}
@@ -52,10 +56,8 @@ def git(root, *arguments):
 
 def found(root):
     """Every guide for a reader. A guide that a kit installed belongs to the kit."""
-    kits = Path(root) / ".conclave/kits.json"
-    theirs = set(json.loads(kits.read_text(encoding="utf-8"))["files"]) if kits.is_file() else set()
-    rows = Path(root) / "pack/family-rows.json"
-    made = [row["to"] for row in json.loads(rows.read_text(encoding="utf-8")) if row.get("kind") == "made" and str(row.get("to")).startswith("docs/")] if rows.is_file() else []
+    theirs = set(json.loads(plain(root, KITS))["files"]) if there(root, KITS) else set()
+    made = [row["to"] for row in json.loads(plain(root, ROWS)) if row.get("kind") == "made" and str(row.get("to")).startswith("docs/")] if there(root, ROWS) else []
     names = git(root, "ls-files", "-z", "--", "*.md").split("\0")[:-1]
     return sorted(name for name in names if name not in theirs and not OTHER.match(name) and not any((name + "/").startswith(place + "/") for place in made)
                   and (name in ("README.md", "CONTRIBUTING.md", "SECURITY.md") or name.startswith(("docs/", "families/"))))
@@ -73,6 +75,16 @@ def plain(root, name):
     if not path.is_file():
         raise ValueError(f"{name}: no such file")
     return path.read_bytes()
+
+
+def there(root, name):
+    """Whether a file or folder stands at this place of the repository, without a link on the way."""
+    path = Path(root)
+    for part in name.strip("/").split("/"):
+        path = path / part
+        if path.is_symlink():
+            return False
+    return path.is_file() or path.is_dir()
 
 
 def source(root, name):
@@ -132,16 +144,17 @@ def state(root, name):
 
 def blocks(text):
     """(line, command) of each example for a terminal: fenced code, and code in a sentence that starts like a command."""
-    inside, language, start, lines, rest = False, "", 0, [], []
+    inside, language, start, lines, rest = "", "", 0, [], []
     for number, line in enumerate(text.split("\n"), 1):
-        fence = re.match(r"\s*(?:```|~~~)(\w*)", line)
-        if fence:
-            if inside and language in ("sh", "bash", "console", "powershell"):
-                yield from commands(lines, start)
-            inside, language, start, lines = not inside, fence[1], number + 1, []
+        fence = re.match(r"\s*(?:>\s*)*(`{3,}|~{3,})\s*\{?\.?([\w+-]*)(.*)", line)
+        if fence and (not inside or fence[1].startswith(inside) and not (fence[2] + fence[3]).strip()):
+            if inside:  # In a block of another language only what starts like a command is one.
+                yield from ((at, code) for at, code in commands(lines, start) if language in SHELL or START.match(code))
+            inside, language, start, lines = "" if inside else fence[1], fence[2].lower(), number + 1, []
+            quoted = line.lstrip().startswith(">")
             rest.append("")
         elif inside:
-            lines.append(line)
+            lines.append(re.sub(r"^\s*(?:>\s?)+", "", line) if quoted else line)
             rest.append("")
         else:
             rest.append(line)
@@ -155,6 +168,8 @@ def blocks(text):
 def commands(lines, start):
     held, first = "", start
     for number, line in enumerate(lines, start):
+        if line.strip().startswith(("```", "~~~")):
+            continue  # A fence inside a longer one.
         first = first if held else number
         held += line.rstrip()
         if held.endswith(("\\", "`")):
@@ -232,10 +247,10 @@ def single(root, guide, words):
         script = words.pop(0)
         if script == "$@":
             return []  # What the caller of a function adds is read where it is called.
-        there = places(root, guide, script)
-        if not there:
+        found = places(root, guide, script)
+        if not found:
             return [f"no such file: {script}"]
-        return options(root, there[0], script, words)
+        return options(root, found[0], script, words)
     if program.startswith("$") or program in OUTSIDE or re.fullmatch(r"[A-Z][a-z]+-[A-Z]\w+", program):
         return []  # Another program, or a command of PowerShell.
     if places(root, guide, program) and program.endswith((".sh", ".py")):
@@ -255,7 +270,7 @@ def places(root, guide, name):
     if name.startswith(("~", "$")):
         # Another checkout, in a folder that the guide names: the same path must be in this one.
         parts = name.split("/")[1:]
-        return next((there for number in range(len(parts)) if (there := places(root, guide, "/".join(parts[number:])))), [])
+        return next((found for number in range(len(parts)) if (found := places(root, guide, "/".join(parts[number:])))), [])
     parts, pattern = guide.split("/"), re.sub(r"<[^>]*>|\$\{?\w+\}?", "*", name)
     bases = ["", "/".join(parts[:2]) if parts[0] == "families" else "", "/".join(parts[:-1])]
     found = []
@@ -265,18 +280,84 @@ def places(root, guide, name):
         if pure.startswith(("..", "/")):
             continue
         found += sorted(Path(root).glob(re.sub(r"\[", "[[]", pure))) if "*" in pure else [where / pattern] if (where / pattern).exists() else []
-    return [path for path in found if path.is_file()]
+    return [path for path in found if path.is_file() and there(root, path.relative_to(root).as_posix())]
+
+
+def declared(text):
+    """(options for each action, actions) that a Python file gives to argparse. The options under None belong to every action."""
+    lists, parsers, options, actions, some = {}, {}, {None: {"-h", "--help"}}, set(), False
+    tree = ast.parse(text)
+
+    def words(node):
+        if isinstance(node, ast.Constant):
+            return [node.value] if isinstance(node.value, str) else []
+        if isinstance(node, ast.Name):
+            return lists.get(node.id, [])
+        if isinstance(node, ast.Dict):
+            return [word for one in node.keys for word in words(one)]
+        if isinstance(node, (ast.Tuple, ast.List, ast.Set)):
+            return [word for one in node.elts for word in words(one)]
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in ("items", "keys"):
+            return words(node.func.value)
+        return []
+
+    def called(node, name):
+        return isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == name
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) and not isinstance(node.value, ast.Call):
+            lists[node.targets[0].id] = words(node.value)
+        if isinstance(node, ast.For):
+            # In a loop over pairs the first of each pair is the name.
+            pairs = node.iter.elts if isinstance(node.iter, (ast.Tuple, ast.List)) else []
+            first = [word for one in pairs if isinstance(one, ast.Tuple) for word in words(one.elts[0])]
+            target = node.target.elts[0] if isinstance(node.target, ast.Tuple) else node.target
+            if isinstance(target, ast.Name):
+                lists[target.id] = first or words(node.iter)
+    for node in ast.walk(tree):
+        if called(node, "add_parser"):
+            actions.update(words(node.args[0]) if node.args else [])
+        if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) and called(node.value, "add_parser"):
+            parsers.setdefault(node.targets[0].id, []).extend(words(node.value.args[0]) if node.value.args else [])
+    for node in ast.walk(tree):
+        if not called(node, "add_argument"):
+            continue
+        some, names = True, words(ast.Tuple(node.args))
+        base = node.func.value
+        owners = (parsers.get(base.id) if isinstance(base, ast.Name) else words(base.args[0]) if called(base, "add_parser") and base.args else None) or [None]
+        for owner in owners:
+            options.setdefault(owner, set()).update(name for name in names if name.startswith("-"))
+        if names and not names[0].startswith("-") and names[0] in ("action", "command", "mode"):
+            actions.update(word for more in node.keywords if more.arg == "choices" for word in words(more.value))
+    return (options, actions) if some or actions else None
+
+
+def compared(text):
+    """The words that a Python file without argparse compares its arguments with."""
+    return {one.value for node in ast.walk(ast.parse(text)) if isinstance(node, (ast.Compare, ast.MatchValue))
+            for one in ast.walk(node) if isinstance(one, ast.Constant) and isinstance(one.value, str)}
 
 
 def options(root, path, script, words):
-    text = path.read_text(encoding="utf-8")
-    slugs = {p.name for p in (Path(root) / "families").glob("*")}
-    faults = [f"{script} has no {word.partition('=')[0]}" for word in words
-              if re.match(r"--[a-z]", word) and not re.search(rf"""["'(|]{re.escape(word.partition('=')[0])}["'=)|]""", text)]
-    first = words[0] if words else ""
-    if re.fullmatch(r"[a-z][a-z-]*", first) and first not in slugs and re.search(r"add_argument\(\s*[\"'](?:action|command)|add_parser\(|choices=", text) \
-            and not re.search(rf"""["']{first}["']""", text):
-        faults.append(f"{script} has no action {first}")
+    """What a script of ours does not know of these words. Only what its source declares counts, and not each string in it."""
+    text = plain(root, path.relative_to(root).as_posix()).decode("utf-8")
+    words = words[:words.index("--")] if "--" in words else words
+    given = [word.partition("=")[0] for word in words if re.match(r"--?[A-Za-z]", word)]
+    if path.suffix != ".py":  # A case of the shell, or a comparison in JavaScript.
+        return [f"{script} has no {word}" for word in given
+                if not re.search(rf"""(?:^\s*|\|){re.escape(word)}\)|(?:==|===|includes\(|indexOf\()\s*["']{re.escape(word)}["']""", text, re.M)]
+    try:
+        found = declared(text)
+        if found is None:
+            return [f"{script} has no {word}" for word in given if word not in compared(text)]
+    except SyntaxError as error:
+        return [f"{script} cannot be read ({error.msg})"]
+    known, actions = found
+    first = next((word for word in words if word in actions), None)
+    faults = [f"{script} has no {word}" if not any(word in some for some in known.values()) else f"{script} {first or ''} has no {word}".replace("  ", " ")
+              for word in given if word not in known[None] | known.get(first, set())]
+    if actions and first is None and words and re.fullmatch(r"[a-z][a-z-]*", words[0]):
+        faults.append(f"{script} has no action {words[0]}")
     return faults
 
 
@@ -308,10 +389,9 @@ def broken(root, name, text):
             continue
         path, _, part = unquote(target).partition("#")
         full = os.path.normpath(os.path.join(os.path.dirname(name), path)) if path else name
-        there = Path(root) / full
-        if full.startswith("..") or not there.exists():
+        if full.startswith("..") or not there(root, full):
             faults.append(f"{name}:{line}: leads nowhere: {target}")
-        elif part and full.endswith(".md") and part not in anchors(there.read_text(encoding="utf-8")):
+        elif part and full.endswith(".md") and part not in anchors(plain(root, full).decode("utf-8")):
             faults.append(f"{name}:{line}: no such heading: {target}")
     return faults
 
@@ -332,50 +412,32 @@ def check(root):
     return faults
 
 
-class Same(HTTPRedirectHandler):
-    """A few redirects, each to a public HTTPS address again."""
-    max_redirections = 5
-
-    def redirect_request(self, request, stream, code, message, headers, address):
-        public(address)
-        return super().redirect_request(request, stream, code, message, headers, address)
-
-
-def public(address):
-    parts = urlsplit(address)
-    if parts.scheme != "https" or not parts.hostname or parts.username or parts.port not in (None, 443):
-        raise ValueError("not a plain HTTPS address")
-    for *_, where in socket.getaddrinfo(parts.hostname, 443, type=socket.SOCK_STREAM):
-        if not ipaddress.ip_address(where[0]).is_global:
-            raise ValueError("a private address")
-
-
-def ask(address):
+def ask(address, seconds=15):
     """None when the page is there, or (dead, why)."""
     try:
-        public(address)
-        with build_opener(Same()).open(Request(address, headers={"User-Agent": "ImpossibleFonts", "Accept": "text/html,*/*"}), timeout=15) as answer:
-            answer.read(1)
-        return None
-    except HTTPError as error:
-        error.close()
-        # A host that refuses a program says nothing about its page.
-        return (error.code in (404, 410), f"status {error.code}")
+        status = web.visit(address, seconds)
     except ValueError as error:
         return True, str(error)
-    except OSError as error:
+    except (OSError, HTTPException) as error:
         return False, type(error).__name__
+    # A host that refuses a program says nothing about its page.
+    return None if status < 400 else (status in (404, 410), f"status {status}")
 
 
 def outward(root, get=None):
-    """(dead links, unreachable links) of every guide, each address asked for once."""
+    """(dead links, unreachable links) of every guide, each address asked for once, and all of them in one bounded time."""
+    end = time.monotonic() + WHOLE
+
+    def one(address):
+        rest = end - time.monotonic()
+        return get(address) if get else ask(address, min(15, rest)) if rest > 0 else (False, "the time for all links is over")
     places = {}
     for name in found(root):
         for line, target in targets(plain(root, name).decode("utf-8")):
             if re.match(r"https?:", target):
                 places.setdefault(target.partition("#")[0], f"{name}:{line}")
     with ThreadPoolExecutor(8) as pool:
-        answers = dict(zip(places, pool.map(get or ask, places)))
+        answers = dict(zip(places, pool.map(one, places)))
     said = {True: [], False: []}
     for address, answer in answers.items():
         if answer:

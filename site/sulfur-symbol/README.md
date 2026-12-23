@@ -1,3 +1,4 @@
+<!-- guide: sources="families/sulfur-symbol/source/gen_specimen.py" digest=64e22fc8 reviewed=2026-12-23 -->
 # Sulfur Symbol specimen
 
 Private specimen page: https://claude.ai/artifact/HkdqrZemQrJJAAZXnHwD3c

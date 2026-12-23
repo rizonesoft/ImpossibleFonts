@@ -74,6 +74,11 @@ def exercise(test, root, work, step):
                 with TTFont(trial / f"fonts/{ext}/Iodine-Regular.{ext}") as font:
                     test.assertEqual(font.getBestCmap(), TTFont(root / "system/Iodine-Regular.ttf").getBestCmap())
 
+    def newest():
+        if not repo.exists():
+            raise s.sdk_history.Unavailable("offline")
+        return subprocess.check_output(["git", "rev-parse", "main"], cwd=repo, text=True).strip()
+
     def status(label):
         stream = io.StringIO()
         with contextlib.redirect_stdout(stream):
@@ -81,7 +86,7 @@ def exercise(test, root, work, step):
         test.assertIn(label, stream.getvalue())
 
     with patch.multiple(s, ROOT=root, SOURCE=src, RECEIPTS=review / "receipts.json", REVIEW=review), \
-            patch.object(s.sdk_history, "REMOTE", repo.as_uri()), patch.object(s, "fetch", return_value=(arc, baseline.read_bytes())), \
+            patch.object(s.sdk_history, "REMOTE", repo.as_uri()), patch.object(s.sdk_history, "newest", newest), patch.object(s, "fetch", return_value=(arc, baseline.read_bytes())), \
             patch.object(s, "archive_digest", side_effect=lambda current: archives[current["sdk"]]):
         snapshot()
         shutil.copyfile(draft / "symbols.json", src / "symbols.json")

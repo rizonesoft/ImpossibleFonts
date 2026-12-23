@@ -10,7 +10,9 @@ import tempfile
 
 from iodine_inputs import METADATA, require
 
-SDK = siblings.repository("families/iodine/source/symbols.json")
+ROW = siblings.row(kind="pin", to="families/iodine/source/symbols.json")
+SDK, ICONS = ROW["owner"], ROW["from"]
+LICENCE = siblings.row(kind="copy", to="families/iodine/source/sdk/LICENSE")["from"]
 REMOTE = f"https://github.com/rizonesoft/{SDK}.git"
 LIMIT = 64 << 20
 
@@ -53,7 +55,7 @@ def maximum(path):
 
 def tree(root, commit):
     paths = {}
-    for entry in git(root, "ls-tree", "-rz", commit, "--", "icons", "LICENSE").split(b"\0")[:-1]:
+    for entry in git(root, "ls-tree", "-rz", commit, "--", ICONS, LICENCE).split(b"\0")[:-1]:
         header, path = entry.split(b"\t", 1)
         mode, kind, oid = header.split()
         try:
@@ -63,21 +65,29 @@ def tree(root, commit):
         if mode != b"100644" or kind != b"blob" or name in paths or not re.fullmatch(
                 r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", name) or {".", ".."} & set(name.split("/")):
             raise Unavailable("unsafe SDK path or object")
-        if name in METADATA or re.fullmatch(r"icons/(regular|accent|filled)/.*[.]svg", name):
+        if name in METADATA or re.fullmatch(rf"{re.escape(ICONS)}/(regular|accent|filled)/.*[.]svg", name):
             paths[name] = oid
     if not METADATA <= paths.keys() or len(paths) > 20000:
         raise Unavailable("incomplete or oversized SDK inventory")
     return paths
 
 
+def newest():
+    """The commit of main, from the one reader of the siblings. Git then brings that commit and no other."""
+    try:
+        return siblings.Siblings().head(f"rizonesoft/{SDK}")
+    except (siblings.Unreachable, siblings.Missing) as error:
+        raise Unavailable(str(error)) from None
+
+
 def compare(pin):
     require(isinstance(pin, str) and re.fullmatch("[a-f0-9]{40}", pin), "expected full commit on SDK main")
+    tip = newest()
     with tempfile.TemporaryDirectory(prefix="sdk-history-") as tmp:
         root = Path(tmp)
         git(root, "clone", "--bare", "--filter=blob:none", "--no-tags", "--single-branch",
             "--branch", "main", REMOTE, "history")
         repo = root / "history"
-        tip = git(repo, "rev-parse", "refs/heads/main").decode().strip()
         require(pin.encode() in git(repo, "rev-list", tip).splitlines(), "pin not on SDK main")
         old, new = tree(repo, pin), tree(repo, tip)
         ids = sorted(set(old.values()) | set(new.values()))

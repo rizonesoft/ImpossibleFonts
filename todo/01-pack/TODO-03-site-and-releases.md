@@ -451,6 +451,13 @@ The operator asked on 2026-12-22 at 22:03: "between the repos, like Fonts, Brand
 25. A report about the fonts (`docs/widths.md`, `docs/quality/`) is of kind `made` and compared by version, because making it again needs the checkers or a licensed Windows. A guide that a tool writes whole names no sources.
 26. Impossible SDK asked on 2026-12-23 (message 1798015428959996-1c393f) for our rows in its list, for one list, and for its daily repair. Our rows go to its lane in a message, because this session never writes in a sibling. Each row about us there is compared with ours by `tools/family_rows.py`, so two lists cannot say two things. The rows of the symbols carry `review`, because a new drawing is taken only after it was judged. The daily repair of Impossible SDK is not called: `.github/workflows/site-live.yml` already repairs the site, and nothing else here may move without a judgement.
 
+**Corrected 2026-12-23 after the review round:**
+
+27. `tools/siblings.py` resolves the main of a sibling and reads its files, for `tools/family_rows.py`, `tools/links.py` and `tools/os_sync.py` alike. The history of the symbols is the one thing that Git brings, because it is more than a thousand drawings at two commits: `tools/sdk_history.py` takes the commit from `tools/siblings.py` and the paths from the rows, and has its own limits of time and size.
+28. The generated site is compared in `status` file by file with what its sources make. Only the outlines of the fonts that are cut from others are left to `tools/site.py check` in Pack, because cutting them takes minutes, and the line in `status` says how many.
+29. A row of kind `live` repeats the address of `site/family.json`, because Impossible SDK reads the rows by it. Any other address is refused, so there is one place to change it.
+30. Our rows are missing in the map of Impossible SDK until its lane has added them. `status` says so until then.
+
 **Phase:** 2
 **Needs:** none
 **Surface:** no

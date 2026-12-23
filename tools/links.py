@@ -1,30 +1,24 @@
 """Check the Fonts website link on each sibling's main README and start page, and that each member we link answers."""
 
-import json
 import re
 import sys
 from html.parser import HTMLParser
-from http.client import HTTPException
 from pathlib import Path
 
 import facts
+import siblings
 import web
 
 ROOT = "https://fonts.impossibleos.co"
 CHECKOUT = Path(__file__).resolve().parents[1]
-LIMIT = 8 * 1024 * 1024
-DEADLINE = 15
 OWNER, OURS = "rizonesoft/", "ImpossibleFonts"
 
 
 def pages():
-    """The published start page of each sibling that links to this site, by its repository, from pack/family-rows.json."""
-    return {row["consumer"]: row["to"] for row in facts.document(CHECKOUT, "pack/family-rows.json", list)
+    """The start page of each sibling that links to this site. Which ones do is a row, and the address is that of site/family.json."""
+    known = {one["repository"].removeprefix(OWNER): one["address"] for one in facts.members(CHECKOUT)}
+    return {row["consumer"]: known[row["consumer"]] for row in facts.document(CHECKOUT, "pack/family-rows.json", list)
             if row["kind"] == "live" and row["owner"] == OURS and row["consumer"] != OURS}
-
-
-def read(url, accept):
-    return web.read(url, LIMIT, DEADLINE, accept).decode("utf-8")
 
 
 class Page(HTMLParser):
@@ -92,7 +86,7 @@ def linked(source, project=None):
     return Page(source, project).found
 
 
-def members():
+def members(family):
     """Ask each address that the README and the site link for its page."""
     result = 0
     try:
@@ -105,9 +99,9 @@ def members():
             print(f"{one['name']}: not linked yet")
             continue
         try:
-            read(one["address"], "text/html")
+            family.read(one["address"], "text/html").decode("utf-8")
             print(f"{one['name']}: answers at {one['address']}")
-        except (OSError, HTTPException, ValueError) as e:
+        except (siblings.Unreachable, siblings.Missing, ValueError) as e:
             print(f"{one['name']}: no page at {one['address']} ({e})")
             result = 2
     return result
@@ -125,49 +119,42 @@ def start(address, get):
     return None if linked(source) else f"missing {ROOT}/"
 
 
-def look(row, family):
-    """(state, sentence) of the README and the published start page of one sibling, for tools/family_rows.py."""
-    name = OWNER + row["consumer"]
-    readme = family.read(f"{web.API}repos/{name}/readme?ref={family.head(name)}", "application/vnd.github.html+json").decode("utf-8")
-    faults = [] if linked(readme) else [f"{row['consumer']}/README.md: missing {ROOT}/"]
-    fault = start(row["to"], lambda address: family.read(address, "text/html").decode("utf-8"))
-    faults += [f"{row['to']}: {fault}"] if fault else []
-    return ("changed", "; ".join(faults)) if faults else ("in step", "")
+def inspect(repo, home, family):
+    """(what is wrong, what could not be read) of the README and the start page of one sibling. Each is asked for by itself."""
+    name, wrong, silent = OWNER + repo, [], []
 
+    def readme():
+        text = family.read(f"{web.API}repos/{name}/readme?ref={family.head(name)}", "application/vnd.github.html+json").decode("utf-8")
+        return None if linked(text) else f"missing {ROOT}/"
 
-def main():
-    result = members()
-    for repo, home in pages().items():
-        api = f"{web.API}repos/{OWNER}{repo}"
+    for place, ask in ((f"{repo}/README.md", readme), (home, lambda: start(home, lambda address: family.read(address, "text/html").decode("utf-8")))):
         try:
-            commit = json.loads(
-                read(api + "/commits/main", "application/vnd.github+json")
-            )["sha"]
-            if not isinstance(commit, str) or not re.fullmatch("[0-9a-f]{40}", commit):
-                raise ValueError("invalid main commit")
-        except (
-            OSError,
-            HTTPException,
-            ValueError,
-            KeyError,
-            TypeError,
-            RecursionError,
-        ) as e:
-            print(f"{repo}/main: unreadable ({e})")
-            result = 2
-            continue
-        print(f"{repo} main {commit}")
+            fault = ask()
+            wrong += [f"{place}: {fault}"] if fault else []
+        except siblings.Missing:
+            wrong.append(f"{place}: not there")
+        except (siblings.Unreachable, ValueError, RecursionError) as e:
+            silent.append(f"{place}: unreadable ({e})")
+    return wrong, silent
 
-        for place, ask in ((f"{repo}/README.md", lambda: None if linked(read(f"{api}/readme?ref={commit}", "application/vnd.github.html+json"))
-                            else f"missing {ROOT}/"),
-                           (home, lambda: start(home, lambda address: read(address, "text/html")))):
-            try:
-                fault = ask()
-                print(f"{place}: {fault or 'linked'}")
-                result = max(result, int(bool(fault)))
-            except (OSError, HTTPException, ValueError, RecursionError) as e:
-                print(f"{place}: unreadable ({e})")
-                result = 2
+
+def look(row, family):
+    """(state, sentence) for tools/family_rows.py. What is known to be wrong stays known when the rest is silent."""
+    wrong, silent = inspect(row["consumer"], pages()[row["consumer"]], family)
+    return "changed" if wrong else "unreachable" if silent else "in step", "; ".join(wrong + silent)
+
+
+def main(family=None):
+    family = family or siblings.Siblings()
+    result = members(family)
+    try:
+        homes = pages()
+    except (OSError, ValueError):
+        return 2  # members has said why.
+    for repo, home in homes.items():
+        wrong, silent = inspect(repo, home, family)
+        print("\n".join([*wrong, *silent]) or f"{repo}: linked from its README and {home}")
+        result = max(result, 2 if silent else int(bool(wrong)))
     return result
 
 

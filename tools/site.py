@@ -211,7 +211,8 @@ def validate_card(index, text, views, slug, name, version):
         require(versions == [version], index, f"expected {slug} fontconfig version {version}")
 
 
-def sources():
+def sources(cut=True):
+    """What the site consists of. Without `cut`, None stands for each font that is cut from another one, because that takes minutes."""
     catalogue = ROOT / "pack/families.json"
     manifest = ROOT / "pack/site.json"
     config = load(catalogue)
@@ -272,11 +273,11 @@ def sources():
                 add(dest / path.relative_to(spec), data)
         require(page, spec / "index.html", "missing specimen")
         # The view uses a font that the specimen already has, and the others stand in site/type.
-        there = {hashlib.sha256(data).digest(): path for path, data in outputs.items() if path.is_relative_to(dest) and path.suffix == ".woff2"}
+        there = {hashlib.sha256(data).digest(): path for path, data in outputs.items() if data is not None and path.is_relative_to(dest) and path.suffix == ".woff2"}
         faces = {}
         for path in files(fonts):
             require(path.suffix == ".woff2", path, "expected a web font")
-            data = webfont(path, read(path))  # A broken font is named here, before the view reads it.
+            data = webfont(path, read(path)) if cut else read(path)  # A broken font is named here, before the view reads it.
             place = there.get(hashlib.sha256(data).digest())
             if place is None:
                 place = site / "type" / slug / path.name
@@ -285,8 +286,9 @@ def sources():
         if slug == "neodymium":
             for part in ("SC", *(f"UI{region}" for region in showcase.REGIONS)):
                 faces[f"sample Neodymium{part}.woff2"] = (f"f/Neodymium{part}.woff2", read(spec / f"f/Neodymium{part}.woff2"))
-            for part, data in showcase.mono_samples(ROOT).items():
-                add(site / "type" / slug / f"{part}-Sample.woff2", data)
+            made = showcase.mono_samples(ROOT) if cut else {path.stem.removesuffix("-Sample"): read(path) for path in sorted((site / "type" / slug).glob("*-Sample.woff2"))}
+            for part, data in made.items():
+                add(site / "type" / slug / f"{part}-Sample.woff2", data if cut else None)
                 faces[f"sample {part}.woff2"] = (f"../type/{slug}/{part}-Sample.woff2", data)
         add(dest / "index.html", Specimen(spec / "index.html", page, slug, name, showcase.view(ROOT, slug, faces, fixed.get(slug))).published)
         licences = f["licence_files"]
@@ -307,16 +309,25 @@ def sources():
         if slug == "neon":
             sample = re.findall(r"""<p class="sample fixed" style="font-family:'T-neon','Neon'">([^<]+)</p>""", text)
             require(len(sample) == 1 and sample[0].strip(), index, "missing Neon sample")
-            data = webfont(path, data, sample[0])
+            data = webfont(path, data, sample[0]) if cut else None
         add(assets / (regular + ".woff2"), data)
         for face in EXTRA.get(slug, []):
             add(assets / (face + ".woff2"), read(fonts / (face + ".woff2")))
-    for path, data in showcase.tiles(ROOT, fixed).items():
+    for path, data in (showcase.tiles(ROOT, fixed) if cut else dict.fromkeys(f"site/assets/tiles/{slug}.woff2" for slug in showcase.elements(ROOT)["families"])).items():
         add(ROOT / path, data)
-    add(site / "assets/none.woff2", showcase.nothing())
+    add(site / "assets/none.woff2", showcase.nothing() if cut else None)
     for asset in ("showcase.js", "showcase.css"):
         add(site / "assets" / asset, read(ROOT / "tools/site" / asset))
     return outputs, managed
+
+
+def drift():
+    """(files of the site that are not what their sources make, how many cut fonts were not made again). It takes seconds, not minutes."""
+    outputs, managed = sources(cut=False)
+    outputs.update(facts.pages(ROOT))
+    faults = [path for path, data in outputs.items() if not plain(path, optional=True) or data is not None and read(path) != data]
+    faults += [path for path in files(ROOT / "site") if path not in outputs and any(path.is_relative_to(folder) for folder in managed)]
+    return sorted(path.relative_to(ROOT).as_posix() for path in faults), sum(data is None for data in outputs.values())
 
 
 def css_urls(tokens):

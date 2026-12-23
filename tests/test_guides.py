@@ -11,7 +11,6 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
-from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -166,8 +165,8 @@ class Guides(unittest.TestCase):
 
     def test_forms(self):
         (self.root / "families/x/source").mkdir(parents=True)
-        self.write("families/x/source/make.py", '"--all"')
-        self.write("tools/page.mjs", "'--wide'")
+        self.write("families/x/source/make.py", 'if "--all" in sys.argv: pass')
+        self.write("tools/page.mjs", "process.argv.includes('--wide')")
         self.write("tools/run.sh", "")
         for good in ("python -I tools/do.py build", "command -p python3 -I tools/do.py check", "X=1 python3 tools/do.py check | head -n 3",
                      "cd a && python3 tools/do.py check", "node --test tools/page.mjs", "bash tools/run.sh", "uv run -q python tools/do.py build --fast=1",
@@ -202,15 +201,64 @@ class Guides(unittest.TestCase):
                         "https://1.1.1.1:8443/", "file:///etc/passwd"):
             with self.subTest(address=address):
                 self.assertTrue(guides.ask(address)[0])
-        with self.assertRaisesRegex(ValueError, "private"):
-            guides.Same().redirect_request(None, None, 302, "", {}, "https://127.0.0.1/")
-        for code, dead in ((404, True), (410, True), (403, False), (500, False)):
-            with patch.object(guides, "public"), patch.object(guides, "build_opener") as opener:
-                opener.return_value.open.side_effect = HTTPError("x", code, "", {}, None)
-                self.assertEqual(guides.ask("https://example.org/"), (dead, f"status {code}"))
-        with patch.object(guides, "public"), patch.object(guides, "build_opener") as opener:
-            opener.return_value.open.side_effect = TimeoutError()
+        for status, answer in ((200, None), (404, (True, "status 404")), (410, (True, "status 410")), (403, (False, "status 403")), (500, (False, "status 500"))):
+            with patch.object(guides.web, "visit", return_value=status):
+                self.assertEqual(guides.ask("https://example.org/"), answer)
+        with patch.object(guides.web, "visit", side_effect=TimeoutError()):
             self.assertEqual(guides.ask("https://example.org/"), (False, "TimeoutError"))
+
+    def test_the_links_of_all_guides_have_one_time(self):
+        with patch.object(guides, "WHOLE", 0), patch.object(guides.web, "visit", side_effect=AssertionError("asked")):
+            dead, silent = guides.outward(self.root)
+        self.assertEqual(dead, [])
+        self.assertIn("the time for all links is over", silent[0])
+
+    def test_a_link_and_a_special_file_are_not_followed(self):
+        """A pull request can put a link or a pipe in the place of any file that is named."""
+        outside = Path(self.enterContext(tempfile.TemporaryDirectory())) / "secret.md"
+        outside.write_text("# Second part\n")
+        for name, words in (("docs/other.md", "leads nowhere"), ("tools/do.py", "no such file")):
+            for plant in (lambda place: place.symlink_to(outside), lambda place: os.mkfifo(place)):
+                place = self.root / name
+                data = place.read_bytes()
+                place.unlink()
+                plant(place)
+                with self.subTest(name=name, fifo=not place.is_symlink()):
+                    self.assertIn(words, "\n".join(guides.broken(self.root, GUIDE, TEXT)))
+                place.unlink()
+                place.write_bytes(data)
+
+    def test_only_declared_options_count(self):
+        """Each action has its own options, and a string elsewhere in the file declares none."""
+        self.write("tools/two.py", '''subs = p.add_subparsers(dest="action")
+for name, text in (("publish", "a"), ("amend", "b")):
+    one = subs.add_parser(name, help=text)
+    one.add_argument("--quick", "-q")
+two = subs.add_parser("recover")
+subs.add_parser("list").add_argument("--long")
+p.add_argument("--root")
+run("helio", "--key", "--quick")
+''')
+        self.write("tools/bare.py", 'if "--all" in sys.argv: run("x", "--key")')
+        for good in ("two.py publish --quick", "two.py amend -q --root=x", "two.py list --long", "two.py --root x recover", "two.py --help", "bare.py --all"):
+            with self.subTest(good=good):
+                self.assertEqual(guides.judge(self.root, GUIDE, f"python3 tools/{good}"), [])
+        for bad, words in (("two.py publish --key x", "has no --key"), ("two.py recover --quick", "two.py recover has no --quick"), ("two.py publish -Z", "has no -Z"),
+                           ("two.py list -q", "two.py list has no -q"), ("two.py bake", "has no action bake"), ("bare.py --key", "has no --key")):
+            with self.subTest(bad=bad):
+                self.assertIn(words, "\n".join(guides.judge(self.root, GUIDE, f"python3 tools/{bad}")))
+        for command in ("tools/family_rows.py status --key bad", "tools/guides.py check -Z"):
+            self.assertEqual(len(guides.judge(ROOT, "docs/site.md", f"python3 {command}")), 1, command)
+
+    def test_each_fence_is_read(self):
+        command = "python3 tools/missing.py"
+        for language in (*sorted(guides.SHELL), "", "text", "python", "c++", "SH", "{.sh}"):
+            for fence, before in (("```", ""), ("~~~", ""), ("````", ""), ("```", "  "), ("```", "> ")):
+                with self.subTest(language=language, fence=fence, before=before):
+                    text = "\n".join(before + line for line in (fence + language, command, fence)) + "\n"
+                    self.assertEqual(len(guides.broken(self.root, GUIDE, text)), 1, text)
+        self.assertEqual(len(guides.broken(self.root, GUIDE, f"````md\n```sh\nls\n```\n{command}\n````\n{command}\n")), 1)
+        self.assertEqual(guides.broken(self.root, GUIDE, "```json\n{\"a\": 1}\n```\n"), [])
 
     def test_which_files_are_guides(self):
         for name in ("docs/reviews/a.md", "docs/phase-runs/a.md", "docs/a-prompt.md", "AGENTS.md", "CHANGELOG.md", "families/x/source/base/README.md", "docs/kit.md"):

@@ -22,15 +22,13 @@ import json
 import re
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 import siblings
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = "impossible-fonts"
-OS = siblings.repository("todo/imports.json")
-OS_REMOTE = f"https://github.com/rizonesoft/{OS}.git"
+ROW = siblings.row(kind="pin", owner="ImpossibleFonts")
+OS, IMPORTS, SOURCE, PACK = ROW["consumer"], ROW["to"], ROW["key"][1], ROW["from"]
 
 
 class SyncError(RuntimeError):
@@ -44,19 +42,18 @@ def git(folder, *arguments, check=True):
     return done.stdout.strip() if done.returncode == 0 else None
 
 
-def compare(fonts, main, system, os_main):
-    """The state of the copy in `system` at `os_main`, judged against this repository at `main`: (state, sentence)."""
-    raw = git(system, "show", f"{os_main}:todo/imports.json", check=False)
-    if raw is None:
-        raise SyncError("the OS has no readable todo/imports.json")
-    source = json.loads(raw).get("sources", {}).get(SOURCE)
+def compare(fonts, main, family):
+    """The state of the copy in Impossible OS, judged against this repository at `main`: (state, sentence)."""
+    repository = f"rizonesoft/{OS}"
+    source = json.loads(family.file(repository, IMPORTS)).get("sources", {}).get(SOURCE)
+    there = family.tree(repository)
     if source is None or not source.get("commit"):
-        ours = set(git(fonts, "ls-tree", "--name-only", f"{main}:system").splitlines()) - {"manifest.json", "licences"}  # names others use too
-        left = [name for name in git(system, "ls-tree", "-r", "--name-only", os_main).splitlines() if name.rsplit("/", 1)[-1] in ours]
+        ours = set(git(fonts, "ls-tree", "--name-only", f"{main}:{PACK}").splitlines()) - {"manifest.json", "licences"}  # names others use too
+        left = [name for name in there if name.rsplit("/", 1)[-1] in ours]
         if left:
             return "drift", f"{left[0].rpartition('/')[0]} holds a copy of the pack that no pin names"
     if source is None:
-        return "not-registered", f"Impossible OS has no {SOURCE} source in todo/imports.json yet"
+        return "not-registered", f"Impossible OS has no {SOURCE} source in {IMPORTS} yet"
     pin = source.get("commit")
     if not pin:
         return "not-imported", f"registered at {source.get('path')}, nothing imported yet"
@@ -64,13 +61,13 @@ def compare(fonts, main, system, os_main):
         return "drift", f"the pin {pin!r} is not a full commit id, so it can come to mean another pack"
     if git(fonts, "merge-base", "--is-ancestor", pin, main, check=False) is None:
         return "drift", f"the pin {pin[:12]} is not on the main branch of this repository"
-    pinned = git(fonts, "rev-parse", "--verify", "--quiet", f"{pin}:system", check=False)
+    pinned = git(fonts, "rev-parse", "--verify", "--quiet", f"{pin}:{PACK}", check=False)
     if pinned is None:
-        return "drift", f"the pin {pin[:12]} has no system/ folder"
-    copied = git(system, "rev-parse", "--verify", "--quiet", f"{os_main}:{source['path']}", check=False)
+        return "drift", f"the pin {pin[:12]} has no {PACK}/ folder"
+    copied = there.get(source["path"])
     if copied != pinned:
         return "drift", f"{source['path']} is tree {str(copied)[:12]}, its pin {pin[:12]} holds {pinned[:12]}"
-    if pinned == git(fonts, "rev-parse", f"{main}:system"):
+    if pinned == git(fonts, "rev-parse", f"{main}:{PACK}"):
         return "current", f"the OS holds this pack ({pinned[:12]})"
     return "behind", f"the OS holds the pack of {pin[:12]}; main has a newer one"
 
@@ -80,27 +77,12 @@ def verdict(state, imported=False):
     return int(state not in ("current", "behind")) if imported else int(state == "drift")
 
 
-def look(root, family):
-    """(state, sentence) at the commit of the OS that the caller has resolved, for tools/family_rows.py."""
-    commit = family.head(f"rizonesoft/{OS}")
-    try:
-        with tempfile.TemporaryDirectory(prefix="fonts-os-") as scratch:
-            git(scratch, "init", "--quiet", "--bare", "os.git")
-            there = Path(scratch) / "os.git"
-            git(there, "remote", "add", "origin", OS_REMOTE)
-            git(there, "config", "remote.origin.promisor", "true")
-            git(there, "fetch", "--quiet", "--depth", "1", "--filter=blob:none", "origin", commit)
-            return compare(root, "HEAD", there, commit)
-    except (SyncError, subprocess.TimeoutExpired) as error:
-        raise siblings.Unreachable(str(error)) from None
-
-
 def status(imported=False):
     git(ROOT, "fetch", "--quiet", "origin", "main")
-    with tempfile.TemporaryDirectory(prefix="fonts-os-") as scratch:
-        # no blobs: the ledger is fetched when it is read, and a tree id needs none
-        git(scratch, "clone", "--quiet", "--bare", "--depth", "1", "--filter=blob:none", "--branch", "main", OS_REMOTE, "os.git")
-        state, sentence = compare(ROOT, "origin/main", Path(scratch) / "os.git", "HEAD")
+    try:
+        state, sentence = compare(ROOT, "origin/main", siblings.Siblings())
+    except (siblings.Unreachable, siblings.Missing) as error:
+        raise SyncError(f"the OS cannot be read: {error}") from None
     print(f"{state}: {sentence}")
     return verdict(state, imported)
 

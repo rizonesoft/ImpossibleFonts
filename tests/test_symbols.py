@@ -764,7 +764,7 @@ class Sync(unittest.TestCase):
             git("commit", "-qm", "old")
             pin = git("rev-parse", "HEAD")
             git("commit", "--allow-empty", "-qm", "same")
-            with patch.object(sdk, "REMOTE", root.as_uri()):
+            with patch.object(sdk, "REMOTE", root.as_uri()), patch.object(sdk, "newest", lambda: git("rev-parse", "main")):
                 # A commit advertised as held during a filtered fetch can
                 # cause the server to omit the very blobs requested.
                 command = sdk.rebuild.command

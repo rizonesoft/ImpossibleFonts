@@ -1,4 +1,4 @@
-<!-- guide: sources="tools/site.py tools/facts.py tools/site_live.py tools/showcase.py tools/web.py .github/workflows/site-live.yml" digest=6a34e8135cf4f4ef524013b3bb9abf85f360ba42f4d79b1a reviewed=2026-12-23 -->
+<!-- guide: sources="tools/site.py tools/facts.py tools/site_live.py tools/showcase.py tools/web.py .github/workflows/site-live.yml tools/family_rows.py tools/guides.py tools/siblings.py pack/family-rows.json" digest=307fa5c75cf4f4ef524013b3bb9abf851a0533d5f4d79b1ac58c3ca8eac8d5fb2ef9a206ccebe59c reviewed=2026-12-23 -->
 # Publishing the specimen site
 
 Install the matching Chromium headless shell once with `uv run --no-project --with-requirements tools/requirements.txt python -m playwright install --only-shell chromium`. The checker reads the static index at 360 and 1280 pixels with scripts and network disabled. Keep every part of a version label visible and accessible, including inline formatting.
@@ -46,7 +46,7 @@ On green main, set `version` to the next unused number in the form `2.010` and `
 
 `tools/facts.py` writes the parts of `README.md` and `site/index.html` that stand between `<!-- facts:NAME -->` and `<!-- /facts -->`: the number of families and font files, the number of families whose widths match, the glyphs on each tile, the head of each card with its Windows names, and the links to the rest of the family. `tools/site.py build` writes them and `check` refuses a stale one. Do not type into such a part. Each family has one card, in the group that `site/elements.json` names. The number of families must be the same in `pack/families.json` and `system/manifest.json`, or nothing is written. The marker of a tile names the font that it counts: `<!-- facts:glyphs families/<slug>/fonts/ttf/<file>.ttf -->`. A family whose tile counts another font than its Regular stands in `COUNTED` in the same tool.
 
-The family links come from `site/family.json`. Each record has a name, a short name for the menu, a repository, an address and `linked`. Set `linked` to false until the page answers. The daily job sets it to true when the repository is public and the page answers. It never takes a link away: a linked member that is silent in three tries, has moved or is no longer public is reported. The guide of Iodine names one of these addresses by hand, and `check` refuses it when it differs from the list. `tools/web.py` reads all these pages: HTTPS on `impossibleos.co` and two hosts of GitHub only, no redirect, with a limit for size and for the whole time.
+The family links come from `site/family.json`. Each record has a name, a short name for the menu, a repository, an address and `linked`. Set `linked` to false until the page answers. The daily job sets it to true when the repository is public and the page answers. It never takes a link away: a linked member that is silent in three tries, has moved or is no longer public is reported. The guide of Iodine names one of these addresses by hand, and `check` refuses it when it differs from the list. `tools/web.py` reads all these pages: HTTPS on `impossibleos.co` and two hosts of GitHub only, no redirect, with a limit for size and for the whole time. Siblings are read through `tools/siblings.py` alone, at one commit of their main.
 
 ## The live copy
 
@@ -63,13 +63,13 @@ The first compares every live file with the checkout, and names the family and s
 
 ## The family map and the sources of the guides
 
-`pack/family-rows.json` has a row for each thing that this repository takes from another one of the family or gives to it. It has the form of the rows in Impossible SDK's `site/family.json`: kind, owner, path there, consumer and path here. A sibling is named by its repository in `site/family.json` of this repository, and a row holds no other address than that of a public page.
+`pack/family-rows.json` has a row for each thing that this repository takes from another one of the family or gives to it. It has the form of the rows in Impossible SDK's `site/family.json`: kind, owner, path there, consumer and path here. A sibling is named by its repository in `site/family.json` of this repository, and the public address in a row of kind `live` must be the one that list has, so an address changes there first.
 
 | Kind | In step means |
 | --- | --- |
-| `copy` | The bytes equal the owner's at the pinned commit. `site/family.json` is compared with that of Impossible SDK, field by field, with its rows about us |
+| `copy` | The bytes equal the owner's at the pinned commit, or on its main when no pin covers the path. `site/family.json` is compared with that of Impossible SDK, field by field, and the rows about us in both directions |
 | `pin` | The commit is on the owner's main, and the path has not changed since |
-| `made` | The tool in `from` would write the same again. Reports about the fonts are compared by version |
+| `made` | The tool in `from` would write the same again. The site is compared without the outlines of the fonts that are cut from others, and the line says how many, because `tools/site.py check` makes them again in Pack. Reports about the fonts are compared by version |
 | `live` | The public page is the one of this checkout, or links to this site |
 | `docs` | Each guide in that place fits its sources |
 
@@ -79,7 +79,7 @@ uv run --no-project --with-requirements tools/requirements.txt python tools/fami
 uv run --no-project --with-requirements tools/requirements.txt python tools/family_rows.py tell
 ```
 
-`check` needs no network. It names what has no row and each row without its thing. `status` asks the siblings and prints each row as in step, behind, changed or unreachable, and the copy in Impossible OS in the words of `tools/os_sync.py`. Exit 0 means that all is in step, 1 that something is behind or changed, and 2 that something could not be read and nothing is known to be wrong. `tell` sends a sibling one message for each new state on its side. No tool here changes a sibling, and what we are behind in ourselves is our own next task.
+`check` needs no network. It names what has no row and each row without its thing. `status` asks the siblings and prints each row as in step, behind, changed or unreachable, and the copy in Impossible OS in the words of `tools/os_sync.py`. Exit 0 means that all is in step, 1 that something is behind or changed, and 2 that something could not be read and nothing is known to be wrong. What is known to be wrong stays known when another part of the same row is silent. The whole look at the net has 50 seconds. `tell` sends a sibling one message for each new state on its side, and another sentence about the same state is no news. No tool here changes a sibling, and what we are behind in ourselves is our own next task.
 
 Each guide names its sources on its first line: files, or a value in a JSON file such as `pack/families.json#families.argon`. The digest has eight characters for each source. When one changes, `check` names the guide and the source. Read the guide against it, correct and commit it, and then write the digest that `check` showed. No tool does that by itself. A publication record under `docs/reviews/02-fonts/` that lists the guide needs its new digest in the same commit, and the tests name the record that lacks it.
 
@@ -88,7 +88,7 @@ python3 tools/guides.py check
 python3 tools/guides.py links
 ```
 
-`check` also reads each command and each link inside the repository and runs nothing. A command of an unknown form is named too, so add its form to `tools/guides.py` or write the command in a known one. `links` asks for the pages of other sites. A page that answers 404 or 410 is dead, and any other failure is unreachable, with exit 2. `docs/quality/` and `docs/widths.md` are written by their tools and have a row of kind `made` instead.
+`check` also reads each command and each link inside the repository and runs nothing. A command of an unknown form is named too, so add its form to `tools/guides.py` or write the command in a known one. An option counts only when the source of the tool declares it for that action. A block of any language is read, and outside the languages of a terminal only the lines that start like a command. `links` asks for the pages of other sites, in 15 seconds each and four minutes for all. It calls the number that it has checked to be public, for each redirect again, and reads no page. A page that answers 404 or 410 is dead, and any other failure is unreachable, with exit 2. `docs/quality/` and `docs/widths.md` are written by their tools and have a row of kind `made` instead.
 
 Pack runs both checks. The daily job runs `tools/family_rows.py daily` after the repair, and keeps what it finds in an issue of its own. A sibling that is silent counts after a day.
 

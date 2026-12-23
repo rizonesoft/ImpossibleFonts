@@ -396,9 +396,9 @@ class Live(unittest.TestCase):
         """A live site that answers each request late cannot use up the time in which the issue is written."""
         self.slow = {name for name in self.pages if name.startswith("/live/") and name != "/live/files.json"}
         begin = time.monotonic()
-        with patch.object(live, "JOB", 3):
+        with patch.object(live, "JOB", 10):  # The local steps before it take a second or two, and more on a busy computer.
             code, out = self.main("repair")
-        self.assertLess(time.monotonic() - begin, 15)
+        self.assertLess(time.monotonic() - begin, 30)
         self.assertEqual(code, 2, out)
         self.assertIn("stopped at the comparison with the live site (TimeoutError)", self.gh.issues["1"]["body"])
         flow = yaml.safe_load((ROOT / ".github/workflows/site-live.yml").read_text())

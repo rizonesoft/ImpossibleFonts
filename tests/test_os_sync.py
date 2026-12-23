@@ -14,6 +14,21 @@ import os_sync  # noqa: E402
 COPY = "resources/fonts/system"
 
 
+class Planted:
+    """A local repository in the place of the sibling that tools/siblings.py reads."""
+    def __init__(self, folder):
+        self.folder = folder
+
+    def file(self, repository, path):
+        found = os_sync.git(self.folder, "show", f"main:{path}", check=False)
+        if found is None:
+            raise os_sync.siblings.Missing(path)
+        return found.encode()
+
+    def tree(self, repository):
+        return {line.split("\t")[1]: line.split()[2] for line in os_sync.git(self.folder, "ls-tree", "-r", "-t", "main").splitlines()}
+
+
 class Sync(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
@@ -37,7 +52,7 @@ class Sync(unittest.TestCase):
         if copy is not None:
             files[f"{COPY}/A.ttf"] = copy
         self.commit(self.os, files)
-        return os_sync.compare(self.fonts, "main", self.os, "main")[0]
+        return os_sync.compare(self.fonts, "main", Planted(self.os))[0]
 
     def pinned(self, commit):
         return {os_sync.SOURCE: {"path": COPY, "commit": commit}}
@@ -125,7 +140,7 @@ class Sync(unittest.TestCase):
     def test_current_then_behind(self):
         self.assertEqual(self.state(self.pinned(self.first)), "current")
         self.commit(self.fonts, {"system/A.ttf": "two"})
-        self.assertEqual(os_sync.compare(self.fonts, "main", self.os, "main")[0], "behind")
+        self.assertEqual(os_sync.compare(self.fonts, "main", Planted(self.os))[0], "behind")
 
     def test_a_change_outside_the_pack_is_not_behind(self):
         self.commit(self.fonts, {"README.md": "words"})

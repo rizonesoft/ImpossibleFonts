@@ -3,7 +3,6 @@
 import io
 import json
 import sys
-import time
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -31,7 +30,7 @@ class Links(unittest.TestCase):
         self.calls = []
         self.silent = set()
 
-    def read(self, url, accept):
+    def read(self, url, limit, seconds, accept="*/*", token=None):
         if not url.startswith("https://api.github.com/"):
             self.assertEqual(accept, "text/html")
             if url in self.silent:
@@ -41,18 +40,21 @@ class Links(unittest.TestCase):
             self.calls.append((url, accept))
             repo = url.split("/rizonesoft/")[1].split("/")[0]
             if url.endswith("/commits/main"):
-                return json.dumps({"sha": SHA})
+                return json.dumps({"sha": SHA}).encode()
             self.assertTrue(url.endswith("/readme?ref=" + SHA), url)
             self.assertEqual(accept, "application/vnd.github.html+json")
             source = self.sources[f"{repo}/README.md"]
         if isinstance(source, Exception):
             raise source
-        return source
+        return source.encode()
+
+    def family(self):
+        return links.siblings.Siblings(get=self.read, token="")
 
     def check(self, status):
         output = io.StringIO()
-        with patch.object(links, "read", self.read), redirect_stdout(output):
-            self.assertEqual(links.main(), status, output.getvalue())
+        with redirect_stdout(output):
+            self.assertEqual(links.main(self.family()), status, output.getvalue())
         return output.getvalue()
 
     def test_each_page(self):
@@ -113,16 +115,26 @@ class Links(unittest.TestCase):
             self.sources[HOMES[BRAND]] = f'<meta http-equiv="refresh" content="{content}">'
             self.assertIn(HOMES[BRAND] + ": sends the reader to another place", self.check(1))
 
-    def test_the_pages_come_from_the_rows(self):
-        rows = json.loads((links.CHECKOUT / "pack/family-rows.json").read_text())
+    def test_the_pages_come_from_the_rows_and_the_family_list(self):
+        """The rows say who links to us, and site/family.json alone says where they stand."""
         self.assertEqual(links.pages(), HOMES)
-        for row in rows:
-            if row["to"] == HOMES[SDK]:
-                row["to"] = "https://other.impossibleos.co/"
-        document = links.facts.document
-        with patch.object(links.facts, "document", side_effect=lambda root, name, kind, data=None: rows if name.startswith("pack/family-rows")
-                          else document(root, name, kind, data)):
+        document, members = links.facts.document, links.facts.members
+        rows = [row for row in document(links.CHECKOUT, "pack/family-rows.json", list) if row["to"] != HOMES[SDK]]
+        with patch.object(links.facts, "members", return_value=members(links.CHECKOUT)), patch.object(links.facts, "document", return_value=rows):
+            self.assertEqual(links.pages(), {name: home for name, home in HOMES.items() if name != SDK})
+        moved = [dict(one, address="https://other.impossibleos.co/") if one["repository"].endswith(SDK) else one for one in members(links.CHECKOUT)]
+        with patch.object(links.facts, "members", return_value=moved):
             self.assertEqual(links.pages()[SDK], "https://other.impossibleos.co/")
+
+    def test_a_known_fault_stays_when_the_other_place_is_silent(self):
+        for wrong, silent in ((READMES[1], HOMES[SDK]), (HOMES[SDK], READMES[1])):
+            with self.subTest(silent=silent), patch.dict(self.sources, {wrong: "no link", silent: TimeoutError("deadline")}):
+                state, sentence = links.look({"consumer": SDK}, self.family())
+                self.assertEqual(state, "changed")
+                self.assertIn(f"{wrong}: missing", sentence)
+                self.assertIn(f"{silent}: unreadable", sentence)
+        with patch.dict(self.sources, {HOMES[SDK]: TimeoutError("deadline")}):
+            self.assertEqual(links.look({"consumer": SDK}, self.family())[0], "unreachable")
 
     def test_mixed_and_retry(self):
         with patch.dict(self.sources, {READMES[1]: TimeoutError("deadline"), HOMES[SDK]: "no link"}):
@@ -132,21 +144,5 @@ class Links(unittest.TestCase):
         self.check(0)
 
     def test_bounds(self):
-        self.assertGreaterEqual(links.LIMIT, 4902447)
-        for size, length in [(100, 100), (3, 4)]:
-            stream = io.BytesIO(b"a" * size)
-            stream.headers, stream.status = {"Content-Length": str(length)}, 200
-            with (
-                patch.object(links, "LIMIT", 10),
-                patch.object(links.web, "opener", return_value=stream),
-                self.assertRaises(ValueError),
-            ):
-                links.read(URL, "text/html")
-        with self.assertRaisesRegex(ValueError, "not allowed"):
-            links.read("https://example.org/x", "text/html")
-        with (
-            patch.object(links, "DEADLINE", 0.05),
-            patch.object(links.web, "opener", side_effect=lambda *_a, **_k: time.sleep(1)),
-            self.assertRaises(TimeoutError),
-        ):
-            links.read(URL, "text/html")
+        """The bounds are those of tools/siblings.py, whose tests plant each of them. The longest start page still fits."""
+        self.assertGreaterEqual(links.siblings.LIMIT, 4902447)

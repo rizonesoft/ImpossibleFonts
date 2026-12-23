@@ -32,12 +32,12 @@ def safe(path):
     return isinstance(path, str) and len(path) <= 200 and bool(SAFE.fullmatch(path)) and ".." not in path
 
 
-def repository(to, root=Path(__file__).resolve().parents[1]):
-    """The short GitHub name of the other side of the row whose place is `to`. The older tools ask here."""
-    for row in json.loads((root / "pack/family-rows.json").read_text(encoding="utf-8")):
-        if row["kind"] == "pin" and row["to"] == to:
-            return row["owner"] if row["consumer"] == "ImpossibleFonts" else row["consumer"]
-    raise ValueError(f"no row for {to} in pack/family-rows.json")
+def row(root=Path(__file__).resolve().parents[1], **want):
+    """The one row with these fields. The older tools take the repository and the path of their sibling from it."""
+    for one in json.loads((Path(root) / "pack/family-rows.json").read_text(encoding="utf-8")):
+        if all(one.get(name) == value for name, value in want.items()):
+            return one
+    raise ValueError(f"no row with {want} in pack/family-rows.json")
 
 
 class Siblings:

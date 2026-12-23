@@ -1,3 +1,4 @@
+<!-- guide: sources="pack/families.json#families.terbium" digest=25178843 reviewed=2026-12-23 -->
 # Terbium specimen
 
 Online (private until shared): https://claude.ai/artifact/XrjP4ewwHHrUMptNUgzh5j
