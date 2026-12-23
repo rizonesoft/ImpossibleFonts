@@ -5,7 +5,7 @@
   ],
   "README.md": [
     "97351617eeecd1ee859613803d05e1e74b7ed1bcf012a75c5cdd4c9ee2762fc6",
-    "d06d2e78d6fb81e167c48c4ab0d5780cfb14aba8550e64babc5e83f196ae0f03"
+    "876e59cef95a1ebacabb638e7f8f55234391ed75c80a24fdc0f3a8feb50634f6"
   ],
   "docs/collection/README.md": [
     "a347dc7d1bbf3b61baf91e57c288b4b98eb2e096ef597cdc063e6eb736579d17",
@@ -33,19 +33,19 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "fd8f1b192c5140eee6142d0b2441c2197f33668e7b3e0130e07e49c715c42306",
-    "4b470ac1b1bbf8f1ee720c29fef6e8245096221a12277d5e5512efc62ffc8a88"
+    "6580bd9da02f5ec17801e632b7fd12f5ffab72a1398813e6fb490f42b36bc123"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "7ee96f508b4ad42b4905e02000d8a6b93790ee0cdf28998402ce95c7f3227203",
-    "0cdddffcfbc9aa5912a6c089706269fc2a257e69becb1539584a9f244d350261"
+    "b4e31dc64558cac56307da6271b88747166e41e8f0b97e05d7318ca616921859"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "b21d754be08bc7b24ee5fa0bafd7bc6094d1ae24c33631c1ab12c99bd7af1404",
-    "b505c6f81cbf2eccf3d1b011330d22a63ef44984b40d4f10b6450b92513820c0"
+    "64104a35c28421858342bf108bfe662d0ab2313404847a7822aed31c10422a36"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "c89c651f18439973ec064cf0f09b2254d895eb970a8882ed626fd17dc357f966",
-    "af463fca6d4cad5968095c139c2b341d9ebfba9aceeaa2f323b1df4d937f38de"
+    "ddbc52f49fab6bcd9e1f117a7bb11f0cbb66843f6bd5331c5aec2670be6db310"
   ],
   "docs/widths.md": [
     "fe4fe27f07329634666c9260b6019863c352d3a253a34747941d351ff60dcd1b",
@@ -401,7 +401,7 @@
   ],
   "site/index.html": [
     "805b76c698afa748d7717b73370bbad9481fb4975833de3f860becab2607934f",
-    "65dc399059e46037c6abfdbd1902192ff704c461173410ff7f2ea8638f9f7771"
+    "0cc7b723062b1b2482a55aee41afc52d638153c0fcfcb80a1bedc7747b5d9549"
   ],
   "site/platinum/f/Platinum-Bold.woff2": [
     "bc2e175d833bf7a532ec8086e41b63ca1ddb79c0e429aec115d399d74a4ababb",
@@ -501,6 +501,6 @@
   ],
   "tests/publication_numbers.json": [
     "e5e05fd1a4f819b4f3a1728ff0d708028592afc55093588f1618fb268cd4a59a",
-    "9f48be34226c5b7cbbe6489666cb5cbbb30f2f337b8538df2d2f60753b623243"
+    "5039f1fc6ced9e478beab294f9783aa2df07507abc2455452bc4b20631b888f4"
   ]
 }

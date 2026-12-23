@@ -199,7 +199,8 @@ class Facts(unittest.TestCase):
         self.assertEqual({one["name"] for one in members if one["linked"]} >= {
             "Impossible OS", "Impossible SDK", "Impossible Brand", "Impossible Iodine"}, True)
         known = facts.values(ROOT)
-        self.assertEqual(Links(known["family-html"]).found, linked)
+        self.assertEqual(Links(known["family-html"]).found, [one["address"] for one in members if one["linked"] and one["header"]])
+        self.assertLessEqual(len(Links(known["family-html"]).found), 4)  # The menu holds no more.
         self.assertEqual(Links(known["family-footer"]).found, linked)
         self.assertEqual(re.findall(r"\]\((\S+?)\)", known["family-markdown"]), linked)
         for one in members:
@@ -209,7 +210,7 @@ class Facts(unittest.TestCase):
     def test_hostile_members(self):
         path = self.root / facts.FAMILY
         good = {"name": "Iodine", "short": "Iodine", "repository": "rizonesoft/Iodine",
-                "address": "https://iodine.impossibleos.co/", "linked": True}
+                "address": "https://iodine.impossibleos.co/", "linked": True, "header": True}
         path.write_text(json.dumps([good]))
         self.assertEqual(facts.members(self.root), [good])
         for field, values in {
@@ -222,6 +223,7 @@ class Facts(unittest.TestCase):
                         "https://iodine.impossibleos.co/path", "https://iodine.impossibleos.co", "javascript:alert(1)",
                         "https://iodine.impossibleos.co/\n", "https://ximpossibleos.co/"],
             "linked": [1, "true", None],
+            "header": [1, "true", None],
         }.items():
             for value in values:
                 with self.subTest(field=field, value=value):

@@ -13,7 +13,7 @@ It writes into identity/impossible-fonts/:
   inputs.json                           the digest of everything that the banners show
 
 The letters are outlines of this pack's own fonts, and every tile is set in the family it names. The wallpaper is
-Impossible Brand's Silk, and the wordmark is set in Plus Jakarta Sans (OFL). Both are read from GitHub at the commit
+Impossible Wallpapers' Silk, and the wordmark is set in Plus Jakarta Sans (OFL). Both are read from GitHub at the commit
 that inputs.json names, and refused when their digest differs.
 """
 import argparse
@@ -96,7 +96,7 @@ def digest(data):
 def fetched(known):
     """The wallpaper and the wordmark font, by the last part of their name. A wrong digest stops everything."""
     found = {}
-    for source in ("brand", "wordmark"):
+    for source in ("wallpapers", "wordmark"):
         one = known[source]
         for name, right in one["files"].items():
             data = web.read(f"{web.API}repos/{one['repository']}/contents/{quote(name)}?ref={one['commit']}", 8 * 1024 * 1024, 120,

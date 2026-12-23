@@ -19,7 +19,8 @@ OS = "impossible-os"
 SDK = "ImpossibleSDK"
 IODINE = "Iodine"
 HOMES = {OS: "https://impossibleos.co/", SDK: "https://sdk.impossibleos.co/", BRAND: "https://brand.impossibleos.co/",
-         IODINE: "https://iodine.impossibleos.co/"}
+         IODINE: "https://iodine.impossibleos.co/",
+         **{f"Impossible{name}": f"https://{name.lower()}.impossibleos.co/" for name in ("Icons", "Cursors", "Wallpapers", "Sounds")}}
 READMES = [f"{repo}/README.md" for repo in HOMES]
 PAGES = READMES + list(HOMES.values())
 
@@ -59,7 +60,7 @@ class Links(unittest.TestCase):
 
     def test_each_page(self):
         self.check(0)
-        self.assertEqual(sum(url.endswith("/commits/main") for url, _ in self.calls), 4)
+        self.assertEqual(sum(url.endswith("/commits/main") for url, _ in self.calls), len(HOMES))
         for key in PAGES:
             with self.subTest(key=key), patch.dict(self.sources, {key: "<p>Fonts</p>"}):
                 self.assertIn(key + ": missing", self.check(1))

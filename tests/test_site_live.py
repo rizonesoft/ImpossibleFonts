@@ -212,11 +212,11 @@ class Live(unittest.TestCase):
         self.write("site/elements.json", json.dumps(dict(table, families={"argon": table["families"]["argon"]})))
         shutil.copyfile(ROOT / "pack/about.json", self.root / "pack/about.json")
         self.members = [dict(name=n, short=n, repository="rizonesoft/" + n, address=f"https://{n.lower()}.impossibleos.co/",
-                             linked=n == "Iodine") for n in ("Iodine", "Sudoku")]
+                             linked=n == "Iodine", header=n == "Iodine") for n in ("Iodine", "Sudoku")]
         self.write(facts.FAMILY, json.dumps(self.members, indent=1) + "\n")
         part = "<!-- facts:{} --><!-- /facts -->".format
         self.write(facts.README, "# Fonts\n" + "\n".join(map(part, sorted(facts.PARTS[facts.README]))) + "\n")
-        self.write(facts.INDEX, '<h1>Fonts</h1>\n<h3 class="group">Sans</h3><article class="card sans" id="argon">' + part("card argon")
+        self.write(facts.INDEX, '<h1>Fonts</h1>\n<a class="commit" href="https://github.com/rizonesoft/ImpossibleFonts/commits/main">commit main</a>\n<h3 class="group">Sans</h3><article class="card sans" id="argon">' + part("card argon")
                    + "</article>\n" + "\n".join(map(part, [*sorted(facts.PARTS[facts.INDEX]), "glyphs " + font])))
         self.write("site/argon/index.html", "specimen")
         self.write("site/a b.txt", "a name with a space")
@@ -293,7 +293,7 @@ class Live(unittest.TestCase):
         code, out = self.main("repair")
         self.assertEqual(code, 0, out)
         self.assertIn(f"VERIFIED: the live site was compared with {self.git('rev-parse', 'HEAD')}, 0 differences.", out)
-        self.assertEqual(self.pages["/live/index.html"], (self.root / facts.INDEX).read_bytes())
+        self.assertEqual(self.pages["/live/index.html"], live.stamped((self.root / facts.INDEX).read_bytes(), json.loads(self.pages["/live/site.json"])["commit"]))
         self.assertEqual([i for i in self.gh.issues.values() if i["open"] and i["author"] == live.AUTHOR], [])
         self.assertEqual({path: data for path, data in facts.pages(self.root).items() if path.read_bytes() != data}, {})
 
@@ -303,22 +303,22 @@ class Live(unittest.TestCase):
     def test_compare(self):
         self.assertEqual(self.main(), (0, "no differences\n"))
         whole = dict(self.pages)
-        listing = json.loads(whole["/live/files.json"])
+        listing = json.loads(whole["/live/site.json"])
         for label, change, words in (
                 ("changed", {"/live/argon/index.html": b"other"}, "live file argon/index.html: other content"),
                 ("missing", {"/live/a%20b.txt": None}, "live file a b.txt: missing"),
-                ("unlisted", {"/live/files.json": None}, "live file files.json: missing"),
-                ("obsolete", {"/live/files.json": json.dumps(dict(listing, files=dict(listing["files"], old="0"))).encode()},
-                 "files.json: old: the repository no longer has it"),
-                ("null", {"/live/files.json": json.dumps(dict(listing, files=dict(listing["files"], old=None))).encode()},
-                 "files.json: old: the repository no longer has it"),
-                ("strange", {"/live/files.json": json.dumps(dict(listing, files={**listing["files"], "a](http://x) @b": "0"})).encode()},
-                 "files.json: with an unusual name: the repository"),
-                ("not listed", {"/live/files.json": json.dumps(dict(listing, files={
-                    k: v for k, v in listing["files"].items() if k != "a b.txt"})).encode()}, "files.json: a b.txt: not listed"),
-                ("wrong digest", {"/live/files.json": json.dumps(dict(listing, files={**listing["files"], "a b.txt": "0" * 64})).encode()},
-                 "files.json: a b.txt: listed with another digest"),
-                ("older", {"/live/files.json": json.dumps(dict(listing, commit="0" * 40)).encode()}, "not the publication of")):
+                ("unlisted", {"/live/site.json": None}, "live file site.json: missing"),
+                ("obsolete", {"/live/site.json": json.dumps(dict(listing, files=dict(listing["files"], old="0"))).encode()},
+                 "site.json: old: the repository no longer has it"),
+                ("null", {"/live/site.json": json.dumps(dict(listing, files=dict(listing["files"], old=None))).encode()},
+                 "site.json: old: the repository no longer has it"),
+                ("strange", {"/live/site.json": json.dumps(dict(listing, files={**listing["files"], "a](http://x) @b": "0"})).encode()},
+                 "site.json: with an unusual name: the repository"),
+                ("not listed", {"/live/site.json": json.dumps(dict(listing, files={
+                    k: v for k, v in listing["files"].items() if k != "a b.txt"})).encode()}, "site.json: a b.txt: not listed"),
+                ("wrong digest", {"/live/site.json": json.dumps(dict(listing, files={**listing["files"], "a b.txt": "0" * 64})).encode()},
+                 "site.json: a b.txt: listed with another digest"),
+                ("older", {"/live/site.json": json.dumps(dict(listing, commit="0" * 40)).encode()}, "not the publication of")):
             with self.subTest(label):
                 self.pages = {k: v for k, v in {**whole, **change}.items() if v is not None}
                 code, out = self.main()
@@ -327,7 +327,7 @@ class Live(unittest.TestCase):
         self.pages = whole
         for data in (b"<html>", b"[]", b'{"files": []}', b"[" * 100000 + b"]" * 100000, b"\xff"):
             with self.subTest(data=data):
-                self.pages = dict(whole, **{"/live/files.json": data})
+                self.pages = dict(whole, **{"/live/site.json": data})
                 self.assertEqual(self.main()[0], 2)
         self.pages = whole
         for code in (301, 500, 403):
@@ -394,7 +394,7 @@ class Live(unittest.TestCase):
 
     def test_the_whole_work_has_one_limit(self):
         """A live site that answers each request late cannot use up the time in which the issue is written."""
-        self.slow = {name for name in self.pages if name.startswith("/live/") and name != "/live/files.json"}
+        self.slow = {name for name in self.pages if name.startswith("/live/") and name != "/live/site.json"}
         begin = time.monotonic()
         with patch.object(live, "JOB", 10):  # The local steps before it take a second or two, and more on a busy computer.
             code, out = self.main("repair")
@@ -408,16 +408,16 @@ class Live(unittest.TestCase):
         self.commit("site/argon/new.txt", "new")
         self.asked.clear()
         self.assertEqual(self.main()[0], 1)
-        self.assertEqual(self.asked, ["/live/files.json"])
+        self.assertEqual(self.asked, ["/live/site.json"])
         # After a publication a file that was right is not asked for again.
         self.serve()
         self.status = {"/live/argon/new.txt": 404}
         self.asked.clear()
         with patch.object(live, "ROOT", self.root):
             self.assertEqual(live.faults_of_site(4), ["live file argon/new.txt: missing"])
-        self.assertEqual({name: self.asked.count(name) for name in self.asked if name != "/live/files.json"},
+        self.assertEqual({name: self.asked.count(name) for name in self.asked if name != "/live/site.json"},
                          {name: 4 if name.endswith("new.txt") else 1 for name in self.pages
-                          if name.startswith("/live/") and name != "/live/files.json"})
+                          if name.startswith("/live/") and name != "/live/site.json"})
 
     def test_commands_are_bounded(self):
         with patch.object(live, "OUTPUT", 1000), self.assertRaisesRegex(OSError, "too much output"):
@@ -460,7 +460,7 @@ class Live(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertEqual({name: (self.root / name).read_bytes() for name in right}, right)
         self.assertEqual(self.git("rev-parse", "main", cwd=self.remote), self.git("rev-parse", "HEAD"))
-        self.assertEqual(self.pages["/live/index.html"], right[facts.INDEX])
+        self.assertEqual(self.pages["/live/index.html"], live.stamped(right[facts.INDEX], self.git("rev-parse", "origin/main")))
         self.assertEqual(self.published(), 1)
         for name in (PROOF, OTHER):
             for key, digest in json.loads((self.root / name).read_text()).items():
@@ -488,11 +488,11 @@ class Live(unittest.TestCase):
         self.assertFalse(self.gh.issues["1"]["open"])
 
     def test_each_stop_is_told(self):
-        listing = self.pages["/live/files.json"]
+        listing = self.pages["/live/site.json"]
         family = (self.root / facts.FAMILY).read_text()
         for place, spoil, mend in (
-                ("the comparison with the live site", lambda: self.pages.update({"/live/files.json": b"<html>"}),
-                 lambda: self.pages.update({"/live/files.json": listing})),
+                ("the comparison with the live site", lambda: self.pages.update({"/live/site.json": b"<html>"}),
+                 lambda: self.pages.update({"/live/site.json": listing})),
                 ("the family list", lambda: self.commit(facts.FAMILY, "[{}]"), lambda: (self.commit(facts.FAMILY, family), self.serve())),
                 ("the checkout", lambda: self.write("notes.txt", "x"), lambda: (self.root / "notes.txt").unlink())):
             with self.subTest(place=place):
@@ -634,7 +634,7 @@ class Live(unittest.TestCase):
         code, out = self.main("repair")
         self.assertEqual(code, 1, out)
         self.assertIn("repaired and pushed", out)
-        self.assertEqual(self.pages["/live/index.html"], (self.root / facts.INDEX).read_bytes())
+        self.assertEqual(self.pages["/live/index.html"], live.stamped((self.root / facts.INDEX).read_bytes(), json.loads(self.pages["/live/site.json"])["commit"]))
 
     def test_main_moved_on(self):
         self.spoil()
@@ -665,7 +665,7 @@ class Live(unittest.TestCase):
         for _ in range(2):  # Two runs with one fault leave one issue.
             code, out = self.main("repair")
             self.assertEqual(code, 1, out)
-            self.assertIn("files.json: argon/new.txt: not listed", out)
+            self.assertIn("site.json: argon/new.txt: not listed", out)
             self.assertEqual({n: i["open"] for n, i in self.gh.issues.items()}, {"1": True, "2": True})
             self.assertIn("argon/new.txt", self.gh.issues["2"]["body"])
         self.gh.works = True
@@ -747,6 +747,18 @@ class Live(unittest.TestCase):
         self.assertEqual(self.git("rev-parse", "main", cwd=self.remote), head)
         self.commit(facts.README, text)
         self.recovers()
+
+    def test_the_first_page_names_its_commit(self):
+        made = json.loads(self.pages["/live/site.json"])
+        head = self.git("rev-parse", "HEAD")
+        self.assertEqual(made["commit"], head)
+        page = self.pages["/live/index.html"]
+        self.assertIn(f'href="https://github.com/rizonesoft/ImpossibleFonts/commit/{head}">commit {head[:7]}</a>'.encode(), page)
+        self.assertEqual(sha(page), made["files"]["index.html"])
+        self.assertNotIn("site.json", made["files"])
+        for wrong in (page, b"<h1>Fonts</h1>", (ROOT / facts.INDEX).read_bytes() * 2):  # Stamped already, none, or two.
+            with self.assertRaisesRegex(ValueError, "one link to its commit"):
+                live.stamped(wrong, head)
 
     def test_members(self):
         # Sudoku answers, but its repository is not public.

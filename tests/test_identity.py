@@ -47,14 +47,14 @@ class Identity(unittest.TestCase):
         """Inputs from this computer, with their digests in inputs.json."""
         font = (ROOT / "system/Carbon-Bold.ttf").read_bytes()
         known = json.loads(identity.INPUTS.read_text())
-        for source, data in (("brand", POINT), ("wordmark", font)):
+        for source, data in (("wallpapers", POINT), ("wordmark", font)):
             known[source]["files"] = {name: hashlib.sha256(data).hexdigest() for name in known[source]["files"]}
         identity.INPUTS.write_text(json.dumps(known))
         return lambda url, *_: font if "PlusJakarta" in url else POINT
 
     def test_the_banners_are_of_today(self):
         self.assertEqual(self.main("check"), (0, "the banners show the fonts of today\n"))
-        for source in ("brand", "wordmark"):
+        for source in ("wallpapers", "wordmark"):
             self.assertRegex(json.loads(identity.INPUTS.read_text())[source]["commit"], "^[0-9a-f]{40}$")
 
     def test_each_change_makes_them_old(self):

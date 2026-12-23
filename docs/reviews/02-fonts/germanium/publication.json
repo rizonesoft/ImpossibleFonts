@@ -5,7 +5,7 @@
   ],
   "README.md": [
     "f5521473feb7f5c489332c971e6ab262e3173bf38bfe2f373e48a12239343fd0",
-    "d06d2e78d6fb81e167c48c4ab0d5780cfb14aba8550e64babc5e83f196ae0f03"
+    "876e59cef95a1ebacabb638e7f8f55234391ed75c80a24fdc0f3a8feb50634f6"
   ],
   "docs/collection/README.md": [
     "0889a6c519bf423c78edf8ebf2f7f3529b3a143590b6c8c0004291445473e790",
@@ -25,11 +25,11 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "c0124dd8bf132d14a8946726b40817ce9c4a93ecb57a97eec21a415e50fe7686",
-    "4b470ac1b1bbf8f1ee720c29fef6e8245096221a12277d5e5512efc62ffc8a88"
+    "6580bd9da02f5ec17801e632b7fd12f5ffab72a1398813e6fb490f42b36bc123"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "d89fb592527817372478b56df9b49dc603fd0f9f36195283217f0518d7e9bc35",
-    "0cdddffcfbc9aa5912a6c089706269fc2a257e69becb1539584a9f244d350261"
+    "b4e31dc64558cac56307da6271b88747166e41e8f0b97e05d7318ca616921859"
   ],
   "docs/reviews/02-fonts/windows/README.md": [
     "c3b5124001cef321faa6ed6dc445c66a8f9a00666043342147c59272347d457b",
@@ -197,7 +197,7 @@
   ],
   "site/index.html": [
     "77f48f795d35223ed70f57f0483705cee28805514085450f193a38c24463104f",
-    "65dc399059e46037c6abfdbd1902192ff704c461173410ff7f2ea8638f9f7771"
+    "0cc7b723062b1b2482a55aee41afc52d638153c0fcfcb80a1bedc7747b5d9549"
   ],
   "substitution/45-impossible-os-fonts.conf": [
     "66170bfbfb5cc91982f1cc5c5f0d3a59ffb774214b59ee3daaee6369d218446d",
@@ -253,7 +253,7 @@
   ],
   "tests/publication_numbers.json": [
     "8fe4a5cd29f02ac56734bbe8ef1d7b845c50e92ff792073811409065bb7a1d81",
-    "9f48be34226c5b7cbbe6489666cb5cbbb30f2f337b8538df2d2f60753b623243"
+    "5039f1fc6ced9e478beab294f9783aa2df07507abc2455452bc4b20631b888f4"
   ],
   "tests/variable_baseline.json": [
     "e8bf839363a921dc58e4680b7b3d52981c7b41f64fb22bfef82a607a342915a7",

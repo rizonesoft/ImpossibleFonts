@@ -18,4 +18,4 @@ Render everything, the SVG sources included, with `uv run --no-project --with-re
 
 `python tools/identity.py banner` draws the two banners alone, without `rsvg-convert`. `python tools/identity.py check` needs no network and names each font, picture or sentence that changed since they were drawn. The daily job of `docs/site.md` runs both.
 
-`inputs.json` lists what the banners are made of. The Silk wallpapers come from Impossible Brand and Plus Jakarta Sans from google/fonts, each read from GitHub at the commit that the file names and refused when its digest differs. To take a newer one, change the commit and the digest there and run `banner`. Do not type the other digests: `banner` writes them.
+`inputs.json` lists what the banners are made of. The Silk wallpapers come from Impossible Wallpapers and Plus Jakarta Sans from google/fonts, each read from GitHub at the commit that the file names and refused when its digest differs. To take a newer one, change the commit and the digest there and run `banner`. Do not type the other digests: `banner` writes them.

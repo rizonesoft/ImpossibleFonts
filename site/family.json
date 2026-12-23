@@ -4,55 +4,95 @@
   "short": "Impossible OS",
   "repository": "rizonesoft/impossible-os",
   "address": "https://impossibleos.co/",
-  "linked": true
+  "linked": true,
+  "header": true
  },
  {
   "name": "Impossible SDK",
   "short": "SDK",
   "repository": "rizonesoft/ImpossibleSDK",
   "address": "https://sdk.impossibleos.co/",
-  "linked": true
+  "linked": true,
+  "header": true
  },
  {
   "name": "Impossible Brand",
   "short": "Brand",
   "repository": "rizonesoft/ImpossibleBrand",
   "address": "https://brand.impossibleos.co/",
-  "linked": true
+  "linked": true,
+  "header": true
+ },
+ {
+  "name": "Impossible Icons",
+  "short": "Icons",
+  "repository": "rizonesoft/ImpossibleIcons",
+  "address": "https://icons.impossibleos.co/",
+  "linked": true,
+  "header": false
+ },
+ {
+  "name": "Impossible Cursors",
+  "short": "Cursors",
+  "repository": "rizonesoft/ImpossibleCursors",
+  "address": "https://cursors.impossibleos.co/",
+  "linked": true,
+  "header": false
+ },
+ {
+  "name": "Impossible Wallpapers",
+  "short": "Wallpapers",
+  "repository": "rizonesoft/ImpossibleWallpapers",
+  "address": "https://wallpapers.impossibleos.co/",
+  "linked": true,
+  "header": false
+ },
+ {
+  "name": "Impossible Sounds",
+  "short": "Sounds",
+  "repository": "rizonesoft/ImpossibleSounds",
+  "address": "https://sounds.impossibleos.co/",
+  "linked": true,
+  "header": false
  },
  {
   "name": "Impossible Iodine",
   "short": "Iodine",
   "repository": "rizonesoft/Iodine",
   "address": "https://iodine.impossibleos.co/",
-  "linked": true
+  "linked": true,
+  "header": false
  },
  {
   "name": "Calculator",
   "short": "Calculator",
   "repository": "rizonesoft/Calculator",
   "address": "https://calculator.impossibleos.co/",
-  "linked": false
- },
- {
-  "name": "Sudoku",
-  "short": "Sudoku",
-  "repository": "rizonesoft/Sudoku",
-  "address": "https://sudoku.impossibleos.co/",
-  "linked": false
+  "linked": false,
+  "header": false
  },
  {
   "name": "Minesweeper",
   "short": "Minesweeper",
   "repository": "rizonesoft/Minesweeper",
   "address": "https://minesweeper.impossibleos.co/",
-  "linked": false
+  "linked": false,
+  "header": false
+ },
+ {
+  "name": "Sudoku",
+  "short": "Sudoku",
+  "repository": "rizonesoft/Sudoku",
+  "address": "https://sudoku.impossibleos.co/",
+  "linked": false,
+  "header": false
  },
  {
   "name": "Screensavers",
   "short": "Screensavers",
   "repository": "rizonesoft/Screensavers",
   "address": "https://screensavers.impossibleos.co/",
-  "linked": false
+  "linked": false,
+  "header": false
  }
 ]

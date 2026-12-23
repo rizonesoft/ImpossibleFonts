@@ -3,7 +3,7 @@
     python3 tools/site_live.py                 every live file against the checkout
     python3 tools/site_live.py styles          every web font against its desktop font, and the README picture
     python3 tools/site_live.py about           the About box against pack/about.json (--repair sets it)
-    python3 tools/site_live.py files <folder>  write files.json into the folder that will be published
+    python3 tools/site_live.py files <folder>  write site.json and the commit into the folder that will be published
     python3 tools/site_live.py repair          the scheduled job of site-live.yml
 
 Exit 0: all is right. Exit 1: something differs, and each fault is named. Exit 2: it could not be read or done.
@@ -38,6 +38,7 @@ OWN = re.compile(r"README\.md|site/(?:index\.html|family\.json|[a-z0-9-]+/index\
                  r"assets/(?:tiles/[a-z0-9-]+\.woff2|none\.woff2|showcase\.(?:js|css)))|"
                  r"identity/impossible-fonts/(?:banner-(?:light|dark)\.png|inputs\.json)")
 SOURCES = ("site", ".github/workflows/pages.yml")  # What a publication is made of.
+COMMIT = re.compile(rb'(<a class="commit" href="https://github\.com/rizonesoft/ImpossibleFonts)/commits/main(">commit )main(</a>)')
 TITLE = "The scheduled check of the site and README found a fault"
 AUTHOR = "github-actions[bot]"
 PAUSE, POLLS, LOOKS = 15, 160, 9  # Seconds between two looks at a publication, and how many looks. The edge servers keep a page for some minutes.
@@ -135,9 +136,18 @@ def source_commit():
     return git("log", "-1", "--format=%H", "--", *SOURCES)
 
 
+def stamped(data, commit):
+    """The first page with a link to the commit that the site was made from. In the repository it links to main, because
+    no commit can name itself."""
+    page, count = COMMIT.subn(rf"\g<1>/commit/{commit}\g<2>{commit[:7]}\g<3>".encode(), data)
+    if count != 1:
+        raise ValueError("site/index.html: it needs one link to its commit")
+    return page
+
+
 def listing(folder):
     """What the publication of this checkout consists of."""
-    names = git("ls-files", "-z", "--", "site").split("\0")
+    names, commit = git("ls-files", "-z", "--", "site").split("\0"), source_commit()
     files = {}
     for name in filter(None, names):
         if "/." in name:
@@ -145,20 +155,21 @@ def listing(folder):
         path = folder / name.removeprefix("site/")
         if path.is_symlink() or not path.is_file():
             raise ValueError(f"no plain file: {name}")
-        files[name.removeprefix("site/")] = hashlib.sha256(path.read_bytes()).hexdigest()
-    return {"commit": source_commit(), "files": files}
+        data = path.read_bytes()
+        files[name.removeprefix("site/")] = hashlib.sha256(stamped(data, commit) if name == "site/index.html" else data).hexdigest()
+    return {"commit": commit, "files": files}
 
 
 def listed(want):
     """What is wrong with the list that the live site gives of itself."""
     try:
-        have = json.loads(tried(f"{SITE}files.json?at={time.time_ns()}"))
+        have = json.loads(tried(f"{SITE}site.json?at={time.time_ns()}"))
     except HTTPError as error:
         if error.code != 404:
             raise
-        return ["live file files.json: missing"]
+        return ["live file site.json: missing"]
     if not isinstance(have, dict) or not isinstance(have.get("files"), dict):
-        raise ValueError("files.json of the live site is not a list of files")
+        raise ValueError("site.json of the live site is not a list of files")
     said, right, faults = have["files"], want["files"], []
     if have.get("commit") != want["commit"]:
         faults.append(f"live site: not the publication of {want['commit'][:12]}")
@@ -166,11 +177,11 @@ def listed(want):
         # The name may come from the live site, and it goes into an issue.
         shown = name if re.fullmatch(r"[A-Za-z0-9 ._/-]{1,120}", name) else "with an unusual name"
         if name not in right:
-            faults.append(f"files.json: {shown}: the repository no longer has it")
+            faults.append(f"site.json: {shown}: the repository no longer has it")
         elif name not in said:
-            faults.append(f"files.json: {shown}: not listed")
+            faults.append(f"site.json: {shown}: not listed")
         elif said[name] != right[name]:
-            faults.append(f"files.json: {shown}: listed with another digest")
+            faults.append(f"site.json: {shown}: listed with another digest")
     return faults
 
 
@@ -470,8 +481,9 @@ def main(argv=None):
         if (args.action == "files") != bool(args.folder) or args.repair and args.action != "about":
             raise ValueError("see tools/site_live.py --help")
         if args.action == "files":
-            data = json.dumps(listing(args.folder.resolve()), indent=1) + "\n"
-            (args.folder / "files.json").write_text(data, encoding="utf-8")
+            made, page = listing(args.folder.resolve()), args.folder / "index.html"
+            page.write_bytes(stamped(page.read_bytes(), made["commit"]))
+            (args.folder / "site.json").write_text(json.dumps(made, indent=1) + "\n", encoding="utf-8")
             return 0
         if args.action == "repair":
             if os.environ.get("GITHUB_ACTIONS") != "true":

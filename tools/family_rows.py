@@ -282,7 +282,7 @@ class Look:
                 faults.append(f"{name}: only in {'their' if name in theirs else 'our'} list")
                 continue
             a, b = ours[name], theirs[name]
-            faults += [f"{name}: {field} is {a[x]!r} here and {b.get(y)!r} there" for field, x, y in (("name", "name", "name"),)
+            faults += [f"{name}: {field} is {a[x]!r} here and {b.get(y)!r} there" for field, x, y in (("name", "name", "name"), ("header", "header", "header"))
                        if a[x] != b.get(y)]
             if a["linked"] != bool(b.get("site")):
                 faults.append(f"{name}: linked is {a['linked']} here, and their address is {b.get('site')!r}")
@@ -422,7 +422,9 @@ def tell(found, send, folder):
     return failed
 
 
-LANES = {"impossible-os": "impossible/main", "ImpossibleSDK": "impossible/apps", "ImpossibleBrand": "impossible/brand", "Iodine": "impossible/iodine"}
+LANES = {"impossible-os": "impossible/main", "ImpossibleSDK": "impossible/apps", "ImpossibleBrand": "impossible/brand",
+         **{f"Impossible{name}": f"impossible/{name.lower()}" for name in ("Icons", "Cursors", "Wallpapers", "Sounds")},
+         "Iodine": "impossible/iodine"}
 
 
 def helio(other, subject, text, key):

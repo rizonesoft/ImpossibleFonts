@@ -17,23 +17,23 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "685ab2592959c0c6e0588d3a2027f349aad29c7cc2be6111049510d17c2d9b78",
-    "4b470ac1b1bbf8f1ee720c29fef6e8245096221a12277d5e5512efc62ffc8a88"
+    "6580bd9da02f5ec17801e632b7fd12f5ffab72a1398813e6fb490f42b36bc123"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "8acf1d69e8d8bb72277482f25edbcb0af631b7ece72f8e901e42498e574fcb10",
-    "0cdddffcfbc9aa5912a6c089706269fc2a257e69becb1539584a9f244d350261"
+    "b4e31dc64558cac56307da6271b88747166e41e8f0b97e05d7318ca616921859"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "80503aece30f078f5c528babe73bc996bfff8d714e1eae38686b9899b0b70f91",
-    "b505c6f81cbf2eccf3d1b011330d22a63ef44984b40d4f10b6450b92513820c0"
+    "64104a35c28421858342bf108bfe662d0ab2313404847a7822aed31c10422a36"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "691590214d4772af7154d4e503204561f4f9ea7069a54f14ce11259f6e0b1d39",
-    "af463fca6d4cad5968095c139c2b341d9ebfba9aceeaa2f323b1df4d937f38de"
+    "ddbc52f49fab6bcd9e1f117a7bb11f0cbb66843f6bd5331c5aec2670be6db310"
   ],
   "docs/reviews/02-fonts/serif/publication.json": [
     "d3e307f82974fbbcf075d038aa6c5105bbef0b4feb66578a26a0e5bab698045a",
-    "42bd52669259b31fa641a3e1c185da4ad024be15684ab24267f5c8e6822f6941"
+    "9ebc7adb1609b4e31b94e0094a0aa6465beefa7ab06dc542adcffb1f21a10235"
   ],
   "docs/widths.md": [
     "1665e740a809c978efd5665aa132a1427fffb7a9aa8be5f5444b36f43fa9c968",
@@ -141,7 +141,7 @@
   ],
   "site/index.html": [
     "dc484b9841efac202ac2845943ce3addccb0cca8d69c965a59185f0491cc10c0",
-    "65dc399059e46037c6abfdbd1902192ff704c461173410ff7f2ea8638f9f7771"
+    "0cc7b723062b1b2482a55aee41afc52d638153c0fcfcb80a1bedc7747b5d9549"
   ],
   "substitution/45-impossible-os-fonts.conf": [
     "b9d70ce713e9449ab55f6873ac90362933cb4ffc2446a50cf1092768343f95c8",
@@ -173,6 +173,6 @@
   ],
   "tests/publication_numbers.json": [
     "fadfb3ae7372bc6bae2b790e1f874366ea0902aaa9e49bd2f7de9d99dfffc222",
-    "9f48be34226c5b7cbbe6489666cb5cbbb30f2f337b8538df2d2f60753b623243"
+    "5039f1fc6ced9e478beab294f9783aa2df07507abc2455452bc4b20631b888f4"
   ]
 }

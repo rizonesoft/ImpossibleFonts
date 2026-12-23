@@ -25,7 +25,7 @@ COUNTED = {
     "silicon": ["ttf/SiliconText-Regular.ttf"],
     "tungsten-dings": ["ttf/TungstenDings-Regular.ttf", "ttf/TungstenDings2-Regular.ttf", "ttf/TungstenDings3-Regular.ttf"],
 }
-FIELDS = {"name", "short", "repository", "address", "linked"}
+FIELDS = {"name", "short", "repository", "address", "linked", "header"}
 
 
 def words(number):
@@ -49,7 +49,7 @@ def members(root, data=None):
     """The family list, from the bytes of a new one when given. Its text goes into pages and its addresses are fetched, so each field has one narrow form."""
     found = document(root, FAMILY, list, data)
     for number, one in enumerate(found):
-        if not isinstance(one, dict) or one.keys() != FIELDS or type(one["linked"]) is not bool:
+        if not isinstance(one, dict) or one.keys() != FIELDS or {type(one["linked"]), type(one["header"])} != {bool}:
             raise ValueError(f"{FAMILY}: record {number} needs {', '.join(sorted(FIELDS))}")
         forms = {"name": r"[A-Za-z0-9]+(?: [A-Za-z0-9]+)*", "short": r"[A-Za-z0-9]+(?: [A-Za-z0-9]+)*",
                  "repository": r"rizonesoft/[A-Za-z0-9-]+", "address": r"https://(?:[a-z0-9]+\.)?impossibleos\.co/"}
@@ -108,7 +108,7 @@ def values(root, listed=None):
         "files": str(len(fonts)),
         "matches": str(sum(f["width_claim"] == "exact" for f in families)),
         "family-markdown": " \u00b7 ".join(f"[{one['name']}]({one['address']})" for one in linked),
-        "family-html": "".join(f'<a href="{html.escape(one["address"])}">{html.escape(one["short"])}</a>' for one in linked),
+        "family-html": "".join(f'<a href="{html.escape(one["address"])}">{html.escape(one["short"])}</a>' for one in linked if one["header"]),
         "family-footer": " \u00b7 ".join(f'<a href="{html.escape(one["address"])}">{html.escape(one["short"])}</a>' for one in linked),
         "table": showcase.table(root),
         **{f"card {f['slug']}": showcase.card(root, f, asked[f["slug"]]) for f in families},
