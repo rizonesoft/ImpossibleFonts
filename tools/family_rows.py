@@ -283,7 +283,7 @@ class Look:
                 continue
             a, b = ours[name], theirs[name]
             faults += [f"{name}: {field} is {a[x]!r} here and {b.get(y)!r} there" for field, x, y in (("name", "name", "name"), ("header", "header", "header"))
-                       if a[x] != b.get(y)]
+                       if (type(a[x]), a[x]) != (type(b.get(y)), b.get(y))]  # 1 is not true here.
             if a["linked"] != bool(b.get("site")):
                 faults.append(f"{name}: linked is {a['linked']} here, and their address is {b.get('site')!r}")
             elif a["linked"] and a["address"] != b["site"]:

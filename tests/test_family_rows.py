@@ -358,7 +358,7 @@ class States(Rows):
         self.assertIn(f"{tool.label(gone)}: a row in our list and none in theirs", said()[1])
         theirs.insert(0, gone)
         right = copy.deepcopy(members)
-        for field, value, words in (("site", "https://new.impossibleos.co/", "address is"), ("site", None, "linked is"), ("name", "Other", "name is"), ("header", None, "header is"),
+        for field, value, words in (("site", "https://new.impossibleos.co/", "address is"), ("site", None, "linked is"), ("name", "Other", "name is"), ("header", None, "header is"), ("header", 1, "header is"),
                                     ("repository", "https://github.com/rizonesoft/Other", "only in our list")):
             with self.subTest(field=field, value=value):
                 members[0][field] = value
