@@ -39,7 +39,7 @@ title: "TODO-02 -- Document Fonts"
 | 6 | §6 | Francium Book | §1, D01 T02 §3 | [x] |
 | 7 | §7 | The whole pack in real Windows programs | §6, D01 T01 §3 | [x] |
 | 8 | §8 | Greek and Cyrillic in Germanium | §1, D01 T02 §4 | [x] |
-| 9 | §9 | Cyrillic in Nickel Mono | §1, D01 T02 §1 | [ ] |
+| 9 | §9 | Cyrillic in Nickel Mono | §1, D01 T02 §1 | [x] |
 | 10 | §10 | Cyrillic in the serif families | §1, D01 T02 §4 | [ ] |
 | 11 | §11 | Greek and Cyrillic in the display families | §1, §6, D01 T02 §3, D01 T02 §4 | [x] |
 | 12 | §12 | Every remaining open point answered | §1, §3, §5, §6, §7 | [x] |
@@ -417,6 +417,9 @@ The contract:
 - [x] Commit: `nickel-mono: Cyrillic`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p test_nickel.py` passes on the new fonts and rejects the released 1.001 fixtures, and `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0. On the committed release, `python3 tools/windows_fonts.py check` exits 0 on the licensed host with its desktop.
+
+> **Verified:** 2026-12-23 | §9 | 4730c509c6559ea857e6bbfcc275125df0f7458c
+> **Review:** `docs/reviews/d02-t02-s9.json`
 
 ## 10. Cyrillic in the serif families
 
