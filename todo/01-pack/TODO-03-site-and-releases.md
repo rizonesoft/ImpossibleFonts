@@ -342,6 +342,8 @@ The operator asked on 2026-12-22 at 20:53: "make sure the existing pages are cor
 
 ## 7. Periodic table that shows every family and style
 
+> **Started:** 2026-12-23T01:17Z
+
 The operator asked on 2026-12-22 at 21:57: "its GitHub pages should showcase all the assets in a clever way with drift detection and repair for all assets", Selenium UI included. The watcher proposed the shape, and it is taken: the periodic table of the banner becomes the start page, and a tile opens its family. §6 holds the family links, the live comparison and the scheduled repair. This section adds the table, the family view and a check that covers every family and style.
 
 **Read 2026-12-22 on commit 025a9fb:** `site/index.html` is a page of 35 cards in eight groups with a map of Windows names. Each card links to the specimen of its family, and each specimen has its own form. `site/` takes 64 MB. No page shows all styles of every family, and no test asks for a style.
@@ -411,6 +413,8 @@ The operator asked on 2026-12-22 at 21:57: "its GitHub pages should showcase all
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/site.py check`, `node tools/site/audit.mjs site` and `python3 tools/site_live.py` exit 0, and `uv run --no-project --with-requirements tools/requirements.txt python -m unittest tests.test_site tests.test_showcase tests.test_site_live` passes.
 
 ## 8. Family map rows and sources of the guides
+
+> **Started:** 2026-12-23T02:27Z
 
 The operator asked on 2026-12-22 at 22:03: "between the repos, like Fonts, Brand, SDK, Iodine, Apps, etc., everything should be kept in sync, and there should be no drift", and: "We also need to implement mechanisms for doc and GitHub pages drift." Impossible SDK owns one map, `family.json`, and one tool, `family_sync.py`. This section holds what is ours: our rows, our checks reading those rows instead of a second list, and guides that name their sources. §6 owns the live site and its repair.
 
