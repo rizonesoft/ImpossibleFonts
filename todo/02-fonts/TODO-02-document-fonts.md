@@ -126,6 +126,13 @@ The families were checked one by one, with different tools and versions.
 11. The licensed audit and the complete rebuild are run again on the reviewed commit: `tools/measure.py` makes a fresh private snapshot, `tools/widths.py` ends without a difference, and `tools/rebuild.py --all --retire` prints 35 equal families and `verified selection retired`. The line `selection already absent, synced directory, no rebuild` is no proof: then measure again and repeat. A later commit that changes more than `docs/` and `todo/` asks for a new run. No measured value is written down.
 12. The sheets of the four styles are looked at again at 9 to 16 px and large, with what is seen written in the findings file.
 
+**Corrected 2026-12-23 after looking at the sheets:** the shipped letters are not good enough. `add` in `families/calcium/source/alphabets.py` pushes each letter, tails included, into its own advance. In Calcium Italic that moves б by 121 units and Т by 116 and narrows І to 0.71 of its height's width, where the donor's proportions ask for 0.88, so gaps open as in "Доб рое". The Bulgarian upright т shrinks to 0.55. The kerning floor compares boxes, not ink. Germanium takes the same module, so section 8's fonts have the same fault, and one change repairs both.
+
+13. A letter keeps the donor's bearings in proportion to its advance. No letter is wider than its height asks, and none is narrowed to make its tail fit.
+14. A regional form that must shrink below three quarters of its natural width is left out, and the plain letter stays. That is the upright Bulgarian т and nothing else.
+15. The kerning floor compares ink on the rows where both letters have some, in both masters of Germanium.
+16. Every advance, every kept drawing, the line metrics and the coverage stay as released.
+
 **Build order:**
 
 1. Set an independent letter inventory and negative control. Done when: the four 1.100 fonts fail specifically on absent letters.
@@ -137,6 +144,8 @@ The families were checked one by one, with different tools and versions.
 - [x] Audit every style in `tools/widths.py` (D01 T02 section 7). Done when: all new letters match Cambria by direct private comparison, all 624 existing mappings and advances, line metrics and figure features survive and a one-unit error fails. Cheaper substitute: shared totals only.
 - [x] Place accents and kern new letters in the Calcium recipe (D02 T01 sections 2 and 5). Done when: NFC and NFD, accents, language variants, shaping pairs and clipping are tested and rendered sheets in `docs/reviews/02-fonts/calcium/` show each style at 9 to 16 px and large. Cheaper substitute: default spacing.
 - [x] State the lack of native-reader review in `families/calcium/docs/README.md` and both specimens (collection open points). Done when: both rendered pages and guide show it, the donor licence ships, all versions, widths and reports agree and recovery tests cover failed publication. Cheaper substitute: silence.
+- [ ] Fit the letters with the donor's bearings in `families/calcium/source/alphabets.py`. Done when: `tests/test_calcium.py` and `tests/test_germanium.py` compare every new letter with the donor in every language, refuse the fonts of v2.028 and pass the new ones. Cheaper substitute: extra kerning over the gaps.
+- [ ] Publish Calcium 1.102 and Germanium 1.104 together with `tools/source_serif.py`. Done when: a stage with a green Pack is installed in one transaction, a failed write restores the prior set, both families equal the isolated rebuild and the sheets are looked at again. Cheaper substitute: Calcium alone, which leaves Germanium unequal to its recipe.
 - [ ] Commit: `calcium: Greek and Cyrillic`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_calcium.py` rejects the previous fonts on coverage and passes the new family. Verify the private width audit, isolated rebuild, OTS, quality reports, site, browser checks and full tests. Run `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` on the rebuilt pack.

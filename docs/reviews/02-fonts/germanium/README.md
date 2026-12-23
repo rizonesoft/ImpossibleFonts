@@ -1,4 +1,4 @@
-# Germanium 1.103
+# Germanium 1.104
 
 The first run of the coverage test on v2.020 failed on each of the 20 desktop and web files. The fixtures retain those files, licence and hashes. The final resources add 150 mappings. Of the 170 required positions, 19 Greek letters and the modifier letter apostrophe already had drawings. The other positions use the upright or italic Source Serif 4 text design. All existing mapped outlines and advances in the static fonts match the previous release.
 
@@ -15,7 +15,7 @@ The Greek tonos, dialytika and Cyrillic breve stay over their intended bases. At
 
 ## Layout and rasterization
 
-The [width ledger](../../../widths.md) records 593 of 601 equal shared advances in all four paired styles. Medium and SemiBold use the nonlinear Gelasio axis and OpenType fixed-point normalization. There is no corresponding Georgia measurement for those two weights. Each slope uses the larger of the two master adjustments for each pair. The fit reserves two units for rounding so ink boxes stay at least 56 units apart at intermediate weights. Existing combining marks keep their zero advances.
+The [width ledger](../../../widths.md) records 593 of 601 equal shared advances in all four paired styles. Medium and SemiBold use the nonlinear Gelasio axis and OpenType fixed-point normalization. There is no corresponding Georgia measurement for those two weights. Each slope uses the larger of the two master adjustments for each pair. Each new letter keeps the bearings of its donor, and the kerning keeps at least 56 units between the ink of two letters on every row at both masters, two of them for rounding at the weights between. Existing combining marks keep their zero advances.
 
 Both specimen grids showed 1,077 mapped characters and 317 lowercase inputs with actual small-cap substitutions. The number of dedicated small-cap glyphs is 312. Multiple inputs can share an output or form a sequence. The [Windows comparison](../windows/README.md) records the hint correction and the GDI limitations.
 

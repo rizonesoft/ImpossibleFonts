@@ -1,4 +1,4 @@
-<!-- guide: sources="tools/limits.py substitution/45-impossible-os-fonts.conf" digest=ac28d5ed1895ad84 reviewed=2026-12-23 -->
+<!-- guide: sources="tools/limits.py substitution/45-impossible-os-fonts.conf" digest=ac28d5eddd9e43a4 reviewed=2026-12-24 -->
 # Limits
 
 Every known limit of the collection, and why it stays. Each line says what you may notice, then the answer. The [family guides](../families/) describe the same limits in more detail, and a test keeps both lists the same length.
@@ -80,6 +80,7 @@ Every known limit of the collection, and why it stays. Each line says what you m
 6. The middle dot has another width than in 1.000. **Kept.** It is Cambria's width now.
 7. No fi and fl ligatures in Regular and Bold. **Kept.** A ligature is narrower than its letters and would move line breaks.
 8. Armenian, polytonic Greek and some rare currency signs fall back to another font. **Kept.** The base has no drawings for them.
+9. Upright Bulgarian т keeps its plain form. **Kept.** The m-shaped form does not fit into the width of Cambria.
 
 ## Carbon
 
@@ -137,6 +138,7 @@ Every known limit of the collection, and why it stays. Each line says what you m
 4. The division slash is narrow, and the spacing cedilla and ogonek have wide spaces. **Kept.** They have Georgia's widths.
 5. Old Windows apps can cut edge pixels from accented capitals and low descenders. **Kept.** The GDI limits are Georgia's.
 6. Greek, Cyrillic and µ have no small capitals. **Kept.** The base has none, and nobody has reviewed drawings for them.
+7. Upright Bulgarian т keeps its plain form. **Kept.** The m-shaped form does not fit into the width of Georgia.
 
 ## Gold
 

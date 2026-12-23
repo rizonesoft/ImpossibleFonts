@@ -615,7 +615,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPPPPSSSPWPPPPPSSPSPPISPSPSWSPWPPPSPPFPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPPISPSPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "41ac9f597744ce0bf18f46b61196498152d5f1339ccb83e7de1eab02d6e9598b"
+            "sha256": "b67702166be86a03174d75cce48eefe56bcd9d9cc753dc86da60f6deb9c492f6"
           },
           "Calcium-BoldItalic.ttf#0": {
             "failures": {
@@ -624,7 +624,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPPPPSSSPWPPPPPSSPSPPISPSPPWSPWPPPPPPFPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPPISPSPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "4b79f038f1712c50283031f00997fa358796807f432fda08c5b56601320819d0"
+            "sha256": "70e7999310a8853fb84070a9856d5d4df0d1add298938a224208128a063ed5e0"
           },
           "Calcium-Italic.ttf#0": {
             "failures": {
@@ -633,7 +633,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPPPPSSSPWPPPPPSSPSPPISPSPPWSPWPPPPPPFPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPPISPSPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "cf070caf95efde44cf9d311e6782d8ed4417bab2d7d8f96631f1d3f60627a25c"
+            "sha256": "b91025bed1a3551a161684cd73dc80f3e1b905b349452e7523ea4fa2bd95806c"
           },
           "Calcium-Regular.ttf#0": {
             "failures": {
@@ -642,7 +642,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPPPPSSSPWPPPPPSSPSPPISPSPSWSPWPPPSPPFPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPPISPSPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "59b351d2f5342de9973a69d8dfba63e88a1e4ece2d968d7dbf224500a0476d58"
+            "sha256": "6c562e442147226461a1c9cc72c412c50c365770592a1228c84ded3492cad5bf"
           }
         },
         "family": {
@@ -1053,7 +1053,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPFPFSSSPWPPPFPSSPSPPISPSPPWSPPPPPSPPPPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSIFPPISPPPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "b25b96b41dc5dba2e0a01ad1c2140362b0652e9de9dc6f29ab9107c41a563319"
+            "sha256": "00c80240a65954a73966ae43143ad45222cb17c3f72e01d945b370f85f002ef0"
           },
           "Germanium-BoldItalic.ttf#0": {
             "failures": {
@@ -1064,7 +1064,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPFPFSSSPWPPPFPSSPSPPISPSPPWSPPPPPPPPPPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSIFPPISPPPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "f9b3de6502c8d9cce9d70aa285d9b95d1481131bc1115b52d99d662464b70780"
+            "sha256": "f9d337e1acf9e1daae585f7c3115b94dbb143b90e53c66422ed191f3a6ecf505"
           },
           "Germanium-Italic.ttf#0": {
             "failures": {
@@ -1075,7 +1075,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPFPFSSSPWPPPFPSSPSPPISPSPPWSPPPPPPPPPPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPPISPPPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "f2cf0bcf1787dc17a03adfa410188a7c0ef607314d345519b28c5b5070b36f0b"
+            "sha256": "31db94370859f8f5de8d32d862175aef3c3e8a1b64f5ba5a1558c4fa3b898dce"
           },
           "Germanium-Medium.ttf#0": {
             "failures": {
@@ -1086,7 +1086,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPFPFSSSPWPPPFPSSPSPPISPSPPWSPPPPPSPPPPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPPISPPPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "54ace6243f0952c948d02be0823a024ffff7a0f4f768683635f5ec55a23eb9a3"
+            "sha256": "0e5e35ab1a89eb990ebe8bf7ea60c98d0a814f2ce1edff63b27b250777dd4915"
           },
           "Germanium-MediumItalic.ttf#0": {
             "failures": {
@@ -1097,7 +1097,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPFPFSSSPWPPPFPSSPSPPISPSPPWSPPPPPPPPPPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPPISPPPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "a11f02c343b698e1ee7b8e88eaabddb312036dfde5b53f491250a6f354b4cc8a"
+            "sha256": "ec43b8b0becf7a704ee31c47f1ea5c56686ef6e9d34714f86aada77954e5d3c7"
           },
           "Germanium-Regular.ttf#0": {
             "failures": {
@@ -1108,7 +1108,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPFPFSSSPWPPPFPSSPSPPISPSPPWSPPPPPSPPPPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSPFPPISPPPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "9a782aa0dbfdb203a376cc78945425fa009be785fb9c1ab62c1a448ec704d73c"
+            "sha256": "908a6ff082cc73d73ab8e5a031c156be7c1909ad3ba5f70227a6995da0a065db"
           },
           "Germanium-SemiBold.ttf#0": {
             "failures": {
@@ -1119,7 +1119,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPFPFSSSPWPPPFPSSPSPPISPSPPWSPPPPPSPPPPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSIFPPISPPPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "94d80fa9865102d11e9533c053f286306e972abc04c0095d34edb2065e2a7aff"
+            "sha256": "5576519ae52787486402c5d56a20dfcd107f4e7b68619217f26f2f0306e5fd2c"
           },
           "Germanium-SemiBoldItalic.ttf#0": {
             "failures": {
@@ -1130,7 +1130,7 @@
             },
             "ots": "PASS",
             "outcomes": "PPPSPFPFSSSPWPPPFPSSPSPPISPSPPWSPPPPPPPPPPPSSSSPPPPPSSPPPPPPPPPPPPPPPPPSPPPSPPSSSSSSSSIFPPISPPPWPISPPPWPWPSSSSSPPPP",
-            "sha256": "aaff89eea7b714852141319084919cebf21aca8404de481303d8d55e0bd6ca72"
+            "sha256": "6f9353319965b434c3e8cac5fdd0da0ec8a47f04f8266ee9c6cc5ac4ded4d8c6"
           }
         },
         "family": {

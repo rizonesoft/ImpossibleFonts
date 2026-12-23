@@ -13,6 +13,7 @@ from fontTools.misc.roundTools import otRound
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 import uharfbuzz as hb
+from source_serif_fit import crowded, misplaced
 from test_calcium import CHARS, CYRILLIC, GREEK, shape, shaper
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -127,7 +128,7 @@ class Germanium(unittest.TestCase):
             self.assertEqual(shape(font, text, "en", **{tag: True}), shape(original, text, "en", **{tag: True}))
         localized = {}
         for lang, chars, local in (("el", GREEK, ""), ("ru", CYRILLIC, ""),
-                                   ("bg", CYRILLIC, "ИЙЛФЍвджзклфю" if italic else "ИЙЛФЍвгджзийклнптфцчшщъьюѝ"),
+                                   ("bg", CYRILLIC, "ИЙЛФЍвджзклфю" if italic else "ИЙЛФЍвгджзийклнпфцчшщъьюѝ"),
                                    ("sr", CYRILLIC, "бгдпт" if italic else "б"),
                                    ("mk", CYRILLIC, "бгдпт" if italic else "б")):
             for c in chars:
@@ -224,20 +225,26 @@ class Germanium(unittest.TestCase):
         self.assertNotIn("U+1E72", clipped["Germanium-MediumItalic.ttf#0"])
         self.assertNotIn("U+1E2A", clipped["Germanium-SemiBoldItalic.ttf#0"])
 
+    def test_letters_keep_the_bearings_of_the_donor(self):
+        # The instances between the masters follow from these four, and test_pair_clearance reads all eight.
+        for style in ("Regular", "Italic", "Bold", "BoldItalic"):
+            italic, bold = "Italic" in style, "Bold" in style
+            with (self.subTest(style=style), font_at(HOME / f"ttf/Germanium-{style}.ttf") as tt,
+                  font_at(OLD / f"Germanium-{style}.ttf") as prior):
+                cmap, font, kept = tt.getBestCmap(), shaper(tt), prior.getBestCmap()
+                for lang, chars in (("el", GREEK), ("ru", CYRILLIC), ("bg", CYRILLIC), ("sr", CYRILLIC)):
+                    names = {c: tt.getGlyphName(shape(font, c, lang)[0][0]) for c in chars}
+                    chars = [c for c in chars if ord(c) not in kept
+                             and (lang in ("el", "ru") or names[c] != cmap[ord(c)])]
+                    self.assertGreaterEqual(len(chars), 1)
+                    self.assertEqual(misplaced(tt, names.get, chars, lang, italic, bold), [], lang)
+
     def test_pair_clearance(self):
-        from itertools import product
         for path in sorted((HOME / "ttf").glob("*.ttf")):
             with self.subTest(path=path.name), font_at(path) as tt:
                 font = shaper(tt)
-                glyphs = tt["glyf"]
-                bounds = {i: (glyphs[n].xMin, glyphs[n].xMax) for i, n in enumerate(tt.getGlyphOrder())
-                          if hasattr(glyphs[n], "xMin")}
-                for lang in ("el", "ru", "bg", "sr", "mk"):
-                    chars = GREEK if lang == "el" else CYRILLIC
-                    for left, right in product(chars, repeat=2):
-                        a, b = shape(font, left + right, lang)
-                        gap = a[1] + b[2] + bounds[b[0]][0] - a[2] - bounds[a[0]][1]
-                        self.assertGreaterEqual(gap, 56, (lang, left + right))
+                groups = (("el", GREEK), *((lang, CYRILLIC) for lang in ("ru", "bg", "sr", "mk")))
+                self.assertEqual(crowded(tt, lambda text, lang: shape(font, text, lang), groups), [])
 
     def test_publication_from_release(self):
         import subprocess

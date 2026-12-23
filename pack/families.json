@@ -160,7 +160,7 @@
       "replaces": "Cambria",
       "base": "Caladea and Source Serif 4",
       "widths": "771 to 781 shared characters match in width per style across 4 directly compared styles. All line fields match.",
-      "version": "1.101",
+      "version": "1.102",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"
@@ -189,7 +189,7 @@
       "replaces": "Georgia",
       "base": "Gelasio and Source Serif 4",
       "widths": "593 of 601 shared characters match in width across 4 directly compared styles. All line fields match.",
-      "version": "1.103",
+      "version": "1.104",
       "licence": "OFL-1.1",
       "licence_files": [
         "OFL.txt"

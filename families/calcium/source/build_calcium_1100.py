@@ -11,7 +11,7 @@ import ttfautohint
 import respace as R
 import alphabets
 
-VERSION = "1.101"
+VERSION = "1.102"
 UPM = 2048
 STYLES = ("Regular", "Bold", "Italic", "BoldItalic")
 DIGITS = "zero one two three four five six seven eight nine".split()
