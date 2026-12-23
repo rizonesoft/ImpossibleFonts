@@ -20,7 +20,7 @@ The <!-- facts:families -->35<!-- /facts --> system font families of [Impossible
 
 ## Why another font collection?
 
-- **How closely do the widths match?** [<!-- facts:matches -->99<!-- /facts --> families match every shared advance across directly compared styles](docs/widths.md). Kerning, shaping and fallback can still change line breaks.
+- **How closely do the widths match?** [<!-- facts:matches -->11<!-- /facts --> families match every shared advance across directly compared styles](docs/widths.md). Kerning, shaping and fallback can still change line breaks.
 - **One complete set.** Interface, documents, code, maths, symbols, icons, emoji, Chinese, Japanese and Korean.
 - **Open all the way down.** Every family carries its licence and its build scripts.
 - **One pack, one identity.** Impossible OS pins one folder by commit, so a changed byte is noticed.
