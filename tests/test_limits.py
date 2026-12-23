@@ -163,6 +163,15 @@ class Limits(unittest.TestCase):
         for slug, card in cards.items():
             styles = re.sub(r"<!-- /?facts[^>]*-->", "", re.search(r"<dt>Styles</dt><dd>(.*?)</dd>", card)[1])
             said = re.search(r"(?:([\d,]+) (?:to|or|and) )?([\d,]+) glyphs", styles)
+            fonts = dict(re.findall(r"facts:glyphs (\S+) -->([\d,]+)", card))
+            named = re.search(r"glyphs in (?:the )?([A-Z0-9][A-Za-z0-9]*(?: Regular)?)", styles)
+            for font, number in fonts.items():
+                # The text names the font that is counted, and every other tile counts the Regular one.
+                style = named[1].replace(" ", "") if named else "Bitmap" if "bitmap" in font else "Regular"
+                with TTFont(ROOT / font, fontNumber=0, lazy=True) as opened, self.subTest(font=font, says=styles):
+                    names = "".join(str(opened["name"].getDebugName(n)) for n in (1, 2, 16, 17)) + font
+                    self.assertIn(style, re.sub(r"[ -]", "", names))
+                    self.assertIn(style, font.replace("-", ""))
             files = [f for f in (ROOT / "families" / slug / "fonts").rglob("*") if f.suffix in {".ttf", ".otf", ".ttc"}]
             counts = {TTFont(f, fontNumber=0, lazy=True)["maxp"].numGlyphs for f in files}
             with self.subTest(family=slug, says=styles):

@@ -68,6 +68,28 @@ class Facts(unittest.TestCase):
             with self.subTest(name=name), TTFont(ROOT / name, fontNumber=0, lazy=True) as font:
                 self.assertEqual(int(number.replace(",", "")), len(font.getGlyphOrder()))
 
+    def test_each_counted_font_keeps_its_part(self):
+        """Every tile counts exactly its own fonts: none becomes plain text, and none is exchanged."""
+        index = (self.root / facts.INDEX).read_text()
+        parts = re.findall(r"<!-- facts:(glyphs \S+) -->([\d,]+)<!-- /facts -->", index)
+        self.assertEqual(len(parts), 38)
+        for label, number in parts:
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, re.escape(label)):
+                facts.fill(self.root, facts.INDEX, index.replace(f"<!-- facts:{label} -->{number}<!-- /facts -->", number), facts.values(self.root))
+        with self.assertRaisesRegex(ValueError, "does not count glyphs .*Argon-BoldItalic"):
+            facts.fill(self.root, facts.INDEX, index + "<!-- facts:glyphs families/argon/fonts/ttf/Argon-BoldItalic.ttf -->0<!-- /facts -->",
+                       facts.values(self.root))
+        with self.assertRaisesRegex(ValueError, "Argon-"):
+            facts.fill(self.root, facts.INDEX, index.replace("Argon-Regular.ttf", "Argon-BoldItalic.ttf"), facts.values(self.root))
+
+    def test_a_family_that_stands_twice(self):
+        path = self.root / "pack/families.json"
+        data = json.loads(path.read_text())
+        data["families"].append(data["families"][0])
+        path.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "a family stands twice"):
+            facts.pages(self.root)
+
     def test_words(self):
         self.assertEqual([facts.words(n) for n in (0, 9, 13, 20, 21, 35, 40, 99)],
                          ["zero", "nine", "thirteen", "twenty", "twenty-one", "thirty-five", "forty", "ninety-nine"])
@@ -118,7 +140,7 @@ class Facts(unittest.TestCase):
         path = self.root / facts.INDEX
         text = path.read_text()
         path.write_text(re.sub(r"<!-- facts:glyphs families/argon/\S+ -->([\d,]+)<!-- /facts -->", r"\1", text))
-        with self.assertRaisesRegex(ValueError, "glyphs of argon"):
+        with self.assertRaisesRegex(ValueError, "glyphs families/argon/"):
             facts.pages(self.root)
         for name in ("../secret.ttf", "families/argon/../../x.ttf", "/etc/x.ttf", "families/argon/fonts/ttf/x.woff2"):
             with self.subTest(name=name), self.assertRaises(ValueError):

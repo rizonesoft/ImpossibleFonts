@@ -15,6 +15,15 @@ MARK = re.compile(r"<!-- (/?)facts(?::([^>]*?))? -->")
 WORDS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
          "seventeen eighteen nineteen").split()
 TENS = "- - twenty thirty forty fifty sixty seventy eighty ninety".split()
+# The fonts whose glyphs a tile counts, below families/<slug>/fonts. Every other tile counts ttf/<Name>-Regular.ttf.
+COUNTED = {
+    "bismuth": ["ttf/Bismuth8x12-Regular.ttf"],
+    "francium": ["ttf/Francium-Medium.ttf"],
+    "neodymium": ["otc/Neodymium-Regular.ttc"],
+    "neon": ["ttf/Neon-Regular.ttf", "bitmap/Neon-Bitmap.ttf"],
+    "silicon": ["ttf/SiliconText-Regular.ttf"],
+    "tungsten-dings": ["ttf/TungstenDings-Regular.ttf", "ttf/TungstenDings2-Regular.ttf", "ttf/TungstenDings3-Regular.ttf"],
+}
 FIELDS = {"name", "short", "repository", "address", "linked"}
 
 
@@ -63,15 +72,18 @@ def glyphs(root, name):
 def values(root, listed=None):
     """What each part says, by its name. The glyphs of a font are read when a page asks for them."""
     families, fonts = document(root, "pack/families.json", dict)["families"], document(root, "system/manifest.json", dict)["fonts"]
-    odd = {f["slug"] for f in families} ^ {f["slug"] for f in fonts}
+    slugs, packed = [f["slug"] for f in families], {f["slug"] for f in fonts}
+    if len(set(slugs)) != len(slugs):
+        raise ValueError("pack/families.json: a family stands twice")
+    odd = set(slugs) ^ packed
     if odd:
         raise ValueError(f"system/manifest.json: catalogue and system pack disagree about {', '.join(sorted(odd))}")
     linked = [one for one in members(root, listed) if one["linked"]]
     symbols = next((one["address"] for one in linked if one["repository"] == IODINE), None)
     named = "All symbols and their names"
     return {
-        "families": str(len(families)),
-        "families-in-words": words(len(families)).capitalize(),
+        "families": str(len(packed)),
+        "families-in-words": words(len(packed)).capitalize(),
         "files": str(len(fonts)),
         "matches": str(sum(f["width_claim"] == "exact" for f in families)),
         "family-markdown": " \u00b7 ".join(f"[{one['name']}]({one['address']})" for one in linked),
@@ -119,8 +131,12 @@ def fill(root, page, text, known):
         raise ValueError(f"{page}: a damaged marker")
     missing = sorted(PARTS[page] - seen)
     if page == INDEX:
-        counted = {label.split("/")[1] for label in seen if label.startswith("glyphs ") and label.count("/") > 1}
-        missing += sorted(f"glyphs of {f['slug']}" for f in document(root, "pack/families.json", dict)["families"] if f["slug"] not in counted)
+        counted = {f"glyphs families/{f['slug']}/fonts/{name}" for f in document(root, "pack/families.json", dict)["families"]
+                   for name in COUNTED.get(f["slug"], [f"ttf/{f['name'].replace(' ', '')}-Regular.ttf"])}
+        missing += sorted(counted - seen)
+        other = sorted(label for label in seen - counted if label.startswith("glyphs "))
+        if other:
+            raise ValueError(f"{page}: a tile does not count {', '.join(other)}")
     if missing:
         raise ValueError(f"{page}: no part for {', '.join(missing)}")
     return "".join(pieces) + text[end:]

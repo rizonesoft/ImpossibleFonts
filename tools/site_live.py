@@ -31,50 +31,72 @@ REPO = "rizonesoft/ImpossibleFonts"
 SITE = "https://fonts.impossibleos.co/"
 LIMIT, DEADLINE = 64 * 1024 * 1024, 120  # Bytes and seconds of one page.
 OUTPUT, PATIENCE = 8 * 1024 * 1024, 1800  # Bytes and seconds of one command.
-FAILURES = (OSError, HTTPException, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError)
+JOB, TELLING = 70 * 60, 10 * 60  # Seconds for the whole work, and for writing the issue after it. site-live.yml allows 90 minutes.
 SOURCES = ("site", ".github/workflows/pages.yml")  # What a publication is made of.
 TITLE = "The scheduled check of the site and README found a fault"
 AUTHOR = "github-actions[bot]"
-PAUSE, POLLS = 15, 160  # Seconds between two looks at a publication, and how many looks.
+PAUSE, POLLS, LOOKS = 15, 160, 9  # Seconds between two looks at a publication, and how many looks. The edge servers keep a page for some minutes.
+
+
+end = float("inf")  # When the work that is under way must be over.
+
+
+def left(seconds):
+    """The time that one step may take: its own limit, or what remains of the whole."""
+    rest = end - time.monotonic()
+    if rest <= 0:
+        raise TimeoutError("the time for the whole work is over")
+    return min(seconds, rest)
 
 
 def read(url):
-    return web.read(url, LIMIT, DEADLINE)
+    return web.read(url, LIMIT, left(DEADLINE), token=os.environ.get("GH_TOKEN"))
+
+
+def api(path):
+    """One answer of the API of GitHub."""
+    return json.loads(tried(f"{web.API}repos/{path}"))
 
 
 def tried(url, times=3, final=(301, 308, 404, 410)):
     """read, again after a failure that may pass. The codes in final are not asked for twice."""
-    for left in reversed(range(times)):
+    for more in reversed(range(times)):
         try:
             return read(url)
         except HTTPError as error:
-            if error.code in final or not left:
+            if error.code in final or not more:
                 raise
         except (OSError, HTTPException):
-            if not left:
+            if not more:
                 raise
         time.sleep(PAUSE / 5)
 
 
 def run(*command):
-    """What a command prints. It is ended when it takes too long or says too much."""
+    """What a command prints. It is ended when it takes too long or says too much, in its answer or in its errors."""
     name = " ".join(command[:4])
-    with tempfile.TemporaryFile() as errors, subprocess.Popen(
-            command, cwd=ROOT, stdout=subprocess.PIPE, stderr=errors, start_new_session=True) as child:
-        try:
-            data = web.within(PATIENCE, lambda: child.stdout.read(OUTPUT + 1))
-            if len(data) > OUTPUT:
-                raise OSError(f"{name}: too much output")
-            code = child.wait(PATIENCE)
-        except BaseException:
+    with subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True) as child, \
+            ThreadPoolExecutor(2) as pool:
+        def stop():
             try:
                 os.killpg(child.pid, signal.SIGKILL)
             except ProcessLookupError:
                 pass
+
+        def listen(stream):
+            data = stream.read(OUTPUT + 1)
+            if len(data) > OUTPUT:
+                stop()
+                raise OSError(f"{name}: too much output")
+            return data.decode("utf-8", "replace")
+
+        try:
+            until = time.monotonic() + left(PATIENCE)
+            text, said = pool.map(listen, (child.stdout, child.stderr), timeout=until - time.monotonic())
+            code = child.wait(max(0.1, until - time.monotonic()))
+        except BaseException:
+            stop()
             raise
-        errors.seek(0)
-        said = errors.read(OUTPUT).decode("utf-8", "replace")
-    text = data.decode("utf-8", "replace")
     if code:
         raise OSError(f"{name}: {(said or text).strip()[-300:]}")
     return text
@@ -122,12 +144,10 @@ def listing(folder):
     return {"commit": source_commit(), "files": files}
 
 
-def faults_of_site():
-    """Each way in which the live site differs from the checkout."""
-    mark = f"?at={time.time_ns()}"
-    want = listing(ROOT / "site")
+def listed(want):
+    """What is wrong with the list that the live site gives of itself."""
     try:
-        have = json.loads(tried(f"{SITE}files.json{mark}"))
+        have = json.loads(tried(f"{SITE}files.json?at={time.time_ns()}"))
     except HTTPError as error:
         if error.code != 404:
             raise
@@ -138,24 +158,48 @@ def faults_of_site():
     if have.get("commit") != want["commit"]:
         faults.append(f"live site: not the publication of {want['commit'][:12]}")
     for name in sorted(said.keys() | right.keys()):
-        if said.get(name) != right.get(name):
-            # The name may come from the live site, and it goes into an issue.
-            shown = name if re.fullmatch(r"[A-Za-z0-9 ._/-]{1,120}", name) else "with an unusual name"
-            what = "the repository no longer has it" if name not in right else "not listed" if name not in said else "listed with another digest"
-            faults.append(f"files.json: {shown}: {what}")
+        # The name may come from the live site, and it goes into an issue.
+        shown = name if re.fullmatch(r"[A-Za-z0-9 ._/-]{1,120}", name) else "with an unusual name"
+        if name not in right:
+            faults.append(f"files.json: {shown}: the repository no longer has it")
+        elif name not in said:
+            faults.append(f"files.json: {shown}: not listed")
+        elif said[name] != right[name]:
+            faults.append(f"files.json: {shown}: listed with another digest")
+    return faults
 
-    def look(item):
-        name, digest = item
-        try:
-            data = tried(SITE + quote(name) + mark)
-        except HTTPError as error:
-            if error.code != 404:
-                raise
-            return f"live file {name}: missing"
-        return None if hashlib.sha256(data).hexdigest() == digest else f"live file {name}: other content"
 
-    with ThreadPoolExecutor(8) as pool:
-        faults += filter(None, pool.map(look, want["files"].items()))
+def look(item):
+    """What is wrong with one live file, or None."""
+    name, digest = item
+    try:
+        data = tried(f"{SITE}{quote(name)}?at={time.time_ns()}")
+    except HTTPError as error:
+        if error.code != 404:
+            raise
+        return f"live file {name}: missing"
+    return None if hashlib.sha256(data).hexdigest() == digest else f"live file {name}: other content"
+
+
+def faults_of_site(looks=1):
+    """Each way in which the live site differs from the checkout, after so many looks.
+
+    A site whose own list is wrong is another publication, so its files are not fetched. A file that was right once
+    is not fetched again."""
+    want = listing(ROOT / "site")
+    rest, faults = want["files"], []
+    for number in range(looks):
+        if number:
+            time.sleep(PAUSE)
+        faults = listed(want)
+        if faults:
+            continue
+        with ThreadPoolExecutor(8) as pool:
+            found = dict(zip(rest, pool.map(look, rest.items())))
+        rest = {name: rest[name] for name, fault in found.items() if fault}
+        faults = [fault for fault in found.values() if fault]
+        if not faults:
+            break
     return faults
 
 
@@ -163,7 +207,7 @@ def about(repair=False):
     want = json.loads((ROOT / "pack/about.json").read_text(encoding="utf-8"))
 
     def faults():
-        have = json.loads(gh("api", f"repos/{REPO}"))
+        have = api(REPO)
         have["topics"] = sorted(have.get("topics") or [])
         return [f"About box: the {name} differs" for name in ("description", "homepage", "topics") if have.get(name) != want[name]]
 
@@ -178,9 +222,9 @@ def about(repair=False):
 def public(repository):
     """Whether everybody can read it. GitHub answers 404 for one that is hidden or gone."""
     try:
-        return gh("api", f"repos/{repository}", "--jq", ".private").strip() == "false"
-    except OSError as error:
-        if "HTTP 404" in str(error):
+        return api(repository)["private"] is False
+    except HTTPError as error:
+        if error.code == 404:
             return False
         raise
 
@@ -197,7 +241,7 @@ def members(facts):
         except HTTPError as error:
             moved = error.code in (301, 308)
             wrong = "its page has moved" if moved else f"its page does not answer (status {error.code})"
-        except (OSError, HTTPException, ValueError) as error:
+        except Exception as error:  # Whatever a page of somebody else does, the other members are still looked at.
             wrong = f"its page or repository does not answer ({type(error).__name__})"
         if one["linked"] and wrong:
             faults.append(f"member {one['name']}: {wrong}")
@@ -228,8 +272,7 @@ def inventories(changed):
 
 
 def runs():
-    return json.loads(gh("run", "list", "-R", REPO, "--workflow", "pages.yml", "--limit", "50",
-                         "--json", "databaseId,status,conclusion,displayTitle,headSha"))
+    return api(f"{REPO}/actions/workflows/pages.yml/runs?per_page=50")["workflow_runs"]
 
 
 def busy():
@@ -243,23 +286,28 @@ def publish():
     for _ in range(POLLS):
         time.sleep(PAUSE)
         for one in runs():
-            if one["displayTitle"] != f"Site, repair {mark}":
+            if one["display_title"] != f"Site, repair {mark}":
                 continue
-            if one["headSha"] != git("rev-parse", "HEAD"):
+            if one["head_sha"] != git("rev-parse", "HEAD"):
                 return False
             if one["status"] == "completed":
                 if one["conclusion"] != "success":
-                    raise OSError(f"publication {one['databaseId']} ended with {one['conclusion']}")
-                print(f"published by run {one['databaseId']}")
+                    raise OSError(f"publication {int(one['id'])} ended with {one['conclusion']}")
+                print(f"published by run {int(one['id'])}")
                 return True
     raise OSError("the publication did not end in time")
 
 
 def tell(faults):
     """One issue with a fixed title holds what is still wrong. Only its number and author are read."""
-    rows = gh("api", f"repos/{REPO}/issues?state=open&creator={quote(AUTHOR)}&sort=created&direction=asc&per_page=100", "--jq",
-              f'.[] | select(.pull_request == null and .title == {json.dumps(TITLE)} and .user.login == "{AUTHOR}") | .number').split()
-    numbers = [str(int(row)) for row in rows]
+    numbers, page = [], 1
+    while True:
+        rows = api(f"{REPO}/issues?state=open&creator={quote(AUTHOR)}&sort=created&direction=asc&per_page=100&page={page}")
+        numbers += [str(int(one["number"])) for one in rows
+                    if one["title"] == TITLE and one["user"]["login"] == AUTHOR and "pull_request" not in one]
+        if len(rows) < 100:
+            break
+        page += 1
     if faults:
         body = "This text is replaced by each run of `site-live.yml`.\n\n" + "".join(f"- {fault}\n" for fault in faults[:50])
         body += f"\n{len(faults)} in all. `docs/site.md` explains the check.\n"
@@ -336,12 +384,7 @@ def repair(faults, at):
             aside()
             return False
         at("the comparison with the live site")
-        wrong = faults_of_site()
-        for _ in range(8):  # The edge servers keep a page for some minutes.
-            if not wrong:
-                break
-            time.sleep(PAUSE)
-            wrong = faults_of_site()
+        wrong = faults_of_site(LOOKS)
     if not current():
         aside()
         return False
@@ -357,6 +400,8 @@ def main(argv=None):
     parser.add_argument("folder", nargs="?", type=Path)
     parser.add_argument("--repair", action="store_true")
     args = parser.parse_args(argv)
+    global end
+    end = time.monotonic() + JOB
     try:
         if (args.action == "files") != bool(args.folder) or args.repair and args.action != "about":
             raise ValueError("see tools/site_live.py --help")
@@ -371,18 +416,20 @@ def main(argv=None):
             try:
                 if not repair(faults, place.append):
                     return 0
-            except FAILURES as error:
+            except Exception as error:
+                end = time.monotonic() + TELLING
                 # The log has the text of the error. The issue names the place alone, because pages can shape that text.
                 try:
                     tell([*faults, f"the job stopped at {place[-1]} ({type(error).__name__})"])
-                except FAILURES as second:
-                    print(f"site_live: the issue was not written: {second}", file=sys.stderr)
+                except Exception as second:
+                    print(f"site_live: the issue was not written: {type(second).__name__}: {second}", file=sys.stderr)
                 raise
+            end = time.monotonic() + TELLING
             tell(faults)
         else:
             faults = about(args.repair) if args.action == "about" else faults_of_site()
-    except FAILURES as error:
-        print(f"site_live: {error}", file=sys.stderr)
+    except Exception as error:  # The live site can cause any of them, and each must reach the log and the issue.
+        print(f"site_live: {type(error).__name__}: {error}", file=sys.stderr)
         return 2
     for fault in faults:
         print(fault)

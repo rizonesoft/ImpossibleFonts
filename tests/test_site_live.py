@@ -5,12 +5,14 @@ import io
 import json
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
 import threading
 import time
 import unittest
+import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from unittest.mock import patch
@@ -34,25 +36,24 @@ def sha(data):
 
 
 class GitHub:
-    """What gh answers: runs, issues and the About box. A publication copies the remote's main to the web server."""
+    """What GitHub answers and what gh changes there. A publication copies the remote's main to the web server."""
 
     def __init__(self, case):
         self.case, self.runs, self.issues, self.calls = case, [], {}, []
         self.about = dict(json.loads((ROOT / "pack/about.json").read_text()))
         self.works = self.writes = True
+        self.private = {"rizonesoft/Iodine": {"private": False}}
         self.title, self.end, self.meanwhile = "Site, repair {}", "success", lambda: None
 
     def __call__(self, *args):
         self.calls.append(args)
-        if args[:2] == ("run", "list"):
-            return json.dumps(self.runs)
         if args[:2] == ("workflow", "run"):
             self.case.assertEqual(args[2], "pages.yml")
             self.meanwhile()
             head = self.case.git("rev-parse", "main", cwd=self.case.remote)
             mark = args[args.index("-f") + 1].removeprefix("mark=")
-            self.runs = [*self.runs, {"databaseId": len(self.runs) + 1, "status": "completed", "conclusion": self.end,
-                                      "displayTitle": self.title.format(mark), "headSha": head}]
+            self.runs = [*self.runs, {"id": len(self.runs) + 1, "status": "completed", "conclusion": self.end,
+                                      "display_title": self.title.format(mark), "head_sha": head}]
             if self.works:
                 self.case.serve()
             return ""
@@ -67,26 +68,30 @@ class GitHub:
             else:
                 self.issues[args[2]]["open"] = False
             return ""
-        if args[-1] == ".private":
-            page = self.case.pages.get("/" + args[1])
-            if page is None:
-                raise OSError("gh api: Not Found (HTTP 404)")
-            return page.decode()
-        if "/issues?" in args[1]:
-            self.case.assertIn("creator=github-actions%5Bbot%5D", args[1])
-            title, author = (json.loads(re.search(form + r'("(?:[^"\\]|\\.)*")', args[-1])[1])
-                             for form in (r"\.title == ", r"\.user\.login == "))
-            return "\n".join(n for n, i in self.issues.items() if i["open"] and (i["title"], i["author"]) == (title, author))
-        if "-X" in args:
-            if not self.writes:
-                raise OSError("gh api: refused")
-            fields = [args[i + 1].split("=", 1) for i, a in enumerate(args) if a == "-f"]
-            if args[2] == "PUT":
-                self.about["topics"] = [value for _, value in fields]
-            else:
-                self.about.update(fields)
-            return ""
-        return json.dumps(self.about)
+        self.case.assertEqual(args[:2], ("api", "-X"))
+        if not self.writes:
+            raise OSError("gh api: refused")
+        fields = [args[i + 1].split("=", 1) for i, a in enumerate(args) if a == "-f"]
+        if args[2] == "PUT":
+            self.about["topics"] = [value for _, value in fields]
+        else:
+            self.about.update(fields)
+        return ""
+
+    def answer(self, path):
+        """The API, as far as it is read. None: not found."""
+        path, _, query = path.partition("?")
+        if path == f"repos/{live.REPO}":
+            return self.about
+        if path.endswith("/workflows/pages.yml/runs"):
+            return {"workflow_runs": self.runs}
+        if path == f"repos/{live.REPO}/issues":
+            ask = dict(urllib.parse.parse_qsl(query))
+            self.case.assertEqual((ask["state"], ask["direction"], ask["per_page"]), ("open", "asc", "100"))
+            rows = [{"number": int(n), "title": i["title"], "user": {"login": i["author"]}, **i.get("more", {})}
+                    for n, i in self.issues.items() if i["open"] and i["author"] == ask["creator"]]
+            return rows[100 * (int(ask["page"]) - 1):][:100]
+        return self.private.get(path.removeprefix("repos/"))
 
 
 class Live(unittest.TestCase):
@@ -95,22 +100,31 @@ class Live(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.top = Path(tmp.name)
         self.root, self.remote = self.top / "work", self.top / "remote.git"
-        self.pages, self.status, self.slow = {}, {}, set()
+        self.pages, self.status, self.slow, self.asked, self.sent = {}, {}, set(), [], []
         case = self
 
         class Handler(BaseHTTPRequestHandler):
             def do_GET(self):
                 name = self.path.split("?")[0]
-                data = case.pages.get(name)
+                case.asked.append(name)
+                if name.startswith("/api.github.com/"):
+                    found = case.gh.answer(self.path.removeprefix("/api.github.com/"))
+                    data = None if found is None else json.dumps(found).encode()
+                else:
+                    data = case.pages.get(name)
                 code = case.status.get(name, 200 if data is not None else 404)
                 self.send_response(code)
                 if code == 301:
                     self.send_header("Location", "/")
                 self.end_headers()
-                for part in ([data or b""] if name not in case.slow else [b"x"] * 40):
-                    self.wfile.write(part)
-                    self.wfile.flush()
-                    time.sleep(0.05 if name in case.slow else 0)
+                try:
+                    for part in ([data or b""] if name not in case.slow else [b"x"] * 200):
+                        self.wfile.write(part)
+                        self.wfile.flush()
+                        case.sent.append(name)
+                        time.sleep(0.05 if name in case.slow else 0)
+                except OSError:
+                    case.sent.append("cut")
 
             def log_message(self, *args):
                 pass
@@ -183,7 +197,7 @@ class Live(unittest.TestCase):
         self.git("commit", "-qm", "fixture")
         self.git("clone", "-q", "--bare", str(self.root), str(self.remote))
         self.git("remote", "add", "origin", str(self.remote))
-        self.pages = {"/iodine.impossibleos.co/": b"page", "/repos/rizonesoft/Iodine": b"false\n"}
+        self.pages = {"/iodine.impossibleos.co/": b"page"}
         self.serve()
 
     def serve(self):
@@ -237,6 +251,8 @@ class Live(unittest.TestCase):
                 ("unlisted", {"/live/files.json": None}, "live file files.json: missing"),
                 ("obsolete", {"/live/files.json": json.dumps(dict(listing, files=dict(listing["files"], old="0"))).encode()},
                  "files.json: old: the repository no longer has it"),
+                ("null", {"/live/files.json": json.dumps(dict(listing, files=dict(listing["files"], old=None))).encode()},
+                 "files.json: old: the repository no longer has it"),
                 ("strange", {"/live/files.json": json.dumps(dict(listing, files={**listing["files"], "a](http://x) @b": "0"})).encode()},
                  "files.json: with an unusual name: the repository"),
                 ("not listed", {"/live/files.json": json.dumps(dict(listing, files={
@@ -250,7 +266,7 @@ class Live(unittest.TestCase):
                 self.assertEqual(code, 1, out)
                 self.assertIn(words, out)
         self.pages = whole
-        for data in (b"<html>", b"[]", b'{"files": []}'):
+        for data in (b"<html>", b"[]", b'{"files": []}', b"[" * 100000 + b"]" * 100000, b"\xff"):
             with self.subTest(data=data):
                 self.pages = dict(whole, **{"/live/files.json": data})
                 self.assertEqual(self.main()[0], 2)
@@ -276,10 +292,79 @@ class Live(unittest.TestCase):
         with patch.object(live, "DEADLINE", 0.3), self.assertRaises(TimeoutError):  # Each byte alone comes in time.
             live.read(self.base + "live/argon/index.html")
         self.assertLess(time.monotonic() - begin, 1.5)
+        self.assertEqual([t for t in threading.enumerate() if t.name == "web.read"], [])  # Nothing reads on.
+        for _ in range(100):
+            if self.sent[-1] == "cut":
+                break
+            time.sleep(0.05)
+        self.assertEqual(self.sent[-1], "cut")
+
+    def test_a_silent_server_is_cut_in_each_phase(self):
+        """TLS that never answers, and headers that come one letter at a time."""
+        with socket.create_server(("127.0.0.1", 0)) as server:
+            def drip():
+                while True:
+                    try:
+                        line, _ = server.accept()
+                    except OSError:
+                        return
+                    with line:
+                        try:
+                            for _ in range(400):
+                                line.sendall(b"x")
+                                time.sleep(0.05)
+                        except OSError:
+                            pass
+
+            threading.Thread(target=drip, daemon=True).start()
+            for scheme in ("http", "https"):
+                with self.subTest(scheme=scheme):
+                    begin = time.monotonic()
+                    with self.assertRaises((OSError, web.HTTPException)):
+                        web.read(f"{scheme}://127.0.0.1:{server.getsockname()[1]}/", 100, 0.5)
+                    self.assertLess(time.monotonic() - begin, 5)
+                    self.assertEqual([t for t in threading.enumerate() if t.name == "web.read"], [])
+
+    def test_the_token_goes_to_github_alone(self):
+        for url, sent in ((web.API + "repos/x", "Bearer secret"), ("https://iodine.impossibleos.co/", None),
+                          ("https://api.impossibleos.co/", None)):
+            with self.subTest(url=url), patch.object(web, "opener", side_effect=OSError("no network")) as opener:
+                with self.assertRaisesRegex(OSError, "no network"):
+                    web.read(url, 10, 5, token="secret")
+                self.assertEqual(opener.call_args[0][0].get_header("Authorization"), sent)
+
+    def test_the_whole_work_has_one_limit(self):
+        """A live site that answers each request late cannot use up the time in which the issue is written."""
+        self.slow = {name for name in self.pages if name.startswith("/live/") and name != "/live/files.json"}
+        begin = time.monotonic()
+        with patch.object(live, "JOB", 3):
+            code, out = self.main("repair")
+        self.assertLess(time.monotonic() - begin, 15)
+        self.assertEqual(code, 2, out)
+        self.assertIn("stopped at the comparison with the live site (TimeoutError)", self.gh.issues["1"]["body"])
+        flow = yaml.safe_load((ROOT / ".github/workflows/site-live.yml").read_text())
+        self.assertGreaterEqual(flow["jobs"]["repair"]["timeout-minutes"] * 60, live.JOB + live.TELLING + 600)
+
+    def test_an_obsolete_publication_is_not_fetched(self):
+        self.commit("site/argon/new.txt", "new")
+        self.asked.clear()
+        self.assertEqual(self.main()[0], 1)
+        self.assertEqual(self.asked, ["/live/files.json"])
+        # After a publication a file that was right is not asked for again.
+        self.serve()
+        self.status = {"/live/argon/new.txt": 404}
+        self.asked.clear()
+        with patch.object(live, "ROOT", self.root):
+            self.assertEqual(live.faults_of_site(4), ["live file argon/new.txt: missing"])
+        self.assertEqual({name: self.asked.count(name) for name in self.asked if name != "/live/files.json"},
+                         {name: 4 if name.endswith("new.txt") else 1 for name in self.pages
+                          if name.startswith("/live/") and name != "/live/files.json"})
 
     def test_commands_are_bounded(self):
         with patch.object(live, "OUTPUT", 1000), self.assertRaisesRegex(OSError, "too much output"):
             live.run("yes")
+        with patch.object(live, "OUTPUT", 1000), self.assertRaisesRegex(OSError, "too much output"):
+            live.run("sh", "-c", "yes >&2")
         begin = time.monotonic()
         with patch.object(live, "PATIENCE", 0.3), self.assertRaises(TimeoutError):
             live.run("sh", "-c", "sleep 30 & wait")
@@ -410,7 +495,7 @@ class Live(unittest.TestCase):
 
     def test_publication_under_way(self):
         self.spoil()
-        self.gh.runs = [{"databaseId": 1, "status": "in_progress", "displayTitle": "Site"}]
+        self.gh.runs = [{"id": 1, "status": "in_progress", "display_title": "Site"}]
         self.gh.issues = {"1": {"title": live.TITLE, "body": "open", "author": live.AUTHOR, "open": True}}
         code, out = self.main("repair")
         self.assertEqual((code, self.published()), (0, 0))
@@ -424,13 +509,27 @@ class Live(unittest.TestCase):
         for _ in range(2):  # Two runs with one fault leave one issue.
             code, out = self.main("repair")
             self.assertEqual(code, 1, out)
-            self.assertIn("live file argon/new.txt: missing", out)
+            self.assertIn("files.json: argon/new.txt: not listed", out)
             self.assertEqual({n: i["open"] for n, i in self.gh.issues.items()}, {"1": True, "2": True})
             self.assertIn("argon/new.txt", self.gh.issues["2"]["body"])
         self.gh.works = True
         self.assertEqual(self.main("repair")[0], 0)
         self.assertEqual({n: i["open"] for n, i in self.gh.issues.items()}, {"1": True, "2": False})
         self.assertEqual(self.gh.issues["1"]["body"], "theirs")
+
+    def test_the_issue_is_found_behind_a_hundred_others(self):
+        other = {"title": "Another", "body": "", "author": live.AUTHOR, "open": True}
+        self.gh.issues = {str(n): dict(other) for n in range(1, 251)}
+        self.gh.issues["7"] = dict(other, title=live.TITLE, more={"pull_request": {}})  # A pull request is no issue.
+        self.gh.issues["230"] = dict(other, title=live.TITLE)
+        self.commit("site/argon/new.txt", "new")
+        self.gh.works = False
+        self.assertEqual(self.main("repair")[0], 1)
+        self.assertEqual(len(self.gh.issues), 250)
+        self.assertIn("argon/new.txt", self.gh.issues["230"]["body"])
+        self.gh.works = True
+        self.assertEqual(self.main("repair")[0], 0)
+        self.assertEqual([n for n, i in self.gh.issues.items() if not i["open"]], ["230"])
 
     def test_refused_issue(self):
         self.gh.about["description"] = "old"
@@ -449,13 +548,13 @@ class Live(unittest.TestCase):
     def test_members(self):
         # Sudoku answers, but its repository is not public.
         self.pages["/sudoku.impossibleos.co/"] = b"page"
-        for hidden in (None, b"true\n"):
-            self.pages.pop("/repos/rizonesoft/Sudoku", None) if hidden is None else self.pages.update({"/repos/rizonesoft/Sudoku": hidden})
+        for hidden in (None, {"private": True}):
+            self.gh.private["rizonesoft/Sudoku"] = hidden
             code, out = self.main("repair")
             self.assertEqual(code, 0, out)
             self.assertIn("member Sudoku: not linked yet, its repository is not public", out)
         self.assertEqual(json.loads((self.root / facts.FAMILY).read_text()), self.members)
-        self.pages["/repos/rizonesoft/Sudoku"] = b"false\n"
+        self.gh.private["rizonesoft/Sudoku"] = {"private": False}
         self.assertEqual(self.main("repair")[0], 0)
         self.assertTrue(json.loads((self.root / facts.FAMILY).read_text())[1]["linked"])
         self.assertIn(b"https://sudoku.impossibleos.co/", (self.root / facts.README).read_bytes())
@@ -472,11 +571,11 @@ class Live(unittest.TestCase):
                 result, out = self.main("repair")
                 self.assertEqual(result, 1, out)
                 self.assertIn("member Sudoku: its page " + words, out)
-                self.assertEqual(sum("sudoku" in url for url in asked), tries)
+                self.assertEqual(sum("//sudoku" in url for url in asked), tries)
                 self.assertIn(words, self.gh.issues["1"]["body"])
                 self.assertEqual((self.root / facts.README).read_bytes(), before)
 
-        self.status, self.pages["/repos/rizonesoft/Sudoku"] = {}, b"true\n"
+        self.status, self.gh.private["rizonesoft/Sudoku"] = {}, {"private": True}
         self.assertIn("member Sudoku: its repository is not public", self.main("repair")[1])
         self.assertEqual((self.root / facts.README).read_bytes(), before)
 
