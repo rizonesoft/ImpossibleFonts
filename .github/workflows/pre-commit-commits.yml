@@ -73,6 +73,8 @@ jobs:
                 exit 1
               elif [ -n "$DEFAULT_BRANCH" ] && git rev-parse --verify --quiet "origin/${DEFAULT_BRANCH}^{commit}" >/dev/null 2>&1; then
                 TRUSTED_REF=$(git rev-parse "origin/${DEFAULT_BRANCH}^{commit}")
+                # A new branch brings its own commits. Those of the default branch were checked when they came.
+                echo "branch_base=$TRUSTED_REF" >> "$GITHUB_OUTPUT"
               else
                 echo "pre-commit-commits: cannot determine trusted default branch for new branch push" >&2
                 exit 1
@@ -100,6 +102,7 @@ jobs:
         shell: bash
         env:
           TAG_BASE: ${{ steps.trusted.outputs.tag_base }}
+          BRANCH_BASE: ${{ steps.trusted.outputs.branch_base }}
           HOOK: ${{ steps.trusted.outputs.hook }}
           EVENT_NAME: ${{ github.event_name }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
@@ -119,7 +122,7 @@ jobs:
               sh "$HOOK" --commit "$tip"
               python3 -I "$(dirname "$HOOK")/../private_fonts.py" --tree "$tip"
             else
-              sh "$HOOK" --commit-range "$PUSH_BEFORE" "$PUSH_AFTER"
+              sh "$HOOK" --commit-range "${BRANCH_BASE:-$PUSH_BEFORE}" "$PUSH_AFTER"
             fi
           else
             sh "$HOOK" --commit HEAD

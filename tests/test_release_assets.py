@@ -184,12 +184,12 @@ class TagGate(Tree):
         finally:
             os.close(fd)
 
-    def gate(self, expected, trusted=None):
+    def gate(self, expected, trusted=None, ref="refs/tags/v2.010"):
         import yaml
         steps = yaml.safe_load((ROOT / ".github/workflows/pre-commit-commits.yml").read_text())[
             "jobs"]["pre-commit-commits"]["steps"]
         env = dict(os.environ, EVENT_NAME="push", PUSH_BEFORE="0"*40, PUSH_AFTER=self.git("rev-parse", "HEAD"),
-                   GITHUB_REF="refs/tags/v2.010", GITHUB_REF_NAME_FULL="refs/tags/v2.010", DEFAULT_BRANCH="main", RUNNER_TEMP=str(self.root),
+                   GITHUB_REF=ref, GITHUB_REF_NAME_FULL=ref, DEFAULT_BRANCH="main", RUNNER_TEMP=str(self.root),
                    GITHUB_OUTPUT=str(self.root / "outputs"))
         if trusted:
             self.git("update-ref", "refs/remotes/origin/main", trusted)
@@ -226,6 +226,10 @@ class TagGate(Tree):
         self.gate("private reference", tip)
         self.assertIn(f"--commit-range {tip} {self.git('rev-parse', 'HEAD')}",
                       (self.root / "calls").read_text())
+        # A new branch is checked from the default branch on, and not from the first commit of the repository.
+        (self.root / "calls").unlink()
+        self.gate(None, tip, "refs/heads/waiting/one")
+        self.assertEqual((self.root / "calls").read_text().splitlines(), [f"--commit-range {tip} {self.git('rev-parse', 'HEAD')}"])
 
     def test_local_header_and_mode_must_match_committed_bytes(self):
         assets.run(self.root)
