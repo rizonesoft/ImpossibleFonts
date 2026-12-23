@@ -8,14 +8,14 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 1: Pack and sync
 
-Sections: 17 | Checklist items: 121
+Sections: 17 | Checklist items: 122
 
 | Status | Reference  | Deliverable                                               | Needs                | Items |
 | ------ | ---------- | --------------------------------------------------------- | -------------------- | ----- |
 | [x]    | D01 T01 §1 | Rebuild command and pinned bases                          | none                 | 8     |
 | [ ]    | D01 T01 §2 | First release taken by Impossible OS                      | impossible-os-import | 5     |
 | [x]    | D01 T01 §3 | Registry facts in the manifest                            | none                 | 6     |
-| [ ]    | D01 T01 §4 | Links between the four sites                              | impossible-os-links  | 5     |
+| [ ]    | D01 T01 §4 | Links between the four sites                              | impossible-os-links  | 6     |
 | [x]    | D01 T01 §5 | Coverage and fallback order in the manifest               | none                 | 7     |
 | [x]    | D01 T02 §1 | Families that need no measurements                        | none                 | 8     |
 | [x]    | D01 T02 §2 | Private measurements of the replaced fonts                | windows-host         | 8     |
@@ -68,4 +68,4 @@ Sections: 29 | Checklist items: 234
 
 Progress: 42/46 verified sections, 1 withdrawn, 3 ready to run now.
 
-Checklist: 346/355 items completed (includes Commit items).
+Checklist: 346/356 items completed (includes Commit items).
