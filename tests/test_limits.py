@@ -27,6 +27,7 @@ def entries(text):
     starts = [m.start() for m in ENTRY.finditer(text)]
     parts = [text[a:b].split("\n\n")[0] for a, b in zip(starts, [*starts[1:], len(text)])]
     return [re.sub(r"^(?:- |\d+\. )", "", " ".join(one.split())) for one in parts]
+HEADING = re.compile(r"(?:<!-- guide: .* -->\n)?# (.+?) \d")
 
 
 def sources():
@@ -34,7 +35,7 @@ def sources():
     result = {}
     for guide in sorted((ROOT / "families").glob("*/docs/README.md")):
         text = guide.read_text()
-        result[re.match(r"# (.+?) \d", text)[1]] = entries(part(text, "Known rough edges"))
+        result[HEADING.match(text)[1]] = entries(part(text, "Known rough edges"))
     return result
 
 
@@ -127,7 +128,7 @@ class Limits(unittest.TestCase):
         names = set()
         for guide in guides:
             text = guide.read_text()
-            name = re.match(r"# (.+?) \d", text)[1]
+            name = HEADING.match(text)[1]
             names.add(name)
             with self.subTest(family=name):
                 edges, answers = part(text, "Known rough edges"), part(limits, name)

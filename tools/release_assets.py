@@ -158,7 +158,8 @@ def inputs(root, families, blobs):
         require(not private(data), path, "private material")
         if path.endswith("/docs/README.md") and path.startswith("families/"):
             family = families[path.split("/")[1]]
-            require(data.decode().split("\n")[0] == f"# {family['name']} {family['version']}",
+            heading = re.sub(r"\A<!-- guide: [^\n]* -->\n", "", data.decode()).split("\n")[0]  # The marker of tools/guides.py.
+            require(heading == f"# {family['name']} {family['version']}",
                     path, "family version mismatch")
     return actual
 
