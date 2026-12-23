@@ -412,7 +412,6 @@ The operator asked on 2026-12-22 at 21:57: "its GitHub pages should showcase all
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/site.py check`, `node tools/site/audit.mjs site` and `python3 tools/site_live.py` exit 0, and `uv run --no-project --with-requirements tools/requirements.txt python -m unittest tests.test_site tests.test_showcase tests.test_site_live` passes.
 
 ## 8. Family map rows and sources of the guides
-> **Started:** 2026-12-23T02:27Z
 
 The operator asked on 2026-12-22 at 22:03: "between the repos, like Fonts, Brand, SDK, Iodine, Apps, etc., everything should be kept in sync, and there should be no drift", and: "We also need to implement mechanisms for doc and GitHub pages drift." Impossible SDK owns one map, `family.json`, and one tool, `family_sync.py`. This section holds what is ours: our rows, our checks reading those rows instead of a second list, and guides that name their sources. §6 owns the live site and its repair.
 
