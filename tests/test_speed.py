@@ -5,6 +5,7 @@ import io
 import json
 import math
 from pathlib import Path
+import random
 import re
 import shutil
 import subprocess
@@ -103,33 +104,34 @@ class Speed(unittest.TestCase):
         self.assertRegex(said.getvalue(), r"^iridium: glyphs \d+ is over 2\niridium: points \d+ is over 2\nspeed: 2 over")
 
     def test_every_script_is_shaped(self):
-        every = [(slug, path) for slug, (installed, _) in speed.files(ROOT).items() for path in installed if path.suffix != ".fon"]
-        for (slug, path), first in zip(every, [None] + [slug for slug, _ in every]):
-            data, fonts = speed.faces(path)
-            for font in fonts:
-                cmap = speed.mapped(font)
-                # Counted anew from the character data: marks and letters of a script, whichever face has them.
-                count = collections.Counter(unicodedata.script(chr(cp)) for cp in cmap if unicodedata.category(chr(cp))[0] in "LMNPS")
-                wanted = {k for k, n in count.items() if n >= 20 and k not in ("Zyyy", "Zinh", "Zzzz")}
-                self.assertEqual({k for k in speed.texts(cmap) if k != "Zyyy"}, wanted, path.name)
-            if slug == first:
-                continue
-            cmap = speed.mapped(fonts[0])
-            samples = speed.texts(cmap)
-            with self.subTest(family=slug):
-                self.assertTrue(samples)
-                self.assertTrue(all(len(t) == speed.LETTERS and {ord(c) for c in t} <= cmap.keys() for t in samples.values()))
-                if slug in ("argon", "calcium", "terbium"):
-                    self.assertLessEqual({"Latn", "Grek", "Cyrl"}, samples.keys())
-                kerned = "GPOS" in fonts[0] and any(r.FeatureTag == "kern" for r in fonts[0]["GPOS"].table.FeatureList.FeatureRecord)
-                if kerned:
-                    font = speed.hb.Font(speed.hb.Face(data, 0))
+        for slug, (installed, _) in speed.files(ROOT).items():
+            for path in installed:
+                if path.suffix == ".fon":
+                    continue
+                data, fonts = speed.faces(path)
+                for index, font in enumerate(fonts):
+                    with self.subTest(font=path.name, face=index):
+                        self.shaped(slug, data, index, font)
 
-                    def width(script, on):
-                        shaped = speed.shape(font, script, samples[script], {"kern": on})
-                        return sum(p.x_advance for p in shaped.glyph_positions)
+    def shaped(self, slug, data, index, font):
+        cmap = speed.mapped(font)
+        samples = speed.texts(cmap)
+        # Counted anew from the character data: marks and letters of a script.
+        count = collections.Counter(unicodedata.script(chr(cp)) for cp in cmap if unicodedata.category(chr(cp))[0] in "LMNPS")
+        wanted = {k for k, n in count.items() if n >= 20 and k not in ("Zyyy", "Zinh", "Zzzz")}
+        self.assertEqual({k for k in samples if k != "Zyyy"}, wanted)
+        self.assertTrue(samples)
+        self.assertTrue(all(len(t) == speed.LETTERS and {ord(c) for c in t} <= cmap.keys() for t in samples.values()))
+        if slug in ("argon", "calcium", "terbium"):
+            self.assertLessEqual({"Latn", "Grek", "Cyrl"}, samples.keys())
+        if "GPOS" in font and any(r.FeatureTag == "kern" for r in font["GPOS"].table.FeatureList.FeatureRecord):
+            face = speed.hb.Font(speed.hb.Face(data, index))
 
-                    self.assertTrue(any(width(k, True) != width(k, False) for k in samples))
+            def width(script, on):
+                shaped = speed.shape(face, script, samples[script], {"kern": on})
+                return sum(p.x_advance for p in shaped.glyph_positions)
+
+            self.assertTrue(any(width(k, True) != width(k, False) for k in samples))
 
     def test_damaged_budget(self):
         root, path = self.checkout("iridium", "molybdenum")
@@ -232,8 +234,14 @@ class Speed(unittest.TestCase):
             found = speed.counted(self.saved(font), [])
             with self.subTest(value=key):
                 self.assertEqual([line.split()[1] for line in speed.over("demo", found, {**found, key: released[key]})], [key])
-        web = self.saved(TTFont(SAMPLE), "Large.woff2")
-        self.assertGreater(speed.counted([SAMPLE], web)["web_bytes"], speed.limit("web_bytes", RECORD["families"]["iridium"]["web_bytes"]))
+        released, font = speed.files(ROOT)["iridium"][1][:1], TTFont(SAMPLE)
+        font["zzzz"] = DefaultTable("zzzz")
+        font["zzzz"].data = random.Random(0).randbytes(released[0].stat().st_size // 2)
+        font.flavor = "woff2"
+        allowed = {**speed.counted([SAMPLE], released), "load": 1e9, "layout": 1e9}
+        self.assertEqual(speed.judge("demo", [SAMPLE], released, allowed), [])
+        problems = speed.judge("demo", [SAMPLE], self.saved(font, "Large.woff2"), allowed)
+        self.assertEqual([line.split()[1] for line in problems], ["web_bytes"])
 
     def test_last_face_of_a_collection(self):
         faulty = TTFont(SAMPLE)
@@ -359,7 +367,12 @@ class Workflow(unittest.TestCase):
         if jobs.keys() != RECORD["jobs"].keys():
             found.append("the recorded jobs are not those of the workflow")
         for name, job in jobs.items():
-            allowed, longest = job.get("timeout-minutes"), RECORD["jobs"].get(name, 0)
+            matrix = job.get("strategy", {}).get("matrix", {})
+            parts = {f"{name} ({value})" for values in matrix.values() for value in values} or {name}
+            record = RECORD["jobs"].get(name, {})
+            if name in RECORD["jobs"] and record.keys() != parts:
+                found.append(f"{name}: a part without a record")
+            allowed, longest = job.get("timeout-minutes"), max((part["minutes"] for part in record.values()), default=0)
             if type(allowed) is not int or not longest < allowed <= math.ceil(2 * longest / 5) * 5:
                 found.append(name)
         return found
@@ -373,6 +386,11 @@ class Workflow(unittest.TestCase):
             for other in ("", "    timeout-minutes: 360\n", "    timeout-minutes: 0\n", "    timeout-minutes: true\n"):
                 damaged = text[:place.start()] + place[0].replace(f"    {line}\n", other) + text[place.end():]
                 self.assertEqual(self.problems(damaged), [name])
+        self.assertEqual(self.problems(text.replace("shard: [0, 1, 2, 3, 4, 5]", "shard: [0, 1, 2, 3, 4, 5, 6]")),
+                         ["quality: a part without a record"])
+        # Each record is the longest of the last ten green runs, and names its run.
+        self.assertEqual(len(set(RECORD["job_runs"])), 10)
+        self.assertLessEqual({part["run"] for job in RECORD["jobs"].values() for part in job.values()}, set(RECORD["job_runs"]))
         self.assertTrue(self.problems(text + "\n  another:\n    timeout-minutes: 5\n"))
 
 

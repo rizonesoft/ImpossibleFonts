@@ -1007,13 +1007,89 @@
  },
  "all_builds": 2092.5,
  "jobs": {
-  "check": 50,
-  "quality": 41,
-  "site-label": 10.1,
-  "measured": 23,
-  "remaining": 17.4,
-  "fontforge": 2.5,
-  "registry": 1.7,
-  "archives": 0.7
- }
+  "check": {
+   "check": {
+    "minutes": 56.9,
+    "run": 51181490452
+   }
+  },
+  "quality": {
+   "quality (0)": {
+    "minutes": 41.5,
+    "run": 51197082641
+   },
+   "quality (1)": {
+    "minutes": 32.1,
+    "run": 51157580752
+   },
+   "quality (2)": {
+    "minutes": 32.2,
+    "run": 51157580752
+   },
+   "quality (3)": {
+    "minutes": 32.2,
+    "run": 51048167563
+   },
+   "quality (4)": {
+    "minutes": 31.6,
+    "run": 50947266737
+   },
+   "quality (5)": {
+    "minutes": 32.1,
+    "run": 51181490452
+   }
+  },
+  "site-label": {
+   "site-label": {
+    "minutes": 10.1,
+    "run": 51123276977
+   }
+  },
+  "measured": {
+   "measured (11)": {
+    "minutes": 22.9,
+    "run": 51123276977
+   },
+   "measured (42)": {
+    "minutes": 21.1,
+    "run": 51188518570
+   }
+  },
+  "remaining": {
+   "remaining": {
+    "minutes": 17.4,
+    "run": 51157580752
+   }
+  },
+  "fontforge": {
+   "fontforge": {
+    "minutes": 2.5,
+    "run": 50947266737
+   }
+  },
+  "registry": {
+   "registry": {
+    "minutes": 1.6,
+    "run": 51123276977
+   }
+  },
+  "archives": {
+   "archives": {
+    "minutes": 0.5,
+    "run": 51195169038
+   }
+  }
+ },
+ "job_runs": [
+  51197082641,
+  51195169038,
+  51188518570,
+  51181490452,
+  51157580752,
+  51142913090,
+  51123276977,
+  51048167563,
+  50947266737,
+  50940809683
+ ]
 }

@@ -91,7 +91,7 @@ def faces(path):
     if path.suffix == ".fon":
         return data, [None] * ft.Face.from_bytes(data).num_faces
     stream = io.BytesIO(data)
-    return data, TTCollection(stream).fonts if data[:4] == b"ttcf" else [TTFont(stream)]
+    return data, TTCollection(stream, lazy=True).fonts if data[:4] == b"ttcf" else [TTFont(stream, lazy=True)]
 
 
 def mapped(font):
