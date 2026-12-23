@@ -86,7 +86,7 @@ def uri(source, kind):
 
 
 def sentence():
-    return f"{facts.values(ROOT)['families-in-words']} system font families for Impossible OS, built from open fonts."
+    return f"{facts.words(len(facts.agreed(ROOT)[0])).capitalize()} system font families for Impossible OS, built from open fonts."
 
 
 def digest(data):

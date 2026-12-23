@@ -38,10 +38,6 @@ class Identity(unittest.TestCase):
             patcher = patch.object(identity, name, value)
             patcher.start()
             self.addCleanup(patcher.stop)
-        # The table is not part of the banner, and its fonts are links here.
-        patcher = patch("showcase.table", return_value="")
-        patcher.start()
-        self.addCleanup(patcher.stop)
 
     def main(self, *args):
         with patch("sys.stdout", io.StringIO()) as out, patch("sys.stderr", out):

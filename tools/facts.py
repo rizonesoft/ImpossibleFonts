@@ -69,8 +69,8 @@ def glyphs(root, name):
         return f"{font['maxp'].numGlyphs:,}"
 
 
-def values(root, listed=None):
-    """What each part says, by its name. The glyphs of a font are read when a page asks for them."""
+def agreed(root):
+    """The families of the catalogue and the fonts of the system pack, which must agree about the families."""
     families, fonts = document(root, "pack/families.json", dict)["families"], document(root, "system/manifest.json", dict)["fonts"]
     slugs, packed = [f["slug"] for f in families], {f["slug"] for f in fonts}
     if len(set(slugs)) != len(slugs):
@@ -78,14 +78,20 @@ def values(root, listed=None):
     odd = set(slugs) ^ packed
     if odd:
         raise ValueError(f"system/manifest.json: catalogue and system pack disagree about {', '.join(sorted(odd))}")
+    return families, fonts
+
+
+def values(root, listed=None):
+    """What each part says, by its name. The glyphs of a font are read when a page asks for them."""
+    families, fonts = agreed(root)
     linked = [one for one in members(root, listed) if one["linked"]]
     import showcase
     asked = showcase.windows_names(root)
     symbols = next((one["address"] for one in linked if one["repository"] == IODINE), None)
     named = "All symbols and their names"
     return {
-        "families": str(len(packed)),
-        "families-in-words": words(len(packed)).capitalize(),
+        "families": str(len(families)),
+        "families-in-words": words(len(families)).capitalize(),
         "files": str(len(fonts)),
         "matches": str(sum(f["width_claim"] == "exact" for f in families)),
         "family-markdown": " \u00b7 ".join(f"[{one['name']}]({one['address']})" for one in linked),
