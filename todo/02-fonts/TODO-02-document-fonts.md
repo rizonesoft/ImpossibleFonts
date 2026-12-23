@@ -44,7 +44,7 @@ title: "TODO-02 -- Document Fonts"
 | 11 | §11 | Greek and Cyrillic in the display families | §1, §6, D01 T02 §3, D01 T02 §4 | [x] |
 | 12 | §12 | Every remaining open point answered | §1, §3, §5, §6, §7 | [x] |
 | 13 | §13 | Germanium line breaks at the eight width exceptions | §8 | [x] |
-| 14 | §14 | Cesium features reach Cyrillic text | §10 | [ ] |
+| 14 | §14 | Cesium features reach Cyrillic text | §10 | [x] |
 
 ## 1. One checker run over all 35 families
 
@@ -647,6 +647,9 @@ Cesium has Cyrillic kerning, accent anchors, capital spacing, small caps and fig
 - [x] Commit: `cesium: kerning, marks and figure styles reach Cyrillic text`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p test_cesium.py` passes on the new fonts and rejects the released fixture, and `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0.
+
+> **Verified:** 2026-12-23 | §14 | e4a147050bdbcde31a3d2a4bc2f334c3f5112b50
+> **Review:** `docs/reviews/d02-t02-s14.json`
 
 ## Verification
 
