@@ -26,8 +26,9 @@ RELEASES = {"nickel": ("8551e2c9def1c0af20b71482cb2640a878339730", "45028dfbe943
             "display": ("61cf14b860d38899ea4bab78914fc1453fda1610", "694988f295aaa7601e5669ee13d8ba1e7fa21726"),
             "limits": ("ac78465f6e7ec19c49272dba60899d493998b3b8", "abe1d2343dd69ef59283e8be192758b5457766a3")}
 # Commit 75f63fd changed files and left the record of limits as it was. The two commits that put it right have no true prior,
-# so no amendment can start there. Every other commit must replay, and test_the_records_of_today keeps it possible.
-WITHOUT_PRIOR = {("limits", "6053ef40788f64e4db65c7c13954b83b48e932df"), ("limits", "1ed945ffb3f0b5c678f82fa721b30efacfea594b")}
+# so no amendment can start there. Commit 2c3ed71 did the same with docs/rebuild.md, and b04ae88 put it right. Every other commit must replay, and test_the_records_of_today keeps it possible.
+WITHOUT_PRIOR = {("limits", "6053ef40788f64e4db65c7c13954b83b48e932df"), ("limits", "1ed945ffb3f0b5c678f82fa721b30efacfea594b"),
+                 *((name, "b04ae88f3705e7acf2446db2690dd659860a513b") for name in ("nickel", "serif", "display"))}
 BEFORE_GREEK = "8551e2c9def1c0af20b71482cb2640a878339730"
 
 
