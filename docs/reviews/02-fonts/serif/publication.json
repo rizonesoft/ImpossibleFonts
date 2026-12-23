@@ -33,19 +33,19 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "fd8f1b192c5140eee6142d0b2441c2197f33668e7b3e0130e07e49c715c42306",
-    "e77a49723e9d1f73392f03b464f483811d8e9d756a8893e371a030f427ba12cf"
+    "3cd968c744985e1f16a7c17d425af1a323062b852310508aa623006501f82f73"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "7ee96f508b4ad42b4905e02000d8a6b93790ee0cdf28998402ce95c7f3227203",
-    "65c3ad82a03633ae41410e33ddefbbe519069a8e05bda27f1094161040e609e8"
+    "7dd0b79811369b609ddeebf734b588a6e58b0a95836a656cd44d1b554b7ddd12"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "b21d754be08bc7b24ee5fa0bafd7bc6094d1ae24c33631c1ab12c99bd7af1404",
-    "3c3368ac558c854473e7e2fa57f7c68b85cbe4eca9de5d4cfa66e7581d276862"
+    "bda1ff7ec2f1ccac4f7232c00e0c7cc828ba4f33b0541d05865c358c354a4a29"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "c89c651f18439973ec064cf0f09b2254d895eb970a8882ed626fd17dc357f966",
-    "36cca5f5c34c60f712bcafb9d95e7a4f6f0b692914a9a16f5e74e651aacc6093"
+    "00877d784d83a50fc77dd2c4dad770d7092e8747b7afe1c7f7e78e87c5c623a8"
   ],
   "docs/widths.md": [
     "fe4fe27f07329634666c9260b6019863c352d3a253a34747941d351ff60dcd1b",
@@ -377,7 +377,7 @@
   ],
   "site/boron/index.html": [
     "4cafdb3d8bf63dc5f436d1765281f9e862c6907a37aeb7a928a229ed6be07e7d",
-    "2b96dce8150934521b1caab589920b2e5f3d493fe1c60fe3e93007e53f324ed2"
+    "ca7489758a753c66b5cb9931a3761ed66878cd368830b4125dd4c3146c4ddf03"
   ],
   "site/cerium/f/Cerium-Bold.woff2": [
     "484676cfe6fdffa009cb6837c8e09df877e57b22feac31865a28347a69c73bee",
@@ -397,7 +397,7 @@
   ],
   "site/cerium/index.html": [
     "e1b798843b73552dbebbe503f7e6ae8e5ac689002f76287fced7856923bfa239",
-    "51ba35249688426e2ea5ea7fea2f7eb7e287ea903aca2b434df54531fdaa0693"
+    "1c9006720d32b9b559f8c601a024c03333a32b184e7da4576d978a036cafa400"
   ],
   "site/index.html": [
     "805b76c698afa748d7717b73370bbad9481fb4975833de3f860becab2607934f",
@@ -421,7 +421,7 @@
   ],
   "site/platinum/index.html": [
     "ce1d157e9a39c894cbbaa8313370daf18a622113276417d99d6598b7d93ef8ba",
-    "6a6a45ed8c089a1212416b475b0951ebcf6275a01764dc1bb5c998e2a6c191f6"
+    "3a88d444dd7068884ffeea681130d0ab4647134a018038b3f41df82ab22bf48b"
   ],
   "substitution/45-impossible-os-fonts.conf": [
     "8e7c0b655b88d681fbd0d6bbda19e16b575714936b85e65f6a5258ba70128384",
@@ -501,6 +501,6 @@
   ],
   "tests/publication_numbers.json": [
     "e5e05fd1a4f819b4f3a1728ff0d708028592afc55093588f1618fb268cd4a59a",
-    "f32249a14d49d22018a062f1de900189e26ca29c75e47cf3cf829b8f456243a2"
+    "f4b389b5c8bd675f38e6f2f237000f80bb1eb7722d5b675c748c4bb1974d2afa"
   ]
 }

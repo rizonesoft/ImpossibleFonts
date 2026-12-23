@@ -4,6 +4,7 @@ site/elements.json says where an element stands and which group and sample style
 comes from the catalogue, the manifest of the system pack and the fonts. tools/facts.py puts the table into
 site/index.html, and tools/site.py writes the tile fonts.
 """
+import base64
 import hashlib
 import html
 import io
@@ -19,6 +20,7 @@ PLACES = {(row, column) for row, columns in {
     6: (1, 2, *range(4, 19)), 7: (1, 2, *range(4, 19)), 8: range(3, 18), 9: range(3, 18)}.items() for column in columns}
 BREAKS = {"Manganese": "Manga\u00adnese", "Germanium": "Germa\u00adnium", "Molybdenum": "Molyb\u00addenum"}  # For narrow tiles.
 PLAIN = "".join(map(chr, range(0x20, 0x7F)))
+ARROW = "\u2190"  # What the bar and the family view write beyond ASCII.
 
 
 def elements(root):
@@ -162,6 +164,18 @@ def tile_font(data, sign, more=""):
         out = io.BytesIO()
         font.save(out)
     return out.getvalue()
+
+
+def script(root):
+    """tools/site/showcase.js with the letters of Selenium UI in it, so the view has its words without one more font file."""
+    root = Path(root)
+    text = (root / "tools/site/showcase.js").read_text(encoding="utf-8")
+    place = "const FACES = {};"
+    if text.count(place) != 1:
+        raise ValueError(f"tools/site/showcase.js: expected one {place}")
+    faces = {weight: base64.b64encode(tile_font((root / f"families/selenium-ui/fonts/woff2/SeleniumUI-{name}.woff2").read_bytes(), None, ARROW)).decode()
+             for weight, name in ((400, "Regular"), (600, "Semibold"))}
+    return text.replace(place, f"const FACES = {json.dumps(faces)};").encode()
 
 
 def tiles(root, samples=None):

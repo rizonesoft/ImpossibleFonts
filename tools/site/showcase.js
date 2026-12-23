@@ -164,6 +164,10 @@
   // It stands in a shadow root, so its styles and names and those of the specimen never meet.
   const host = by('ifv'), view = host?.shadowRoot;
   if (!view) return;
+  // The words of the bar and of this view are set in Selenium UI. tools/showcase.py puts its letters here, by weight.
+  const FACES = {};
+  for (const [weight, letters] of Object.entries(FACES))
+    document.fonts.add(new FontFace('SiteUI', Uint8Array.from(atob(letters), sign => sign.charCodeAt(0)), {weight}));
   const data = JSON.parse(view.querySelector('script[type="application/json"]').textContent);
   const part = name => view.querySelector(`[data-ifv="${name}"]`);
   const input = part('text'), out = part('out'), over = part('over'), style = part('style'), size = part('size');

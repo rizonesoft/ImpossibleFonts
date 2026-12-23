@@ -122,7 +122,7 @@ class Publication(unittest.TestCase):
     def test_asset_inventory(self):
         assets = ROOT / "site/assets/fonts"
         names = {f["name"].replace(" ", "") + "-Regular.woff2" for f in FAMILIES}
-        names.update(["SeleniumUI-Semibold.woff2", "Indium-SemiBold.woff2", "IndiumDisplay-SemiBold.woff2",
+        names.update(["Indium-SemiBold.woff2", "IndiumDisplay-SemiBold.woff2",
                       "TungstenDings2-Regular.woff2", "TungstenDings3-Regular.woff2"])
         self.assertEqual(names, {p.name for p in assets.glob("*.woff2")})
         # Independent of the site recipe. The inventory in docs/site.md names the exceptions.
@@ -172,16 +172,10 @@ class Publication(unittest.TestCase):
         self.index = self.root / "site/index.html"
         for path in (CHECKER, "tools/site.py", "tools/facts.py", "tools/rebuild.py", "tools/web.py", "tools/showcase.py",
                      "tools/site/showcase.js", "tools/site/showcase.css", "site/family.json",
-                     "families/argon/fonts/ttf/Argon-Regular.ttf"):
+                     "families/argon/fonts/ttf/Argon-Regular.ttf", "families/selenium-ui/fonts/woff2/SeleniumUI-Regular.woff2",
+                     "families/selenium-ui/fonts/woff2/SeleniumUI-Semibold.woff2"):  # The words of each family view.
             (self.root / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, self.root / path)
-        # The only family of this small site stands for Selenium UI, in which the bar is set, in this process and in a child.
-        child = self.root / "tools/site.py"
-        for face in ("Regular", "Semibold"):
-            name = f"assets/fonts/SeleniumUI-{face}.woff2"
-            self.assertIn(name, self.tool.FACES)
-            self.tool.FACES = self.tool.FACES.replace(name, "assets/fonts/Argon-Regular.woff2")
-            child.write_text(child.read_text().replace(name, "assets/fonts/Argon-Regular.woff2"))
         (self.root / "pack").mkdir()
         self.catalogue = self.root / "pack/families.json"
         self.catalogue.write_text(json.dumps({"families": [FAMILIES[0]]}))

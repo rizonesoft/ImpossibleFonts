@@ -532,6 +532,27 @@ class Browsers(unittest.TestCase):
                         self.assertEqual(found["view"], found["page"])
                 self.assertEqual(len(seen), 2)
 
+    def test_the_words_of_the_view_ask_for_no_font(self):
+        """The letters of Selenium UI stand in the script, all that the bar and the view write with, and in few bytes."""
+        script = (ROOT / "site/assets/showcase.js").read_text()
+        faces = json.loads(re.search(r"const FACES = (\{.*?\});", script)[1])
+        self.assertEqual(sorted(faces), ["400", "600"])
+        self.assertLess(sum(map(len, faces.values())), 40_000)
+        words = set((ROOT / "tools/site/showcase.js").read_text())
+        for path in sorted((ROOT / "site").glob("*/index.html")):
+            text = path.read_text()
+            if 'id="ifv"' not in text:
+                continue
+            self.assertNotIn("assets/fonts/SeleniumUI", text, path)
+            bar, view = text.index('aria-label="Collection"'), text.index('id="ifv"')
+            for part in (text[bar:text.index("</div>", bar)], text[view:text.index("</template>", view)]):
+                part = re.sub(r"(?s)<(style|script|textarea)\b.*?</\1>|<[^>]*>", "", ">" + part)
+                words |= set(html.unescape(part)) - {"\n"}
+        words -= {"\n"}
+        for weight, letters in faces.items():
+            with TTFont(io.BytesIO(base64.b64decode(letters))) as font:
+                self.assertEqual({c for c in words if ord(c) not in font.getBestCmap()}, set(), weight)
+
     def test_the_field_shows_signs_for_private_use(self):
         """Chromium draws such a sign in the first font alone, and an empty box when that font lacks it."""
         for name in BROWSERS:
