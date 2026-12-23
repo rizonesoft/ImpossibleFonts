@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import facts  # noqa: E402
 import showcase  # noqa: E402
 
+TABLE = "families/iodine/docs/sources.csv"
 FAMILIES = json.loads((ROOT / "pack/families.json").read_text())["families"]
 
 
@@ -35,7 +36,7 @@ class Facts(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        for name in (facts.README, facts.INDEX, facts.FAMILY, "pack/families.json", "system/manifest.json"):
+        for name in (facts.README, facts.INDEX, facts.FAMILY, "pack/families.json", "system/manifest.json", TABLE):
             (self.root / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, self.root / name)
         # The fonts are read from the checkout.
@@ -47,6 +48,17 @@ class Facts(unittest.TestCase):
         patcher = patch.object(showcase, "elements", lambda root: styles(ROOT))
         patcher.start()
         self.addCleanup(patcher.stop)
+
+    def test_the_filled_points_of_iodine(self):
+        """The catalogue counts from the table of the build: all, one given back, one with a Fluent drawing."""
+        page = self.root / facts.INDEX
+        self.assertIn("Covers 1,578 of 1,578 documented Segoe slots, all with the drawings", facts.pages(self.root)[page].decode())
+        rows = (self.root / TABLE).read_text()
+        line = next(line for line in rows.splitlines() if line.startswith("F616,"))
+        for other, words in ((line.replace("SDK", "empty", 1), "Covers 1,577 of 1,578 documented Segoe slots, all with"),
+                             (line.replace("SDK", "Fluent", 1), "Covers 1,578 of 1,578 documented Segoe slots, 1 of them with Fluent")):
+            (self.root / TABLE).write_text(rows.replace(line, other))
+            self.assertIn(words, facts.pages(self.root)[page].decode())
 
     def test_a_card_that_was_typed_by_hand(self):
         page = self.root / facts.INDEX
@@ -171,7 +183,7 @@ class Facts(unittest.TestCase):
 
     def test_iodine_in_card_and_guide(self):
         guide = self.root / facts.GUIDE
-        guide.parent.mkdir(parents=True)
+        guide.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / facts.GUIDE, guide)
         self.assertEqual(facts.strays(self.root), [])
         self.edit(facts.FAMILY, "https://iodine.impossibleos.co/", "https://symbols.impossibleos.co/")

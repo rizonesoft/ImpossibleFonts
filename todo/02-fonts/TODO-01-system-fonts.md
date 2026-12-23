@@ -560,7 +560,7 @@ Impossible SDK `9d471f88` and later commits changed 29 drawings since the pin `f
 **Corrected 2026-12-23 after the plan review:**
 
 4. `tools/symbols.py install` puts the judged draft into the source tree of the stage. Its pin, approvals and drawings equal the draft before the build starts.
-5. The outcome table of section 10 decides what stands at a code point. A refused new drawing leaves its slot in `gaps.csv` with the refusal receipt, a refused replacement keeps the released drawing, and an approved one leaves the list. A test plants both refusals.
+5. The outcome table of section 10 decides what stands at a code point. A refused new drawing leaves its slot in `gaps.csv` with the refusal receipt, a refused replacement gives the point back to Fluent or leaves it empty, with a removal decision, and an approved one leaves the list. A test plants both refusals.
 6. The four orientation points are each tested for code point, name, approval and drawing. The older test that wanted them missing is turned round.
 7. The work list is computed from the prior pin. Each new verdict is bound to the entry, artist, aliases, drawing and card of this pin, and an old answer is refused.
 8. The release is Iodine 1.004. The stage holds the font, the web font, both specimens, coverage tables, change log, quality report, catalogue, pack, site and the proof with old and new digests. It passes `tools/stage.py check` before `tools/iodine.py publish PRIOR CANDIDATE`.

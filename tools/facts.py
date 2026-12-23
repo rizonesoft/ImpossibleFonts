@@ -2,6 +2,7 @@
 
 A part stands between `<!-- facts:NAME -->` and `<!-- /facts -->`. tools/site.py writes and checks them.
 """
+import csv
 import html
 import json
 import re
@@ -69,6 +70,18 @@ def glyphs(root, name):
         return f"{font['maxp'].numGlyphs:,}"
 
 
+def slots(root):
+    """How many of the documented code points Iodine fills, from the table of its build."""
+    with rebuild.child(root, "families/iodine/docs/sources.csv").open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    asked = [row for row in rows if row["inventory"] == "base"]
+    filled = sum(row["source"] != "empty" for row in asked)
+    foreign = sum(row["source"] == "Fluent" for row in asked)
+    drawn = "all with the drawings of Impossible Symbols" if not foreign else f"{foreign:,} of them with Fluent drawings"
+    return (f"Covers {filled:,} of {len(asked):,} documented Segoe slots, {drawn}. "
+            f"Includes {len(rows) - len(asked)} additional legacy aliases.")
+
+
 def agreed(root):
     """The families of the catalogue and the fonts of the system pack, which must agree about the families."""
     families, fonts = document(root, "pack/families.json", dict)["families"], document(root, "system/manifest.json", dict)["fonts"]
@@ -125,12 +138,12 @@ def fill(root, page, text, known):
         if bool(closing) != (name is not None) or bool(closing) == bool(label):
             raise ValueError(f"{page}:{line}: a part opens or closes in the wrong place")
         if closing:
-            pieces.append(known[name] if name in known else glyphs(root, name.removeprefix("glyphs ")))
+            pieces.append(known[name] if name in known else slots(root) if name == "slots iodine" else glyphs(root, name.removeprefix("glyphs ")))
             name, end = None, mark.start()
             continue
         if label in seen:
             raise ValueError(f"{page}:{line}: {label} stands twice")
-        if label not in PARTS[page] and not (page == INDEX and label.startswith(("glyphs ", "card "))):
+        if label not in PARTS[page] and not (page == INDEX and label.startswith(("glyphs ", "card ", "slots "))):
             raise ValueError(f"{page}:{line}: unknown part {label}")
         pieces.append(text[end:mark.end()])
         seen.add(label)
@@ -144,8 +157,9 @@ def fill(root, page, text, known):
         counted = {f"glyphs families/{f['slug']}/fonts/{name}" for f in document(root, "pack/families.json", dict)["families"]
                    for name in COUNTED.get(f["slug"], [f"ttf/{f['name'].replace(' ', '')}-Regular.ttf"])}
         counted |= {label for label in known if label.startswith("card ")}
+        counted |= {"slots iodine"} & {f"slots {label.removeprefix('card ')}" for label in known}
         missing += sorted(counted - seen)
-        other = sorted(label for label in seen - counted if label.startswith(("glyphs ", "card ")))
+        other = sorted(label for label in seen - counted if label.startswith(("glyphs ", "card ", "slots ")))
         if other:
             raise ValueError(f"{page}: a tile does not count {', '.join(other)}")
     if missing:

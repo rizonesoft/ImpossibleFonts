@@ -1,6 +1,7 @@
 """Offline checks for reviewed SDK drawings and the historical comparison face."""
 import contextlib
 from contextlib import redirect_stderr
+import functools
 import io
 import json
 import os
@@ -668,25 +669,53 @@ class ImportedSymbols(unittest.TestCase):
     def released(path):
         return subprocess.run(["git", "show", f"{ImportedSymbols.RELEASED}:{path}"], cwd=ROOT, check=True, capture_output=True).stdout
 
-    def test_the_font_before_is_refused_in_each_copy(self):
+    def check_copies(self, read):
+        """Every copy that is given out, against the drawings of the SDK, its verdicts and the table of the points."""
         from fontTools.ttLib import TTFont
-        right = TTFont(ROOT / self.COPIES["desktop"])
-        points = {n[4:]: p for p, n in right.getBestCmap().items() if n.startswith("sdk.")}
-
-        def differs(data):
-            """Drawings of a copy that are not those of the desktop font, which the SDK pictures check above."""
-            with TTFont(io.BytesIO(data)) as font:
-                known, table = font.getBestCmap(), font["glyf"]
-                return {n for n, p in points.items() if p not in known or
-                        table[known[p]].getCoordinates(table) != right["glyf"]["sdk." + n].getCoordinates(right["glyf"])}
-
+        folder = s.SOURCE / "sdk"
+        files = {p.relative_to(folder).as_posix(): p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+        records = s.decode(s.input_file(s.SOURCE / "approvals.json"))
+        approved = [n for n, r in records.items() if r["verdict"] == "approve"]
+        table = (s.SOURCE.parent / "docs/sources.csv").read_bytes()
         for label, path in self.COPIES.items():
-            with self.subTest(copy=label):
-                self.assertEqual(differs((ROOT / path).read_bytes()), set())
-                self.assertEqual(differs(self.released(path)) & {"Home", "HomeSolid", "HomeGroup", "RoamingDomestic", "SinglePortrait"},
-                                 {"Home", "HomeSolid", "HomeGroup", "RoamingDomestic", "SinglePortrait"})
-        with self.assertRaisesRegex(ValueError, "Home"):
-            self.check_ink(s.ft.Face(io.BytesIO(self.released(self.COPIES["desktop"]))))
+            plain, data = io.BytesIO(), read(path)
+            if data in self.passed:
+                continue  # The same bytes as a copy that passed.
+            with TTFont(io.BytesIO(data)) as font:
+                font.flavor = None
+                font.save(plain)
+            try:
+                s.verify_assignments(files, {n: r["entry"] for n, r in records.items()}, approved, table, plain.getvalue())
+            except ValueError as fault:
+                raise ValueError(f"{label}: {fault}") from fault
+            self.passed.add(data)
+
+    def test_the_drawing_before_is_refused_in_each_copy(self):
+        """One copy at a time gets the released drawing of a house. Its version and its points stay as they are."""
+        from fontTools.ttLib import TTFont
+
+        self.passed = set()
+
+        def now(path):
+            return (ROOT / path).read_bytes()
+        # The pictures of the SDK are drawn once and compared with every copy.
+        for tool in ("svg_mask", "outline"):
+            patcher = patch.object(s, tool, functools.cache(getattr(s, tool)))
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        self.check_copies(now)
+        for label, path in self.COPIES.items():
+            with self.subTest(copy=label), TTFont(io.BytesIO(now(path))) as font, TTFont(io.BytesIO(self.released(path))) as old:
+                points, version = font.getBestCmap(), font["name"].getDebugName(5)
+                glyph = "sdk.HomeGroup"
+                font["glyf"][glyph], font["hmtx"][glyph] = old["glyf"][glyph], old["hmtx"][glyph]
+                font["EBDT"].strikeData[0][glyph].imageData = old["EBDT"].strikeData[0][glyph].imageData
+                changed = io.BytesIO()
+                font.save(changed)
+                with TTFont(io.BytesIO(changed.getvalue())) as again:
+                    self.assertEqual((again.getBestCmap(), again["name"].getDebugName(5)), (points, version))
+                with self.assertRaisesRegex(ValueError, f"^{label}: changed outline HomeGroup"):
+                    self.check_copies(lambda name: changed.getvalue() if name == path else now(name))
 
     def test_houses_have_a_point_and_a_full_width(self):
         from fontTools.ttLib import TTFont
@@ -782,7 +811,7 @@ class ImportedSymbols(unittest.TestCase):
         import runpy
         import shutil
         mapping = json.loads((s.SOURCE.parent / "docs/iodine-map.json").read_text())
-        returned = {"E9AE", "EC57", "ED1F", "F136", "F616"}  # The last is an orientation icon that a reviewer refuses.
+        returned = {"E9AE", "EC57", "ED1F", "F136", "F616"}  # The build with a refused F616 is in tests/rebuild_remaining.py.
         with (s.SOURCE.parent / "docs/codepoints.csv").open() as stream:
             s_points = {int(r["codepoint"], 16) for r in csv.DictReader(stream)}
         for cp in returned:

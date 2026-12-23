@@ -25,11 +25,11 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "c0124dd8bf132d14a8946726b40817ce9c4a93ecb57a97eec21a415e50fe7686",
-    "0f4a48b340f1ffa964c0908541b8b9fee1a68dfb4020e221cf25649af1444d72"
+    "4b470ac1b1bbf8f1ee720c29fef6e8245096221a12277d5e5512efc62ffc8a88"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "d89fb592527817372478b56df9b49dc603fd0f9f36195283217f0518d7e9bc35",
-    "2d0b376766ca3dd9ce74549dd6b2084536826cdb47dabd88c567edfc4ace4e1e"
+    "0cdddffcfbc9aa5912a6c089706269fc2a257e69becb1539584a9f244d350261"
   ],
   "docs/reviews/02-fonts/windows/README.md": [
     "c3b5124001cef321faa6ed6dc445c66a8f9a00666043342147c59272347d457b",
@@ -197,7 +197,7 @@
   ],
   "site/index.html": [
     "77f48f795d35223ed70f57f0483705cee28805514085450f193a38c24463104f",
-    "e4d762f112981703ef885579376ab0cd28df743dda9461d425c034a511db82f5"
+    "65dc399059e46037c6abfdbd1902192ff704c461173410ff7f2ea8638f9f7771"
   ],
   "substitution/45-impossible-os-fonts.conf": [
     "66170bfbfb5cc91982f1cc5c5f0d3a59ffb774214b59ee3daaee6369d218446d",
@@ -253,7 +253,7 @@
   ],
   "tests/publication_numbers.json": [
     "8fe4a5cd29f02ac56734bbe8ef1d7b845c50e92ff792073811409065bb7a1d81",
-    "3a5a611648796a61eccc14777bd369d5d84d9935cbfea42e9e837c9f72c7de59"
+    "9f48be34226c5b7cbbe6489666cb5cbbb30f2f337b8538df2d2f60753b623243"
   ],
   "tests/variable_baseline.json": [
     "e8bf839363a921dc58e4680b7b3d52981c7b41f64fb22bfef82a607a342915a7",

@@ -455,15 +455,15 @@ class OpenRemaining(unittest.TestCase):
         receipts = json.loads((source / "receipts.json").read_text())
         # The font before the first SDK drawing: a Fluent glyph at E711 and E83D, nothing at E9AE.
         old = TTFont(ROOT / "tests/fixtures/symbols/Iodine-Regular.ttf")
-        cells = {"Cancel": (0xE711, 0xE10A), "DefenderApp": (0xE83D, 0xF08A), "DashKey": (0xE9AE,)}
+        cells = {"Cancel": (0xE711, 0xE10A), "DefenderApp": (0xE83D, 0xF08A), "DashKey": (0xE9AE,), "SinglePortrait": (0xF616,)}
         before = {point: old.getBestCmap().get(point) for points in cells.values() for point in points}
-        self.assertEqual({point for point, glyph in before.items() if glyph is None}, {0xE9AE, 0xE10A})
+        self.assertEqual({point for point, glyph in before.items() if glyph is None}, {0xE9AE, 0xE10A, 0xF616})
 
         def shape(font, glyph):
             return font["hmtx"][glyph], font["glyf"][glyph].getCoordinates(font["glyf"])
 
         def build(verdict, drawing=None):
-            """Give the three symbols a verdict, and a new drawing first when one is named."""
+            """Give the four symbols a verdict, and a new drawing first when one is named."""
             records, notes, current = (json.loads(json.dumps(x)) for x in (released, receipts, pin))
             with tempfile.TemporaryDirectory(dir=root) as directory:
                 trial = Path(directory)
@@ -486,6 +486,11 @@ class OpenRemaining(unittest.TestCase):
                                       "body": evidence["finding"](name, record)})
                 for name, data in (("symbols", current), ("approvals", records), ("receipts", notes)):
                     (trial / f"source/{name}.json").write_text(json.dumps(data))
+                if verdict == "refuse":  # No refusal is taken without its message to the artist.
+                    (trial / "source/receipts.json").write_text(json.dumps(notes[:-1]))
+                    with self.assertRaises(ValueError):
+                        evidence["load"](trial / "source", symbols.slots)
+                    (trial / "source/receipts.json").write_text(json.dumps(notes))
                 rb.measured(root, "iodine", trial, step)
                 mapping = json.loads((trial / "docs/iodine-map.json").read_text())
                 for name in ("gaps.csv", "iodine.css"):
@@ -508,6 +513,7 @@ class OpenRemaining(unittest.TestCase):
                 self.assertNotEqual(shape(first, "sdk." + name), shape(first, "sdk.Settings"))
                 self.assertEqual(shape(second, "sdk." + name), shape(second, "sdk.Settings"))
         self.assertNotIn("E9AE", gaps)
+        self.assertNotIn("F616", gaps)
         # Refused, with and without an older SDK drawing: the Fluent glyph where one was, else empty.
         for drawing in (None, "Settings"):
             records, current, mapping, gaps, fonts = build("refuse", drawing)
@@ -522,6 +528,8 @@ class OpenRemaining(unittest.TestCase):
                     self.assertNotIn("sdk." + name, font.getGlyphOrder())
                 self.assertEqual(font.getBestCmap()[0xE94F], "sdk.CalculatorBackspace")
             self.assertIn("E9AE", gaps)
+            self.assertIn("F616", gaps)
+            self.assertNotIn("F617", gaps)
             self.assertNotIn("E711", gaps)
         # An approved drawing that ends also needs its removal decision.
         with self.assertRaisesRegex(ValueError, "removal"):
