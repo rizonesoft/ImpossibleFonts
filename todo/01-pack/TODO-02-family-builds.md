@@ -2,7 +2,7 @@
 schema_version: 1
 id: family-builds
 domain: 01-pack
-status: active
+status: done
 title: "TODO-02 -- Family Builds"
 ---
 
@@ -39,7 +39,7 @@ title: "TODO-02 -- Family Builds"
 | 5 | §5 | Remaining families that match a replaced font | §1, §2 | [x] |
 | 6 | §6 | Argon Narrow and the bitmap containers | §2 | [x] |
 | 7 | §7 | Width claims proved against the originals | §2 | [x] |
-| 8 | §8 | Speed and size limits of every family | §7 | [ ] |
+| 8 | §8 | Speed and size limits of every family | §7 | [x] |
 
 ## 1. Families that need no measurements
 
@@ -447,6 +447,9 @@ The operator decided on 2026-12-22 at 20:44: "Speed tests and low resource usage
 - [x] Commit: `tests: speed and size limits of every family`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest tests.test_speed` passes on the published fonts and rejects each planted fault, and `uv run --no-project --with-requirements tools/requirements.txt python tools/speed.py check` exits 0.
+
+> **Verified:** 2026-12-23 | §8 | 45c426b1857844c4579d4c4b1d7044a7de59306d
+> **Review:** `docs/reviews/d01-t02-s8.json`
 
 ## Verification
 
