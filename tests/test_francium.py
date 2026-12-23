@@ -25,6 +25,8 @@ RELEASES = {"nickel": ("8551e2c9def1c0af20b71482cb2640a878339730", "45028dfbe943
             "cesium": ("c260456ece9ccf7113a2e753d846d0ac16a9003f", "8566ffe181d36df5afef758756e63fc7a16425d8"),
             "display": ("61cf14b860d38899ea4bab78914fc1453fda1610", "694988f295aaa7601e5669ee13d8ba1e7fa21726"),
             "limits": ("ac78465f6e7ec19c49272dba60899d493998b3b8", "abe1d2343dd69ef59283e8be192758b5457766a3")}
+# The commit before this one changed files and left the record of limits as it was, so this repair has no true prior.
+REPAIRED = {("limits", "6053ef40788f64e4db65c7c13954b83b48e932df")}
 BEFORE_GREEK = "8551e2c9def1c0af20b71482cb2640a878339730"
 
 
@@ -139,8 +141,19 @@ class Publication(unittest.TestCase):
                 for key, (_, digest) in proof.items():
                     self.assertEqual(hashlib.sha256((live / key).read_bytes()).hexdigest(), digest, key)
 
+    def test_the_records_of_today(self):
+        """A commit that changes a listed file refreshes each record of it. The replay below needs a true prior."""
+        for name in (*RELEASES, "calcium", "francium", "germanium"):
+            f = importlib.import_module(name)
+            with self.subTest(publisher=name):
+                record = json.loads((ROOT / f.PROOF).read_text())
+                self.assertEqual([key for key, (_, digest) in record.items()
+                                  if hashlib.sha256((ROOT / key).read_bytes()).hexdigest() != digest], [])
+
     def test_published_corrections(self):
-        """Every commit that changed an inventory after its release replays as an amendment, up to the newest one."""
+        """Every commit that changed an inventory after its release replays as an amendment, up to the newest one.
+
+        A commit whose prior had a false record repairs it. No amendment can start there, so its own record must be true."""
         for name, (_, release) in RELEASES.items():
             f = importlib.import_module(name)
 
@@ -159,6 +172,11 @@ class Publication(unittest.TestCase):
                         for key in (*(proofs[0] if folder == live else changed), f.PROOF):
                             (folder / key).parent.mkdir(parents=True, exist_ok=True)
                             (folder / key).write_bytes(git("cat-file", "blob", f"{commit}{parent}:{key}"))
+                    if any(hashlib.sha256((live / key).read_bytes()).hexdigest() != digest for key, (_, digest) in proofs[0].items()):
+                        if (name, commit) not in REPAIRED:
+                            for key, (_, digest) in proofs[1].items():
+                                self.assertEqual(hashlib.sha256(git("cat-file", "blob", f"{commit}:{key}")).hexdigest(), digest, key)
+                        continue
                     f.revise(live, prior, stage)
                     for key, (_, digest) in proofs[1].items():
                         self.assertEqual(hashlib.sha256((live / key).read_bytes()).hexdigest(), digest, key)
