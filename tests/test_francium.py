@@ -147,8 +147,8 @@ class Publication(unittest.TestCase):
             f = importlib.import_module(name)
             with self.subTest(publisher=name):
                 record = json.loads((ROOT / f.PROOF).read_text())
-                self.assertEqual([key for key, (_, digest) in record.items()
-                                  if hashlib.sha256((ROOT / key).read_bytes()).hexdigest() != digest], [])
+                record = {key: said if isinstance(said, str) else said[1] for key, said in record.items()}
+                self.assertEqual({key: hashlib.sha256((ROOT / key).read_bytes()).hexdigest() for key in record}, record)
 
     def test_published_corrections(self):
         """Every commit that changed an inventory after its release replays as an amendment, up to the newest one.
