@@ -27,3 +27,116 @@ Read on 2026-12-23 for D01 T03 §8. Four readers compared each claim about today
 | `docs/site.md` | Four kinds of files, two hosts, one issue, the marker of a tile, the sample of Francium | Corrected |
 
 The other guides of the 106 had no mismatch. The numbers in the four symbol tables were compared by a script with the fonts and the tables that they come from.
+
+## Each guide
+
+The 106 guides one by one, from commit cec89d3, which holds every correction of this reading. 28 were corrected. The 18 copies in `site/` are the specimen guides byte for byte since commit 1e70ab3.
+
+| Guide | Result |
+| --- | --- |
+| `CONTRIBUTING.md` | corrected, 1 line |
+| `README.md` | corrected, 4 lines |
+| `SECURITY.md` | no mismatch |
+| `docs/collection/CONVENTIONS.md` | corrected, 2 lines |
+| `docs/collection/README.md` | corrected, 1 line |
+| `docs/identity.md` | no mismatch |
+| `docs/limits.md` | corrected, 1 line |
+| `docs/manifest.md` | no mismatch |
+| `docs/private-metrics.md` | corrected, 1 line |
+| `docs/rebuild.md` | corrected, 16 lines |
+| `docs/site.md` | corrected, 37 lines |
+| `families/argon-narrow/docs/README.md` | no mismatch |
+| `families/argon-narrow/source/README.md` | no mismatch |
+| `families/argon-narrow/specimen/README.md` | no mismatch |
+| `families/argon-rounded/docs/README.md` | corrected, 1 line |
+| `families/argon-rounded/source/README.md` | no mismatch |
+| `families/argon/docs/README.md` | corrected, 2 lines |
+| `families/argon/source/README.md` | no mismatch |
+| `families/barium/docs/README.md` | corrected, 4 lines |
+| `families/barium/source/README.md` | no mismatch |
+| `families/bismuth/docs/README.md` | corrected, 2 lines |
+| `families/bismuth/docs/bismuth-cp437-mapping.md` | no mismatch |
+| `families/bismuth/source/README.md` | no mismatch |
+| `families/bismuth/specimen/README.md` | no mismatch |
+| `families/boron/docs/README.md` | corrected, 2 lines |
+| `families/boron/source/README.md` | no mismatch |
+| `families/calcium/docs/README.md` | corrected, 1 line |
+| `families/calcium/source/README.md` | no mismatch |
+| `families/calcium/specimen/README.md` | no mismatch |
+| `families/carbon/docs/README.md` | corrected, 1 line |
+| `families/carbon/source/README.md` | no mismatch |
+| `families/carbon/specimen/README.md` | no mismatch |
+| `families/cerium/docs/README.md` | corrected, 2 lines |
+| `families/cerium/source/README.md` | no mismatch |
+| `families/cesium/docs/README.md` | corrected, 1 line |
+| `families/cesium/source/README.md` | no mismatch |
+| `families/cobalt-mono/docs/README.md` | corrected, 1 line |
+| `families/cobalt-mono/source/README.md` | no mismatch |
+| `families/cobalt-mono/specimen/README.md` | no mismatch |
+| `families/copper/docs/README.md` | no mismatch |
+| `families/copper/source/README.md` | no mismatch |
+| `families/francium/docs/README.md` | no mismatch |
+| `families/francium/source/README.md` | no mismatch |
+| `families/germanium/docs/README.md` | corrected, 1 line |
+| `families/germanium/source/README.md` | no mismatch |
+| `families/gold/docs/README.md` | no mismatch |
+| `families/gold/source/README.md` | no mismatch |
+| `families/indium/docs/README.md` | corrected, 7 lines |
+| `families/indium/source/README.md` | no mismatch |
+| `families/indium/specimen/README.md` | no mismatch |
+| `families/iodine/docs/README.md` | no mismatch |
+| `families/iodine/source/README.md` | corrected, 1 line |
+| `families/iodine/specimen/README.md` | no mismatch |
+| `families/iridium/docs/README.md` | no mismatch |
+| `families/iridium/source/README.md` | no mismatch |
+| `families/lutetium-mono/docs/README.md` | no mismatch |
+| `families/lutetium-mono/source/README.md` | no mismatch |
+| `families/lutetium-mono/specimen/README.md` | no mismatch |
+| `families/manganese-math/docs/README.md` | corrected, 2 lines |
+| `families/manganese-math/source/README.md` | no mismatch |
+| `families/manganese-math/specimen/README.md` | no mismatch |
+| `families/molybdenum/docs/README.md` | no mismatch |
+| `families/molybdenum/docs/molybdenum-mapping.md` | no mismatch |
+| `families/molybdenum/source/README.md` | no mismatch |
+| `families/molybdenum/specimen/README.md` | no mismatch |
+| `families/neodymium/docs/README.md` | corrected, 3 lines |
+| `families/neodymium/source/README.md` | no mismatch |
+| `families/neon/docs/README.md` | no mismatch |
+| `families/neon/source/README.md` | no mismatch |
+| `families/nickel-mono/docs/README.md` | no mismatch |
+| `families/nickel-mono/source/README.md` | no mismatch |
+| `families/nickel-mono/specimen/README.md` | no mismatch |
+| `families/platinum/docs/README.md` | no mismatch |
+| `families/platinum/source/README.md` | no mismatch |
+| `families/rhodium-web/docs/README.md` | no mismatch |
+| `families/rhodium-web/docs/rhodium-web-mapping.md` | no mismatch |
+| `families/rhodium-web/source/README.md` | no mismatch |
+| `families/rhodium-web/specimen/README.md` | corrected, 1 line |
+| `families/selenium-ui/docs/README.md` | corrected, 2 lines |
+| `families/selenium-ui/source/README.md` | no mismatch |
+| `families/selenium-ui/specimen/README.md` | no mismatch |
+| `families/silicon/docs/README.md` | no mismatch |
+| `families/silicon/source/README.md` | no mismatch |
+| `families/sulfur-symbol/docs/README.md` | no mismatch |
+| `families/sulfur-symbol/docs/sulfur-symbol-mapping.md` | no mismatch |
+| `families/sulfur-symbol/source/README.md` | no mismatch |
+| `families/sulfur-symbol/specimen/README.md` | no mismatch |
+| `families/tellurium-mono/docs/README.md` | corrected, 1 line |
+| `families/tellurium-mono/source/README.md` | no mismatch |
+| `families/tellurium-mono/specimen/README.md` | no mismatch |
+| `families/terbium/docs/README.md` | no mismatch |
+| `families/terbium/source/README.md` | no mismatch |
+| `families/terbium/specimen/README.md` | no mismatch |
+| `families/thallium/docs/README.md` | no mismatch |
+| `families/thallium/source/README.md` | no mismatch |
+| `families/thallium/specimen/README.md` | no mismatch |
+| `families/titanium/docs/README.md` | corrected, 1 line |
+| `families/titanium/source/README.md` | no mismatch |
+| `families/tungsten-dings/docs/README.md` | no mismatch |
+| `families/tungsten-dings/docs/tungsten-dings-2-mapping.md` | no mismatch |
+| `families/tungsten-dings/docs/tungsten-dings-3-mapping.md` | no mismatch |
+| `families/tungsten-dings/docs/tungsten-dings-mapping.md` | no mismatch |
+| `families/tungsten-dings/source/README.md` | no mismatch |
+| `families/tungsten-dings/specimen/README.md` | no mismatch |
+| `families/vanadium/docs/README.md` | corrected, 2 lines |
+| `families/vanadium/source/README.md` | no mismatch |
