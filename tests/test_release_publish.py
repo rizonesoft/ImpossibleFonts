@@ -336,8 +336,9 @@ class Publish(Tree):
             do_GET = do_POST = do_PATCH = handle_request
 
         (self.root / "tools").mkdir()
-        for name in ("release_publish.py", "release_assets.py", "os_sync.py"):
+        for name in ("release_publish.py", "release_assets.py", "os_sync.py", "siblings.py", "web.py"):
             (self.root / "tools" / name).write_bytes((ROOT / "tools" / name).read_bytes())
+        (self.root / "pack/family-rows.json").write_bytes((ROOT / "pack/family-rows.json").read_bytes())
         (self.root / "scripts").mkdir()
         (self.root / "scripts/private_fonts.py").write_bytes((ROOT / "scripts/private_fonts.py").read_bytes())
         self.event.write_text(json.dumps(self.payload))

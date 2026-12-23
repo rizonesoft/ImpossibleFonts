@@ -3,6 +3,7 @@ import copy
 import importlib.util
 import io
 import json
+import re
 import shutil
 import socket
 import subprocess
@@ -624,6 +625,21 @@ class Workflows(unittest.TestCase):
         step = next(step for step in daily if "family_rows.py daily" in step.get("run", ""))
         self.assertEqual(step["if"], "always()")
         self.assertTrue(all(step["if"] == "always()" for step in daily if "cache" in step.get("uses", "")))
+
+    def test_each_step_that_asks_a_sibling_has_the_token(self):
+        """Without it GitHub counts the job with everyone else on the same machine and answers 403."""
+        import yaml
+        asked = []
+        for path in sorted((ROOT / ".github/workflows").glob("*.yml")):
+            flow = yaml.safe_load(path.read_text())
+            for job in flow["jobs"].values():
+                for step in job.get("steps", []):
+                    for command in re.findall(r"tools/(?:symbols|os_sync|family_rows|links|site_live)\.py (?:status|daily|repair)", step.get("run", "")):
+                        asked.append(command)
+                        self.assertEqual({**flow.get("env", {}), **job.get("env", {}), **step.get("env", {})}.get("GH_TOKEN"),
+                                         "${{ github.token }}", (path.name, command))
+        self.assertEqual(sorted(asked), ["tools/family_rows.py daily", "tools/os_sync.py status", "tools/site_live.py repair",
+                                         "tools/symbols.py status"])
 
 
 if __name__ == "__main__":

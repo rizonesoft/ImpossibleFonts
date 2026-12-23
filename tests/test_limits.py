@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ENTRY = re.compile(r"^(?:- |\d+\. )", re.M)
 LISTED = "61cf14b860d38899ea4bab78914fc1453fda1610"  # The last commit with the open points of the collection guide.
 DEFAULTS = {"sans-serif": "Indium", "serif": "Titanium", "monospace": "Tellurium Mono", "emoji": "Neon"}
+HEADING = re.compile(r"(?:<!-- guide: .* -->\n)?# (.+?) \d")
 
 
 def part(text, heading):
@@ -27,7 +28,6 @@ def entries(text):
     starts = [m.start() for m in ENTRY.finditer(text)]
     parts = [text[a:b].split("\n\n")[0] for a, b in zip(starts, [*starts[1:], len(text)])]
     return [re.sub(r"^(?:- |\d+\. )", "", " ".join(one.split())) for one in parts]
-HEADING = re.compile(r"(?:<!-- guide: .* -->\n)?# (.+?) \d")
 
 
 def sources():
