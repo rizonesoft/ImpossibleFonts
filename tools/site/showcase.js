@@ -358,9 +358,10 @@
   for (const button of view.querySelectorAll('[data-script]'))
     button.addEventListener('click', () => {
       input.value = button.dataset.sample;
-      // The first style lacks these letters, so a style that has them comes with the button.
+      write();
+      // Not every style has these letters. Where the chosen one lacks them, the first that has them takes its place.
       const held = button.dataset.styles?.split(' ');
-      if (!held || held.includes(style.value)) { write(); return; }
+      if (!held || held.includes(style.value)) return;
       style.value = held[0];
       choose(current());
     });

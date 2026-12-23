@@ -25,27 +25,27 @@
   ],
   "docs/reviews/02-fonts/cesium/publication.json": [
     "1573e4a57d52790ec303f4cb9dd30f0c3bbea3675af4471d00c113af4c9586c5",
-    "c52f0fdc127fca4f371bdab57d6dde9f646e465a4628020ee9602859d834828c"
+    "e1df79bd3cde49355b526a969e561371ced5fc8c2e327ff36797b170694492f0"
   ],
   "docs/reviews/02-fonts/display/publication.json": [
     "ff2026ffa346457c2bccffb2ed2e4e44ff2cfcb25686bc6616a6008535a32876",
-    "40a32f6d54d7efa6ba54e9607ffdca0263fc2738aae50b3c8e1cb4f6448353b7"
+    "167ff69c51dcc964c7ea7f56e06e682f7188f0b8ed15cec2141f9b748d787af7"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "714d3c67c37dd61dca0299443bf8f39e97d173fbe175990de2f32a44761219a7",
-    "0c295c906cd727deb44d50948fa368d7a7bb1eef94e017fa5b417c80eff42d44"
+    "98a0f4dc7753da760a0dd920ac09c63c5033f9063a2b8b40cc6008c3269db213"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "ce7ba55dca1914bad658c006781860df8b351908809734571f3512d77fd5ff7c",
-    "e03098058742f7353f72295fbef64127dfce40e470539547bb214775f4cd22da"
+    "3782c38ad1eae4a7140918db4ab18808d86f48a0b5b8fba0a83374a3638c464e"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "3f313611dc25d4d11032ca857b3ba5641330f19d5ff329cbebee12fcada990a3",
-    "2367d3c1d30a0c3bb87a14dcae012e3b83c012b7f14fcac2026961827e36ac42"
+    "0fc5a9a455b7d1f1f0c0c01db8d6f829d6761c251951e622cd23c2f7e8271a5b"
   ],
   "docs/reviews/02-fonts/serif/publication.json": [
     "c1d879345f60ff5b0ec74570b1b59cbe497d7fb2477958927b0495d7a2263b1c",
-    "3b5b412900172d43fc3ffe5b3f469367a3a1f8a278efdc464195efbfc7b42de2"
+    "e47932f5ecdd45b5365eb59eb05f7af83555e858ef6267eb1f0041906d9545dc"
   ],
   "docs/widths.md": [
     "127acf7c133635cc0efc716ad450820a8fd249a674f3e689e37ca156f8406eeb",
@@ -141,7 +141,7 @@
   ],
   "site/lutetium-mono/index.html": [
     "ea090e5871fd99f0f67b9c242a1c4b5cdd5bddb077a0b86a3eb8ac7ea34ea66c",
-    "fa84ef253c60638e63d37201cdb219a9e94464d850039e393d21cacd9f9ff3cd"
+    "e3f53fc0ff904b06760c50a1acf955b9c49919f644e2361157e553115ddae75b"
   ],
   "substitution/45-impossible-os-fonts.conf": [
     "7f93b7931abd9fab9e6e2a0d1e48dc7186e494a52a223f42664bdca82275abb5",
@@ -181,6 +181,6 @@
   ],
   "tests/publication_numbers.json": [
     "b1aab046fe389b0dbbb0501478f9df676a9ebf65774affcef86b9636bd170d87",
-    "8e2459367b2c5f3756075fc3980a6f9a9ba336809ff06a35c1756738a9ac02bb"
+    "f97fb8d3acfb4f32e605389c64a326bfc60b82a86baaa742a9e14c81af32fdb9"
   ]
 }

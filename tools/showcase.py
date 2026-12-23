@@ -351,7 +351,7 @@ def view(root, slug, files, fixed=None):
     links = "".join(f'<li><a href="{say(one["file"])}" download>{say(one["label"])}</a></li>' for one in styles if "sample letters" not in one["label"])
     tries = ""
     for script, label, text, held in letters:
-        only = "" if 0 in held else f' data-styles="{" ".join(map(str, held))}"'  # Bismuth has Coptic in three of its sizes.
+        only = "" if len(held) == len(styles) else f' data-styles="{" ".join(map(str, held))}"'  # The slanted Tellurium Mono has no Hebrew.
         tries += f'<button type="button" data-script="{script}" data-sample="{say(text)}"{only}>{say(label)}</button>'
     light = [one["bytes"] for one in styles if "heavy" not in one]  # What the button shows. A heavy font has a button of its own.
     licences = " ".join(f'<a href="{say(name)}">{say(name)}</a>' for name in record["licence_files"]

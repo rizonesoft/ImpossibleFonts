@@ -13,6 +13,7 @@ import threading
 import unittest
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import unquote
 
 from fontTools.ttLib import TTFont
 
@@ -234,14 +235,12 @@ class Site(unittest.TestCase):
                 need = {ord(c) for c in text if not c.isspace()}
                 holding = []
                 for number, one in enumerate(data["styles"]):
-                    if not only and number:
-                        break
-                    with TTFont(ROOT / "site" / slug / one["file"], lazy=True) as font:
+                    with TTFont(ROOT / "site" / slug / unquote(one["file"]), lazy=True) as font:
                         if need <= set().union(*(t.cmap.keys() for t in font["cmap"].tables)):
                             holding.append(number)
                 with self.subTest(slug=slug, script=script):
                     self.assertTrue(text)
-                    self.assertEqual(holding, [int(n) for n in only.split()] if only else [0])
+                    self.assertEqual(holding, [int(n) for n in only.split()] if only else list(range(len(data["styles"]))))
             codes = {code for f in manifest if f["slug"] == slug for face in f.get("faces", []) for code in face["scripts"]}
             with self.subTest(slug=slug):
                 self.assertEqual(shown.keys(), codes)
@@ -451,7 +450,7 @@ class Browsers(unittest.TestCase):
                 self.assertFalse([url for url in page.asked if not url.startswith((self.base, "blob:", "data:"))])
 
     def test_a_script_of_some_styles_brings_its_style(self):
-        """The first size of Bismuth has no Coptic."""
+        """Three sizes of Bismuth have Coptic, and the upright Tellurium Mono alone has Hebrew."""
         for name in BROWSERS:
             with self.subTest(browser=name):
                 page = self.view(name, "bismuth")
@@ -468,6 +467,23 @@ class Browsers(unittest.TestCase):
                 button.click()
                 self.assertEqual(page.part("style").input_value(), held[1])
                 self.assertEqual(page.faults, [])
+                # Here the first style has the letters, and the slanted ones do not.
+                page = self.view(name, "tellurium-mono")
+                button = page.locator('#ifv [data-script="Hebr"]')
+                held = button.get_attribute("data-styles").split()
+                self.assertEqual(held[0], "0")
+                lacks = next(str(n) for n in range(len(page_data("tellurium-mono")["styles"])) if str(n) not in held)
+                page.part("style").select_option(lacks)
+                self.settled(page)
+                button.click()
+                self.settled(page)
+                self.assertEqual(page.part("style").input_value(), "0")
+                self.assertEqual(page.part("missing").inner_text(), "")
+                # The styles of Neodymium that have Greek are large, so one is offered and the text is there already.
+                page = self.view(name, "neodymium")
+                page.locator('#ifv [data-script="Grek"]').click()
+                self.assertTrue(page.part("heavy").is_visible())
+                self.assertEqual(page.part("out").evaluate("e => e.textContent"), page.locator('#ifv [data-script="Grek"]').get_attribute("data-sample"))
 
     def test_marks_many_lines_and_size(self):
         with TTFont(ROOT / "families/argon/fonts/woff2/Argon-Regular.woff2") as font:
