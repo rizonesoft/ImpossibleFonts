@@ -238,6 +238,19 @@ class Live(unittest.TestCase):
             self.commit(name, json.dumps(data, indent=2) + "\n")
         self.serve()
 
+    def recovers(self):
+        """The next scheduled run starts from a new checkout of main, and ends with the site right and no open issue."""
+        self.git("fetch", "-q", "origin")
+        self.git("reset", "-q", "--hard", "origin/main")
+        self.git("clean", "-qfd")
+        self.gh.meanwhile = lambda: None
+        code, out = self.main("repair")
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"VERIFIED: the live site was compared with {self.git('rev-parse', 'HEAD')}, 0 differences.", out)
+        self.assertEqual(self.pages["/live/index.html"], (self.root / facts.INDEX).read_bytes())
+        self.assertEqual([i for i in self.gh.issues.values() if i["open"] and i["author"] == live.AUTHOR], [])
+        self.assertEqual({path: data for path, data in facts.pages(self.root).items() if path.read_bytes() != data}, {})
+
     def published(self):
         return sum(call[:2] == ("workflow", "run") for call in self.gh.calls)
 
@@ -452,12 +465,15 @@ class Live(unittest.TestCase):
                 ("another run", {"title": "Site"}, "did not end in time"),
                 ("a failure", {"end": "failure"}, "ended with failure"),
                 ("cancelled", {"end": "cancelled"}, "ended with cancelled")):
-            with self.subTest(label), patch.multiple(self.gh, **change), patch.object(live, "POLLS", 3):
-                self.commit("site/argon/new.txt", label)
-                code, out = self.main("repair")
+            with self.subTest(label):
+                with patch.multiple(self.gh, works=False, **change), patch.object(live, "POLLS", 3):
+                    self.commit("site/argon/new.txt", label)
+                    code, out = self.main("repair")
                 self.assertEqual(code, 2, out)
                 self.assertIn(words, out)
-                self.assertIn("stopped at the publication", self.gh.issues["1"]["body"])
+                self.assertIn("stopped at the publication", self.gh.issues[max(self.gh.issues)]["body"])
+                self.recovers()
+                self.assertEqual(self.pages["/live/argon/new.txt"], label.encode())
 
     def test_main_moves_on_during_the_publication(self):
         self.spoil()
@@ -475,6 +491,8 @@ class Live(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("DEFERRED", out)
         self.assertNotIn("VERIFIED", out)
+        self.recovers()
+        self.assertEqual(self.pages["/live/argon/new.txt"], b"new")
 
     def test_failed_check(self):
         self.commit("site/argon/index.html", "damaged")
@@ -482,6 +500,9 @@ class Live(unittest.TestCase):
         head = self.git("rev-parse", "main", cwd=self.remote)
         self.assertEqual(self.main("repair")[0], 2)
         self.assertEqual((self.git("rev-parse", "main", cwd=self.remote), self.published()), (head, 0))
+        self.git("reset", "-q", "--hard", "origin/main")
+        self.commit("site/argon/index.html", "specimen")
+        self.recovers()
 
     def test_main_moved_on(self):
         self.spoil()
@@ -492,6 +513,7 @@ class Live(unittest.TestCase):
         self.assertIn("DEFERRED", out)
         self.assertNotIn("VERIFIED", out)
         self.assertEqual(self.gh.issues, {})
+        self.recovers()
 
     def test_publication_under_way(self):
         self.spoil()
@@ -501,6 +523,8 @@ class Live(unittest.TestCase):
         self.assertEqual((code, self.published()), (0, 0))
         self.assertTrue(self.gh.issues["1"]["open"])  # Nothing was checked, so nothing is closed.
         self.assertIn("DEFERRED", out)
+        self.gh.runs[0]["status"] = "completed"
+        self.recovers()
 
     def test_failed_publication_and_the_issue(self):
         self.gh.issues = {"1": {"title": live.TITLE, "body": "theirs", "author": "someone", "open": True}}
@@ -535,6 +559,11 @@ class Live(unittest.TestCase):
         self.gh.about["description"] = "old"
         self.gh.writes = False
         self.assertEqual(self.main("repair")[0], 2)
+        self.gh.writes = True
+        self.assertEqual(self.main("repair")[0], 1)
+        self.assertIn("the description differs", self.gh.issues["1"]["body"])
+        self.gh.about["description"] = json.loads((ROOT / "pack/about.json").read_text())["description"]
+        self.recovers()
 
     def test_broken_marker_is_told_and_not_repaired(self):
         text = (self.root / facts.README).read_text()
@@ -544,6 +573,8 @@ class Live(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("generated parts: README.md", out)
         self.assertEqual(self.git("rev-parse", "main", cwd=self.remote), head)
+        self.commit(facts.README, text)
+        self.recovers()
 
     def test_members(self):
         # Sudoku answers, but its repository is not public.
