@@ -267,7 +267,9 @@ The tag job in `.github/workflows/pre-commit-commits.yml` fails on new tags. In 
 
 ## 6. README, site and family links that repair themselves
 
-> **Started:** 2026-12-22T20:48Z
+> **Started:** 2026-12-23T00:46Z
+
+**Corrected 2026-12-23:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-22T20:48Z; its review chain is kept as `docs/reviews/01-pack/D01-T03-s6-chain1.md`.
 
 The operator asked on 2026-12-22 at 20:53: "make sure the existing pages are correct, up to date, and properly interlinked", and "For all of this, implement drift detection and automatic repair." T01 §4 holds the links that the sibling sites owe this one, with `tools/links.py`. This section holds what this repository owes: its own README, site, docs and About box, its links to the family, and the repair.
 
