@@ -37,27 +37,27 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "3196623cb9681e27adf854fe16be8c9de4c34c88757f981196ed30c3f378aed9",
-    "d73df42b5be4a073759b5ee415c5f325e0f0e87b8a4dfba9288a381cc24031c4"
+    "2e596fb741d8e990e8888a798fa8d186dfc271e936df14fc0bd57f9c9f14170f"
   ],
   "docs/reviews/02-fonts/cesium/publication.json": [
     "6da844cd6b86f33eea508d2becb9c98378b2e402e892db2f9aea4019872e5eca",
-    "ebfbc616deb8badbcbd5b8a50995951e12da13feab7689266ec3b5226c4f9fd1"
+    "bca2fe5b8d3b95a9a9bca140426d694413329f20e32d58bd5132319f40ba694e"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "25cc833feb5d91b7b282890fb8e1eec90448368b6660a0f4e50331b07f746fbb",
-    "d6f0542e81687ea4125621a4bfea158b97b7f99fb486a033945cf7458acafd40"
+    "38b5ba959a9633e2a4fd00030bdec79bb67aa8ac6f9a1019aaa7d4d2db85ea45"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "995305376a1cd6df1889cea548a3d8f5da2249948546cfaecd4e6b28fc69063f",
-    "cf228dd6e83574c10bb90646865eae5f0e8cd418969dd41cdd10718bb7d38217"
+    "d54bdeeb5056eece47fe38edc8a0156e87b57b5b90046097731c0d120333acb2"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "091498051887b744f7b936ec773c0736584e7ecfa495bfffa30389f94ab56615",
-    "767ae89df52b4653e247bd7fa158b3ad9fae0ee7f2d7a46c216014133f4a919f"
+    "ea42be02741352279d2fc4994d821b005a5f126ad2d91b2bed79a4235abe755d"
   ],
   "docs/reviews/02-fonts/serif/publication.json": [
     "6dd9eb6143220fa569754609badfb46af069d6fd5f518ac5d87df12feb56633b",
-    "441c20441a4740fae7af2c747a84e705a8b59b077e046e001e3fe9f7139517e1"
+    "15462409634230dbbbc392d9e3067b9894b927caa9f8a6e7adcffe84b0854d19"
   ],
   "docs/widths.md": [
     "620f22a87aefc482e3d389e948e84fc13f2d023182cfca6726ca6f90786fe749",
@@ -841,7 +841,7 @@
   ],
   "site/index.html": [
     "bba5dad28ba781b142e3610e468a71285a0f98acf6957818ff394f654a8d2cf8",
-    "c975b043c1b31f6ddc8b0bdd82dab7629a08d3abc32e8fcf5d3755e9ba922387"
+    "14f5640ec8de6a8114e0782e62161b41c268fb4985b0ad063e2ccc96c1b95cf4"
   ],
   "site/iridium/OFL.txt": [
     "fe8a377ceb43fae900d374ba6b7a9b131600c7c193fbd4250e20e768c08c6753",
@@ -1021,6 +1021,6 @@
   ],
   "tests/publication_numbers.json": [
     "1ef5f67257895c13cd9a4b14674f874087a6afb7c7bbf253cbdf9231b02a98bb",
-    "3029548c2232fa8542c1458154487cfff77e6488aa6399d8600de428cc2eb1ba"
+    "fc1819680249d76d2313c065dd49082fad2cb34722eedc97b5eb1776b444d1d8"
   ]
 }

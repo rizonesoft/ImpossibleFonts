@@ -124,6 +124,26 @@ class Facts(unittest.TestCase):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 facts.fill(self.root, facts.INDEX, f"<!-- facts:glyphs {name} -->1<!-- /facts -->", {})
 
+    def test_catalogue_and_pack_agree(self):
+        path = self.root / "pack/families.json"
+        catalogue = json.loads(path.read_text())
+        for families in (catalogue["families"][1:], [*catalogue["families"], dict(catalogue["families"][0], slug="newfont")]):
+            path.write_text(json.dumps(dict(catalogue, families=families)))
+            with self.assertRaisesRegex(ValueError, "disagree about (argon|newfont)$"):
+                facts.pages(self.root)
+
+    def test_iodine_in_card_and_guide(self):
+        guide = self.root / facts.GUIDE
+        guide.parent.mkdir(parents=True)
+        shutil.copyfile(ROOT / facts.GUIDE, guide)
+        self.assertEqual(facts.strays(self.root), [])
+        self.edit(facts.FAMILY, "https://iodine.impossibleos.co/", "https://symbols.impossibleos.co/")
+        self.assertIn('<a href="https://symbols.impossibleos.co/">All symbols and their names</a>',
+                      facts.pages(self.root)[self.root / facts.INDEX].decode())
+        self.assertRegex(facts.strays(self.root)[0], facts.GUIDE)
+        self.edit(facts.GUIDE, "(https://iodine.impossibleos.co/)", "(https://symbols.impossibleos.co/)")
+        self.assertEqual(facts.strays(self.root), [])
+
     def test_family_links(self):
         members = facts.members(ROOT)
         linked = [one["address"] for one in members if one["linked"]]

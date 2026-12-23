@@ -5,6 +5,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -169,7 +170,7 @@ class Publication(unittest.TestCase):
         self.local = self.family / "specimen/f/Argon-VF.woff2"
         self.assets = self.root / "site/assets/fonts"
         self.index = self.root / "site/index.html"
-        for path in (CHECKER, "tools/site.py", "tools/facts.py", "tools/rebuild.py", "site/family.json",
+        for path in (CHECKER, "tools/site.py", "tools/facts.py", "tools/rebuild.py", "tools/web.py", "site/family.json",
                      "families/argon/fonts/ttf/Argon-Regular.ttf"):
             (self.root / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, self.root / path)
@@ -181,14 +182,14 @@ class Publication(unittest.TestCase):
         shutil.copytree(ROOT / "families/argon/fonts/woff2", self.family / "fonts/woff2")
         shutil.copyfile(ROOT / "families/argon/OFL.txt", self.family / "OFL.txt")
         (self.root / "system").mkdir()
-        (self.root / "system/manifest.json").write_text('{"fonts": [{}, {}]}')
+        (self.root / "system/manifest.json").write_text('{"fonts": [{"slug": "argon"}, {"slug": "argon"}]}')
         part = "<!-- facts:{} --><!-- /facts -->".format
         (self.root / "README.md").write_text(" ".join(map(part, ("families", "files", "matches", "family-markdown"))))
         version = FAMILIES[0]["version"]
         self.index.write_text("""<style>@font-face{font-family:'Argon';src:url(assets/fonts/Argon-Regular.woff2)}</style>
 <article id="argon"><a href="argon/">Argon</a> <span class="file">Version 1.100</span></article>
 &lt;!-- Argon (1.100): sample --&gt;""".replace("1.100", version) + " ".join(map(part, (
-            "families-in-words", "matches", "family-html", "family-footer",
+            "families-in-words", "matches", "family-html", "family-footer", "iodine-link",
             "glyphs families/argon/fonts/ttf/Argon-Regular.ttf"))))
         self.run_site("build")
 
@@ -337,6 +338,60 @@ runpy.run_path('tools/site.py', run_name='__main__')
         self.assertNotEqual(local_before, self.local.read_bytes())
         self.assertTrue(abandoned.exists())
         self.assertNotEqual(old, self.font.read_bytes())
+
+    def test_each_generated_part_and_a_stop_between_the_pages(self):
+        self.fixture()
+        pages = [self.root / "README.md", self.index]
+        right = [p.read_bytes() for p in pages]
+        seen = set()
+        for path, whole in zip(pages, right):
+            text = whole.decode()
+            for mark in re.finditer(r"<!-- facts:([^>]+) -->(.*?)(?=<!-- /facts -->)", text):
+                if mark[1] in seen:
+                    continue
+                seen.add(mark[1])
+                with self.subTest(page=path.name, part=mark[1]):
+                    path.write_text(text[:mark.start(2)] + "stale" + text[mark.end(2):])
+                    self.run_site("check", path.name)
+            path.write_text(text)
+        for path in pages:
+            path.write_text(re.sub(r"(<!-- facts:[^>]+ -->).*?(?=<!-- /facts -->)", r"\1stale", path.read_text()))
+        self.run_site("build")
+        self.assertEqual([p.read_bytes() for p in pages], right)
+        stale = [data.replace(b"<!-- facts:matches -->1", b"<!-- facts:matches -->99") for data in right]
+        real = os.replace
+        for label in ("full disk", "stop"):
+            with self.subTest(label):
+                for path, data in zip(pages, stale):
+                    path.write_bytes(data)
+                if label == "stop":
+                    # The process ends after the first of the two pages.
+                    child = """import os, runpy
+real, done = os.replace, []
+def stop(src, dest):
+    if done:
+        os._exit(73)
+    done.append(real(src, dest))
+os.replace = stop
+runpy.run_path('tools/site.py', run_name='__main__')
+"""
+                    result = subprocess.run([sys.executable, "-c", child, "build"], cwd=self.root)
+                    self.assertEqual(result.returncode, 73)
+                else:
+                    done = []
+
+                    def full(src, dest):
+                        if done:
+                            raise OSError("No space left on device")
+                        done.append(real(src, dest))
+
+                    with patch.object(os, "replace", full):
+                        self.run_site("build", "No space left")
+                now = [p.read_bytes() for p in pages]
+                self.assertEqual(sum(a == b for a, b in zip(now, right)), 1)
+                self.assertEqual(sum(a == b for a, b in zip(now, stale)), 1)
+                self.run_site("build")
+                self.assertEqual([p.read_bytes() for p in pages], right)
 
     def test_existing_path_parameters(self):
         self.fixture()

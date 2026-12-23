@@ -33,19 +33,19 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "fd8f1b192c5140eee6142d0b2441c2197f33668e7b3e0130e07e49c715c42306",
-    "d73df42b5be4a073759b5ee415c5f325e0f0e87b8a4dfba9288a381cc24031c4"
+    "2e596fb741d8e990e8888a798fa8d186dfc271e936df14fc0bd57f9c9f14170f"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "7ee96f508b4ad42b4905e02000d8a6b93790ee0cdf28998402ce95c7f3227203",
-    "d6f0542e81687ea4125621a4bfea158b97b7f99fb486a033945cf7458acafd40"
+    "38b5ba959a9633e2a4fd00030bdec79bb67aa8ac6f9a1019aaa7d4d2db85ea45"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "b21d754be08bc7b24ee5fa0bafd7bc6094d1ae24c33631c1ab12c99bd7af1404",
-    "cf228dd6e83574c10bb90646865eae5f0e8cd418969dd41cdd10718bb7d38217"
+    "d54bdeeb5056eece47fe38edc8a0156e87b57b5b90046097731c0d120333acb2"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "c89c651f18439973ec064cf0f09b2254d895eb970a8882ed626fd17dc357f966",
-    "767ae89df52b4653e247bd7fa158b3ad9fae0ee7f2d7a46c216014133f4a919f"
+    "ea42be02741352279d2fc4994d821b005a5f126ad2d91b2bed79a4235abe755d"
   ],
   "docs/widths.md": [
     "fe4fe27f07329634666c9260b6019863c352d3a253a34747941d351ff60dcd1b",
@@ -401,7 +401,7 @@
   ],
   "site/index.html": [
     "805b76c698afa748d7717b73370bbad9481fb4975833de3f860becab2607934f",
-    "c975b043c1b31f6ddc8b0bdd82dab7629a08d3abc32e8fcf5d3755e9ba922387"
+    "14f5640ec8de6a8114e0782e62161b41c268fb4985b0ad063e2ccc96c1b95cf4"
   ],
   "site/platinum/f/Platinum-Bold.woff2": [
     "bc2e175d833bf7a532ec8086e41b63ca1ddb79c0e429aec115d399d74a4ababb",
@@ -501,6 +501,6 @@
   ],
   "tests/publication_numbers.json": [
     "e5e05fd1a4f819b4f3a1728ff0d708028592afc55093588f1618fb268cd4a59a",
-    "3029548c2232fa8542c1458154487cfff77e6488aa6399d8600de428cc2eb1ba"
+    "fc1819680249d76d2313c065dd49082fad2cb34722eedc97b5eb1776b444d1d8"
   ]
 }

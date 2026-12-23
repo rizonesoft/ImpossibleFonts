@@ -379,6 +379,8 @@ def run(build):
     extras = sorted(p for p in (existing - outputs.keys()) | (directories - parents)
                     if any(p.is_relative_to(d) for d in managed))
     require(not extras, extras[:1], "unexpected output")
+    strays = facts.strays(ROOT)
+    require(not strays, ROOT, "\n".join(strays))
     outputs.update(facts.pages(ROOT))  # README.md and site/index.html with today's numbers and links.
     paths = existing | {p for p in outputs if p.is_relative_to(site)}
     checker_path = ROOT / ".codex/skills/font-family-builder/scripts/check_site.py"

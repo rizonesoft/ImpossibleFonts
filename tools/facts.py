@@ -7,11 +7,10 @@ import json
 import re
 from pathlib import Path
 
-from fontTools.ttLib import TTFont
-
 import rebuild
 
 README, INDEX, FAMILY = "README.md", "site/index.html", "site/family.json"
+IODINE, GUIDE = "rizonesoft/Iodine", "families/iodine/docs/README.md"
 MARK = re.compile(r"<!-- (/?)facts(?::([^>]*?))? -->")
 WORDS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
          "seventeen eighteen nineteen").split()
@@ -56,27 +55,43 @@ def members(root, data=None):
 def glyphs(root, name):
     if not re.fullmatch(r"families/[a-z0-9-]+/fonts/(?:ttf|otc|bitmap)/[A-Za-z0-9-]+\.(?:ttf|ttc)", name):
         raise ValueError(f"no font of this repository: {name}")
+    from fontTools.ttLib import TTFont
     with TTFont(rebuild.child(root, name), fontNumber=0, lazy=True) as font:
         return f"{font['maxp'].numGlyphs:,}"
 
 
 def values(root, listed=None):
     """What each part says, by its name. The glyphs of a font are read when a page asks for them."""
-    families = document(root, "pack/families.json", dict)["families"]
+    families, fonts = document(root, "pack/families.json", dict)["families"], document(root, "system/manifest.json", dict)["fonts"]
+    odd = {f["slug"] for f in families} ^ {f["slug"] for f in fonts}
+    if odd:
+        raise ValueError(f"system/manifest.json: catalogue and system pack disagree about {', '.join(sorted(odd))}")
     linked = [one for one in members(root, listed) if one["linked"]]
+    symbols = next((one["address"] for one in linked if one["repository"] == IODINE), None)
+    named = "All symbols and their names"
     return {
         "families": str(len(families)),
         "families-in-words": words(len(families)).capitalize(),
-        "files": str(len(document(root, "system/manifest.json", dict)["fonts"])),
+        "files": str(len(fonts)),
         "matches": str(sum(f["width_claim"] == "exact" for f in families)),
         "family-markdown": " \u00b7 ".join(f"[{one['name']}]({one['address']})" for one in linked),
         "family-html": "".join(f'<a href="{html.escape(one["address"])}">{html.escape(one["short"])}</a>' for one in linked),
         "family-footer": " \u00b7 ".join(f'<a href="{html.escape(one["address"])}">{html.escape(one["short"])}</a>' for one in linked),
+        "iodine-link": f'<a href="{html.escape(symbols)}">{named}</a>' if symbols else named,
     }
 
 
+def strays(root):
+    """Addresses of the family in hand-written guides that differ from the list. A person corrects them."""
+    if not any(f["slug"] == "iodine" for f in document(root, "pack/families.json", dict)["families"]):
+        return []
+    right = [one["address"] for one in members(root) if one["repository"] == IODINE]
+    named = re.findall(r"\]\((https://[^)\s]*impossibleos\.co[^)\s]*)\)", rebuild.child(root, GUIDE).read_text(encoding="utf-8"))
+    return [] if right and named == right else [f"{GUIDE}: its link to the symbols is not the address of {FAMILY}"]
+
+
 PARTS = {README: {"families", "files", "matches", "family-markdown"},
-         INDEX: {"families-in-words", "matches", "family-html", "family-footer"}}
+         INDEX: {"families-in-words", "matches", "family-html", "family-footer", "iodine-link"}}
 
 
 def fill(root, page, text, known):

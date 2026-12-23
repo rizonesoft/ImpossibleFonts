@@ -12,6 +12,8 @@ import hashlib
 import json
 import os
 import re
+import secrets
+import signal
 import subprocess
 import sys
 import tempfile
@@ -21,51 +23,32 @@ from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+import web
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "rizonesoft/ImpossibleFonts"
 SITE = "https://fonts.impossibleos.co/"
-API = "https://api.github.com/"
-ALLOWED = re.compile(r"https://(?:(?:[a-z0-9]+\.)?impossibleos\.co|api\.github\.com)/[ -~]*")
-LIMIT, DEADLINE = 64 * 1024 * 1024, 120
+LIMIT, DEADLINE = 64 * 1024 * 1024, 120  # Bytes and seconds of one page.
+OUTPUT, PATIENCE = 8 * 1024 * 1024, 1800  # Bytes and seconds of one command.
+FAILURES = (OSError, HTTPException, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError)
 SOURCES = ("site", ".github/workflows/pages.yml")  # What a publication is made of.
 TITLE = "The scheduled check of the site and README found a fault"
 AUTHOR = "github-actions[bot]"
 PAUSE, POLLS = 15, 160  # Seconds between two looks at a publication, and how many looks.
 
 
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, *args):
-        return None
-
-
-opener = build_opener(NoRedirect()).open
-
-
 def read(url):
-    """The bytes of a page that answers 200. No token is sent and no redirect followed."""
-    if not ALLOWED.fullmatch(url):
-        raise ValueError(f"address not allowed: {url}")
-    until = time.monotonic() + DEADLINE
-    with opener(Request(url, headers={"User-Agent": "ImpossibleFonts-site-live", "Cache-Control": "no-cache"}), timeout=30) as reply:
-        if reply.status != 200:
-            raise ValueError(f"{url}: status {reply.status}")
-        data = b""
-        while part := reply.read(1 << 20):
-            data += part
-            if len(data) > LIMIT or time.monotonic() > until:
-                raise ValueError(f"{url}: too large or too slow")
-    return data
+    return web.read(url, LIMIT, DEADLINE)
 
 
-def tried(url, times=3):
-    """read, again after a failure that may pass. A page that is not there is not asked for twice."""
+def tried(url, times=3, final=(301, 308, 404, 410)):
+    """read, again after a failure that may pass. The codes in final are not asked for twice."""
     for left in reversed(range(times)):
         try:
             return read(url)
         except HTTPError as error:
-            if error.code in (404, 410) or not left:
+            if error.code in final or not left:
                 raise
         except (OSError, HTTPException):
             if not left:
@@ -74,10 +57,27 @@ def tried(url, times=3):
 
 
 def run(*command):
-    done = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=1800)
-    if done.returncode:
-        raise OSError(f"{' '.join(command[:4])}: {(done.stderr or done.stdout).strip()[-300:]}")
-    return done.stdout
+    """What a command prints. It is ended when it takes too long or says too much."""
+    name = " ".join(command[:4])
+    with tempfile.TemporaryFile() as errors, subprocess.Popen(
+            command, cwd=ROOT, stdout=subprocess.PIPE, stderr=errors, start_new_session=True) as child:
+        try:
+            data = web.within(PATIENCE, lambda: child.stdout.read(OUTPUT + 1))
+            if len(data) > OUTPUT:
+                raise OSError(f"{name}: too much output")
+            code = child.wait(PATIENCE)
+        except BaseException:
+            try:
+                os.killpg(child.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            raise
+        errors.seek(0)
+        said = errors.read(OUTPUT).decode("utf-8", "replace")
+    text = data.decode("utf-8", "replace")
+    if code:
+        raise OSError(f"{name}: {(said or text).strip()[-300:]}")
+    return text
 
 
 def put(path, data):
@@ -134,12 +134,15 @@ def faults_of_site():
         return ["live file files.json: missing"]
     if not isinstance(have, dict) or not isinstance(have.get("files"), dict):
         raise ValueError("files.json of the live site is not a list of files")
-    faults = []
+    said, right, faults = have["files"], want["files"], []
     if have.get("commit") != want["commit"]:
         faults.append(f"live site: not the publication of {want['commit'][:12]}")
-    extra = len(have["files"].keys() - want["files"].keys())
-    if extra:
-        faults.append(f"live site: {extra} files that the repository no longer has")
+    for name in sorted(said.keys() | right.keys()):
+        if said.get(name) != right.get(name):
+            # The name may come from the live site, and it goes into an issue.
+            shown = name if re.fullmatch(r"[A-Za-z0-9 ._/-]{1,120}", name) else "with an unusual name"
+            what = "the repository no longer has it" if name not in right else "not listed" if name not in said else "listed with another digest"
+            faults.append(f"files.json: {shown}: {what}")
 
     def look(item):
         name, digest = item
@@ -172,17 +175,35 @@ def about(repair=False):
     return found
 
 
+def public(repository):
+    """Whether everybody can read it. GitHub answers 404 for one that is hidden or gone."""
+    try:
+        return gh("api", f"repos/{repository}", "--jq", ".private").strip() == "false"
+    except OSError as error:
+        if "HTTP 404" in str(error):
+            return False
+        raise
+
+
 def members(facts):
-    """Link each member whose repository is public and whose page answers. Name each linked one that is silent."""
+    """Link each member whose repository is public and whose page answers. Name what is wrong with a linked one."""
     found, faults = facts.members(ROOT), []
     for one in found:
+        wrong = None
         try:
-            tried(one["address"])
-            if not one["linked"]:
-                one["linked"] = json.loads(tried(f"{API}repos/{one['repository']}")).get("private") is False
+            tried(one["address"], final=(301, 308))
+            if not public(one["repository"]):
+                wrong = "its repository is not public"
+        except HTTPError as error:
+            moved = error.code in (301, 308)
+            wrong = "its page has moved" if moved else f"its page does not answer (status {error.code})"
         except (OSError, HTTPException, ValueError) as error:
-            if one["linked"]:
-                faults.append(f"member {one['name']}: its page does not answer ({type(error).__name__})")
+            wrong = f"its page or repository does not answer ({type(error).__name__})"
+        if one["linked"] and wrong:
+            faults.append(f"member {one['name']}: {wrong}")
+        elif wrong:
+            print(f"member {one['name']}: not linked yet, {wrong}")
+        one["linked"] = one["linked"] or not wrong
     data = (json.dumps(found, indent=1, ensure_ascii=False) + "\n").encode()
     return data, faults
 
@@ -206,26 +227,37 @@ def inventories(changed):
     return {name: data for name, data in known.items() if data != before[name]}
 
 
+def runs():
+    return json.loads(gh("run", "list", "-R", REPO, "--workflow", "pages.yml", "--limit", "50",
+                         "--json", "databaseId,status,conclusion,displayTitle,headSha"))
+
+
 def busy():
-    runs = json.loads(gh("run", "list", "-R", REPO, "--workflow", "pages.yml", "--limit", "20", "--json", "databaseId,status"))
-    return {r["databaseId"] for r in runs}, any(r["status"] != "completed" for r in runs)
+    return any(r["status"] != "completed" for r in runs())
 
 
 def publish():
-    """Start pages.yml and wait for its end."""
-    before, _ = busy()
-    gh("workflow", "run", "pages.yml", "-R", REPO, "--ref", "main")
+    """Start pages.yml for this commit and wait for that run. False: main moved on before it started."""
+    mark = secrets.token_hex(8)
+    gh("workflow", "run", "pages.yml", "-R", REPO, "--ref", "main", "-f", f"mark={mark}")
     for _ in range(POLLS):
         time.sleep(PAUSE)
-        runs, working = busy()
-        if runs - before and not working:
-            return
+        for one in runs():
+            if one["displayTitle"] != f"Site, repair {mark}":
+                continue
+            if one["headSha"] != git("rev-parse", "HEAD"):
+                return False
+            if one["status"] == "completed":
+                if one["conclusion"] != "success":
+                    raise OSError(f"publication {one['databaseId']} ended with {one['conclusion']}")
+                print(f"published by run {one['databaseId']}")
+                return True
     raise OSError("the publication did not end in time")
 
 
 def tell(faults):
     """One issue with a fixed title holds what is still wrong. Only its number and author are read."""
-    rows = gh("api", "--paginate", f"repos/{REPO}/issues?state=open&per_page=100", "--jq",
+    rows = gh("api", f"repos/{REPO}/issues?state=open&creator={quote(AUTHOR)}&sort=created&direction=asc&per_page=100", "--jq",
               f'.[] | select(.pull_request == null and .title == {json.dumps(TITLE)} and .user.login == "{AUTHOR}") | .number').split()
     numbers = [str(int(row)) for row in rows]
     if faults:
@@ -245,22 +277,34 @@ def current():
     return git("rev-parse", "HEAD") == git("rev-parse", "origin/main")
 
 
+def report(text):
+    """Say how the run ended, also on its page at GitHub."""
+    print(text)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as page:
+            page.write(text + "\n")
+
+
 def aside():
-    print("main moved on or a publication is under way: left to the next run")
+    report("DEFERRED: main moved on or a publication is under way. Nothing was verified, and the next run does the work.")
 
 
-def repair():
+def repair(faults, at):
     """Generated parts, digests, check, commit, push, publication, and a look at the result, in this order.
 
-    None means that this run stepped aside and says nothing about the site."""
+    What is wrong goes into faults, and at says in one word where the job is. False means that this run stepped
+    aside and says nothing about the site."""
     import facts
-    if os.environ.get("GITHUB_ACTIONS") != "true":
-        raise ValueError("repair is the scheduled job: start site-live.yml with gh workflow run")
+    at("the checkout")
     if git("status", "--porcelain"):
         raise ValueError("the checkout is not clean")
-    if not current() or busy()[1]:
-        return aside()
-    listed, faults = members(facts)
+    if not current() or busy():
+        aside()
+        return False
+    at("the family list")
+    listed, silent = members(facts)
+    faults += silent + facts.strays(ROOT)
+    at("the generated parts")
     before = {name: (ROOT / name).read_bytes() for name in (facts.FAMILY, facts.README, facts.INDEX)}
     changed = {}
     try:
@@ -273,24 +317,38 @@ def repair():
         changed.update(inventories(changed))
         for name, data in changed.items():
             put(ROOT / name, data)
+        at("the check of the site")
         run(sys.executable, "tools/site.py", "check")
+        at("the push")
         git("add", "--", *changed)
         git("commit", "-qm", "site: numbers and family links brought up to date by the scheduled check")
         git("push", "-q", "origin", "HEAD:main")
         print("repaired and pushed:", ", ".join(sorted(changed)))
+    at("the comparison with the live site")
     wrong = faults_of_site()
     if wrong:
         print(f"{len(wrong)} differences on the live site, published again")
-        if not current() or busy()[1]:
-            return aside()
-        publish()
+        if not current() or busy():
+            aside()
+            return False
+        at("the publication")
+        if not publish():
+            aside()
+            return False
+        at("the comparison with the live site")
         wrong = faults_of_site()
         for _ in range(8):  # The edge servers keep a page for some minutes.
             if not wrong:
                 break
             time.sleep(PAUSE)
             wrong = faults_of_site()
-    return faults + wrong + about()
+    if not current():
+        aside()
+        return False
+    at("the About box")
+    faults += wrong + about()
+    report(f"VERIFIED: the live site was compared with {git('rev-parse', 'HEAD')}, {len(faults)} differences.")
+    return True
 
 
 def main(argv=None):
@@ -307,13 +365,23 @@ def main(argv=None):
             (args.folder / "files.json").write_text(data, encoding="utf-8")
             return 0
         if args.action == "repair":
-            faults = repair()
-            if faults is None:
-                return 0
+            if os.environ.get("GITHUB_ACTIONS") != "true":
+                raise ValueError("repair is the scheduled job: start site-live.yml with gh workflow run")
+            faults, place = [], []
+            try:
+                if not repair(faults, place.append):
+                    return 0
+            except FAILURES as error:
+                # The log has the text of the error. The issue names the place alone, because pages can shape that text.
+                try:
+                    tell([*faults, f"the job stopped at {place[-1]} ({type(error).__name__})"])
+                except FAILURES as second:
+                    print(f"site_live: the issue was not written: {second}", file=sys.stderr)
+                raise
             tell(faults)
         else:
             faults = about(args.repair) if args.action == "about" else faults_of_site()
-    except (OSError, HTTPException, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as error:
+    except FAILURES as error:
         print(f"site_live: {error}", file=sys.stderr)
         return 2
     for fault in faults:

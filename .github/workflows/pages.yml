@@ -1,4 +1,6 @@
 name: Site
+# tools/site_live.py finds the run that it started by this name.
+run-name: ${{ inputs.mark && format('Site, repair {0}', inputs.mark) || '' }}
 
 # The specimen site is static and committed: site/ is published as it is.
 on:
@@ -6,6 +8,11 @@ on:
     branches: [main]
     paths: ["site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
+    inputs:
+      mark:
+        description: Names the run for the job that started it
+        required: false
+        type: string
 
 permissions:
   actions: read

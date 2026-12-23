@@ -51,7 +51,8 @@ class Links(unittest.TestCase):
             self.assertEqual(accept, "application/vnd.github.html+json")
             path = "README.md"
         else:
-            path = url.split(SHA + "/")[1]
+            self.assertEqual(accept, "application/vnd.github.raw+json")
+            path = url.split("/contents/")[1].split("?ref=")[0]
         source = self.sources[repo, path]
         if isinstance(source, Exception):
             raise source
@@ -75,13 +76,15 @@ class Links(unittest.TestCase):
             self.assertIn("/".join(key) + ": missing", report)
 
     def test_silent_member(self):
-        linked = [one for one in json.loads(links.FAMILY.read_text()) if one["linked"]]
+        linked = [one for one in links.facts.members(links.CHECKOUT) if one["linked"]]
         self.assertGreaterEqual(len(linked), 4)
         for one in linked:
             with self.subTest(name=one["name"]):
                 self.silent = {one["address"]}
                 self.assertIn(f"{one['name']}: no page at {one['address']}", self.check(2))
         self.silent = set()
+        with patch.object(links.facts, "document", return_value=[dict(linked[0], address="https://example.org/")]):
+            self.assertIn("site/family.json: refused", self.check(2))
         self.assertEqual(self.check(0).count("answers at"), len(linked))
 
     def test_destinations(self):
@@ -133,16 +136,18 @@ class Links(unittest.TestCase):
         self.assertGreaterEqual(links.LIMIT, 4902447)
         for size, length in [(100, 100), (3, 4)]:
             stream = io.BytesIO(b"a" * size)
-            stream.headers = {"Content-Length": str(length)}
+            stream.headers, stream.status = {"Content-Length": str(length)}, 200
             with (
                 patch.object(links, "LIMIT", 10),
-                patch.object(links, "opener", return_value=stream),
+                patch.object(links.web, "opener", return_value=stream),
                 self.assertRaises(ValueError),
             ):
                 links.read(URL, "text/html")
+        with self.assertRaisesRegex(ValueError, "not allowed"):
+            links.read("https://raw.githubusercontent.com/x", "text/html")
         with (
             patch.object(links, "DEADLINE", 0.05),
-            patch.object(links, "opener", side_effect=lambda *_a, **_k: time.sleep(1)),
+            patch.object(links.web, "opener", side_effect=lambda *_a, **_k: time.sleep(1)),
             self.assertRaises(TimeoutError),
         ):
             links.read(URL, "text/html")

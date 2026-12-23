@@ -2,15 +2,16 @@
 
 import json
 import re
-import signal
 import sys
-from pathlib import Path
 from html.parser import HTMLParser
 from http.client import HTTPException
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from pathlib import Path
+
+import facts
+import web
 
 ROOT = "https://fonts.impossibleos.co"
-FAMILY = Path(__file__).resolve().parents[1] / "site/family.json"
+CHECKOUT = Path(__file__).resolve().parents[1]
 LIMIT = 8 * 1024 * 1024
 DEADLINE = 15
 PAGES = {
@@ -20,34 +21,8 @@ PAGES = {
 }
 
 
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, *args):
-        return None
-
-
-opener = build_opener(NoRedirect()).open
-
-
 def read(url, accept):
-    def expired(*_):
-        raise TimeoutError("response deadline exceeded")
-
-    previous = signal.signal(signal.SIGALRM, expired)
-    signal.setitimer(signal.ITIMER_REAL, DEADLINE)
-    try:
-        request = Request(
-            url, headers={"Accept": accept, "User-Agent": "ImpossibleFonts-links"}
-        )
-        with opener(request, timeout=DEADLINE) as response:
-            data = response.read(LIMIT + 1)
-            if len(data) > LIMIT:
-                raise ValueError("response too large")
-            if int(response.headers.get("Content-Length", len(data))) != len(data):
-                raise ValueError("incomplete response")
-            return data.decode("utf-8")
-    finally:
-        signal.setitimer(signal.ITIMER_REAL, 0)
-        signal.signal(signal.SIGALRM, previous)
+    return web.read(url, LIMIT, DEADLINE, accept).decode("utf-8")
 
 
 class Page(HTMLParser):
@@ -118,8 +93,14 @@ def linked(source, project=None):
 def members():
     """Ask each address that the README and the site link for its page."""
     result = 0
-    for one in json.loads(FAMILY.read_text(encoding="utf-8")):
+    try:
+        found = facts.members(CHECKOUT)
+    except (OSError, ValueError) as e:
+        print(f"{facts.FAMILY}: refused ({e})")
+        return 2
+    for one in found:
         if not one["linked"]:
+            print(f"{one['name']}: not linked yet")
             continue
         try:
             read(one["address"], "text/html")
@@ -153,7 +134,10 @@ def main():
             result = 2
             continue
         print(f"{repo} main {commit}")
-        raw = f"https://raw.githubusercontent.com/rizonesoft/{repo}/{commit}/"
+
+        def raw(name):
+            return read(f"{api}/contents/{name}?ref={commit}", "application/vnd.github.raw+json")
+
         for path in ("README.md", home):
             try:
                 project = None
@@ -164,7 +148,7 @@ def main():
                 else:
                     if repo == "ImpossibleBrand":
                         path = "site/index.html"
-                        redirects = Page(read(raw + path, "text/html")).redirects
+                        redirects = Page(raw(path)).redirects
                         if len(redirects) != 1 or not re.fullmatch(
                             r"0\s*;\s*(?i:url)=icons\.html", redirects[0]
                         ):
@@ -173,13 +157,13 @@ def main():
                             continue
                     if repo == "impossible-os":
                         path = "project.json"
-                        project = json.loads(read(raw + path, "application/json"))
+                        project = json.loads(raw(path))
                         if not isinstance(project, dict) or not isinstance(
                             project.get("fonts_url", ""), str
                         ):
                             raise ValueError("invalid project metadata")
                     path = home
-                    source = read(raw + path, "text/html")
+                    source = raw(path)
                 if linked(source, project):
                     print(f"{repo}/{path}: linked")
                 else:
