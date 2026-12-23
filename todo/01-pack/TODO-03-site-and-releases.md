@@ -35,7 +35,7 @@ title: "TODO-03 -- Site and Releases"
 | 3 | §5 | Checked release publisher | T02 §7 | [x] |
 | 4 | §3 | Downloads on the release page | §5 | [x] |
 | 5 | §4 | Guide for people who want to help | -- | [x] |
-| 6 | §6 | README, site and family links that repair themselves | §2 | [ ] |
+| 6 | §6 | README, site and family links that repair themselves | §2 | [x] |
 | 7 | §7 | Periodic table that shows every family and style | §6 | [ ] |
 | 8 | §8 | Family map rows and sources of the guides | §6 | [ ] |
 
@@ -336,6 +336,9 @@ The operator asked on 2026-12-22 at 20:53: "make sure the existing pages are cor
 - [x] Commit: `site: README, site and family links repair themselves`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/site.py check` and `python3 tools/site_live.py` exit 0, `uv run --no-project --with-requirements tools/requirements.txt python -m unittest tests.test_facts tests.test_site_live tests.test_links tests.test_site` passes, and the last run of `site-live.yml` that was not deferred ends with `VERIFIED`.
+
+> **Verified:** 2026-12-23 | §6 | 4c45e7b9c66e4a9e1778706f8996b47b731628ae
+> **Review:** `docs/reviews/d01-t03-s6.json`
 
 ## 7. Periodic table that shows every family and style
 
