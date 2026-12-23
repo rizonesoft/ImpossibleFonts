@@ -1,6 +1,7 @@
 """Compare the published site with this repository, and repair what drifted.
 
     python3 tools/site_live.py                 every live file against the checkout
+    python3 tools/site_live.py styles          every web font against its desktop font, and the README picture
     python3 tools/site_live.py about           the About box against pack/about.json (--repair sets it)
     python3 tools/site_live.py files <folder>  write files.json into the folder that will be published
     python3 tools/site_live.py repair          the scheduled job of site-live.yml
@@ -32,6 +33,10 @@ SITE = "https://fonts.impossibleos.co/"
 LIMIT, DEADLINE = 64 * 1024 * 1024, 120  # Bytes and seconds of one page.
 OUTPUT, PATIENCE = 8 * 1024 * 1024, 1800  # Bytes and seconds of one command.
 JOB, TELLING = 70 * 60, 10 * 60  # Seconds for the whole work, and for writing the issue after it. site-live.yml allows 90 minutes.
+# What the job may write and commit. A font, a specimen, a guide and a version are for a person.
+OWN = re.compile(r"README\.md|site/(?:index\.html|family\.json|[a-z0-9-]+/index\.html|type/[a-z0-9-]+/[^/]+\.woff2|"
+                 r"assets/(?:tiles/[a-z0-9-]+\.woff2|none\.woff2|showcase\.(?:js|css)))|"
+                 r"identity/impossible-fonts/(?:banner-(?:light|dark)\.png|inputs\.json)")
 SOURCES = ("site", ".github/workflows/pages.yml")  # What a publication is made of.
 TITLE = "The scheduled check of the site and README found a fault"
 AUTHOR = "github-actions[bot]"
@@ -171,14 +176,16 @@ def listed(want):
 
 def look(item):
     """What is wrong with one live file, or None."""
+    import showcase
     name, digest = item
+    shown = showcase.named(name)
     try:
         data = tried(f"{SITE}{quote(name)}?at={time.time_ns()}")
     except HTTPError as error:
         if error.code != 404:
             raise
-        return f"live file {name}: missing"
-    return None if hashlib.sha256(data).hexdigest() == digest else f"live file {name}: other content"
+        return f"live file {shown}: missing"
+    return None if hashlib.sha256(data).hexdigest() == digest else f"live file {shown}: other content"
 
 
 def faults_of_site(looks=1):
@@ -201,6 +208,60 @@ def faults_of_site(looks=1):
         if not faults:
             break
     return faults
+
+
+def tool(*command):
+    """Run one tool of this repository. The answer is what is wrong, or None."""
+    try:
+        run(sys.executable, *command)
+    except OSError as error:
+        return str(error)
+
+
+def styles():
+    """Each family and style whose web font is not its desktop font, and whether the README picture shows it."""
+    import showcase
+    known = json.loads((ROOT / "identity/impossible-fonts/inputs.json").read_text(encoding="utf-8"))["files"]
+    return [f"{text}, and the README picture {'shows' if f'system/{style}.ttf' in known else 'does not show'} this style"
+            for style, text in showcase.drift(ROOT, outlines=True)]
+
+
+def picture():
+    wrong = tool("tools/identity.py", "check")
+    return [f"README picture: {wrong}"] if wrong else []
+
+
+def changes():
+    """Every file that differs from the commit, new ones included."""
+    rows = run("git", "status", "--porcelain", "-z", "--untracked-files=all").split("\0")
+    return sorted(row[3:] for row in rows if row)
+
+
+def undo(*folders):
+    """The checkout was clean when the job began, so what differs is its own unfinished work."""
+    git("checkout", "-q", "--", *folders)
+    git("clean", "-qfd", "--", *folders)
+
+
+def generated(listed):
+    """Write what the tools can make: numbers, links, table, family views, copies of the web fonts and README pictures.
+
+    Returns the names of the changed files and what could not be made. A part that fails leaves nothing behind."""
+    import facts
+    faults = []
+    if (ROOT / facts.FAMILY).read_bytes() != listed:
+        put(ROOT / facts.FAMILY, listed)
+    wrong = tool("tools/site.py", "build")
+    foreign = [name for name in changes() if not OWN.fullmatch(name)]
+    if wrong or foreign:
+        faults.append(f"generated files: {wrong or 'a person must look at ' + ', '.join(foreign[:10])}")
+        undo(".")
+    if picture():
+        wrong = tool("tools/identity.py", "banner") or "; ".join(picture())
+        if wrong:
+            faults.append(f"README picture: {wrong}")
+            undo("identity")
+    return changes(), faults
 
 
 def about(repair=False):
@@ -338,7 +399,7 @@ def aside():
 
 
 def repair(faults, at):
-    """Generated parts, digests, check, commit, push, publication, and a look at the result, in this order.
+    """Generated files, digests, check, commit, push, publication, and a look at the result, in this order.
 
     What is wrong goes into faults, and at says in one word where the job is. False means that this run stepped
     aside and says nothing about the site."""
@@ -352,26 +413,24 @@ def repair(faults, at):
     at("the family list")
     listed, silent = members(facts)
     faults += silent + facts.strays(ROOT)
-    at("the generated parts")
-    before = {name: (ROOT / name).read_bytes() for name in (facts.FAMILY, facts.README, facts.INDEX)}
-    changed = {}
-    try:
-        after = {facts.FAMILY: listed, **{path.relative_to(ROOT).as_posix(): data for path, data in
-                                          facts.pages(ROOT, listed).items()}}
-        changed = {name: data for name, data in after.items() if data != before[name]}
-    except (OSError, ValueError, KeyError) as error:
-        faults.append(f"generated parts: {error}")
-    if changed:
-        changed.update(inventories(changed))
-        for name, data in changed.items():
+    at("the fonts")
+    faults += styles()
+    at("the generated files")
+    names, unmade = generated(listed)
+    faults += unmade
+    if names:
+        changed = {name: (ROOT / name).read_bytes() for name in names if (ROOT / name).is_file()}
+        digests = inventories(changed)
+        for name, data in digests.items():
             put(ROOT / name, data)
+        changed.update(digests)
         at("the check of the site")
         run(sys.executable, "tools/site.py", "check")
         at("the push")
-        git("add", "--", *changed)
+        git("add", "--", *names, *digests)
         git("commit", "-qm", "site: numbers and family links brought up to date by the scheduled check")
         git("push", "-q", "origin", "HEAD:main")
-        print("repaired and pushed:", ", ".join(sorted(changed)))
+        print("repaired and pushed:", ", ".join(sorted({*names, *digests})))
     at("the comparison with the live site")
     wrong = faults_of_site()
     if wrong:
@@ -396,7 +455,7 @@ def repair(faults, at):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("action", nargs="?", default="compare", choices=("compare", "about", "files", "repair"))
+    parser.add_argument("action", nargs="?", default="compare", choices=("compare", "styles", "about", "files", "repair"))
     parser.add_argument("folder", nargs="?", type=Path)
     parser.add_argument("--repair", action="store_true")
     args = parser.parse_args(argv)
@@ -427,7 +486,7 @@ def main(argv=None):
             end = time.monotonic() + TELLING
             tell(faults)
         else:
-            faults = about(args.repair) if args.action == "about" else faults_of_site()
+            faults = {"about": lambda: about(args.repair), "styles": lambda: styles() + picture(), "compare": faults_of_site}[args.action]()
     except Exception as error:  # The live site can cause any of them, and each must reach the log and the issue.
         print(f"site_live: {type(error).__name__}: {error}", file=sys.stderr)
         return 2

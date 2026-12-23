@@ -8,6 +8,41 @@
 <meta property="og:title" content="Impossible OS fonts">
 <meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">
 <style>
+@font-face{font-family:'T-argon';src:url(assets/tiles/argon.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-titanium';src:url(assets/tiles/titanium.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-cobalt-mono';src:url(assets/tiles/cobalt-mono.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-tellurium-mono';src:url(assets/tiles/tellurium-mono.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-carbon';src:url(assets/tiles/carbon.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-calcium';src:url(assets/tiles/calcium.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-germanium';src:url(assets/tiles/germanium.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-vanadium';src:url(assets/tiles/vanadium.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-selenium-ui';src:url(assets/tiles/selenium-ui.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-indium';src:url(assets/tiles/indium.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-nickel-mono';src:url(assets/tiles/nickel-mono.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-argon-narrow';src:url(assets/tiles/argon-narrow.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-platinum';src:url(assets/tiles/platinum.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-gold';src:url(assets/tiles/gold.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-cesium';src:url(assets/tiles/cesium.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-copper';src:url(assets/tiles/copper.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-manganese-math';src:url(assets/tiles/manganese-math.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-iodine';src:url(assets/tiles/iodine.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-neon';src:url(assets/tiles/neon.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-neodymium';src:url(assets/tiles/neodymium.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-tungsten-dings';src:url(assets/tiles/tungsten-dings.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-rhodium-web';src:url(assets/tiles/rhodium-web.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-sulfur-symbol';src:url(assets/tiles/sulfur-symbol.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-molybdenum';src:url(assets/tiles/molybdenum.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-thallium';src:url(assets/tiles/thallium.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-terbium';src:url(assets/tiles/terbium.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-lutetium-mono';src:url(assets/tiles/lutetium-mono.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-iridium';src:url(assets/tiles/iridium.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-francium';src:url(assets/tiles/francium.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-barium';src:url(assets/tiles/barium.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-argon-rounded';src:url(assets/tiles/argon-rounded.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-boron';src:url(assets/tiles/boron.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-cerium';src:url(assets/tiles/cerium.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-silicon';src:url(assets/tiles/silicon.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'T-bismuth';src:url(assets/tiles/bismuth.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Argon';src:url(assets/fonts/Argon-Regular.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Titanium';src:url(assets/fonts/Titanium-Regular.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'CobaltMono';src:url(assets/fonts/CobaltMono-Regular.woff2) format('woff2');font-display:swap}
@@ -59,12 +94,23 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
 header{background:var(--hero);color:#f4f2ec;padding:40px 0 36px}
 h1{font:600 clamp(34px,5vw,52px)/1.05 IndiumDisplay,Indium,sans-serif;margin:0 0 10px;letter-spacing:-.01em}
 header p{margin:0 0 26px;max-width:62ch;color:#c9c8c2;font-size:17px}
-.table{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}@media(max-width:1000px){.table{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:700px){.table{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.t{position:relative;display:flex;flex-direction:column;padding:12px 14px 12px;border-radius:6px;text-decoration:none;color:#111;min-height:128px;transition:transform .15s}
-.t:hover,.t:focus-visible{transform:translateY(-3px);outline:2px solid #fff;outline-offset:2px}
-.t .z{font-size:13px;opacity:.75}.t .s{font-size:clamp(34px,4.4vw,50px);line-height:1;margin:6px 0 8px}.t .nm{font-weight:600}.t .r{font-size:13px;opacity:.8}
+.wide{max-width:1560px;margin:0 auto;padding:0 20px}
+.ptable{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:5px;margin-top:8px}
+.ptable>[style*="grid-area:8/"]{margin-top:14px}
+.t,.e{border-radius:5px;min-height:84px;position:relative}
+.e{display:grid;place-items:center;border:1px solid #ffffff14;color:#8d8f96;font-size:17px}
+.t{color:#111;text-decoration:none;transition:transform .15s}a.t,.t summary{display:flex;flex-direction:column;padding:6px 5px}.t summary{cursor:pointer;list-style:none;min-height:84px;border-radius:5px}.t summary::-webkit-details-marker{display:none}
+.t:hover,a.t:focus-visible,.t:focus-within{transform:translateY(-2px);z-index:2}a.t:focus-visible,.t summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.t .z{font-size:12px}.t .s{font-size:30px;line-height:1.1;margin:1px 0 4px;white-space:nowrap}.t .nm{font-size:12px;letter-spacing:-.02em;line-height:1.15;font-weight:600}.t .r{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1439px){.t .nm{font-size:11px;letter-spacing:-.03em}.t .s{font-size:27px}}@media(max-width:1239px){.t .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.t,.e,.t summary{min-height:68px}}
 .t.sans{background:#7aa7ff}.t.serif{background:#ff8a6b}.t.mono{background:#5fd3a6}.t.doc{background:#f2b84b}.t.ui{background:#c29bff}.t.display{background:#f59ac6}.t.symbol{background:#a9d466}.t.world{background:#5fcbe3}
+.t ul{position:absolute;right:0;top:calc(100% + 6px);z-index:5;list-style:none;margin:0;padding:6px;border-radius:8px;background:#fff;box-shadow:0 8px 30px #0008;width:210px}.t li{margin:0}.t li a{display:block;padding:10px 12px;font-size:20px;color:#111;text-decoration:none;border-radius:5px}.t li a:hover,.t li a:focus-visible{background:#dfe9ff}
+.show{grid-area:1/3/4/13;display:flex;flex-direction:column;justify-content:center;padding:6px 26px;overflow:hidden}.show .big{font-size:clamp(34px,4.6vw,76px);line-height:1.15;white-space:nowrap}.show .who{font:600 20px IndiumDisplay,Indium,sans-serif}.show .for{color:#c9c8c2}
+@media(max-width:1000px){.ptable,.key{display:none}}
+.find{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}.find input{font:16px Indium,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);flex:1 1 260px;max-width:460px}.find output{color:var(--mute)}
+[hidden]{display:none!important}
+.doc-sample{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:26px 28px}.doc-sample p{margin:0 0 14px}.doc-sample [data-windows]{font-family:var(--ours)}.doc-sample.windows [data-windows]{font-family:var(--theirs),var(--ours)}.doc-sample small{display:block;color:var(--mute);font:13px/1.4 Indium,sans-serif}
+.key .sans{--c:#7aa7ff}.key .serif{--c:#ff8a6b}.key .mono{--c:#5fd3a6}.key .doc{--c:#f2b84b}.key .ui{--c:#c29bff}.key .display{--c:#f59ac6}.key .symbol{--c:#a9d466}.key .world{--c:#5fcbe3}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px;color:#c9c8c2}.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
 @media(prefers-reduced-motion:reduce){.t{transition:none}}
 nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
@@ -103,21 +149,140 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 .note{font-size:13px;color:var(--mute);margin:-8px 0 12px}.group{font:600 18px Indium,sans-serif;margin:30px 0 12px}.group:first-of-type{margin-top:0}
 :focus-visible{outline:3px solid currentColor;outline-offset:2px}html{scroll-padding-block:6rem 1rem}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
-<header><div class="w">
+<header><div class="wide">
 <h1><!-- facts:families-in-words -->Thirty-five<!-- /facts --> system fonts for Impossible OS</h1>
-<p>Every family is built from an open-source base and improved. <!-- facts:matches -->11<!-- /facts --> families match every shared advance across directly compared styles. Each tile opens that family’s specimen; letter tiles are set in their own font.</p>
-<div class="table"><a class="t sans" href="argon/"><span class="z">18</span><span class="s" style="font-family:'Argon'">Ar</span><span class="nm">Argon</span><span class="r">Arial</span></a><a class="t sans" href="vanadium/"><span class="z">23</span><span class="s" style="font-family:'Vanadium'">V</span><span class="nm">Vanadium</span><span class="r">Verdana</span></a><a class="t sans" href="indium/"><span class="z">49</span><span class="s" style="font-family:'Indium'">In</span><span class="nm">Indium</span><span class="r">Inter</span></a><a class="t sans" href="argon-narrow/"><span class="z">18</span><span class="s" style="font-family:'ArgonNarrow'">Ar</span><span class="nm">Argon Narrow</span><span class="r">Arial Narrow</span></a><a class="t sans" href="thallium/"><span class="z">81</span><span class="s" style="font-family:'Thallium'">Tl</span><span class="nm">Thallium</span><span class="r">Tahoma</span></a><a class="t sans" href="terbium/"><span class="z">65</span><span class="s" style="font-family:'Terbium'">Tb</span><span class="nm">Terbium</span><span class="r">Trebuchet MS</span></a><a class="t sans" href="francium/"><span class="z">87</span><span class="s" style="font-family:'Francium'">Fr</span><span class="nm">Francium</span><span class="r">Franklin Gothic Book</span></a><a class="t sans" href="barium/"><span class="z">56</span><span class="s" style="font-family:'Barium'">Ba</span><span class="nm">Barium</span><span class="r">Bahnschrift</span></a><a class="t sans" href="argon-rounded/"><span class="z">18</span><span class="s" style="font-family:'ArgonRounded'">Ar</span><span class="nm">Argon Rounded</span><span class="r">Arial Rounded MT Bold</span></a><a class="t serif" href="titanium/"><span class="z">22</span><span class="s" style="font-family:'Titanium'">Ti</span><span class="nm">Titanium</span><span class="r">Times New Roman</span></a><a class="t serif" href="germanium/"><span class="z">32</span><span class="s" style="font-family:'Germanium'">Ge</span><span class="nm">Germanium</span><span class="r">Georgia</span></a><a class="t serif" href="platinum/"><span class="z">78</span><span class="s" style="font-family:'Platinum'">Pt</span><span class="nm">Platinum</span><span class="r">Palatino Linotype</span></a><a class="t serif" href="gold/"><span class="z">79</span><span class="s" style="font-family:'Gold'">Au</span><span class="nm">Gold</span><span class="r">Garamond</span></a><a class="t serif" href="boron/"><span class="z">5</span><span class="s" style="font-family:'Boron'">B</span><span class="nm">Boron</span><span class="r">Bookman Old Style</span></a><a class="t serif" href="cerium/"><span class="z">58</span><span class="s" style="font-family:'Cerium'">Ce</span><span class="nm">Cerium</span><span class="r">Century Schoolbook</span></a><a class="t serif" href="silicon/"><span class="z">14</span><span class="s" style="font-family:'Silicon'">Si</span><span class="nm">Silicon</span><span class="r">Sitka</span></a><a class="t mono" href="cobalt-mono/"><span class="z">27</span><span class="s" style="font-family:'CobaltMono'">Co</span><span class="nm">Cobalt Mono</span><span class="r">Courier New</span></a><a class="t mono" href="tellurium-mono/"><span class="z">52</span><span class="s" style="font-family:'TelluriumMono'">Te</span><span class="nm">Tellurium Mono</span><span class="r">Terminal</span></a><a class="t mono" href="nickel-mono/"><span class="z">28</span><span class="s" style="font-family:'NickelMono'">Ni</span><span class="nm">Nickel Mono</span><span class="r">Consolas</span></a><a class="t mono" href="lutetium-mono/"><span class="z">71</span><span class="s" style="font-family:'LutetiumMono'">Lu</span><span class="nm">Lutetium Mono</span><span class="r">Lucida Console</span></a><a class="t mono" href="bismuth/"><span class="z">83</span><span class="s" style="font-family:'Bismuth'">Bi</span><span class="nm">Bismuth</span><span class="r">Terminal</span></a><a class="t doc" href="carbon/"><span class="z">6</span><span class="s" style="font-family:'Carbon'">C</span><span class="nm">Carbon</span><span class="r">Calibri</span></a><a class="t doc" href="calcium/"><span class="z">20</span><span class="s" style="font-family:'Calcium'">Ca</span><span class="nm">Calcium</span><span class="r">Cambria</span></a><a class="t ui" href="selenium-ui/"><span class="z">34</span><span class="s" style="font-family:'SeleniumUI'">Se</span><span class="nm">Selenium UI</span><span class="r">Segoe UI</span></a><a class="t display" href="cesium/"><span class="z">55</span><span class="s" style="font-family:'Cesium'">Cs</span><span class="nm">Cesium</span><span class="r">Century Gothic</span></a><a class="t display" href="copper/"><span class="z">29</span><span class="s" style="font-family:'Copper'">Cu</span><span class="nm">Copper</span><span class="r">Comic Sans MS</span></a><a class="t display" href="iridium/"><span class="z">77</span><span class="s" style="font-family:'Iridium'">Ir</span><span class="nm">Iridium</span><span class="r">Impact</span></a><a class="t symbol" href="manganese-math/"><span class="z">25</span><span class="s" style="font-family:'ManganeseMath'">Mn</span><span class="nm">Manganese Math</span><span class="r">Cambria Math</span></a><a class="t symbol" href="iodine/"><span class="z">53</span><span class="s" style="font-family:'Indium'">I</span><span class="nm">Iodine</span><span class="r">Segoe Fluent Icons</span></a><a class="t symbol" href="tungsten-dings/"><span class="z">74</span><span class="s" style="font-family:'Indium'">W</span><span class="nm">Tungsten Dings</span><span class="r">Wingdings</span></a><a class="t symbol" href="tungsten-dings/"><span class="z">74</span><span class="s" style="font-family:'Indium'">W</span><span class="nm">Tungsten Dings 2</span><span class="r">Wingdings 2</span></a><a class="t symbol" href="tungsten-dings/"><span class="z">74</span><span class="s" style="font-family:'Indium'">W</span><span class="nm">Tungsten Dings 3</span><span class="r">Wingdings 3</span></a><a class="t symbol" href="rhodium-web/"><span class="z">45</span><span class="s" style="font-family:'Indium'">Rh</span><span class="nm">Rhodium Web</span><span class="r">Webdings</span></a><a class="t symbol" href="sulfur-symbol/"><span class="z">16</span><span class="s" style="font-family:'Indium'">S</span><span class="nm">Sulfur Symbol</span><span class="r">Symbol</span></a><a class="t symbol" href="molybdenum/"><span class="z">42</span><span class="s" style="font-family:'Indium'">Mo</span><span class="nm">Molybdenum</span><span class="r">Marlett</span></a><a class="t world" href="neon/"><span class="z">10</span><span class="s" style="font-family:'Indium'">Ne</span><span class="nm">Neon</span><span class="r">Segoe UI Emoji</span></a><a class="t world" href="neodymium/"><span class="z">60</span><span class="s" style="font-family:'Neodymium'">Nd</span><span class="nm">Neodymium</span><span class="r">Microsoft YaHei</span></a></div>
-<div class="key"><span style="--c:#7aa7ff">Sans</span><span style="--c:#ff8a6b">Serif</span><span style="--c:#5fd3a6">Mono</span><span style="--c:#f2b84b">Office</span><span style="--c:#c29bff">Interface</span><span style="--c:#f59ac6">Display</span><span style="--c:#a9d466">Symbols</span><span style="--c:#5fcbe3">Emoji and CJK</span></div>
+<p>Every family is built from an open-source base and improved. <!-- facts:matches -->11<!-- /facts --> families match every shared advance across directly compared styles. Each stands where its element stands. Open a tile to try the family in every style.</p>
+<!-- facts:table --><div class="ptable"><span class="e" style="grid-area:1/1" aria-hidden="true">H</span>
+<span class="e" style="grid-area:1/18" aria-hidden="true">He</span>
+<span class="e" style="grid-area:2/1" aria-hidden="true">Li</span>
+<span class="e" style="grid-area:2/2" aria-hidden="true">Be</span>
+<a class="t serif" style="grid-area:2/13" href="boron/" data-family="boron"><span class="z">5</span><span class="s" style="font-family:'T-boron'">B</span><span class="nm">Boron</span><span class="r">Bookman Old Style</span></a>
+<a class="t doc" style="grid-area:2/14" href="carbon/" data-family="carbon"><span class="z">6</span><span class="s" style="font-family:'T-carbon'">C</span><span class="nm">Carbon</span><span class="r">Calibri</span></a>
+<span class="e" style="grid-area:2/15" aria-hidden="true">N</span>
+<span class="e" style="grid-area:2/16" aria-hidden="true">O</span>
+<span class="e" style="grid-area:2/17" aria-hidden="true">F</span>
+<a class="t world" style="grid-area:2/18" href="neon/" data-family="neon"><span class="z">10</span><span class="s" style="font-family:'T-neon'">&#x1F680;</span><span class="nm">Neon</span><span class="r">Segoe UI Emoji</span></a>
+<span class="e" style="grid-area:3/1" aria-hidden="true">Na</span>
+<span class="e" style="grid-area:3/2" aria-hidden="true">Mg</span>
+<span class="e" style="grid-area:3/13" aria-hidden="true">Al</span>
+<a class="t serif" style="grid-area:3/14" href="silicon/" data-family="silicon"><span class="z">14</span><span class="s" style="font-family:'T-silicon'">Si</span><span class="nm">Silicon</span><span class="r">Sitka Banner</span></a>
+<span class="e" style="grid-area:3/15" aria-hidden="true">P</span>
+<a class="t symbol" style="grid-area:3/16" href="sulfur-symbol/" data-family="sulfur-symbol"><span class="z">16</span><span class="s" style="font-family:'T-sulfur-symbol'">&#xF053;</span><span class="nm">Sulfur Symbol</span><span class="r">Symbol</span></a>
+<span class="e" style="grid-area:3/17" aria-hidden="true">Cl</span>
+<details class="t sans" style="grid-area:3/18" data-family="argon"><summary><span class="z">18</span><span class="s" style="font-family:'T-argon'">Ar</span><span class="nm">Argon</span><span class="r">three families</span></summary><ul><li><a href="argon/" data-family="argon" style="font-family:'T-argon'">Argon</a></li><li><a href="argon-narrow/" data-family="argon-narrow" style="font-family:'T-argon-narrow'">Argon Narrow</a></li><li><a href="argon-rounded/" data-family="argon-rounded" style="font-family:'T-argon-rounded'">Argon Rounded</a></li></ul></details>
+<span class="e" style="grid-area:4/1" aria-hidden="true">K</span>
+<a class="t doc" style="grid-area:4/2" href="calcium/" data-family="calcium"><span class="z">20</span><span class="s" style="font-family:'T-calcium'">Ca</span><span class="nm">Calcium</span><span class="r">Cambria</span></a>
+<span class="e" style="grid-area:4/3" aria-hidden="true">Sc</span>
+<a class="t serif" style="grid-area:4/4" href="titanium/" data-family="titanium"><span class="z">22</span><span class="s" style="font-family:'T-titanium'">Ti</span><span class="nm">Titanium</span><span class="r">Times New Roman</span></a>
+<a class="t sans" style="grid-area:4/5" href="vanadium/" data-family="vanadium"><span class="z">23</span><span class="s" style="font-family:'T-vanadium'">V</span><span class="nm">Vanadium</span><span class="r">Verdana</span></a>
+<span class="e" style="grid-area:4/6" aria-hidden="true">Cr</span>
+<a class="t symbol" style="grid-area:4/7" href="manganese-math/" data-family="manganese-math"><span class="z">25</span><span class="s" style="font-family:'T-manganese-math'">Mn</span><span class="nm">Manga­nese Math</span><span class="r">Cambria Math</span></a>
+<span class="e" style="grid-area:4/8" aria-hidden="true">Fe</span>
+<a class="t mono" style="grid-area:4/9" href="cobalt-mono/" data-family="cobalt-mono"><span class="z">27</span><span class="s" style="font-family:'T-cobalt-mono'">Co</span><span class="nm">Cobalt Mono</span><span class="r">Courier New</span></a>
+<a class="t mono" style="grid-area:4/10" href="nickel-mono/" data-family="nickel-mono"><span class="z">28</span><span class="s" style="font-family:'T-nickel-mono'">Ni</span><span class="nm">Nickel Mono</span><span class="r">Consolas</span></a>
+<a class="t display" style="grid-area:4/11" href="copper/" data-family="copper"><span class="z">29</span><span class="s" style="font-family:'T-copper'">Cu</span><span class="nm">Copper</span><span class="r">Comic Sans</span></a>
+<span class="e" style="grid-area:4/12" aria-hidden="true">Zn</span>
+<span class="e" style="grid-area:4/13" aria-hidden="true">Ga</span>
+<a class="t serif" style="grid-area:4/14" href="germanium/" data-family="germanium"><span class="z">32</span><span class="s" style="font-family:'T-germanium'">Ge</span><span class="nm">Germa­nium</span><span class="r">Georgia</span></a>
+<span class="e" style="grid-area:4/15" aria-hidden="true">As</span>
+<a class="t ui" style="grid-area:4/16" href="selenium-ui/" data-family="selenium-ui"><span class="z">34</span><span class="s" style="font-family:'T-selenium-ui'">Se</span><span class="nm">Selenium UI</span><span class="r">Segoe UI</span></a>
+<span class="e" style="grid-area:4/17" aria-hidden="true">Br</span>
+<span class="e" style="grid-area:4/18" aria-hidden="true">Kr</span>
+<span class="e" style="grid-area:5/1" aria-hidden="true">Rb</span>
+<span class="e" style="grid-area:5/2" aria-hidden="true">Sr</span>
+<span class="e" style="grid-area:5/3" aria-hidden="true">Y</span>
+<span class="e" style="grid-area:5/4" aria-hidden="true">Zr</span>
+<span class="e" style="grid-area:5/5" aria-hidden="true">Nb</span>
+<a class="t symbol" style="grid-area:5/6" href="molybdenum/" data-family="molybdenum"><span class="z">42</span><span class="s" style="font-family:'T-molybdenum'">&#xF072;</span><span class="nm">Molyb­denum</span></a>
+<span class="e" style="grid-area:5/7" aria-hidden="true">Tc</span>
+<span class="e" style="grid-area:5/8" aria-hidden="true">Ru</span>
+<a class="t symbol" style="grid-area:5/9" href="rhodium-web/" data-family="rhodium-web"><span class="z">45</span><span class="s" style="font-family:'T-rhodium-web'">&#xF046;</span><span class="nm">Rhodium Web</span><span class="r">Webdings</span></a>
+<span class="e" style="grid-area:5/10" aria-hidden="true">Pd</span>
+<span class="e" style="grid-area:5/11" aria-hidden="true">Ag</span>
+<span class="e" style="grid-area:5/12" aria-hidden="true">Cd</span>
+<a class="t sans" style="grid-area:5/13" href="indium/" data-family="indium"><span class="z">49</span><span class="s" style="font-family:'T-indium'">In</span><span class="nm">Indium</span><span class="r">Inter</span></a>
+<span class="e" style="grid-area:5/14" aria-hidden="true">Sn</span>
+<span class="e" style="grid-area:5/15" aria-hidden="true">Sb</span>
+<a class="t mono" style="grid-area:5/16" href="tellurium-mono/" data-family="tellurium-mono"><span class="z">52</span><span class="s" style="font-family:'T-tellurium-mono'">Te</span><span class="nm">Tellurium Mono</span></a>
+<a class="t symbol" style="grid-area:5/17" href="iodine/" data-family="iodine"><span class="z">53</span><span class="s" style="font-family:'T-iodine'">&#xE80F;</span><span class="nm">Iodine</span><span class="r">Segoe Fluent Icons</span></a>
+<span class="e" style="grid-area:5/18" aria-hidden="true">Xe</span>
+<a class="t display" style="grid-area:6/1" href="cesium/" data-family="cesium"><span class="z">55</span><span class="s" style="font-family:'T-cesium'">Cs</span><span class="nm">Cesium</span><span class="r">Century Gothic</span></a>
+<a class="t sans" style="grid-area:6/2" href="barium/" data-family="barium"><span class="z">56</span><span class="s" style="font-family:'T-barium'">Ba</span><span class="nm">Barium</span><span class="r">Bahnschrift</span></a>
+<span class="e" style="grid-area:8/3" aria-hidden="true">La</span>
+<a class="t serif" style="grid-area:8/4" href="cerium/" data-family="cerium"><span class="z">58</span><span class="s" style="font-family:'T-cerium'">Ce</span><span class="nm">Cerium</span><span class="r">Century Schoolbook</span></a>
+<span class="e" style="grid-area:8/5" aria-hidden="true">Pr</span>
+<a class="t world" style="grid-area:8/6" href="neodymium/" data-family="neodymium"><span class="z">60</span><span class="s" style="font-family:'T-neodymium'">Nd</span><span class="nm">Neodymium</span><span class="r">Microsoft YaHei</span></a>
+<span class="e" style="grid-area:8/7" aria-hidden="true">Pm</span>
+<span class="e" style="grid-area:8/8" aria-hidden="true">Sm</span>
+<span class="e" style="grid-area:8/9" aria-hidden="true">Eu</span>
+<span class="e" style="grid-area:8/10" aria-hidden="true">Gd</span>
+<a class="t sans" style="grid-area:8/11" href="terbium/" data-family="terbium"><span class="z">65</span><span class="s" style="font-family:'T-terbium'">Tb</span><span class="nm">Terbium</span><span class="r">Trebuchet MS</span></a>
+<span class="e" style="grid-area:8/12" aria-hidden="true">Dy</span>
+<span class="e" style="grid-area:8/13" aria-hidden="true">Ho</span>
+<span class="e" style="grid-area:8/14" aria-hidden="true">Er</span>
+<span class="e" style="grid-area:8/15" aria-hidden="true">Tm</span>
+<span class="e" style="grid-area:8/16" aria-hidden="true">Yb</span>
+<a class="t mono" style="grid-area:8/17" href="lutetium-mono/" data-family="lutetium-mono"><span class="z">71</span><span class="s" style="font-family:'T-lutetium-mono'">Lu</span><span class="nm">Lutetium Mono</span><span class="r">Lucida Console</span></a>
+<span class="e" style="grid-area:6/4" aria-hidden="true">Hf</span>
+<span class="e" style="grid-area:6/5" aria-hidden="true">Ta</span>
+<a class="t symbol" style="grid-area:6/6" href="tungsten-dings/" data-family="tungsten-dings"><span class="z">74</span><span class="s" style="font-family:'T-tungsten-dings'">&#xF04A;</span><span class="nm">Tungsten Dings</span><span class="r">Wingdings</span></a>
+<span class="e" style="grid-area:6/7" aria-hidden="true">Re</span>
+<span class="e" style="grid-area:6/8" aria-hidden="true">Os</span>
+<a class="t display" style="grid-area:6/9" href="iridium/" data-family="iridium"><span class="z">77</span><span class="s" style="font-family:'T-iridium'">Ir</span><span class="nm">Iridium</span><span class="r">Impact</span></a>
+<a class="t serif" style="grid-area:6/10" href="platinum/" data-family="platinum"><span class="z">78</span><span class="s" style="font-family:'T-platinum'">Pt</span><span class="nm">Platinum</span><span class="r">Palatino</span></a>
+<a class="t serif" style="grid-area:6/11" href="gold/" data-family="gold"><span class="z">79</span><span class="s" style="font-family:'T-gold'">Au</span><span class="nm">Gold</span><span class="r">Garamond</span></a>
+<span class="e" style="grid-area:6/12" aria-hidden="true">Hg</span>
+<a class="t sans" style="grid-area:6/13" href="thallium/" data-family="thallium"><span class="z">81</span><span class="s" style="font-family:'T-thallium'">Tl</span><span class="nm">Thallium</span><span class="r">Tahoma</span></a>
+<span class="e" style="grid-area:6/14" aria-hidden="true">Pb</span>
+<a class="t mono" style="grid-area:6/15" href="bismuth/" data-family="bismuth"><span class="z">83</span><span class="s" style="font-family:'T-bismuth'">Bi</span><span class="nm">Bismuth</span><span class="r">Terminal</span></a>
+<span class="e" style="grid-area:6/16" aria-hidden="true">Po</span>
+<span class="e" style="grid-area:6/17" aria-hidden="true">At</span>
+<span class="e" style="grid-area:6/18" aria-hidden="true">Rn</span>
+<a class="t sans" style="grid-area:7/1" href="francium/" data-family="francium"><span class="z">87</span><span class="s" style="font-family:'T-francium'">Fr</span><span class="nm">Francium</span><span class="r">Franklin Gothic Book</span></a>
+<span class="e" style="grid-area:7/2" aria-hidden="true">Ra</span>
+<span class="e" style="grid-area:9/3" aria-hidden="true">Ac</span>
+<span class="e" style="grid-area:9/4" aria-hidden="true">Th</span>
+<span class="e" style="grid-area:9/5" aria-hidden="true">Pa</span>
+<span class="e" style="grid-area:9/6" aria-hidden="true">U</span>
+<span class="e" style="grid-area:9/7" aria-hidden="true">Np</span>
+<span class="e" style="grid-area:9/8" aria-hidden="true">Pu</span>
+<span class="e" style="grid-area:9/9" aria-hidden="true">Am</span>
+<span class="e" style="grid-area:9/10" aria-hidden="true">Cm</span>
+<span class="e" style="grid-area:9/11" aria-hidden="true">Bk</span>
+<span class="e" style="grid-area:9/12" aria-hidden="true">Cf</span>
+<span class="e" style="grid-area:9/13" aria-hidden="true">Es</span>
+<span class="e" style="grid-area:9/14" aria-hidden="true">Fm</span>
+<span class="e" style="grid-area:9/15" aria-hidden="true">Md</span>
+<span class="e" style="grid-area:9/16" aria-hidden="true">No</span>
+<span class="e" style="grid-area:9/17" aria-hidden="true">Lr</span>
+<span class="e" style="grid-area:7/4" aria-hidden="true">Rf</span>
+<span class="e" style="grid-area:7/5" aria-hidden="true">Db</span>
+<span class="e" style="grid-area:7/6" aria-hidden="true">Sg</span>
+<span class="e" style="grid-area:7/7" aria-hidden="true">Bh</span>
+<span class="e" style="grid-area:7/8" aria-hidden="true">Hs</span>
+<span class="e" style="grid-area:7/9" aria-hidden="true">Mt</span>
+<span class="e" style="grid-area:7/10" aria-hidden="true">Ds</span>
+<span class="e" style="grid-area:7/11" aria-hidden="true">Rg</span>
+<span class="e" style="grid-area:7/12" aria-hidden="true">Cn</span>
+<span class="e" style="grid-area:7/13" aria-hidden="true">Nh</span>
+<span class="e" style="grid-area:7/14" aria-hidden="true">Fl</span>
+<span class="e" style="grid-area:7/15" aria-hidden="true">Mc</span>
+<span class="e" style="grid-area:7/16" aria-hidden="true">Lv</span>
+<span class="e" style="grid-area:7/17" aria-hidden="true">Ts</span>
+<span class="e" style="grid-area:7/18" aria-hidden="true">Og</span>
+<div class="show" aria-hidden="true"><span class="big"></span><span class="who"></span><span class="for"></span></div></div>
+<div class="key"><span class="sans">Sans</span><span class="serif">Serif</span><span class="mono">Mono</span><span class="doc">Office</span><span class="ui">Interface</span><span class="display">Display</span><span class="symbol">Symbols</span><span class="world">Emoji and CJK</span></div><!-- /facts -->
 </div></header>
-<nav><div class="w"><a href="#families">Families</a><a href="#map">Substitution map</a><a href="https://github.com/rizonesoft/ImpossibleFonts/blob/main/todo/implementation-plan.md">Roadmap</a><a href="#files">Files</a><!-- facts:family-html --><a href="https://impossibleos.co/">Impossible OS</a><a href="https://sdk.impossibleos.co/">SDK</a><a href="https://brand.impossibleos.co/">Brand</a><a href="https://iodine.impossibleos.co/">Iodine</a><!-- /facts --><a href="https://github.com/rizonesoft/ImpossibleFonts">GitHub</a></div></nav>
+<nav><div class="w"><a href="#families">Families</a><a href="#document">Sample document</a><a href="#map">Substitution map</a><a href="https://github.com/rizonesoft/ImpossibleFonts/blob/main/todo/implementation-plan.md">Roadmap</a><a href="#files">Files</a><!-- facts:family-html --><a href="https://impossibleos.co/">Impossible OS</a><a href="https://sdk.impossibleos.co/">SDK</a><a href="https://brand.impossibleos.co/">Brand</a><a href="https://iodine.impossibleos.co/">Iodine</a><!-- /facts --><a href="https://github.com/rizonesoft/ImpossibleFonts">GitHub</a></div></nav>
 <main>
 <section id="families"><div class="w">
 <h2>The families</h2>
 <p class="lead">Type your own text to see it in every family that has letters. Each card shows the family version. Vendor ID RZNT.</p>
 <div class="tester"><input type="text" id="tt" aria-label="Sample text" value="The quick brown fox jumps over the lazy dog 0123456789"><label>Size <input type="range" id="ts" min="16" max="64" value="30" aria-label="Sample size"></label></div>
+<div class="find" role="search"><input type="search" id="find" aria-label="Find a family or a Windows font" placeholder="Find a family or a Windows font, such as Calibri" autocomplete="off"><output id="hits" for="find"></output><button type="button" id="clear" hidden>Clear the search</button></div>
 <h3 class="group">Sans</h3><div class="cards"><article class="card sans" id="argon">
-<div class="head"><span class="sym" style="font-family:'Argon'">Ar</span><div><h3>Argon</h3><p class="sub">Sans · replaces Arial, Helvetica</p></div></div>
-<p class="sample" style="font-family:'Argon'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 2571 of 2571 shared characters match in width across 4 directly compared styles. All line fields match.</dd>
+<div class="head"><span class="sym" style="font-family:'T-argon','Argon'">Ar</span><div><h3>Argon</h3><p class="sub">Sans · replaces Arial, Helvetica</p></div></div>
+<p class="sample" style="font-family:'T-argon','Argon'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 2571 of 2571 shared characters match in width across 4 directly compared styles. All line fields match.</dd>
 <dt>Built from</dt><dd>Arimo</dd>
 <dt>Styles</dt><dd>8 static styles (Regular, Medium, SemiBold, Bold, each with italic) and 2 variable fonts (400 to 700), <!-- facts:glyphs families/argon/fonts/ttf/Argon-Regular.ttf -->3,494<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -125,8 +290,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Hebrew and some rare letters sit tight on Arial&#x27;s widths; tall glyphs can clip in old Windows apps; symbols stay upright and one weight</dd></dl>
 <p class="links"><a href="argon/">Open the Argon specimen</a> <span class="file">Version 1.102</span></p>
 </article><article class="card sans" id="vanadium">
-<div class="head"><span class="sym" style="font-family:'Vanadium'">V</span><div><h3>Vanadium</h3><p class="sub">Sans · replaces Verdana</p></div></div>
-<p class="sample" style="font-family:'Vanadium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 886 of 893 shared characters match in width across 4 directly compared styles. All line fields match. ExtraLight borrows Regular.</dd>
+<div class="head"><span class="sym" style="font-family:'T-vanadium','Vanadium'">V</span><div><h3>Vanadium</h3><p class="sub">Sans · replaces Verdana</p></div></div>
+<p class="sample" style="font-family:'T-vanadium','Vanadium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 886 of 893 shared characters match in width across 4 directly compared styles. All line fields match. ExtraLight borrows Regular.</dd>
 <dt>Built from</dt><dd>DejaVu Sans</dd>
 <dt>Styles</dt><dd>9 styles (Regular, Bold, Oblique, Bold Oblique, ExtraLight, and Condensed in four styles), <!-- facts:glyphs families/vanadium/fonts/ttf/Vanadium-Regular.ttf -->6,269<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>Bitstream Vera and Arev</dd>
@@ -134,8 +299,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Verdana&#x27;s spacing on DejaVu shapes leaves some rare signs overlapping, ExtraLight symbols are Book weight, and a few stacked accents clip in GDI apps</dd></dl>
 <p class="links"><a href="vanadium/">Open the Vanadium specimen</a> <span class="file">Version 1.101</span></p>
 </article><article class="card sans" id="indium">
-<div class="head"><span class="sym" style="font-family:'Indium'">In</span><div><h3>Indium</h3><p class="sub">Sans · replaces Inter (and the default sans-serif)</p></div></div>
-<p class="sample" style="font-family:'Indium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b na">Not a stand-in</span> A new family that stands in for no Microsoft font; it keeps Inter&#x27;s glyph widths, but text set in Inter reflows slightly because I, l and some digits change</dd>
+<div class="head"><span class="sym" style="font-family:'T-indium','Indium'">In</span><div><h3>Indium</h3><p class="sub">Sans · replaces Inter (and the default sans-serif)</p></div></div>
+<p class="sample" style="font-family:'T-indium','Indium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b na">Not a stand-in</span> A new family that stands in for no Microsoft font; it keeps Inter&#x27;s glyph widths, but text set in Inter reflows slightly because I, l and some digits change</dd>
 <dt>Built from</dt><dd>Inter</dd>
 <dt>Styles</dt><dd>36 static styles (Indium and Indium Display, Thin to Black, each with an italic) and 2 variable fonts (wght 100 to 900, opsz 14 to 32), <!-- facts:glyphs families/indium/fonts/ttf/Indium-Regular.ttf -->2,937<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -143,8 +308,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>The serifed I is much wider than Inter&#x27;s so I heavy text looks spread out, and Ĳ keeps a plain I; no outline was redrawn</dd></dl>
 <p class="links"><a href="indium/">Open the Indium specimen</a> <span class="file">Version 1.000</span></p>
 </article><article class="card sans" id="argon-narrow">
-<div class="head"><span class="sym" style="font-family:'ArgonNarrow'">Ar</span><div><h3>Argon Narrow</h3><p class="sub">Sans · replaces Arial Narrow</p></div></div>
-<p class="sample" style="font-family:'ArgonNarrow'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 656 of 656 shared characters match in width across 4 directly compared styles. All line fields match.</dd>
+<div class="head"><span class="sym" style="font-family:'T-argon-narrow','ArgonNarrow'">Ar</span><div><h3>Argon Narrow</h3><p class="sub">Sans · replaces Arial Narrow</p></div></div>
+<p class="sample" style="font-family:'T-argon-narrow','ArgonNarrow'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 656 of 656 shared characters match in width across 4 directly compared styles. All line fields match.</dd>
 <dt>Built from</dt><dd>Liberation Sans Narrow</dd>
 <dt>Styles</dt><dd>4 styles, <!-- facts:glyphs families/argon-narrow/fonts/ttf/ArgonNarrow-Regular.ttf -->720<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>GPL-2.0 with font exception</dd>
@@ -152,8 +317,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Italic angle says -12 instead of Arial Narrow&#x27;s -9.7; new figures are scaled not hand drawn; no Vietnamese</dd></dl>
 <p class="links"><a href="argon-narrow/">Open the Argon Narrow specimen</a> <span class="file">Version 1.001</span></p>
 </article><article class="card sans" id="thallium">
-<div class="head"><span class="sym" style="font-family:'Thallium'">Tl</span><div><h3>Thallium</h3><p class="sub">Sans · replaces Tahoma</p></div></div>
-<p class="sample" style="font-family:'Thallium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 2978 to 2980 of 2989 shared characters match in width across 2 directly compared styles. Some line fields differ. Only Regular and Bold have counterparts.</dd>
+<div class="head"><span class="sym" style="font-family:'T-thallium','Thallium'">Tl</span><div><h3>Thallium</h3><p class="sub">Sans · replaces Tahoma</p></div></div>
+<p class="sample" style="font-family:'T-thallium','Thallium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 2978 to 2980 of 2989 shared characters match in width across 2 directly compared styles. Some line fields differ. Only Regular and Bold have counterparts.</dd>
 <dt>Built from</dt><dd>DejaVu Sans Condensed</dd>
 <dt>Styles</dt><dd>4 styles (Regular, Bold, Oblique, Bold Oblique), <!-- facts:glyphs families/thallium/fonts/ttf/Thallium-Regular.ttf -->6,269<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>Bitstream Vera and Arev</dd>
@@ -161,8 +326,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>783 Tahoma characters are not drawn (much Arabic and Thai), some rare letters overhang their advance, and a few lose a sliver in GDI apps.</dd></dl>
 <p class="links"><a href="thallium/">Open the Thallium specimen</a> <span class="file">Version 1.001</span></p>
 </article><article class="card sans" id="terbium">
-<div class="head"><span class="sym" style="font-family:'Terbium'">Tb</span><div><h3>Terbium</h3><p class="sub">Sans · replaces Trebuchet MS</p></div></div>
-<p class="sample" style="font-family:'Terbium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 603 of 603 shared characters match in width across 4 directly compared styles. Some line fields differ.</dd>
+<div class="head"><span class="sym" style="font-family:'T-terbium','Terbium'">Tb</span><div><h3>Terbium</h3><p class="sub">Sans · replaces Trebuchet MS</p></div></div>
+<p class="sample" style="font-family:'T-terbium','Terbium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 603 of 603 shared characters match in width across 4 directly compared styles. Some line fields differ.</dd>
 <dt>Built from</dt><dd>Fira Sans</dd>
 <dt>Styles</dt><dd>18 styles (Thin to Black, each with an italic), <!-- facts:glyphs families/terbium/fonts/ttf/Terbium-Regular.ttf -->2,741<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -170,8 +335,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>40 to 70 characters per style sit tight or touch a neighbour, accented capitals can clip slightly in Windows GDI apps, and there is no Armenian</dd></dl>
 <p class="links"><a href="terbium/">Open the Terbium specimen</a> <span class="file">Version 1.002</span></p>
 </article><article class="card sans" id="francium">
-<div class="head"><span class="sym" style="font-family:'Francium'">Fr</span><div><h3>Francium</h3><p class="sub">Sans · replaces Franklin Gothic Book, Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond</p></div></div>
-<p class="sample" style="font-family:'Francium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 652 to 657 shared characters match in width per style across 10 directly compared styles. All line fields match.</dd>
+<div class="head"><span class="sym" style="font-family:'T-francium','Francium'">Fr</span><div><h3>Francium</h3><p class="sub">Sans · replaces Franklin Gothic Book, Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond</p></div></div>
+<p class="sample" style="font-family:'T-francium','Francium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 652 to 657 shared characters match in width per style across 10 directly compared styles. All line fields match.</dd>
 <dt>Built from</dt><dd>Libre Franklin; Greek from Commissioner</dd>
 <dt>Styles</dt><dd>10 static styles (Book, Medium, Demi and Heavy with italics, Medium Cond, Demi Cond) and 2 variable fonts (wght 100 to 900), <!-- facts:glyphs families/francium/fonts/ttf/Francium-Medium.ttf -->1,168<!-- /facts --> glyphs in Medium</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -179,8 +344,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Symbols taken from Argon look Arial-like, double line box drawing can show gaps at small sizes, the variable font is not width compatible, and no native reader has reviewed the Greek</dd></dl>
 <p class="links"><a href="francium/">Open the Francium specimen</a> <span class="file">Version 1.003</span></p>
 </article><article class="card sans" id="barium">
-<div class="head"><span class="sym" style="font-family:'Barium'">Ba</span><div><h3>Barium</h3><p class="sub">Sans · replaces Bahnschrift</p></div></div>
-<p class="sample" style="font-family:'Barium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 647 of 647 shared characters match in width across 15 directly compared styles. Some line fields differ.</dd>
+<div class="head"><span class="sym" style="font-family:'T-barium','Barium'">Ba</span><div><h3>Barium</h3><p class="sub">Sans · replaces Bahnschrift</p></div></div>
+<p class="sample" style="font-family:'T-barium','Barium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 647 of 647 shared characters match in width across 15 directly compared styles. Some line fields differ.</dd>
 <dt>Built from</dt><dd>Barlow; Greek and Cyrillic from Sofia Sans</dd>
 <dt>Styles</dt><dd>15 static styles (Light, SemiLight, Regular, SemiBold, Bold in normal, SemiCondensed and Condensed widths), <!-- facts:glyphs families/barium/fonts/ttf/Barium-Regular.ttf -->923<!-- /facts --> glyphs in Regular; no variable font</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -188,8 +353,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Currency signs taken from Argon look Arial-like and a few are wide; only the fifteen named styles exist, while Bahnschrift is variable; no native reader has reviewed the Greek and Cyrillic</dd></dl>
 <p class="links"><a href="barium/">Open the Barium specimen</a> <span class="file">Version 1.002</span></p>
 </article><article class="card sans" id="argon-rounded">
-<div class="head"><span class="sym" style="font-family:'ArgonRounded'">Ar</span><div><h3>Argon Rounded</h3><p class="sub">Sans · replaces Arial Rounded MT Bold</p></div></div>
-<p class="sample" style="font-family:'ArgonRounded'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 240 of 241 shared characters match in width across 1 directly compared style. All line fields match. Only Bold has a direct counterpart.</dd>
+<div class="head"><span class="sym" style="font-family:'T-argon-rounded','ArgonRounded'">Ar</span><div><h3>Argon Rounded</h3><p class="sub">Sans · replaces Arial Rounded MT Bold</p></div></div>
+<p class="sample" style="font-family:'T-argon-rounded','ArgonRounded'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 240 of 241 shared characters match in width across 1 directly compared style. All line fields match. Only Bold has a direct counterpart.</dd>
 <dt>Built from</dt><dd>Argon 1.101</dd>
 <dt>Styles</dt><dd>4 weights (Regular, Medium, SemiBold, Bold), no italics, <!-- facts:glyphs families/argon-rounded/fonts/ttf/ArgonRounded-Regular.ttf -->3,493<!-- /facts --> glyphs in Regular; no variable font</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -197,8 +362,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Curved stroke ends such as c, e, s are only partly rounded, and pressing B on Argon Rounded Bold makes a fake bold, as with the original</dd></dl>
 <p class="links"><a href="argon-rounded/">Open the Argon Rounded specimen</a> <span class="file">Version 1.001</span></p>
 </article></div><h3 class="group">Serif</h3><div class="cards"><article class="card serif" id="titanium">
-<div class="head"><span class="sym" style="font-family:'Titanium'">Ti</span><div><h3>Titanium</h3><p class="sub">Serif · replaces Times New Roman, Times</p></div></div>
-<p class="sample" style="font-family:'Titanium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 2360 to 2366 of 2788 shared characters match in width across 4 directly compared styles. All line fields match.</dd>
+<div class="head"><span class="sym" style="font-family:'T-titanium','Titanium'">Ti</span><div><h3>Titanium</h3><p class="sub">Serif · replaces Times New Roman, Times</p></div></div>
+<p class="sample" style="font-family:'T-titanium','Titanium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 2360 to 2366 of 2788 shared characters match in width across 4 directly compared styles. All line fields match.</dd>
 <dt>Built from</dt><dd>Tinos</dd>
 <dt>Styles</dt><dd>4 styles, <!-- facts:glyphs families/titanium/fonts/ttf/Titanium-Regular.ttf -->4,107<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -206,8 +371,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Small caps and old-style figures are derived; Bold fraction digits look light; Greek and Cyrillic small caps are unreviewed</dd></dl>
 <p class="links"><a href="titanium/">Open the Titanium specimen</a> <span class="file">Version 1.002</span></p>
 </article><article class="card serif" id="germanium">
-<div class="head"><span class="sym" style="font-family:'Germanium'">Ge</span><div><h3>Germanium</h3><p class="sub">Serif · replaces Georgia</p></div></div>
-<p class="sample" style="font-family:'Germanium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 593 of 601 shared characters match in width across 4 directly compared styles. All line fields match.</dd>
+<div class="head"><span class="sym" style="font-family:'T-germanium','Germanium'">Ge</span><div><h3>Germanium</h3><p class="sub">Serif · replaces Georgia</p></div></div>
+<p class="sample" style="font-family:'T-germanium','Germanium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 593 of 601 shared characters match in width across 4 directly compared styles. All line fields match.</dd>
 <dt>Built from</dt><dd>Gelasio and Source Serif 4</dd>
 <dt>Styles</dt><dd>8 static styles (Regular, Medium, SemiBold, Bold, each with an italic) and 2 variable fonts (wght 400 to 700), <!-- facts:glyphs families/germanium/fonts/ttf/Germanium-Regular.ttf -->1,567<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -215,8 +380,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Small caps are derived from capitals, not hand drawn, some Georgia widths sit oddly on Gelasio shapes, and tall accented capitals can clip in GDI apps</dd></dl>
 <p class="links"><a href="germanium/">Open the Germanium specimen</a> <span class="file">Version 1.103</span></p>
 </article><article class="card serif" id="platinum">
-<div class="head"><span class="sym" style="font-family:'Platinum'">Pt</span><div><h3>Platinum</h3><p class="sub">Serif · replaces Palatino Linotype, Palatino, Book Antiqua</p></div></div>
-<p class="sample" style="font-family:'Platinum'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 759 of 759 shared characters match in width across 4 directly compared styles. All line fields match.</dd>
+<div class="head"><span class="sym" style="font-family:'T-platinum','Platinum'">Pt</span><div><h3>Platinum</h3><p class="sub">Serif · replaces Palatino Linotype, Palatino, Book Antiqua</p></div></div>
+<p class="sample" style="font-family:'T-platinum','Platinum'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 759 of 759 shared characters match in width across 4 directly compared styles. All line fields match.</dd>
 <dt>Built from</dt><dd>TeX Gyre Pagella and P052</dd>
 <dt>Styles</dt><dd>4 styles, <!-- facts:glyphs families/platinum/fonts/ttf/Platinum-Regular.ttf -->1,739<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>GUST Font License</dd>
@@ -224,8 +389,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Tall stacked accents can clip in old Windows apps; math operators are smaller than Pagella&#x27;s; new superiors are a little light; the Cyrillic has no Bulgarian or Serbian forms and is not yet reviewed by a native reader</dd></dl>
 <p class="links"><a href="platinum/">Open the Platinum specimen</a> <span class="file">Version 1.002</span></p>
 </article><article class="card serif" id="gold">
-<div class="head"><span class="sym" style="font-family:'Gold'">Au</span><div><h3>Gold</h3><p class="sub">Serif · replaces Garamond</p></div></div>
-<p class="sample" style="font-family:'Gold'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 0 to 6 of 576 shared characters match in width across 3 directly compared styles. Some line fields differ.</dd>
+<div class="head"><span class="sym" style="font-family:'T-gold','Gold'">Au</span><div><h3>Gold</h3><p class="sub">Serif · replaces Garamond</p></div></div>
+<p class="sample" style="font-family:'T-gold','Gold'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 0 to 6 of 576 shared characters match in width across 3 directly compared styles. Some line fields differ.</dd>
 <dt>Built from</dt><dd>EB Garamond</dd>
 <dt>Styles</dt><dd>10 static styles (Regular to ExtraBold, each with italic) and 2 variable fonts (400 to 800), <!-- facts:glyphs families/gold/fonts/ttf/Gold-Regular.ttf -->3,249<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -233,8 +398,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Some rare tall accented capitals clip in old Windows apps; stacked Vietnamese accents can touch the line above; widths differ from Garamond</dd></dl>
 <p class="links"><a href="gold/">Open the Gold specimen</a> <span class="file">Version 1.002</span></p>
 </article><article class="card serif" id="boron">
-<div class="head"><span class="sym" style="font-family:'Boron'">B</span><div><h3>Boron</h3><p class="sub">Serif · replaces Bookman Old Style</p></div></div>
-<p class="sample" style="font-family:'Boron'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 646 to 649 of 652 shared characters match in width across 4 directly compared styles. Some line fields differ.</dd>
+<div class="head"><span class="sym" style="font-family:'T-boron','Boron'">B</span><div><h3>Boron</h3><p class="sub">Serif · replaces Bookman Old Style</p></div></div>
+<p class="sample" style="font-family:'T-boron','Boron'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 646 to 649 of 652 shared characters match in width across 4 directly compared styles. Some line fields differ.</dd>
 <dt>Built from</dt><dd>TeX Gyre Bonum and URW Bookman</dd>
 <dt>Styles</dt><dd>4 styles (Regular, Italic, Bold, Bold Italic), <!-- facts:glyphs families/boron/fonts/ttf/Boron-Regular.ttf -->1,371<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>GUST Font License</dd>
@@ -242,8 +407,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Tall stacked capitals and some cedilla and comma below letters can clip in older Windows GDI apps; the Cyrillic has no Bulgarian or Serbian forms, and native readers have yet to review it and the Greek accents</dd></dl>
 <p class="links"><a href="boron/">Open the Boron specimen</a> <span class="file">Version 1.002</span></p>
 </article><article class="card serif" id="cerium">
-<div class="head"><span class="sym" style="font-family:'Cerium'">Ce</span><div><h3>Cerium</h3><p class="sub">Serif · replaces Century Schoolbook</p></div></div>
-<p class="sample" style="font-family:'Cerium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 636 to 648 of 652 shared characters match in width across 4 directly compared styles. All line fields match.</dd>
+<div class="head"><span class="sym" style="font-family:'T-cerium','Cerium'">Ce</span><div><h3>Cerium</h3><p class="sub">Serif · replaces Century Schoolbook</p></div></div>
+<p class="sample" style="font-family:'T-cerium','Cerium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 636 to 648 of 652 shared characters match in width across 4 directly compared styles. All line fields match.</dd>
 <dt>Built from</dt><dd>TeX Gyre Schola and C059</dd>
 <dt>Styles</dt><dd>4 styles (Regular, Italic, Bold, Bold Italic), <!-- facts:glyphs families/cerium/fonts/ttf/Cerium-Regular.ttf -->1,371<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>GUST Font License</dd>
@@ -251,8 +416,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Stacked capitals, inverted marks and some cedilla and comma below letters can clip in older Windows GDI apps; the Cyrillic has no Bulgarian or Serbian forms, and native readers have yet to review it and the Greek accents</dd></dl>
 <p class="links"><a href="cerium/">Open the Cerium specimen</a> <span class="file">Version 1.002</span></p>
 </article><article class="card serif" id="silicon">
-<div class="head"><span class="sym" style="font-family:'Silicon'">Si</span><div><h3>Silicon</h3><p class="sub">Serif · replaces Sitka (Small, Text, Subheading, Heading, Display, Banner)</p></div></div>
-<p class="sample" style="font-family:'Silicon'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 14 to 22 of 708 shared characters match in width across 38 directly compared styles. Some line fields differ.</dd>
+<div class="head"><span class="sym" style="font-family:'T-silicon','Silicon'">Si</span><div><h3>Silicon</h3><p class="sub">Serif · replaces Sitka (Small, Text, Subheading, Heading, Display, Banner)</p></div></div>
+<p class="sample" style="font-family:'T-silicon','Silicon'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 14 to 22 of 708 shared characters match in width across 38 directly compared styles. Some line fields differ.</dd>
 <dt>Built from</dt><dd>Source Serif 4</dd>
 <dt>Styles</dt><dd>36 static styles (6 optical size families: Small, Text, Subheading, Heading, Display, Banner, each Regular, Italic, Semibold, Semibold Italic, Bold, Bold Italic) and 2 variable fonts, <!-- facts:glyphs families/silicon/fonts/ttf/SiliconText-Regular.ttf -->1,482<!-- /facts --> glyphs in Text Regular</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -260,8 +425,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Widths differ from Sitka so text rewraps, Small is drawn for 8 pt not 6 pt, and the 42 circled and dingbat numbers Sitka has are missing</dd></dl>
 <p class="links"><a href="silicon/">Open the Silicon specimen</a> <span class="file">Version 1.001</span></p>
 </article></div><h3 class="group">Mono</h3><div class="cards"><article class="card mono" id="cobalt-mono">
-<div class="head"><span class="sym" style="font-family:'CobaltMono'">Co</span><div><h3>Cobalt Mono</h3><p class="sub">Mono · replaces Courier New, Courier</p></div></div>
-<p class="sample" style="font-family:'CobaltMono'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 2054 of 2256 shared characters match in width across 4 directly compared styles. Some line fields differ.</dd>
+<div class="head"><span class="sym" style="font-family:'T-cobalt-mono','CobaltMono'">Co</span><div><h3>Cobalt Mono</h3><p class="sub">Mono · replaces Courier New, Courier</p></div></div>
+<p class="sample" style="font-family:'T-cobalt-mono','CobaltMono'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 2054 of 2256 shared characters match in width across 4 directly compared styles. Some line fields differ.</dd>
 <dt>Built from</dt><dd>Cousine</dd>
 <dt>Styles</dt><dd>4 styles, <!-- facts:glyphs families/cobalt-mono/fonts/ttf/CobaltMono-Regular.ttf -->2,935<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -269,8 +434,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>New glyphs are unhinted; box lines sit on the true cell centre unlike Courier New; prompt symbols are plain and some get heavy in Bold</dd></dl>
 <p class="links"><a href="cobalt-mono/">Open the Cobalt Mono specimen</a> <span class="file">Version 1.001</span></p>
 </article><article class="card mono" id="tellurium-mono">
-<div class="head"><span class="sym" style="font-family:'TelluriumMono'">Te</span><div><h3>Tellurium Mono</h3><p class="sub">Mono · replaces Terminal fallback, console, default monospace</p></div></div>
-<p class="sample" style="font-family:'TelluriumMono'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b na">No match possible</span> No match possible because Terminal is a bitmap font; widths and the 1200 unit cell are unchanged from Cascadia Code</dd>
+<div class="head"><span class="sym" style="font-family:'T-tellurium-mono','TelluriumMono'">Te</span><div><h3>Tellurium Mono</h3><p class="sub">Mono · replaces Terminal fallback, console, default monospace</p></div></div>
+<p class="sample" style="font-family:'T-tellurium-mono','TelluriumMono'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b na">No match possible</span> No match possible because Terminal is a bitmap font; widths and the 1200 unit cell are unchanged from Cascadia Code</dd>
 <dt>Built from</dt><dd>Cascadia Code</dd>
 <dt>Styles</dt><dd>10 static styles (ExtraLight to Bold, each with italic) and 2 variable fonts (weight 200 to 700), <!-- facts:glyphs families/tellurium-mono/fonts/ttf/TelluriumMono-Regular.ttf -->4,386<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -278,8 +443,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>In the legacy GDI console, blocks and Powerline pieces show a thin gap above them, and the new glyphs are unhinted.</dd></dl>
 <p class="links"><a href="tellurium-mono/">Open the Tellurium Mono specimen</a> <span class="file">Version 1.001</span></p>
 </article><article class="card mono" id="nickel-mono">
-<div class="head"><span class="sym" style="font-family:'NickelMono'">Ni</span><div><h3>Nickel Mono</h3><p class="sub">Mono · replaces Consolas</p></div></div>
-<p class="sample" style="font-family:'NickelMono'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 805 to 893 shared characters match in width per style across 4 directly compared styles. All line fields match.</dd>
+<div class="head"><span class="sym" style="font-family:'T-nickel-mono','NickelMono'">Ni</span><div><h3>Nickel Mono</h3><p class="sub">Mono · replaces Consolas</p></div></div>
+<p class="sample" style="font-family:'T-nickel-mono','NickelMono'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 805 to 893 shared characters match in width per style across 4 directly compared styles. All line fields match.</dd>
 <dt>Built from</dt><dd>Inconsolata and Source Code Pro</dd>
 <dt>Styles</dt><dd>16 static styles (ExtraLight to Black, each with italic) and 2 variable fonts (200 to 900), <!-- facts:glyphs families/nickel-mono/fonts/ttf/NickelMono-Regular.ttf -->1,474<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -287,8 +452,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Slightly smaller x-height than Consolas, no Greek, oblique not true italic, some accented capitals clip in GDI apps</dd></dl>
 <p class="links"><a href="nickel-mono/">Open the Nickel Mono specimen</a> <span class="file">Version 1.002</span></p>
 </article><article class="card mono" id="lutetium-mono">
-<div class="head"><span class="sym" style="font-family:'LutetiumMono'">Lu</span><div><h3>Lutetium Mono</h3><p class="sub">Mono · replaces Lucida Console</p></div></div>
-<p class="sample" style="font-family:'LutetiumMono'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 643 of 644 shared characters match in width across 1 directly compared style. Some line fields differ.</dd>
+<div class="head"><span class="sym" style="font-family:'T-lutetium-mono','LutetiumMono'">Lu</span><div><h3>Lutetium Mono</h3><p class="sub">Mono · replaces Lucida Console</p></div></div>
+<p class="sample" style="font-family:'T-lutetium-mono','LutetiumMono'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 643 of 644 shared characters match in width across 1 directly compared style. Some line fields differ.</dd>
 <dt>Built from</dt><dd>DejaVu Sans Mono</dd>
 <dt>Styles</dt><dd>4 styles (Regular, Bold, Oblique, Bold Oblique), <!-- facts:glyphs families/lutetium-mono/fonts/ttf/LutetiumMono-Regular.ttf -->3,392<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>Bitstream Vera</dd>
@@ -296,8 +461,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>In the obliques a typed combining accent sits after the letter, and tall glyphs such as accented capitals can lose a sliver at the top in Windows GDI apps</dd></dl>
 <p class="links"><a href="lutetium-mono/">Open the Lutetium Mono specimen</a> <span class="file">Version 1.003</span></p>
 </article><article class="card mono" id="bismuth">
-<div class="head"><span class="sym" style="font-family:'Bismuth'">Bi</span><div><h3>Bismuth</h3><p class="sub">Mono · replaces Terminal (bitmap)</p></div></div>
-<p class="sample" style="font-family:'Bismuth'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b na">No match possible</span> Bitmap font in Terminal&#x27;s ten pixel cells (4x6 to 10x18), with all 256 code page 437 characters in every size</dd>
+<div class="head"><span class="sym" style="font-family:'T-bismuth','Bismuth'">Bi</span><div><h3>Bismuth</h3><p class="sub">Mono · replaces Terminal (bitmap)</p></div></div>
+<p class="sample" style="font-family:'T-bismuth','Bismuth'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b na">No match possible</span> Bitmap font in Terminal&#x27;s ten pixel cells (4x6 to 10x18), with all 256 code page 437 characters in every size</dd>
 <dt>Built from</dt><dd>Terminus and X11 misc-fixed</dd>
 <dt>Styles</dt><dd>10 bitmap sizes (4x6, 6x8, 8x8, 16x8, 5x12, 7x12, 8x12, 16x12, 12x16, 10x18), one weight each, <!-- facts:glyphs families/bismuth/fonts/ttf/Bismuth8x12-Regular.ttf -->1,254<!-- /facts --> glyphs in the 8x12 pixel outline TTF</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -305,8 +470,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Display scaling can select another strike. Choose Bismuth directly in the classic console.</dd></dl>
 <p class="links"><a href="bismuth/">Open the Bismuth specimen</a> <span class="file">Version 1.002</span></p>
 </article></div><h3 class="group">Office</h3><div class="cards"><article class="card doc" id="carbon">
-<div class="head"><span class="sym" style="font-family:'Carbon'">C</span><div><h3>Carbon</h3><p class="sub">Office · replaces Calibri</p></div></div>
-<p class="sample" style="font-family:'Carbon'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 2112 to 2114 of 2120 shared characters match in width across 4 directly compared styles. Some line fields differ.</dd>
+<div class="head"><span class="sym" style="font-family:'T-carbon','Carbon'">C</span><div><h3>Carbon</h3><p class="sub">Office · replaces Calibri</p></div></div>
+<p class="sample" style="font-family:'T-carbon','Carbon'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 2112 to 2114 of 2120 shared characters match in width across 4 directly compared styles. Some line fields differ.</dd>
 <dt>Built from</dt><dd>Carlito</dd>
 <dt>Styles</dt><dd>4 styles, <!-- facts:glyphs families/carbon/fonts/ttf/Carbon-Regular.ttf -->2,809<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -314,8 +479,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>The 26 new glyphs are unhinted, symbols stay upright in italics, and the Greek kerning is borrowed from Latin pairs, not designed.</dd></dl>
 <p class="links"><a href="carbon/">Open the Carbon specimen</a> <span class="file">Version 1.000</span></p>
 </article><article class="card doc" id="calcium">
-<div class="head"><span class="sym" style="font-family:'Calcium'">Ca</span><div><h3>Calcium</h3><p class="sub">Office · replaces Cambria</p></div></div>
-<p class="sample" style="font-family:'Calcium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 771 to 781 shared characters match in width per style across 4 directly compared styles. All line fields match.</dd>
+<div class="head"><span class="sym" style="font-family:'T-calcium','Calcium'">Ca</span><div><h3>Calcium</h3><p class="sub">Office · replaces Cambria</p></div></div>
+<p class="sample" style="font-family:'T-calcium','Calcium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 771 to 781 shared characters match in width per style across 4 directly compared styles. All line fields match.</dd>
 <dt>Built from</dt><dd>Caladea and Source Serif 4</dd>
 <dt>Styles</dt><dd>4 styles, <!-- facts:glyphs families/calcium/fonts/ttf/Calcium-Regular.ttf -->904<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -323,8 +488,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Hinting is now automatic, native readers have yet to review Greek and Cyrillic, a few stacked capitals have smaller top accents, and a few symbols are narrower than Caladea drew them.</dd></dl>
 <p class="links"><a href="calcium/">Open the Calcium specimen</a> <span class="file">Version 1.101</span></p>
 </article></div><h3 class="group">Interface</h3><div class="cards"><article class="card ui" id="selenium-ui">
-<div class="head"><span class="sym" style="font-family:'SeleniumUI'">Se</span><div><h3>Selenium UI</h3><p class="sub">Interface · replaces Segoe UI</p></div></div>
-<p class="sample" style="font-family:'SeleniumUI'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 564 to 568 shared characters match in width per style across 10 directly compared styles. All line fields match.</dd>
+<div class="head"><span class="sym" style="font-family:'T-selenium-ui','SeleniumUI'">Se</span><div><h3>Selenium UI</h3><p class="sub">Interface · replaces Segoe UI</p></div></div>
+<p class="sample" style="font-family:'T-selenium-ui','SeleniumUI'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 564 to 568 shared characters match in width per style across 10 directly compared styles. All line fields match.</dd>
 <dt>Built from</dt><dd>Selawik, Noto Sans and Source Sans 3</dd>
 <dt>Styles</dt><dd>10 static styles (Light, Semilight, Regular, Semibold, Bold, each with an italic) and 2 variable fonts (wght 300 to 700), <!-- facts:glyphs families/selenium-ui/fonts/ttf/SeleniumUI-Regular.ttf -->678<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -332,8 +497,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Greek and some Latin letters still use a ten degree slant, kerning was not tuned pair by pair, the variable fonts are unhinted, and Greek coverage is monotonic</dd></dl>
 <p class="links"><a href="selenium-ui/">Open the Selenium UI specimen</a> <span class="file">Version 1.104</span></p>
 </article></div><h3 class="group">Display</h3><div class="cards"><article class="card display" id="cesium">
-<div class="head"><span class="sym" style="font-family:'Cesium'">Cs</span><div><h3>Cesium</h3><p class="sub">Display · replaces Century Gothic</p></div></div>
-<p class="sample" style="font-family:'Cesium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 644 to 650 of 652 shared characters match in width across 4 directly compared styles. Some line fields differ.</dd>
+<div class="head"><span class="sym" style="font-family:'T-cesium','Cesium'">Cs</span><div><h3>Cesium</h3><p class="sub">Display · replaces Century Gothic</p></div></div>
+<p class="sample" style="font-family:'T-cesium','Cesium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 644 to 650 of 652 shared characters match in width across 4 directly compared styles. Some line fields differ.</dd>
 <dt>Built from</dt><dd>TeX Gyre Adventor</dd>
 <dt>Styles</dt><dd>4 styles, <!-- facts:glyphs families/cesium/fonts/ttf/Cesium-Regular.ttf -->1,801<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>GUST Font License</dd>
@@ -341,8 +506,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>The new Cyrillic has no Bulgarian or Serbian local forms and is not yet reviewed by a native reader; tall accented capitals, and Bold brackets, can clip in old Windows apps; kerned text is a little tighter than Century Gothic</dd></dl>
 <p class="links"><a href="cesium/">Open the Cesium specimen</a> <span class="file">Version 2.002</span></p>
 </article><article class="card display" id="copper">
-<div class="head"><span class="sym" style="font-family:'Copper'">Cu</span><div><h3>Copper</h3><p class="sub">Display · replaces Comic Sans MS, Comic Sans</p></div></div>
-<p class="sample" style="font-family:'Copper'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 586 to 592 of 598 shared characters match in width across 4 directly compared styles. All line fields match. Light has no direct counterpart.</dd>
+<div class="head"><span class="sym" style="font-family:'T-copper','Copper'">Cu</span><div><h3>Copper</h3><p class="sub">Display · replaces Comic Sans MS, Comic Sans</p></div></div>
+<p class="sample" style="font-family:'T-copper','Copper'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 586 to 592 of 598 shared characters match in width across 4 directly compared styles. All line fields match. Light has no direct counterpart.</dd>
 <dt>Built from</dt><dd>Comic Neue; Greek and Cyrillic from Playpen Sans</dd>
 <dt>Styles</dt><dd>6 styles (Light, Regular, Bold, each with italic), <!-- facts:glyphs families/copper/fonts/ttf/Copper-Regular.ttf -->688<!-- /facts --> glyphs in Regular</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -350,8 +515,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Tall accented capitals clip in old Windows apps; G and a few letters keep Comic Neue&#x27;s width; no native reader has reviewed the Greek and Cyrillic</dd></dl>
 <p class="links"><a href="copper/">Open the Copper specimen</a> <span class="file">Version 1.002</span></p>
 </article><article class="card display" id="iridium">
-<div class="head"><span class="sym" style="font-family:'Iridium'">Ir</span><div><h3>Iridium</h3><p class="sub">Display · replaces Impact</p></div></div>
-<p class="sample" style="font-family:'Iridium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 676 of 676 shared characters match in width across 1 directly compared style. All line fields match.</dd>
+<div class="head"><span class="sym" style="font-family:'T-iridium','Iridium'">Ir</span><div><h3>Iridium</h3><p class="sub">Display · replaces Impact</p></div></div>
+<p class="sample" style="font-family:'T-iridium','Iridium'">The quick brown fox jumps over the lazy dog 0123456789</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 676 of 676 shared characters match in width across 1 directly compared style. All line fields match.</dd>
 <dt>Built from</dt><dd>Anton; Greek and Cyrillic from Sofia Sans</dd>
 <dt>Styles</dt><dd>1 style (Regular), <!-- facts:glyphs families/iridium/fonts/ttf/Iridium-Regular.ttf -->1,650<!-- /facts --> glyphs</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -359,8 +524,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Symbols taken from Argon look lighter and rounder than the letters, and double line box drawing can show gaps at 9 to 11 px; no native reader has reviewed the Greek and Cyrillic</dd></dl>
 <p class="links"><a href="iridium/">Open the Iridium specimen</a> <span class="file">Version 1.002</span></p>
 </article></div><h3 class="group">Symbols</h3><div class="cards"><article class="card symbol" id="manganese-math">
-<div class="head"><span class="sym" style="font-family:'ManganeseMath'">Mn</span><div><h3>Manganese Math</h3><p class="sub">Symbols · replaces Cambria Math</p></div></div>
-<p class="sample fixed" style="font-family:'ManganeseMath'">∫₀^∞ e^(−x²) dx = √π ⁄ 2   ∑ ∂ ∇ ≤ ≠ ∈ ℝ</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 90 of 3569 shared characters match in width across 1 directly compared style. Some line fields differ.</dd>
+<div class="head"><span class="sym" style="font-family:'T-manganese-math','ManganeseMath'">Mn</span><div><h3>Manganese Math</h3><p class="sub">Symbols · replaces Cambria Math</p></div></div>
+<p class="sample fixed" style="font-family:'T-manganese-math','ManganeseMath'">∫₀^∞ e^(−x²) dx = √π ⁄ 2   ∑ ∂ ∇ ≤ ≠ ∈ ℝ</p><dl><dt>Width</dt><dd><span class="b pt">Partial</span> 90 of 3569 shared characters match in width across 1 directly compared style. Some line fields differ.</dd>
 <dt>Built from</dt><dd>STIX Two Math</dd>
 <dt>Styles</dt><dd>1 style (Regular), <!-- facts:glyphs families/manganese-math/fonts/ttf/ManganeseMath-Regular.ttf -->6,643<!-- /facts --> glyphs</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -368,8 +533,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Glyph widths are STIX&#x27;s; stretchy harpoon arrows are lighter than Cambria&#x27;s; typed accent sizes untested in Word; 17 math characters missing</dd></dl>
 <p class="links"><a href="manganese-math/">Open the Manganese Math specimen</a> <span class="file">Version 1.001</span></p>
 </article><article class="card symbol" id="iodine">
-<div class="head"><span class="sym" style="font-family:'Indium'">I</span><div><h3>Iodine</h3><p class="sub">Symbols · replaces Segoe Fluent Icons, Segoe MDL2 Assets</p></div></div>
-<p class="sample fixed" style="font-family:'Iodine'">           </p><p class="note">A fixed sample; this font has no Latin letters.</p><dl><dt>Width</dt><dd><span class="b pt">Partly matched</span> One em per icon with ink inside the cell</dd>
+<div class="head"><span class="sym" style="font-family:'T-indium','Indium'">I</span><div><h3>Iodine</h3><p class="sub">Symbols · replaces Segoe Fluent Icons, Segoe MDL2 Assets</p></div></div>
+<p class="sample fixed" style="font-family:'T-iodine','Iodine'">           </p><p class="note">A fixed sample; this font has no Latin letters.</p><dl><dt>Width</dt><dd><span class="b pt">Partly matched</span> One em per icon with ink inside the cell</dd>
 <dt>Built from</dt><dd>Impossible SDK</dd>
 <dt>Styles</dt><dd>1 style (Regular), <!-- facts:glyphs families/iodine/fonts/ttf/Iodine-Regular.ttf -->1,575<!-- /facts --> glyphs</dd>
 <dt>Licence</dt><dd>MIT</dd>
@@ -377,8 +542,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Four documented Segoe code points are still empty, and the icons look like Windows 11&#x27;s even in Windows 10 style apps.</dd></dl>
 <p class="links"><a href="iodine/">Open the Iodine specimen</a> <!-- facts:iodine-link --><a href="https://iodine.impossibleos.co/">All symbols and their names</a><!-- /facts --> <span class="file">Version 1.003</span></p>
 </article><article class="card symbol" id="tungsten-dings">
-<div class="head"><span class="sym" style="font-family:'Indium'">W</span><div><h3>Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3</h3><p class="sub">Symbols · replaces Wingdings, Wingdings 2, Wingdings 3</p></div></div>
-<p class="sample" style="font-family:'TungstenDings'">The quick brown fox jumps over the lazy dog 0123456789</p><p class="sample" style="font-family:'TungstenDings2'">The quick brown fox jumps over the lazy dog 0123456789</p><p class="sample" style="font-family:'TungstenDings3'">The quick brown fox jumps over the lazy dog 0123456789</p><p class="note">Typed letters show Wingdings symbols, as in Windows.</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 208 to 223 shared slots match in width per style across 3 directly compared styles. Some line fields differ.</dd>
+<div class="head"><span class="sym" style="font-family:'T-indium','Indium'">W</span><div><h3>Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3</h3><p class="sub">Symbols · replaces Wingdings, Wingdings 2, Wingdings 3</p></div></div>
+<p class="sample" style="font-family:'T-tungsten-dings','TungstenDings'">The quick brown fox jumps over the lazy dog 0123456789</p><p class="sample" style="font-family:'TungstenDings2'">The quick brown fox jumps over the lazy dog 0123456789</p><p class="sample" style="font-family:'TungstenDings3'">The quick brown fox jumps over the lazy dog 0123456789</p><p class="note">Typed letters show Wingdings symbols, as in Windows.</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 208 to 223 shared slots match in width per style across 3 directly compared styles. Some line fields differ.</dd>
 <dt>Built from</dt><dd>Noto Sans Symbols 2 and other Noto fonts</dd>
 <dt>Styles</dt><dd>3 families of 1 style each: <!-- facts:glyphs families/tungsten-dings/fonts/ttf/TungstenDings-Regular.ttf -->224<!-- /facts -->, <!-- facts:glyphs families/tungsten-dings/fonts/ttf/TungstenDings2-Regular.ttf -->218<!-- /facts --> and <!-- facts:glyphs families/tungsten-dings/fonts/ttf/TungstenDings3-Regular.ttf -->209<!-- /facts --> glyphs</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -386,8 +551,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Symbols are Noto&#x27;s drawings, a few are approximations, and screen readers and copy paste still see the typed letters.</dd></dl>
 <p class="links"><a href="tungsten-dings/">Open the Tungsten Dings specimen</a> <span class="file">Version 1.002</span></p>
 </article><article class="card symbol" id="rhodium-web">
-<div class="head"><span class="sym" style="font-family:'Indium'">Rh</span><div><h3>Rhodium Web</h3><p class="sub">Symbols · replaces Webdings</p></div></div>
-<p class="sample" style="font-family:'RhodiumWeb'">The quick brown fox jumps over the lazy dog 0123456789</p><p class="note">Typed letters show Webdings pictures.</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 223 of 223 shared slots match in width across 1 directly compared style. All line fields match.</dd>
+<div class="head"><span class="sym" style="font-family:'T-indium','Indium'">Rh</span><div><h3>Rhodium Web</h3><p class="sub">Symbols · replaces Webdings</p></div></div>
+<p class="sample" style="font-family:'T-rhodium-web','RhodiumWeb'">The quick brown fox jumps over the lazy dog 0123456789</p><p class="note">Typed letters show Webdings pictures.</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 223 of 223 shared slots match in width across 1 directly compared style. All line fields match.</dd>
 <dt>Built from</dt><dd>Noto Sans Symbols 2 and other Noto fonts</dd>
 <dt>Styles</dt><dd>1 style (Regular), <!-- facts:glyphs families/rhodium-web/fonts/ttf/RhodiumWeb-Regular.ttf -->224<!-- /facts --> glyphs</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -395,8 +560,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>Pictures are Noto&#x27;s drawings, a few are approximations, and screen readers and copy paste still see the typed letters.</dd></dl>
 <p class="links"><a href="rhodium-web/">Open the Rhodium Web specimen</a> <span class="file">Version 1.002</span></p>
 </article><article class="card symbol" id="sulfur-symbol">
-<div class="head"><span class="sym" style="font-family:'Indium'">S</span><div><h3>Sulfur Symbol</h3><p class="sub">Symbols · replaces Symbol</p></div></div>
-<p class="sample" style="font-family:'SulfurSymbol'">The quick brown fox jumps over the lazy dog 0123456789</p><p class="note">Typed letters show Symbol&#x27;s Greek and maths characters.</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 188 of 188 shared slots match in width across 1 directly compared style. Some line fields differ. The added Euro has no counterpart.</dd>
+<div class="head"><span class="sym" style="font-family:'T-indium','Indium'">S</span><div><h3>Sulfur Symbol</h3><p class="sub">Symbols · replaces Symbol</p></div></div>
+<p class="sample" style="font-family:'T-sulfur-symbol','SulfurSymbol'">The quick brown fox jumps over the lazy dog 0123456789</p><p class="note">Typed letters show Symbol&#x27;s Greek and maths characters.</p><dl><dt>Width</dt><dd><span class="b ok">Width match</span> 188 of 188 shared slots match in width across 1 directly compared style. Some line fields differ. The added Euro has no counterpart.</dd>
 <dt>Built from</dt><dd>STIX Two Math</dd>
 <dt>Styles</dt><dd>1 style (Regular), <!-- facts:glyphs families/sulfur-symbol/fonts/ttf/SulfurSymbol-Regular.ttf -->190<!-- /facts --> glyphs</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -404,8 +569,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>STIX strokes are a little heavier than Symbol&#x27;s, stacked up and down arrows show a small gap, and it was not tested in Word or Excel on Windows.</dd></dl>
 <p class="links"><a href="sulfur-symbol/">Open the Sulfur Symbol specimen</a> <span class="file">Version 1.002</span></p>
 </article><article class="card symbol" id="molybdenum">
-<div class="head"><span class="sym" style="font-family:'Indium'">Mo</span><div><h3>Molybdenum</h3><p class="sub">Symbols · replaces Marlett</p></div></div>
-<p class="sample" style="font-family:'Molybdenum'">The quick brown fox jumps over the lazy dog 0123456789</p><p class="note">Typed digits and letters show Marlett&#x27;s window controls.</p><dl><dt>Width</dt><dd><span class="b pt">Partly matched</span> Every glyph fills a one em square like Marlett, but positions and strokes are not measured against Marlett</dd>
+<div class="head"><span class="sym" style="font-family:'T-indium','Indium'">Mo</span><div><h3>Molybdenum</h3><p class="sub">Symbols · replaces Marlett</p></div></div>
+<p class="sample" style="font-family:'T-molybdenum','Molybdenum'">The quick brown fox jumps over the lazy dog 0123456789</p><p class="note">Typed digits and letters show Marlett&#x27;s window controls.</p><dl><dt>Width</dt><dd><span class="b pt">Partly matched</span> Every glyph fills a one em square like Marlett, but positions and strokes are not measured against Marlett</dd>
 <dt>Built from</dt><dd>None (all new drawings)</dd>
 <dt>Styles</dt><dd>1 style (Regular), <!-- facts:glyphs families/molybdenum/fonts/ttf/Molybdenum-Regular.ttf -->38<!-- /facts --> glyphs</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -413,8 +578,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>At 13 and 16 px in Windows GDI, all 36 symbols match Marlett advances and ink edges within one pixel. Other sizes can differ.</dd></dl>
 <p class="links"><a href="molybdenum/">Open the Molybdenum specimen</a> <span class="file">Version 1.001</span></p>
 </article></div><h3 class="group">Emoji and CJK</h3><div class="cards"><article class="card world" id="neon">
-<div class="head"><span class="sym" style="font-family:'Indium'">Ne</span><div><h3>Neon</h3><p class="sub">Emoji and CJK · replaces Segoe UI Emoji</p></div></div>
-<p class="sample fixed" style="font-family:'Neon'">😀 🎉 🌍 🚀 ❤ 👍 🍕 🐱</p><p class="note">A fixed sample; this font has no Latin letters.</p><dl><dt>Width</dt><dd><span class="b no">Not a width match</span> Emoji advances are Noto&#x27;s 1.245 em, not Segoe UI Emoji&#x27;s, so lines with many emoji can be slightly longer or shorter</dd>
+<div class="head"><span class="sym" style="font-family:'T-indium','Indium'">Ne</span><div><h3>Neon</h3><p class="sub">Emoji and CJK · replaces Segoe UI Emoji</p></div></div>
+<p class="sample fixed" style="font-family:'T-neon','Neon'">😀 🎉 🌍 🚀 ❤ 👍 🍕 🐱</p><p class="note">A fixed sample; this font has no Latin letters.</p><dl><dt>Width</dt><dd><span class="b no">Not a width match</span> Emoji advances are Noto&#x27;s 1.245 em, not Segoe UI Emoji&#x27;s, so lines with many emoji can be slightly longer or shorter</dd>
 <dt>Built from</dt><dd>Noto Color Emoji</dd>
 <dt>Styles</dt><dd>1 style (Regular) in two builds: COLRv1 TTF with <!-- facts:glyphs families/neon/fonts/ttf/Neon-Regular.ttf -->42,701<!-- /facts --> glyphs and a CBDT bitmap TTF with <!-- facts:glyphs families/neon/fonts/bitmap/Neon-Bitmap.ttf -->4,046<!-- /facts --> glyphs, plus a COLRv1 WOFF2</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -422,8 +587,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <dt>Rough edges</dt><dd>265 of the newest emoji have no outline fallback, the bitmap build has no text style variants, and the art is Google&#x27;s, not Segoe&#x27;s.</dd></dl>
 <p class="links"><a href="neon/">Open the Neon specimen</a> <span class="file">Version 1.000</span></p>
 </article><article class="card world" id="neodymium">
-<div class="head"><span class="sym" style="font-family:'Neodymium'">Nd</span><div><h3>Neodymium</h3><p class="sub">Emoji and CJK · replaces Microsoft YaHei, DengXian, JhengHei, Meiryo, Yu Gothic, Malgun Gothic, MS Gothic and 8 more CJK fonts</p></div></div>
-<p class="sample fixed" style="font-family:'Neodymium'">设置 › 显示 › 缩放与布局</p><p class="note">A fixed sample in Neodymium SC.</p><dl><dt>Width</dt><dd><span class="b no">Not a width match</span> Not metric compatible with the Windows CJK fonts: ideographs, kana and hangul keep their 1 em width, but Latin, digits and line spacing differ</dd>
+<div class="head"><span class="sym" style="font-family:'T-neodymium','Neodymium'">Nd</span><div><h3>Neodymium</h3><p class="sub">Emoji and CJK · replaces Microsoft YaHei, DengXian, JhengHei, Meiryo, Yu Gothic, Malgun Gothic, MS Gothic and 8 more CJK fonts</p></div></div>
+<p class="sample fixed" style="font-family:'T-neodymium','Neodymium'">设置 › 显示 › 缩放与布局</p><p class="note">A fixed sample in Neodymium SC.</p><dl><dt>Width</dt><dd><span class="b no">Not a width match</span> Not metric compatible with the Windows CJK fonts: ideographs, kana and hangul keep their 1 em width, but Latin, digits and line spacing differ</dd>
 <dt>Built from</dt><dd>Noto Sans CJK</dd>
 <dt>Styles</dt><dd>3 static collections (Light 10 faces, Regular and Bold 15 faces each) and 1 variable collection of 10 faces (weight 100 to 900), <!-- facts:glyphs families/neodymium/fonts/otc/Neodymium-Regular.ttc -->65,535<!-- /facts --> glyphs per face</dd>
 <dt>Licence</dt><dd>OFL 1.1</dd>
@@ -432,10 +597,22 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 <p class="links"><a href="neodymium/">Open the Neodymium specimen</a> <span class="file">Version 1.001</span></p>
 </article></div>
 </div></section>
+<section id="document"><div class="w">
+<h2>One document, both ways</h2>
+<p class="lead">This document asks for Windows fonts by name, as an app does. First you see the families that answer on Impossible OS. The switch asks your own computer for the Windows fonts.</p>
+<p><button type="button" id="windows" aria-pressed="false" hidden>Show the fonts of this computer</button> <span id="windows-state" role="status"></span></p>
+<div class="doc-sample">
+<p data-windows="Segoe UI" style="--ours:'T-selenium-ui','SeleniumUI';--theirs:'W-0';font-size:30px;font-weight:400">The quarterly report<small>Segoe UI</small></p>
+<p data-windows="Calibri" style="--ours:'T-carbon','Carbon';--theirs:'W-1';font-size:18px">Sales rose in every region. The northern office opened 14 new branches, and each one passed its first inspection.<small>Calibri</small></p>
+<p data-windows="Times New Roman" style="--ours:'T-titanium','Titanium';--theirs:'W-2';font-size:18px">A document that was set in Times New Roman keeps its lines and its pages, because each letter is as wide as before.<small>Times New Roman</small></p>
+<p data-windows="Consolas" style="--ours:'T-nickel-mono','NickelMono';--theirs:'W-3';font-size:16px">total = sum(region.sales for region in regions)<small>Consolas</small></p>
+<p data-windows="Cambria Math" style="--ours:'T-manganese-math','ManganeseMath';--theirs:'W-4';font-size:22px">∫₀^∞ e^(−x²) dx = √π ⁄ 2<small>Cambria Math</small></p>
+<p data-windows="Segoe Fluent Icons" style="--ours:'T-iodine','Iodine';--theirs:'W-5';font-size:28px">&#xE80F; &#xE713; &#xE721; &#xE72D;<small>Segoe Fluent Icons</small></p>
+</div></div></section>
 <section id="map"><div class="w">
 <h2>Substitution map</h2>
 <p class="lead">Which Impossible OS font stands in for each font apps and documents ask for. Width comparisons cover only directly measured styles. Kerning, shaping and fallback can change line breaks.</p>
-<table class="stack"><thead><tr><th>Replaces</th><th>Impossible OS font</th><th>Widths</th><th>Licence</th></tr></thead><tbody><tr><td>Arial, Helvetica</td><td style="font-family:'Argon'">Argon</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Times New Roman, Times</td><td style="font-family:'Titanium'">Titanium</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Courier New, Courier</td><td style="font-family:'CobaltMono'">Cobalt Mono</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Terminal fallback, console, default monospace</td><td style="font-family:'TelluriumMono'">Tellurium Mono</td><td><span class="b na">No match possible</span></td><td>OFL 1.1</td></tr><tr><td>Calibri</td><td style="font-family:'Carbon'">Carbon</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Cambria</td><td style="font-family:'Calcium'">Calcium</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Georgia</td><td style="font-family:'Germanium'">Germanium</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Verdana</td><td style="font-family:'Vanadium'">Vanadium</td><td><span class="b pt">Partial</span></td><td>Bitstream Vera and Arev</td></tr><tr><td>Segoe UI</td><td style="font-family:'SeleniumUI'">Selenium UI</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Inter (and the default sans-serif)</td><td style="font-family:'Indium'">Indium</td><td><span class="b na">Not a stand-in</span></td><td>OFL 1.1</td></tr><tr><td>Consolas</td><td style="font-family:'NickelMono'">Nickel Mono</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Arial Narrow</td><td style="font-family:'ArgonNarrow'">Argon Narrow</td><td><span class="b ok">Width match</span></td><td>GPL-2.0 with font exception</td></tr><tr><td>Palatino Linotype, Palatino, Book Antiqua</td><td style="font-family:'Platinum'">Platinum</td><td><span class="b ok">Width match</span></td><td>GUST Font License</td></tr><tr><td>Garamond</td><td style="font-family:'Gold'">Gold</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Century Gothic</td><td style="font-family:'Cesium'">Cesium</td><td><span class="b pt">Partial</span></td><td>GUST Font License</td></tr><tr><td>Comic Sans MS, Comic Sans</td><td style="font-family:'Copper'">Copper</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Cambria Math</td><td style="font-family:'ManganeseMath'">Manganese Math</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Segoe Fluent Icons, Segoe MDL2 Assets</td><td style="font-family:'Indium'">Iodine</td><td><span class="b pt">Partly matched</span></td><td>MIT</td></tr><tr><td>Segoe UI Emoji</td><td style="font-family:'Indium'">Neon</td><td><span class="b no">Not a width match</span></td><td>OFL 1.1</td></tr><tr><td>Microsoft YaHei, DengXian, JhengHei, Meiryo, Yu Gothic, Malgun Gothic, MS Gothic and 8 more CJK fonts</td><td style="font-family:'Neodymium'">Neodymium</td><td><span class="b no">Not a width match</span></td><td>OFL 1.1</td></tr><tr><td>Wingdings, Wingdings 2, Wingdings 3</td><td style="font-family:'Indium'">Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Webdings</td><td style="font-family:'Indium'">Rhodium Web</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Symbol</td><td style="font-family:'Indium'">Sulfur Symbol</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Marlett</td><td style="font-family:'Indium'">Molybdenum</td><td><span class="b pt">Partly matched</span></td><td>OFL 1.1</td></tr><tr><td>Tahoma</td><td style="font-family:'Thallium'">Thallium</td><td><span class="b pt">Partial</span></td><td>Bitstream Vera and Arev</td></tr><tr><td>Trebuchet MS</td><td style="font-family:'Terbium'">Terbium</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Lucida Console</td><td style="font-family:'LutetiumMono'">Lutetium Mono</td><td><span class="b pt">Partial</span></td><td>Bitstream Vera</td></tr><tr><td>Impact</td><td style="font-family:'Iridium'">Iridium</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Franklin Gothic Book, Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond</td><td style="font-family:'Francium'">Francium</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Bahnschrift</td><td style="font-family:'Barium'">Barium</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Arial Rounded MT Bold</td><td style="font-family:'ArgonRounded'">Argon Rounded</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Bookman Old Style</td><td style="font-family:'Boron'">Boron</td><td><span class="b pt">Partial</span></td><td>GUST Font License</td></tr><tr><td>Century Schoolbook</td><td style="font-family:'Cerium'">Cerium</td><td><span class="b pt">Partial</span></td><td>GUST Font License</td></tr><tr><td>Sitka (Small, Text, Subheading, Heading, Display, Banner)</td><td style="font-family:'Silicon'">Silicon</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Terminal (bitmap)</td><td style="font-family:'Bismuth'">Bismuth</td><td><span class="b na">No match possible</span></td><td>OFL 1.1</td></tr></tbody></table>
+<table class="stack"><thead><tr><th>Replaces</th><th>Impossible OS font</th><th>Widths</th><th>Licence</th></tr></thead><tbody><tr><td>Arial, Helvetica</td><td style="font-family:'T-argon','Argon'">Argon</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Times New Roman, Times</td><td style="font-family:'T-titanium','Titanium'">Titanium</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Courier New, Courier</td><td style="font-family:'T-cobalt-mono','CobaltMono'">Cobalt Mono</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Terminal fallback, console, default monospace</td><td style="font-family:'T-tellurium-mono','TelluriumMono'">Tellurium Mono</td><td><span class="b na">No match possible</span></td><td>OFL 1.1</td></tr><tr><td>Calibri</td><td style="font-family:'T-carbon','Carbon'">Carbon</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Cambria</td><td style="font-family:'T-calcium','Calcium'">Calcium</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Georgia</td><td style="font-family:'T-germanium','Germanium'">Germanium</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Verdana</td><td style="font-family:'T-vanadium','Vanadium'">Vanadium</td><td><span class="b pt">Partial</span></td><td>Bitstream Vera and Arev</td></tr><tr><td>Segoe UI</td><td style="font-family:'T-selenium-ui','SeleniumUI'">Selenium UI</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Inter (and the default sans-serif)</td><td style="font-family:'T-indium','Indium'">Indium</td><td><span class="b na">Not a stand-in</span></td><td>OFL 1.1</td></tr><tr><td>Consolas</td><td style="font-family:'T-nickel-mono','NickelMono'">Nickel Mono</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Arial Narrow</td><td style="font-family:'T-argon-narrow','ArgonNarrow'">Argon Narrow</td><td><span class="b ok">Width match</span></td><td>GPL-2.0 with font exception</td></tr><tr><td>Palatino Linotype, Palatino, Book Antiqua</td><td style="font-family:'T-platinum','Platinum'">Platinum</td><td><span class="b ok">Width match</span></td><td>GUST Font License</td></tr><tr><td>Garamond</td><td style="font-family:'T-gold','Gold'">Gold</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Century Gothic</td><td style="font-family:'T-cesium','Cesium'">Cesium</td><td><span class="b pt">Partial</span></td><td>GUST Font License</td></tr><tr><td>Comic Sans MS, Comic Sans</td><td style="font-family:'T-copper','Copper'">Copper</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Cambria Math</td><td style="font-family:'T-manganese-math','ManganeseMath'">Manganese Math</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Segoe Fluent Icons, Segoe MDL2 Assets</td><td style="font-family:'T-indium','Indium'">Iodine</td><td><span class="b pt">Partly matched</span></td><td>MIT</td></tr><tr><td>Segoe UI Emoji</td><td style="font-family:'T-indium','Indium'">Neon</td><td><span class="b no">Not a width match</span></td><td>OFL 1.1</td></tr><tr><td>Microsoft YaHei, DengXian, JhengHei, Meiryo, Yu Gothic, Malgun Gothic, MS Gothic and 8 more CJK fonts</td><td style="font-family:'T-neodymium','Neodymium'">Neodymium</td><td><span class="b no">Not a width match</span></td><td>OFL 1.1</td></tr><tr><td>Wingdings, Wingdings 2, Wingdings 3</td><td style="font-family:'T-indium','Indium'">Tungsten Dings, Tungsten Dings 2, Tungsten Dings 3</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Webdings</td><td style="font-family:'T-indium','Indium'">Rhodium Web</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Symbol</td><td style="font-family:'T-indium','Indium'">Sulfur Symbol</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Marlett</td><td style="font-family:'T-indium','Indium'">Molybdenum</td><td><span class="b pt">Partly matched</span></td><td>OFL 1.1</td></tr><tr><td>Tahoma</td><td style="font-family:'T-thallium','Thallium'">Thallium</td><td><span class="b pt">Partial</span></td><td>Bitstream Vera and Arev</td></tr><tr><td>Trebuchet MS</td><td style="font-family:'T-terbium','Terbium'">Terbium</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Lucida Console</td><td style="font-family:'T-lutetium-mono','LutetiumMono'">Lutetium Mono</td><td><span class="b pt">Partial</span></td><td>Bitstream Vera</td></tr><tr><td>Impact</td><td style="font-family:'T-iridium','Iridium'">Iridium</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Franklin Gothic Book, Franklin Gothic Medium, Franklin Gothic Demi, Franklin Gothic Heavy, Franklin Gothic Medium Cond, Franklin Gothic Demi Cond</td><td style="font-family:'T-francium','Francium'">Francium</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Bahnschrift</td><td style="font-family:'T-barium','Barium'">Barium</td><td><span class="b ok">Width match</span></td><td>OFL 1.1</td></tr><tr><td>Arial Rounded MT Bold</td><td style="font-family:'T-argon-rounded','ArgonRounded'">Argon Rounded</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Bookman Old Style</td><td style="font-family:'T-boron','Boron'">Boron</td><td><span class="b pt">Partial</span></td><td>GUST Font License</td></tr><tr><td>Century Schoolbook</td><td style="font-family:'T-cerium','Cerium'">Cerium</td><td><span class="b pt">Partial</span></td><td>GUST Font License</td></tr><tr><td>Sitka (Small, Text, Subheading, Heading, Display, Banner)</td><td style="font-family:'T-silicon','Silicon'">Silicon</td><td><span class="b pt">Partial</span></td><td>OFL 1.1</td></tr><tr><td>Terminal (bitmap)</td><td style="font-family:'T-bismuth','Bismuth'">Bismuth</td><td><span class="b na">No match possible</span></td><td>OFL 1.1</td></tr></tbody></table>
 <div class="code"><div class="bar"><h3>Linux and BSD: fontconfig</h3><button type="button" data-copy="conf">Copy</button></div>
 <p>Save as 45-impossible-os-fonts.conf in /etc/fonts/conf.d/, then run fc-cache -f. It also makes Indium the default sans-serif, Titanium the default serif, Tellurium Mono the default monospace and Neon the default emoji font, and picks the right Neodymium face for Chinese, Japanese and Korean. Use it instead of the per-family files, not alongside them.</p>
 <div role="status" id="conf-feedback"></div><pre id="conf" tabindex="0">&lt;?xml version=&quot;1.0&quot;?&gt;
@@ -775,4 +952,4 @@ for(const button of document.querySelectorAll('[data-copy]')){
   });
 }
 }</script>
-</body></html>
+<script src="assets/showcase.js" defer></script></body></html>

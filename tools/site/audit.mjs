@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { lstatSync, readdirSync, readFileSync } from 'node:fs';
+import { lstatSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -72,6 +72,7 @@ function inspect(address) {
   for (const el of document.querySelectorAll('body *')) {
     if (!el.clientWidth || !el.clientHeight || el.matches('input, textarea, select')) continue;
     const css = getComputedStyle(el);
+    if (css.clipPath === 'inset(50%)' && el.clientWidth <= 1) continue;  // Text for screen readers alone.
     if ((['hidden','clip'].includes(css.overflowX) && el.scrollWidth > el.clientWidth + 1) ||
         (['hidden','clip'].includes(css.overflowY) && el.scrollHeight > el.clientHeight + 1))
       report('clipping', el, [el.scrollWidth, el.clientWidth, el.scrollHeight, el.clientHeight]);
@@ -164,11 +165,61 @@ async function scan(evaluate, address, report) {
   return evidence;
 }
 
+// The states that a page takes by itself or by a choice: each is as readable as the page at rest.
+export const LOOKED = ['', 'argon', 'selenium-ui', 'barium', 'iodine', 'neodymium'];
+
+export async function states(page, slug, width, scan, report) {
+  const at = name => (rule, target, detail) => report(rule, target, name + ': ' + detail);
+  if (!slug) {
+    const menu = page.locator('.ptable details summary');
+    if (await menu.isVisible()) {
+      await menu.click();
+      await page.locator('.ptable details a').first().waitFor();
+      await scan(at('open menu'));
+      await page.keyboard.press('Escape');
+    }
+    await page.locator('#find').fill('zzz');
+    await page.locator('article.card').first().waitFor({state:'hidden'});
+    await scan(at('empty search'));
+    await page.locator('#clear').click();
+  } else if (slug === 'argon') {
+    await page.route('**/*.woff2', route => route.abort());
+    const style = page.locator('#ifv [data-ifv="style"]');
+    await style.selectOption(await style.locator('option').last().getAttribute('value'));
+    await page.locator('#ifv [data-ifv="retry"]').waitFor();
+    await scan((rule, ...rest) => { if (rule !== 'font') at('failed font')(rule, ...rest); });
+    await page.unroute('**/*.woff2');
+    await page.locator('#ifv [data-ifv="retry"]').click();
+    await page.locator('#ifv [data-ifv="retry"]').waitFor({state:'hidden'});
+  }
+  if (width !== 1280 || !LOOKED.includes(slug)) return;
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const moving = await page.evaluate(() => [...document.querySelectorAll('body *')].filter(el => {
+    const css = getComputedStyle(el);
+    return [css.transitionDuration, css.animationDuration].some(time => time.split(',').some(one => parseFloat(one) > 0));
+  }).length);
+  if (moving) report('motion', file(slug), moving + ' elements move with reduced motion');
+  await page.setViewportSize({width:640, height:425});  // What 200 percent zoom leaves of 1280 pixels.
+  await scan(at('zoom 200 percent'));
+}
+
+// What a page may load before the visitor chooses anything. A specimen has its own fonts, which are not counted here.
+export const LIMITS = {start:1_500_000, view:1_000_000};
+
+export function weigh(slug, loaded, report) {
+  const own = slug ? loaded.filter(([name]) => /^(type|assets)\//.test(name)) : loaded;
+  const total = own.reduce((sum, [, size]) => sum + size, 0), limit = slug ? LIMITS.view : LIMITS.start;
+  if (total > limit) report('weight', file(slug), total + ' bytes before a choice, the limit is ' + limit);
+  const fonts = own.filter(([name]) => name.startsWith('type/'));
+  if (fonts.length > 1) report('weight', file(slug), 'more than one style before a choice: ' + fonts.map(([name]) => name));
+}
+
 export async function check(browser, files, slug, width, colorScheme, report) {
   const context = await browser.newContext({viewport:{width,height:850}, colorScheme,
     offline:true, serviceWorkers:'block', acceptDownloads:false});
   try {
     context.setDefaultTimeout(5000);
+    const loaded = [];
     await context.routeWebSocket('**/*', socket => {
       report('network', 'WebSocket', 'blocked');
       socket.close();
@@ -180,20 +231,27 @@ export async function check(browser, files, slug, width, colorScheme, report) {
         report('network', url.pathname, 'blocked');
         return route.abort();
       }
+      loaded.push([decodeURIComponent(url.pathname.slice(1)), statSync(path).size]);
       await route.fulfill({path, headers:{
-        'Content-Security-Policy': "default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline' 'unsafe-eval'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'",
+        'Content-Security-Policy': "default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; font-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'",
         'X-DNS-Prefetch-Control':'off',
       }});
     });
     const page = await context.newPage();
     page.on('pageerror', e => report('script', 'page', e.message));
-    page.on('console', msg => { if (msg.type() === 'error') report('console', 'page', msg.text()); });
+    let broken = false;  // A font that is taken away on purpose is an error of the browser, not of the page.
+    page.on('console', msg => { if (msg.type() === 'error' && !(broken && /ERR_FAILED/.test(msg.text()))) report('console', 'page', msg.text()); });
     await page.goto(origin + '/' + file(slug));
     const evaluate = await measurements(context, page);
     await navigation(evaluate,files,slug,report);
-    const audit = () => scan(evaluate, 'https://fonts.impossibleos.co/' + (slug ? slug + '/' : ''), report);
+    const audit = (told = report) => scan(evaluate, 'https://fonts.impossibleos.co/' + (slug ? slug + '/' : ''), told);
+    if (slug) await page.waitForFunction(() => /^You see /.test(
+      document.getElementById('ifv')?.shadowRoot.querySelector('[data-ifv=state]').textContent));
+    weigh(slug, loaded, report);  // Before the audit, which reads the style sheets again.
     const evidence = await audit();
-    await exercise(page, slug, audit, evaluate, report);
+    await exercise(page, slug, () => audit(), evaluate, report);
+    broken = slug === 'argon';
+    await states(page, slug, width, audit, report);
     return evidence;
   } finally {
     await context.close();
@@ -210,7 +268,7 @@ export function verify(results) {
   assert.equal(remaining.size, 0, 'missing result ' + [...remaining][0]);
 }
 
-export async function audit(path, run = check, timeout = 90000) {
+export async function audit(path, run = check, timeout = 180000) {
   const files = inventory(path), results = [];
   let failures = 0, interrupted = false, browser;
   const stop = () => { interrupted = true; void browser?.close(); };
@@ -218,7 +276,12 @@ export async function audit(path, run = check, timeout = 90000) {
   for (const signal of signals) process.on(signal, stop);
   try {
     browser = await chromium.launch({handleSIGINT:false, handleSIGTERM:false, handleSIGHUP:false});
-    for (const slug of ['', ...slugs]) for (const width of [360,1280]) for (const theme of ['light','dark']) {
+    const views = ['', ...slugs].flatMap(slug => [360,1280].flatMap(width => ['light','dark'].map(theme => [slug,width,theme])));
+    const lane = async () => {
+      for (let view; !interrupted && (view = views.shift());) await one(...view);
+      assert(!interrupted, 'interrupted');
+    };
+    const one = async (slug, width, theme) => {
       const key = [file(slug),width,theme].join(' ');
       const report = (rule, target, detail) => {
         failures++;
@@ -226,7 +289,6 @@ export async function audit(path, run = check, timeout = 90000) {
       };
       let timer;
       try {
-        assert(!interrupted, 'interrupted');
         const measured = await Promise.race([run(browser, files, slug, width, theme, report),
           new Promise((_, reject) => { timer = setTimeout(() => reject(Error('timeout')), timeout); })]);
         assert(!interrupted && browser.isConnected(), 'interrupted or browser closed');
@@ -236,12 +298,14 @@ export async function audit(path, run = check, timeout = 90000) {
         results.push(actual);
         console.log(key);
       } catch (error) {
-        report('audit', 'page', error.message);
+        if (!interrupted) report('audit', 'page', error.message);
+        interrupted = true;  // The other lane ends too, and its page closes with the browser.
         throw error;
       } finally {
         clearTimeout(timer);
       }
-    }
+    };
+    await Promise.all([lane(), lane()]);
     verify(results);
     assert.equal(failures, 0, failures + ' accessibility failures');
     console.log(results.length + ' combinations passed');

@@ -24,7 +24,26 @@ li{margin:6px 0} code{font-size:13px}
 <link rel="canonical" href="https://fonts.impossibleos.co/iridium/">
 <meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">
 </head><body>
-<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/iridium.zip">Download Iridium (ZIP)</a> from the latest release. The preview may be newer.</span></div><main>
+<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/iridium.zip">Download Iridium (ZIP)</a> from the latest release. The preview may be newer.</span></div><div id="ifv"><template shadowrootmode="open"><link rel="stylesheet" href="../assets/showcase.css">
+<section aria-label="Try Iridium">
+<h2>Try Iridium</h2>
+<div class="row"><label>Style <select data-ifv="style"><option value="0">Iridium</option></select></label>
+<label>Size <input type="range" min="9" max="160" value="32" data-ifv="size"> <output data-ifv="px">32px</output></label>
+<button type="button" data-ifv="reset">Start again</button></div>
+<div class="row axes" data-ifv="axes"></div>
+<label class="text">Your text <textarea rows="2" spellcheck="false" data-ifv="text">The quick brown fox jumps over the lazy dog 0123456789</textarea></label>
+<p class="note"><span role="status" data-ifv="state"></span> <button type="button" hidden data-ifv="heavy"></button><button type="button" hidden data-ifv="retry">Try again</button></p>
+<div class="sheet" tabindex="0" role="group" aria-label="Your text in Iridium"><div class="out" data-ifv="out"></div><div class="over" aria-hidden="true" hidden data-ifv="over"></div></div>
+<p class="note" role="status" data-ifv="missing"></p>
+<div class="row" role="group" aria-label="Scripts"><button type="button" data-script="Cyrl" data-sample="Съешь ещё этих булок">Cyrillic</button><button type="button" data-script="Grek" data-sample="Ξεσκεπάζω την ψυχή">Greek</button><button type="button" data-script="Latn" data-sample="Hamburgefonstiv">Latin</button></div>
+<div class="row" hidden data-ifv="overlay"><label>Windows font <select data-ifv="windows"></select></label>
+<button type="button" aria-pressed="false" data-ifv="lay">Lay the font of this computer over it</button> <span role="status" data-ifv="difference"></span></div>
+<p hidden><button type="button" aria-expanded="false" data-ifv="all">Show all 1 styles, 0.1 MB</button></p>
+<ul class="every" hidden data-ifv="every"></ul>
+<details><summary>Font files and licence</summary><ul class="files"><li><a href="f/Iridium-Regular.woff2" download>Iridium</a></li></ul><p>Licence: <a href="OFL.txt">OFL.txt</a></p></details>
+</section><script type="application/json">{"name":"Iridium","sample":"The quick brown fox jumps over the lazy dog 0123456789","word":"Handgloves 28","start":0,"none":"../assets/none.woff2","styles":[{"file":"f/Iridium-Regular.woff2","label":"Iridium","bytes":92648,"windows":["Impact"]}]}</script></template></div>
+<script src="../assets/showcase.js" defer></script>
+<!-- specimen --><main>
 <h1>Iridium</h1>
 <p class=lead>A heavy, tightly spaced condensed display sans for headlines and posters. It stands in for Impact: every character the two share has Impact&#x27;s width, and lines are spaced like Impact&#x27;s.</p>
 <p class=meta>Version 1.002 · Impossible OS · Based on Anton 2.116 · SIL Open Font License 1.1 · Stands in for Impact</p>
@@ -55,4 +74,4 @@ li{margin:6px 0} code{font-size:13px}
 <h2>Substitution</h2>
 <p>Impact → Iridium</p>
 <p class=meta>Fontconfig and Windows FontSubstitutes files are in the family's <code>substitution/</code> folder. Fonts served from <code>f/</code>; their licences are in <code>f/OFL.txt</code> and <code>f/OFL-base.txt</code>.</p>
-</main></body></html>
+</main><!-- /specimen --></body></html>

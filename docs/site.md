@@ -13,6 +13,25 @@ Edit specimen markup, comparison fonts and other original resources in `families
 
 The builder locks the checkout directory during publication. On failure, correct the reported path and rerun. Inspect unexpected files manually. A failed write leaves earlier replacements complete. A stopped writer's staging file in ignored `build/` is outside the site and never reused.
 
+## The periodic table and the family views
+
+`tools/showcase.py` generates the start page's table, its list and the part of each family page above the specimen. `tools/site.py build` writes them, and `check` refuses a stale one. Everything comes from `pack/families.json`, `system/manifest.json` and the fonts. One file is written by hand: `site/elements.json`, with the place of all 118 elements, and for each family its element, its group and the style that its tile shows. A new family needs one entry there, or the build stops and names it.
+
+The build writes four kinds of files. Do not edit them.
+
+| Files | What they are |
+| --- | --- |
+| `site/assets/tiles/` | A small font for each family with the letters of its tile |
+| `site/type/<family>/` | Each web font that the specimen of the family does not already publish |
+| `site/assets/showcase.js`, `showcase.css` | Copies of the sources in `tools/site/` |
+| `site/<family>/index.html` | The view and the specimen between two markers |
+
+The view stands in a shadow root, so its styles and names cannot touch the specimen. The specimen between the markers equals `families/<slug>/specimen/index.html` with the links that the publisher adds.
+
+The overlay asks the visitor's computer for a Windows font by its name. No such font is on the site, and no measured width is published. The page says "the font your computer gives for" that name, because it cannot know more. It shows no difference when the font is missing, lacks a letter or equals the default font.
+
+`tests/test_showcase.py` walks every style and axis in Chromium, Firefox and WebKit. Install them once with `uv run --no-project --with-requirements tools/requirements.txt python -m playwright install --only-shell chromium firefox webkit`. `tools/site/audit.mjs` holds the limits of what a page loads before a choice: 1.5 MB for the start page, 1 MB and one style for a view. The view of Neodymium opens with its language samples, and its five full fonts wait for a button that shows their size. The large font of Neon does not wait, because the specimen on the same page loads it anyway.
+
 ## Downloads
 
 Release assets belong to the tagged commit. The README and each published specimen link to the latest stable release. The preview tracks main and can be newer. The release description and each family archive's `docs/README.md` identify what was downloaded. Keep the local specimens independent of GitHub and the index free of archive links.
@@ -36,9 +55,9 @@ python3 tools/site_live.py
 python3 tools/site_live.py about
 ```
 
-The first compares every live file with the checkout. The second compares the About box on GitHub with `pack/about.json`, and `about --repair` sets it with your own GitHub login. Exit 0 means equal, 1 names each difference, and 2 means that something could not be read.
+The first compares every live file with the checkout, and names the family and style of a font. `python3 tools/site_live.py styles` compares each web font with its desktop font, table by table and outline by outline, which takes some minutes, and tells whether the README picture shows that style and is still true. The five web fonts of Neodymium are regional parts of one large font, so there the names, axes, characters and widths are compared. The second command compares the About box on GitHub with `pack/about.json`, and `about --repair` sets it with your own GitHub login. Exit 0 means equal, 1 names each difference, and 2 means that something could not be read.
 
-`.github/workflows/site-live.yml` runs `tools/site_live.py repair` once a day. It may change `README.md`, `site/index.html`, `site/family.json` and the digests of these files under `docs/reviews/02-fonts/`, and it may start the Pages workflow. It commits as `github-actions[bot]`. If main moves on or a publication is under way, it leaves the work to the next run. Such a run ends with the line `DEFERRED` and has checked nothing. A run that did the comparison ends with `VERIFIED` and the commit. It waits for the publication that it started itself, which it knows by the name of the run, and that one must succeed for the commit that the job checked. What it cannot repair goes into one issue, which it updates each day and closes when all is right. A run that stops early names the place in the same issue. To start it by hand run `gh workflow run site-live.yml`. To stop it run `gh workflow disable site-live.yml`.
+`.github/workflows/site-live.yml` runs `tools/site_live.py repair` once a day. It builds the site and the README pictures again. It may change `README.md`, `site/index.html`, `site/family.json`, the family pages, `site/type/`, the tile fonts, the two copies of the showcase, the two banners with their `inputs.json`, and the digests of these files under `docs/reviews/02-fonts/`. It may start the Pages workflow. A wrong font, specimen, guide or version is never touched: it goes into the issue with its family and style. A part that cannot be made leaves nothing behind. It commits as `github-actions[bot]`. If main moves on or a publication is under way, it leaves the work to the next run. Such a run ends with the line `DEFERRED` and has checked nothing. A run that did the comparison ends with `VERIFIED` and the commit. The whole work has 70 minutes, and writing the issue ten more. It waits for the publication that it started itself, which it knows by the name of the run, and that one must succeed for the commit that the job checked. What it cannot repair goes into one issue, which it updates each day and closes when all is right. A run that stops early names the place in the same issue. To start it by hand run `gh workflow run site-live.yml`. To stop it run `gh workflow disable site-live.yml`.
 
 ## Reading and testing the pages
 
@@ -53,13 +72,13 @@ node tools/site/audit.mjs site
 python3 tests/site_label.py
 ```
 
-Each run renders the index and every specimen in fresh offline Chromium contexts at 360 and 1280 CSS pixels in both colour schemes. A successful audit prints 144 distinct results. A diagnostic identifies the page, width, scheme, rule and element. Fix the family specimen and its generator or template together, rebuild and run the checks again. The audit only reads the site. Pack runs the fault tests and the audit. The separate label job removes the index sample label in a temporary copy and expects the CLI to exit 1 with findings for that control in all four combinations. Pages independently checks and audits the exact files before upload.
+Each run renders the index and every specimen in fresh offline Chromium contexts at 360 and 1280 CSS pixels in both colour schemes, two pages at a time. A successful audit prints 144 distinct results. A diagnostic identifies the page, width, scheme, rule and element. Fix the family specimen and its generator or template together, rebuild and run the checks again. The audit only reads the site. Pack runs the fault tests and the audit. The separate label job removes the index sample label in a temporary copy and expects the CLI to exit 1 with findings for that control in all four combinations. Pages independently checks and audits the exact files before upload.
 
 The original axe scan found insufficient contrast on 18 pages, scrollable regions without keyboard access on 13, missing main landmarks on 26, content outside landmarks on all 35 published specimens and a skipped heading level in Selenium UI. The family styles now wrap long text or provide local scrolling for code, long single-line samples, formulas and bitmap grids. The three dark-only specimens gained light palettes. Tab reaches editable text, copy controls and the roadmap. The character browser moves focus into new results and symbol searches clear the previous selection when nothing matches.
 
 The browser runs page scripts and measurements in separate JavaScript worlds sharing the rendered DOM. The audit checks local navigation, including fragments on other pages. Each matrix entry requires an axe result with the observed location, viewport and theme. Use Tab to reach a glyph preview and the arrow keys to move within the group in Boron, Cerium, Germanium, Gold, Platinum, Silicon, Titanium, Neon and Neodymium.
 
-The audit runs automated axe rules for WCAG A and AA through 2.2 and best practices. It also measures the layout and tests keyboard sequences on every page, including pagination, comparison settings and empty searches. The copy tests simulate granted and denied clipboard writes inside the page. These checks cannot certify WCAG conformance, speech output, individual glyph ink bounds or rendering in other browsers. Inspect the rendered fonts as part of each design change.
+The audit runs automated axe rules for WCAG A and AA through 2.2 and best practices. It also measures the layout and tests keyboard sequences on every page, including pagination, comparison settings and empty searches. It looks again with the menu of Argon open, with an empty search and with a font that fails. At 1280 pixels the start page and five families are also looked at with reduced motion and with the 640 pixels that 200 percent zoom leaves. The copy tests simulate granted and denied clipboard writes inside the page. These checks cannot certify WCAG conformance, speech output, individual glyph ink bounds or rendering in other browsers. Inspect the rendered fonts as part of each design change.
 
 ## Inventory on 2026-12-16
 

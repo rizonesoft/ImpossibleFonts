@@ -83,7 +83,26 @@ ul.r li{margin:.4em 0;max-width:72ch}
 <link rel="canonical" href="https://fonts.impossibleos.co/argon-narrow/">
 <meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">
 </head><body>
-<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/argon-narrow.zip">Download Argon Narrow (ZIP)</a> from the latest release. The preview may be newer.</span></div>
+<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/argon-narrow.zip">Download Argon Narrow (ZIP)</a> from the latest release. The preview may be newer.</span></div><div id="ifv"><template shadowrootmode="open"><link rel="stylesheet" href="../assets/showcase.css">
+<section aria-label="Try Argon Narrow">
+<h2>Try Argon Narrow</h2>
+<div class="row"><label>Style <select data-ifv="style"><option value="0">Argon Narrow</option><option value="1">Argon Narrow Bold</option><option value="2">Argon Narrow Italic</option><option value="3">Argon Narrow Bold Italic</option></select></label>
+<label>Size <input type="range" min="9" max="160" value="32" data-ifv="size"> <output data-ifv="px">32px</output></label>
+<button type="button" data-ifv="reset">Start again</button></div>
+<div class="row axes" data-ifv="axes"></div>
+<label class="text">Your text <textarea rows="2" spellcheck="false" data-ifv="text">The quick brown fox jumps over the lazy dog 0123456789</textarea></label>
+<p class="note"><span role="status" data-ifv="state"></span> <button type="button" hidden data-ifv="heavy"></button><button type="button" hidden data-ifv="retry">Try again</button></p>
+<div class="sheet" tabindex="0" role="group" aria-label="Your text in Argon Narrow"><div class="out" data-ifv="out"></div><div class="over" aria-hidden="true" hidden data-ifv="over"></div></div>
+<p class="note" role="status" data-ifv="missing"></p>
+<div class="row" role="group" aria-label="Scripts"><button type="button" data-script="Cyrl" data-sample="Съешь ещё этих булок">Cyrillic</button><button type="button" data-script="Grek" data-sample="Ξεσκεπάζω την ψυχή">Greek</button><button type="button" data-script="Latn" data-sample="Hamburgefonstiv">Latin</button></div>
+<div class="row" hidden data-ifv="overlay"><label>Windows font <select data-ifv="windows"></select></label>
+<button type="button" aria-pressed="false" data-ifv="lay">Lay the font of this computer over it</button> <span role="status" data-ifv="difference"></span></div>
+<p><button type="button" aria-expanded="false" data-ifv="all">Show all 4 styles, 0.2 MB</button></p>
+<ul class="every" hidden data-ifv="every"></ul>
+<details><summary>Font files and licence</summary><ul class="files"><li><a href="f/ArgonNarrow-Regular.woff2" download>Argon Narrow</a></li><li><a href="f/ArgonNarrow-Bold.woff2" download>Argon Narrow Bold</a></li><li><a href="f/ArgonNarrow-Italic.woff2" download>Argon Narrow Italic</a></li><li><a href="f/ArgonNarrow-BoldItalic.woff2" download>Argon Narrow Bold Italic</a></li></ul><p>Licence: <a href="COPYING">COPYING</a> <a href="License.txt">License.txt</a></p></details>
+</section><script type="application/json">{"name":"Argon Narrow","sample":"The quick brown fox jumps over the lazy dog 0123456789","word":"Handgloves 28","start":0,"none":"../assets/none.woff2","styles":[{"file":"f/ArgonNarrow-Regular.woff2","label":"Argon Narrow","bytes":45640,"windows":["Arial Narrow"]},{"file":"f/ArgonNarrow-Bold.woff2","label":"Argon Narrow Bold","bytes":45640,"windows":["Arial Narrow Bold"]},{"file":"f/ArgonNarrow-Italic.woff2","label":"Argon Narrow Italic","bytes":47240,"windows":["Arial Narrow Italic"]},{"file":"f/ArgonNarrow-BoldItalic.woff2","label":"Argon Narrow Bold Italic","bytes":47908,"windows":["Arial Narrow Bold Italic"]}]}</script></template></div>
+<script src="../assets/showcase.js" defer></script>
+<!-- specimen -->
 <header class="band hero"><div class="wrap hgrid">
 <div class=tile aria-hidden=true><span class=n>18</span><span class=s>Ar</span><span class=nm>Argon Narrow</span><span class=m>39.948</span></div>
 <div><h1>Argon Narrow</h1><p>The Impossible OS stand-in for Arial Narrow. All four styles match Arial Narrow on shared advances and measured line fields. It adds superior and inferior figures, fractions, a slashed zero and a clearer I and l.</p><p style="font-size:15px;opacity:.8">Replaces Arial Narrow · built on Original · version 1.001</p><div class=figs><div class=fig><b>656</b><span>characters checked: 0 width differences from Arial Narrow</span></div><div class=fig><b>+27</b><span>new characters, 10 OpenType features</span></div><div class=fig><b>4</b><span>styles, re-hinted for screens</span></div></div></div>
@@ -162,4 +181,4 @@ for(const b of document.querySelectorAll('[data-g]'))b.addEventListener('click',
 for(const b of document.querySelectorAll('[data-f]'))b.addEventListener('click',()=>{document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));f=b.dataset.f;render(true)});
 render(true);
 }
-</script></body></html>
+</script><!-- /specimen --></body></html>

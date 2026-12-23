@@ -63,7 +63,26 @@ footer{color:var(--mute);font-size:14px}
 <link rel="canonical" href="https://fonts.impossibleos.co/bismuth/">
 <meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">
 </head><body>
-<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/bismuth.zip">Download Bismuth (ZIP)</a> from the latest release. The preview may be newer.</span></div>
+<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/bismuth.zip">Download Bismuth (ZIP)</a> from the latest release. The preview may be newer.</span></div><div id="ifv"><template shadowrootmode="open"><link rel="stylesheet" href="../assets/showcase.css">
+<section aria-label="Try Bismuth">
+<h2>Try Bismuth</h2>
+<div class="row"><label>Style <select data-ifv="style"><option value="0">Bismuth 8x12</option><option value="1">Bismuth 10x18</option><option value="2">Bismuth 12x16</option><option value="3">Bismuth 16x12</option><option value="4">Bismuth 16x8</option><option value="5">Bismuth 4x6</option><option value="6">Bismuth 5x12</option><option value="7">Bismuth 6x8</option><option value="8">Bismuth 7x12</option><option value="9">Bismuth 8x8</option></select></label>
+<label>Size <input type="range" min="9" max="160" value="32" data-ifv="size"> <output data-ifv="px">32px</output></label>
+<button type="button" data-ifv="reset">Start again</button></div>
+<div class="row axes" data-ifv="axes"></div>
+<label class="text">Your text <textarea rows="2" spellcheck="false" data-ifv="text">The quick brown fox jumps over the lazy dog 0123456789</textarea></label>
+<p class="note"><span role="status" data-ifv="state"></span> <button type="button" hidden data-ifv="heavy"></button><button type="button" hidden data-ifv="retry">Try again</button></p>
+<div class="sheet" tabindex="0" role="group" aria-label="Your text in Bismuth"><div class="out" data-ifv="out"></div><div class="over" aria-hidden="true" hidden data-ifv="over"></div></div>
+<p class="note" role="status" data-ifv="missing"></p>
+<div class="row" role="group" aria-label="Scripts"><button type="button" data-script="Cyrl" data-sample="Съешь ещё этих булок">Cyrillic</button><button type="button" data-script="Grek" data-sample="Ξεσκεπάζω την ψυχή">Greek</button><button type="button" data-script="Hebr" data-sample="דג סקרן שט בים">Hebrew</button><button type="button" data-script="Latn" data-sample="Hamburgefonstiv">Latin</button></div>
+<div class="row" hidden data-ifv="overlay"><label>Windows font <select data-ifv="windows"></select></label>
+<button type="button" aria-pressed="false" data-ifv="lay">Lay the font of this computer over it</button> <span role="status" data-ifv="difference"></span></div>
+<p><button type="button" aria-expanded="false" data-ifv="all">Show all 10 styles, 0.2 MB</button></p>
+<ul class="every" hidden data-ifv="every"></ul>
+<details><summary>Font files and licence</summary><ul class="files"><li><a href="f/Bismuth8x12-Regular.woff2" download>Bismuth 8x12</a></li><li><a href="f/Bismuth10x18-Regular.woff2" download>Bismuth 10x18</a></li><li><a href="f/Bismuth12x16-Regular.woff2" download>Bismuth 12x16</a></li><li><a href="f/Bismuth16x12-Regular.woff2" download>Bismuth 16x12</a></li><li><a href="f/Bismuth16x8-Regular.woff2" download>Bismuth 16x8</a></li><li><a href="f/Bismuth4x6-Regular.woff2" download>Bismuth 4x6</a></li><li><a href="f/Bismuth5x12-Regular.woff2" download>Bismuth 5x12</a></li><li><a href="f/Bismuth6x8-Regular.woff2" download>Bismuth 6x8</a></li><li><a href="f/Bismuth7x12-Regular.woff2" download>Bismuth 7x12</a></li><li><a href="f/Bismuth8x8-Regular.woff2" download>Bismuth 8x8</a></li></ul><p>Licence: <a href="OFL.txt">OFL.txt</a></p></details>
+</section><script type="application/json">{"name":"Bismuth","sample":"The quick brown fox jumps over the lazy dog 0123456789","word":"Handgloves 28","start":0,"none":"../assets/none.woff2","styles":[{"file":"f/Bismuth8x12-Regular.woff2","label":"Bismuth 8x12","bytes":17224},{"file":"f/Bismuth10x18-Regular.woff2","label":"Bismuth 10x18","bytes":22140},{"file":"f/Bismuth12x16-Regular.woff2","label":"Bismuth 12x16","bytes":20948},{"file":"f/Bismuth16x12-Regular.woff2","label":"Bismuth 16x12","bytes":17632},{"file":"f/Bismuth16x8-Regular.woff2","label":"Bismuth 16x8","bytes":17820},{"file":"f/Bismuth4x6-Regular.woff2","label":"Bismuth 4x6","bytes":10408},{"file":"f/Bismuth5x12-Regular.woff2","label":"Bismuth 5x12","bytes":18148},{"file":"f/Bismuth6x8-Regular.woff2","label":"Bismuth 6x8","bytes":17296},{"file":"f/Bismuth7x12-Regular.woff2","label":"Bismuth 7x12","bytes":19096},{"file":"f/Bismuth8x8-Regular.woff2","label":"Bismuth 8x8","bytes":17268}]}</script></template></div>
+<script src="../assets/showcase.js" defer></script>
+<!-- specimen -->
 <main>
 <section class="band hero"><div class="wrap">
 <div>
@@ -167,4 +186,4 @@ info.textContent='Byte 0x'+hx(b).padStart(2,'0')+'   U+'+hx(u).padStart(4,'0')+(
 grid.addEventListener('mouseover',show);grid.addEventListener('focusin',show);grid.addEventListener('click',show);
 }
 </script>
-</body></html>
+<!-- /specimen --></body></html>

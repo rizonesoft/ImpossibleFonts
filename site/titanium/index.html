@@ -73,7 +73,26 @@ footer{font-size:14px;color:var(--mute)}
 <link rel="canonical" href="https://fonts.impossibleos.co/titanium/">
 <meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">
 </head><body>
-<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/titanium.zip">Download Titanium (ZIP)</a> from the latest release. The preview may be newer.</span></div>
+<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/titanium.zip">Download Titanium (ZIP)</a> from the latest release. The preview may be newer.</span></div><div id="ifv"><template shadowrootmode="open"><link rel="stylesheet" href="../assets/showcase.css">
+<section aria-label="Try Titanium">
+<h2>Try Titanium</h2>
+<div class="row"><label>Style <select data-ifv="style"><option value="0">Titanium</option><option value="1">Titanium Bold</option><option value="2">Titanium Italic</option><option value="3">Titanium Bold Italic</option></select></label>
+<label>Size <input type="range" min="9" max="160" value="32" data-ifv="size"> <output data-ifv="px">32px</output></label>
+<button type="button" data-ifv="reset">Start again</button></div>
+<div class="row axes" data-ifv="axes"></div>
+<label class="text">Your text <textarea rows="2" spellcheck="false" data-ifv="text">The quick brown fox jumps over the lazy dog 0123456789</textarea></label>
+<p class="note"><span role="status" data-ifv="state"></span> <button type="button" hidden data-ifv="heavy"></button><button type="button" hidden data-ifv="retry">Try again</button></p>
+<div class="sheet" tabindex="0" role="group" aria-label="Your text in Titanium"><div class="out" data-ifv="out"></div><div class="over" aria-hidden="true" hidden data-ifv="over"></div></div>
+<p class="note" role="status" data-ifv="missing"></p>
+<div class="row" role="group" aria-label="Scripts"><button type="button" data-script="Copt" data-sample="ϢϣϤϥϦϧϨϩϪϫϬϭϮϯ">Coptic</button><button type="button" data-script="Cyrl" data-sample="Съешь ещё этих булок">Cyrillic</button><button type="button" data-script="Grek" data-sample="Ξεσκεπάζω την ψυχή">Greek</button><button type="button" data-script="Hebr" data-sample="דג סקרן שט בים">Hebrew</button><button type="button" data-script="Latn" data-sample="Hamburgefonstiv">Latin</button></div>
+<div class="row" hidden data-ifv="overlay"><label>Windows font <select data-ifv="windows"></select></label>
+<button type="button" aria-pressed="false" data-ifv="lay">Lay the font of this computer over it</button> <span role="status" data-ifv="difference"></span></div>
+<p><button type="button" aria-expanded="false" data-ifv="all">Show all 4 styles, 1.1 MB</button></p>
+<ul class="every" hidden data-ifv="every"></ul>
+<details><summary>Font files and licence</summary><ul class="files"><li><a href="f/Titanium-Regular.woff2" download>Titanium</a></li><li><a href="f/Titanium-Bold.woff2" download>Titanium Bold</a></li><li><a href="f/Titanium-Italic.woff2" download>Titanium Italic</a></li><li><a href="f/Titanium-BoldItalic.woff2" download>Titanium Bold Italic</a></li></ul><p>Licence: <a href="OFL.txt">OFL.txt</a></p></details>
+</section><script type="application/json">{"name":"Titanium","sample":"The quick brown fox jumps over the lazy dog 0123456789","word":"Handgloves 28","start":0,"none":"../assets/none.woff2","styles":[{"file":"f/Titanium-Regular.woff2","label":"Titanium","bytes":243484,"windows":["Times New Roman"]},{"file":"f/Titanium-Bold.woff2","label":"Titanium Bold","bytes":270800,"windows":["Times New Roman Bold"]},{"file":"f/Titanium-Italic.woff2","label":"Titanium Italic","bytes":282408,"windows":["Times New Roman Italic"]},{"file":"f/Titanium-BoldItalic.woff2","label":"Titanium Bold Italic","bytes":286224,"windows":["Times New Roman Bold Italic"]}]}</script></template></div>
+<script src="../assets/showcase.js" defer></script>
+<!-- specimen -->
 <header class="band"><div class="wrap hero">
 <div><h1>Titanium</h1><p class="lede">A serif for documents, books and reports. Between 2,360 and 2,366 of 2,788 shared advances match Times New Roman per style. Check pagination in long documents. Built on Tinos, with small caps, old-style and tabular figures, fractions and superiors added.</p>
 <p class="lede" style="color:var(--mute);font-size:15px">Stand-in for Times New Roman · base Tinos · SIL Open Font License 1.1 · version 1.002</p></div>
@@ -178,4 +197,4 @@ glyphs.addEventListener('click',preview);
 glyphs.addEventListener('pointerover',preview);
 grid(false);
 }
-</script></body></html>
+</script><!-- /specimen --></body></html>

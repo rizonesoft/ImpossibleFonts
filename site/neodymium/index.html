@@ -79,7 +79,26 @@ footer{font-size:14px;color:var(--mute)}
 <link rel="canonical" href="https://fonts.impossibleos.co/neodymium/">
 <meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">
 </head><body>
-<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/neodymium.zip">Download Neodymium (ZIP)</a> from the latest release. The preview may be newer.</span></div>
+<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/neodymium.zip">Download Neodymium (ZIP)</a> from the latest release. The preview may be newer.</span></div><div id="ifv"><template shadowrootmode="open"><link rel="stylesheet" href="../assets/showcase.css">
+<section aria-label="Try Neodymium">
+<h2>Try Neodymium</h2>
+<div class="row"><label>Style <select data-ifv="style"><option value="0">Neodymium SC Variable</option><option value="1">Neodymium HK Variable</option><option value="2">Neodymium JP Variable</option><option value="3">Neodymium KR Variable</option><option value="4">Neodymium TC Variable</option><option value="5">Neodymium SC Variable, sample letters</option></select></label>
+<label>Size <input type="range" min="9" max="160" value="32" data-ifv="size"> <output data-ifv="px">32px</output></label>
+<button type="button" data-ifv="reset">Start again</button></div>
+<div class="row axes" data-ifv="axes"></div>
+<label class="text">Your text <textarea rows="2" spellcheck="false" data-ifv="text">设置 › 显示 › 缩放与布局</textarea></label>
+<p class="note"><span role="status" data-ifv="state"></span> <button type="button" hidden data-ifv="heavy"></button><button type="button" hidden data-ifv="retry">Try again</button></p>
+<div class="sheet" tabindex="0" role="group" aria-label="Your text in Neodymium"><div class="out" data-ifv="out"></div><div class="over" aria-hidden="true" hidden data-ifv="over"></div></div>
+<p class="note" role="status" data-ifv="missing"></p>
+<div class="row" role="group" aria-label="Scripts"><button type="button" data-script="Bopo" data-sample="ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒ">Bopomofo</button><button type="button" data-script="Cyrl" data-sample="Съешь ещё этих булок">Cyrillic</button><button type="button" data-script="Grek" data-sample="ΑΒΓΔΕΖΗΘΙΚΛΜΝΞ">Greek</button><button type="button" data-script="Hang" data-sample="ㄱㄲㄳㄴㄵㄶㄷㄸㄹㄺㄻㄼㄽㄾ">Hangul</button><button type="button" data-script="Hani" data-sample="天地玄黄宇宙洪荒">Han</button><button type="button" data-script="Hira" data-sample="いろはにほへと">Hiragana</button><button type="button" data-script="Kana" data-sample="アイウエオ">Katakana</button><button type="button" data-script="Latn" data-sample="Hamburgefonstiv">Latin</button></div>
+<div class="row" hidden data-ifv="overlay"><label>Windows font <select data-ifv="windows"></select></label>
+<button type="button" aria-pressed="false" data-ifv="lay">Lay the font of this computer over it</button> <span role="status" data-ifv="difference"></span></div>
+<p hidden><button type="button" aria-expanded="false" data-ifv="all">Show 1 styles, 0.6 MB</button></p>
+<ul class="every" hidden data-ifv="every"></ul>
+<details><summary>Font files and licence</summary><ul class="files"><li><a href="../type/neodymium/NeodymiumSC-VF.woff2" download>Neodymium SC Variable</a></li><li><a href="../type/neodymium/NeodymiumHK-VF.woff2" download>Neodymium HK Variable</a></li><li><a href="../type/neodymium/NeodymiumJP-VF.woff2" download>Neodymium JP Variable</a></li><li><a href="../type/neodymium/NeodymiumKR-VF.woff2" download>Neodymium KR Variable</a></li><li><a href="../type/neodymium/NeodymiumTC-VF.woff2" download>Neodymium TC Variable</a></li></ul><p>Licence: <a href="OFL.txt">OFL.txt</a></p></details>
+</section><script type="application/json">{"name":"Neodymium","sample":"设置 › 显示 › 缩放与布局","word":"设置 › 显示 › 缩放与布局","start":5,"none":"../assets/none.woff2","styles":[{"file":"../type/neodymium/NeodymiumSC-VF.woff2","label":"Neodymium SC Variable","bytes":7512044,"axes":[{"tag":"wght","name":"Weight","min":100.0,"max":900.0,"value":400}],"heavy":true},{"file":"../type/neodymium/NeodymiumHK-VF.woff2","label":"Neodymium HK Variable","bytes":5145220,"axes":[{"tag":"wght","name":"Weight","min":100.0,"max":900.0,"value":400}],"heavy":true},{"file":"../type/neodymium/NeodymiumJP-VF.woff2","label":"Neodymium JP Variable","bytes":4096096,"axes":[{"tag":"wght","name":"Weight","min":100.0,"max":900.0,"value":400}],"heavy":true},{"file":"../type/neodymium/NeodymiumKR-VF.woff2","label":"Neodymium KR Variable","bytes":3499972,"axes":[{"tag":"wght","name":"Weight","min":100.0,"max":900.0,"value":400}],"heavy":true},{"file":"../type/neodymium/NeodymiumTC-VF.woff2","label":"Neodymium TC Variable","bytes":5092836,"axes":[{"tag":"wght","name":"Weight","min":100.0,"max":900.0,"value":400}],"heavy":true},{"file":"f/NeodymiumSC.woff2","label":"Neodymium SC Variable, sample letters","bytes":591108,"axes":[{"tag":"wght","name":"Weight","min":100.0,"max":900.0,"value":400}]}]}</script></template></div>
+<script src="../assets/showcase.js" defer></script>
+<!-- specimen -->
 <header class="band"><div class="wrap hero">
 <div><h1>Neodymium</h1><p class="lede">The Impossible OS sans for Chinese, Japanese and Korean. Adobe and Google's Pan-CJK design with all five regional forms, renamed for Impossible OS, plus new UI faces with tighter line spacing for menus, lists and dialogs.</p>
 <p class="lede" style="color:var(--mute);font-size:15px">Stand-in for Microsoft YaHei, JhengHei, Meiryo, Yu Gothic and Malgun Gothic · base Noto Sans CJK 2.004 · SIL Open Font License 1.1 · version 1.001</p>
@@ -175,4 +194,4 @@ glyphs.addEventListener('focusin',e=>{
 grid.addEventListener('focusin',show);grid.addEventListener('mouseover',show);grid.addEventListener('click',show);draw();zi.textContent='U+6C38';
 }
 </script>
-</body></html>
+<!-- /specimen --></body></html>

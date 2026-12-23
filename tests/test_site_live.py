@@ -35,6 +35,40 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+STAND_IN = """import pathlib, sys
+sys.path.insert(0, {tools!r})
+import facts
+root = pathlib.Path().resolve()
+page = (root / "families/argon/specimen/index.html").read_text()
+if page == "wrong version":
+    sys.exit("site: families/argon/specimen/index.html: expected argon version 9")
+try:
+    want = dict(facts.pages(root))
+except ValueError as error:
+    sys.exit(f"site: {{error}}")
+want[root / "site/argon/index.html"] = page.encode()
+want[root / "site/type/argon/Argon-Bold.woff2"] = b"bold"
+want[root / "site/assets/tiles/argon.woff2"] = b"tile"
+want[root / "site/argon/f/Argon-Regular.woff2"] = (root / "families/argon/fonts/woff2/Argon-Regular.woff2").read_bytes()
+for path, data in want.items():
+    if not path.is_file() or path.read_bytes() != data:
+        if sys.argv[1] == "check":
+            sys.exit(f"site: {{path}}: stale or missing output")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+if page == "damaged" and sys.argv[1] == "check":
+    sys.exit("site: damaged")
+"""
+PICTURE = """import pathlib, sys
+path = pathlib.Path("identity/impossible-fonts/banner-light.png")
+if sys.argv[1] == "banner":
+    if pathlib.Path("no-network").exists():
+        sys.exit("identity: no answer")
+    path.write_text("banner")
+sys.exit(path.read_text() != "banner")
+"""
+
+
 class GitHub:
     """What GitHub answers and what gh changes there. A publication copies the remote's main to the web server."""
 
@@ -173,7 +207,9 @@ class Live(unittest.TestCase):
         self.write(font, (ROOT / font).read_bytes())
         family = next(f for f in json.loads((ROOT / "pack/families.json").read_text())["families"] if f["slug"] == "argon")
         self.write("pack/families.json", json.dumps({"families": [family]}))
-        self.write("system/manifest.json", '{"fonts": [{"slug": "argon"}, {"slug": "argon"}]}')
+        self.write("system/manifest.json", '{"fonts": [{"slug": "argon"}, {"slug": "argon"}], "substitutes": {"Arial": "Argon"}}')
+        table = json.loads((ROOT / "site/elements.json").read_text())
+        self.write("site/elements.json", json.dumps(dict(table, families={"argon": table["families"]["argon"]})))
         shutil.copyfile(ROOT / "pack/about.json", self.root / "pack/about.json")
         self.members = [dict(name=n, short=n, repository="rizonesoft/" + n, address=f"https://{n.lower()}.impossibleos.co/",
                              linked=n == "Iodine") for n in ("Iodine", "Sudoku")]
@@ -185,8 +221,17 @@ class Live(unittest.TestCase):
         self.write("site/a b.txt", "a name with a space")
         self.write("site/.nojekyll", "")
         self.write(".github/workflows/pages.yml", "name: Site\n")
-        # Stands in for the whole site check, which test_site covers.
-        self.write("tools/site.py", "import pathlib, sys\nsys.exit(pathlib.Path('site/argon/index.html').read_text() != 'specimen')\n")
+        self.write("families/argon/specimen/index.html", "specimen")
+        web_font = "families/argon/fonts/woff2/Argon-Regular.woff2"
+        self.write(web_font, (ROOT / web_font).read_bytes())
+        self.write("site/argon/f/Argon-Regular.woff2", (ROOT / web_font).read_bytes())
+        self.write("site/type/argon/Argon-Bold.woff2", "bold")
+        self.write("site/assets/tiles/argon.woff2", "tile")
+        # Stand in for the whole site builder and the banners, which test_site and test_identity cover.
+        self.write("tools/site.py", STAND_IN.format(tools=str(ROOT / "tools")))
+        self.write("tools/identity.py", PICTURE)
+        self.write("identity/impossible-fonts/inputs.json", json.dumps({"files": {"system/Argon-Regular.ttf": "0"}}))
+        self.write("identity/impossible-fonts/banner-light.png", "banner")
         for path, data in facts.pages(self.root).items():
             path.write_bytes(data)
         first = {name: [None, sha((self.root / name).read_bytes())] for name in (facts.README, facts.INDEX, "pack/families.json")}
@@ -495,14 +540,89 @@ class Live(unittest.TestCase):
         self.assertEqual(self.pages["/live/argon/new.txt"], b"new")
 
     def test_failed_check(self):
-        self.commit("site/argon/index.html", "damaged")
+        self.commit("families/argon/specimen/index.html", "damaged")
         self.spoil()
         head = self.git("rev-parse", "main", cwd=self.remote)
         self.assertEqual(self.main("repair")[0], 2)
         self.assertEqual((self.git("rev-parse", "main", cwd=self.remote), self.published()), (head, 0))
         self.git("reset", "-q", "--hard", "origin/main")
-        self.commit("site/argon/index.html", "specimen")
+        self.commit("families/argon/specimen/index.html", "specimen")
         self.recovers()
+
+    def test_each_generated_copy_is_repaired(self):
+        """A wrong subset, a missing page, a wrong and an extra copy, an old picture and an old live file."""
+        right = {name: (self.root / name).read_bytes() for name in (
+            "site/assets/tiles/argon.woff2", "site/argon/index.html", "site/type/argon/Argon-Bold.woff2",
+            "identity/impossible-fonts/banner-light.png")}
+        for name, data in right.items():
+            for wrong in (b"old", None):
+                if wrong is None and name.endswith(".png"):
+                    continue
+                with self.subTest(name=name, wrong=wrong):
+                    if wrong is None:
+                        (self.root / name).unlink()
+                        self.git("commit", "-qam", "lost")
+                        self.git("push", "-q", "origin", "HEAD:main")
+                    else:
+                        self.commit(name, wrong)
+                    self.serve()
+                    code, out = self.main("repair")
+                    self.assertEqual(code, 0, out)
+                    self.assertIn("repaired and pushed: " + name, out)
+                    self.assertEqual((self.root / name).read_bytes(), data)
+                    self.assertEqual(self.git("rev-parse", "main", cwd=self.remote), self.git("rev-parse", "HEAD"))
+                    if name.startswith("site/"):
+                        self.assertEqual(self.pages["/live/" + name.removeprefix("site/")], data)
+        self.pages["/live/type/argon/Argon-Bold.woff2"] = b"old"
+        before = self.published()
+        self.assertIn("live file type/argon/Argon-Bold.woff2 (argon, Argon-Bold): other content", self.main()[1])
+        self.recovers()
+        self.assertEqual(self.published(), before + 1)
+
+    def test_what_a_person_must_repair(self):
+        """A wrong font, a wrong version and a picture without its inputs are told by name, and nothing is committed."""
+        font = "families/argon/fonts/woff2/Argon-Regular.woff2"
+        for name, data, words in (
+                (font, (ROOT / "families/argon/fonts/woff2/Argon-Bold.woff2").read_bytes(),
+                 ("argon Argon-Regular: the web font differs from families/argon/fonts/ttf/Argon-Regular.ttf, and the README picture shows this style",
+                  "a person must look at site/argon/f/Argon-Regular.woff2")),
+                ("families/argon/fonts/ttf/Argon-Regular.ttf", (ROOT / "families/argon/fonts/ttf/Argon-Bold.ttf").read_bytes(),
+                 ("argon Argon-Regular: the web font differs from families/argon/fonts/ttf/Argon-Regular.ttf",)),
+                (font, b"no font", ("argon Argon-Regular: a font cannot be read",)),
+                ("families/argon/fonts/woff2/Argon-Bold.woff2", b"", ("argon Argon-Bold: a web font without a desktop font, and the README picture does not show this style",)),
+                ("families/argon/specimen/index.html", b"wrong version", ("generated files: ", "expected argon version 9")),
+                ("identity/impossible-fonts/banner-light.png", b"old", ("README picture: ", "no answer"))):
+            with self.subTest(name=name, data=data[:20]):
+                old = (self.root / name).read_bytes() if (self.root / name).exists() else None
+                if "picture" in words[0] and name.endswith("png"):
+                    self.write("no-network", "")
+                self.commit(name, data)
+                self.serve()
+                head = self.git("rev-parse", "main", cwd=self.remote)
+                code, out = self.main("repair")
+                self.assertEqual(code, 1, out)
+                for word in words:
+                    self.assertIn(word, self.gh.issues[max(self.gh.issues)]["body"])
+                self.assertEqual(self.git("rev-parse", "main", cwd=self.remote), head)
+                self.assertEqual(self.git("status", "--porcelain"), "")
+                (self.root / "no-network").unlink(missing_ok=True)
+                if old is None:
+                    (self.root / name).unlink()
+                    self.git("commit", "-qam", "mended")
+                    self.git("push", "-q", "origin", "HEAD:main")
+                else:
+                    self.commit(name, old)
+                self.serve()
+                self.recovers()
+
+    def test_a_picture_that_fails_leaves_the_site_repaired(self):
+        self.write("no-network", "")
+        self.commit("identity/impossible-fonts/banner-light.png", "old")
+        self.spoil()
+        code, out = self.main("repair")
+        self.assertEqual(code, 1, out)
+        self.assertIn("repaired and pushed", out)
+        self.assertEqual(self.pages["/live/index.html"], (self.root / facts.INDEX).read_bytes())
 
     def test_main_moved_on(self):
         self.spoil()
@@ -571,7 +691,8 @@ class Live(unittest.TestCase):
         head = self.git("rev-parse", "main", cwd=self.remote)
         code, out = self.main("repair")
         self.assertEqual(code, 1, out)
-        self.assertIn("generated parts: README.md", out)
+        self.assertIn("generated files: ", out)
+        self.assertIn("README.md", out)
         self.assertEqual(self.git("rev-parse", "main", cwd=self.remote), head)
         self.commit(facts.README, text)
         self.recovers()

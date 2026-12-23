@@ -15,6 +15,7 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import facts  # noqa: E402
+import showcase  # noqa: E402
 
 FAMILIES = json.loads((ROOT / "pack/families.json").read_text())["families"]
 
@@ -40,6 +41,10 @@ class Facts(unittest.TestCase):
         # The fonts are read from the checkout.
         real = facts.glyphs
         patcher = patch.object(facts, "glyphs", lambda root, name: real(ROOT, name))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        styles = showcase.elements  # It looks for the font file of each tile.
+        patcher = patch.object(showcase, "elements", lambda root: styles(ROOT))
         patcher.start()
         self.addCleanup(patcher.stop)
 

@@ -71,7 +71,26 @@ footer{font-size:14px;color:var(--mute)}
 <link rel="canonical" href="https://fonts.impossibleos.co/platinum/">
 <meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">
 </head><body>
-<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/platinum.zip">Download Platinum (ZIP)</a> from the latest release. The preview may be newer.</span></div>
+<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/platinum.zip">Download Platinum (ZIP)</a> from the latest release. The preview may be newer.</span></div><div id="ifv"><template shadowrootmode="open"><link rel="stylesheet" href="../assets/showcase.css">
+<section aria-label="Try Platinum">
+<h2>Try Platinum</h2>
+<div class="row"><label>Style <select data-ifv="style"><option value="0">Platinum</option><option value="1">Platinum Bold</option><option value="2">Platinum Italic</option><option value="3">Platinum Bold Italic</option></select></label>
+<label>Size <input type="range" min="9" max="160" value="32" data-ifv="size"> <output data-ifv="px">32px</output></label>
+<button type="button" data-ifv="reset">Start again</button></div>
+<div class="row axes" data-ifv="axes"></div>
+<label class="text">Your text <textarea rows="2" spellcheck="false" data-ifv="text">The quick brown fox jumps over the lazy dog 0123456789</textarea></label>
+<p class="note"><span role="status" data-ifv="state"></span> <button type="button" hidden data-ifv="heavy"></button><button type="button" hidden data-ifv="retry">Try again</button></p>
+<div class="sheet" tabindex="0" role="group" aria-label="Your text in Platinum"><div class="out" data-ifv="out"></div><div class="over" aria-hidden="true" hidden data-ifv="over"></div></div>
+<p class="note" role="status" data-ifv="missing"></p>
+<div class="row" role="group" aria-label="Scripts"><button type="button" data-script="Cyrl" data-sample="Съешь ещё этих булок">Cyrillic</button><button type="button" data-script="Grek" data-sample="Ξεσκεπάζω την ψυχή">Greek</button><button type="button" data-script="Latn" data-sample="Hamburgefonstiv">Latin</button></div>
+<div class="row" hidden data-ifv="overlay"><label>Windows font <select data-ifv="windows"></select></label>
+<button type="button" aria-pressed="false" data-ifv="lay">Lay the font of this computer over it</button> <span role="status" data-ifv="difference"></span></div>
+<p><button type="button" aria-expanded="false" data-ifv="all">Show all 4 styles, 0.7 MB</button></p>
+<ul class="every" hidden data-ifv="every"></ul>
+<details><summary>Font files and licence</summary><ul class="files"><li><a href="f/Platinum-Regular.woff2" download>Platinum</a></li><li><a href="f/Platinum-Bold.woff2" download>Platinum Bold</a></li><li><a href="f/Platinum-Italic.woff2" download>Platinum Italic</a></li><li><a href="f/Platinum-BoldItalic.woff2" download>Platinum Bold Italic</a></li></ul><p>Licence: <a href="GUST-FONT-LICENSE.txt">GUST-FONT-LICENSE.txt</a> <a href="lppl.txt">lppl.txt</a></p></details>
+</section><script type="application/json">{"name":"Platinum","sample":"The quick brown fox jumps over the lazy dog 0123456789","word":"Handgloves 28","start":0,"none":"../assets/none.woff2","styles":[{"file":"f/Platinum-Regular.woff2","label":"Platinum","bytes":172228,"windows":["Book Antiqua","Palatino","Palatino Linotype"]},{"file":"f/Platinum-Bold.woff2","label":"Platinum Bold","bytes":166348,"windows":["Book Antiqua Bold","Palatino Bold","Palatino Linotype Bold"]},{"file":"f/Platinum-Italic.woff2","label":"Platinum Italic","bytes":170232,"windows":["Book Antiqua Italic","Palatino Italic","Palatino Linotype Italic"]},{"file":"f/Platinum-BoldItalic.woff2","label":"Platinum Bold Italic","bytes":173160,"windows":["Book Antiqua Bold Italic","Palatino Bold Italic","Palatino Linotype Bold Italic"]}]}</script></template></div>
+<script src="../assets/showcase.js" defer></script>
+<!-- specimen -->
 <header class="band"><div class="wrap hero">
 <div><h1>Platinum</h1><p class="lede">A calligraphic book serif for documents, reports and letters. All four styles match Palatino Linotype on the shared advances and measured line fields. Built on TeX Gyre Pagella, with modern Greek accents, superscripts, subscripts and fractions added, and Cyrillic from P052.</p>
 <p class="lede" style="color:var(--mute);font-size:15px">Stand-in for Palatino Linotype · base TeX Gyre Pagella · GUST Font License (LPPL 1.3c) · version 1.002</p></div>
@@ -176,4 +195,4 @@ glyphs.addEventListener('click',preview);
 glyphs.addEventListener('pointerover',preview);
 grid(false);
 }
-</script></body></html>
+</script><!-- /specimen --></body></html>

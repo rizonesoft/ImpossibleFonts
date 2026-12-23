@@ -109,7 +109,7 @@ class Publication(unittest.TestCase):
         tool = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(tool)
         page = ROOT / "site/rhodium-web/index.html"
-        tool.check_links(page, page.read_bytes(), set(page.parent.rglob("*")) | {ROOT / "site/index.html"},
+        tool.check_links(page, page.read_bytes(), set((ROOT / "site").rglob("*")),
                          tool.runpy.run_path(str(ROOT / CHECKER)))
 
     def test_symbol_only_woff2(self):
@@ -170,7 +170,8 @@ class Publication(unittest.TestCase):
         self.local = self.family / "specimen/f/Argon-VF.woff2"
         self.assets = self.root / "site/assets/fonts"
         self.index = self.root / "site/index.html"
-        for path in (CHECKER, "tools/site.py", "tools/facts.py", "tools/rebuild.py", "tools/web.py", "site/family.json",
+        for path in (CHECKER, "tools/site.py", "tools/facts.py", "tools/rebuild.py", "tools/web.py", "tools/showcase.py",
+                     "tools/site/showcase.js", "tools/site/showcase.css", "site/family.json",
                      "families/argon/fonts/ttf/Argon-Regular.ttf"):
             (self.root / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, self.root / path)
@@ -182,14 +183,16 @@ class Publication(unittest.TestCase):
         shutil.copytree(ROOT / "families/argon/fonts/woff2", self.family / "fonts/woff2")
         shutil.copyfile(ROOT / "families/argon/OFL.txt", self.family / "OFL.txt")
         (self.root / "system").mkdir()
-        (self.root / "system/manifest.json").write_text('{"fonts": [{"slug": "argon"}, {"slug": "argon"}]}')
+        (self.root / "system/manifest.json").write_text('{"fonts": [{"slug": "argon"}, {"slug": "argon"}], "substitutes": {"Arial": "Argon"}}')
+        table = json.loads((ROOT / "site/elements.json").read_text())
+        (self.root / "site/elements.json").write_text(json.dumps(dict(table, families={"argon": table["families"]["argon"]})))
         part = "<!-- facts:{} --><!-- /facts -->".format
         (self.root / "README.md").write_text(" ".join(map(part, ("families", "files", "matches", "family-markdown"))))
         version = FAMILIES[0]["version"]
         self.index.write_text("""<style>@font-face{font-family:'Argon';src:url(assets/fonts/Argon-Regular.woff2)}</style>
 <article id="argon"><a href="argon/">Argon</a> <span class="file">Version 1.100</span></article>
 &lt;!-- Argon (1.100): sample --&gt;""".replace("1.100", version) + " ".join(map(part, (
-            "families-in-words", "matches", "family-html", "family-footer", "iodine-link",
+            "families-in-words", "matches", "family-html", "family-footer", "iodine-link", "table",
             "glyphs families/argon/fonts/ttf/Argon-Regular.ttf"))))
         self.run_site("build")
 
@@ -262,6 +265,45 @@ class Publication(unittest.TestCase):
         self.run_site("build")
         self.assertNotEqual(self.font.read_bytes(), old)
         self.assertEqual(orphan.read_bytes(), b"interrupted")
+        self.run_site("check")
+
+    def test_every_style_has_its_place(self):
+        """Each web font of the family is on the site once, and a missing, changed or extra copy is refused."""
+        self.fixture()
+        faces = {p.name: p.read_bytes() for p in (self.family / "fonts/woff2").iterdir()}
+        copies = self.root / "site/type/argon"
+        there = [p.read_bytes() for p in [*(self.web / "f").glob("*.woff2"), *copies.iterdir()]]
+        self.assertEqual([there.count(data) for data in faces.values()], [1] * len(faces))
+        for path in (copies / "Argon-Bold.woff2", self.root / "site/assets/tiles/argon.woff2", self.web / "index.html",
+                     self.root / "site/assets/showcase.js"):
+            right = path.read_bytes()
+            for wrong in (right + b" ", None):
+                with self.subTest(path=path.name, wrong=wrong is not None):
+                    path.unlink() if wrong is None else path.write_bytes(wrong)
+                    self.run_site("check", path)
+                    self.run_site("build")
+                    self.assertEqual(path.read_bytes(), right)
+        for extra in (copies / "Argon-Fat.woff2", self.root / "site/type/old/Old.woff2", self.root / "site/assets/tiles/old.woff2"):
+            extra.parent.mkdir(exist_ok=True)
+            extra.write_bytes(faces["Argon-Bold.woff2"])
+            self.run_site("check", "site/type/old" if extra.parent.name == "old" else extra.name)
+            extra.unlink()
+            if extra.parent.name == "old":
+                extra.parent.rmdir()
+        self.run_site("check")
+
+    def test_a_folder_without_the_right_to_write(self):
+        self.fixture()
+        copies = self.root / "site/type/argon"
+        (copies / "Argon-Bold.woff2").unlink()
+        copies.chmod(0o555)
+        self.addCleanup(copies.chmod, 0o755)
+        if os.access(copies, os.W_OK):
+            self.skipTest("this user may write everywhere")
+        self.run_site("build", "site/type/argon/Argon-Bold.woff2")
+        self.assertFalse((copies / "Argon-Bold.woff2").exists())
+        copies.chmod(0o755)
+        self.run_site("build")
         self.run_site("check")
 
     def test_refusals(self):

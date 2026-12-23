@@ -25,7 +25,7 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "efa7bdd6e91c167f899fa36366454f1fd72250852f5c66f313428576e518e6a5",
-    "2e596fb741d8e990e8888a798fa8d186dfc271e936df14fc0bd57f9c9f14170f"
+    "3efad0104e2c16d6a5cbdef2701cbc9ef459f5b9782c1edc9cbf13e62fdefc1f"
   ],
   "docs/widths.md": [
     "48853db91b5496272d3eef467b7e15e7032170cba2f3368e618d8d683f8e881f",
@@ -285,11 +285,11 @@
   ],
   "site/francium/index.html": [
     "eea6700aae38009548422e11e66de5d5e37780d58f5d0671e57c49e39648eabf",
-    "dee1d0841bc93bc584a650fe659f0a73f0ef9ac39bd157bf286d3bb790414822"
+    "95c9c35ef878116a655abb48111d8e34dbab700c90907f56ed3e202c3b6a9b38"
   ],
   "site/index.html": [
     "85c7b974564d8b8609eea282bf284e079efc6dbc22f6c4992c98b3ed299667a4",
-    "14f5640ec8de6a8114e0782e62161b41c268fb4985b0ad063e2ccc96c1b95cf4"
+    "a715b5a32850f1bdf6069fc1b3c19f9af2e8b1c1687f17de6ecda285d734fb17"
   ],
   "substitution/45-impossible-os-fonts.conf": [
     "a27c1e995342697cf2b94623c953bb6f8b15d979bc31e3fd1c1758de7d638fbc",
@@ -353,7 +353,7 @@
   ],
   "tests/publication_numbers.json": [
     "21821c4df0dcfa1f5ee707252324a15291a2065d3aa86f2d05dafae88f83b623",
-    "fc1819680249d76d2313c065dd49082fad2cb34722eedc97b5eb1776b444d1d8"
+    "3f601c2c15231c36e35a8687553bce9b603cd33d7145d5321fd683caf37ec710"
   ],
   "tools/measure.py": [
     "a721b173ab627b56e0601e53850f5be39dea79e73333b6f025a89d198ca76ce3",
@@ -365,6 +365,6 @@
   ],
   "tools/site.py": [
     "197b7c07c254e1848ba5517a9ebd605b66886d12fd677ca39943fa715839f17f",
-    "9a14181889bfae1a57b914c8768937b76de43e55c474ec1e2e99f06176bfd324"
+    "08c1d2ecab41c496afddc44cb612438e65beb92f82f5d7552e7b73b92134a76d"
   ]
 }

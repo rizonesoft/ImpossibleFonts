@@ -79,6 +79,7 @@ def values(root, listed=None):
     if odd:
         raise ValueError(f"system/manifest.json: catalogue and system pack disagree about {', '.join(sorted(odd))}")
     linked = [one for one in members(root, listed) if one["linked"]]
+    import showcase
     symbols = next((one["address"] for one in linked if one["repository"] == IODINE), None)
     named = "All symbols and their names"
     return {
@@ -89,6 +90,7 @@ def values(root, listed=None):
         "family-markdown": " \u00b7 ".join(f"[{one['name']}]({one['address']})" for one in linked),
         "family-html": "".join(f'<a href="{html.escape(one["address"])}">{html.escape(one["short"])}</a>' for one in linked),
         "family-footer": " \u00b7 ".join(f'<a href="{html.escape(one["address"])}">{html.escape(one["short"])}</a>' for one in linked),
+        "table": showcase.table(root),
         "iodine-link": f'<a href="{html.escape(symbols)}">{named}</a>' if symbols else named,
     }
 
@@ -103,7 +105,7 @@ def strays(root):
 
 
 PARTS = {README: {"families", "files", "matches", "family-markdown"},
-         INDEX: {"families-in-words", "matches", "family-html", "family-footer", "iodine-link"}}
+         INDEX: {"families-in-words", "matches", "family-html", "family-footer", "iodine-link", "table"}}
 
 
 def fill(root, page, text, known):

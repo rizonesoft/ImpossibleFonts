@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { chromium } from 'playwright-core';
-import { audit, check, inventory, verify } from './audit.mjs';
+import { LIMITS, audit, check, inventory, verify, weigh } from './audit.mjs';
 
 test('reject partial or repeated evidence', () => {
   assert.throws(() => verify([]), /missing result/);
@@ -77,6 +77,48 @@ test('rendered mutations identify the intended rule and element', async t => {
   }
 });
 
+test('open menu, empty search, failed font, zoom and motion are looked at', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'site-test-'));
+  t.after(() => rmSync(root,{recursive:true,force:true}));
+  cpSync('site',root,{recursive:true});
+  const files = inventory(root), browser = await chromium.launch();
+  const faint = selector => selector + '{color:#eee!important;background:white!important}';
+  try {
+    for (const [slug,css,rule,state] of [
+      ['','.ptable details[open] a, .ptable details[open] a *'.split(', ').map(faint).join(''),'color-contrast','open menu'],
+      ['',faint('body:has(article.card):not(:has(article.card:not([hidden]))) #hits'),'color-contrast','empty search'],
+      ['argon','','color-contrast','failed font'],
+      ['barium','@media(min-width:639px) and (max-width:641px){' + faint('h1') + '}','color-contrast','zoom 200 percent'],
+      ['barium','h1{transition:color 1s!important}','motion','reduced motion'],
+    ]) {
+      const path = files.get((slug ? slug + '/' : '') + 'index.html'), source = readFileSync(path,'utf8');
+      const sheet = files.get('assets/showcase.css'), style = readFileSync(sheet,'utf8');
+      const bad = source.replace('</head>', '<style>' + css + '</style></head>');
+      writeFileSync(path,bad);
+      if (slug === 'argon') writeFileSync(sheet, style + faint('[data-ifv="state"]:has(~ [data-ifv="retry"]:not([hidden])), [data-ifv="retry"]'));
+      try {
+        const faults = [];
+        await check(browser,files,slug,1280,'light',(...args) => faults.push(args));
+        assert(faults.some(([id,,detail]) => id === rule && String(detail).includes(state)), JSON.stringify([rule,state,faults]).slice(0,1500));
+      } finally {
+        writeFileSync(path,source);
+        writeFileSync(sheet,style);
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+});
+
+test('weight before a choice', () => {
+  const faults = (...args) => { const found = []; weigh(...args, (...fault) => found.push(fault)); return found; };
+  assert.deepEqual(faults('', [['index.html', LIMITS.start]]), []);
+  assert.equal(faults('', [['index.html', LIMITS.start], ['a.css', 1]])[0][0], 'weight');
+  assert.deepEqual(faults('argon', [['type/argon/a.woff2', LIMITS.view], ['argon/f/b.woff2', LIMITS.view]]), []);
+  assert.equal(faults('argon', [['type/argon/a.woff2', LIMITS.view], ['assets/showcase.js', 1]]).length, 1);
+  assert.equal(faults('argon', [['type/argon/a.woff2', 1], ['type/argon/b.woff2', 1]]).length, 1);
+});
+
 test('a skipped scan cannot count as a result', async () => {
   await assert.rejects(audit('site', async () => {}), /measurement/);
 });
@@ -105,6 +147,9 @@ test('browser regressions are reported against their actual controls', async t =
       ['indium','</style>', '#btxt[style*="401"]{height:3px;overflow:hidden}</style>', 'clipping','#btxt'],
       ['boron',"addEventListener('focusin',preview)", "addEventListener('unused',preview)",'preview','#zoom'],
       ['','<main>', '<main><section><h2>Open points</h2></section>', 'roadmap','h2'],
+      ['','<main>', '<style>@font-face{font-family:Whole;src:url(type/neodymium/NeodymiumSC-VF.woff2)}</style><main><p style="font-family:Whole">a</p>', 'weight','index.html'],
+      ['barium','<body>', '<body><style>@font-face{font-family:Whole;src:url(../type/neodymium/NeodymiumSC-VF.woff2)}</style><p style="font-family:Whole">a</p>', 'weight','barium/index.html'],
+      ['barium','<body>', '<body><style>@font-face{font-family:Two;src:url(../type/argon/Argon-Regular.woff2)}@font-face{font-family:Three;src:url(../type/argon/Argon-Bold.woff2)}</style><p style="font-family:Two">a</p><p style="font-family:Three">b</p>', 'weight','barium/index.html'],
     ]) {
       const path = files.get((slug ? slug + '/' : '') + 'index.html');
       const source = readFileSync(path,'utf8');

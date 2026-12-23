@@ -2,6 +2,7 @@
 import argparse
 import fcntl
 import hashlib
+import html
 from html.parser import HTMLParser
 import io
 import json
@@ -12,7 +13,7 @@ import runpy
 import stat
 import sys
 import tempfile
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 import html5lib
 import tinycss2
@@ -22,6 +23,7 @@ from fontTools.ttLib import TTFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import facts
+import showcase
 
 ROOT = Path(__file__).resolve().parents[1]
 NAV = ('\n<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px">'
@@ -95,7 +97,7 @@ def decode(path, data):
 
 class Specimen(HTMLParser):
     """Locate the real opening body, excluding comments and stylesheets."""
-    def __init__(self, path, data, slug, name):
+    def __init__(self, path, data, slug, name, view=""):
         super().__init__()
         text = decode(path, data)
         self.starts = []
@@ -113,7 +115,10 @@ class Specimen(HTMLParser):
                     f'See the lettering and try {name} in your browser.">\n'
                     f'<link rel="canonical" href="https://fonts.impossibleos.co/{slug}/">\n'
                     '<meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">\n')
-        result = text[:head] + metadata + text[head:offset] + NAV.format(slug=slug, name=name) + text[offset:]
+        result = text[:head] + metadata + text[head:offset] + NAV.format(slug=slug, name=name)
+        end = text.rfind("</body>")
+        end = len(text) if end < offset else end
+        result += (view + '\n<script src="../assets/showcase.js" defer></script>\n<!-- specimen -->' + text[offset:end] + "<!-- /specimen -->" + text[end:])
         body = document(result).find("body")
         require(body is not None and len(body) and body[0].find("a[@href='../']") is not None
                 and not any(k in body.attrib for k in ("hidden", "inert")),
@@ -227,13 +232,16 @@ def sources():
             and len(set(slugs)) == len(slugs), catalogue, "invalid or duplicate slug")
     require(set(slugs) == copies.keys(), manifest, "families differ from catalogue")
     outputs = {}
-    managed = [assets]
+    managed = [assets, site / "type", site / "assets/tiles"]
+    fixed = {tag: html.unescape(sample).strip() for tag, sample in
+             re.findall(r"""<p class="sample fixed" style="font-family:'T-([a-z0-9-]+)'[^"]*">([^<]+)</p>""", text)}
 
     def add(path, data):
         require(path not in outputs, path, "duplicate destination")
         outputs[path] = data
 
     for f in families:
+        page = None
         slug = f["slug"]
         name = f["name"]
         prefix = name.replace(" ", "")
@@ -253,12 +261,27 @@ def sources():
             if path not in outputs:
                 data = read(path)
                 if path == spec / "index.html":
-                    data = Specimen(path, data, slug, name).published
+                    page = data
+                    continue
                 if path.suffix == ".woff2":
                     canonical = fonts / source_name(slug, path.name)
                     require(not plain(canonical, optional=True), manifest, f"unmapped copy {path}")
                 add(dest / path.relative_to(spec), data)
-        require(dest / "index.html" in outputs, spec / "index.html", "missing specimen")
+        require(page, spec / "index.html", "missing specimen")
+        # The view uses a font that the specimen already has, and the others stand in site/type.
+        there = {hashlib.sha256(data).digest(): path for path, data in outputs.items() if path.is_relative_to(dest) and path.suffix == ".woff2"}
+        faces = {}
+        for path in files(fonts):
+            require(path.suffix == ".woff2", path, "expected a web font")
+            data = webfont(path, read(path))  # A broken font is named here, before the view reads it.
+            place = there.get(hashlib.sha256(data).digest())
+            if place is None:
+                place = site / "type" / slug / path.name
+                add(place, data)
+            faces[path.name] = (quote(os.path.relpath(place, dest)), data)
+        if slug == "neodymium":
+            faces["sample NeodymiumSC.woff2"] = ("f/NeodymiumSC.woff2", read(spec / "f/NeodymiumSC.woff2"))
+        add(dest / "index.html", Specimen(spec / "index.html", page, slug, name, showcase.view(ROOT, slug, faces, fixed.get(slug))).published)
         licences = f["licence_files"]
         require(any(x in LICENCES for x in licences), catalogue, f"no licence for {slug}")
         for filename in licences:
@@ -275,12 +298,17 @@ def sources():
             path = spec / "f/NeodymiumSC.woff2"
         data = read(path)
         if slug == "neon":
-            sample = re.findall(r"""<p class="sample fixed" style="font-family:'Neon'">([^<]+)</p>""", text)
+            sample = re.findall(r"""<p class="sample fixed" style="font-family:'T-neon','Neon'">([^<]+)</p>""", text)
             require(len(sample) == 1 and sample[0].strip(), index, "missing Neon sample")
             data = webfont(path, data, sample[0])
         add(assets / (regular + ".woff2"), data)
         for face in EXTRA.get(slug, []):
             add(assets / (face + ".woff2"), read(fonts / (face + ".woff2")))
+    for path, data in showcase.tiles(ROOT, fixed).items():
+        add(ROOT / path, data)
+    add(site / "assets/none.woff2", showcase.nothing())
+    for asset in ("showcase.js", "showcase.css"):
+        add(site / "assets" / asset, read(ROOT / "tools/site" / asset))
     return outputs, managed
 
 
@@ -402,7 +430,7 @@ def run(build):
             require(read(path) == data, path, "publication did not persist")
     count, refs, errors = checker["check"](str(site))
     require(not errors, site, "\n".join(errors))
-    print(f"{len(managed)-1} specimens current, {count} pages and stylesheets, {refs} references")
+    print(f"{len(managed)-3} specimens current, {count} pages and stylesheets, {refs} references")
 
 
 def main(argv=None):

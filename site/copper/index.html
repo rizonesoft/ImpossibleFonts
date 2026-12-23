@@ -87,7 +87,26 @@ ul.r li{margin:.4em 0;max-width:72ch}
 <link rel="canonical" href="https://fonts.impossibleos.co/copper/">
 <meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">
 </head><body>
-<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/copper.zip">Download Copper (ZIP)</a> from the latest release. The preview may be newer.</span></div>
+<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/copper.zip">Download Copper (ZIP)</a> from the latest release. The preview may be newer.</span></div><div id="ifv"><template shadowrootmode="open"><link rel="stylesheet" href="../assets/showcase.css">
+<section aria-label="Try Copper">
+<h2>Try Copper</h2>
+<div class="row"><label>Style <select data-ifv="style"><option value="0">Copper</option><option value="1">Copper Light</option><option value="2">Copper Bold</option><option value="3">Copper Italic</option><option value="4">Copper Light Italic</option><option value="5">Copper Bold Italic</option></select></label>
+<label>Size <input type="range" min="9" max="160" value="32" data-ifv="size"> <output data-ifv="px">32px</output></label>
+<button type="button" data-ifv="reset">Start again</button></div>
+<div class="row axes" data-ifv="axes"></div>
+<label class="text">Your text <textarea rows="2" spellcheck="false" data-ifv="text">The quick brown fox jumps over the lazy dog 0123456789</textarea></label>
+<p class="note"><span role="status" data-ifv="state"></span> <button type="button" hidden data-ifv="heavy"></button><button type="button" hidden data-ifv="retry">Try again</button></p>
+<div class="sheet" tabindex="0" role="group" aria-label="Your text in Copper"><div class="out" data-ifv="out"></div><div class="over" aria-hidden="true" hidden data-ifv="over"></div></div>
+<p class="note" role="status" data-ifv="missing"></p>
+<div class="row" role="group" aria-label="Scripts"><button type="button" data-script="Cyrl" data-sample="Съешь ещё этих булок">Cyrillic</button><button type="button" data-script="Grek" data-sample="Ξεσκεπάζω την ψυχή">Greek</button><button type="button" data-script="Latn" data-sample="Hamburgefonstiv">Latin</button></div>
+<div class="row" hidden data-ifv="overlay"><label>Windows font <select data-ifv="windows"></select></label>
+<button type="button" aria-pressed="false" data-ifv="lay">Lay the font of this computer over it</button> <span role="status" data-ifv="difference"></span></div>
+<p><button type="button" aria-expanded="false" data-ifv="all">Show all 6 styles, 0.5 MB</button></p>
+<ul class="every" hidden data-ifv="every"></ul>
+<details><summary>Font files and licence</summary><ul class="files"><li><a href="f/Copper-Regular.woff2" download>Copper</a></li><li><a href="f/Copper-Light.woff2" download>Copper Light</a></li><li><a href="f/Copper-Bold.woff2" download>Copper Bold</a></li><li><a href="f/Copper-Italic.woff2" download>Copper Italic</a></li><li><a href="f/Copper-LightItalic.woff2" download>Copper Light Italic</a></li><li><a href="f/Copper-BoldItalic.woff2" download>Copper Bold Italic</a></li></ul><p>Licence: <a href="OFL.txt">OFL.txt</a></p></details>
+</section><script type="application/json">{"name":"Copper","sample":"The quick brown fox jumps over the lazy dog 0123456789","word":"Handgloves 28","start":0,"none":"../assets/none.woff2","styles":[{"file":"f/Copper-Regular.woff2","label":"Copper","bytes":76208,"windows":["Comic Sans","Comic Sans MS"]},{"file":"f/Copper-Light.woff2","label":"Copper Light","bytes":75144},{"file":"f/Copper-Bold.woff2","label":"Copper Bold","bytes":76412,"windows":["Comic Sans Bold","Comic Sans MS Bold"]},{"file":"f/Copper-Italic.woff2","label":"Copper Italic","bytes":75024,"windows":["Comic Sans Italic","Comic Sans MS Italic"]},{"file":"f/Copper-LightItalic.woff2","label":"Copper Light Italic","bytes":74316},{"file":"f/Copper-BoldItalic.woff2","label":"Copper Bold Italic","bytes":77200,"windows":["Comic Sans Bold Italic","Comic Sans MS Bold Italic"]}]}</script></template></div>
+<script src="../assets/showcase.js" defer></script>
+<!-- specimen -->
 <header class="band hero"><div class="wrap hgrid">
 <div class=tile aria-hidden=true><span class=n>29</span><span class=s>Cu</span><span class=nm>Copper</span><span class=m>63.546</span></div>
 <div><h1>Copper</h1><p>The Impossible OS stand-in for Comic Sans MS: friendly, hand-lettered and easy to read. Comic Neue’s letters, with 586 to 592 of 598 shared advances matching Comic Sans MS in four direct styles, with complete Latin, Venda, real fractions, tabular figures and 57 new symbols drawn in the same pen.</p><p style="font-size:15px;opacity:.8">Replaces Comic Sans MS · built on Comic Neue · version 1.002</p><div class=figs><div class=fig><b>98.3 %</b><span>of shared characters match in Regular</span></div><div class=fig><b>+326</b><span>characters in every upright style</span></div><div class=fig><b>6</b><span>styles, from Light to Bold Italic</span></div></div></div>
@@ -168,4 +187,4 @@ for(const b of document.querySelectorAll('[data-g]'))b.addEventListener('click',
 for(const b of document.querySelectorAll('[data-f]'))b.addEventListener('click',()=>{document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));f=b.dataset.f;render(true)});
 render(true);
 }
-</script></body></html>
+</script><!-- /specimen --></body></html>

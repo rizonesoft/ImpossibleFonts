@@ -83,7 +83,26 @@ ul.r li{margin:.4em 0;max-width:72ch}
 <link rel="canonical" href="https://fonts.impossibleos.co/cesium/">
 <meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">
 </head><body>
-<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/cesium.zip">Download Cesium (ZIP)</a> from the latest release. The preview may be newer.</span></div>
+<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/cesium.zip">Download Cesium (ZIP)</a> from the latest release. The preview may be newer.</span></div><div id="ifv"><template shadowrootmode="open"><link rel="stylesheet" href="../assets/showcase.css">
+<section aria-label="Try Cesium">
+<h2>Try Cesium</h2>
+<div class="row"><label>Style <select data-ifv="style"><option value="0">Cesium</option><option value="1">Cesium Bold</option><option value="2">Cesium Italic</option><option value="3">Cesium Bold Italic</option></select></label>
+<label>Size <input type="range" min="9" max="160" value="32" data-ifv="size"> <output data-ifv="px">32px</output></label>
+<button type="button" data-ifv="reset">Start again</button></div>
+<div class="row axes" data-ifv="axes"></div>
+<label class="text">Your text <textarea rows="2" spellcheck="false" data-ifv="text">The quick brown fox jumps over the lazy dog 0123456789</textarea></label>
+<p class="note"><span role="status" data-ifv="state"></span> <button type="button" hidden data-ifv="heavy"></button><button type="button" hidden data-ifv="retry">Try again</button></p>
+<div class="sheet" tabindex="0" role="group" aria-label="Your text in Cesium"><div class="out" data-ifv="out"></div><div class="over" aria-hidden="true" hidden data-ifv="over"></div></div>
+<p class="note" role="status" data-ifv="missing"></p>
+<div class="row" role="group" aria-label="Scripts"><button type="button" data-script="Cyrl" data-sample="Съешь ещё этих булок">Cyrillic</button><button type="button" data-script="Grek" data-sample="Ξεσκεπάζω την ψυχή">Greek</button><button type="button" data-script="Latn" data-sample="Hamburgefonstiv">Latin</button></div>
+<div class="row" hidden data-ifv="overlay"><label>Windows font <select data-ifv="windows"></select></label>
+<button type="button" aria-pressed="false" data-ifv="lay">Lay the font of this computer over it</button> <span role="status" data-ifv="difference"></span></div>
+<p><button type="button" aria-expanded="false" data-ifv="all">Show all 4 styles, 0.5 MB</button></p>
+<ul class="every" hidden data-ifv="every"></ul>
+<details><summary>Font files and licence</summary><ul class="files"><li><a href="f/Cesium-Regular.woff2" download>Cesium</a></li><li><a href="f/Cesium-Bold.woff2" download>Cesium Bold</a></li><li><a href="f/Cesium-Italic.woff2" download>Cesium Italic</a></li><li><a href="f/Cesium-BoldItalic.woff2" download>Cesium Bold Italic</a></li></ul><p>Licence: <a href="GUST-FONT-LICENSE.txt">GUST-FONT-LICENSE.txt</a> <a href="lppl.txt">lppl.txt</a></p></details>
+</section><script type="application/json">{"name":"Cesium","sample":"The quick brown fox jumps over the lazy dog 0123456789","word":"Handgloves 28","start":0,"none":"../assets/none.woff2","styles":[{"file":"f/Cesium-Regular.woff2","label":"Cesium","bytes":117808,"windows":["Century Gothic"]},{"file":"f/Cesium-Bold.woff2","label":"Cesium Bold","bytes":119468,"windows":["Century Gothic Bold"]},{"file":"f/Cesium-Italic.woff2","label":"Cesium Italic","bytes":121732,"windows":["Century Gothic Italic"]},{"file":"f/Cesium-BoldItalic.woff2","label":"Cesium Bold Italic","bytes":122244,"windows":["Century Gothic Bold Italic"]}]}</script></template></div>
+<script src="../assets/showcase.js" defer></script>
+<!-- specimen -->
 <header class="band hero"><div class="wrap hgrid">
 <div class=tile aria-hidden=true><span class=n>55</span><span class=s>Cs</span><span class=nm>Cesium</span><span class=m>132.91</span></div>
 <div><h1>Cesium</h1><p>The Impossible OS stand-in for Century Gothic: round, geometric and wide open. Same letters as TeX Gyre Adventor, with 644 to 650 of 652 shared advances matching Century Gothic per style, with a new Cyrillic alphabet drawn in its style, modern Greek accents, Venda letters, box drawing, and fraction and figure features Adventor never had.</p><p style="font-size:15px;opacity:.8">Replaces Century Gothic · built on TeX Gyre Adventor · version 2.002</p><div class=figs><div class=fig><b>98.8 to 99.7 %</b><span>of the characters it shares with Century Gothic at the same width</span></div><div class=fig><b>+240</b><span>characters in every style, 94 of them Cyrillic</span></div><div class=fig><b>6</b><span>new OpenType features; ligatures made optional</span></div></div></div>
@@ -166,4 +185,4 @@ for(const b of document.querySelectorAll('[data-g]'))b.addEventListener('click',
 for(const b of document.querySelectorAll('[data-f]'))b.addEventListener('click',()=>{document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));f=b.dataset.f;render(true)});
 render(true);
 }
-</script></body></html>
+</script><!-- /specimen --></body></html>

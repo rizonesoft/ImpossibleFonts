@@ -87,7 +87,26 @@ body{font-family:"Thallium",system-ui,sans-serif}.grid button{font-family:"Thall
 <meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">
 </head>
 <body>
-<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/thallium.zip">Download Thallium (ZIP)</a> from the latest release. The preview may be newer.</span></div>
+<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/thallium.zip">Download Thallium (ZIP)</a> from the latest release. The preview may be newer.</span></div><div id="ifv"><template shadowrootmode="open"><link rel="stylesheet" href="../assets/showcase.css">
+<section aria-label="Try Thallium">
+<h2>Try Thallium</h2>
+<div class="row"><label>Style <select data-ifv="style"><option value="0">Thallium</option><option value="1">Thallium Bold</option><option value="2">Thallium Oblique</option><option value="3">Thallium Bold Oblique</option></select></label>
+<label>Size <input type="range" min="9" max="160" value="32" data-ifv="size"> <output data-ifv="px">32px</output></label>
+<button type="button" data-ifv="reset">Start again</button></div>
+<div class="row axes" data-ifv="axes"></div>
+<label class="text">Your text <textarea rows="2" spellcheck="false" data-ifv="text">The quick brown fox jumps over the lazy dog 0123456789</textarea></label>
+<p class="note"><span role="status" data-ifv="state"></span> <button type="button" hidden data-ifv="heavy"></button><button type="button" hidden data-ifv="retry">Try again</button></p>
+<div class="sheet" tabindex="0" role="group" aria-label="Your text in Thallium"><div class="out" data-ifv="out"></div><div class="over" aria-hidden="true" hidden data-ifv="over"></div></div>
+<p class="note" role="status" data-ifv="missing"></p>
+<div class="row" role="group" aria-label="Scripts"><button type="button" data-script="Arab" data-sample="نص حكيم له سر">Arabic</button><button type="button" data-script="Armn" data-sample="Բարեւ աշխարհ">Armenian</button><button type="button" data-script="Cans" data-sample="ᐁᐂᐃᐄᐅᐆᐇᐉᐊᐋᐌᐍᐎᐏ">Canadian Aboriginal</button><button type="button" data-script="Copt" data-sample="ϢϣϤϥϦϧϨϩϪϫϬϭϮϯ">Coptic</button><button type="button" data-script="Cyrl" data-sample="Съешь ещё этих булок">Cyrillic</button><button type="button" data-script="Geor" data-sample="გამარჯობა მსოფლიო">Georgian</button><button type="button" data-script="Grek" data-sample="Ξεσκεπάζω την ψυχή">Greek</button><button type="button" data-script="Hebr" data-sample="דג סקרן שט בים">Hebrew</button><button type="button" data-script="Ital" data-sample="𐌀𐌁𐌂𐌃𐌄𐌅𐌆𐌇𐌈𐌉𐌊𐌋𐌌𐌍">Old Italic</button><button type="button" data-script="Laoo" data-sample="ກຂຄງຈຊຍດຕຖທນບປ">Lao</button><button type="button" data-script="Latn" data-sample="Hamburgefonstiv">Latin</button><button type="button" data-script="Lisu" data-sample="ꓐꓑꓒꓓꓔꓕꓖꓗꓘꓙꓚꓛꓜꓝ">Lisu</button><button type="button" data-script="Nkoo" data-sample="ߊߋߌߍߎߏߐߑߒߓߔߕߖߗ">Nko</button><button type="button" data-script="Ogam" data-sample="ᚁᚂᚃᚄᚅᚆᚇᚈᚉᚊᚋᚌᚍᚎ">Ogham</button><button type="button" data-script="Tfng" data-sample="ⴰⴱⴲⴳⴴⴵⴶⴷⴸⴹⴺⴻⴼⴽ">Tifinagh</button></div>
+<div class="row" hidden data-ifv="overlay"><label>Windows font <select data-ifv="windows"></select></label>
+<button type="button" aria-pressed="false" data-ifv="lay">Lay the font of this computer over it</button> <span role="status" data-ifv="difference"></span></div>
+<p><button type="button" aria-expanded="false" data-ifv="all">Show all 4 styles, 0.9 MB</button></p>
+<ul class="every" hidden data-ifv="every"></ul>
+<details><summary>Font files and licence</summary><ul class="files"><li><a href="fonts/Thallium-Regular.woff2" download>Thallium</a></li><li><a href="fonts/Thallium-Bold.woff2" download>Thallium Bold</a></li><li><a href="fonts/Thallium-Oblique.woff2" download>Thallium Oblique</a></li><li><a href="fonts/Thallium-BoldOblique.woff2" download>Thallium Bold Oblique</a></li></ul><p>Licence: <a href="LICENSE">LICENSE</a></p></details>
+</section><script type="application/json">{"name":"Thallium","sample":"The quick brown fox jumps over the lazy dog 0123456789","word":"Handgloves 28","start":0,"none":"../assets/none.woff2","styles":[{"file":"fonts/Thallium-Regular.woff2","label":"Thallium","bytes":227488,"windows":["Tahoma"]},{"file":"fonts/Thallium-Bold.woff2","label":"Thallium Bold","bytes":224156,"windows":["Tahoma Bold"]},{"file":"fonts/Thallium-Oblique.woff2","label":"Thallium Oblique","bytes":220504,"windows":["Tahoma Italic"]},{"file":"fonts/Thallium-BoldOblique.woff2","label":"Thallium Bold Oblique","bytes":226608,"windows":["Tahoma Bold Italic"]}]}</script></template></div>
+<script src="../assets/showcase.js" defer></script>
+<!-- specimen -->
 <header class="band hero"><div class="wrap hgrid">
 <div class=tile aria-hidden=true><span class=n>81</span><span class=s>Tl</span><span class=nm>Thallium</span><span class=m>204.38</span></div>
 <div><h1>Thallium</h1><p>The Impossible OS stand-in for Tahoma: a narrow, sturdy sans for dialogs, menus and forms. Regular and Bold match most Tahoma advances. The Windows line limits differ. DejaVu’s letter shapes and hand hinting are kept; Thallium adds features, keyboard keys and a real oblique where Tahoma only has a slanted one.</p><p style="font-size:15px;opacity:.8">Replaces Tahoma · built on DejaVu Sans Condensed · version 1.001</p><div class=figs><div class=fig><b>2,978</b><span>characters at Tahoma’s exact width in Regular</span></div><div class=fig><b>2,980</b><span>in Bold</span></div><div class=fig><b>4</b><span>styles, with real obliques</span></div></div></div>
@@ -169,4 +188,4 @@ for(const b of document.querySelectorAll('[data-g]'))b.addEventListener('click',
 for(const b of document.querySelectorAll('[data-f]'))b.addEventListener('click',()=>{document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));f=b.dataset.f;render(true)});
 render(true);
 }
-</script></body></html>
+</script><!-- /specimen --></body></html>

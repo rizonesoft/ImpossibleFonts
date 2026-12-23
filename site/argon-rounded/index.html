@@ -28,7 +28,26 @@ li{margin:6px 0} code{font-size:13px}
 <link rel="canonical" href="https://fonts.impossibleos.co/argon-rounded/">
 <meta property="og:image" content="https://fonts.impossibleos.co/assets/social-preview.png">
 </head><body>
-<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/argon-rounded.zip">Download Argon Rounded (ZIP)</a> from the latest release. The preview may be newer.</span></div><main>
+<div role="navigation" aria-label="Collection" style="font:14px/1.4 system-ui,sans-serif;background:#16171a;color:#eceae4;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px"><a href="../" style="color:inherit;text-decoration:none">&larr; All Impossible OS fonts</a><span><a style="color:inherit;text-decoration:underline" href="https://github.com/rizonesoft/ImpossibleFonts/releases/latest/download/argon-rounded.zip">Download Argon Rounded (ZIP)</a> from the latest release. The preview may be newer.</span></div><div id="ifv"><template shadowrootmode="open"><link rel="stylesheet" href="../assets/showcase.css">
+<section aria-label="Try Argon Rounded">
+<h2>Try Argon Rounded</h2>
+<div class="row"><label>Style <select data-ifv="style"><option value="0">Argon Rounded</option><option value="1">Argon Rounded Medium</option><option value="2">Argon Rounded SemiBold</option><option value="3">Argon Rounded Bold</option></select></label>
+<label>Size <input type="range" min="9" max="160" value="32" data-ifv="size"> <output data-ifv="px">32px</output></label>
+<button type="button" data-ifv="reset">Start again</button></div>
+<div class="row axes" data-ifv="axes"></div>
+<label class="text">Your text <textarea rows="2" spellcheck="false" data-ifv="text">The quick brown fox jumps over the lazy dog 0123456789</textarea></label>
+<p class="note"><span role="status" data-ifv="state"></span> <button type="button" hidden data-ifv="heavy"></button><button type="button" hidden data-ifv="retry">Try again</button></p>
+<div class="sheet" tabindex="0" role="group" aria-label="Your text in Argon Rounded"><div class="out" data-ifv="out"></div><div class="over" aria-hidden="true" hidden data-ifv="over"></div></div>
+<p class="note" role="status" data-ifv="missing"></p>
+<div class="row" role="group" aria-label="Scripts"><button type="button" data-script="Copt" data-sample="ϢϣϤϥϦϧϨϩϪϫϬϭϮϯ">Coptic</button><button type="button" data-script="Cyrl" data-sample="Съешь ещё этих булок">Cyrillic</button><button type="button" data-script="Grek" data-sample="Ξεσκεπάζω την ψυχή">Greek</button><button type="button" data-script="Hebr" data-sample="דג סקרן שט בים">Hebrew</button><button type="button" data-script="Latn" data-sample="Hamburgefonstiv">Latin</button></div>
+<div class="row" hidden data-ifv="overlay"><label>Windows font <select data-ifv="windows"></select></label>
+<button type="button" aria-pressed="false" data-ifv="lay">Lay the font of this computer over it</button> <span role="status" data-ifv="difference"></span></div>
+<p><button type="button" aria-expanded="false" data-ifv="all">Show all 4 styles, 1.0 MB</button></p>
+<ul class="every" hidden data-ifv="every"></ul>
+<details><summary>Font files and licence</summary><ul class="files"><li><a href="f/ArgonRounded-Regular.woff2" download>Argon Rounded</a></li><li><a href="f/ArgonRounded-Medium.woff2" download>Argon Rounded Medium</a></li><li><a href="f/ArgonRounded-SemiBold.woff2" download>Argon Rounded SemiBold</a></li><li><a href="f/ArgonRounded-Bold.woff2" download>Argon Rounded Bold</a></li></ul><p>Licence: <a href="OFL.txt">OFL.txt</a></p></details>
+</section><script type="application/json">{"name":"Argon Rounded","sample":"The quick brown fox jumps over the lazy dog 0123456789","word":"Handgloves 28","start":0,"none":"../assets/none.woff2","styles":[{"file":"f/ArgonRounded-Regular.woff2","label":"Argon Rounded","bytes":232884},{"file":"f/ArgonRounded-Medium.woff2","label":"Argon Rounded Medium","bytes":243672},{"file":"f/ArgonRounded-SemiBold.woff2","label":"Argon Rounded SemiBold","bytes":244208},{"file":"f/ArgonRounded-Bold.woff2","label":"Argon Rounded Bold","bytes":236892,"windows":["Arial Rounded MT Bold"]}]}</script></template></div>
+<script src="../assets/showcase.js" defer></script>
+<!-- specimen --><main>
 <h1>Argon Rounded</h1>
 <p class=lead>A friendly rounded sans for signs, labels and children&#x27;s material. Its Bold stands in for Arial Rounded MT Bold, matching 240 of 241 shared advances. Regular, Medium and SemiBold have no direct comparison.</p>
 <p class=meta>Version 1.001 · Impossible OS · Based on Argon 1.101 (from Arimo) · SIL Open Font License 1.1 · Stands in for Arial Rounded MT Bold</p>
@@ -61,4 +80,4 @@ li{margin:6px 0} code{font-size:13px}
 <h2>Substitution</h2>
 <p>Arial Rounded MT Bold → Argon Rounded Bold</p>
 <p class=meta>Fontconfig and Windows FontSubstitutes files are in the family's <code>substitution/</code> folder. Fonts served from <code>f/</code>; their licences are in <code>f/OFL.txt</code> and <code>f/OFL-base.txt</code>.</p>
-</main></body></html>
+</main><!-- /specimen --></body></html>
