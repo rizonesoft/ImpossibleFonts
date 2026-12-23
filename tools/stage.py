@@ -2,6 +2,7 @@
 
 A stage is a separate worktree with one commit that holds the whole release. `check` runs the pack check, the site
 check and the whole suite there, and leaves a receipt with the stage's tree. The publishers ask for that receipt.
+`github` leaves the same receipt when the workflow Pack passed those three on GitHub, on exactly the commit of the stage.
 """
 import argparse
 import json
@@ -10,6 +11,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+ROOT = Path(__file__).resolve().parents[1]
 RECEIPT = "build/stage-check.json"
 CHECKS = {
     "pack": ["tools/pack.py", "check"],
@@ -45,6 +47,36 @@ def check(stage):
             raise ValueError(f"{name} failed with {done.returncode}")
     if tree(stage) != before:
         raise ValueError("the stage changed during its checks")
+    leave(receipt, before)
+
+
+def gh(*command):
+    done = subprocess.run(["gh", *command], cwd=ROOT, capture_output=True, text=True, timeout=120)
+    if done.returncode:
+        raise ValueError(f"gh {command[0]} {command[1]}: {done.stderr.strip()[-300:]}")
+    return json.loads(done.stdout)
+
+
+def github(stage):
+    """Take the checks that GitHub ran on this commit. Every one of them has to be a step that passed, in one run."""
+    receipt = Path(stage) / RECEIPT
+    receipt.unlink(missing_ok=True)
+    before = tree(stage)
+    head = subprocess.run(["git", "-C", str(stage), "rev-parse", "HEAD"], capture_output=True, text=True, check=True, timeout=60).stdout.strip()
+    missing = list(CHECKS)
+    for run in gh("run", "list", "--workflow", "pack.yml", "--commit", head, "--json", "databaseId,headSha"):
+        if run["headSha"] != head:
+            continue
+        jobs = gh("run", "view", str(run["databaseId"]), "--json", "jobs")["jobs"]
+        passed = [step["name"] + " " for job in jobs for step in job["steps"] if step["conclusion"] == "success"]
+        missing = [name for name, command in CHECKS.items() if not any(step.startswith(f"Run python3 {' '.join(command)} ") for step in passed)]
+        if not missing:
+            leave(receipt, before)
+            return
+    raise ValueError(f"no run of Pack on {head[:12]} passed: {', '.join(missing)}")
+
+
+def leave(receipt, before):
     receipt.parent.mkdir(exist_ok=True)
     draft = receipt.with_suffix(".tmp")
     draft.write_text(json.dumps({"tree": before, "passed": sorted(CHECKS)}) + "\n", encoding="utf-8")
@@ -65,10 +97,10 @@ def checked(stage):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["check"])
+    parser.add_argument("action", choices=["check", "github"])
     parser.add_argument("stage", type=Path)
     args = parser.parse_args()
     try:
-        check(args.stage)
+        {"check": check, "github": github}[args.action](args.stage)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         sys.exit(f"stage: {error}")

@@ -70,6 +70,42 @@ class Stage(unittest.TestCase):
             self.check(suite=["-c", "open('font', 'w').write('three')"])
         self.assertFalse((self.root / stage.RECEIPT).exists())
 
+    def test_the_run_on_github(self):
+        """The same receipt, from a run on exactly this commit in which each check passed."""
+        head = subprocess.run(["git", "-C", str(self.root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+        good = [{"name": f"Run python3 {' '.join(command)}" + (" --durations 20" if name == "suite" else ""), "conclusion": "success"}
+                for name, command in stage.CHECKS.items()]
+
+        def answer(steps, sha=head):
+            def gh(*command):
+                if command[1] == "list":
+                    self.assertIn(head, command)
+                    return [{"databaseId": 7, "headSha": sha}] if steps else []
+                return {"jobs": [{"steps": steps}]}
+            return patch.object(stage, "gh", gh)
+
+        with answer(good):
+            stage.github(self.root)
+        self.assertEqual(stage.checked(self.root), self.root)
+        bad = [[], good[1:], good[:2], [{**good[0], "conclusion": "failure"}, *good[1:]], [*good[:2], {**good[2], "conclusion": None}],
+               [*good[:2], {**good[2], "name": good[2]["name"].replace("tests", "tests_of_one")}]]
+        for steps in bad:
+            with self.subTest(steps=steps), answer(steps):
+                with self.assertRaisesRegex(ValueError, "no run of Pack"):
+                    stage.github(self.root)
+                with self.assertRaisesRegex(ValueError, "unchecked stage"):
+                    stage.checked(self.root)
+        with answer(good, "0" * 40), self.assertRaisesRegex(ValueError, "no run of Pack"):
+            stage.github(self.root)
+        (self.root / "font").write_text("two")
+        with answer(good), self.assertRaisesRegex(ValueError, "not committed"):
+            stage.github(self.root)
+
+    def test_the_steps_of_pack_are_those_checks(self):
+        text = (ROOT / ".github/workflows/pack.yml").read_text()
+        for command in stage.CHECKS.values():
+            self.assertRegex(text, rf"- run: python3 {' '.join(command)}(?: |\n)")
+
     def test_part_of_the_checks(self):
         self.check()
         receipt = self.root / stage.RECEIPT
