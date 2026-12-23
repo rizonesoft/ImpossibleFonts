@@ -164,9 +164,6 @@ class Publication(unittest.TestCase):
         self.tool = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.tool)
         self.tool.ROOT = self.root
-        for face in ("Regular", "Semibold"):  # The only family of this small site stands for Selenium UI, in which the bar is set.
-            self.assertIn(f"/SeleniumUI-{face}.woff2", self.tool.FACES)
-            self.tool.FACES = self.tool.FACES.replace(f"/SeleniumUI-{face}.woff2", "/Argon-Regular.woff2")
         self.family = self.root / "families/argon"
         self.web = self.root / "site/argon"
         self.font = self.web / "f/Argon-VF.woff2"
@@ -178,6 +175,13 @@ class Publication(unittest.TestCase):
                      "families/argon/fonts/ttf/Argon-Regular.ttf"):
             (self.root / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, self.root / path)
+        # The only family of this small site stands for Selenium UI, in which the bar is set, in this process and in a child.
+        child = self.root / "tools/site.py"
+        for face in ("Regular", "Semibold"):
+            name = f"assets/fonts/SeleniumUI-{face}.woff2"
+            self.assertIn(name, self.tool.FACES)
+            self.tool.FACES = self.tool.FACES.replace(name, "assets/fonts/Argon-Regular.woff2")
+            child.write_text(child.read_text().replace(name, "assets/fonts/Argon-Regular.woff2"))
         (self.root / "pack").mkdir()
         self.catalogue = self.root / "pack/families.json"
         self.catalogue.write_text(json.dumps({"families": [FAMILIES[0]]}))
