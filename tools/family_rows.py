@@ -237,7 +237,17 @@ class Look:
         old, new = self.family.tree(repository, pin).get(row["from"]), self.family.tree(repository).get(row["from"])
         if old is None or new is None:
             return "changed", f"{row['owner']} has no {row['from']} at {pin[:12] if old is None else 'its main'}"
+        held = self.taken(row, self.family.tree(repository, pin))
+        if held and None not in held.values() and held == self.taken(row, self.family.tree(repository)):
+            return "in step", ""  # What changed there is nothing that we hold.
         return ("in step", "") if old == new else ("behind", f"{row['from']} changed in the {after} commits after {pin[:12]}")
+
+    def taken(self, pin, tree):
+        """The files under a pin of which a row says that we hold a part, with what stands there in that tree."""
+        return {row["from"] + name.removeprefix(row["to"]): tree.get(row["from"] + name.removeprefix(row["to"])) for row in self.rows
+                if row["kind"] == "copy" and row.get("part") and (row["owner"], row["consumer"]) == (pin["owner"], OURS)
+                and (row["from"] + "/").startswith(pin["from"] + "/")
+                for name in git(self.root, "ls-files", "-z", "--", row["to"]).split("\0")[:-1]}
 
     def copy(self, row):
         if row["to"] == facts.FAMILY:
@@ -283,7 +293,7 @@ class Look:
         mine = {(row["kind"], row["consumer"], row["to"]): row for row in self.rows}
         about = [other for other in listed if OURS in (other["owner"], other["consumer"])]
         said = {(other["kind"], other["consumer"], other["to"]) for other in about}
-        faults += [f"{label(mine[place])}: a row in our list and none in theirs" for place in mine if place not in said]
+        faults += [f"{label(mine[place])}: {LACKS}" for place in mine if place not in said and self.shared(mine[place])]
         for other in about:
             row = mine.get((other["kind"], other["consumer"], other["to"]))
             if row is None:
@@ -292,6 +302,16 @@ class Look:
                 faults += [f"{label(other)}: {field} is {row.get(field)!r} here and {other.get(field)!r} there"
                            for field in fields if (field != "from" or row["kind"] != "live") and row.get(field) != other.get(field)]
         return ("changed", f"{len(faults)} differences: " + "; ".join(faults)[:400]) if faults else ("in step", "")
+
+    def shared(self, row):
+        """Their map holds what one repository copies or pins from another. The rest is looked after by its owner alone.
+        A pin on us comes into it once the other side has registered it. When nobody can read that, its own row says so."""
+        if row["kind"] not in ("copy", "pin") or row["owner"] == row["consumer"]:
+            return False
+        try:
+            return row["owner"] != OURS or self.pin(row)[0] != "not-registered"
+        except (Unreachable, Missing):
+            return False
 
     def made(self, row):
         if row["from"] == "tools/identity.py":
@@ -375,6 +395,9 @@ def verdict(states):
     return 1 if WRONG & set(states) else 2 if "unreachable" in states else 0
 
 
+LACKS = "a row in our list and none in theirs"  # The one fault of a copy that its owner has to mend.
+
+
 def tell(found, send, folder):
     """One message for each row and state to the side that has to act. Returns what could not be sent."""
     folder.mkdir(parents=True, exist_ok=True)
@@ -382,7 +405,8 @@ def tell(found, send, folder):
     said = json.loads(book.read_text(encoding="utf-8")) if book.is_file() else {}
     for row, state, sentence in found:
         other, name = row["owner"] if row["consumer"] == OURS else row["consumer"], label(row)
-        if other == OURS or row["consumer"] == OURS or state not in WRONG | GOOD:
+        own = row["consumer"] == OURS and state not in GOOD and LACKS not in sentence
+        if other == OURS or own or state not in WRONG | GOOD:
             continue  # What we have to put right ourselves is our own next task, and silence is no state.
         last, number = said.get(name, ["", 0])
         if state in GOOD:

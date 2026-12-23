@@ -1,4 +1,4 @@
-<!-- guide: sources="tools/site.py tools/facts.py tools/site_live.py tools/showcase.py tools/web.py .github/workflows/site-live.yml tools/family_rows.py tools/guides.py tools/siblings.py pack/family-rows.json" digest=f2f33ec633a6caf3524013b3e5b1fc051a0533d5f4d79b1ac58c3ca8eac8d5fb2ef9a206ccebe59c reviewed=2026-12-23 -->
+<!-- guide: sources="tools/site.py tools/facts.py tools/site_live.py tools/showcase.py tools/web.py .github/workflows/site-live.yml tools/family_rows.py tools/guides.py tools/siblings.py pack/family-rows.json" digest=f2f33ec633a6caf3524013b3e5b1fc051a0533d5f4d79b1aee7fc2b4eac8d5fb2ef9a206ccebe59c reviewed=2026-12-23 -->
 # Publishing the specimen site
 
 Install the matching Chromium headless shell once with `uv run --no-project --with-requirements tools/requirements.txt python -m playwright install --only-shell chromium`. The checker reads the static index at 360 and 1280 pixels with scripts and network disabled. Keep every part of a version label visible and accessible, including inline formatting.
@@ -67,8 +67,8 @@ The first compares every live file with the checkout, and names the family and s
 
 | Kind | In step means |
 | --- | --- |
-| `copy` | The bytes equal the owner's at the pinned commit, or on its main when no pin covers the path. `site/family.json` is compared with that of Impossible SDK, field by field, and the rows about us in both directions |
-| `pin` | The commit is on the owner's main, and the path has not changed since |
+| `copy` | The bytes equal the owner's at the pinned commit, or on its main when no pin covers the path. `site/family.json` is compared with that of Impossible SDK, field by field, and the rows about us in both directions. That map holds what one repository copies or pins from another, and the pin of Impossible OS once it is registered there. Links, made files and guides stand in our list alone |
+| `pin` | The commit is on the owner's main, and the path has not changed since. Where we hold a part of a folder, that part counts |
 | `made` | The tool in `from` would write the same again. The site is compared without the outlines of the fonts that are cut from others, and the line says how many, because `tools/site.py check` makes them again in Pack. Reports about the fonts are compared by version |
 | `live` | The public page is the one of this checkout, or links to this site |
 | `docs` | Each guide in that place fits its sources |

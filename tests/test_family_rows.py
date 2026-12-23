@@ -257,6 +257,16 @@ class States(Rows):
         state, sentence = self.look(row, net)
         self.assertEqual(state, "behind")
         self.assertIn("7 commits", sentence)
+        # Of this folder we hold a part. A drawing beside that part is no news, and a changed file of it is.
+        held = [name.removeprefix("families/iodine/source/sdk/") for name in tool.git(self.root, "ls-files", "families/iodine/source/sdk/icons").split()]
+        self.assertIn("icons/manifest.json", held)
+        for commit, folder in ((pin, OLD), (NEW, TREE)):
+            net.trees["ImpossibleSDK", commit] = {"icons": folder, "icons/more/New.svg": folder, **dict.fromkeys(held, OLD)}
+        self.assertEqual(self.look(row, net), ("in step", ""))
+        net.trees["ImpossibleSDK", NEW]["icons/manifest.json"] = TREE
+        self.assertEqual(self.look(row, net)[0], "behind")
+        del net.trees["ImpossibleSDK", NEW]["icons/manifest.json"]
+        self.assertEqual(self.look(row, net)[0], "behind")
         net.after.clear()
         self.assertEqual(self.look(row, net)[0], "changed")
         net.heads["ImpossibleSDK"] = OSError("silence")
@@ -329,14 +339,24 @@ class States(Rows):
         def said():
             net.files["ImpossibleSDK", NEW, "site/family.json"] = json.dumps({"members": members, "rows": theirs}).encode()
             return self.look(row, net)
-        state, sentence = said()  # They know nothing of us, and each of our rows is missing.
+        # They know nothing of us. What we copy or pin is missing. Links, made files and guides are our own affair,
+        # and the pin of Impossible OS counts once it stands there.
+        shared = [one for one in ROWS if one["kind"] in ("copy", "pin")]
+        self.assertEqual({one["kind"] for one in ROWS} - {one["kind"] for one in shared}, {"live", "made", "docs"})
+        net.files["impossible-os", NEW, "todo/imports.json"] = b'{"sources": {}}'
+        net.trees["impossible-os", NEW] = {"a": TREE}
+        state, sentence = said()
         self.assertEqual(state, "changed")
-        self.assertIn(f"{len(ROWS)} differences", sentence)
-        theirs += copy.deepcopy(ROWS)
+        self.assertIn(f"{len(shared) - 1} differences", sentence)
+        with patch.object(tool.Look, "pin", return_value=("drift", "x")):
+            self.assertIn(f"{len(shared)} differences", said()[1])
+        with patch.object(tool.Look, "pin", side_effect=siblings.Unreachable("silence")):
+            self.assertIn(f"{len(shared) - 1} differences", said()[1])
+        theirs += copy.deepcopy(shared)
         self.assertEqual(said(), ("in step", ""))
-        gone = theirs.pop()
+        gone = theirs.pop(0)
         self.assertIn(f"{tool.label(gone)}: a row in our list and none in theirs", said()[1])
-        theirs.append(gone)
+        theirs.insert(0, gone)
         right = copy.deepcopy(members)
         for field, value, words in (("site", "https://new.impossibleos.co/", "address is"), ("site", None, "linked is"), ("name", "Other", "name is"),
                                     ("repository", "https://github.com/rizonesoft/Other", "only in our list")):
@@ -346,8 +366,8 @@ class States(Rows):
                 self.assertEqual(state, "changed")
                 self.assertIn(words, sentence)
                 members[:] = copy.deepcopy(right)
-        page = next(row for row in theirs if row["kind"] == "live")
-        page.update({"from": "tools/site.py", "args": ["{out}"]})
+        # They may hold a page of ours too, with their own way to read it.
+        theirs.append({**next(row for row in ROWS if row["kind"] == "live"), "from": "tools/site.py", "args": ["{out}"]})
         theirs.append({**ROWS[0], "consumer": "Iodine", "to": "elsewhere"})
         self.assertEqual(said(), ("in step", ""))
         for change, words in (({"key": ["other"]}, "key is ['sdk'] here"), ({"from": "icons/regular"}, "from is 'icons' here"),
@@ -470,6 +490,12 @@ class States(Rows):
         tool.tell([(theirs, "drift", "x")], send, folder)
         self.assertEqual(len(sent), 4)
         self.assertEqual(len({message[3] for message in sent}), 3)  # The message that failed keeps its key, and each new one has its own.
+        family = next(row for row in ROWS if row["to"] == "site/family.json")
+        tool.tell([(family, "changed", "1 differences: Impossible Notes: only in their list")], send, folder)
+        self.assertEqual(len(sent), 4)  # We take their new member ourselves.
+        for _ in range(2):  # A row that their map lacks is theirs to add, although the copy is ours.
+            tool.tell([(family, "changed", f"1 differences: pin one: {tool.LACKS}")], send, folder)
+        self.assertEqual((len(sent), sent[-1][0]), (5, "ImpossibleSDK"))
         self.assertEqual(set(tool.LANES), {row["consumer"] if row["owner"] == tool.OURS else row["owner"] for row in ROWS} - {tool.OURS})
 
     def test_an_outage_counts_after_a_day(self):
