@@ -39,7 +39,8 @@ class Tree(unittest.TestCase):
                          "config/x" if i else "substitution/y"):
                 path = folder / name
                 path.parent.mkdir(exist_ok=True, parents=True)
-                path.write_text(f"# {slug} 1.000\n" if name.endswith(".md") else name)
+                marker = '<!-- guide: sources="tools/x.py" digest=0 reviewed=2026-12-23 -->\n' if i % 2 else ""
+                path.write_text(f"{marker}# {slug} 1.000\n" if name.endswith(".md") else name)
         (self.root / "pack").mkdir()
         (self.root / "pack/families.json").write_text(json.dumps(dict(schema=1, families=families)))
         (self.root / "system").mkdir()

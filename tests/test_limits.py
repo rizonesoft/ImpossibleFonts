@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ENTRY = re.compile(r"^(?:- |\d+\. )", re.M)
 LISTED = "61cf14b860d38899ea4bab78914fc1453fda1610"  # The last commit with the open points of the collection guide.
 DEFAULTS = {"sans-serif": "Indium", "serif": "Titanium", "monospace": "Tellurium Mono", "emoji": "Neon"}
+HEADING = re.compile(r"(?:<!-- guide: .* -->\n)?# (.+?) \d")
 
 
 def part(text, heading):
@@ -34,7 +35,7 @@ def sources():
     result = {}
     for guide in sorted((ROOT / "families").glob("*/docs/README.md")):
         text = guide.read_text()
-        result[re.match(r"# (.+?) \d", text)[1]] = entries(part(text, "Known rough edges"))
+        result[HEADING.match(text)[1]] = entries(part(text, "Known rough edges"))
     return result
 
 
@@ -127,7 +128,7 @@ class Limits(unittest.TestCase):
         names = set()
         for guide in guides:
             text = guide.read_text()
-            name = re.match(r"# (.+?) \d", text)[1]
+            name = HEADING.match(text)[1]
             names.add(name)
             with self.subTest(family=name):
                 edges, answers = part(text, "Known rough edges"), part(limits, name)

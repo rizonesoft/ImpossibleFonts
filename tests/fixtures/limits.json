@@ -360,7 +360,7 @@
   "Boron": [
    [
     "**Clipping in older Windows apps.** Bookman Old Style's win limits are",
-    "3a88bcd3b6d25535",
+    "58e086b3088569ac",
     "Old Windows apps can cut stacked accents above, and cedillas and ogone",
     "9b109ef1e6586a62"
    ],
@@ -468,7 +468,7 @@
   "Cerium": [
    [
     "**Clipping in older Windows apps.** Century Schoolbook's win limits ar",
-    "7d820254bc8cb1cb",
+    "590e2439c31699e7",
     "Old Windows apps can cut stacked accents above, and cedillas and some ",
     "d415ebd48bc17b86"
    ],
@@ -1288,9 +1288,9 @@
    ],
    [
     "**ExtraLight symbols are Book weight.** The 778 copied glyphs are noti",
-    "b773e740e6ecec0e",
-    "Symbols look heavy in ExtraLight, and Arabic is missing there. **Kept.",
-    "9b1305f54a778c62"
+    "bd30e87eba1a9608",
+    "Symbols look heavy in ExtraLight, and nearly all Arabic is missing the",
+    "5ed1f2ad75f204ce"
    ],
    [
     "**ExtraLight has no fraction or superscript features**, because DejaVu",
@@ -1379,7 +1379,7 @@
   ],
   [
    "On Linux, a rule file that is read after ours cannot replace our four ",
-   "d98969fbf58b2f31"
+   "b4de4e502c8fae2a"
   ]
  ]
 }

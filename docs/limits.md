@@ -297,7 +297,7 @@ Every known limit of the collection, and why it stays. Each line says what you m
 1. I and J stand in wide spaces, and some rare letters overlap. **Kept.** They have Verdana's widths.
 2. Some rare combining marks can move slightly. **Kept.** DejaVu gives about 4,000 of them no anchor.
 3. Old Windows apps can cut a pixel from stacked accents and some Bold descenders. **Kept.** The GDI limits are Verdana's.
-4. Symbols look heavy in ExtraLight, and Arabic is missing there. **Kept.** DejaVu has no light drawings. The copied symbols are Book weight.
+4. Symbols look heavy in ExtraLight, and nearly all Arabic is missing there. **Kept.** DejaVu has no light drawings. The copied symbols are Book weight.
 5. ExtraLight has no fractions or superscripts. **Kept.** DejaVu ExtraLight has no raised figures 5 to 9.
 6. The obliques have no Arabic or N'Ko. **Kept.** Slanting those scripts is poor practice, so the upright takes over.
 7. The few new glyphs look slightly soft at small sizes. **Kept.** DejaVu's hand hinting stays for the others.

@@ -673,6 +673,45 @@ class Live(unittest.TestCase):
         self.assertEqual({n: i["open"] for n, i in self.gh.issues.items()}, {"1": True, "2": False})
         self.assertEqual(self.gh.issues["1"]["body"], "theirs")
 
+    def test_the_site_and_the_family_keep_an_issue_each(self):
+        """The two steps of the daily job, day after day. The family's drift is planted, and the site breaks beside it."""
+        import family_rows as family
+        steps = yaml.safe_load((ROOT / ".github/workflows/site-live.yml").read_text())["jobs"]
+        steps = [step for job in steps.values() for step in job["steps"] if "run" in step]
+        repair, daily = ([i for i, step in enumerate(steps) if part in step["run"]] for part in ("site_live.py repair", "family_rows.py daily"))
+        self.assertEqual((len(repair), len(daily)), (1, 1))
+        self.assertLess(repair[0], daily[0])
+        self.assertIn("always()", steps[daily[0]]["if"])  # A red site does not hide a sibling.
+        row, state = {"kind": "copy", "ours": "tools/one", "id": "one"}, self.top / "state.json"
+
+        def day(drift, works=True):
+            self.gh.works = works
+            code, out = self.main("repair")
+            self.assertEqual(code, int(not works), out)
+            found = [(row, "behind" if drift else "in step", drift)]
+            with patch.object(family, "status", return_value=(found, [])), patch.object(family, "label", return_value="one"), \
+                    patch.object(family.guides, "outward", return_value=([], [])), \
+                    patch.object(family.guides, "check", return_value=[]), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(family.main(["daily", "--state", str(state)]), int(bool(drift)))
+            return {i["title"]: i["body"] for i in self.gh.issues.values() if i["open"]}
+
+        self.commit("site/argon/new.txt", "new")
+        both = day("the first drift", works=False)
+        self.assertEqual(set(both), {live.TITLE, family.TITLE})
+        self.assertIn("argon/new.txt", both[live.TITLE])
+        self.assertNotIn("the first drift", both[live.TITLE])
+        self.assertIn("the first drift", both[family.TITLE])
+        both = day("the second drift", works=False)
+        self.assertEqual((len(self.gh.issues), set(both)), (2, {live.TITLE, family.TITLE}))
+        self.assertIn("the second drift", both[family.TITLE])
+        self.assertNotIn("the first drift", both[family.TITLE])
+        alone = day("the second drift")  # The site is right again. The sibling is not.
+        self.assertEqual(set(alone), {family.TITLE})
+        self.assertEqual(day(""), {})
+        self.assertEqual(len(self.gh.issues), 2)
+        self.assertEqual(set(day("a new drift")), {family.TITLE})
+        self.assertEqual(len(self.gh.issues), 3)
+
     def test_the_issue_is_found_behind_a_hundred_others(self):
         other = {"title": "Another", "body": "", "author": live.AUTHOR, "open": True}
         self.gh.issues = {str(n): dict(other) for n in range(1, 251)}
