@@ -2,7 +2,7 @@
 schema_version: 1
 id: site-and-releases
 domain: 01-pack
-status: active
+status: done
 title: "TODO-03 -- Site and Releases"
 ---
 
@@ -36,7 +36,7 @@ title: "TODO-03 -- Site and Releases"
 | 4 | §3 | Downloads on the release page | §5 | [x] |
 | 5 | §4 | Guide for people who want to help | -- | [x] |
 | 6 | §6 | README, site and family links that repair themselves | §2 | [x] |
-| 7 | §7 | Periodic table that shows every family and style | §6 | [ ] |
+| 7 | §7 | Periodic table that shows every family and style | §6 | [x] |
 | 8 | §8 | Family map rows and sources of the guides | §6 | [x] |
 
 ## 1. One source for the specimens
@@ -410,6 +410,9 @@ The operator asked on 2026-12-22 at 21:57: "its GitHub pages should showcase all
 - [x] Commit: `site: a periodic table that shows every family and style`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python tools/site.py check`, `node tools/site/audit.mjs site` and `python3 tools/site_live.py` exit 0, and `uv run --no-project --with-requirements tools/requirements.txt python -m unittest tests.test_site tests.test_showcase tests.test_site_live` passes.
+
+> **Verified:** 2026-12-23 | §7 | ae2d9daf753228040cd225e88b4b4c9a99ba489f
+> **Review:** `docs/reviews/d01-t03-s7.json`
 
 ## 8. Family map rows and sources of the guides
 
