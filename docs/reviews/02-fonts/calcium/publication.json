@@ -1,6 +1,6 @@
 {
   "CHANGELOG.md": "64054fb3c81708030496c0ed40f7d359318dff63a2f1b9e569fa2886f801a1d6",
-  "README.md": "d136b80049463d235d74c7165c8b031d573c12913d9f7d3dce0343ad4279139c",
+  "README.md": "cfe6d6194df0421ec4b66d478372c595d2a38cd2356b4c4ae584bc272d9dd218",
   "docs/collection/README.md": "cbc77d4ca74fbb1f570dcbaced9be36eca1ecf86e982095341b512630fdbcaad",
   "docs/quality/calcium.md": "7905a7f05d7dcaf044389f81983306b18f842777bc8fdc11d912b59fd46f3df5",
   "docs/quality/ledger.json": "246264646696aae9b85b19d9b6d8a04156defc8cb20f48fff22592cd5e70e332",
@@ -33,7 +33,7 @@
   "site/calcium/f/Calcium-Italic.woff2": "4251fad1e589cae818015098860c8bf675926b0028ad1b1558a3b805bb06e905",
   "site/calcium/f/Calcium-Regular.woff2": "393954ff2d9031d4f1e56821588cca611cdae9925ee63a0fdeaab9f4ee1a2616",
   "site/calcium/index.html": "1795c0ea83c73b3bc49696fbf85bf196cee7ce2bed1b36c7974abfeb10abdadb",
-  "site/index.html": "14f5640ec8de6a8114e0782e62161b41c268fb4985b0ad063e2ccc96c1b95cf4",
+  "site/index.html": "58fde241243a378f76ab39afe128320fc57e70bdb758ea5686156d731ec83429",
   "substitution/45-impossible-os-fonts.conf": "765fa9ad95ce08cff75b991435280eee82fd3031be554fcb59202458ac2e481e",
   "system/Calcium-Bold.ttf": "41ac9f597744ce0bf18f46b61196498152d5f1339ccb83e7de1eab02d6e9598b",
   "system/Calcium-BoldItalic.ttf": "4b79f038f1712c50283031f00997fa358796807f432fda08c5b56601320819d0",
