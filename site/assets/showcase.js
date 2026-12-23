@@ -356,7 +356,14 @@
     }
   });
   for (const button of view.querySelectorAll('[data-script]'))
-    button.addEventListener('click', () => { input.value = button.dataset.sample; write(); });
+    button.addEventListener('click', () => {
+      input.value = button.dataset.sample;
+      // The first style lacks these letters, so a style that has them comes with the button.
+      const held = button.dataset.styles?.split(' ');
+      if (!held || held.includes(style.value)) { write(); return; }
+      style.value = held[0];
+      choose(current());
+    });
   style.addEventListener('change', () => choose(current()));
   part('retry').addEventListener('click', () => choose(current(), true));
   part('heavy').addEventListener('click', () => choose(current(), true));

@@ -14,7 +14,6 @@ import unittest
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from fontTools import unicodedata
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -229,16 +228,24 @@ class Site(unittest.TestCase):
         manifest = json.loads((ROOT / "system/manifest.json").read_text())["fonts"]
         for slug in FAMILIES:
             data = page_data(slug)
-            first = data["styles"][0]
-            with TTFont(ROOT / "site" / slug / first["file"], lazy=True) as font:
-                known = set().union(*(t.cmap.keys() for t in font["cmap"].tables))
-            shown = dict(re.findall(r'data-script="(\w+)" data-sample="([^"]*)"', page_text(slug)))
+            shown = {}
+            for script, text, only in re.findall(r'data-script="(\w+)" data-sample="([^"]*)"(?: data-styles="([\d ]+)")?>', page_text(slug)):
+                shown[script] = text
+                need = {ord(c) for c in text if not c.isspace()}
+                holding = []
+                for number, one in enumerate(data["styles"]):
+                    if not only and number:
+                        break
+                    with TTFont(ROOT / "site" / slug / one["file"], lazy=True) as font:
+                        if need <= set().union(*(t.cmap.keys() for t in font["cmap"].tables)):
+                            holding.append(number)
+                with self.subTest(slug=slug, script=script):
+                    self.assertTrue(text)
+                    self.assertEqual(holding, [int(n) for n in only.split()] if only else [0])
             codes = {code for f in manifest if f["slug"] == slug for face in f.get("faces", []) for code in face["scripts"]}
             with self.subTest(slug=slug):
-                self.assertEqual(shown.keys() - codes, set())
-                self.assertEqual({ord(c) for text in shown.values() for c in text if not c.isspace()} - known, set())
-                held = {unicodedata.script(chr(c)) for c in known if unicodedata.category(chr(c)) in ("Lo", "Lu", "Ll")}
-                self.assertEqual({code for code in codes & held if code in showcase.WORDS and code not in shown}, set())
+                self.assertEqual(shown.keys(), codes)
+        self.assertIn('data-script="Copt"', page_text("bismuth"))
 
     def test_the_button_says_what_it_shows(self):
         for slug in FAMILIES:
@@ -442,6 +449,25 @@ class Browsers(unittest.TestCase):
                 self.assertEqual(page.part("missing").inner_text(), "")
                 self.assertEqual(page.faults, [])
                 self.assertFalse([url for url in page.asked if not url.startswith((self.base, "blob:", "data:"))])
+
+    def test_a_script_of_some_styles_brings_its_style(self):
+        """The first size of Bismuth has no Coptic."""
+        for name in BROWSERS:
+            with self.subTest(browser=name):
+                page = self.view(name, "bismuth")
+                button = page.locator('#ifv [data-script="Copt"]')
+                held = button.get_attribute("data-styles").split()
+                self.assertNotIn("0", held)
+                button.click()
+                self.settled(page)
+                self.assertEqual(page.part("style").input_value(), held[0])
+                self.assertEqual(page.part("out").inner_text(), button.get_attribute("data-sample"))
+                self.assertEqual(page.part("missing").inner_text(), "")
+                page.part("style").select_option(held[1])
+                self.settled(page)
+                button.click()
+                self.assertEqual(page.part("style").input_value(), held[1])
+                self.assertEqual(page.faults, [])
 
     def test_marks_many_lines_and_size(self):
         with TTFont(ROOT / "families/argon/fonts/woff2/Argon-Regular.woff2") as font:

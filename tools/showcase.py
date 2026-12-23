@@ -293,17 +293,20 @@ def style(path, data):
     return one, known, cmap, order
 
 
-def scripts(cmap, names):
-    """A sample of each script, in letters that the font holds."""
+def scripts(cmaps, names):
+    """A sample of each script, in letters of the first style that has them, and the styles that hold them all."""
     from fontTools import unicodedata
     found = []
     for script in names:
-        text = WORDS.get(script, "")
-        if not text or not {ord(c) for c in text if not c.isspace()} <= cmap:
-            text = "".join(chr(c) for c in sorted(cmap) if unicodedata.script(chr(c)) == script and unicodedata.category(chr(c)) in
-                           ("Lo", "Lu", "Ll"))[:14]
-        if text:
-            found.append((script, unicodedata.script_name(script).replace("_", " "), text))
+        for cmap in cmaps:
+            text = WORDS.get(script, "")
+            if not text or not {ord(c) for c in text if not c.isspace()} <= cmap:
+                text = "".join(chr(c) for c in sorted(cmap) if unicodedata.script(chr(c)) == script and unicodedata.category(chr(c)) in
+                               ("Lo", "Lu", "Ll"))[:14]
+            if text:
+                need = {ord(c) for c in text if not c.isspace()}
+                found.append((script, unicodedata.script_name(script).replace("_", " "), text, [n for n, held in enumerate(cmaps) if need <= held]))
+                break
     return found
 
 
@@ -337,7 +340,7 @@ def view(root, slug, files, fixed=None):
             styles[-1]["sample"] = REGIONS[region[1]]
     cmap = read[ranked[0]][2]
     codes = sorted({code for f in manifest["fonts"] if f["slug"] == slug for face in f.get("faces", []) for code in face["scripts"]})
-    letters = scripts(cmap, codes)
+    letters = scripts([read[path][2] for path in ranked], codes)
     latin = {ord("a"), ord("Z")} <= cmap or {0xF061, 0xF05A} <= cmap
     signs = "".join(chr(code) for code in sorted(cmap) if code > 0xFF)[:12]
     sample = PANGRAM if latin and not fixed else fixed or (letters[0][2] if letters else signs)
@@ -346,7 +349,10 @@ def view(root, slug, files, fixed=None):
     packed = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     options = "".join(f'<option value="{n}">{say(one["label"])}</option>' for n, one in enumerate(styles))
     links = "".join(f'<li><a href="{say(one["file"])}" download>{say(one["label"])}</a></li>' for one in styles if "sample letters" not in one["label"])
-    tries = "".join(f'<button type="button" data-script="{script}" data-sample="{say(text)}">{say(label)}</button>' for script, label, text in letters)
+    tries = ""
+    for script, label, text, held in letters:
+        only = "" if 0 in held else f' data-styles="{" ".join(map(str, held))}"'  # Bismuth has Coptic in three of its sizes.
+        tries += f'<button type="button" data-script="{script}" data-sample="{say(text)}"{only}>{say(label)}</button>'
     light = [one["bytes"] for one in styles if "heavy" not in one]  # What the button shows. A heavy font has a button of its own.
     licences = " ".join(f'<a href="{say(name)}">{say(name)}</a>' for name in record["licence_files"]
                         if name != "AUTHORS" and not name.startswith("CHANGES-"))
