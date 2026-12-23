@@ -158,6 +158,8 @@ def copy_inputs(source, name, root):
     # Stage the isolated recipe runtime. Site dependencies have their own build.
     inputs = ("rebuild.py", "measure.py", "sans.py", "widths.py", "requirements-build.txt")
     files = (rb.child(folder, key) for key in inputs) if name == "tools" else rb.tree(folder)
+    if name == "tools":  # The rebuild holds each family to its recorded time.
+        files = (*files, rb.child(source, "tests/fixtures/speed.json"))
     for item in files:
         target = root / item.relative_to(source)
         target.parent.mkdir(parents=True, exist_ok=True)

@@ -221,7 +221,9 @@ class Rebuild(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name) / "with spaces"
-        self.root.mkdir()
+        (self.root / "tests/fixtures").mkdir(parents=True)
+        budgets = dict.fromkeys(("molybdenum", "second", "third", "iridium", "barium", "argon"), 10**9)
+        (self.root / "tests/fixtures/speed.json").write_text(json.dumps({"builds": budgets}))
         self.data = b"verified"
         self.item = {
             "name": "base.ttf",
@@ -1197,7 +1199,7 @@ shutil.copyfile = fail
                 self.assertRaises(OSError),
             ):
                 self.fetch(self.data)
-            self.assertFalse(list(self.root.iterdir()))
+            self.assertEqual([p.name for p in self.root.iterdir()], ["tests"])
         p = self.fetch(self.data)
         self.assertEqual(p.read_bytes(), self.data)
         p.write_bytes(b"Verified")

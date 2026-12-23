@@ -17,7 +17,8 @@ import uharfbuzz as hb
 import rebuild
 
 ROOT = Path(__file__).resolve().parents[1]
-BUDGET = ROOT / "tests/fixtures/speed.json"
+BUDGET = "tests/fixtures/speed.json"
+SUFFIXES = (".ttf", ".otf", ".ttc", ".fon")
 REFERENCE = ROOT / "tests/fixtures/symbols/Iodine-Regular.ttf"
 COUNTS = ("installed_bytes", "web_bytes", "glyphs", "lookups", "points", "instructions")
 TIMES = ("load", "layout")
@@ -28,27 +29,28 @@ class Unusable(ValueError):
     """An input that cannot be measured or compared."""
 
 
-def read(path):
-    path = rebuild.child(path.parent, path.name)
+def read(root, name):
+    """The bytes of a file. Neither it nor a folder on the way to it may be a link."""
+    path = rebuild.child(root, name)
     if not path.is_file():
-        raise Unusable(f"missing file {path.name}")
+        raise Unusable(f"missing file {name}")
     return path.read_bytes()
 
 
 def files(root):
-    """The installed files and the web fonts of each family, from the catalogue and the pack."""
-    pack = json.loads(read(root / "pack/families.json"), object_pairs_hook=rebuild.unique)
+    """The installed files, as the pack lists them, and the web fonts of each family."""
+    pack, system = (json.loads(read(root, name), object_pairs_hook=rebuild.unique)
+                    for name in ("pack/families.json", "system/manifest.json"))
+    present = {p.name for p in rebuild.tree(rebuild.child(root, "system")) if p.suffix in SUFFIXES}
+    listed = [font["file"] for font in system["fonts"]]
+    if sorted(listed) != sorted(present):
+        raise Unusable("system/ does not hold exactly the fonts of its manifest")
     result = {}
     for family in pack["families"]:
         slug = family["slug"]
-        home = root / "families" / slug / "fonts"
-        fonts = [p for p in rebuild.tree(home) if p.suffix in (".ttf", ".otf", ".ttc", ".woff2")]
-        web = sorted(p for p in fonts if p.suffix == ".woff2")
-        names = {p.name for p in fonts} - {p.name for p in web}
-        installed = sorted(p for p in rebuild.tree(root / "system") if p.name in names)
-        if not installed:
-            raise Unusable(f"no installed font of {slug}")
-        result[slug] = installed, web
+        home = rebuild.child(root, f"families/{slug}/fonts")
+        result[slug] = (sorted(root / "system" / font["file"] for font in system["fonts"] if font["slug"] == slug),
+                        sorted(p for p in rebuild.tree(home) if p.suffix == ".woff2"))
     return result
 
 
@@ -84,7 +86,10 @@ def lookups(font):
 
 
 def faces(path):
-    data = read(path)
+    """The bytes of a font file and its faces. A bitmap font of old Windows has no tables, so its faces are None."""
+    data = read(path.parent, path.name)
+    if path.suffix == ".fon":
+        return data, [None] * ft.Face.from_bytes(data).num_faces
     stream = io.BytesIO(data)
     return data, TTCollection(stream).fonts if data[:4] == b"ttcf" else [TTFont(stream)]
 
@@ -99,7 +104,7 @@ def texts(cmap):
     scripts = {}
     for cp in sorted(cmap):
         letter = chr(cp)
-        if unicodedata.category(letter)[0] in "LNPS" and unicodedata.category(letter) != "Co":
+        if unicodedata.category(letter)[0] in "LMNPS" and unicodedata.category(letter) != "Co":
             scripts.setdefault(unicodedata.script(letter), []).append(letter)
     scripts = {k: v for k, v in scripts.items() if len(v) >= SCRIPT and k not in ("Zyyy", "Zinh", "Zzzz")}
     if not scripts:
@@ -153,9 +158,9 @@ def jobs(installed):
     for path in installed:
         data, fonts = faces(path)
         for index, font in enumerate(fonts):
-            samples = texts(mapped(font))
+            samples = texts(mapped(font)) if font else {}
             result.append({"load": lambda d=data, i=index: load(d, i),
-                           "layout": lambda d=data, i=index, s=samples: layout(d, i, s)})
+                           **({"layout": lambda d=data, i=index, s=samples: layout(d, i, s)} if font else {})})
     return result
 
 
@@ -164,18 +169,24 @@ def slowest(prepared, clock=least):
     result = {}
     for kind in TIMES:
         unit = clock(jobs([REFERENCE])[0][kind])
-        result[kind] = round(max(clock(job[kind]) for job in prepared) / unit, 3)
+        result[kind] = round(max(clock(job[kind]) for job in prepared if kind in job) / unit, 3)
     return result
 
 
 def counted(installed, web):
     found = dict.fromkeys(COUNTS, 0)
-    found["installed_bytes"] = sum(len(read(p)) for p in installed)
-    found["web_bytes"] = sum(len(read(p)) for p in web)
+    for path in web:
+        data, (font,) = faces(path)  # Unpacks every table, so a damaged file is noticed.
+        found["web_bytes"] += len(data)
+        found["glyphs"] = max(found["glyphs"], font["maxp"].numGlyphs)
     for path in installed:
         data, fonts = faces(path)
+        found["installed_bytes"] += len(data)
         shared = {}
         for index, font in enumerate(fonts):
+            if font is None:
+                found["glyphs"] = max(found["glyphs"], ft.Face.from_bytes(data, index).num_glyphs)
+                continue
             place = outlines(font)
             if place not in shared:
                 shared[place] = points(data, index)
@@ -185,8 +196,12 @@ def counted(installed, web):
     return found
 
 
+def names(paths):
+    return [path.name for path in paths]
+
+
 def measure(root):
-    return {slug: {**counted(installed, web), **slowest(jobs(installed))}
+    return {slug: {"files": names((*installed, *web)), **counted(installed, web), **slowest(jobs(installed))}
             for slug, (installed, web) in files(root).items()}
 
 
@@ -196,16 +211,19 @@ def number(value, whole):
         and (value >= 0 if whole else value > 0)
 
 
-def budget(path, slugs):
-    record = json.loads(read(path), object_pairs_hook=rebuild.unique)
+def budget(root, inventory):
+    """The recorded values, which name every file: a lost style would otherwise only make its family smaller."""
+    record = json.loads(read(root, BUDGET), object_pairs_hook=rebuild.unique)
     families = record.get("families") if isinstance(record, dict) else None
-    if not isinstance(families, dict) or families.keys() != set(slugs):
+    if not isinstance(families, dict) or families.keys() != inventory.keys():
         raise Unusable("the budget does not name exactly the families of the catalogue")
     for slug, values in families.items():
-        if not isinstance(values, dict) or values.keys() != {*COUNTS, *TIMES}:
-            raise Unusable(f"{slug}: the budget needs {', '.join((*COUNTS, *TIMES))}")
-        for key, value in values.items():
-            if not number(value, key in COUNTS):
+        if not isinstance(values, dict) or values.keys() != {"files", *COUNTS, *TIMES}:
+            raise Unusable(f"{slug}: the budget needs files, {', '.join((*COUNTS, *TIMES))}")
+        if values["files"] != names((*inventory[slug][0], *inventory[slug][1])):
+            raise Unusable(f"{slug}: the budget does not name exactly its font files")
+        for key in (*COUNTS, *TIMES):
+            if not number(values[key], key in COUNTS):
                 raise Unusable(f"{slug}: {key} is no usable number")
     return record
 
@@ -234,9 +252,9 @@ def judge(slug, installed, web, allowed, clock=least):
     return problems + over(slug, slow, allowed)
 
 
-def check(root, path):
+def check(root):
     inventory = files(root)
-    families = budget(path, inventory)["families"]
+    families = budget(root, inventory)["families"]
     return [line for slug, (installed, web) in inventory.items() for line in judge(slug, installed, web, families[slug])]
 
 
@@ -248,7 +266,7 @@ def main(argv=None):
         if args.action == "measure":
             print(json.dumps({"families": measure(ROOT)}, indent=2))
             return 0
-        problems = check(ROOT, BUDGET)
+        problems = check(ROOT)
     except Exception as exc:  # Font libraries raise many kinds of errors, and each one means the same here.
         print(f"speed: cannot measure: {str(exc)[:200] or type(exc).__name__}", file=sys.stderr)
         return 2

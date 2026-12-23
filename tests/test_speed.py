@@ -1,6 +1,6 @@
 """The budgets of size, work and time hold for the published fonts, and each planted fault breaks its own."""
 import contextlib
-import copy
+import collections
 import io
 import json
 import math
@@ -13,6 +13,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from fontTools import unicodedata
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.ttLib import TTCollection, TTFont, newTable
 from fontTools.ttLib.tables import ttProgram
@@ -25,7 +26,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import rebuild
 import speed
 
-RECORD = json.loads(speed.BUDGET.read_bytes())
+RECORD = json.loads((ROOT / speed.BUDGET).read_bytes())
 SAMPLE = ROOT / "system/Iridium-Regular.ttf"
 
 
@@ -64,26 +65,55 @@ class Speed(unittest.TestCase):
         self.assertEqual((result.returncode, result.stdout, result.stderr),
                          (0, "speed: every family is within its budget\n", ""))
 
+    def checkout(self, *slugs):
+        """A small checkout with the real files of some families, their own catalogue and their own budget."""
+        root = self.tmp / "checkout"
+        for name in ("pack/families.json", "system/manifest.json"):
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            record = json.loads((ROOT / name).read_bytes())
+            for key in record.keys() & {"families", "fonts"}:
+                record[key] = [item for item in record[key] if item["slug"] in slugs]
+            (root / name).write_text(json.dumps(record))
+            for font in record.get("fonts", ()):
+                shutil.copyfile(ROOT / "system" / font["file"], root / "system" / font["file"])
+        for slug in slugs:
+            shutil.copytree(ROOT / "families" / slug / "fonts", root / "families" / slug / "fonts")
+        budget = root / speed.BUDGET
+        budget.parent.mkdir(parents=True)
+        budget.write_text(json.dumps({"families": {slug: RECORD["families"][slug] for slug in slugs}}))
+        patcher = patch.object(speed, "ROOT", root)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        return root, budget
+
     def test_measurement_is_a_budget(self):
         """What the command prints is what the check reads, and a font holds its own measurement."""
-        sample = {"iridium": speed.files(ROOT)["iridium"]}
-        with patch.object(speed, "files", return_value=sample), patch.object(speed, "BUDGET", self.tmp / "own.json"):
-            printed = io.StringIO()
-            with contextlib.redirect_stdout(printed):
-                self.assertEqual(speed.main(["measure"]), 0)
-            speed.BUDGET.write_text(printed.getvalue())
-            with contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(speed.main(["check"]), 0)
-            record = json.loads(printed.getvalue())
-            record["families"]["iridium"].update(glyphs=1, points=1)
-            speed.BUDGET.write_text(json.dumps(record))
-            with contextlib.redirect_stdout(io.StringIO()) as said:
-                self.assertEqual(speed.main(["check"]), 1)
+        _, budget = self.checkout("iridium", "bismuth")
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            self.assertEqual(speed.main(["measure"]), 0)
+        budget.write_text(printed.getvalue())
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(speed.main(["check"]), 0)
+        record = json.loads(printed.getvalue())
+        record["families"]["iridium"].update(glyphs=1, points=1)
+        budget.write_text(json.dumps(record))
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            self.assertEqual(speed.main(["check"]), 1)
         self.assertRegex(said.getvalue(), r"^iridium: glyphs \d+ is over 2\niridium: points \d+ is over 2\nspeed: 2 over")
 
     def test_every_script_is_shaped(self):
-        for slug, (installed, _) in speed.files(ROOT).items():
-            data, fonts = speed.faces(installed[0])
+        every = [(slug, path) for slug, (installed, _) in speed.files(ROOT).items() for path in installed if path.suffix != ".fon"]
+        for (slug, path), first in zip(every, [None] + [slug for slug, _ in every]):
+            data, fonts = speed.faces(path)
+            for font in fonts:
+                cmap = speed.mapped(font)
+                # Counted anew from the character data: marks and letters of a script, whichever face has them.
+                count = collections.Counter(unicodedata.script(chr(cp)) for cp in cmap if unicodedata.category(chr(cp))[0] in "LMNPS")
+                wanted = {k for k, n in count.items() if n >= 20 and k not in ("Zyyy", "Zinh", "Zzzz")}
+                self.assertEqual({k for k in speed.texts(cmap) if k != "Zyyy"}, wanted, path.name)
+            if slug == first:
+                continue
             cmap = speed.mapped(fonts[0])
             samples = speed.texts(cmap)
             with self.subTest(family=slug):
@@ -102,48 +132,79 @@ class Speed(unittest.TestCase):
                     self.assertTrue(any(width(k, True) != width(k, False) for k in samples))
 
     def test_damaged_budget(self):
-        slugs = list(RECORD["families"])
-        path = self.tmp / "speed.json"
-        good = json.dumps(RECORD)
-        path.write_text(good)
-        speed.budget(path, slugs)
+        root, path = self.checkout("iridium", "molybdenum")
+        good = path.read_text()
+        speed.budget(root, speed.files(root))
 
         def changed(edit):
-            record = copy.deepcopy(RECORD)
+            record = json.loads(good)
             edit(record["families"])
             return json.dumps(record)
 
-        faults = [changed(lambda f: f.pop("argon")), changed(lambda f: f.update(other=f["argon"])),
-                  changed(lambda f: f["argon"].pop("load")), changed(lambda f: f["argon"].update(more=1)),
+        faults = [changed(lambda f: f.pop("iridium")), changed(lambda f: f.update(other=f["iridium"])),
+                  changed(lambda f: f["iridium"].pop("load")), changed(lambda f: f["iridium"].update(more=1)),
+                  changed(lambda f: f["iridium"]["files"].pop()), changed(lambda f: f["iridium"].pop("files")),
                   good.replace('"glyphs"', '"glyphs": 1, "glyphs"', 1), good[:-9], "[]", "{}"]
-        faults += [changed(lambda f, v=v: f["argon"].update(glyphs=v)) for v in (True, -1, 1.5, "9", None)]
-        faults += [changed(lambda f, v=v: f["argon"].update(load=v)) for v in (True, -1, 0, math.inf, math.nan, "9", None)]
-        with patch.object(speed, "BUDGET", path):
-            for text in faults:
-                path.write_text(text)
-                self.refused()
-            path.unlink()
+        faults += [changed(lambda f, v=v: f["iridium"].update(glyphs=v)) for v in (True, -1, 1.5, "9", None)]
+        faults += [changed(lambda f, v=v: f["iridium"].update(load=v)) for v in (True, -1, 0, math.inf, math.nan, "9", None)]
+        for text in faults:
+            path.write_text(text)
             self.refused()
-            path.symlink_to(speed.BUDGET)
-            self.refused()
+        intact = self.tmp / "intact.json"
+        intact.write_text(good)
+        path.unlink()
+        self.refused()
+        path.symlink_to(intact)
+        self.refused("unsafe")
+        path.unlink()
+        path.write_text(good)
+        for name in ("tests/fixtures", "families/iridium", "system", "pack"):  # A linked folder with intact files.
+            with self.subTest(linked=name):
+                (root / name).rename(self.tmp / "moved")
+                (root / name).symlink_to(self.tmp / "moved")
+                self.refused("unsafe")
+                (root / name).unlink()
+                (self.tmp / "moved").rename(root / name)
+        speed.budget(root, speed.files(root))
 
-    def refused(self):
+    def refused(self, why="."):
         with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()) as err:
             self.assertEqual(speed.main(["check"]), 2)
         self.assertEqual(out.getvalue(), "")
-        self.assertRegex(err.getvalue(), r"\Aspeed: cannot measure: .+\n\Z")
+        self.assertRegex(err.getvalue(), rf"\Aspeed: cannot measure: .*{why}.*\n\Z")
 
     def test_damaged_font(self):
-        good, bad = self.tmp / "Good.ttf", self.tmp / "Bad.ttf"
-        shutil.copyfile(SAMPLE, good)
-        with patch.object(speed, "budget", return_value={"families": {"demo": RECORD["families"]["iridium"]}}), \
-                patch.object(speed, "files", return_value={"demo": ([good, bad], [])}):
-            self.refused()
-            bad.symlink_to(good)
-            self.refused()
-            bad.unlink()
-            bad.write_bytes(good.read_bytes()[:3000])
-            self.refused()
+        root, _ = self.checkout("bismuth", "molybdenum")
+        web = "families/molybdenum/fonts/woff2/Molybdenum-Regular.woff2"
+        for name in ("system/Bismuth8x8-Regular.ttf", "system/Bismuth.fon", "system/Molybdenum-Regular.ttf", web):
+            path = root / name
+            good = path.read_bytes()
+            (self.tmp / "intact").write_bytes(good)
+            with self.subTest(font=name):
+                path.unlink()
+                self.refused("exactly")
+                path.symlink_to(self.tmp / "intact")
+                self.refused("unsafe")
+                path.unlink()
+                for bad in (good[:len(good) // 2], bytes(len(good)), b""):
+                    path.write_bytes(bad)
+                    self.refused()
+                path.write_bytes(good)
+        shutil.copyfile(SAMPLE, root / "system/Another.ttf")
+        self.refused("exactly")
+
+    def test_bitmap_font_of_old_windows(self):
+        """The one installed file without tables counts its bytes and glyphs, and loads at its own size."""
+        path = ROOT / "system/Bismuth.fon"
+        self.assertIn(path, speed.files(ROOT)["bismuth"][0])
+        found = speed.counted([path], [])
+        self.assertEqual((found["installed_bytes"], found["lookups"], found["points"]), (path.stat().st_size, 0, 0))
+        self.assertEqual(found["glyphs"], 257)  # 256 characters and the empty glyph that FreeType puts first.
+        prepared = speed.jobs([path])
+        self.assertGreater(len(prepared), 1)
+        for job in prepared:
+            self.assertEqual(job.keys(), {"load"})
+            job["load"]()
 
     def test_each_count(self):
         def padded(font):
@@ -250,7 +311,12 @@ class BuildTimes(unittest.TestCase):
         # Each family is within double its time, and all of them together are over half more.
         self.assertEqual(self.times({"one": 9, "two": 22})[0], ["all families"])
         self.assertEqual(self.times({"one": 9, "two": 22}, whole=False)[0], [])
-        self.assertEqual(self.times({"other": 99}, whole=False), ([], "other: build time 198.0 without a budget\n"))
+        # A family that nobody measured, and a record that is gone, are no way round the limit.
+        self.assertEqual(self.times({"one": 1, "other": 99}, whole=False),
+                         (["other"], "one: build time 2.0 of 20.0\nother: build time 198.0 without a budget\n"))
+        self.assertEqual(self.times({"one": 4, "other": 5})[0], ["other", "all families"])
+        (self.root / "tests/fixtures/speed.json").unlink()
+        self.assertEqual(self.times({"one": 1}, whole=False)[0], ["one"])
 
     def run_batch(self, build, args=("one", "two")):
         recipes = rebuild.Recipes()
@@ -283,6 +349,7 @@ class BuildTimes(unittest.TestCase):
     def test_every_family_has_a_budget(self):
         self.assertEqual(RECORD["builds"].keys(), RECORD["families"].keys())
         self.assertTrue(all(speed.number(v, False) for v in RECORD["builds"].values()))
+        self.assertAlmostEqual(RECORD["all_builds"], sum(RECORD["builds"].values()), places=1)
 
 
 class Workflow(unittest.TestCase):

@@ -793,17 +793,19 @@ def yardstick():
 
 
 def build_times(root, spent, unit, *, whole):
-    """Print the time of each build and return those over their budget: double one family, half more for all."""
+    """Print the time of each build and return those over their budget: double one family, half more for all.
+
+    A family without a budget is one of them, so a lost record never switches the limit off."""
     path = child(root, "tests/fixtures/speed.json")
     builds = json.loads(path.read_bytes(), object_pairs_hook=unique).get("builds", {}) if path.exists() else {}
     slow = []
     for slug, seconds in spent.items():
-        allowed = f"of {2 * builds[slug]:.1f}" if slug in builds else "without a budget"
-        print(f"{slug}: build time {seconds / unit:.1f} {allowed}")
-        if slug in builds and seconds / unit > 2 * builds[slug]:
+        allowed = 2 * builds.get(slug, 0)
+        print(f"{slug}: build time {seconds / unit:.1f} " + (f"of {allowed:.1f}" if allowed else "without a budget"))
+        if seconds / unit > allowed:
             slow.append(slug)
-    if whole and builds.keys() == spent.keys():
-        total, allowed = sum(spent.values()) / unit, 1.5 * sum(builds.values())
+    if whole:
+        total, allowed = sum(spent.values()) / unit, 1.5 * sum(builds.get(slug, 0) for slug in spent)
         print(f"all families: build time {total:.1f} of {allowed:.1f}")
         if total > allowed:
             slow.append("all families")

@@ -19,6 +19,8 @@ class Recovery(unittest.TestCase):
             shutil.copytree(ROOT / "pack", root / "pack")
             family = Path("families/molybdenum")
             shutil.copytree(ROOT / family, root / family)
+            (root / "tests/fixtures").mkdir(parents=True)
+            shutil.copyfile(ROOT / "tests/fixtures/speed.json", root / "tests/fixtures/speed.json")
             work = root / "build/rebuild/molybdenum"
             finish = root / family / "source/finish.py"
             original = finish.read_bytes()

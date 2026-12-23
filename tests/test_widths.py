@@ -869,6 +869,8 @@ class RetirementCommand(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
+            (root / "tests/fixtures").mkdir(parents=True)
+            (root / "tests/fixtures/speed.json").write_text('{"builds": {"demo": 1000000}}')
             recipes = rebuild.Recipes()
             recipes["demo"] = [["python3", "-I", "build.py"]]
             recipes.after["demo"] = []

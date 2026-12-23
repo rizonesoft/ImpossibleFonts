@@ -276,7 +276,7 @@ uv run --no-project --with-requirements tools/requirements.txt python tools/spee
 
 A family over its budget is named with the value and the limit. First look for the cause: a doubled table, an outline that lost its curves, a lookup for each letter. Raise the budget only when the font is meant to cost more, such as a new script. Copy the changed lines of that family from `measure` into the file, and give the reason in the commit message.
 
-`tools/rebuild.py` prints the build time of each family, in units of a fixed hashing task. A family may take double its recorded time, and `--all` one and a half times the sum. The run compares every font first and then ends with 1. The same file holds the longest minutes of each job in `.github/workflows/pack.yml`, and a test keeps every job's limit within double of them.
+`tools/rebuild.py` prints the build time of each family, in units of a fixed hashing task. A family may take double its recorded time, and `--all` one and a half times the sum. A family without a recorded time counts as over it. The run compares every font first and then ends with 1. The same file holds the longest minutes of each job in `.github/workflows/pack.yml`, and a test keeps every job's limit within double of them.
 
 ## Checking the installed pack
 
