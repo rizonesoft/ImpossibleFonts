@@ -48,6 +48,16 @@ class Facts(unittest.TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
 
+    def test_a_card_that_was_typed_by_hand(self):
+        page = self.root / facts.INDEX
+        right = page.read_text()
+        self.assertIn("<!-- facts:card carbon -->", right)
+        self.edit("pack/families.json", '"Calibri"', '"Calibri, Aptos"')
+        self.assertIn("replaces Calibri, Aptos</p>", facts.pages(self.root)[page].decode())
+        page.write_text(re.sub(r"<!-- facts:card carbon -->(.*?)<!-- /facts -->", r"\1", right, flags=re.S))
+        with self.assertRaisesRegex(ValueError, "card carbon"):
+            facts.pages(self.root)
+
     def edit(self, name, old, new):
         path = self.root / name
         text = path.read_text()

@@ -7,14 +7,36 @@
 
   // A name that no computer has. When it is answered, the computer answers every name, and nothing can be told.
   const NOBODY = 'Impossible Nobody 7f3a91';
-  const local = async (name, label) => {
-    const face = new FontFace(label, `local("${name.replace(/["\\]/g, '')}")`);
-    await face.load();
-    document.fonts.add(face);
-    return face;
+  const answers = new Map();  // A font of this computer is taken once, however often it is shown.
+  const local = (name, label) => {
+    if (!answers.has(label)) {
+      const face = new FontFace(label, `local("${name.replace(/["\\]/g, '')}")`);
+      answers.set(label, face.load().then(() => { document.fonts.add(face); return face; }));
+      answers.get(label).catch(() => answers.delete(label));
+    }
+    return answers.get(label);
   };
   let honest;
   const canTell = () => honest ??= local(NOBODY, 'W-nobody').then(() => false, () => true);
+
+  // Whether a font draws these letters as the default font does, which a browser may give for a name that it does not know.
+  const asDefault = (family, text) => {
+    const letters = [...new Set(`${text}Handgloves`)].slice(0, 40).join('');
+    const draw = name => {
+      const canvas = make('canvas', undefined, {width: 1800, height: 90}), pen = canvas.getContext('2d', {willReadFrequently: true});
+      pen.font = `40px '${name}'`;
+      pen.fillText(letters, 4, 60);
+      return [pen.measureText(letters).width, pen.getImageData(0, 0, 1800, 90).data];
+    };
+    const [width, one] = draw(family), [plain, two] = draw(NOBODY);
+    if (Math.abs(width - plain) > 0.05) return false;
+    let ink = 0, other = 0;
+    for (let at = 3; at < one.length; at += 4) {
+      ink += one[at] > 0 || two[at] > 0;
+      other += Math.abs(one[at] - two[at]) > 64;
+    }
+    return other <= ink / 100;
+  };
 
   // Table: the panel shows the family under the pointer or the focus, and the menu closes as menus do.
   const table = document.querySelector('.ptable');
@@ -47,6 +69,15 @@
     document.addEventListener('pointerdown', event => {
       menus.forEach(menu => { if (!menu.contains(event.target)) close(menu, true); });
     });
+    // A tile under an open menu can be neither clicked nor reached by a key, also when a strip of it shows.
+    menus.forEach(menu => menu.addEventListener('toggle', () => {
+      const list = menu.querySelector('ul').getBoundingClientRect();
+      for (const tile of table.querySelectorAll('.t')) {
+        const box = tile.getBoundingClientRect();
+        tile.inert = menu.open && !tile.contains(menu) && box.left < list.right && box.right > list.left
+          && box.top < list.bottom && box.bottom > list.top;
+      }
+    }));
     menus.forEach(menu => menu.addEventListener('focusout', event => {
       if (event.relatedTarget && !menu.contains(event.relatedTarget)) close(menu, false);
     }));
@@ -74,22 +105,23 @@
     const clear = () => { find.value = ''; search(); };
     find.addEventListener('input', search);
     by('clear').addEventListener('click', () => { clear(); find.focus(); });
+    // A new address clears the search first. A name that this page does not have leads to the table.
     const follow = () => {
-      let name;
-      try { name = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-      const card = cards.find(one => one.id === name);
-      if (!card) return;
-      if (card.hidden) clear();
-      card.scrollIntoView();
+      if (find.value) clear();
+      if (location.hash.length < 2) return;
+      let name = '';
+      try { name = decodeURIComponent(location.hash.slice(1)); } catch { /* A broken address is an unknown one. */ }
+      const place = name && by(name) || (table.getClientRects().length ? table : find);
+      place.scrollIntoView();
       // Firefox may still scroll by itself after this event, to where the page was before the search was cleared.
-      requestAnimationFrame(() => card.scrollIntoView());
+      requestAnimationFrame(() => place.scrollIntoView());
       // Fonts that arrive now move the cards. Go there again, unless the visitor has moved on by then.
       if (document.fonts.status !== 'loading') return;
       const asked = location.hash, stop = new AbortController();
       for (const kind of ['wheel', 'keydown', 'pointerdown', 'touchmove'])
         addEventListener(kind, () => stop.abort(), {signal: stop.signal, passive: true});
       document.fonts.ready.then(() => {
-        if (!stop.signal.aborted && location.hash === asked && !card.hidden) card.scrollIntoView();
+        if (!stop.signal.aborted && location.hash === asked && !find.value) place.scrollIntoView();
         stop.abort();
       });
     };
@@ -115,11 +147,13 @@
       let missing = 0;
       await Promise.all(lines.map(async (line, number) => {
         const label = line.querySelector('small'), name = line.dataset.windows;
-        let there = false;
-        try { if (sure) { await local(name, `W-${number}`); there = true; } } catch { /* The name is not on this computer. */ }
+        let there = false, plain = false;
+        try {
+          if (sure) { await local(name, `W-${number}`); there = true; plain = asDefault(`W-${number}`, line.firstChild.textContent); }
+        } catch { /* The name is not on this computer. */ }
         if (windows.getAttribute('aria-pressed') !== 'true') return;
         missing += !there;
-        label.textContent = there ? `${name}, from this computer` : `${name} is not on this computer, so the Impossible OS family stays`;
+        label.textContent = plain ? `${name}: this computer gives its default font` : there ? `${name}, from this computer` : `${name} is not on this computer, so the Impossible OS family stays`;
       }));
       if (windows.getAttribute('aria-pressed') === 'true')
         state.textContent = missing === lines.length ? 'This computer has none of these fonts.' : 'You see the fonts that this computer gives for the names.';
@@ -138,23 +172,50 @@
   const loaded = new Map();
   const signs = /[\uE000-\uF8FF]/.test(data.sample);
   const context = document.createElement('canvas').getContext('2d');
-  let wanted = 0, shown = null, theirs = null;
+  let wanted = 0, turn = 0, shown = null, theirs = null, example = data.sample;
 
   // A letter that a font lacks is drawn by the last font of the list, in which each letter is seven em wide.
-  const blank = new FontFace('IFV-none', `url(${JSON.stringify(data.none)})`);
-  const ready = blank.load().then(face => document.fonts.add(face));
-  const measure = (family, text) => {
-    context.font = `100px '${family}', 'IFV-none'`;
-    return context.measureText(text).width;
+  let blank;
+  const ready = () => blank ??= new FontFace('IFV-none', `url(${JSON.stringify(data.none)})`).load()
+    .then(face => document.fonts.add(face)).catch(error => { blank = undefined; throw error; });
+  // A letter with its accents is looked at as one, because a font may have both together and the accent alone not.
+  const cut = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('und', {granularity: 'grapheme'}) : null;
+  const clusters = text => cut ? Array.from(cut.segment(text), one => one.segment) : [...text];
+  const known = new Map();
+  const lacks = (family, letter) => {
+    if (/^[\s\p{Cf}\p{Default_Ignorable_Code_Point}]*$/u.test(letter)) return false;
+    const key = `${family} ${letter}`;
+    if (!known.has(key)) {
+      context.font = `100px '${family}', 'IFV-none'`;
+      known.set(key, context.measureText(letter).width >= 600);
+    }
+    return known.get(key);
   };
-  const lacks = (family, letter) => !/^[\s\p{M}\p{Cf}]$/u.test(letter) && measure(family, letter) >= 600;
+  // The widest line of the text as the page draws it, axes included.
+  const width = (family, settings) => {
+    const box = make('div'), line = make('span', input.value || example);
+    box.style.cssText = 'position:fixed;width:0;height:0;overflow:hidden;visibility:hidden';
+    line.style.cssText = 'position:absolute;white-space:pre;font:400 100px/1 serif;font-synthesis:none;text-rendering:geometricPrecision';
+    line.style.fontFamily = `'${family}'`;
+    line.style.fontVariationSettings = settings || 'normal';
+    box.append(line);
+    view.append(box);
+    const wide = line.getBoundingClientRect().width;
+    box.remove();
+    return wide;
+  };
 
+  const resize = () => {
+    const px = `${size.value}px`;
+    for (const box of [out, over]) box.style.fontSize = px;
+    say('px', px);
+  };
   const write = () => {
-    const text = input.value || data.sample;
+    const text = input.value || example;
     out.replaceChildren();
     let missing = 0, run = '';
     const flush = () => { if (run) out.append(run); run = ''; };
-    for (const letter of text) {
+    for (const letter of clusters(text)) {
       if (shown && lacks(shown.family, letter)) {
         flush();
         out.append(make('mark', letter, {title: 'Not in this font'}));
@@ -164,9 +225,7 @@
     flush();
     say('missing', missing ? `${missing} ${missing === 1 ? 'letter is' : 'letters are'} not in this font and marked.` : '');
     over.textContent = text;
-    const px = `${size.value}px`;
-    for (const box of [out, over]) box.style.fontSize = px;
-    say('px', px);
+    resize();
     compare();
   };
 
@@ -195,7 +254,7 @@
     const mine = ++wanted;
     part('retry').hidden = part('heavy').hidden = true;
     part('axes').replaceChildren(...(one.axes || []).map(axis => {
-      const label = make('label', `${axis.name} `), slider = make('input', undefined, {type: 'range', min: axis.min, max: axis.max, step: (axis.max - axis.min) / 200 || 1});
+      const label = make('label', `${axis.name} `), slider = make('input', undefined, {type: 'range', min: axis.min, max: axis.max, step: axis.step});
       const number = make('output', String(axis.value));
       slider.value = axis.value;
       slider.dataset.axis = axis.tag;
@@ -203,7 +262,8 @@
       label.append(slider, number);
       return label;
     }));
-    offer(one);
+    drop();
+    part('overlay').hidden = true;  // It returns with the style, so a style that fails is never compared.
     if (one.heavy && !asked && !loaded.has(one)) {
       say('state', `${one.label} is not loaded yet.`);
       part('heavy').textContent = `Load ${one.label}, ${megabytes(one.bytes)}`;
@@ -212,10 +272,13 @@
     }
     say('state', `Loading ${one.label}`);
     try {
-      await Promise.all([load(one), ready]);
+      await Promise.all([load(one), ready()]);
       if (mine !== wanted) return;
       shown = one;
       dress(one);
+      offer(one);
+      if (input.value === example) input.value = one.sample ?? data.sample;  // The visitor's own text stays.
+      example = one.sample ?? data.sample;
       write();
       say('state', `You see ${one.label}.`);
     } catch {
@@ -230,9 +293,9 @@
   const offer = one => {
     part('windows').replaceChildren(...(one.windows || []).map(name => make('option', name, {value: name})));
     part('overlay').hidden = !(one.windows || []).length;
-    drop();
   };
   const drop = () => {
+    turn++;
     theirs = null;
     over.hidden = true;
     part('lay').setAttribute('aria-pressed', 'false');
@@ -240,7 +303,7 @@
   };
   const compare = () => {
     if (!theirs || !shown) return;
-    const text = input.value || data.sample, letters = [...new Set(text)];
+    const letters = [...new Set(clusters(input.value || example))];
     if (letters.some(letter => lacks(theirs.family, letter))) {
       say('difference', `The font your computer gives for ${theirs.name} lacks a letter of this text, so no difference is shown.`);
       return;
@@ -249,28 +312,33 @@
       say('difference', `${data.name} lacks a letter of this text, so no difference is shown.`);
       return;
     }
-    if ((shown.axes || []).length) { say('difference', 'Choose a style without axes to see the difference in width.'); return; }
-    const width = family => Math.max(...text.split('\n').map(line => measure(family, line)));
-    const change = (width(shown.family) / width(theirs.family) - 1) * 100;
+    if (theirs.plain) {
+      say('difference', `Your computer gives its default font for ${theirs.name}, so it cannot be told whether that is the real one. No difference is shown.`);
+      return;
+    }
+    const change = (width(shown.family, settings(shown)) / width(theirs.family) - 1) * 100;
     say('difference', Math.abs(change) < 0.005 ? `Both are equally wide in this text.`
       : `${data.name} is ${Math.abs(change).toFixed(2)} percent ${change > 0 ? 'wider' : 'narrower'} here, kerning included, than the font your computer gives for ${theirs.name}.`);
   };
   part('lay').addEventListener('click', async () => {
     if (theirs) { drop(); return; }
-    const name = part('windows').value, mine = wanted;
-    if (!await canTell()) { say('difference', 'This computer answers every font name, so the font cannot be told.'); return; }
+    drop();
+    const name = part('windows').value, mine = turn, family = `W-${name}`;
+    const sure = await canTell();
+    if (mine !== turn) return;
+    if (!sure) { say('difference', 'This computer answers every font name, so the font cannot be told.'); return; }
     try {
-      const family = `W-${name}`;
       await local(name, family);
-      if (mine !== wanted || part('windows').value !== name) return;
-      theirs = {name, family};
-      over.style.fontFamily = `'${family}'`;
-      over.hidden = false;
-      part('lay').setAttribute('aria-pressed', 'true');
-      compare();
     } catch {
-      if (mine === wanted) say('difference', `This computer has no font with the name ${name}. You see ${data.name} alone.`);
+      if (mine === turn) say('difference', `This computer has no font with the name ${name}. You see ${data.name} alone.`);
+      return;
     }
+    if (mine !== turn) return;
+    theirs = {name, family, plain: asDefault(family, data.sample)};
+    over.style.fontFamily = `'${family}'`;
+    over.hidden = false;
+    part('lay').setAttribute('aria-pressed', 'true');
+    compare();
   });
   part('windows').addEventListener('change', drop);
 
@@ -281,7 +349,7 @@
     if (!open || list.children.length) return;
     for (const one of data.styles) {
       if (one.heavy) continue;
-      const row = make('li'), line = make('span', data.word, {className: 'ifv-line'});
+      const row = make('li'), line = make('span', one.sample ?? data.word, {className: 'ifv-line'});
       row.append(make('span', one.label, {className: 'ifv-name'}), line);
       list.append(row);
       load(one).then(() => { line.style.fontFamily = `'${one.family}'`; row.dataset.done = 'yes'; }, () => { row.dataset.done = 'no'; line.textContent = 'could not be loaded'; });
@@ -293,9 +361,9 @@
   part('retry').addEventListener('click', () => choose(current(), true));
   part('heavy').addEventListener('click', () => choose(current(), true));
   input.addEventListener('input', write);
-  size.addEventListener('input', write);
+  size.addEventListener('input', resize);
   part('reset').addEventListener('click', () => {
-    input.value = data.sample;
+    input.value = example = data.sample;
     size.value = 32;
     style.value = data.start;
     choose(current());

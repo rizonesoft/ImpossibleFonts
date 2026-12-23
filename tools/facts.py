@@ -80,6 +80,7 @@ def values(root, listed=None):
         raise ValueError(f"system/manifest.json: catalogue and system pack disagree about {', '.join(sorted(odd))}")
     linked = [one for one in members(root, listed) if one["linked"]]
     import showcase
+    asked = showcase.windows_names(root)
     symbols = next((one["address"] for one in linked if one["repository"] == IODINE), None)
     named = "All symbols and their names"
     return {
@@ -91,6 +92,7 @@ def values(root, listed=None):
         "family-html": "".join(f'<a href="{html.escape(one["address"])}">{html.escape(one["short"])}</a>' for one in linked),
         "family-footer": " \u00b7 ".join(f'<a href="{html.escape(one["address"])}">{html.escape(one["short"])}</a>' for one in linked),
         "table": showcase.table(root),
+        **{f"card {f['slug']}": showcase.card(root, f, asked[f["slug"]]) for f in families},
         "iodine-link": f'<a href="{html.escape(symbols)}">{named}</a>' if symbols else named,
     }
 
@@ -122,7 +124,7 @@ def fill(root, page, text, known):
             continue
         if label in seen:
             raise ValueError(f"{page}:{line}: {label} stands twice")
-        if label not in PARTS[page] and not (page == INDEX and label.startswith("glyphs ")):
+        if label not in PARTS[page] and not (page == INDEX and label.startswith(("glyphs ", "card "))):
             raise ValueError(f"{page}:{line}: unknown part {label}")
         pieces.append(text[end:mark.end()])
         seen.add(label)
@@ -135,8 +137,9 @@ def fill(root, page, text, known):
     if page == INDEX:
         counted = {f"glyphs families/{f['slug']}/fonts/{name}" for f in document(root, "pack/families.json", dict)["families"]
                    for name in COUNTED.get(f["slug"], [f"ttf/{f['name'].replace(' ', '')}-Regular.ttf"])}
+        counted |= {label for label in known if label.startswith("card ")}
         missing += sorted(counted - seen)
-        other = sorted(label for label in seen - counted if label.startswith("glyphs "))
+        other = sorted(label for label in seen - counted if label.startswith(("glyphs ", "card ")))
         if other:
             raise ValueError(f"{page}: a tile does not count {', '.join(other)}")
     if missing:
@@ -146,6 +149,8 @@ def fill(root, page, text, known):
 
 def pages(root, listed=None):
     """Both pages as they must be. Nothing is written."""
+    import showcase
     root, known = Path(root), values(root, listed)
+    showcase.grouped(root, rebuild.child(root, INDEX).read_bytes().decode("utf-8"))
     return {root / page: fill(root, page, rebuild.child(root, page).read_bytes().decode("utf-8"), known).encode()
             for page in PARTS}

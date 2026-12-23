@@ -280,7 +280,11 @@ def sources():
                 add(place, data)
             faces[path.name] = (quote(os.path.relpath(place, dest)), data)
         if slug == "neodymium":
-            faces["sample NeodymiumSC.woff2"] = ("f/NeodymiumSC.woff2", read(spec / "f/NeodymiumSC.woff2"))
+            for part in ("SC", *(f"UI{region}" for region in showcase.REGIONS)):
+                faces[f"sample Neodymium{part}.woff2"] = (f"f/Neodymium{part}.woff2", read(spec / f"f/Neodymium{part}.woff2"))
+            for part, data in showcase.mono_samples(ROOT).items():
+                add(site / "type" / slug / f"{part}-Sample.woff2", data)
+                faces[f"sample {part}.woff2"] = (f"../type/{slug}/{part}-Sample.woff2", data)
         add(dest / "index.html", Specimen(spec / "index.html", page, slug, name, showcase.view(ROOT, slug, faces, fixed.get(slug))).published)
         licences = f["licence_files"]
         require(any(x in LICENCES for x in licences), catalogue, f"no licence for {slug}")
@@ -379,17 +383,22 @@ def check_links(page, data, paths, checker):
         require(target in paths, page, f"invalid local reference {part}")
 
 
+def leftovers():
+    """What a build that was stopped left beside its places."""
+    return [path for folder in (ROOT, ROOT / "site") for path in (folder.glob if folder == ROOT else folder.rglob)(".site-*.tmp") if plain(path)]
+
+
 def publish(path, data):
-    staging = ROOT / "build"
-    plain(staging, directory=True, optional=True)
-    staging.mkdir(exist_ok=True)
+    """Write beside the place, read it back, and only then move it there."""
     path.parent.mkdir(parents=True, exist_ok=True)
     stage = None
     try:
-        with tempfile.NamedTemporaryFile(dir=staging, prefix="site-", delete=False) as tmp:
+        with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".site-", suffix=".tmp", delete=False) as tmp:
             stage = Path(tmp.name)
             tmp.write(data)
             os.fchmod(tmp.fileno(), 0o644)
+        if stage.read_bytes() != data:
+            raise OSError("what was written does not read back")
         os.replace(stage, path)
     except OSError as exc:
         raise OSError(f"{path}: {exc}") from exc
@@ -400,6 +409,9 @@ def publish(path, data):
 
 def run(build):
     site = ROOT / "site"
+    if build:
+        for path in leftovers():
+            path.unlink()
     directories = set()
     existing = set(files(site, directories))
     outputs, managed = sources()

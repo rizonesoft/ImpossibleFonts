@@ -216,7 +216,8 @@ class Live(unittest.TestCase):
         self.write(facts.FAMILY, json.dumps(self.members, indent=1) + "\n")
         part = "<!-- facts:{} --><!-- /facts -->".format
         self.write(facts.README, "# Fonts\n" + "\n".join(map(part, sorted(facts.PARTS[facts.README]))) + "\n")
-        self.write(facts.INDEX, "<h1>Fonts</h1>\n" + "\n".join(map(part, [*sorted(facts.PARTS[facts.INDEX]), "glyphs " + font])))
+        self.write(facts.INDEX, '<h1>Fonts</h1>\n<h3 class="group">Sans</h3><article class="card sans" id="argon">' + part("card argon")
+                   + "</article>\n" + "\n".join(map(part, [*sorted(facts.PARTS[facts.INDEX]), "glyphs " + font])))
         self.write("site/argon/index.html", "specimen")
         self.write("site/a b.txt", "a name with a space")
         self.write("site/.nojekyll", "")
@@ -585,7 +586,7 @@ class Live(unittest.TestCase):
         for name, data, words in (
                 (font, (ROOT / "families/argon/fonts/woff2/Argon-Bold.woff2").read_bytes(),
                  ("argon Argon-Regular: the web font differs from families/argon/fonts/ttf/Argon-Regular.ttf, and the README picture shows this style",
-                  "a person must look at site/argon/f/Argon-Regular.woff2")),
+                  "nothing was generated or published, because a font is wrong")),
                 ("families/argon/fonts/ttf/Argon-Regular.ttf", (ROOT / "families/argon/fonts/ttf/Argon-Bold.ttf").read_bytes(),
                  ("argon Argon-Regular: the web font differs from families/argon/fonts/ttf/Argon-Regular.ttf",)),
                 (font, b"no font", ("argon Argon-Regular: a font cannot be read",)),
@@ -614,6 +615,17 @@ class Live(unittest.TestCase):
                     self.commit(name, old)
                 self.serve()
                 self.recovers()
+
+    def test_a_wrong_font_never_reaches_a_copy(self):
+        """A valid font of another style lies in the place of a style that the site copies. Nothing is made from it, and nothing goes out."""
+        name = "families/argon/fonts/woff2/Argon-Regular.woff2"
+        self.commit(name, (ROOT / "families/argon/fonts/woff2/Argon-Italic.woff2").read_bytes())
+        self.spoil()  # The site is behind too, which the job would otherwise repair.
+        made, sent = [], self.published()
+        with patch.object(live, "generated", lambda *args: made.append(args) or ([], [])):
+            code, out = self.main("repair")
+        self.assertEqual((code, made, self.published()), (1, [], sent), out)
+        self.assertIn("nothing was generated or published", self.gh.issues[max(self.gh.issues)]["body"])
 
     def test_a_picture_that_fails_leaves_the_site_repaired(self):
         self.write("no-network", "")

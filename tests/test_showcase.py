@@ -2,6 +2,7 @@
 import base64
 import functools
 import hashlib
+import html
 import io
 import json
 import re
@@ -109,8 +110,87 @@ class Elements(unittest.TestCase):
         for windows, ours in SUBSTITUTES.items():
             with self.subTest(windows=windows):
                 self.assertTrue(any(ours == FAMILIES[slug]["name"] or ours.startswith(FAMILIES[slug]["name"] + " ") for slug in FAMILIES))
-                if not ours.startswith(("Neodymium", "Bismuth")):  # A TTC and a FON have no web font of that name.
-                    self.assertIn(windows, seen)
+                self.assertIn(windows, seen)
+
+
+class Cards(unittest.TestCase):
+    def test_each_card_comes_from_the_catalogue(self):
+        text = (ROOT / facts.INDEX).read_text()
+        names = showcase.windows_names(ROOT)
+        self.assertEqual({one for found in names.values() for one in found}, set(SUBSTITUTES))
+        for slug, one in FAMILIES.items():
+            card = html.unescape(re.search(rf'id="{slug}">(.*?)</article>', text, re.S)[1])
+            for word in (one["name"], one["replaces"], *names[slug]):
+                self.assertIn(word, card, slug)
+        showcase.grouped(ROOT, text)
+        argon = re.search(r'<article class="card sans" id="argon">.*?</article>', text, re.S)[0]
+        for label, wrong, words in (
+                ("no card", text.replace(argon, ""), "argon has no card"),
+                ("two cards", text.replace(argon, argon * 2), "argon has two cards"),
+                ("another group", text.replace(argon, "").replace('<h3 class="group">Serif</h3><div class="cards">', '<h3 class="group">Serif</h3><div class="cards">' + argon), "argon has no card in the group Sans"),
+                ("no family", text.replace(argon, argon + argon.replace('id="argon"', 'id="old"')), "without a family: old")):
+            with self.subTest(label), self.assertRaisesRegex(ValueError, words):
+                showcase.grouped(ROOT, wrong)
+
+
+class Drift(unittest.TestCase):
+    """The daily comparison of web fonts and desktop fonts, with faults planted in copies."""
+
+    def fixture(self, slug, *files):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        (root / "pack").mkdir()
+        (root / "pack/families.json").write_text(json.dumps({"families": [FAMILIES[slug]]}))
+        for name in files:
+            path = root / "families" / slug / "fonts" / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / "families" / slug / "fonts" / name, path)
+        return root, root / "families" / slug / "fonts"
+
+    def test_today(self):
+        self.assertEqual(showcase.drift(ROOT), [])
+        self.assertEqual([row[:2] for row in showcase.styles(ROOT) if row[2] is None or row[3] is None], [])
+
+    def test_a_deleted_web_font(self):
+        root, fonts = self.fixture("argon", "ttf/Argon-Regular.ttf", "ttf/Argon-Bold.ttf", "woff2/Argon-Regular.woff2",
+                                   "variable/Argon[wght].ttf", "woff2/Argon[wght].woff2")
+        self.assertEqual(showcase.drift(root), [("Argon-Bold", "argon Argon-Bold: families/argon/fonts/ttf/Argon-Bold.ttf has no web font")])
+        (fonts / "woff2/Argon[wght].woff2").unlink()
+        self.assertEqual([name for name, _ in showcase.drift(root)][:1], ["Argon-Bold"])
+        self.assertEqual(len(showcase.drift(root)), 2)
+
+    def test_a_regional_font(self):
+        root, fonts = self.fixture("neodymium", "variable/Neodymium-VF.ttc", "woff2/NeodymiumHK-VF.woff2")
+        web = fonts / "woff2/NeodymiumHK-VF.woff2"
+
+        def faults():
+            return [text for name, text in showcase.drift(root, outlines=True) if name == "NeodymiumHK-VF"]
+
+        def edit(change):
+            shutil.copyfile(ROOT / "families/neodymium/fonts/woff2/NeodymiumHK-VF.woff2", web)
+            with TTFont(web, recalcBBoxes=False, recalcTimestamp=False) as font:
+                change(font)
+                font.flavor = None
+                font.save(web)
+
+        def character(font):
+            for table in font["cmap"].tables:
+                if table.format != 14:
+                    table.cmap.pop(0x4e2d, None)
+
+        def outline(font):
+            glyphs = font["CFF2"].cff.topDictIndex[0].CharStrings
+            one = glyphs[font.getBestCmap()[0x4e2d]]
+            one.decompile()
+            at = next(n for n, part in enumerate(one.program) if isinstance(part, int))
+            one.program[at] += 7
+
+        self.assertEqual(faults(), [])
+        for label, change in (("missing character", character), ("changed outline", outline)):
+            with self.subTest(label):
+                edit(change)
+                self.assertIn("the web font differs from families/neodymium/fonts/variable/Neodymium-VF.ttc", " ".join(faults()))
 
 
 def page_text(slug):
@@ -261,6 +341,29 @@ class Browsers(unittest.TestCase):
         return {shown, alone, same};
     }"""
 
+    def drawings(self, page, url, text, settings):
+        """The letters of the view and those of the file with these settings, as the browser paints them. A canvas ignores the axes."""
+        found = []
+        family = page.part("out").evaluate("e => getComputedStyle(e).fontFamily")
+        now = page.part("out").evaluate("e => getComputedStyle(e).fontVariationSettings")
+        for name, axes in ((family, now), ("Proof", settings)):
+            page.evaluate("""async ({name, axes, url, text}) => {
+                if (![...document.fonts].some(face => face.family.replace(/["']/g, '') === 'Proof' && face.of === url)) {
+                    const face = new FontFace('Proof', `url(${JSON.stringify(url)})`, {weight: '1 1000', stretch: '1% 1000%'});
+                    face.of = url;
+                    for (const old of [...document.fonts]) if (old.of) document.fonts.delete(old);
+                    document.fonts.add(await face.load());
+                }
+                const box = document.getElementById('proof') ?? document.body.appendChild(Object.assign(document.createElement('div'), {id: 'proof'}));
+                box.style.cssText = `all:initial;position:fixed;inset:0 auto auto 0;width:900px;height:90px;overflow:hidden;z-index:99999;background:#fff;color:#000;white-space:pre;font:400 48px/90px ${name};font-synthesis:none`;
+                box.style.fontVariationSettings = axes;
+                box.textContent = text;
+                await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+            }""", {"name": name, "axes": axes, "url": url, "text": text})
+            found.append(page.screenshot(clip={"x": 0, "y": 0, "width": 900, "height": 90}))
+        page.evaluate("document.getElementById('proof').remove()")
+        return found
+
     def test_every_style_and_axis_is_drawn_from_its_own_file(self):
         styles = axes = families = 0
         for number, slug in enumerate(FAMILIES):
@@ -282,16 +385,24 @@ class Browsers(unittest.TestCase):
                     found = page.evaluate(self.ALONE, {"url": one["file"], "text": text, "axes": None})
                     self.assertTrue(found["same"], found)
                     styles += "axes" not in one
+                    seen = {self.drawings(page, one["file"], text, "normal")[1]} if one.get("axes") else set()
                     for axis in one.get("axes", []):
                         slider = page.locator(f'#ifv [data-axis="{axis["tag"]}"]')
+                        self.assertEqual(float(slider.input_value()), axis["value"])  # The slider can stand at the start.
                         for end in ("min", "max"):
                             slider.evaluate("(e, v) => { e.value = v; e.dispatchEvent(new Event('input')); }", str(axis[end]))
                             others = [f'"{a["tag"]}" {a["value"] if a is not axis else axis[end]}' for a in one["axes"]]
                             found = page.evaluate(self.ALONE, {"url": one["file"], "text": text, "axes": ", ".join(others)})
                             self.assertAlmostEqual(found["shown"], found["alone"], places=1)
+                            shown, alone = self.drawings(page, one["file"], text, ", ".join(others))
+                            self.assertEqual(shown, alone)
+                            seen.add(shown)
                             self.assertIn(f'"{axis["tag"]}" {axis[end]:g}', page.part("out").evaluate("e => getComputedStyle(e).fontVariationSettings"))
                         slider.evaluate("(e, v) => { e.value = v; e.dispatchEvent(new Event('input')); }", str(axis["value"]))
                         axes += 1
+                    if one.get("axes"):
+                        # Each axis changes the letters: a view that ignores its slider would show one drawing.
+                        self.assertGreater(len(seen), len(one["axes"]))
             self.assertEqual(page.faults, [])
             page.context.close()
         files = [p for p in (ROOT / "families").glob("*/fonts/woff2/*.woff2")]
@@ -332,6 +443,29 @@ class Browsers(unittest.TestCase):
                 self.assertEqual(page.faults, [])
                 self.assertFalse([url for url in page.asked if not url.startswith((self.base, "blob:", "data:"))])
 
+    def test_marks_many_lines_and_size(self):
+        with TTFont(ROOT / "families/argon/fonts/woff2/Argon-Regular.woff2") as font:
+            known = font.getBestCmap()
+        self.assertIn(0x301, known)
+        absent = chr(next(code for code in (*range(0x1dc0, 0x1e00), *range(0x20d0, 0x20f1)) if code not in known))
+        for name in BROWSERS:
+            with self.subTest(browser=name):
+                page = self.view(name, "argon")
+                page.part("text").fill(f"cafe\u0301 x{absent} y")
+                self.assertEqual(page.locator('#ifv [data-ifv="out"] mark').all_inner_texts(), ["x" + absent])
+                page.part("text").fill("two words")
+                page.part("out").evaluate("e => { window.first = e.firstChild; }")
+                page.part("size").evaluate("e => { e.value = 90; e.dispatchEvent(new Event('input')); }")
+                self.assertEqual(page.part("out").evaluate("e => getComputedStyle(e).fontSize"), "90px")
+                self.assertTrue(page.part("out").evaluate("e => window.first === e.firstChild"))  # The text is not built again.
+                self.assertEqual(page.faults, [])
+        page = self.view("chromium", "argon", self.computer({"Arial": (ROOT / "families/argon/fonts/woff2/Argon-Regular.woff2").read_bytes()}))
+        page.part("lay").click()
+        page.part("over").wait_for(state="visible")
+        page.part("text").evaluate("e => { e.value = 'a\\n'.repeat(150000); e.dispatchEvent(new Event('input')); }")
+        self.assertIn("equally wide", page.part("difference").inner_text())
+        self.assertEqual(page.faults, [])
+
     def test_the_field_shows_signs_for_private_use(self):
         """Chromium draws such a sign in the first font alone, and an empty box when that font lacks it."""
         for name in BROWSERS:
@@ -361,8 +495,10 @@ class Browsers(unittest.TestCase):
                     self.assertIn("could not be loaded", page.part("state").inner_text())
                 finally:
                     Quiet.broken.clear()
+                self.assertFalse(page.part("windows").is_visible())  # Nothing to compare: this style is not there.
                 page.part("retry").click()
                 self.settled(page)
+                self.assertTrue(page.part("windows").is_visible())
                 self.assertIn(data["styles"][3]["label"], page.part("state").inner_text())
                 Quiet.delays[paths[1]] = 1.5
                 try:
@@ -375,18 +511,63 @@ class Browsers(unittest.TestCase):
                 self.assertIn(data["styles"][2]["label"], page.part("state").inner_text())
                 self.assertIn("IFV-2", page.part("out").evaluate("e => getComputedStyle(e).fontFamily"))
 
+    def test_the_font_of_missing_letters_is_asked_again(self):
+        for name in BROWSERS:
+            with self.subTest(browser=name):
+                Quiet.broken.add("/assets/none.woff2")
+                try:
+                    page = self.page(name, "argon/")
+                    page.part = lambda part: page.locator(f'#ifv [data-ifv="{part}"]')
+                    page.part("retry").wait_for(state="visible")
+                finally:
+                    Quiet.broken.clear()
+                page.part("retry").click()
+                self.settled(page)
+
+    def test_a_late_answer_changes_nothing(self):
+        """The first name is not on this computer, and that is known only after the visitor chose the second."""
+        ours = (ROOT / "families/argon/fonts/woff2/Argon-Regular.woff2").read_bytes()
+        for name in BROWSERS:
+            with self.subTest(browser=name):
+                page = self.view(name, "neodymium", self.computer({"Yu Gothic UI": ours}, slow=["Meiryo UI"]))
+                styles = page_data("neodymium")["styles"]
+                page.part("style").select_option(str(next(n for n, one in enumerate(styles) if "Yu Gothic UI" in one.get("windows", []))))
+                self.settled(page)
+                page.part("text").fill("Handgloves")
+                page.part("windows").select_option("Meiryo UI")
+                page.part("lay").click()
+                page.part("windows").select_option("Yu Gothic UI")
+                page.part("lay").click()
+                page.part("over").wait_for(state="visible")
+                said = page.part("difference").inner_text()
+                self.assertIn("Yu Gothic UI", said)
+                page.wait_for_timeout(1200)
+                self.assertEqual(page.part("difference").inner_text(), said)
+                self.assertTrue(page.part("over").is_visible())
+                for _ in range(4):  # Off and on twice.
+                    page.part("lay").click()
+                    page.wait_for_timeout(50)
+                self.assertEqual(page.evaluate("[...document.fonts].filter(face => face.family.includes('W-Yu Gothic UI')).length"), 1)
+                self.assertEqual(page.faults, [])
+
     @staticmethod
-    def computer(answers):
+    def computer(answers, slow=(), default=None):
         """A computer that has these fonts: local() gives the file, and every other name is missing."""
         return """(() => {
-            const answers = %s, Real = window.FontFace;
+            const answers = %s, slow = %s, plain = %s, nobody = %s, Real = window.FontFace;
+            // The font that the browser gives for a name that it does not know.
+            if (plain) new Real(nobody, `url(data:font/woff2;base64,${plain})`).load().then(face => document.fonts.add(face));
             window.FontFace = function (family, source, more) {
                 const asked = /^local\\("(.*)"\\)$/.exec(source);
                 if (!asked) return new Real(family, source, more);
                 const data = answers[asked[1]] ?? answers['*'];
+                if (slow.includes(asked[1])) return {family, load: () => new Promise((_, no) => setTimeout(() => no(new Error('late')), 800))};
                 return new Real(family, data ? `url(data:font/woff2;base64,${data})` : 'local("Impossible Nobody of the test")', more);
             };
-        })();""" % json.dumps({name: base64.b64encode(data).decode() for name, data in answers.items()})
+        })();""" % (
+            json.dumps({name: base64.b64encode(data).decode() for name, data in answers.items()}), json.dumps(list(slow)),
+            json.dumps(default and base64.b64encode(default).decode()),
+            json.dumps(re.search(r"NOBODY = '([^']+)'", (ROOT / "tools/site/showcase.js").read_text())[1]))
 
     def test_the_font_of_this_computer(self):
         fonts = ROOT / "families"
@@ -406,15 +587,16 @@ class Browsers(unittest.TestCase):
                     ("equal", {"Arial": same}, text, "Both are equally wide"),
                     ("another", {"Arial": wide}, text, "narrower here, kerning included"),
                     ("lacks a letter", {"Arial": tile}, "Ж", "lacks a letter of this text"),
+                    ("the default", {"Arial": wide}, text, "gives its default font for Arial"),
                     ("answers everything", {"*": wide}, text, "answers every font name")):
                 with self.subTest(browser=name, case=label):
-                    page = self.view(name, "argon", self.computer(answers))
+                    page = self.view(name, "argon", self.computer(answers, default=wide if label == "the default" else None))
                     page.part("text").fill(typed)
                     page.part("lay").click()
                     page.wait_for_function("() => document.getElementById('ifv').shadowRoot.querySelector('[data-ifv=difference]').textContent")
                     said = page.part("difference").inner_text()
                     self.assertIn(words, said)
-                    laid = label in ("equal", "another", "lacks a letter")
+                    laid = label in ("equal", "another", "lacks a letter", "the default")
                     self.assertEqual(page.part("over").is_visible(), laid)
                     self.assertEqual(page.part("lay").get_attribute("aria-pressed"), str(laid).lower())
                     if label == "another":
@@ -425,6 +607,8 @@ class Browsers(unittest.TestCase):
                         self.assertFalse(page.part("over").is_visible())
                     if label != "missing":
                         self.assertNotIn("Arial is", said)
+                    if label == "the default":
+                        self.assertNotIn("percent", said)
         page = self.view("chromium", "argon", self.computer({"Arial": same}))
         page.part("style").select_option("3")  # Bold, which this computer lacks.
         self.settled(page)
@@ -458,14 +642,25 @@ class Browsers(unittest.TestCase):
                 summary.focus()
                 page.keyboard.press("Enter")
                 self.assertEqual(menu.locator("a:visible").all_inner_texts(), ["Argon", "Argon Narrow", "Argon Rounded"])
+                # Every tile that the menu touches is out of reach while it is open.
+                page.wait_for_function("() => document.querySelector('.ptable [inert]')")
+                self.assertEqual(page.evaluate("""() => {
+                    const list = document.querySelector('.ptable details ul').getBoundingClientRect();
+                    return [...document.querySelectorAll('.ptable .t')].filter(t => !t.querySelector('details') && t.tagName !== 'DETAILS').filter(t => {
+                        const box = t.getBoundingClientRect();
+                        const under = box.left < list.right && box.right > list.left && box.top < list.bottom && box.bottom > list.top;
+                        return under !== t.inert;
+                    }).map(t => t.dataset.family);
+                }"""), [])
                 page.keyboard.press("Escape")
+                page.wait_for_function("() => !document.querySelector('.ptable [inert]')")
                 self.assertEqual(menu.locator("a:visible").count(), 0)
                 self.assertTrue(summary.evaluate(focused))
                 summary.click()
                 page.mouse.click(5, 5)
                 self.assertEqual(menu.locator("a:visible").count(), 0)
                 find, clear, hits = page.locator("#find"), page.locator("#clear"), page.locator("#hits")
-                for typed, slugs in (("calibri", {"carbon"}), ("SEGOE UI EMOJI", {"neon"}), ("mono", None), ("zzz <b>", set())):
+                for typed, slugs in (("calibri", {"carbon"}), ("SEGOE UI EMOJI", {"neon"}), ("MingLiU_HKSCS", {"neodymium"}), ("mono", None), ("zzz <b>", set())):
                     find.fill(typed)
                     shown = {card.get_attribute("id") for card in page.locator("article.card:visible").all()}
                     if slugs is not None:
@@ -491,11 +686,22 @@ class Browsers(unittest.TestCase):
                         return box.height > 0 && box.top < innerHeight && box.bottom > 0;
                     }""", arg=slug)
                     self.assertEqual(page.locator("#find").input_value(), "")
-                page.go_back()
+                where = """slug => {
+                    const box = (document.getElementById(slug) ?? document.querySelector('.ptable')).getBoundingClientRect();
+                    return box.height > 0 && box.top < innerHeight && box.bottom > 0;
+                }"""
+                ways = ["go_back"] * 3 + ["go_forward"] * 2
+                for way, slug in zip(ways, [list(FAMILIES)[n] for n in (-2, -3, -4, -3, -2)]):
+                    page.locator("#find").fill("zzz")
+                    getattr(page, way)()
+                    page.wait_for_function(where, arg=slug)
+                    self.assertEqual(page.locator("#find").input_value(), "")
                 before = page.locator("*").count()
-                for bad in ("%", "%E0%A4%A", "%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E", "<script>", "nofont", "hits"):
-                    page.evaluate("bad => { location.hash = bad; }", bad)
-                    page.wait_for_timeout(50)
+                for bad in ("%", "%E0%A4%A", "%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E", "<script>", "nofont"):
+                    page.locator("#find").fill("zzz")
+                    page.evaluate("bad => { scrollTo(0, document.body.scrollHeight); location.hash = bad; }", bad)
+                    page.wait_for_function(where, arg="no such id")
+                    self.assertEqual(page.locator("#find").input_value(), "")
                     self.assertEqual(page.locator("*").count(), before)
                 page.locator("#find").fill("argon")
                 self.assertEqual(page.locator("article.card:visible").count(), 3)
@@ -510,33 +716,56 @@ class Browsers(unittest.TestCase):
 
     def test_sample_document(self):
         wide = (ROOT / "families/vanadium/fonts/woff2/Vanadium-Regular.woff2").read_bytes()
+        with TTFont(io.BytesIO(wide)) as font:
+            theirs = font.getBestCmap()
+        drawn = """async ({family, text, data}) => {
+            if (data) {
+                for (const old of [...document.fonts]) if (/Alone/.test(old.family)) document.fonts.delete(old);
+                document.fonts.add(await new FontFace('Alone', `url(data:font/woff2;base64,${data})`).load());
+            }
+            const canvas = Object.assign(document.createElement('canvas'), {width: 1200, height: 90}), pen = canvas.getContext('2d');
+            pen.font = `40px ${family}`;
+            pen.fillText(text, 4, 64);
+            return canvas.toDataURL();
+        }"""
         for name in BROWSERS:
             with self.subTest(browser=name):
-                page = self.page(name, "", self.computer({"Calibri": wide, "Consolas": wide}))
+                found = [line.get_attribute("data-windows") for line in self.page(name, "").locator(".doc-sample [data-windows]").all()]
+                self.assertGreaterEqual(set(found), {"Segoe UI", "Calibri", "Consolas", "Cambria Math", "Segoe Fluent Icons"})
+                here = set(found) - {"Segoe UI"}
+                page = self.page(name, "", self.computer(dict.fromkeys(here, wide)))
+                page.evaluate("document.fonts.ready")
                 lines = page.locator(".doc-sample [data-windows]")
                 family = "e => getComputedStyle(e).fontFamily"
-                found = {}
+                right = {}
                 for line in lines.all():
-                    windows = line.get_attribute("data-windows")
+                    windows, text = line.get_attribute("data-windows"), line.evaluate("e => e.firstChild.textContent")
                     slug = re.search(r"T-([a-z0-9-]+)", line.evaluate(family))[1]
                     ours = SUBSTITUTES[windows]
                     self.assertTrue(ours == FAMILIES[slug]["name"] or ours.startswith(FAMILIES[slug]["name"] + " "), windows)
-                    found[windows] = line.evaluate("e => e.getBoundingClientRect().height + ':' + e.firstChild.length")
-                self.assertGreaterEqual(found.keys(), {"Segoe UI", "Calibri", "Consolas", "Cambria Math", "Segoe Fluent Icons"})
+                    data = (ROOT / "site/assets/tiles" / f"{slug}.woff2").read_bytes()  # The site check compares it with the family.
+                    right[windows] = page.evaluate(drawn, {"family": "Alone", "text": text, "data": base64.b64encode(data).decode()})
+                    # The face that is drawn, and not the name that the style asks for.
+                    self.assertEqual(page.evaluate(drawn, {"family": line.evaluate(family), "text": text, "data": None}), right[windows], windows)
                 button = page.locator("#windows")
                 button.click()
                 page.wait_for_function("() => document.getElementById('windows-state').textContent")
                 self.assertEqual(button.get_attribute("aria-pressed"), "true")
-                measure = """e => { const r = document.createRange(); r.selectNodeContents(e.firstChild); return r.getBoundingClientRect().width; }"""
+                changed = 0
                 for line in lines.all():
-                    label = line.locator("small").inner_text()
-                    there = line.get_attribute("data-windows") in ("Calibri", "Consolas")
-                    self.assertIn("from this computer" if there else "is not on this computer", label)
-                code = page.locator('[data-windows="Consolas"]')
-                theirs = code.evaluate(measure)
+                    windows, text = line.get_attribute("data-windows"), line.evaluate("e => e.firstChild.textContent")
+                    self.assertIn("from this computer" if windows in here else "is not on this computer", line.locator("small").inner_text())
+                    if all(ord(c) in theirs for c in text.strip()):
+                        alone = page.evaluate(drawn, {"family": "Alone", "text": text, "data": base64.b64encode(wide).decode()})
+                        now = page.evaluate(drawn, {"family": line.evaluate(family), "text": text, "data": None})
+                        self.assertEqual(now, alone if windows in here else right[windows], windows)
+                        changed += windows in here
+                self.assertGreaterEqual(changed, 2)
                 button.click()
                 self.assertEqual(button.get_attribute("aria-pressed"), "false")
-                self.assertNotAlmostEqual(code.evaluate(measure), theirs, places=0)  # The letters changed, and not the label alone.
+                for line in lines.all():
+                    text = line.evaluate("e => e.firstChild.textContent")
+                    self.assertEqual(page.evaluate(drawn, {"family": line.evaluate(family), "text": text, "data": None}), right[line.get_attribute("data-windows")])
                 self.assertEqual(page.faults, [])
 
 

@@ -414,10 +414,15 @@ def repair(faults, at):
     listed, silent = members(facts)
     faults += silent + facts.strays(ROOT)
     at("the fonts")
-    faults += styles()
-    at("the generated files")
-    names, unmade = generated(listed)
-    faults += unmade
+    held = styles()
+    faults += held
+    names = []
+    if held:  # A wrong font would go into every copy and page that is made from it. A person looks first.
+        faults.append("nothing was generated or published, because a font is wrong")
+    else:
+        at("the generated files")
+        names, unmade = generated(listed)
+        faults += unmade
     if names:
         changed = {name: (ROOT / name).read_bytes() for name in names if (ROOT / name).is_file()}
         digests = inventories(changed)
@@ -433,7 +438,7 @@ def repair(faults, at):
         print("repaired and pushed:", ", ".join(sorted({*names, *digests})))
     at("the comparison with the live site")
     wrong = faults_of_site()
-    if wrong:
+    if wrong and not held:
         print(f"{len(wrong)} differences on the live site, published again")
         if not current() or busy():
             aside()

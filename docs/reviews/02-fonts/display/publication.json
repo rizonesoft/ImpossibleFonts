@@ -37,27 +37,27 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "3196623cb9681e27adf854fe16be8c9de4c34c88757f981196ed30c3f378aed9",
-    "3efad0104e2c16d6a5cbdef2701cbc9ef459f5b9782c1edc9cbf13e62fdefc1f"
+    "1569f1da3e4c7fdb88e53e6183ff6edc0d791a48cecf765e96114ebac0f2f7dd"
   ],
   "docs/reviews/02-fonts/cesium/publication.json": [
     "6da844cd6b86f33eea508d2becb9c98378b2e402e892db2f9aea4019872e5eca",
-    "1e1246b00c84b075be8382dc567d00e3db8d83b70b27bf4ebb77926f096465c2"
+    "7d1225f4cf10253ff0ac06d854eb8355d53fd4a1dd4ded7895a6efd99280e843"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "25cc833feb5d91b7b282890fb8e1eec90448368b6660a0f4e50331b07f746fbb",
-    "8c882335e95c2b93abad37c82aa411870557ceb54ec8ce8b697e3eb102cca330"
+    "cdb15a63e43bac65c93c9ad4deaf0689f8e60b47faff1a31a6fb3596286266aa"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "995305376a1cd6df1889cea548a3d8f5da2249948546cfaecd4e6b28fc69063f",
-    "7efcdfb8b24ef52d89c9b6fa876c618deb458b0c03cdd2e9f324f34f21531dca"
+    "92a9bf68e7ea763baf152c547df1a07cd6346364e444386fa9a1d7888cc0f84e"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "091498051887b744f7b936ec773c0736584e7ecfa495bfffa30389f94ab56615",
-    "243e24b5c7bad350e23ba6b8aa026adb4ed34080bb41d8671cdc2c2a156f3d53"
+    "d3d176e6a454177668c65150274b52770af604cdfddb78adf64258c10389aaa1"
   ],
   "docs/reviews/02-fonts/serif/publication.json": [
     "6dd9eb6143220fa569754609badfb46af069d6fd5f518ac5d87df12feb56633b",
-    "867ec714d5ab8cde75c903877aa4a2c522a11d854ee7925bc430358d705aff59"
+    "640d591574d566cc0dee0afbdcf715ebc76129fef05ed73429d023a85f680b55"
   ],
   "docs/widths.md": [
     "620f22a87aefc482e3d389e948e84fc13f2d023182cfca6726ca6f90786fe749",
@@ -837,11 +837,11 @@
   ],
   "site/francium/index.html": [
     "c2235b4a37d56b0397e926942b05a46b3e80714e10d8006bccea5c7ad54b483c",
-    "95c9c35ef878116a655abb48111d8e34dbab700c90907f56ed3e202c3b6a9b38"
+    "3f7b04d9e5b8de6214202615b45d456b4248daa02375a1612855a6d02f45340f"
   ],
   "site/index.html": [
     "bba5dad28ba781b142e3610e468a71285a0f98acf6957818ff394f654a8d2cf8",
-    "a715b5a32850f1bdf6069fc1b3c19f9af2e8b1c1687f17de6ecda285d734fb17"
+    "6b364175d0872ed939d3251a7e70d4e25d4f00e2c2d1ef24d663ed035517515e"
   ],
   "site/iridium/OFL.txt": [
     "fe8a377ceb43fae900d374ba6b7a9b131600c7c193fbd4250e20e768c08c6753",
@@ -1021,6 +1021,6 @@
   ],
   "tests/publication_numbers.json": [
     "1ef5f67257895c13cd9a4b14674f874087a6afb7c7bbf253cbdf9231b02a98bb",
-    "3f601c2c15231c36e35a8687553bce9b603cd33d7145d5321fd683caf37ec710"
+    "e60f87a403b35913848be26b4d872b96b5df8c3500c7d2c469c736e7a73402cc"
   ]
 }

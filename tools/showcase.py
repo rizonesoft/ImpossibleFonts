@@ -56,10 +56,9 @@ def tile_name(slug):
     return "T-" + slug
 
 
-def table(root):
-    """The table: a link for each family, a menu where families share an element, and faint empty places."""
+def windows_names(root):
+    """The Windows names that lead to each family. The best known name stands first, as the catalogue tells it."""
     import facts
-    data, say = elements(root), html.escape
     catalogue = facts.document(root, "pack/families.json", dict)["families"]
     names, known = {f["slug"]: f["name"] for f in catalogue}, {f["slug"]: f["replaces"] for f in catalogue}
     stands = facts.document(root, "system/manifest.json", dict)["substitutes"]
@@ -71,8 +70,40 @@ def table(root):
             raise ValueError(f"system/manifest.json: {windows} leads to no family")
         asked[slug].append(windows)
     for slug, found in asked.items():
-        # The best known name first, as the catalogue tells it.
         found.sort(key=lambda name: (known[slug].find(name) < 0, known[slug].find(name), name))
+    return asked
+
+
+def card(root, family, windows):
+    """The head of a card in the list. The names that only the search needs are not shown."""
+    say, data = html.escape, elements(root)
+    group = data["groups"][data["families"][family["slug"]]["group"]]
+    more = f'<span class="names" hidden>{say(", ".join(windows))}</span>' if windows else ""
+    return f'<h3>{say(family["name"])}</h3><p class="sub">{say(group)} \u00b7 replaces {say(family["replaces"])}</p>{more}'
+
+
+def grouped(root, text):
+    """Each family has one card, and it stands in its group. A new family needs its card first."""
+    data, found, group = elements(root), {}, None
+    for heading, kind, slug in re.findall(r'<h3 class="group">([^<]*)</h3>|<article class="card ([a-z]+)" id="([a-z0-9-]+)"', text):
+        group = html.unescape(heading) if heading else group
+        if slug:
+            if slug in found:
+                raise ValueError(f"site/index.html: {slug} has two cards")
+            found[slug] = kind, group
+    for slug, one in data["families"].items():
+        if found.pop(slug, None) != (one["group"], data["groups"][one["group"]]):
+            raise ValueError(f"site/index.html: {slug} has no card in the group {data['groups'][one['group']]}")
+    if found:
+        raise ValueError(f"site/index.html: a card without a family: {', '.join(sorted(found))}")
+
+
+def table(root):
+    """The table: a link for each family, a menu where families share an element, and faint empty places."""
+    import facts
+    data, say = elements(root), html.escape
+    catalogue = facts.document(root, "pack/families.json", dict)["families"]
+    names, asked = {f["slug"]: f["name"] for f in catalogue}, windows_names(root)
     at = {}
     for slug, one in data["families"].items():
         at.setdefault(one["element"], []).append(slug)
@@ -141,6 +172,21 @@ def tiles(root, samples=None):
         (samples or {}).get(slug, "")) for slug, one in elements(root)["families"].items()}
 
 
+# The faces of Neodymium that have no web font of their own are shown in some letters. Each region has its own sample.
+REGIONS = {
+    "SC": "设置 › 显示 › 缩放与布局", "TC": "設定 › 顯示 › 縮放與版面配置",
+    "HK": "設定 › 顯示 › 縮放及版面配置", "JP": "設定 › ディスプレイ › 拡大縮小",
+    "KR": "설정 › 디스플레이 › 배율 및 레이아웃",
+}
+# The characters of each regional web font, as a digest of their list. A release that changes them changes this line.
+CHARACTERS = {
+    "NeodymiumSC-VF": "27394bcee43ef3d9",
+    "NeodymiumTC-VF": "410398db39ea6d09",
+    "NeodymiumHK-VF": "76686fae349ae1c0",
+    "NeodymiumJP-VF": "bb6415ca9d2217f5",
+    "NeodymiumKR-VF": "420410a087bbdec4",
+}
+NO_WEB_FONT = {"Neon-Bitmap"}  # Bitmaps for old Windows programs. The browser uses the colour font.
 HEAVY = 1_000_000  # A larger file has a button that says its size, unless the specimen of the page loads it anyway.
 WORDS = {
     "Latn": "Hamburgefonstiv", "Cyrl": "Съешь ещё этих булок", "Grek": "Ξεσκεπάζω την ψυχή", "Hebr": "דג סקרן שט בים",
@@ -155,6 +201,8 @@ def nothing():
     from fontTools.fontBuilder import FontBuilder
     from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
     from fontTools.pens.ttGlyphPen import TTGlyphPen
+    from fontTools.ttLib import newTable
+    from fontTools.ttLib.tables import otTables
     build = FontBuilder(1000, isTTF=True)
     build.setupGlyphOrder([".notdef", "wide"])
     build.setupCharacterMap({})
@@ -177,12 +225,49 @@ def nothing():
     first.platformID, first.platEncID, first.language, first.cmap = 3, 1, 0, {0x20: "wide"}
     font = build.font
     font["cmap"].tables = [first, many]
+    # Browsers take the width of a mark away. A mark is a mark here only if this table says so, and it says that it is a letter.
+    gdef = newTable("GDEF")
+    gdef.table = otTables.GDEF()
+    gdef.table.Version = 0x00010000
+    gdef.table.GlyphClassDef = otTables.GlyphClassDef()
+    gdef.table.GlyphClassDef.classDefs = {"wide": 1}
+    gdef.table.AttachList = gdef.table.LigCaretList = gdef.table.MarkAttachClassDef = None
+    font["GDEF"] = gdef
     font["head"].created = font["head"].modified = 3_600_000_000
     font.recalcTimestamp = False
     font.flavor = "woff2"
     out = io.BytesIO()
     font.save(out)
     return out.getvalue()
+
+
+def mono_samples(root):
+    """The five Mono faces of Neodymium in the letters of ASCII and of all regions."""
+    from fontTools import subset
+    from fontTools.ttLib import TTCollection
+    found, text = {}, PLAIN + PANGRAM + "".join(REGIONS.values())
+    with TTCollection(rebuild.child(Path(root), "families/neodymium/fonts/otc/Neodymium-Regular.ttc"), lazy=True) as faces:
+        for font in faces.fonts:
+            name = font["name"].getDebugName(1)
+            if " Mono " not in name:
+                continue
+            font.recalcTimestamp = False
+            cut = subset.Subsetter(subset.Options(layout_features=["*"], notdef_outline=True, hinting=False, name_IDs=["*"]))
+            cut.populate(text=text)
+            cut.subset(font)
+            font.flavor = "woff2"
+            out = io.BytesIO()
+            font.save(out)
+            found[name.replace(" ", "")] = out.getvalue()
+    return found
+
+
+def step(low, high, value):
+    """A step of the slider that reaches both ends and the start. Without one, the slider moves freely."""
+    for one in (1, 0.5, 0.1, 0.01):
+        if (high - low) / one >= 20 and all(abs(part / one - round(part / one)) < 1e-6 for part in (high - low, value - low)):
+            return one
+    return "any"
 
 
 def style(path, data):
@@ -197,6 +282,8 @@ def style(path, data):
             # A font that rests at Thin starts at Regular here, as every other family does.
             one["axes"] = [{"tag": a.axisTag, "name": name(a.axisNameID), "min": a.minValue, "max": a.maxValue,
                             "value": 400 if a.axisTag == "wght" and a.minValue <= 400 <= a.maxValue else a.defaultValue} for a in font["fvar"].axes]
+            for axis in one["axes"]:
+                axis["step"] = step(axis["min"], axis["max"], axis["value"])
             if any(a.axisTag == "wght" and a.defaultValue != 400 for a in font["fvar"].axes):
                 one["label"] = family
             one["label"] += "" if "Variable" in one["label"] else " Variable"
@@ -229,6 +316,7 @@ def view(root, slug, files, fixed=None):
     chosen = elements(root)["families"][slug]["sample"]
     read = {path: style(address, data) for path, (address, data) in files.items()}
     ranked = sorted(read, key=lambda path: (Path(path).stem.startswith("sample "), Path(path).stem != chosen, read[path][3]))
+    names = {name for _, known, _, _ in read.values() for name in (known[0], known[2])}
     styles, start = [], 0
     for path in ranked:
         one, known, _, _ = read[path]
@@ -236,10 +324,17 @@ def view(root, slug, files, fixed=None):
         for theirs, ours in manifest["substitutes"].items():
             if ours in (known[0], known[2]) and "axes" not in one:
                 windows.append(theirs if known[1] == "Regular" or ours == known[2] else f"{theirs} {known[1]}")
+            elif f"{ours} Variable" == known[0] and "axes" in one:  # Neodymium has its regions as variable web fonts alone.
+                windows.append(theirs)
+            elif ours == record["name"] and Path(path).stem == chosen and ours not in names:  # Bismuth: one font file of ten sizes.
+                windows.append(theirs)
         styles.append({**one, **({"windows": windows} if windows else {}), **({"heavy": True} if len(files[path][1]) > HEAVY and files[path][0].startswith("../") else {})})
         if Path(path).stem.startswith("sample "):
             styles[-1]["label"] += ", sample letters"
-            start = len(styles) - 1
+            start = len(styles) - 1 if Path(path).stem == f"sample {chosen.removesuffix('-VF')}" else start
+        region = re.match("Neodymium (?:UI |Mono )?(SC|TC|HK|JP|KR)\\b", one["label"])
+        if region:
+            styles[-1]["sample"] = REGIONS[region[1]]
     cmap = read[ranked[0]][2]
     codes = sorted({code for f in manifest["fonts"] if f["slug"] == slug for face in f.get("faces", []) for code in face["scripts"]})
     letters = scripts(cmap, codes)
@@ -279,7 +374,8 @@ def view(root, slug, files, fixed=None):
 def styles(root):
     """Each web font of each family with the desktop font that it is made from, as (slug, style, web font, desktop font, face).
 
-    A static style has the same file name. A variable font is found by its full name, because its files are named differently."""
+    A static style has the same file name. A variable font is found by its full name, because its files are named differently.
+    A desktop font without its web font has None in its place."""
     import facts
     from fontTools.ttLib import TTCollection, TTFont
     root, found = Path(root), []
@@ -306,13 +402,42 @@ def styles(root):
                 found.append((slug, path.stem, path, static[path.stem], None))
                 continue
             name = next((name for name, _ in names(path)), None)
-            found.append((slug, path.stem, path, *by_name.get(name, (None, None))))
+            found.append((slug, path.stem, path, *by_name.pop(name, (None, None))))
+        used = {(path, face) for _, _, _, path, face in found}
+        found += [(slug, stem, None, path, None) for stem, path in static.items() if (path, None) not in used and stem not in NO_WEB_FONT]
+        # The UI faces of Neodymium differ from the regions in their line alone, and the site shows them in some letters.
+        found += [(slug, name, None, path, number) for name, (path, number) in by_name.items()
+                  if number is not None and " UI " not in name]
     return found
 
 
 def drift(root, outlines=False):
     """Each web font that is not its desktop font any more, as (style, what is wrong). The outlines take minutes, so only the daily job reads them."""
     from fontTools.ttLib import TTFont
+
+    def same_drawings(web, desktop, face):
+        """Each character of a regional font at both ends of its axis."""
+        import uharfbuzz as hb
+        out, points = io.BytesIO(), hb.DrawFuncs()
+        with TTFont(web, lazy=True, recalcBBoxes=False, recalcTimestamp=False) as font:
+            codes, font.flavor = sorted(font.getBestCmap()), None
+            font.save(out, reorderTables=False)
+        points.set_move_to_func(lambda *part: part[-1].append(part[:-1]))
+        points.set_line_to_func(lambda *part: part[-1].append(part[:-1]))
+        points.set_quadratic_to_func(lambda *part: part[-1].append(part[:-1]))
+        points.set_cubic_to_func(lambda *part: part[-1].append(part[:-1]))
+        points.set_close_path_func(lambda path: path.append(None))
+        pair = hb.Font(hb.Face(out.getvalue())), hb.Font(hb.Face(hb.Blob.from_file_path(str(desktop)), face or 0))
+        for weight in (100, 900):
+            for font in pair:
+                font.set_variations({"wght": weight})
+            for code in codes:
+                paths = [], []
+                for font, path in zip(pair, paths):
+                    font.draw_glyph(font.get_nominal_glyph(code) or 0, points, path)
+                if paths[0] != paths[1]:
+                    return False
+        return True
 
     def drawn(font):
         digest, table = hashlib.sha256(), font["glyf"]
@@ -326,12 +451,17 @@ def drift(root, outlines=False):
         if desktop is None:
             faults.append((name, f"{slug} {name}: a web font without a desktop font"))
             continue
+        if web is None:
+            faults.append((name, f"{slug} {name}: {desktop.relative_to(root).as_posix()} has no web font"))
+            continue
         try:
             with TTFont(web, lazy=True) as ours, TTFont(desktop, fontNumber=-1 if face is None else face, lazy=True) as right:
                 if "CFF2" in right:  # Neodymium: the web fonts are regional parts of one large font.
                     known, more, wide = ours.getBestCmap(), right.getBestCmap(), right["hmtx"]
                     same = all(ours.reader[tag] == right.reader[tag] for tag in ("name", "fvar")) and all(
-                        code in more and ours["hmtx"][name][0] == wide[more[code]][0] for code, name in known.items())
+                        code in more and ours["hmtx"][glyph][0] == wide[more[code]][0] for code, glyph in known.items())
+                    same = same and hashlib.sha256(json.dumps(sorted(known)).encode()).hexdigest()[:16] == CHARACTERS.get(name)
+                    same = same and (not outlines or same_drawings(web, desktop, face))
                 else:
                     loose = {"glyf", "loca", "head", "DSIG"}  # WOFF2 packs the outlines anew.
                     same = set(ours.reader.keys()) - loose == set(right.reader.keys()) - loose

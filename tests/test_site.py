@@ -190,7 +190,7 @@ class Publication(unittest.TestCase):
         (self.root / "README.md").write_text(" ".join(map(part, ("families", "files", "matches", "family-markdown"))))
         version = FAMILIES[0]["version"]
         self.index.write_text("""<style>@font-face{font-family:'Argon';src:url(assets/fonts/Argon-Regular.woff2)}</style>
-<article id="argon"><a href="argon/">Argon</a> <span class="file">Version 1.100</span></article>
+<h3 class="group">Sans</h3><article class="card sans" id="argon"><!-- facts:card argon --><!-- /facts --><a href="argon/">Argon</a> <span class="file">Version 1.100</span></article>
 &lt;!-- Argon (1.100): sample --&gt;""".replace("1.100", version) + " ".join(map(part, (
             "families-in-words", "matches", "family-html", "family-footer", "iodine-link", "table",
             "glyphs families/argon/fonts/ttf/Argon-Regular.ttf"))))
@@ -251,20 +251,26 @@ class Publication(unittest.TestCase):
         self.fixture()
         old = self.font.read_bytes()
         shutil.copyfile(self.family / "fonts/woff2/Argon-Italic[wght].woff2", self.family / "fonts/woff2/Argon[wght].woff2")
-        orphan = self.root / "build/site-orphan"
+        orphan = self.font.parent / ".site-orphan.tmp"
         orphan.write_bytes(b"interrupted")
+        self.run_site("check", ".site-orphan.tmp")
         real = os.replace
         def fail(src, dest):
             if Path(dest) == self.font:
+                self.assertEqual(Path(src).parent, self.font.parent)  # Beside its place, so the move cannot be a copy.
                 raise OSError("out of space")
             real(src, dest)
         with patch.object(os, "replace", fail):
             self.run_site("build", "site/argon/f/Argon-VF.woff2")
         self.assertEqual(self.font.read_bytes(), old)
-        self.assertEqual(list(orphan.parent.iterdir()), [orphan])
+        self.assertEqual(list(self.root.rglob(".site-*")), [])
+        real_read = Path.read_bytes
+        with patch.object(Path, "read_bytes", lambda path: real_read(path)[:-1] if path.name.startswith(".site-") else real_read(path)):
+            self.run_site("build", "does not read back")
+        self.assertEqual(self.font.read_bytes(), old)
+        self.assertEqual(list(self.root.rglob(".site-*")), [])
         self.run_site("build")
         self.assertNotEqual(self.font.read_bytes(), old)
-        self.assertEqual(orphan.read_bytes(), b"interrupted")
         self.run_site("check")
 
     def test_every_style_has_its_place(self):
@@ -359,7 +365,6 @@ class Publication(unittest.TestCase):
 
     def test_interrupted_publication(self):
         self.fixture()
-        staging = self.root / "build"
         old = self.font.read_bytes()
         shutil.copyfile(self.family / "fonts/woff2/Argon-Italic[wght].woff2", self.family / "fonts/woff2/Argon[wght].woff2")
         local_before = self.local.read_bytes()
@@ -373,12 +378,12 @@ runpy.run_path('tools/site.py', run_name='__main__')
         result = subprocess.run([sys.executable, "-c", child, "build"], cwd=self.root)
         self.assertEqual(result.returncode, 73)
         self.assertEqual(local_before, self.local.read_bytes())
-        abandoned, = staging.iterdir()
+        abandoned, = self.root.rglob(".site-*")
         self.assertEqual(old, self.font.read_bytes())
         self.run_site("build")
         self.run_site("check")
         self.assertNotEqual(local_before, self.local.read_bytes())
-        self.assertTrue(abandoned.exists())
+        self.assertFalse(abandoned.exists())
         self.assertNotEqual(old, self.font.read_bytes())
 
     def test_each_generated_part_and_a_stop_between_the_pages(self):

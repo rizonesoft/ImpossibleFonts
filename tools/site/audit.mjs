@@ -175,6 +175,7 @@ export async function states(page, slug, width, scan, report) {
     if (await menu.isVisible()) {
       await menu.click();
       await page.locator('.ptable details a').first().waitFor();
+      await page.locator('.ptable .t[inert]').first().waitFor({state:'attached'});  // The page answers the menu a moment later.
       await scan(at('open menu'));
       await page.keyboard.press('Escape');
     }
@@ -206,12 +207,37 @@ export async function states(page, slug, width, scan, report) {
 // What a page may load before the visitor chooses anything. A specimen has its own fonts, which are not counted here.
 export const LIMITS = {start:1_500_000, view:1_000_000};
 
-export function weigh(slug, loaded, report) {
-  const own = slug ? loaded.filter(([name]) => /^(type|assets)\//.test(name)) : loaded;
+export function weigh(slug, loaded, report, specimen = new Set()) {
+  const own = loaded.filter(([name]) => !specimen.has(name));
   const total = own.reduce((sum, [, size]) => sum + size, 0), limit = slug ? LIMITS.view : LIMITS.start;
   if (total > limit) report('weight', file(slug), total + ' bytes before a choice, the limit is ' + limit);
-  const fonts = own.filter(([name]) => name.startsWith('type/'));
-  if (fonts.length > 1) report('weight', file(slug), 'more than one style before a choice: ' + fonts.map(([name]) => name));
+  const fonts = own.filter(([name]) => name.endsWith('.woff2') && name !== 'assets/none.woff2');
+  if (slug && fonts.length > 1) report('weight', file(slug), 'more than one style before a choice: ' + fonts.map(([name]) => name));
+}
+
+// The files that the specimen asks for by itself: the page is opened with the script of the view taken out.
+const quiet = new WeakMap();
+async function specimenFiles(browser, files, slug, width) {
+  if (!quiet.has(files)) quiet.set(files, new Map());
+  const known = quiet.get(files), key = slug + ' ' + width;
+  if (!known.has(key)) known.set(key, (async () => {
+    const context = await browser.newContext({viewport:{width,height:850}, offline:true, serviceWorkers:'block'}), asked = new Set();
+    try {
+      await context.route('**/*', route => {
+        const name = decodeURIComponent(new URL(route.request().url()).pathname.slice(1)), path = files.get(name);
+        if (!path) return route.abort();
+        if (!/^(assets|type)\//.test(name)) asked.add(name);
+        return name === 'assets/showcase.js' ? route.fulfill({body:'', contentType:'text/javascript'}) : route.fulfill({path});
+      });
+      const page = await context.newPage();
+      await page.goto(origin + '/' + file(slug), {waitUntil:'networkidle'});
+      await page.evaluate(() => document.fonts.ready.then(() => 0));
+      return asked;
+    } finally {
+      await context.close();
+    }
+  })());
+  return known.get(key);
 }
 
 export async function check(browser, files, slug, width, colorScheme, report) {
@@ -247,7 +273,7 @@ export async function check(browser, files, slug, width, colorScheme, report) {
     const audit = (told = report) => scan(evaluate, 'https://fonts.impossibleos.co/' + (slug ? slug + '/' : ''), told);
     if (slug) await page.waitForFunction(() => /^You see /.test(
       document.getElementById('ifv')?.shadowRoot.querySelector('[data-ifv=state]').textContent));
-    weigh(slug, loaded, report);  // Before the audit, which reads the style sheets again.
+    weigh(slug, loaded, report, slug ? await specimenFiles(browser, files, slug, width) : undefined);  // Before the audit, which reads the style sheets again.
     const evidence = await audit();
     await exercise(page, slug, () => audit(), evaluate, report);
     broken = slug === 'argon';

@@ -114,9 +114,12 @@ test('weight before a choice', () => {
   const faults = (...args) => { const found = []; weigh(...args, (...fault) => found.push(fault)); return found; };
   assert.deepEqual(faults('', [['index.html', LIMITS.start]]), []);
   assert.equal(faults('', [['index.html', LIMITS.start], ['a.css', 1]])[0][0], 'weight');
-  assert.deepEqual(faults('argon', [['type/argon/a.woff2', LIMITS.view], ['argon/f/b.woff2', LIMITS.view]]), []);
-  assert.equal(faults('argon', [['type/argon/a.woff2', LIMITS.view], ['assets/showcase.js', 1]]).length, 1);
-  assert.equal(faults('argon', [['type/argon/a.woff2', 1], ['type/argon/b.woff2', 1]]).length, 1);
+  const weight = (loaded, specimen) => { const found = []; weigh('argon', loaded, (...fault) => found.push(fault), new Set(specimen)); return found.length; };
+  assert.equal(weight([['argon/f/a.woff2', LIMITS.view], ['argon/f/b.woff2', LIMITS.view]], ['argon/f/b.woff2']), 0);
+  assert.equal(weight([['type/argon/a.woff2', LIMITS.view], ['assets/showcase.js', 1]]), 1);
+  assert.equal(weight([['type/argon/a.woff2', 1], ['type/argon/b.woff2', 1]]), 1);
+  assert.equal(weight([['argon/f/a.woff2', 1], ['argon/f/b.woff2', 1], ['assets/none.woff2', 1]]), 1);
+  assert.equal(weight([['argon/f/a.woff2', 1], ['assets/none.woff2', 1]]), 0);
 });
 
 test('a skipped scan cannot count as a result', async () => {
@@ -129,7 +132,7 @@ test('browser regressions are reported against their actual controls', async t =
   cpSync('site',dir,{recursive:true});
   const files = inventory(dir), browser = await chromium.launch();
   try {
-    for (const [slug,from,to,rule,target] of [
+    for (const [slug,from,to,rule,target,other] of [
       ['','&quot;Terminal&quot;=&quot;Bismuth&quot;','&quot;Terminal&quot;=&quot;Tellurium Mono&quot;','clipboard','#reg'],
       ['barium','/download/barium.zip','/download/gold.zip','download','barium.zip'],
       ['barium','/download/barium.zip','/unpublished/barium.zip','download','barium.zip'],
@@ -148,10 +151,10 @@ test('browser regressions are reported against their actual controls', async t =
       ['boron',"addEventListener('focusin',preview)", "addEventListener('unused',preview)",'preview','#zoom'],
       ['','<main>', '<main><section><h2>Open points</h2></section>', 'roadmap','h2'],
       ['','<main>', '<style>@font-face{font-family:Whole;src:url(type/neodymium/NeodymiumSC-VF.woff2)}</style><main><p style="font-family:Whole">a</p>', 'weight','index.html'],
-      ['barium','<body>', '<body><style>@font-face{font-family:Whole;src:url(../type/neodymium/NeodymiumSC-VF.woff2)}</style><p style="font-family:Whole">a</p>', 'weight','barium/index.html'],
-      ['barium','<body>', '<body><style>@font-face{font-family:Two;src:url(../type/argon/Argon-Regular.woff2)}@font-face{font-family:Three;src:url(../type/argon/Argon-Bold.woff2)}</style><p style="font-family:Two">a</p><p style="font-family:Three">b</p>', 'weight','barium/index.html'],
+      ['barium',"  host.dataset.ready = 'yes';", "  new FontFace('Whole', 'url(../type/neodymium/NeodymiumSC-VF.woff2)').load();", 'weight','barium/index.html','assets/showcase.js'],
+      ['argon',"  host.dataset.ready = 'yes';", "  new FontFace('Two', 'url(../type/argon/Argon-BoldItalic.woff2)').load();", 'weight','argon/index.html','assets/showcase.js'],
     ]) {
-      const path = files.get((slug ? slug + '/' : '') + 'index.html');
+      const path = files.get(other ?? (slug ? slug + '/' : '') + 'index.html');
       const source = readFileSync(path,'utf8');
       assert(source.includes(from), slug + ' fixture ' + from);
       writeFileSync(path,source.replace(from,to));
