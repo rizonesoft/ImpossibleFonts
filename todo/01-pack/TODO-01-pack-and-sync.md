@@ -177,7 +177,7 @@ The OS owns its missing links under D00 T10 section 34 of its own plan. The firs
 - [x] Set the custom domain and enforce HTTPS on GitHub Pages. Done when: `https://fonts.impossibleos.co/` answers 200 and the old address redirects. Cheaper substitute: a link from the old address. Already shipped: 7f543cd.
 - [x] Change the address in `README.md`, `site/index.html` and the repository page. Done when: no published file names `rizonesoft.github.io/ImpossibleFonts`. Cheaper substitute: leaving both. Already shipped: 7f543cd.
 - [x] Write `tools/links.py`, which reads the README and the start page of Impossible OS, SDK and Brand from their main branches. Done when: it lists each missing link and exits 1. Cheaper substitute: looking once.
-- [ ] Ask again by `helio` for each link that is missing a week after the first message. Done when: the message names the file and the line the link belongs in. Cheaper substitute: editing the sibling.
+- [x] Ask again by `helio` for each link that is missing a week after the first message. Done when: the message names the file and the line the link belongs in. Cheaper substitute: editing the sibling.
 - [ ] Commit: `site: the four sites link to each other`
 
 **Test checkpoint:** `python3 tools/links.py` exits 0 and fails when one address is removed from a copy of a page.
