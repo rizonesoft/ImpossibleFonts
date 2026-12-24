@@ -93,6 +93,9 @@ sys.exit(3 if files or plans else 0)' "$1" "$2" "$3"
 
 if [ "$mode" = "staged" ]; then
     "$python" -I "$scripts_dir/private_fonts.py" staged || exit 1
+    if [ -f "$scripts_dir/records.py" ]; then
+        "$python" -I "$scripts_dir/records.py" staged || exit 1
+    fi
     if [ -f "$scripts_dir/design-lint.py" ]; then
         "$python" -I "$scripts_dir/design-lint.py" --staged || exit 1
     fi
