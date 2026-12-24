@@ -14,6 +14,7 @@ You are running with nobody at the keyboard. Work the implementation plan to com
 - A small check may run on the Bosun server (both from proposals of the watcher on 2026-12-23, not rules of the operator): start a read-only check that takes over about 5 s, such as a drift check, a linter, `todo-graph.py validate` or a Python or website test module, with `bosun away -- <command>`, with variables such as `PYTHONPATH` set in front of `bosun`. Add `--with ../SDK` where it reads the SDK, and `--drop build` where it only refreshes caches in `build/`. Call it from the checkout that holds the change, a linked worktree included. Only a pass there counts; anything else runs here as before. Never use it for a command that writes, publishes, measures speed, or needs Windows or the screen.
 - Between sections run `python3 tools/os_sync.py status`. `behind` means the OS waits for a release: when main is checked and green, run `tools/os_sync.py release <version> <what changed>` with the next version. `drift` means the copy in the OS was changed: say so to `impossible/main` with the two tree ids, and never edit the OS checkout.
 - A changed font is rendered and looked at, at 9 to 16 px and large, before its section is called done.
+- After each finished family or batch, update the private Claude page "Impossible Fonts progress" as `AGENTS.md` says, and open it in the operator's Windows browser. The work goes on meanwhile.
 
 ## SDK symbol updates
 
