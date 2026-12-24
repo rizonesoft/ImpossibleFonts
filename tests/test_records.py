@@ -55,6 +55,12 @@ class Records(unittest.TestCase):
             run("git", "rm", "-qf", "guide.md")
             self.assertNotEqual(check().returncode, 0)
 
+            # The record of an older release is behind already, so it holds up no later commit.
+            write("guide.md", "four")
+            commit()
+            write("guide.md", "five")
+            self.assertEqual(check().returncode, 0)
+
     def test_the_hook_runs_it(self):
         self.assertIn('"$scripts_dir/records.py" staged || exit 1', (ROOT / "scripts/hooks/pre-commit").read_text())
 
