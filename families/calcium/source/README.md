@@ -1,4 +1,4 @@
-<!-- guide: sources="pack/families.json#families.calcium pack/bases.json#calcium families/calcium/source/build_calcium.py families/calcium/source/build_calcium_1100.py families/calcium/source/build_carbon.py families/calcium/source/finish_new.py families/calcium/source/respace.py" digest=3998def10c0ee63fd7d6f34694de5762d171381d10b0bfa8bfddeee5 reviewed=2026-12-24 -->
+<!-- guide: sources="pack/families.json#families.calcium pack/bases.json#calcium families/calcium/source/build_calcium.py families/calcium/source/build_calcium_1100.py families/calcium/source/build_carbon.py families/calcium/source/finish_new.py families/calcium/source/respace.py" digest=332f36440c0ee63fd7d6f3468c4aea89d171381d10b0bfa8bfddeee5 reviewed=2026-12-24 -->
 # Building Calcium
 
 Caladea supplies Latin. Silicon’s pinned Source Serif 4 variable fonts supply Greek and Cyrillic through alphabets.py at optical size 12 and weights 400 and 700. The [input catalogue](../../../pack/bases.json) records each source, version and SHA-256 digest. First build the four Caladea styles, finish the outlines and static style tables, then fit the measured advances and hint the final fonts.

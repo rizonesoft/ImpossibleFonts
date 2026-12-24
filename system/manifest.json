@@ -983,7 +983,7 @@
    "name": "Calcium",
    "role": "document",
    "replaces": "Cambria",
-   "version": "1.102",
+   "version": "1.103",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -1046,7 +1046,7 @@
    "name": "Germanium",
    "role": "document",
    "replaces": "Georgia",
-   "version": "1.104",
+   "version": "1.105",
    "licence": "OFL-1.1",
    "protected": false
   },
@@ -6133,8 +6133,8 @@
   {
    "file": "Calcium-Bold.ttf",
    "slug": "calcium",
-   "bytes": 267800,
-   "sha256": "b67702166be86a03174d75cce48eefe56bcd9d9cc753dc86da60f6deb9c492f6",
+   "bytes": 267756,
+   "sha256": "fa1045a13b27d41568db7e46195f233045beeee6adb5de40e5bbb14682480e8f",
    "faces": [
     {
      "family": "Calcium",
@@ -6197,8 +6197,8 @@
   {
    "file": "Calcium-BoldItalic.ttf",
    "slug": "calcium",
-   "bytes": 272756,
-   "sha256": "70e7999310a8853fb84070a9856d5d4df0d1add298938a224208128a063ed5e0",
+   "bytes": 272804,
+   "sha256": "5da07855da9c4bf8c2c1a50391a9db019bbe8acf09c85667762a38e42d91c1e0",
    "faces": [
     {
      "family": "Calcium",
@@ -6261,8 +6261,8 @@
   {
    "file": "Calcium-Italic.ttf",
    "slug": "calcium",
-   "bytes": 247852,
-   "sha256": "b91025bed1a3551a161684cd73dc80f3e1b905b349452e7523ea4fa2bd95806c",
+   "bytes": 247920,
+   "sha256": "e1de3203839bb28db564d79f05a07c9147210599b8003465339fdd769a7b9dc1",
    "faces": [
     {
      "family": "Calcium",
@@ -6325,8 +6325,8 @@
   {
    "file": "Calcium-Regular.ttf",
    "slug": "calcium",
-   "bytes": 247392,
-   "sha256": "6c562e442147226461a1c9cc72c412c50c365770592a1228c84ded3492cad5bf",
+   "bytes": 247680,
+   "sha256": "e030f48f303cbf703c5f9c76dcaac7e67af23d249f1f27d6aa67cb90a4c21b40",
    "faces": [
     {
      "family": "Calcium",
@@ -9209,8 +9209,8 @@
   {
    "file": "Germanium-Bold.ttf",
    "slug": "germanium",
-   "bytes": 367156,
-   "sha256": "00c80240a65954a73966ae43143ad45222cb17c3f72e01d945b370f85f002ef0",
+   "bytes": 367208,
+   "sha256": "d59b3bb1091c1262be917dbbc8ea974d1b35b84acb72bcd5435e5c475a80c6c4",
    "faces": [
     {
      "family": "Germanium",
@@ -9284,8 +9284,8 @@
   {
    "file": "Germanium-BoldItalic.ttf",
    "slug": "germanium",
-   "bytes": 382308,
-   "sha256": "f9d337e1acf9e1daae585f7c3115b94dbb143b90e53c66422ed191f3a6ecf505",
+   "bytes": 382336,
+   "sha256": "3b4552a4e6476853ee8ea85112b6751d3f3676d26efabe04ffb07d2df87e83aa",
    "faces": [
     {
      "family": "Germanium",
@@ -9359,8 +9359,8 @@
   {
    "file": "Germanium-Italic.ttf",
    "slug": "germanium",
-   "bytes": 385408,
-   "sha256": "31db94370859f8f5de8d32d862175aef3c3e8a1b64f5ba5a1558c4fa3b898dce",
+   "bytes": 385436,
+   "sha256": "82b95dbe632b96c0b7b9eae99ecbcdaf5630914e29a657284d59607d83d9e5a8",
    "faces": [
     {
      "family": "Germanium",
@@ -9434,8 +9434,8 @@
   {
    "file": "Germanium-Medium.ttf",
    "slug": "germanium",
-   "bytes": 371204,
-   "sha256": "0e5e35ab1a89eb990ebe8bf7ea60c98d0a814f2ce1edff63b27b250777dd4915",
+   "bytes": 371256,
+   "sha256": "92c7f037fa3b4d7cec7b26403028fbb8744dab92a2768c225e6a43b432abb008",
    "faces": [
     {
      "family": "Germanium",
@@ -9509,8 +9509,8 @@
   {
    "file": "Germanium-MediumItalic.ttf",
    "slug": "germanium",
-   "bytes": 378608,
-   "sha256": "ec43b8b0becf7a704ee31c47f1ea5c56686ef6e9d34714f86aada77954e5d3c7",
+   "bytes": 378636,
+   "sha256": "664817f6f74e8fec23f3a3affd513462b018afbb986a083041bf41e60550d390",
    "faces": [
     {
      "family": "Germanium",
@@ -9584,8 +9584,8 @@
   {
    "file": "Germanium-Regular.ttf",
    "slug": "germanium",
-   "bytes": 370428,
-   "sha256": "908a6ff082cc73d73ab8e5a031c156be7c1909ad3ba5f70227a6995da0a065db",
+   "bytes": 370480,
+   "sha256": "475ec2fc6ce0e3a04c4e5c3b9eb2db35d22ecc19bb122ada21b1703ac4915b17",
    "faces": [
     {
      "family": "Germanium",
@@ -9659,8 +9659,8 @@
   {
    "file": "Germanium-SemiBold.ttf",
    "slug": "germanium",
-   "bytes": 376012,
-   "sha256": "5576519ae52787486402c5d56a20dfcd107f4e7b68619217f26f2f0306e5fd2c",
+   "bytes": 376064,
+   "sha256": "b5eb22500b4fb38e3d7decc4e6acfb4c051d4a97f18cffcfc8e74d7aed89495b",
    "faces": [
     {
      "family": "Germanium",
@@ -9734,8 +9734,8 @@
   {
    "file": "Germanium-SemiBoldItalic.ttf",
    "slug": "germanium",
-   "bytes": 381052,
-   "sha256": "6f9353319965b434c3e8cac5fdd0da0ec8a47f04f8266ee9c6cc5ac4ded4d8c6",
+   "bytes": 381080,
+   "sha256": "bb258e059fe2cd6a7d56bd051bee8cd546f2e88ead9cddff97d0423f7fc0c3b9",
    "faces": [
     {
      "family": "Germanium",

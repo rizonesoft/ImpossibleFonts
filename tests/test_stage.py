@@ -1,5 +1,6 @@
 """Nothing is published from a stage whose checks did not pass on exactly its files."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -112,6 +113,20 @@ class Stage(unittest.TestCase):
         receipt.write_text(json.dumps({**json.loads(receipt.read_text()), "passed": ["pack"]}))
         with self.assertRaisesRegex(ValueError, "changed after its checks"):
             self.checked()
+
+    def test_a_receipt_that_is_no_plain_file(self):
+        """A link, a pipe, a long file and a key that stands twice are refused, and nothing waits for a writer."""
+        self.check()
+        receipt = self.root / stage.RECEIPT
+        good = receipt.read_text()
+        self.checked()
+        other = self.root / "build/other.json"
+        for plant in (lambda: (other.write_text(good), receipt.symlink_to(other)), lambda: os.mkfifo(receipt),
+                      lambda: receipt.write_text(good + " " * 5000), lambda: receipt.write_text('{"passed": [],' + good[1:])):
+            receipt.unlink()
+            plant()
+            with self.assertRaisesRegex(ValueError, "unchecked stage"):
+                self.checked()
 
     def test_the_three_checks(self):
         """The suite, the pack check and the inventory check of the plan, and nothing weaker."""

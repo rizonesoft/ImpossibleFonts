@@ -1,15 +1,15 @@
 {
   "CHANGELOG.md": [
     "b11f034adbed214b223f371d60c80bfccb8d2b3e15cb3cd46e052424867c9d07",
-    "65ff7bc0ce327057c7ce7b1b432ce1f714cd4e680c690163529021694818feaa"
+    "c19f1aa0e7db8a7763a15f80e0b436cc95dc8e21558ed7ecfb08a8f98589e7e3"
   ],
   "README.md": [
     "af8ae452eecf91914ed1794e1247779db66f7a377289ed1ba3713651c76707bd",
-    "065b5d0c5d2ae78d01c22b4c5a393d9cd535e9119d9be0b8991aae03b4e0e263"
+    "62bd05f8b9a5eeed0bdf3963d44498ec56bcc60151ed1bc5a9649deb9cc9da1b"
   ],
   "docs/collection/README.md": [
     "abcb0cc34cdfbb2d8199e77b36ef3951d9aaab46893103e01b2fcb101a93a98f",
-    "c1193f05fa7a7aea02c044a4cf6b4fc2af0c53b34eb508ed8e93a8f990d716bf"
+    "6d8a715546063185c576863f3b421f5b379efa051d7153612de4ce92ebced643"
   ],
   "docs/quality/francium.md": [
     "f6dc2b5d1ac538674ac22789b24e89e9cb6f12bad07d9c77ab02bdf4901a887a",
@@ -17,19 +17,19 @@
   ],
   "docs/quality/ledger.json": [
     "98fcdc60487cced3761277c26d6ed15846e351e1df3b5aae0ac7c9b1cf45b759",
-    "fa93da8171d6359669047c3852cc0558aa09e0be919d3cc2d66de949074f9105"
+    "4859dd5c8a9830781224c4530e9f019fb6dcae303ab8508fe54189778bf01c71"
   ],
   "docs/rebuild.md": [
     "aa173859b3cde6b0623ac24a27b173a8e5764d45f435a54a060435a86daf197b",
-    "d8c577a096ac6a3c87c0f021a2d27d522b57e4ad0624a2e77f7fe8a14aad6890"
+    "9b8182d9ce86fd75b53c45c1cc1b7a49df1f969defadc75ca69a93e6043163a5"
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "efa7bdd6e91c167f899fa36366454f1fd72250852f5c66f313428576e518e6a5",
-    "e238c2a5e318c0d9973e9d8f3d67d7e590583afa29e4aa1ad9795a81fd9fe6ab"
+    "5a058bdb6644d399e4f9276ab4b1311fe9e7ab72ef72925e15d105a8b827cb65"
   ],
   "docs/widths.md": [
     "48853db91b5496272d3eef467b7e15e7032170cba2f3368e618d8d683f8e881f",
-    "07bda258d99d4dd975494f056bca2e891f7b3b32665040f263a73b06c2f98c57"
+    "af4b738700497fafc0db7213dc4a6cd60523259e4030a6cc43f388d71d6ac9bc"
   ],
   "families/argon-rounded/source/make_specimen.py": [
     "fa7e92b00c1db4edb296880074c8a7353dc07a64adf3a1ace9afa09848af1042",
@@ -225,7 +225,7 @@
   ],
   "pack/families.json": [
     "2fef4db3de273181394e0628a3890bab67b5dcc5756f83845d0316fabc44ffee",
-    "247a8b06608a7e1f463fe932157a0f352ac594c799b7d8396a45b1ba18432ba9"
+    "57e70fc6d38907c20bacc2e8f8d6e86f61061d8f97eb0aabbf2b7c456e8bbfea"
   ],
   "pack/site.json": [
     "ef3fcf88f3d4a14abb4b8546f904c14a410a9991434b270406fa813b18abf6d7",
@@ -289,15 +289,15 @@
   ],
   "site/index.html": [
     "85c7b974564d8b8609eea282bf284e079efc6dbc22f6c4992c98b3ed299667a4",
-    "d61d62ec0af0461fcc3925058475b5d50bde433a8db6c158baa5a3e5643ed3cb"
+    "1d3dce5ce1ed28b11fc4464bd1fac2531b86e7a3f101f138a9b4cd99052e3c84"
   ],
   "substitution/45-impossible-os-fonts.conf": [
     "a27c1e995342697cf2b94623c953bb6f8b15d979bc31e3fd1c1758de7d638fbc",
-    "051ec78768adac2ce6ad35524f7e17760c86a0b0a66e1f222eef68d0eab84215"
+    "4be83ad1cf91dc355fde9717251facc861f5887d7dc9eaf8cf998333362310e4"
   ],
   "substitution/impossible-os-font-substitutes.reg": [
     "2e6e2fa624fa6cfdf92fc12c8b9456610cba3103e3387b1936743c3665048c41",
-    "d837c3df567ba53fbadb2e798f41e8d9e4bee6ec1ecb0feae9cdf43428205abc"
+    "18a10772c0e6e629e534341b85bcb126716517acf2b9ec917a392c93cd39a76f"
   ],
   "system/Francium-Book.ttf": [
     null,
@@ -341,7 +341,7 @@
   ],
   "system/impossible-os-font-substitutes.reg": [
     "2e6e2fa624fa6cfdf92fc12c8b9456610cba3103e3387b1936743c3665048c41",
-    "d837c3df567ba53fbadb2e798f41e8d9e4bee6ec1ecb0feae9cdf43428205abc"
+    "18a10772c0e6e629e534341b85bcb126716517acf2b9ec917a392c93cd39a76f"
   ],
   "system/licences/francium/CHANGES-Francium.txt": [
     "b87bf83101a010add35c440a7d308c976e7c940648448156a5a5feeb76db542b",
@@ -349,11 +349,11 @@
   ],
   "system/manifest.json": [
     "3dc10e1f1d06f0916da6c683e1db0d275bd4d66c3ceeddfe2192fd10274e3617",
-    "5c1fa29404730bbc137e2a3f739b78685cf0258bee4a32f451a344931f942426"
+    "6f7fcb82ce624dededa6825412642dd131f1f270c1e1b53ee6b9eeb2cd0893a3"
   ],
   "tests/publication_numbers.json": [
     "21821c4df0dcfa1f5ee707252324a15291a2065d3aa86f2d05dafae88f83b623",
-    "9583639170d9fc5cc3649b2030727d8ed3d5410e5065f60c3ad374e059152743"
+    "1781ee8acedf94da3de678fe22e25395d0f193abd1c06b71a832950da6e00d09"
   ],
   "tools/measure.py": [
     "a721b173ab627b56e0601e53850f5be39dea79e73333b6f025a89d198ca76ce3",

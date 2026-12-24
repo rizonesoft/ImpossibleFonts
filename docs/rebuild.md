@@ -1,4 +1,4 @@
-<!-- guide: sources="tools/rebuild.py tools/stage.py tools/speed.py" digest=f396795807ebf30b3a4eb9a4 reviewed=2026-12-23 -->
+<!-- guide: sources="tools/rebuild.py tools/stage.py tools/speed.py" digest=f3967958c95ce0543a4eb9a4 reviewed=2026-12-24 -->
 # Rebuilding measured families
 
 ## Run the sans build
@@ -74,7 +74,7 @@ Platinum, Boron and Cerium 1.002 keep the TeX Gyre outlines and add Cyrillic fro
 
 Nickel Mono 1.002 keeps the Inconsolata masters and adds Cyrillic from the pinned Source Code Pro roman before the italics are slanted. See its [recipe](../families/nickel-mono/source/README.md).
 
-Germanium 1.104 retains the Gelasio masters and adds Greek and Cyrillic from both pinned Source Serif 4 sources before cutting the static weights. See its [recipe](../families/germanium/source/README.md).
+Germanium 1.105 retains the Gelasio masters and adds Greek and Cyrillic from both pinned Source Serif 4 sources before cutting the static weights. See its [recipe](../families/germanium/source/README.md).
 
 Calcium builds the original styles from Caladea. It adds Greek and Cyrillic from Silicon’s pinned Source Serif 4 sources before hinting each style. Both families fit the letters in [one module](../families/calcium/source/alphabets.py), so a change of it changes both, and `tools/source_serif.py` publishes them together. Germanium uses Regular and Bold advances for each slope and follows Gelasio’s weight mapping for the intermediate styles. The vertical metrics follow the default master of the same slope. Copper Light and Light Italic take their measurements from Regular and Italic. Platinum, Boron, Cerium and Cesium each use four direct records. The Boron and Cesium Windows line boxes move down where needed to fit basic descenders while keeping the same height.
 

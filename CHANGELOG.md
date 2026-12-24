@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.030 (24 December 2026)
+
+- Calcium 1.103 and Germanium 1.105 keep their Greek and Cyrillic letters a little further apart where some pairs stood a few units closer than intended. The letters themselves, their advances, line metrics and all other text are unchanged.
+
 ## 2.029 (24 December 2026)
 
 - Calcium 1.102 and Germanium 1.104 space their Greek and Cyrillic evenly. In the italics, letters with a tail such as р, у, б and Т stood too far from their neighbours and were too narrow. In upright Bulgarian text, т is no longer squeezed to half its width. Advances, line metrics and all other letters are unchanged.

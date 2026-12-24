@@ -1,5 +1,7 @@
 """The one publisher of Calcium and Germanium: all of its files change, or none."""
 import json
+import re
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -74,6 +76,19 @@ class Publication(unittest.TestCase):
         self.assertIn("families/calcium/source/alphabets.py", proof)
         for name, (_, new) in proof.items():
             self.assertEqual(transaction.digest((ROOT / name).read_bytes()), new, name)
+
+    def test_every_file_of_a_release_is_in_the_inventory(self):
+        """Read from what Git holds, not from the publisher: each built file with the name of a family, its page, and what names
+        the release. The recipes are written by hand."""
+        held = subprocess.check_output(["git", "ls-files", "-z", "site", "system", "substitution", "families/calcium", "families/germanium"],
+                                       cwd=ROOT, text=True).split("\0")[:-1]
+        own = {name for name in held if "/source/" not in name and re.search("calcium|germanium", name.rsplit("/", 1)[1], re.I)
+               or re.fullmatch(r"(site|families)/(calcium|germanium)/(specimen/)?index\.html", name)}
+        release = re.search(r"^## (\d+\.\d+) ", (ROOT / "CHANGELOG.md").read_text(), re.M)[1]
+        labelled = subprocess.check_output(["git", "grep", "-lzF", f"Impossible OS fonts {release}"], cwd=ROOT, text=True).split("\0")[:-1]
+        self.assertGreater(len(own), 60)
+        self.assertGreaterEqual(len(labelled), 5)
+        self.assertEqual({*own, *labelled} - source_serif.OUTPUTS, set())
 
 
 if __name__ == "__main__":

@@ -1,9 +1,9 @@
 """Fit the open donor's text cut to Calcium and retain language-specific forms."""
 from copy import deepcopy
+from math import ceil
 from pathlib import Path
 from itertools import product
 
-from fontTools.misc.bezierTools import quadraticPointAtT
 from fontTools.misc.roundTools import otRound
 from fontTools.otlLib.builder import buildLookup, buildPairPosGlyphs, buildSingleSubstSubtable, buildValue
 from fontTools.pens.boundsPen import BoundsPen
@@ -24,12 +24,15 @@ PUNCT = ";΄΅·ʼ"
 
 # A regional form that must shrink below this part of its natural width gives way to the plain letter.
 NARROWEST = 0.75
-# The kerning floor compares ink on rows this far apart, in font units.
-ROW = 32
+# The kerning floor compares the ink of two letters on every row, and on each of these rows with the next ones above and below.
+REACH = 32
 
 
 def edges(glyphs, name, rows):
-    """The first and last ink of a glyph on each row, reaching one row up and down. An empty row holds infinities."""
+    """The first and last ink of a glyph on each row. An empty row holds infinities.
+
+    ROWS are one unit apart. The rows that are REACH apart follow once more, each as wide as it is with its neighbours,
+    so that two letters keep their distance slantwise too."""
     pen = DecomposingRecordingPen(glyphs)
     glyphs[name].draw(pen)
     left, right = np.full(len(rows), np.inf), np.full(len(rows), -np.inf)
@@ -39,17 +42,21 @@ def edges(glyphs, name, rows):
             here = first = args[0]
             continue
         for points in decomposeQuadraticSegment(args) if op == "qCurveTo" else [args or (first,)]:
-            line = [here, *points] if len(points) == 1 else [
-                quadraticPointAtT(here, *points, t / 12) for t in range(13)]
-            for (x0, y0), (x1, y1) in zip(line, line[1:]):
-                i, j = np.searchsorted(rows, sorted((y0, y1)))
-                if i < j:
-                    x = x0 + (rows[i:j] - y0) * (x1 - x0) / (y1 - y0)
-                    left[i:j], right[i:j] = np.minimum(left[i:j], x), np.maximum(right[i:j], x)
+            # Where the segment crosses each row: the roots of a t^2 + b t = row - y0, a line being a curve without a.
+            (x0, y0), (x1, y1), (x2, y2) = here, points[0] if len(points) == 2 else np.add(here, points[-1]) / 2, points[-1]
+            low, high = np.searchsorted(rows, (min(y0, y1, y2), max(y0, y1, y2)))
+            a, b, c = y0 - 2 * y1 + y2, 2 * (y1 - y0), y0 - rows[low:high]
+            with np.errstate(divide="ignore", invalid="ignore"):
+                q = -(b + np.copysign(np.sqrt(b * b - 4 * a * c), b)) / 2
+                for t in (c / q, q / a):
+                    x = x0 + t * (2 * (x1 - x0) + t * (x0 - 2 * x1 + x2))
+                    on = (t >= 0) & (t <= 1)
+                    left[low:high] = np.where(on, np.minimum(left[low:high], x), left[low:high])
+                    right[low:high] = np.where(on, np.maximum(right[low:high], x), right[low:high])
             here = points[-1]
-    wide = np.pad(left, 1, constant_values=np.inf), np.pad(right, 1, constant_values=-np.inf)
-    return (np.minimum.reduce([wide[0][:-2], left, wide[0][2:]]),
-            np.maximum.reduce([wide[1][:-2], right, wide[1][2:]]))
+    far = [np.pad(side[::REACH], 1, constant_values=end) for side, end in ((left, np.inf), (right, -np.inf))]
+    return (np.concatenate([left, np.minimum.reduce([far[0][:-2], far[0][1:-1], far[0][2:]])]),
+            np.concatenate([right, np.maximum.reduce([far[1][:-2], far[1][1:-1], far[1][2:]])]))
 
 
 
@@ -210,7 +217,7 @@ def extend(font, ref, style, *, layout=None, partner=None, defer=False):
 
     font.setGlyphOrder(glyf.glyphOrder)
     font["post"].extraNames = []
-    rows = np.arange(-ref["win"][1], ref["win"][0], ROW) + 0.5
+    rows = np.arange(-ref["win"][1], ref["win"][0]) + 0.5
     glyphs = font.getGlyphSet()
     ink = {name: edges(glyphs, name, rows) for name in factors}
     for script, chars, languages in (("grek", GREEK, ("el",)), ("cyrl", CYRILLIC, ("ru", "bg", "mk", "sr"))):
@@ -230,7 +237,7 @@ def extend(font, ref, style, *, layout=None, partner=None, defer=False):
                 # Interpolation rounds the advance and both ink edges
                 # independently. Reserve two units across variable masters.
                 minimum = 58 if defer or partner is not None else 56
-                delta = max(otRound(minimum - gap) if np.isfinite(gap) else delta, delta)
+                delta = max(ceil(minimum - gap) if np.isfinite(gap) else delta, delta)
                 if defer:
                     adjustments[left, right] = delta
                     continue

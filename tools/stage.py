@@ -11,6 +11,9 @@ from pathlib import Path
 import subprocess
 import sys
 
+from molybdenum import read
+from rebuild import unique
+
 ROOT = Path(__file__).resolve().parents[1]
 RECEIPT = "build/stage-check.json"
 CHECKS = {
@@ -87,7 +90,7 @@ def leave(receipt, before):
 def checked(stage):
     """Refuse a stage whose checks did not pass on exactly these files."""
     try:
-        said = json.loads((Path(stage) / RECEIPT).read_text(encoding="utf-8"))
+        said = json.loads(read(Path(stage).absolute(), RECEIPT, limit=4096), object_pairs_hook=unique)
     except (OSError, ValueError) as error:
         raise ValueError(f"unchecked stage: run tools/stage.py check {stage}") from error
     if said != {"tree": tree(stage), "passed": sorted(CHECKS)}:

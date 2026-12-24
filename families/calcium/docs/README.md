@@ -1,5 +1,5 @@
-<!-- guide: sources="pack/families.json#families.calcium pack/bases.json#calcium families/calcium/source/build_calcium.py families/calcium/source/build_calcium_1100.py families/calcium/source/build_carbon.py families/calcium/source/finish_new.py families/calcium/source/respace.py" digest=3998def10c0ee63fd7d6f34694de5762d171381d10b0bfa8bfddeee5 reviewed=2026-12-24 -->
-# Calcium 1.102
+<!-- guide: sources="pack/families.json#families.calcium pack/bases.json#calcium families/calcium/source/build_calcium.py families/calcium/source/build_calcium_1100.py families/calcium/source/build_carbon.py families/calcium/source/finish_new.py families/calcium/source/respace.py" digest=332f36440c0ee63fd7d6f3468c4aea89d171381d10b0bfa8bfddeee5 reviewed=2026-12-24 -->
+# Calcium 1.103
 
 [Current pack checks](../../../docs/quality/calcium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
@@ -7,7 +7,7 @@
 
 Calcium is a document serif for files that ask for **Cambria**. The direct comparisons cover Regular, Italic, Bold and Bold Italic.
 
-- Version: 1.102 (23 December 2026). See Version history at the end.
+- Version: 1.103 (24 December 2026). See Version history at the end.
 - Base: **Caladea 1.001** by Andrés Torresi and Carolina Giovagnoli (Huerta Tipográfica), from the official
   Google Fonts repository (github.com/google/fonts, `ofl/caladea`). Caladea is described as metric-compatible
   with Cambria, but measured against Cambria 6.99 it is not (see Metric compatibility with Cambria). From 1.100,
@@ -15,7 +15,7 @@ Calcium is a document serif for files that ask for **Cambria**. The direct compa
 - Licence: SIL Open Font License 1.1 (see `../OFL.txt`). Caladea's licence names no Reserved Font Name, and
   Calcium uses its own name anyway. Caladea's copyright line is kept, with "Modifications (c) 2026
   Rizonetech / Impossible OS" added. The copyright and designer fields still credit Caladea's designers.
-- Manufacturer Rizonetech / Impossible OS (rizonetech.com), vendor ID `RZNT`, font revision 1.102.
+- Manufacturer Rizonetech / Impossible OS (rizonetech.com), vendor ID `RZNT`, font revision 1.103.
 
 ## Styles
 
@@ -295,6 +295,7 @@ The collection index is the [README](../../../README.md) at the repository root.
 
 ## Version history
 
+- **1.103 (24 December 2026)** keeps Greek and Cyrillic letters apart. The space between two letters is now measured on every row of their ink. Until 1.102 it was measured on every 32nd row, so some pairs stood a few units closer than the 56 that the kerning promises. The letters themselves, their advances, the line metrics and all other text are unchanged.
 - **1.102 (23 December 2026)** spaces Greek and Cyrillic evenly. In the italics, letters with a tail such as р, у, б and Т had been pushed aside and narrowed until the tail fitted into their own width. In upright Bulgarian text, т no longer takes a form squeezed to half its width. Advances, line metrics and the other letters are unchanged.
 - **1.101 (19 December 2026)** adds 170 characters across all four styles. Regular matches Cambria’s advances for all 781 shared characters. Bold, Italic and Bold Italic match for 771 shared characters each.
 - **1.100 (15 December 2026):** measured against Cambria 6.99 and 6.98. Regular spaced to Cambria's exact widths (all 611

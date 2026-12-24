@@ -59,9 +59,9 @@ def misplaced(font, drawn, chars, language, italic, bold):
     return wrong
 
 
-def crowded(font, shape, groups, least=50):
+def crowded(font, shape, groups, least=56):
     """The pairs whose ink comes closer than LEAST on a row where both have some. SHAPE is the shaper of the caller."""
-    glyphs, rows = font.getGlyphSet(), np.arange(-600, 2200, 16) + 0.5
+    glyphs, rows = font.getGlyphSet(), np.arange(-600, 2200) + 0.5
     names = font.getGlyphOrder()
     seen, close = {}, []
 

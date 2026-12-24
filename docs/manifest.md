@@ -1,4 +1,4 @@
-<!-- guide: sources="tools/pack.py system/manifest.json" digest=603d24685c1fa294 reviewed=2026-12-24 -->
+<!-- guide: sources="tools/pack.py system/manifest.json" digest=603d24686f7fcb82 reviewed=2026-12-24 -->
 # The installed font manifest
 
 `tools/pack.py build` writes `system/manifest.json` as UTF-8 JSON. Schema 1 permits additional fields. Changing the meaning of an existing field requires a new schema number.

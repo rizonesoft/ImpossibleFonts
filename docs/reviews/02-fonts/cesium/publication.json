@@ -1,11 +1,11 @@
 {
   "CHANGELOG.md": [
     "57891553f8d32593f039e9891c37185efbd94deb54bd847df37b86eef4ea7054",
-    "65ff7bc0ce327057c7ce7b1b432ce1f714cd4e680c690163529021694818feaa"
+    "c19f1aa0e7db8a7763a15f80e0b436cc95dc8e21558ed7ecfb08a8f98589e7e3"
   ],
   "docs/collection/README.md": [
     "9c53b4d486d16ff2e6bbbe13a58a661e20e90d5f72af54559975eec5659c22f3",
-    "c1193f05fa7a7aea02c044a4cf6b4fc2af0c53b34eb508ed8e93a8f990d716bf"
+    "6d8a715546063185c576863f3b421f5b379efa051d7153612de4ce92ebced643"
   ],
   "docs/quality/cesium.md": [
     "2b0e442b26c23a116553e9386e3f1e46004e1215604b800b3f6a48b4eaf05598",
@@ -13,31 +13,31 @@
   ],
   "docs/quality/ledger.json": [
     "d7ea9a5f894c14f6e501b9591e4ead25bbbc9cc6727664982e7ce0b60413d1e8",
-    "fa93da8171d6359669047c3852cc0558aa09e0be919d3cc2d66de949074f9105"
+    "4859dd5c8a9830781224c4530e9f019fb6dcae303ab8508fe54189778bf01c71"
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "685ab2592959c0c6e0588d3a2027f349aad29c7cc2be6111049510d17c2d9b78",
-    "e238c2a5e318c0d9973e9d8f3d67d7e590583afa29e4aa1ad9795a81fd9fe6ab"
+    "5a058bdb6644d399e4f9276ab4b1311fe9e7ab72ef72925e15d105a8b827cb65"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "8acf1d69e8d8bb72277482f25edbcb0af631b7ece72f8e901e42498e574fcb10",
-    "62fbe4c318114bf603b446d4c69d4fe71654e40b96664e8760180ac4390d6982"
+    "4df7f1fd8b6db61fea36c283a53f889b416a0bb7e6a96ffb267b58422e5c7d90"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "80503aece30f078f5c528babe73bc996bfff8d714e1eae38686b9899b0b70f91",
-    "83b08fe4f6878cac44a82ce4f088bdf61dc0911b9394df702a0d786c04572f89"
+    "b2b4825aa786e3356a51b7c3adf8c21bb4ffdc924582f3054d39d87f87bdeb1c"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "691590214d4772af7154d4e503204561f4f9ea7069a54f14ce11259f6e0b1d39",
-    "d1f84a3d51b04f7cfd310916f5f88c462ae07dd7304d118b75e315b2b9775952"
+    "e379003f9d29c791a5ad99d152afe272e78b7e2493dc579271bcd90ea3ff98a0"
   ],
   "docs/reviews/02-fonts/serif/publication.json": [
     "d3e307f82974fbbcf075d038aa6c5105bbef0b4feb66578a26a0e5bab698045a",
-    "eef25dbe377b21efe769e85837a75eb1cfac2763bb0f4efbc0220b9e7cdfcf8c"
+    "39e0396318c8d276417f69528e804aba624f5fbdd45ea64bf310f37c66e4b338"
   ],
   "docs/widths.md": [
     "1665e740a809c978efd5665aa132a1427fffb7a9aa8be5f5444b36f43fa9c968",
-    "07bda258d99d4dd975494f056bca2e891f7b3b32665040f263a73b06c2f98c57"
+    "af4b738700497fafc0db7213dc4a6cd60523259e4030a6cc43f388d71d6ac9bc"
   ],
   "families/cesium/CHANGES-Cesium.txt": [
     "e18c28512deb9e46d968309e9b1229640ded8554f2b81b2ab9befc7b30f62302",
@@ -113,7 +113,7 @@
   ],
   "pack/families.json": [
     "459a8366f8b3dc8dcace4b4b76fad5918c84fede2c3371931b3422e107f36878",
-    "247a8b06608a7e1f463fe932157a0f352ac594c799b7d8396a45b1ba18432ba9"
+    "57e70fc6d38907c20bacc2e8f8d6e86f61061d8f97eb0aabbf2b7c456e8bbfea"
   ],
   "site/assets/fonts/Cesium-Regular.woff2": [
     "0284b9b7ebce02296699125171e695c1eaa8303d45369033c571e7873225b7a6",
@@ -141,11 +141,11 @@
   ],
   "site/index.html": [
     "dc484b9841efac202ac2845943ce3addccb0cca8d69c965a59185f0491cc10c0",
-    "d61d62ec0af0461fcc3925058475b5d50bde433a8db6c158baa5a3e5643ed3cb"
+    "1d3dce5ce1ed28b11fc4464bd1fac2531b86e7a3f101f138a9b4cd99052e3c84"
   ],
   "substitution/45-impossible-os-fonts.conf": [
     "b9d70ce713e9449ab55f6873ac90362933cb4ffc2446a50cf1092768343f95c8",
-    "051ec78768adac2ce6ad35524f7e17760c86a0b0a66e1f222eef68d0eab84215"
+    "4be83ad1cf91dc355fde9717251facc861f5887d7dc9eaf8cf998333362310e4"
   ],
   "system/Cesium-Bold.ttf": [
     "dfc33b84269e215b7816bd3abcc968c13de1e5d3283b3a6fce45159540002fed",
@@ -169,10 +169,10 @@
   ],
   "system/manifest.json": [
     "9011afa10db49f2a8ff6b00ae70aef77af62eb2db68cba5ad0f497f9403cd593",
-    "5c1fa29404730bbc137e2a3f739b78685cf0258bee4a32f451a344931f942426"
+    "6f7fcb82ce624dededa6825412642dd131f1f270c1e1b53ee6b9eeb2cd0893a3"
   ],
   "tests/publication_numbers.json": [
     "fadfb3ae7372bc6bae2b790e1f874366ea0902aaa9e49bd2f7de9d99dfffc222",
-    "9583639170d9fc5cc3649b2030727d8ed3d5410e5065f60c3ad374e059152743"
+    "1781ee8acedf94da3de678fe22e25395d0f193abd1c06b71a832950da6e00d09"
   ]
 }

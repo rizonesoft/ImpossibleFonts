@@ -1,4 +1,4 @@
-# Germanium 1.104
+# Germanium 1.105
 
 The first run of the coverage test on v2.020 failed on each of the 20 desktop and web files. The fixtures retain those files, licence and hashes. The final resources add 150 mappings. Of the 170 required positions, 19 Greek letters and the modifier letter apostrophe already had drawings. The other positions use the upright or italic Source Serif 4 text design. All existing mapped outlines and advances in the static fonts match the previous release.
 
@@ -19,4 +19,4 @@ The [width ledger](../../../widths.md) records 593 of 601 equal shared advances 
 
 Both specimen grids showed 1,077 mapped characters and 317 lowercase inputs with actual small-cap substitutions. The number of dedicated small-cap glyphs is 312. Multiple inputs can share an output or form a sequence. The [Windows comparison](../windows/README.md) records the hint correction and the GDI limitations.
 
-The [quality report](../../../quality/germanium.md) retains four existing findings per face. All eight installed files passed OTS. The [publication record](publication.json) ties the old and new hashes to the 65 paths promoted together by tools/germanium.py. Restore an interrupted promotion with `python3 tools/germanium.py recover`. The publisher leaves conflicting edits in place for review.
+The [quality report](../../../quality/germanium.md) retains four existing findings per face. All eight installed files passed OTS. The [publication record](publication.json) ties the old and new hashes to the 65 paths of the first release with these letters, which `tools/germanium.py` promoted. Since 1.104 Calcium and Germanium are promoted together by `tools/source_serif.py`, with a [record of their own](../source-serif/publication.json). Restore an interrupted promotion with `python3 tools/source_serif.py recover`. The publisher leaves conflicting edits in place for review.

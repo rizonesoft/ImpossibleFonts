@@ -381,7 +381,7 @@ class Calcium(unittest.TestCase):
     def test_publication_text(self):
         for p in (HOME / "docs/README.md", HOME / "specimen/index.html", ROOT / "site/calcium/index.html"):
             text = p.read_text()
-            for term in ("Native readers have yet to review", "1.102", "Source Serif 4", "794", "781", "771"):
+            for term in ("Native readers have yet to review", "1.103", "Source Serif 4", "794", "781", "771"):
                 self.assertIn(term, text, p.name)
             self.assertNotIn("no Greek or Cyrillic", text)
         for p in (HOME / "specimen/index.html", ROOT / "site/calcium/index.html"):

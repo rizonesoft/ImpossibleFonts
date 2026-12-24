@@ -19,6 +19,12 @@ OUTPUTS = calcium.OUTPUTS | germanium.OUTPUTS | {
       ("cesium", "display", "francium", "iodine", "limits", "nickel-mono", "serif")),
     *(f"families/calcium/source/{name}.py" for name in ("alphabets", "build_calcium_1100")),
     "families/germanium/source/build_germanium_1100.py",
+    # What the pack and the site make from these fonts, or name with the release.
+    "docs/limits.md", "docs/manifest.md", "identity/impossible-fonts/inputs.json", "substitution/optional-marlett-molybdenum.reg",
+    *(f"families/calcium/substitution/{name}" for name in ("46-impossible-os-calcium.conf", "calcium-font-substitutes.reg")),
+    *(f"site/assets/tiles/{slug}.woff2" for slug in ("calcium", "germanium")),
+    *(f"site/type/germanium/Germanium-{style}.woff2" for style in
+      ("Regular", "Italic", "Medium", "MediumItalic", "SemiBold", "SemiBoldItalic", "Bold", "BoldItalic")),
 }
 
 

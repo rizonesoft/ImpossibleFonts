@@ -1,5 +1,5 @@
-<!-- guide: sources="pack/families.json#families.germanium pack/bases.json#germanium families/germanium/source/build_germanium.py families/germanium/source/build_germanium_1100.py families/germanium/source/respace.py" digest=445368ed62052c4cb6afa779b034527ebfddeee5 reviewed=2026-12-24 -->
-# Germanium 1.104
+<!-- guide: sources="pack/families.json#families.germanium pack/bases.json#germanium families/germanium/source/build_germanium.py families/germanium/source/build_germanium_1100.py families/germanium/source/respace.py" digest=894edd5e62052c4cb6afa7791ffcc55ebfddeee5 reviewed=2026-12-24 -->
+# Germanium 1.105
 
 [Current pack checks](../../../docs/quality/germanium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
@@ -7,7 +7,7 @@
 
 Germanium is a serif for articles, web pages, email and e-books that ask for **Georgia**. It builds on Gelasio and Source Serif 4.
 
-- Version: 1.104 (23 December 2026). See Version history at the end.
+- Version: 1.105 (24 December 2026). See Version history at the end.
 - Base: **Gelasio** 1.008 (variable, weight 400 to 700) by Eben Sorkin / Sorkin Type, from the official
   Google Fonts repository (github.com/google/fonts, `ofl/gelasio`). Gelasio is designed to be metric compatible with Georgia; checked against Georgia itself, it was off in
   a few places, which 1.100 fixes (see Metric compatibility).
@@ -203,6 +203,8 @@ Changed when the ten families were checked against each other:
 The collection index is the [README](../../../README.md) at the repository root.
 
 ## Version history
+
+- 1.105 keeps Greek and Cyrillic letters apart. The space between two letters is now measured on every row of their ink. Until 1.104 it was measured on every 32nd row, so some pairs stood a few units closer than the 56 that the kerning promises. The letters themselves, their advances, the line metrics and all other text are unchanged.
 
 - 1.104 spaces Greek and Cyrillic evenly. In the italics, letters with a tail such as р, у, б and Т had been pushed aside and narrowed until the tail fitted into their own width. In upright Bulgarian text, т no longer takes a form squeezed to half its width. Advances, line metrics and the other letters are unchanged.
 
