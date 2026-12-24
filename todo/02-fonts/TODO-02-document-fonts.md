@@ -2,7 +2,7 @@
 schema_version: 1
 id: document-fonts
 domain: 02-fonts
-status: active
+status: done
 title: "TODO-02 -- Document Fonts"
 ---
 
@@ -45,7 +45,7 @@ title: "TODO-02 -- Document Fonts"
 | 12 | §12 | Every remaining open point answered | §1, §3, §5, §6, §7 | [x] |
 | 13 | §13 | Germanium line breaks at the eight width exceptions | §8 | [x] |
 | 14 | §14 | Cesium features reach Cyrillic text | §10 | [x] |
-| 15 | §15 | Germanium Greek letters of one design | §2, §8 | [ ] |
+| 15 | §15 | Germanium Greek letters of one design | §2, §8 | [x] |
 
 ## 1. One checker run over all 35 families
 
@@ -713,6 +713,9 @@ Seen on 2026-12-24 on the sheets of section 2: in Germanium Regular the π is mu
 - [x] Commit: `germanium: the Greek letters have one design`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p test_germanium.py` rejects the letters of 1.105 and passes on the new ones. `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0.
+
+> **Verified:** 2026-12-25 | §15 | ff998507a497ab95c94a908d09943ae8b5d8e6bd
+> **Review:** `docs/reviews/d02-t02-s15.json`
 
 ## Verification
 

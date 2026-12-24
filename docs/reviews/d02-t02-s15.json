@@ -1,0 +1,111 @@
+{
+  "ref": "D02 T02 \u00a715",
+  "title": "Germanium Greek letters of one design",
+  "implementation_sha": "ff998507a497ab95c94a908d09943ae8b5d8e6bd",
+  "date": "2026-12-25",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/02-fonts/D02-T02-s15.md",
+      "verdict": "fixed",
+      "writer_model": "claude-opus-5-6"
+    }
+  ],
+  "checks": [
+    "python -m unittest discover -s tests -p test_germanium.py -> OK",
+    "python tools/pack.py check -> 35 families, 264 files, 310 faces, 172.4 MB, 80 substitutes; current",
+    "GitHub Pack run 51672415566 on ff99850 -> all jobs passed",
+    "python3 -I tools/rebuild.py --all --retire on 0eb640b -> 35 equal, verified selection retired"
+  ],
+  "completion": {
+    "report": "docs/reviews/02-fonts/D02-T02-s15.md",
+    "verdict": "reconciled",
+    "candidate": "ff998507a497ab95c94a908d09943ae8b5d8e6bd",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "filed": [],
+    "writer_model": "claude-opus-5-6"
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/02-fonts/D02-T02-s15.md",
+    "candidate": "ae4afeb2eaa381e48aab39fd056fe1f877c35438",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ],
+    "writer_model": "claude-opus-5-6"
+  },
+  "schedule_sha": "ae4afeb2eaa381e48aab39fd056fe1f877c35438",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "finding_classes": true,
+    "recurrence_cap": 3,
+    "replan_cap": 2,
+    "threat_model": true,
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record",
+        "excellence"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 5,
+  "pass_cap": 33,
+  "writer_model": "claude-opus-5-6",
+  "reconciliations": [
+    {
+      "run": "2026-12-24T21:44:01Z",
+      "candidate": "944c5d5e5d40a7d95a60ab97ce26a1a84ddb2f55",
+      "writer_model": "claude-opus-5-6"
+    },
+    {
+      "run": "2026-12-24T21:45:35Z",
+      "candidate": "ff998507a497ab95c94a908d09943ae8b5d8e6bd",
+      "writer_model": "claude-opus-5-6"
+    }
+  ]
+}
