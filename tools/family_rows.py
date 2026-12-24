@@ -424,7 +424,7 @@ def tell(found, send, folder):
 
 LANES = {"impossible-os": "impossible/main", "ImpossibleSDK": "impossible/apps", "ImpossibleBrand": "impossible/brand",
          **{f"Impossible{name}": f"impossible/{name.lower()}" for name in ("Icons", "Cursors", "Wallpapers", "Sounds")},
-         "Iodine": "impossible/iodine"}
+         "Iodine": "impossible/iodine", "Screensavers": "impossible/screensavers"}
 
 
 def helio(other, subject, text, key):

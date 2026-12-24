@@ -19,7 +19,7 @@ OS = "impossible-os"
 SDK = "ImpossibleSDK"
 IODINE = "Iodine"
 HOMES = {OS: "https://impossibleos.co/", SDK: "https://sdk.impossibleos.co/", BRAND: "https://brand.impossibleos.co/",
-         IODINE: "https://iodine.impossibleos.co/",
+         IODINE: "https://iodine.impossibleos.co/", "Screensavers": "https://screensavers.impossibleos.co/",
          **{f"Impossible{name}": f"https://{name.lower()}.impossibleos.co/" for name in ("Icons", "Cursors", "Wallpapers", "Sounds")}}
 READMES = [f"{repo}/README.md" for repo in HOMES]
 PAGES = READMES + list(HOMES.values())

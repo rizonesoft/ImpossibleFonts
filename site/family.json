@@ -92,7 +92,7 @@
   "short": "Screensavers",
   "repository": "rizonesoft/Screensavers",
   "address": "https://screensavers.impossibleos.co/",
-  "linked": false,
+  "linked": true,
   "header": false
  }
 ]

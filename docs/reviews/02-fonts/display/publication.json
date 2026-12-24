@@ -5,7 +5,7 @@
   ],
   "README.md": [
     "7dccde8cdb166205cb14072ce2b090d61f6d87c8c9d4a21a5e6707552f2bc179",
-    "6ee19dada410a5507b326159a784d8e284dcdd8ec177c3ce7cb652aaecca439f"
+    "065b5d0c5d2ae78d01c22b4c5a393d9cd535e9119d9be0b8991aae03b4e0e263"
   ],
   "docs/collection/README.md": [
     "54b75b43e7734bbc400df6938a5b68634181ae72a30e2482bf6475031e647198",
@@ -37,27 +37,27 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "3196623cb9681e27adf854fe16be8c9de4c34c88757f981196ed30c3f378aed9",
-    "54280218c339ffc818ff8fd91a5015604993d4ae714b9f30240033b3d647eab5"
+    "e238c2a5e318c0d9973e9d8f3d67d7e590583afa29e4aa1ad9795a81fd9fe6ab"
   ],
   "docs/reviews/02-fonts/cesium/publication.json": [
     "6da844cd6b86f33eea508d2becb9c98378b2e402e892db2f9aea4019872e5eca",
-    "d4c2c7361241019bb44c523400f1802d8425996517e3164e35776443bd9f15c5"
+    "ab5e4f4ed91c64e24072ba4993cef5f151fd4dc1e408e7e3a754a67c2325b245"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "25cc833feb5d91b7b282890fb8e1eec90448368b6660a0f4e50331b07f746fbb",
-    "b25eb2ee1920570f9910a0525e74ac84506934c0637baa4eb838344e281b683a"
+    "62fbe4c318114bf603b446d4c69d4fe71654e40b96664e8760180ac4390d6982"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "995305376a1cd6df1889cea548a3d8f5da2249948546cfaecd4e6b28fc69063f",
-    "ce3c604a5e9a52cfc782eeacd59ae8e3b31e03f0d52ad705c16ecba07c489173"
+    "83b08fe4f6878cac44a82ce4f088bdf61dc0911b9394df702a0d786c04572f89"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "091498051887b744f7b936ec773c0736584e7ecfa495bfffa30389f94ab56615",
-    "222bd254eede4180060f88afbbad20b382c7774074c250680baf791a810cdb3f"
+    "d1f84a3d51b04f7cfd310916f5f88c462ae07dd7304d118b75e315b2b9775952"
   ],
   "docs/reviews/02-fonts/serif/publication.json": [
     "6dd9eb6143220fa569754609badfb46af069d6fd5f518ac5d87df12feb56633b",
-    "00a03a2ce394773b160a06cfa8ad997a2c865004bfecc02a493daf83bf484955"
+    "eef25dbe377b21efe769e85837a75eb1cfac2763bb0f4efbc0220b9e7cdfcf8c"
   ],
   "docs/widths.md": [
     "620f22a87aefc482e3d389e948e84fc13f2d023182cfca6726ca6f90786fe749",
@@ -841,7 +841,7 @@
   ],
   "site/index.html": [
     "bba5dad28ba781b142e3610e468a71285a0f98acf6957818ff394f654a8d2cf8",
-    "b8157939ce7a7bff60020aee0866c4a4fcfdbd6c607b75206bd2d2541ea907bb"
+    "d61d62ec0af0461fcc3925058475b5d50bde433a8db6c158baa5a3e5643ed3cb"
   ],
   "site/iridium/OFL.txt": [
     "fe8a377ceb43fae900d374ba6b7a9b131600c7c193fbd4250e20e768c08c6753",
