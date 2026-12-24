@@ -93,7 +93,11 @@ The families were checked one by one, with different tools and versions.
 
 ## 2. Greek and Cyrillic in Calcium
 
-> **Started:** 2026-12-23T19:10Z
+> **Started:** 2026-12-24T06:23Z
+
+**Corrected 2026-12-24:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-23T19:10Z; its review chain is kept as `docs/reviews/02-fonts/D02-T02-s2-chain2.md`.
+
+**Corrected 2026-12-24, why it is planned again:** the plan review of the second chain asked for a wider threat model, which was written without a new plan review. The threat model below is that wider one. Since then the letters were spaced anew under rules 13 to 16, and Calcium 1.102 and Germanium 1.104 stand on main since 3c5a3df, from a stage whose Pack was green. What is left is rule 11 on the commit that is reviewed, the round and the completion review.
 
 **Corrected 2026-12-23:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-19T04:39Z; its review chain is kept as `docs/reviews/02-fonts/D02-T02-s2-chain1.md`.
 
@@ -145,7 +149,7 @@ The families were checked one by one, with different tools and versions.
 - [x] Audit every style in `tools/widths.py` (D01 T02 section 7). Done when: all new letters match Cambria by direct private comparison, all 624 existing mappings and advances, line metrics and figure features survive and a one-unit error fails. Cheaper substitute: shared totals only.
 - [x] Place accents and kern new letters in the Calcium recipe (D02 T01 sections 2 and 5). Done when: NFC and NFD, accents, language variants, shaping pairs and clipping are tested and rendered sheets in `docs/reviews/02-fonts/calcium/` show each style at 9 to 16 px and large. Cheaper substitute: default spacing.
 - [x] State the lack of native-reader review in `families/calcium/docs/README.md` and both specimens (collection open points). Done when: both rendered pages and guide show it, the donor licence ships, all versions, widths and reports agree and recovery tests cover failed publication. Cheaper substitute: silence.
-- [x] Fit the letters with the donor's bearings in `families/calcium/source/alphabets.py`. Done when: `tests/test_calcium.py` and `tests/test_germanium.py` compare every new letter with the donor in every language, refuse the fonts of v2.028 and pass the new ones. Cheaper substitute: extra kerning over the gaps.
+- [x] Fit the letters with the donor's bearings in `families/calcium/source/alphabets.py`. Done when: `tests/test_calcium.py` and `tests/test_germanium.py` compare every new letter with the donor in every language, refuse Calcium 1.101 and Germanium 1.103 and pass the new ones. Cheaper substitute: extra kerning over the gaps.
 - [ ] Publish Calcium 1.102 and Germanium 1.104 together with `tools/source_serif.py`. Done when: a stage with a green Pack is installed in one transaction, a failed write restores the prior set, both families equal the isolated rebuild and the sheets are looked at again. Cheaper substitute: Calcium alone, which leaves Germanium unequal to its recipe.
 - [ ] Commit: `calcium: Greek and Cyrillic`
 
