@@ -496,7 +496,7 @@ class Live(unittest.TestCase):
 
         def run(*args):
             work = self.top / "other"
-            if not work.exists():
+            if args[1:] == ("tools/site.py", "check"):  # After the look at main, and before the push.
                 self.git("clone", "-q", str(self.remote), str(work))
                 (work / "notes.txt").write_text("new")
                 self.git("add", ".", cwd=work)
