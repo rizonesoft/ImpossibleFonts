@@ -1,6 +1,6 @@
 Windows Registry Editor Version 5.00
 
-; Impossible OS fonts 2.030, optional: Molybdenum answers for Marlett.
+; Impossible OS fonts 2.031, optional: Molybdenum answers for Marlett.
 ; Windows draws its own window frames and caption buttons with Marlett. Import this ONLY on a system
 ; where Marlett is not installed (such as Impossible OS); never on a Windows PC that has Marlett.
 ; Install Molybdenum first, then sign out and back in.

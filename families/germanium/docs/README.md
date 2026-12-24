@@ -1,5 +1,5 @@
-<!-- guide: sources="pack/families.json#families.germanium pack/bases.json#germanium families/germanium/source/build_germanium.py families/germanium/source/build_germanium_1100.py families/germanium/source/respace.py" digest=894edd5e62052c4cb6afa7791ffcc55ebfddeee5 reviewed=2026-12-24 -->
-# Germanium 1.105
+<!-- guide: sources="pack/families.json#families.germanium pack/bases.json#germanium families/germanium/source/build_germanium.py families/germanium/source/build_germanium_1100.py families/germanium/source/respace.py" digest=9ab8822e62052c4cb6afa779bc0a2a54bfddeee5 reviewed=2026-12-24 -->
+# Germanium 1.106
 
 [Current pack checks](../../../docs/quality/germanium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
@@ -7,7 +7,7 @@
 
 Germanium is a serif for articles, web pages, email and e-books that ask for **Georgia**. It builds on Gelasio and Source Serif 4.
 
-- Version: 1.105 (24 December 2026). See Version history at the end.
+- Version: 1.106 (24 December 2026). See Version history at the end.
 - Base: **Gelasio** 1.008 (variable, weight 400 to 700) by Eben Sorkin / Sorkin Type, from the official
   Google Fonts repository (github.com/google/fonts, `ofl/gelasio`). Gelasio is designed to be metric compatible with Georgia; checked against Georgia itself, it was off in
   a few places, which 1.100 fixes (see Metric compatibility).
@@ -104,6 +104,7 @@ Germanium maps 1,077 characters. Alongside Latin and Vietnamese, it supports mon
 
 [Microsoft's Georgia documentation](https://learn.microsoft.com/en-us/typography/font-list/georgia) lists Greek and Cyrillic script support and Windows code pages 1253 and 1251. The [Greek](https://www.unicode.org/Public/MAPPINGS/VENDORS/MICSFT/WINDOWS/CP1253.TXT) and [Cyrillic](https://www.unicode.org/Public/MAPPINGS/VENDORS/MICSFT/WINDOWS/CP1251.TXT) mappings identify individual characters. Germanium's scope is the following alphabet inventory, with lowercase forms of every Cyrillic capital.
 
+- The Greek letters come from Source Serif 4, but for the capitals that Gelasio has: ΑΒΕΖΗΙΚΜΝΟΡΣΤΥΧΩ.
 - Greek includes ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ, αβγδεζηθικλμνξοπρςστυφχψω and ΆΈΉΊΌΎΏάέήίόύώΪΫϊϋΐΰ.
 - Cyrillic includes АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ and ЂЃЄЅІЇЈЉЊЋЌЍЎЏҐ.
 - Punctuation includes U+037E, U+0384, U+0385, U+0387 and U+02BC.
@@ -203,6 +204,8 @@ Changed when the ten families were checked against each other:
 The collection index is the [README](../../../README.md) at the repository root.
 
 ## Version history
+
+- 1.106 gives the Greek letters one design. Δ, π and μ came from Gelasio, which drew them as signs: the bar of π was too heavy in Regular and its stems too light in Bold, μ had a dropped tail, and the tip of Δ stood above the capitals. They are now drawn from Source Serif 4 like the other Greek letters. The micro sign µ and the increment sign ∆ keep their drawings, so µm and µs look as before. Advances, line metrics and all other letters are unchanged.
 
 - 1.105 keeps Greek and Cyrillic letters apart. The space between two letters is now measured on every row of their ink. Until 1.104 it was measured on every 32nd row, so some pairs stood a few units closer than the 56 that the kerning promises. The letters themselves, their advances, the line metrics and all other text are unchanged.
 

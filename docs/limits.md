@@ -1,4 +1,4 @@
-<!-- guide: sources="tools/limits.py substitution/45-impossible-os-fonts.conf" digest=ac28d5ed4be83ad1 reviewed=2026-12-24 -->
+<!-- guide: sources="tools/limits.py substitution/45-impossible-os-fonts.conf" digest=ac28d5ed2625c32a reviewed=2026-12-24 -->
 # Limits
 
 Every known limit of the collection, and why it stays. Each line says what you may notice, then the answer. The [family guides](../families/) describe the same limits in more detail, and a test keeps both lists the same length.

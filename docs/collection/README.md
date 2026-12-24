@@ -1,4 +1,4 @@
-<!-- guide: sources="pack/families.json system/manifest.json" digest=57e70fc66f7fcb82 reviewed=2026-12-24 -->
+<!-- guide: sources="pack/families.json system/manifest.json" digest=a73bce59111cb73d reviewed=2026-12-24 -->
 # Impossible OS system fonts 2.000
 
 > As delivered on 15 December 2026 with version 2.000. In this repository a family folder such as `argon/` is `families/argon/`, the substitution files are in `substitution/`, and the family zips are not kept. The current overview is the [README](../../README.md), and the [width audit](../widths.md) has the measured widths.
@@ -23,7 +23,7 @@ All 35 families now have [installed pack reports](../rebuild.md#checking-the-ins
 | 4 | Tellurium Mono | Console | Cascadia | Mono | 1.001 | OFL 1.1 |
 | 5 | Carbon | Calibri | Carlito | Width match | 1.000 | OFL 1.1 |
 | 6 | Calcium | Cambria | Caladea + Source Serif 4 | Width match | 1.103 | OFL 1.1 |
-| 7 | Germanium | Georgia | Gelasio + Source Serif 4 | Partial | 1.105 | OFL 1.1 |
+| 7 | Germanium | Georgia | Gelasio + Source Serif 4 | Partial | 1.106 | OFL 1.1 |
 | 8 | Vanadium | Verdana | DejaVu Sans | Width match | 1.101 | Vera and Arev |
 | 9 | Selenium UI | Segoe UI | Selawik + 2 | Partial | 1.104 | OFL 1.1 |
 | 10 | Indium | Inter (and the default sans-serif) | Inter | Its own | 1.000 | OFL 1.1 |

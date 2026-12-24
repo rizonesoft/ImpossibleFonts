@@ -8,7 +8,7 @@ import unittest
 from fontTools.ttLib import TTFont, TTCollection
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSIONS = {"argon": "1.102", "germanium": "1.105", "gold": "1.002",
+VERSIONS = {"argon": "1.102", "germanium": "1.106", "gold": "1.002",
             "tellurium-mono": "1.001", "neodymium": "1.001"}
 BASELINE = Path(__file__).with_name("variable_baseline.json")
 

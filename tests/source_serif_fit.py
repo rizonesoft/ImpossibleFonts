@@ -11,6 +11,9 @@ import numpy as np
 import uharfbuzz as hb
 
 ROOT = Path(__file__).resolve().parents[1]
+# The letters of Gelasio that Germanium has from the donor since 1.106. Its other Greek capitals stay.
+REDRAWN = "Δπμ"
+KEPT = "ΑΒΕΖΗΙΚΜΝΟΡΣΤΥΧΩ"
 sys.path.insert(0, str(ROOT / "families/platinum/source"))
 from cyrillic_urw import reach  # noqa: E402  a second reading of the ink, apart from the one in the recipe
 
@@ -37,6 +40,72 @@ def donor(italic, bold):
         return glyphs[name].width, *pen.bounds
 
     return letter
+
+
+def unlike(font, chars, italic, bold):
+    """The letters whose outline is not the donor's, made as high as the family and set in the middle of its advance."""
+    path = ROOT / "families/silicon/source/base" / f"SourceSerif4{'-Italic' if italic else ''}[opsz,wght].ttf"
+    source = TTFont(path)
+    glyphs, ours = source.getGlyphSet(location={"opsz": 12, "wght": 700 if bold else 400}), font.getGlyphSet()
+    letter, wrong = donor(italic, bold), []
+    for c in chars:
+        lines = []
+        for face, cmap in ((glyphs, source.getBestCmap()), (ours, font.getBestCmap())):
+            pen = DecomposingRecordingPen(face)
+            face[cmap[ord(c)]].draw(pen)
+            lines.append([(op, args) for op, args in pen.value if op != "closePath"])
+        sample = "x" if c.islower() else "H"
+        natural = font["glyf"][font.getBestCmap()[ord(sample)]].yMax / letter(sample, "en")[4]
+        advance, width = font["hmtx"][font.getBestCmap()[ord(c)]][0], letter(c, "el")[0]
+        scale = min(natural, advance / width)
+        theirs, mine = ([point for _, args in line for point in args] for line in lines)
+        if ([op for op, _ in lines[0]] != [op for op, _ in lines[1]] or len(theirs) != len(mine)
+                or any(abs(x * scale + (advance - width * scale) / 2 - a) > 2 or abs(y * natural - b) > 2
+                       for (x, y), (a, b) in zip(theirs, mine))):
+            wrong.append(c)
+    return wrong
+
+
+def donated(font, italic, bold):
+    """The donor's kerning of two Greek letters of Germanium, in the size that they have in FONT."""
+    path = ROOT / "families/silicon/source/base" / f"SourceSerif4{'-Italic' if italic else ''}[opsz,wght].ttf"
+    shaper, letter, cmap = hb.Font(hb.Face(path.read_bytes())), donor(italic, bold), font.getBestCmap()
+    shaper.set_variations({"opsz": 12, "wght": 700 if bold else 400})
+
+    def first(text):
+        buffer = hb.Buffer()
+        buffer.add_str(text)
+        buffer.guess_segment_properties()
+        buffer.language = "el"
+        hb.shape(shaper, buffer, {"liga": False})
+        return buffer.glyph_positions[0].x_advance
+
+    def size(c):
+        sample = "x" if c.islower() else "H"
+        natural = font["glyf"][cmap[ord(sample)]].yMax / letter(sample, "en")[4]
+        return natural if c in KEPT else min(natural, font["hmtx"][cmap[ord(c)]][0] / letter(c, "el")[0])
+
+    return lambda a, b: (first(a + b) - first(a)) * min(size(a), size(b))
+
+
+def loose(faces, chars, pairs, italic, least=58):
+    """The pairs of PAIRS that the kerning moves further apart than the donor does, or than LEAST units of room ask.
+
+    FACES are the Regular and the Bold of a slope, which share their kerning. PAIRS gives the kerning of two characters.
+    Room counts slantwise too, up to 64 rows above and below. Two units allow for rounding."""
+    rows, limits = np.arange(-600, 2200) + 0.5, {}
+    for bold, font in enumerate(faces):
+        glyphs, cmap, inks, natural = font.getGlyphSet(), font.getBestCmap(), {}, donated(font, italic, bool(bold))
+        for c in chars:
+            pen = DecomposingRecordingPen(glyphs)
+            glyphs[cmap[ord(c)]].draw(pen)
+            left, right = reach(pen.value, 1, rows)
+            near = np.lib.stride_tricks.sliding_window_view(np.pad(left, 64, constant_values=np.inf), 129).min(axis=1)
+            inks[c] = near, right
+        for a, b in pairs:
+            gap = font["hmtx"][cmap[ord(a)]][0] + float((inks[b][0] - inks[a][1]).min())
+            limits[a, b] = max(limits.get((a, b), -np.inf), least - gap, natural(a, b))
+    return sorted(pair for pair, value in pairs.items() if value > limits[pair] + 2)
 
 
 def misplaced(font, drawn, chars, language, italic, bold):

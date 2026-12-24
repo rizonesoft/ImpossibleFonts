@@ -15,6 +15,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 import uharfbuzz as hb
 from source_serif_fit import crowded, misplaced
 from test_calcium import CHARS, CYRILLIC, GREEK, shape, shaper
+from source_serif_fit import KEPT, REDRAWN
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / "families/germanium/fonts"
@@ -154,6 +155,18 @@ class Germanium(unittest.TestCase):
             name = font.getBestCmap()[ord(c)]
             self.assertEqual(font["hmtx"][name][0], expected, "advance for " + c)
 
+    def test_whose_drawing_each_greek_letter_is(self):
+        """The release before the alphabets has the Greek of Gelasio alone, and its bytes are pinned."""
+        for path in sorted(OLD.glob("*.ttf")):
+            folder = HOME / ("variable" if "[" in path.name else "ttf")
+            with self.subTest(path=path.name), font_at(path) as gelasio, font_at(folder / path.name) as font:
+                old, new = gelasio.getBestCmap(), font.getBestCmap()
+                greek = [c for c in GREEK if ord(c) in old]
+                self.assertEqual(sorted(greek), sorted(KEPT + REDRAWN))
+                same = {c for c in greek if gelasio["glyf"][old[ord(c)]].getCoordinates(gelasio["glyf"])[0]
+                        == font["glyf"][new[ord(c)]].getCoordinates(font["glyf"])[0]}
+                self.assertEqual(same, {*KEPT})
+
     def test_all_resources(self):
         paths = sorted(HOME.glob("*/*"))
         self.assertEqual(len(paths), 20)
@@ -215,7 +228,12 @@ class Germanium(unittest.TestCase):
         for path in sorted((HOME / "ttf").glob("*.ttf")):
             with font_at(path) as current, font_at(OLD / path.name) as old:
                 self.assertGreaterEqual(current.getBestCmap().items(), old.getBestCmap().items())
-                for name in set(old.getBestCmap().values()):
+                redrawn = {old.getBestCmap()[ord(c)] for c in REDRAWN}
+                self.assertEqual(len(redrawn), 3)
+                if path.stem.split("-")[1].startswith(("Medium", "SemiBold")):
+                    # test_source_serif_fonts.py reads both signs there, which were made of a letter and a shift.
+                    redrawn |= {old.getBestCmap()[ord(c)] for c in "µ∆"}
+                for name in set(old.getBestCmap().values()) - redrawn:
                     self.assertEqual(current["hmtx"][name], old["hmtx"][name])
                     for index in (0, 1):
                         self.assertEqual(current["glyf"][name].getCoordinates(current["glyf"])[index],
@@ -234,7 +252,7 @@ class Germanium(unittest.TestCase):
                 cmap, font, kept = tt.getBestCmap(), shaper(tt), prior.getBestCmap()
                 for lang, chars in (("el", GREEK), *((one, CYRILLIC) for one in ("ru", "bg", "sr", "mk"))):
                     names = {c: tt.getGlyphName(shape(font, c, lang)[0][0]) for c in chars}
-                    chars = [c for c in chars if ord(c) not in kept
+                    chars = [c for c in chars if (ord(c) not in kept or c in REDRAWN)
                              and (lang in ("el", "ru") or names[c] != cmap[ord(c)])]
                     self.assertGreaterEqual(len(chars), 1)
                     self.assertEqual(misplaced(tt, names.get, chars, lang, italic, bold), [], lang)

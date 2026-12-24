@@ -116,7 +116,8 @@ def register(table, script, feature, subtables, language=None):
         target.DefaultLangSys = lang
 
 
-def extend(font, ref, style, *, layout=None, partner=None, defer=False):
+def extend(font, ref, style, *, layout=None, partner=None, defer=False, redraw=""):
+    """Draw both alphabets from the donor. A letter that the font already has stays, but for those in REDRAW."""
     if any(str(ord(c)) not in ref["widths"] for c in GREEK + CYRILLIC + PUNCT):
         raise ValueError("incomplete script measurements")
     layout = font if layout is None else layout
@@ -152,14 +153,14 @@ def extend(font, ref, style, *, layout=None, partner=None, defer=False):
         cp = ord(c)
         if (c, original) in drawings:
             return drawings[c, original]
-        if not suffix and cp in existing:
-            name = existing[cp]
-            if metrics[name][0] != ref["widths"][str(cp)]:
-                raise ValueError("unmatched existing letter")
-            factors[name] = scales["x" if c.islower() else "H"]
-            return name
-        name = f"uni{cp:04X}" + suffix
-        if name in metrics:
+        kept = existing.get(cp) if not suffix else None
+        if kept and metrics[kept][0] != ref["widths"][str(cp)]:
+            raise ValueError("unmatched existing letter")
+        if kept and c not in redraw:
+            factors[kept] = scales["x" if c.islower() else "H"]
+            return kept
+        name = kept or f"uni{cp:04X}" + suffix
+        if not kept and name in metrics:
             raise ValueError(f"duplicate glyph {name}")
         outlines = DecomposingRecordingPen(source)
         source[original].draw(outlines)

@@ -87,7 +87,7 @@ Calcium-Regular matches all 69 monotonic Greek letters.
 
 Calcium-Regular matches all 96 Cyrillic letters.
 
-## Germanium 1.105 (partial)
+## Germanium 1.106 (partial)
 
 Public layout SHA-256 `0426fccdad56cceacb26f1317edfc4fcd8411b796b865c878901a806dfbe88fa`
 

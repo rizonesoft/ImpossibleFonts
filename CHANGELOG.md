@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.031 (24 December 2026)
+
+- Germanium 1.106 has new drawings of the Greek letters Δ, π and μ, which did not fit the others. The micro sign µ and the increment sign ∆ are unchanged, and so are all advances, line metrics and other letters.
+
 ## 2.030 (24 December 2026)
 
 - Calcium 1.103 and Germanium 1.105 keep their Greek and Cyrillic letters a little further apart where some pairs stood a few units closer than intended. The letters themselves, their advances, line metrics and all other text are unchanged.
