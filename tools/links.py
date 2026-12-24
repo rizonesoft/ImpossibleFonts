@@ -4,6 +4,7 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
@@ -14,21 +15,25 @@ import web
 
 ROOT = "https://fonts.impossibleos.co"
 CHECKOUT = Path(__file__).resolve().parents[1]
+ROWS = "pack/family-rows.json"
 OWNER, OURS = "rizonesoft/", "ImpossibleFonts"
 READERS = 6  # siblings asked at the same time
+HIDES, LINKS = "/hides", "/links"  # no name of a tag
 
 
 def pages():
     """The start page of each sibling that links to this site. Which ones do is a row, and the address is that of site/family.json."""
     known = {one["repository"].removeprefix(OWNER): one["address"] for one in facts.members(CHECKOUT)}
     try:
-        asked = [row["consumer"] for row in facts.document(CHECKOUT, "pack/family-rows.json", list)
+        asked = [row["consumer"] for row in facts.document(CHECKOUT, ROWS, list)
                  if row["kind"] == "live" and row["owner"] == OURS and row["consumer"] != OURS]
         homes = {name: known[name] for name in asked}
     except (KeyError, TypeError) as error:
-        raise ValueError(f"pack/family-rows.json: a row does not fit {facts.FAMILY} ({type(error).__name__}: {error})") from None
+        raise ValueError(f"{ROWS}: a row does not fit {facts.FAMILY} ({type(error).__name__}: {error})") from None
+    except (OSError, ValueError, RecursionError) as error:
+        raise ValueError(f"{ROWS}: not readable ({error})") from None
     if len(homes) != len(asked):
-        raise ValueError("pack/family-rows.json: a sibling has two rows")
+        raise ValueError(f"{ROWS}: a sibling has two rows")
     return homes
 
 
@@ -38,73 +43,118 @@ def unasked(homes):
                   and (name := one["repository"].removeprefix(OWNER)) not in {*homes, OURS})
 
 
-class Page(HTMLParser):
-    void = frozenset(
-        [
-            "area",
-            "base",
-            "br",
-            "col",
-            "embed",
-            "hr",
-            "img",
-            "input",
-            "link",
-            "meta",
-            "param",
-            "source",
-            "track",
-            "wbr",
-        ]
-    )
-    # What stands in these is text to a browser that runs scripts. HTMLParser knows it of script and style alone.
-    raw = frozenset(["script", "style", "textarea", "title", "noscript", "iframe"])
+def names(text):
+    return frozenset(text.split())
 
-    # A start tag of these ends an open element of the same kind, whose own end tag may be left out.
-    ends_itself = frozenset(["p", "li", "option", "dt", "dd", "tr", "td", "th"])
+
+class Page(HTMLParser):
+    """The links and the refreshes of a page, nested as the HTML standard nests them (13.2, "Parsing HTML documents")."""
+    void = names("area base br col embed hr img input link meta param source track wbr")
+    # What stands in these is text to a browser that runs scripts. HTMLParser knows it of script and style alone.
+    raw = names("script style textarea title noscript iframe noembed noframes xmp")
+    # The end of another element does not end these. A browser opens them again behind it.
+    formatting = names("a b big code em font i nobr s small strike strong tt u")
+    # The start of these ends an open paragraph, whose own end tag may be left out.
+    ends_paragraph = names("address article aside blockquote center dd details dialog dir div dl dt fieldset figcaption figure footer form h1 h2 h3 "
+                           "h4 h5 h6 header hgroup hr li listing main menu nav ol p plaintext pre search section summary table ul xmp")
+    scope = names("template table caption td th marquee object applet")  # What an end tag does not reach out of.
+    # An end tag of an element that is not among these does not reach out of one that is.
+    special = ends_paragraph | void | raw | scope | names("button select li tbody td tfoot th thead tr body head html")
+    items = special - names("address div p")
+    # The start of one of these ends the one before it, unless one of the second has begun in between.
+    ends_before = {"li": (names("li"), items), "dt": (names("dt dd"), items), "dd": (names("dt dd"), items),
+                   "option": (names("option"), special), "tr": (names("tr"), names("table")),
+                   "td": (names("td th"), names("table tr")), "th": (names("td th"), names("table tr"))}
+    headings = names("h1 h2 h3 h4 h5 h6")
+    deepest = 512  # Browsers nest no deeper either.
 
     def __init__(self, source):
         super().__init__()
-        self.open = []  # (tag, whether what it holds is hidden, whether it is a link to our site)
-        self.found = False
+        self.open = []  # (tag, whether it hides what it holds, whether it is a link to our site)
+        self.count = Counter()  # of the open tags, of those that hide and of our links, so that no tag costs a walk
+        self.found = self.based = False
         self.redirects = []
         self.feed(source)
         self.close()
 
+    def drop(self, place):
+        tag, hides, ours = self.open.pop(place)
+        self.count.subtract({tag: 1, HIDES: hides, LINKS: ours})
+
+    def end(self, ended, bounds):
+        """End the last open element of these, with what stands open in it. It is not looked for beyond a bound."""
+        if not any(self.count[tag] for tag in ended):
+            return
+        for place in range(len(self.open) - 1, -1, -1):
+            if self.open[place][0] in ended:
+                if ended <= self.formatting and any(name in self.special for name, _, _ in self.open[place + 1:]):
+                    return self.drop(place)  # `</b>` ends no block that began in the bold text.
+                for inner in range(len(self.open) - 1, place, -1):
+                    if self.open[inner][0] not in self.formatting or "template" in ended:
+                        self.drop(inner)
+                return self.drop(place)
+            if self.open[place][0] in bounds or self.open[place][0] == "template":
+                return
+
     def handle_starttag(self, tag, attrs):
         fields = dict(reversed(attrs))  # As in a browser, the first of two equal attributes counts.
-        inside = any(name == "template" for name, _, _ in self.open)
-        if tag == "meta" and not inside and (fields.get("http-equiv") or "").strip().lower() == "refresh":
-            self.redirects.append(fields.get("content") or "")  # It works in a hidden place too.
-        if self.open and self.open[-1][0] == tag and tag in self.ends_itself:
-            self.open.pop()
-        if tag == "a" and not inside:  # No link stands in another one. The new one ends it, and what is open in it stays open.
-            self.open = [(name, hidden, False) for name, hidden, _ in self.open]
-        hidden = bool(self.open and self.open[-1][1]) or tag in self.raw or tag == "template" or "hidden" in fields or "inert" in fields \
-            or (tag == "dialog" and "open" not in fields)
-        if tag == "svg" or tag == "img" and (fields.get("src") or fields.get("srcset")):
-            self.content(hidden)
+        if not self.count["template"]:
+            if tag == "meta" and (fields.get("http-equiv") or "").strip().lower() == "refresh":
+                self.redirects.append(fields.get("content") or "")  # It works in a hidden place too.
+            self.based |= tag == "base" and "href" in fields
+        if tag in ("tr", "td", "th") and not self.count["table"]:
+            return  # A browser drops a cell that stands in no table.
+        if tag in self.ends_paragraph:
+            self.end({"p"}, self.scope | {"button"})
+        if tag in self.headings and self.open and self.open[-1][0] in self.headings:
+            self.drop(-1)
+        if tag == "button":
+            self.end({"button"}, self.scope)
+        if tag in self.ends_before:
+            self.end(*self.ends_before[tag])
+        if tag == "a":  # No link stands in another one. The new one ends it, and what is open in it stays open.
+            for place in range(len(self.open) - 1, -1, -1):
+                if self.open[place][0] == "template" or not self.count["a"]:
+                    break
+                if self.open[place][0] == "a":
+                    self.drop(place)
+                    break
+        hides = tag in self.raw or tag == "template" or "hidden" in fields or "inert" in fields or (tag == "dialog" and "open" not in fields)
+        if tag in self.void or tag == "svg":
+            if not hides and (tag == "svg" or tag == "img" and (fields.get("src") or fields.get("srcset"))):
+                self.content()
         if tag not in self.void:
-            self.open.append((tag, hidden, tag == "a" and (fields.get("href") or "").strip().lower() in (ROOT, ROOT + "/")))
+            if len(self.open) == self.deepest:
+                raise ValueError(f"more than {self.deepest} elements stand in each other")
+            ours = tag == "a" and (fields.get("href") or "").strip().lower() in (ROOT, ROOT + "/")
+            self.open.append((tag, hides, ours))
+            self.count.update({tag: 1, HIDES: hides, LINKS: ours})
         if tag in self.raw:
             self.set_cdata_mode(tag)
 
+    def handle_startendtag(self, tag, attrs):
+        """A slash ends no element of HTML. In a drawing it does."""
+        self.handle_starttag(tag, attrs)
+        if self.count["svg"] or self.count["math"]:
+            self.handle_endtag(tag)
+
     def handle_endtag(self, tag):
-        # An end tag also ends what stands open inside its element, but it does not reach out of a template.
-        for place in range(len(self.open) - 1, -1, -1):
-            if self.open[place][0] == tag:
-                del self.open[place:]
-                break
-            if self.open[place][0] == "template":
-                break
+        if tag == "template" or tag in self.formatting:
+            self.end({tag}, names("") if tag == "template" else self.scope)
+        elif tag in self.headings:
+            self.end(self.headings, self.scope)
+        elif tag in self.special:
+            self.end({tag}, self.scope - {tag} | {"li": {"ol", "ul"}, "p": {"button"}}.get(tag, set()))
+        else:
+            self.end({tag}, self.special)
 
     def handle_data(self, data):
-        if data.strip():
-            self.content(bool(self.open and self.open[-1][1]))
+        if self.count[LINKS] and data.strip():
+            self.content()
 
-    def content(self, hidden):
+    def content(self):
         """A word or a picture: with it a link to our site can be clicked, if its page does not hide it."""
-        self.found |= not hidden and any(ours for _, _, ours in self.open)
+        self.found |= bool(self.count[LINKS]) and not self.count[HIDES]
 
 
 def linked(source):
@@ -161,16 +211,15 @@ def members(family, readers):
 
 def start(address, get):
     """What is missing on a published start page, or None. One that sends the reader on to a page beside it is followed once."""
-    source = get(address)
-    onward = Page(source).redirects
-    if onward:
-        beside = re.fullmatch(r"0\s*;\s*(?i:url)=([a-z0-9-]+\.html)", onward[0])
-        if len(onward) != 1 or not beside:
+    page = Page(get(address))
+    if page.redirects:
+        beside = re.fullmatch(r"0\s*;\s*(?i:url)=([a-z0-9-]+\.html)", page.redirects[0])
+        if len(page.redirects) != 1 or page.based or not beside:
             return "sends the reader to another place"
-        source = get(address + beside[1])
-        if Page(source).redirects:
+        page = Page(get(address + beside[1]))
+        if page.redirects:
             return "sends the reader on twice"
-    return None if linked(source) else f"missing {ROOT}/"
+    return None if page.found else f"missing {ROOT}/"
 
 
 def inspect(repo, home, family):
@@ -205,8 +254,10 @@ def main(family=None):
         try:
             homes = pages()
             for name in unasked(homes):
-                print(f"{name}: no row in pack/family-rows.json asks for its link")
+                print(f"{name}: no row in {ROWS} asks for its link")
                 result = 2
+            if not homes:
+                raise ValueError(f"{ROWS}: no sibling is asked for a link")
         except (OSError, ValueError) as e:
             print(f"pages: refused ({e})")
             return 2

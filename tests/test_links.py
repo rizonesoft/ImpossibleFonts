@@ -150,15 +150,50 @@ class Links(unittest.TestCase):
 
     def test_siblings_are_asked_side_by_side(self):
         """One after the other took 14 seconds, and the probe of the plan has 10."""
-        together = threading.Barrier(links.READERS, timeout=5)
+        side = 6
+        together = threading.Barrier(side, timeout=5)
 
         def read(url, *rest):
-            if url in list(HOMES.values())[:links.READERS]:
+            if url in list(HOMES.values())[:side]:
                 together.wait()
             return self.read(url, *rest)
 
         with redirect_stdout(io.StringIO()):
             self.assertEqual(links.main(links.siblings.Siblings(get=read)), 0)
+
+    def test_nesting_as_in_the_standard(self):
+        seen = (f"<p hidden>old<div>{GOOD}</div>", f"<p hidden><span>old<ul><li>{GOOD}</ul>", f"<ul><li hidden>old<li>{GOOD}</ul>",
+                f"<dl><dt hidden>old<dd>{GOOD}</dl>", f"<table><tr hidden><td>old<tr><td>{GOOD}</table>", f"<div/>{GOOD}",
+                f"<svg hidden><g/></svg>{GOOD}", f'<div><a href="{URL}"></div>Fonts', f"<p hidden>old<hr>{GOOD}", f"<dl><button hidden></dl>{GOOD}", f"<h2 hidden>old</h3>{GOOD}", f"<h2><p hidden>old<h2>{GOOD}</h2>", f"<tr hidden>{GOOD}",
+                f"<button hidden>x<button>{GOOD}")
+        hidden = (f"<template/>{GOOD}", f"<div hidden/>{GOOD}", f"<p><b hidden>old<div>{GOOD}</div>", f"<div><i hidden>old</div>{GOOD}",
+                  f"<ul><li hidden>old<ul><li>{GOOD}</ul></ul>", f"<p hidden>old<b>{GOOD}</b>", f"<table hidden><tr><td><p>old<div>{GOOD}</div></table>",
+                  f"<p hidden><button><div>{GOOD}</div></button>", f"<li hidden><ul></li>{GOOD}", f"<b><p hidden>old</b>{GOOD}",
+                  f"<h2><div hidden>old<h2>{GOOD}</h2></div>", f"<template><p></template><div hidden>{GOOD}</div>")
+        for page in seen + hidden:
+            with self.subTest(page=page):
+                self.assertEqual(links.linked(page), page in seen)
+
+    def test_no_page_takes_long(self):
+        """A page of the largest size, whatever stands in it, is read or refused at once: no tag costs a walk through all others."""
+        with self.assertRaisesRegex(ValueError, "stand in each other"):
+            links.linked("<div>" * 1000000)
+        self.sources[HOMES[SDK]] = "<b>" * 600 + GOOD
+        self.assertIn(HOMES[SDK] + ": unreadable (more than 512", self.check(2))
+        walks = []
+
+        class Counted(list):
+            def __getitem__(self, place):
+                walks.append(place)
+                return super().__getitem__(place)
+
+        class Page(links.Page):
+            def feed(self, source):
+                self.open = Counted()
+                super().feed(source)
+
+        Page("<div>" * 500 + "</p><p>x</i>" * 5000)
+        self.assertLess(len(walks), 40000)  # Four for each tag. A walk through all of them for each is 2.5 million.
 
     def test_a_row_that_fits_no_member(self):
         rows = links.facts.document(links.CHECKOUT, "pack/family-rows.json", list)
@@ -191,6 +226,9 @@ class Links(unittest.TestCase):
             for form in ("<noscript><template></noscript><meta %s>", "<meta %s>", '<meta style="display:none" %s>', "<div hidden><meta %s></div>", "<meta hidden %s>", '<div style="opacity:0"><meta %s/></div>'):
                 self.sources[HOMES[BRAND] + "icons.html"] = form % f'http-equiv=" Refresh" content="0;url={onward}"' + GOOD
                 self.assertIn(HOMES[BRAND] + ": sends the reader on twice", self.check(1))
+        self.sources[HOMES[BRAND] + "icons.html"] = GOOD
+        self.sources[HOMES[BRAND]] = '<base href="https://example.org/"><meta http-equiv="refresh" content="0;url=icons.html">'
+        self.assertIn(HOMES[BRAND] + ": sends the reader to another place", self.check(1))
         for content in ("0;url=https://example.org/", "0;url=../x.html", "9"):
             self.sources[HOMES[BRAND]] = f'<meta http-equiv="refresh" content="{content}">'
             self.assertIn(HOMES[BRAND] + ": sends the reader to another place", self.check(1))
@@ -209,6 +247,12 @@ class Links(unittest.TestCase):
         rows = document(links.CHECKOUT, "pack/family-rows.json", list)
         with patch.object(links.facts, "members", return_value=members(links.CHECKOUT)), patch.object(links.facts, "document", return_value=rows * 2):
             self.assertIn("a sibling has two rows", self.check(2))
+        with patch.object(links.facts, "document", return_value=[]), patch.object(links.facts, "members", return_value=[]):
+            self.assertIn("pack/family-rows.json: no sibling is asked for a link", self.check(2))
+        family = members(links.CHECKOUT)
+        with patch.object(links.facts.rebuild, "child") as child, patch.object(links.facts, "members", return_value=family):
+            child.return_value.read_bytes.return_value = b"["
+            self.assertIn("pages: refused (pack/family-rows.json: not readable (Expecting value", self.check(2))
         moved = [dict(one, address="https://other.impossibleos.co/") if one["repository"].endswith(SDK) else one for one in members(links.CHECKOUT)]
         with patch.object(links.facts, "members", return_value=moved):
             self.assertEqual(links.pages()[SDK], "https://other.impossibleos.co/")
