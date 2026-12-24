@@ -178,6 +178,8 @@ class Links(unittest.TestCase):
         """A page of the largest size, whatever stands in it, is read or refused at once: no tag costs a walk through all others."""
         with self.assertRaisesRegex(ValueError, "stand in each other"):
             links.linked("<div>" * 1000000)
+        with self.assertRaisesRegex(ValueError, "more than 100000 tags"):
+            links.linked("<p>" * 1700000)
         self.sources[HOMES[SDK]] = "<b>" * 600 + GOOD
         self.assertIn(HOMES[SDK] + ": unreadable (more than 512", self.check(2))
         walks = []

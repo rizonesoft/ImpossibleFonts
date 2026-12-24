@@ -67,9 +67,11 @@ class Page(HTMLParser):
                    "td": (names("td th"), names("table tr")), "th": (names("td th"), names("table tr"))}
     headings = names("h1 h2 h3 h4 h5 h6")
     deepest = 512  # Browsers nest no deeper either.
+    most = 100000  # Tags in a page. It takes about two seconds to read as many.
 
     def __init__(self, source):
         super().__init__()
+        self.tags = 0
         self.open = []  # (tag, whether it hides what it holds, whether it is a link to our site)
         self.count = Counter()  # of the open tags, of those that hide and of our links, so that no tag costs a walk
         self.found = self.based = False
@@ -78,12 +80,19 @@ class Page(HTMLParser):
         self.close()
 
     def drop(self, place):
-        tag, hides, ours = self.open.pop(place)
-        self.count.subtract({tag: 1, HIDES: hides, LINKS: ours})
+        self.tally(*self.open.pop(place), -1)
+
+    def tally(self, tag, hides, ours, by):
+        self.count[tag] += by
+        self.count[HIDES] += by * hides
+        self.count[LINKS] += by * ours
 
     def end(self, ended, bounds):
         """End the last open element of these, with what stands open in it. It is not looked for beyond a bound."""
-        if not any(self.count[tag] for tag in ended):
+        for tag in ended:
+            if self.count[tag]:
+                break
+        else:
             return
         for place in range(len(self.open) - 1, -1, -1):
             if self.open[place][0] in ended:
@@ -97,6 +106,9 @@ class Page(HTMLParser):
                 return
 
     def handle_starttag(self, tag, attrs):
+        self.tags += 1
+        if self.tags > self.most:
+            raise ValueError(f"more than {self.most} tags")
         fields = dict(reversed(attrs))  # As in a browser, the first of two equal attributes counts.
         if not self.count["template"]:
             if tag == "meta" and (fields.get("http-equiv") or "").strip().lower() == "refresh":
@@ -128,7 +140,7 @@ class Page(HTMLParser):
                 raise ValueError(f"more than {self.deepest} elements stand in each other")
             ours = tag == "a" and (fields.get("href") or "").strip().lower() in (ROOT, ROOT + "/")
             self.open.append((tag, hides, ours))
-            self.count.update({tag: 1, HIDES: hides, LINKS: ours})
+            self.tally(tag, hides, ours, 1)
         if tag in self.raw:
             self.set_cdata_mode(tag)
 
