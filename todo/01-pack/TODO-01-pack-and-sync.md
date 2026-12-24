@@ -147,7 +147,9 @@ Each file gets a unique registry value. Each face gets an independently unique v
 
 ## 4. Links between the four sites
 
-> **Started:** 2026-12-15T21:04:36Z
+> **Started:** 2026-12-24T23:41Z
+
+**Corrected 2026-12-25:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-15T21:04:36Z; its review chain is kept as `docs/reviews/01-pack/D01-T01-s4-chain1.md`.
 
 `https://fonts.impossibleos.co/` is live since 2026-12-15. What remains is the links from the three sibling sites, asked for by message the same day.
 
@@ -157,19 +159,17 @@ Each file gets a unique registry value. Each face gets an independently unique v
 
 **Threat model:** CPython 3.13 and 3.14 on Linux and WSL. The checker reads public GitHub HTTPS responses as untrusted data without executing templates, checking out files, writing state or following arbitrary page links. Concurrent readers are independent. Local paths, links and special files are never opened from responses.
 
-**Corrected 2026-12-15:** Read each sibling at a single resolved main commit. Check its GitHub-rendered README and home source for a clickable HTTPS link to the Fonts root. The OS uses `gh-pages/index.html` with `project.json` substitutions, SDK uses `site/home.html` and Brand redirects from `site/index.html` to `site/icons.html`. Verify the redirect before checking its target. Bound requests by time and size, report each missing link by repository and path with exit 1, distinguish unreadable sources with exit 2 and return 0 only for all six links. Test removal in copies, a text-only mention, read failure and retry in `tests/test_links.py`.
-
-The OS owns its missing links under D00 T10 section 34 of its own plan. The first request was 1797363053056270-adde98 on 2026-12-15 at 19:30:53 UTC. Follow up only if still missing after 2026-12-22 at 19:30:53 UTC. Keep the live checkpoint open until the links are present.
-
-**Parked 2026-12-15 (owner):** The checker is built and only the OS links are missing, so the section waits on `impossible-os-links` and holds up no other section. The need is met by itself once `python3 tools/links.py` exits 0. Then close the remaining items and review the section.
-
-**Corrected 2026-12-15:** Accept an active HTML anchor with text or image and only `https://fonts.impossibleos.co` with optional trailing slash, ignoring scheme and host case. Exclude comments, hidden and inert subtrees. A GitHub repository link alone does not count. The OS plan names repository links in its README, so explicitly request the Fonts site alongside any repository link if still missing at follow-up.
-
-**Corrected 2026-12-15:** Brand’s published gallery at 3a1d406c is 4,902,447 bytes, exceeding the initial 4 MiB estimate. Use a 15-second deadline and 8 MiB maximum per response. Exit 2 takes precedence over 1, retaining every confirmed omission. Test all six independent removals and combined removals, invalid URLs and markup, incorrect and absent Brand redirects, OS template substitution, rendered README and immutable commit selection, timeouts, oversized and interrupted bodies, mixed failure and retry. After the deadline recheck live. Record a successful new Heliograph message ID with each still missing file and insertion line. Never remind for restored links. Unreadable sources or failed delivery remain pending.
-
 **Note 2026-12-22:** Impossible Brand moved to `https://brand.impossibleos.co/`, and its old address redirects. The links that this repository owes the family, and the automatic repair that the operator asked for on 2026-12-22, are in T03 §6. This section keeps the links that the siblings owe.
 
-**Corrected 2026-12-25:** `tools/links.py` changed with T03 §6, and this text had not. What holds now: the README of each sibling is read as GitHub renders it, at the newest commit of `main`. Its start page is read where a visitor sees it, at its public address, and not in its source (T03 §6, decision 23). So the templates, `project.json` and Brand's old redirect are read by nobody. No start page sends the reader on today. One that does is followed once, to a page beside it, and to no other place. The list of siblings comes from `pack/family-rows.json` and `site/family.json`: ten repositories and twenty links. The bounds are those of `tools/siblings.py`: 5 MiB and 10 seconds for a request, 50 seconds for a run. A page of more or a slower answer gives exit 2, never a pass.
+**What the checker proves (corrected 2026-12-25, in place of the paragraphs of 2026-12-15):** `tools/links.py` asks ten sibling repositories for twenty links: one in the README and one on the start page of each. The siblings come from `pack/family-rows.json` and their addresses from `site/family.json`.
+
+- **Where it reads:** the README as GitHub renders it, at the newest commit of `main`, and the start page at its public address, where a visitor sees it (T03 §6, decision 23). A start page that sends the reader on is followed once, to a page beside it, and that page may not send on again.
+- **What counts as a link:** an HTML anchor with text or a picture whose address is `https://fonts.impossibleos.co`, with or without the last slash and in any letter case. A link to the GitHub repository, to another page or over HTTP does not count.
+- **What the HTML hides does not count:** a comment, `hidden`, `inert`, a closed dialog, a template, and what stands in `script`, `style`, `textarea`, `title`, `noscript` or `iframe`.
+- **What is not judged:** the checker runs no page and reads no style. A link that only a style or a script hides counts as a link, and a refresh that only a script makes is not seen. The pages are our own family's, and only a browser could tell. Accepted limit.
+- **Bounds:** those of `tools/siblings.py`: 5 MiB and 10 seconds for a request, 50 seconds for a run.
+- **Answers:** exit 0 when all links are there, 1 when one is missing, 2 when a page could not be read. What is missing is named also when another page is silent.
+- **The need `impossible-os-links`** is met by itself when the checker exits 0. The probe of the plan has 10 seconds, so six siblings are asked side by side, and the login of `gh` on this PC is used where `GH_TOKEN` is not set. It goes to the API of GitHub alone.
 
 **Build order:**
 
@@ -178,7 +178,7 @@ The OS owns its missing links under D00 T10 section 34 of its own plan. The firs
 
 - [x] Set the custom domain and enforce HTTPS on GitHub Pages. Done when: `https://fonts.impossibleos.co/` answers 200 and the old address redirects. Cheaper substitute: a link from the old address. Already shipped: 7f543cd.
 - [x] Change the address in `README.md`, `site/index.html` and the repository page. Done when: no published file names `rizonesoft.github.io/ImpossibleFonts`. Cheaper substitute: leaving both. Already shipped: 7f543cd.
-- [x] Write `tools/links.py`, which reads the README and the start page of Impossible OS, SDK and Brand from their main branches. Done when: it lists each missing link and exits 1. Cheaper substitute: looking once.
+- [x] Write `tools/links.py`, which reads the README and the start page of each sibling as the paragraph above says. Done when: `tests/test_links.py` takes out each of the twenty links in turn, and each time the page is named with exit 1. Cheaper substitute: looking once.
 - [x] Ask again by `helio` for each link that is missing a week after the first message. Done when: the message names the file and the line the link belongs in. Cheaper substitute: editing the sibling.
 - [x] Publish the links to the four new sites (request 1798058744445470-56369e), `site.json` with the commit (1798057112047573-504533) and the wallpaper pin (1798054539746370-5e8879) with `tools/site_live.py`. Done when: main is pushed, `tools/site_live.py` finds no differences, and each request is answered with the commit, the key `["wallpapers", "commit"]` and the owner `ImpossibleWallpapers`. Cheaper substitute: an answer before the site is live.
 - [x] Commit: `site: the four sites link to each other`
