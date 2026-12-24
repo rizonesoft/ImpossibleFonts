@@ -116,14 +116,18 @@ class Links(unittest.TestCase):
         self.assertTrue(links.linked(f'<a href="{URL}" href="/other">Fonts</a>'))
         for page in (f"<div hidden><p>old</div>{GOOD}", f"<ul hidden><li>one<li>two</ul>{GOOD}", f"<p hidden>old<p>{GOOD}"):
             self.assertTrue(links.linked(page), page)
-        hiding = ("display:none", "color:red; DISPLAY : none !important", "visibility:hidden", "opacity:0", "opacity:0.0;", "content-visibility:hidden",
-                  "/* a */display:/* b */none")
-        for style in hiding:
-            self.assertFalse(links.linked(f'<div style="{style}">{GOOD}</div>'), style)
-            self.assertFalse(links.linked(GOOD.replace("<a ", f'<a style="{style}" ')), style)
-            self.assertTrue(links.linked(f'<div style="{style}">old</div>{GOOD}'), style)
-        for style in ("display:block", "opacity:0.5", "--display:none", "opacity:01"):
-            self.assertTrue(links.linked(f'<div style="{style}">{GOOD}</div>'), style)
+        # No style is worked out: with one around the only link the page is not judged, and another link is still enough.
+        for style in ("display:none", "opacity:-1", "display:var(--x,none)", "display:none;display:block", "color:red"):
+            for page in (f'<div style="{style}">{GOOD}</div>', GOOD.replace("<a ", f'<a style="{style}" '), GOOD.replace("Fonts", f'<b style="{style}">Fonts</b>')):
+                with self.assertRaisesRegex(ValueError, "stands under an inline style"):
+                    links.linked(page)
+                self.assertTrue(links.linked(page + GOOD), page)
+            self.assertFalse(links.linked(f'<div hidden style="{style}">{GOOD}</div>'))
+            self.sources[HOMES[SDK]] = f'<div style="{style}">{GOOD}</div>'
+            self.assertIn(HOMES[SDK] + ": unreadable (its link to", self.check(2))
+        self.sources[HOMES[SDK]] = GOOD
+        self.assertFalse(links.linked(f'<a href="{URL}"><a href="/other">Fonts</a>'))
+        self.assertFalse(links.linked(f'<a href="/x"><div hidden>{GOOD}</div></a>'))
         self.assertFalse(links.linked(f"<dialog>{GOOD}</dialog>"))
         self.assertTrue(links.linked(f"<dialog open>{GOOD}</dialog>"))
         for page in (f"<div hidden><p>old{GOOD}</div>", f"<div hidden><template></div>{GOOD}</template></div>", f"<div hidden></p>{GOOD}</div>"):
@@ -181,8 +185,9 @@ class Links(unittest.TestCase):
         self.sources[HOMES[BRAND] + "icons.html"] = "no link"
         self.assertIn(HOMES[BRAND] + ": missing", self.check(1))
         for onward in ("y.html", "https://example.org/"):
-            self.sources[HOMES[BRAND] + "icons.html"] = f'<meta http-equiv="refresh" content="0;url={onward}">' + GOOD
-            self.assertIn(HOMES[BRAND] + ": sends the reader on twice", self.check(1))
+            for form in ("<meta %s>", '<meta style="display:none" %s>', "<div hidden><meta %s></div>", "<meta hidden %s>", '<div style="opacity:0"><meta %s/></div>'):
+                self.sources[HOMES[BRAND] + "icons.html"] = form % f'http-equiv=" Refresh" content="0;url={onward}"' + GOOD
+                self.assertIn(HOMES[BRAND] + ": sends the reader on twice", self.check(1))
         for content in ("0;url=https://example.org/", "0;url=../x.html", "9"):
             self.sources[HOMES[BRAND]] = f'<meta http-equiv="refresh" content="{content}">'
             self.assertIn(HOMES[BRAND] + ": sends the reader to another place", self.check(1))

@@ -16,6 +16,7 @@ ROOT = "https://fonts.impossibleos.co"
 CHECKOUT = Path(__file__).resolve().parents[1]
 OWNER, OURS = "rizonesoft/", "ImpossibleFonts"
 READERS = 6  # siblings asked at the same time
+SEEN, STYLED, HIDDEN, INERT = range(4)  # how the inside of an element is seen; the stronger one wins
 
 
 def pages():
@@ -54,54 +55,60 @@ class Page(HTMLParser):
     # A start tag of these ends an open element of the same kind, whose own end tag may be left out.
     ends_itself = frozenset(["p", "li", "option", "dt", "dd", "tr", "td", "th"])
 
-    unseen = re.compile(r"(?:^|;)\s*(?:display\s*:\s*none|(?:content-)?visibility\s*:\s*(?:hidden|collapse)|opacity\s*:\s*0*(?:\.0*)?%?)"
-                        r"\s*(?:!\s*important\s*)?(?:;|$)", re.I)
-
     def __init__(self, source):
         super().__init__()
-        self.hidden = []
-        self.anchor = False
-        self.found = False
+        self.open = []  # (tag, how what it holds is seen, whether it is a link to our site)
+        self.found = self.styled = False
         self.redirects = []
         self.feed(source)
         self.close()
 
     def handle_starttag(self, tag, attrs):
         fields = dict(reversed(attrs))  # As in a browser, the first of two equal attributes counts.
-        if self.hidden and self.hidden[-1] == tag and tag in self.ends_itself:
-            self.hidden.pop()
-        # What the page itself hides. A style sheet can hide a link too, and none is read here.
-        hides = "hidden" in fields or "inert" in fields or (tag == "dialog" and "open" not in fields)
-        if self.hidden or tag in self.inert or hides or self.unseen.search(re.sub(r"/\*.*?\*/", "", fields.get("style") or "", flags=re.S)):
-            if tag not in self.void:
-                self.hidden.append(tag)
-            return
-        if tag == "meta" and (fields.get("http-equiv") or "").lower() == "refresh":
-            self.redirects.append(fields.get("content") or "")
-        if tag == "a":
-            self.anchor = (fields.get("href") or "").strip().lower() in (ROOT, ROOT + "/")
-        if tag == "img" and self.anchor and fields.get("src"):
-            self.found = True
+        around = self.open[-1][1] if self.open else SEEN
+        if around != INERT and tag == "meta" and (fields.get("http-equiv") or "").strip().lower() == "refresh":
+            self.redirects.append(fields.get("content") or "")  # It works in a hidden place too.
+        if self.open and self.open[-1][0] == tag and tag in self.ends_itself:
+            self.open.pop()
+            around = self.open[-1][1] if self.open else SEEN
+        if tag == "a":  # No link stands in another one. The new one ends it, and what is open in it stays open.
+            self.open = [(name, seen, ours and seen == INERT) for name, seen, ours in self.open]
+        own = INERT if tag in self.inert else HIDDEN if "hidden" in fields or "inert" in fields or (tag == "dialog" and "open" not in fields) \
+            else STYLED if (fields.get("style") or "").strip() else SEEN
+        seen = max(around, own)
+        ours = tag == "a" and (fields.get("href") or "").strip().lower() in (ROOT, ROOT + "/")
+        if tag == "img" and fields.get("src"):
+            self.content(seen)
+        if tag not in self.void:
+            self.open.append((tag, seen, ours))
 
     def handle_endtag(self, tag):
-        if self.hidden:
-            # An end tag also ends what stands open inside its element, but it does not reach out of a template or script.
-            for place in range(len(self.hidden) - 1, -1, -1):
-                if self.hidden[place] == tag:
-                    del self.hidden[place:]
-                    break
-                if self.hidden[place] in self.inert:
-                    break
-        elif tag == "a":
-            self.anchor = False
+        # An end tag also ends what stands open inside its element, but it does not reach out of a template or script.
+        for place in range(len(self.open) - 1, -1, -1):
+            if self.open[place][0] == tag:
+                del self.open[place:]
+                break
+            if self.open[place][0] in self.inert:
+                break
 
     def handle_data(self, data):
-        if self.anchor and not self.hidden and data.strip():
-            self.found = True
+        if data.strip():
+            self.content(self.open[-1][1] if self.open else SEEN)
+
+    def content(self, seen):
+        """A word or a picture: with it a link to our site can be clicked, if it is seen."""
+        if any(ours for _, _, ours in self.open):
+            self.found |= seen == SEEN
+            self.styled |= seen == STYLED
 
 
 def linked(source):
-    return Page(source).found
+    """Whether a page has a link to our site that it does not hide. A link under an inline style can be seen or not, and no
+    style is worked out here, so a page that has no other link cannot be judged. Style sheets are not read."""
+    page = Page(source)
+    if page.styled and not page.found:
+        raise ValueError(f"its link to {ROOT}/ stands under an inline style, so look at the page")
+    return page.found
 
 
 class Once:
