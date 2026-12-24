@@ -157,7 +157,7 @@ Each file gets a unique registry value. Each face gets an independently unique v
 **Needs:** impossible-os-links
 **Surface:** no
 
-**Threat model:** CPython 3.13 and 3.14 on Linux and WSL. What GitHub and the public sites under `impossibleos.co` answer is untrusted data: it is bounded in size and time, never run and never written, and no redirect leaves the family. An answer that is broken off, too long, too slow or no text is unreadable and gives exit 2. So does a family file of this checkout that is unreadable or malformed, by name. Readers side by side share only the answers of one run.
+**Threat model:** CPython 3.13 and 3.14 on Linux and WSL. The checker reads public GitHub HTTPS responses as untrusted data without executing templates, checking out files, writing state or following arbitrary page links. Concurrent readers are independent. Local paths, links and special files are never opened from responses.
 
 **Note 2026-12-22:** Impossible Brand moved to `https://brand.impossibleos.co/`, and its old address redirects. The links that this repository owes the family, and the automatic repair that the operator asked for on 2026-12-22, are in T03 §6. This section keeps the links that the siblings owe.
 
@@ -169,6 +169,7 @@ Each file gets a unique registry value. Each face gets an independently unique v
 - **What the HTML hides does not count:** a comment, `hidden`, `inert`, a closed dialog, a template, and what stands in `script`, `style`, `textarea`, `title`, `noscript` or `iframe`.
 - **What is not judged:** the checker runs no page and reads no style. A link that only a style or a script hides counts as a link, and a refresh that only a script makes is not seen. The pages are our own family's, and only a browser could tell. Accepted limit.
 - **Bounds:** those of `tools/siblings.py`: 5 MiB and 10 seconds for a request, 50 seconds for a run.
+- **What is refused:** the public sites under `impossibleos.co` are read as untrusted as GitHub is. An answer that is broken off, too long, too slow or no text is unreadable and gives exit 2, and no redirect of a server is followed. A family file of this checkout that is unreadable or malformed gives exit 2 too, by name.
 - **Answers:** exit 0 when all links are there, 1 when one is missing, 2 when a page could not be read. What is missing is named also when another page is silent. The last lines say what to do: whom to ask and for which line, or to run it again and how to lift the limit of GitHub.
 - **The need `impossible-os-links`** is met by itself when the checker exits 0. The probe of the plan has 10 seconds, so six siblings are asked side by side, and the login of `gh` on this PC is used where `GH_TOKEN` is not set. It goes to the API of GitHub alone. On a slow day the probe can end first. Then the need reads as not met, which is the safe answer, and the next query asks again.
 
