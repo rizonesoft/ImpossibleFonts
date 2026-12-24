@@ -214,6 +214,8 @@ class Live(unittest.TestCase):
         self.members = [dict(name=n, short=n, repository="rizonesoft/" + n, address=f"https://{n.lower()}.impossibleos.co/",
                              linked=n == "Iodine", header=n == "Iodine") for n in ("Iodine", "Sudoku")]
         self.write(facts.FAMILY, json.dumps(self.members, indent=1) + "\n")
+        self.write("pack/family-rows.json", '[\n {"kind": "live", "owner": "ImpossibleFonts", "consumer": "Iodine", "to": "https://iodine.impossibleos.co/"},\n'
+                   ' {"kind": "docs", "owner": "ImpossibleFonts", "consumer": "ImpossibleFonts", "to": "README.md"}\n]\n')
         part = "<!-- facts:{} --><!-- /facts -->".format
         self.write(facts.README, "# Fonts\n" + "\n".join(map(part, sorted(facts.PARTS[facts.README]))) + "\n")
         self.write(facts.INDEX, '<h1>Fonts</h1>\n<a class="commit" href="https://github.com/rizonesoft/ImpossibleFonts/commits/main">commit main</a>\n<h3 class="group">Sans</h3><article class="card sans" id="argon">' + part("card argon")
@@ -486,6 +488,41 @@ class Live(unittest.TestCase):
         self.assertEqual(self.main("repair")[0], 0)
         self.assertEqual(self.published(), 1)
         self.assertFalse(self.gh.issues["1"]["open"])
+
+    def test_somebody_pushes_during_the_repair(self):
+        """The check of the site takes half an hour, and a push in that time is no fault. The next run does the work."""
+        self.spoil()
+        real = live.run
+
+        def run(*args):
+            work = self.top / "other"
+            if not work.exists():
+                self.git("clone", "-q", str(self.remote), str(work))
+                (work / "notes.txt").write_text("new")
+                self.git("add", ".", cwd=work)
+                self.git("commit", "-qm", "newer", cwd=work)
+                self.git("push", "-q", "origin", "HEAD:main", cwd=work)
+            return real(*args)
+
+        with patch.object(live, "run", run):
+            code, out = self.main("repair")
+        self.assertEqual((code, self.published(), self.gh.issues), (0, 0, {}), out)
+        self.assertIn("DEFERRED", out)
+        self.assertNotIn("VERIFIED", out)
+        self.git("reset", "-q", "--hard", "HEAD^")  # The next run starts from a new checkout.
+        self.git("pull", "-q", "origin", "main")
+        self.recovers()
+
+    def test_a_member_that_is_linked_gets_its_row(self):
+        self.pages["/sudoku.impossibleos.co/"] = b"page"
+        self.gh.private["rizonesoft/Sudoku"] = {"private": False}
+        before = (self.root / "pack/family-rows.json").read_text().splitlines()
+        code, out = self.main("repair")
+        self.assertEqual((code, self.published()), (0, 1), out)
+        self.assertEqual(self.git("show", "main:pack/family-rows.json", cwd=self.remote).splitlines(), [
+            *before[:2], ' {"kind": "live", "owner": "ImpossibleFonts", "consumer": "Sudoku", "to": "https://sudoku.impossibleos.co/"},', *before[2:]])
+        self.assertEqual(self.main("repair")[0], 0)
+        self.assertEqual(self.published(), 1)
 
     def test_each_stop_is_told(self):
         listing = self.pages["/live/site.json"]

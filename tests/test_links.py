@@ -18,8 +18,11 @@ BRAND = "ImpossibleBrand"
 OS = "impossible-os"
 SDK = "ImpossibleSDK"
 IODINE = "Iodine"
+# The members that were linked when this was written. A newer one is linked by the daily job, and is read from the list.
 HOMES = {OS: "https://impossibleos.co/", SDK: "https://sdk.impossibleos.co/", BRAND: "https://brand.impossibleos.co/",
          IODINE: "https://iodine.impossibleos.co/", "Screensavers": "https://screensavers.impossibleos.co/",
+         **{one["repository"].split("/")[1]: one["address"] for one in links.facts.members(links.CHECKOUT)
+            if one["linked"] and one["repository"] != "rizonesoft/ImpossibleFonts"},
          **{f"Impossible{name}": f"https://{name.lower()}.impossibleos.co/" for name in ("Icons", "Cursors", "Wallpapers", "Sounds")}}
 READMES = [f"{repo}/README.md" for repo in HOMES]
 PAGES = READMES + list(HOMES.values())

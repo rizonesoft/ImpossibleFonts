@@ -91,6 +91,18 @@ def rows(root, data=None):
     return found
 
 
+def with_members(root):
+    """The table with a row of kind live for each linked member that has none: a site that we link is one that links us."""
+    lines, have = guides.plain(root, ROWS).decode("utf-8").splitlines(), facts.document(root, ROWS, list)
+    there = {row["consumer"] for row in have if row["kind"] == "live"}
+    after = max(at for at, row in enumerate(have, 1) if row["kind"] == "live" and row["consumer"] != OURS)
+    if len(lines) != len(have) + 2:
+        raise ValueError(f"{ROWS} has one row on each line")
+    lines[after + 1:after + 1] = [f' {json.dumps(dict(kind="live", owner=OURS, consumer=one["repository"].removeprefix(OWNER), to=one["address"]))},'
+                                  for one in facts.members(root) if one["linked"] and one["repository"].removeprefix(OWNER) not in there]
+    return ("\n".join(lines) + "\n").encode()
+
+
 def value(document, key):
     for part in key:
         document = document[part]
@@ -176,7 +188,7 @@ def equal_files(root, listed, family):
         for blob in ours.keys() & theirs.keys():
             for name in ours[blob]:
                 path, short = theirs[blob], one["repository"].removeprefix(OWNER)
-                if re.search(r"(?:^|/)(?:LICENSE|OFL|CODE_OF_CONDUCT)[^/]*$", name) or path.rsplit("/", 1)[-1] in ("CODE_OF_CONDUCT.md", "LICENSE"):
+                if re.search(r"(?:^|/|-)(?:LICENSE|OFL|CODE_OF_CONDUCT)[^/]*$", name) or path.rsplit("/", 1)[-1] in ("CODE_OF_CONDUCT.md", "LICENSE"):
                     continue
                 if not any(row["kind"] == "copy" and (name + "/").startswith((row["to"] if row["consumer"] == OURS else row["from"]).rstrip("/") + "/")
                            for row in listed):
@@ -422,15 +434,16 @@ def tell(found, send, folder):
     return failed
 
 
-LANES = {"impossible-os": "impossible/main", "ImpossibleSDK": "impossible/apps", "ImpossibleBrand": "impossible/brand",
-         **{f"Impossible{name}": f"impossible/{name.lower()}" for name in ("Icons", "Cursors", "Wallpapers", "Sounds")},
-         "Iodine": "impossible/iodine", "Screensavers": "impossible/screensavers"}
+LANES = {"impossible-os": "impossible/main", "ImpossibleSDK": "impossible/apps"}
+
+
+def lane(other):
+    """The lane of a sibling: the name of its repository, except for the two that have another."""
+    return LANES.get(other) or "impossible/" + other.removeprefix("Impossible").lower()
 
 
 def helio(other, subject, text, key):
-    if other not in LANES:
-        return False
-    done = subprocess.run(["helio", "tell", LANES[other], subject[:120], "--key", key], input=text, capture_output=True, text=True, timeout=60)
+    done = subprocess.run(["helio", "tell", lane(other), subject[:120], "--key", key], input=text, capture_output=True, text=True, timeout=60)
     return done.returncode == 0
 
 

@@ -34,7 +34,7 @@ LIMIT, DEADLINE = 64 * 1024 * 1024, 120  # Bytes and seconds of one page.
 OUTPUT, PATIENCE = 8 * 1024 * 1024, 1800  # Bytes and seconds of one command.
 JOB, TELLING = 70 * 60, 10 * 60  # Seconds for the whole work, and for writing the issue after it. site-live.yml allows 90 minutes.
 # What the job may write and commit. A font, a specimen, a guide and a version are for a person.
-OWN = re.compile(r"README\.md|site/(?:index\.html|family\.json|[a-z0-9-]+/index\.html|type/[a-z0-9-]+/[^/]+\.woff2|"
+OWN = re.compile(r"README\.md|pack/family-rows\.json|site/(?:index\.html|family\.json|[a-z0-9-]+/index\.html|type/[a-z0-9-]+/[^/]+\.woff2|"
                  r"assets/(?:tiles/[a-z0-9-]+\.woff2|none\.woff2|showcase\.(?:js|css)))|"
                  r"identity/impossible-fonts/(?:banner-(?:light|dark)\.png|inputs\.json)")
 SOURCES = ("site", ".github/workflows/pages.yml")  # What a publication is made of.
@@ -259,9 +259,13 @@ def generated(listed):
 
     Returns the names of the changed files and what could not be made. A part that fails leaves nothing behind."""
     import facts
+    import family_rows
     faults = []
     if (ROOT / facts.FAMILY).read_bytes() != listed:
         put(ROOT / facts.FAMILY, listed)
+    rows = family_rows.with_members(ROOT)
+    if (ROOT / family_rows.ROWS).read_bytes() != rows:
+        put(ROOT / family_rows.ROWS, rows)
     wrong = tool("tools/site.py", "build")
     foreign = [name for name in changes() if not OWN.fullmatch(name)]
     if wrong or foreign:
@@ -391,10 +395,14 @@ def tell(faults, title=TITLE, tool="site_live.py repair"):
         gh("issue", "close", number, "-R", REPO)
 
 
+def newest():
+    git("fetch", "-q", "origin", "main")
+    return git("rev-parse", "origin/main")
+
+
 def current():
     """Whether the checkout is still the newest main."""
-    git("fetch", "-q", "origin", "main")
-    return git("rev-parse", "HEAD") == git("rev-parse", "origin/main")
+    return git("rev-parse", "HEAD") == newest()
 
 
 def report(text):
@@ -445,7 +453,13 @@ def repair(faults, at):
         at("the push")
         git("add", "--", *names, *digests)
         git("commit", "-qm", "site: numbers and family links brought up to date by the scheduled check")
-        git("push", "-q", "origin", "HEAD:main")
+        try:
+            git("push", "-q", "origin", "HEAD:main")
+        except OSError:
+            if git("rev-parse", "origin/main") == newest():
+                raise
+            aside()  # Somebody pushed after the look at the checkout.
+            return False
         print("repaired and pushed:", ", ".join(sorted({*names, *digests})))
     at("the comparison with the live site")
     wrong = faults_of_site()

@@ -229,9 +229,12 @@ class Rows(unittest.TestCase):
         family = siblings.Siblings(get=net, token="")
         self.assertEqual(tool.equal_files(self.root, ROWS, family), [])
         (self.root / "pack/taken.svg").write_text("<svg/>" * 50)
+        (self.root / "site/Indium-OFL.txt").parent.mkdir(exist_ok=True)
+        (self.root / "site/Indium-OFL.txt").write_text("licence " * 50)
         self.save()
         blob = self.git("rev-parse", "HEAD:pack/taken.svg").strip()
-        net.trees["ImpossibleBrand", NEW] = {"icons/a.svg": blob}
+        # The text of a licence is the same wherever the work goes, so it needs no row.
+        net.trees["ImpossibleBrand", NEW] = {"icons/a.svg": blob, "fonts/OFL.txt": self.git("rev-parse", "HEAD:site/Indium-OFL.txt").strip()}
         family = siblings.Siblings(get=net, token="")
         self.assertEqual(tool.equal_files(self.root, ROWS, family),
                          ["pack/taken.svg: the same file as icons/a.svg of ImpossibleBrand, and no row in pack/family-rows.json"])
@@ -496,7 +499,8 @@ class States(Rows):
         for _ in range(2):  # A row that their map lacks is theirs to add, although the copy is ours.
             tool.tell([(family, "changed", f"1 differences: pin one: {tool.LACKS}")], send, folder)
         self.assertEqual((len(sent), sent[-1][0]), (5, "ImpossibleSDK"))
-        self.assertEqual(set(tool.LANES), {row["consumer"] if row["owner"] == tool.OURS else row["owner"] for row in ROWS} - {tool.OURS})
+        self.assertEqual([tool.lane(name) for name in ("impossible-os", "ImpossibleSDK", "ImpossibleBrand", "Calculator")],
+                         ["impossible/main", "impossible/apps", "impossible/brand", "impossible/calculator"])
 
     def test_an_outage_counts_after_a_day(self):
         path, row, day = self.root / "build/state.json", ROWS[0], 86400
