@@ -1,4 +1,4 @@
-<!-- guide: sources="tools/rebuild.py tools/stage.py tools/speed.py" digest=f3967958c95ce0543a4eb9a4 reviewed=2026-12-24 -->
+<!-- guide: sources="tools/rebuild.py tools/stage.py tools/speed.py" digest=813b5885c95ce0543a4eb9a4 reviewed=2026-12-24 -->
 # Rebuilding measured families
 
 ## Run the sans build
