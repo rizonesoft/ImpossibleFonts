@@ -14,6 +14,7 @@
  {"kind": "live", "owner": "ImpossibleFonts", "consumer": "ImpossibleSounds", "to": "https://sounds.impossibleos.co/"},
  {"kind": "live", "owner": "ImpossibleFonts", "consumer": "Iodine", "to": "https://iodine.impossibleos.co/"},
  {"kind": "live", "owner": "ImpossibleFonts", "consumer": "Screensavers", "to": "https://screensavers.impossibleos.co/"},
+ {"kind": "live", "owner": "ImpossibleFonts", "consumer": "Calculator", "to": "https://calculator.impossibleos.co/"},
  {"kind": "live", "owner": "ImpossibleFonts", "consumer": "ImpossibleFonts", "to": "https://fonts.impossibleos.co/"},
  {"kind": "live", "owner": "ImpossibleFonts", "consumer": "ImpossibleFonts", "to": "https://github.com/rizonesoft/ImpossibleFonts"},
  {"kind": "made", "owner": "ImpossibleFonts", "from": "tools/identity.py", "consumer": "ImpossibleFonts", "to": "identity/impossible-fonts", "args": ["banner"]},

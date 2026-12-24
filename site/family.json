@@ -68,7 +68,7 @@
   "short": "Calculator",
   "repository": "rizonesoft/Calculator",
   "address": "https://calculator.impossibleos.co/",
-  "linked": false,
+  "linked": true,
   "header": false
  },
  {

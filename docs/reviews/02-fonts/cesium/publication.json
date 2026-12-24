@@ -17,23 +17,23 @@
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "685ab2592959c0c6e0588d3a2027f349aad29c7cc2be6111049510d17c2d9b78",
-    "5a058bdb6644d399e4f9276ab4b1311fe9e7ab72ef72925e15d105a8b827cb65"
+    "c1fd6ca7cac8da72abbb583d0d0d453e5b589d960753d527db86a9c954ff555f"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "8acf1d69e8d8bb72277482f25edbcb0af631b7ece72f8e901e42498e574fcb10",
-    "4df7f1fd8b6db61fea36c283a53f889b416a0bb7e6a96ffb267b58422e5c7d90"
+    "616adfb7a04fab0af3fa4296d93bdf1f04ada65f965988998f1d155fcfae33f0"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "80503aece30f078f5c528babe73bc996bfff8d714e1eae38686b9899b0b70f91",
-    "b2b4825aa786e3356a51b7c3adf8c21bb4ffdc924582f3054d39d87f87bdeb1c"
+    "2f47451785a7c10011dd4f05263c5075e3029a94dcb80de97c6d154df937c983"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "691590214d4772af7154d4e503204561f4f9ea7069a54f14ce11259f6e0b1d39",
-    "e379003f9d29c791a5ad99d152afe272e78b7e2493dc579271bcd90ea3ff98a0"
+    "1100c8b52e9d9603defd0a388deca69e37e32db22703934cca3e9a26be55bd43"
   ],
   "docs/reviews/02-fonts/serif/publication.json": [
     "d3e307f82974fbbcf075d038aa6c5105bbef0b4feb66578a26a0e5bab698045a",
-    "39e0396318c8d276417f69528e804aba624f5fbdd45ea64bf310f37c66e4b338"
+    "bbd67ce30e5a472f79636512a4965ec78b8746eb8abfd88d585f7576a5eee5aa"
   ],
   "docs/widths.md": [
     "1665e740a809c978efd5665aa132a1427fffb7a9aa8be5f5444b36f43fa9c968",
@@ -141,7 +141,7 @@
   ],
   "site/index.html": [
     "dc484b9841efac202ac2845943ce3addccb0cca8d69c965a59185f0491cc10c0",
-    "1d3dce5ce1ed28b11fc4464bd1fac2531b86e7a3f101f138a9b4cd99052e3c84"
+    "f373880e16f5da5d1a4eb286ed55ff060a4fe9302f214bcef11318c2757d0bb1"
   ],
   "substitution/45-impossible-os-fonts.conf": [
     "b9d70ce713e9449ab55f6873ac90362933cb4ffc2446a50cf1092768343f95c8",
