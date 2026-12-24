@@ -12,6 +12,8 @@ import tempfile
 from fontTools.ttLib import TTFont
 import uharfbuzz as hb
 
+from source_serif_fit import crowded, misplaced
+
 ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / "families/calcium"
 OLD = ROOT / "tests/fixtures/calcium"
@@ -97,6 +99,25 @@ class Calcium(unittest.TestCase):
             with self.assertRaises(AssertionError):
                 self.metadata(font, prior)
 
+    def test_letters_keep_the_bearings_of_the_donor(self):
+        # Until 1.101 each letter was pushed and narrowed until its tails fitted into its advance: gaps opened
+        # before an italic er, and the Bulgarian te lost half its width.
+        for style in STYLES:
+            italic, bold = "Italic" in style, "Bold" in style
+            with self.subTest(style=style), TTFont(HOME / f"fonts/ttf/Calcium-{style}.ttf") as tt:
+                cmap, font = tt.getBestCmap(), shaper(tt)
+                groups = (("el", GREEK), ("ru", CYRILLIC), ("bg", CYRILLIC), ("sr", CYRILLIC), ("mk", CYRILLIC))
+                for lang, chars in groups:
+                    names = {c: tt.getGlyphName(shape(font, c, lang)[0][0]) for c in chars}
+                    chars = [c for c in chars if lang in ("el", "ru") or names[c] != cmap[ord(c)]]
+                    self.assertGreaterEqual(len(chars), 1)
+                    self.assertEqual(misplaced(tt, names.get, chars, lang, italic, bold), [], lang)
+                self.assertEqual(crowded(tt, lambda text, lang: shape(font, text, lang), groups), [])
+                glyph = tt["glyf"][cmap[ord("р")]]
+                glyph.coordinates.translate((60, 0))
+                glyph.recalcBounds(tt["glyf"])
+                self.assertEqual(misplaced(tt, lambda c: cmap[ord(c)], "рн", "ru", italic, bold), ["р"])
+
     def test_previous(self):
         rows = (OLD / "SHA256SUMS").read_text().splitlines()
         self.assertEqual(len(rows), 4)
@@ -145,7 +166,7 @@ class Calcium(unittest.TestCase):
                                      shape(old, sample, "en", **features), (lang, tag))
         localized = {}
         for lang, chars, local in (("el", GREEK, ""), ("ru", CYRILLIC, ""),
-                                   ("bg", CYRILLIC, "ИЙЛФЍвджзклфю" if italic else "ИЙЛФЍвгджзийклнптфцчшщъьюѝ"),
+                                   ("bg", CYRILLIC, "ИЙЛФЍвджзклфю" if italic else "ИЙЛФЍвгджзийклнпфцчшщъьюѝ"),
                                    ("sr", CYRILLIC, "бгдпт" if italic else "б"),
                                    ("mk", CYRILLIC, "бгдпт" if italic else "б")):
             for c in chars:
@@ -360,7 +381,7 @@ class Calcium(unittest.TestCase):
     def test_publication_text(self):
         for p in (HOME / "docs/README.md", HOME / "specimen/index.html", ROOT / "site/calcium/index.html"):
             text = p.read_text()
-            for term in ("Native readers have yet to review", "1.101", "Source Serif 4", "794", "781", "771"):
+            for term in ("Native readers have yet to review", "1.102", "Source Serif 4", "794", "781", "771"):
                 self.assertIn(term, text, p.name)
             self.assertNotIn("no Greek or Cyrillic", text)
         for p in (HOME / "specimen/index.html", ROOT / "site/calcium/index.html"):

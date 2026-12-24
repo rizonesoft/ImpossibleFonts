@@ -1,5 +1,5 @@
-<!-- guide: sources="pack/families.json#families.calcium pack/bases.json#calcium families/calcium/source/build_calcium.py families/calcium/source/build_calcium_1100.py families/calcium/source/build_carbon.py families/calcium/source/finish_new.py families/calcium/source/respace.py" digest=41f7830a0c0ee63fd7d6f346dc48f9d6d171381d10b0bfa8bfddeee5 reviewed=2026-12-23 -->
-# Calcium 1.101
+<!-- guide: sources="pack/families.json#families.calcium pack/bases.json#calcium families/calcium/source/build_calcium.py families/calcium/source/build_calcium_1100.py families/calcium/source/build_carbon.py families/calcium/source/finish_new.py families/calcium/source/respace.py" digest=3998def10c0ee63fd7d6f34694de5762d171381d10b0bfa8bfddeee5 reviewed=2026-12-24 -->
+# Calcium 1.102
 
 [Current pack checks](../../../docs/quality/calcium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
@@ -7,7 +7,7 @@
 
 Calcium is a document serif for files that ask for **Cambria**. The direct comparisons cover Regular, Italic, Bold and Bold Italic.
 
-- Version: 1.101 (19 December 2026). See Version history at the end.
+- Version: 1.102 (23 December 2026). See Version history at the end.
 - Base: **Caladea 1.001** by Andrés Torresi and Carolina Giovagnoli (Huerta Tipográfica), from the official
   Google Fonts repository (github.com/google/fonts, `ofl/caladea`). Caladea is described as metric-compatible
   with Cambria, but measured against Cambria 6.99 it is not (see Metric compatibility with Cambria). From 1.100,
@@ -15,7 +15,7 @@ Calcium is a document serif for files that ask for **Cambria**. The direct compa
 - Licence: SIL Open Font License 1.1 (see `../OFL.txt`). Caladea's licence names no Reserved Font Name, and
   Calcium uses its own name anyway. Caladea's copyright line is kept, with "Modifications (c) 2026
   Rizonetech / Impossible OS" added. The copyright and designer fields still credit Caladea's designers.
-- Manufacturer Rizonetech / Impossible OS (rizonetech.com), vendor ID `RZNT`, font revision 1.101.
+- Manufacturer Rizonetech / Impossible OS (rizonetech.com), vendor ID `RZNT`, font revision 1.102.
 
 ## Styles
 
@@ -182,7 +182,7 @@ sit centred on the capitals instead of on the lowercase letters, so "(SALE – 5
 | Characters | 435 (430 italics) | 794 in every style |
 | Glyphs | 464 Regular and Bold, 459 italics | 904 Regular, 903 Bold, 892 Italic and Bold Italic |
 
-### Greek and Cyrillic in 1.101
+### Greek and Cyrillic
 
 Microsoft lists Armenian, Cyrillic, Greek and Latin and Windows code pages 1250, 1251, 1252, 1253, 1254, 1257 and 1258 for [Cambria](https://learn.microsoft.com/en-us/typography/font-list/cambria). Calcium retains Latin including Vietnamese and Pinyin. The lists below draw on the [Greek](https://www.unicode.org/Public/MAPPINGS/VENDORS/MICSFT/WINDOWS/CP1253.TXT) and [Cyrillic](https://www.unicode.org/Public/MAPPINGS/VENDORS/MICSFT/WINDOWS/CP1251.TXT) mappings. Coverage excludes Armenian and polytonic Greek and makes no promise of complete code pages.
 
@@ -190,7 +190,7 @@ Microsoft lists Armenian, Cyrillic, Greek and Latin and Windows code pages 1250,
 - Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian share a set of 96 Cyrillic letters in upper and lower case. АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ ЂЃЄЅІЇЈЉЊЋЌЍЎЏҐ абвгдеёжзийклмнопрстуфхцчшщъыьэюя ђѓєѕіїјљњћќѝўџґ
 - Additional characters include the Greek question mark, tonos, dialytika tonos and ano teleia (U+037E, U+0384, U+0385 and U+0387) and the Ukrainian apostrophe U+02BC. The apostrophe and Bulgarian Ѝ and ѝ supplement the Windows Cyrillic list.
 
-Source Serif 4 supplies both scripts under the SIL OFL 1.1. See the project and Adobe notices in [OFL.txt](../OFL.txt). The recipe matches cap and x heights to Calcium, fits accents and descenders inside the Windows line box and adjusts donor kerning to the new spacing. Set the text language to select Bulgarian, Serbian and Macedonian forms through `locl`. Native readers have yet to review these alphabets.
+Source Serif 4 supplies both scripts under the SIL OFL 1.1. See the project and Adobe notices in [OFL.txt](../OFL.txt). The recipe matches cap and x heights to Calcium, fits accents and descenders inside the Windows line box and adjusts donor kerning to the new spacing. The letters keep the bearings of Source Serif 4, so the tail of an italic letter may reach past its own width, and the kerning floor compares ink where both letters have some. Set the text language to select Bulgarian, Serbian and Macedonian forms through `locl`. In upright Bulgarian text, т keeps its plain form. The m-shaped form would need twice the width that Cambria gives this letter. Native readers have yet to review these alphabets.
 
 ## OpenType features
 
@@ -237,6 +237,7 @@ values, which matching Cambria's line spacing needs. Nothing else changed. The o
 - **The middle dot** now has Cambria's width in all four styles (in 1.000 Caladea's italic middle dot was 4 units wide).
 - **No fi/fl ligatures in Regular and Bold.** Caladea draws them, but turning `liga` on would change line
   breaks, because the ligature is narrower than f + i.
+- **Upright Bulgarian т** keeps its plain form, because the m-shaped form does not fit into the width.
 - **Still missing:** Armenian, polytonic Greek, currency signs ₡ ₪ ₭ ₮ ₴ ₵ ₹ ₼ ₾ and other rarer ones; a mark on top
   of another mark when typed as separate combining accents on a capital with a horn (the finished letters work).
 
@@ -294,6 +295,7 @@ The collection index is the [README](../../../README.md) at the repository root.
 
 ## Version history
 
+- **1.102 (23 December 2026)** spaces Greek and Cyrillic evenly. In the italics, letters with a tail such as р, у, б and Т had been pushed aside and narrowed until the tail fitted into their own width. In upright Bulgarian text, т no longer takes a form squeezed to half its width. Advances, line metrics and the other letters are unchanged.
 - **1.101 (19 December 2026)** adds 170 characters across all four styles. Regular matches Cambria’s advances for all 781 shared characters. Bold, Italic and Bold Italic match for 771 shared characters each.
 - **1.100 (15 December 2026):** measured against Cambria 6.99 and 6.98. Regular spaced to Cambria's exact widths (all 611
   shared characters); all four styles use Cambria's line spacing and 2048 units per em; default figures are tabular as

@@ -3,20 +3,54 @@ from copy import deepcopy
 from pathlib import Path
 from itertools import product
 
+from fontTools.misc.bezierTools import quadraticPointAtT
 from fontTools.misc.roundTools import otRound
 from fontTools.otlLib.builder import buildLookup, buildPairPosGlyphs, buildSingleSubstSubtable, buildValue
 from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.basePen import decomposeQuadraticSegment
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables as ot
+import numpy as np
 import uharfbuzz as hb
 
 GREEK = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρςστυφχψωΆΈΉΊΌΎΏάέήίόύώΪΫϊϋΐΰ"
 UPPER = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯЂЃЄЅІЇЈЉЊЋЌЍЎЏҐ"
 CYRILLIC = UPPER + UPPER.lower()
 PUNCT = ";΄΅·ʼ"
+
+
+# A regional form that must shrink below this part of its natural width gives way to the plain letter.
+NARROWEST = 0.75
+# The kerning floor compares ink on rows this far apart, in font units.
+ROW = 32
+
+
+def edges(glyphs, name, rows):
+    """The first and last ink of a glyph on each row, reaching one row up and down. An empty row holds infinities."""
+    pen = DecomposingRecordingPen(glyphs)
+    glyphs[name].draw(pen)
+    left, right = np.full(len(rows), np.inf), np.full(len(rows), -np.inf)
+    here = first = None
+    for op, args in pen.value:
+        if op == "moveTo":
+            here = first = args[0]
+            continue
+        for points in decomposeQuadraticSegment(args) if op == "qCurveTo" else [args or (first,)]:
+            line = [here, *points] if len(points) == 1 else [
+                quadraticPointAtT(here, *points, t / 12) for t in range(13)]
+            for (x0, y0), (x1, y1) in zip(line, line[1:]):
+                i, j = np.searchsorted(rows, sorted((y0, y1)))
+                if i < j:
+                    x = x0 + (rows[i:j] - y0) * (x1 - x0) / (y1 - y0)
+                    left[i:j], right[i:j] = np.minimum(left[i:j], x), np.maximum(right[i:j], x)
+            here = points[-1]
+    wide = np.pad(left, 1, constant_values=np.inf), np.pad(right, 1, constant_values=-np.inf)
+    return (np.minimum.reduce([wide[0][:-2], left, wide[0][2:]]),
+            np.maximum.reduce([wide[1][:-2], right, wide[1][2:]]))
+
 
 
 def register(table, script, feature, subtables, language=None):
@@ -124,14 +158,16 @@ def extend(font, ref, style, *, layout=None, partner=None, defer=False):
         source[original].draw(outlines)
         bounds = BoundsPen(None)
         outlines.replay(bounds)
-        left, bottom, right, top = bounds.bounds
+        _, bottom, _, top = bounds.bounds
         sy = scales["x" if c.islower() else "H"]
         width = source[original].width
         advance = ref["widths"][str(cp)]
-        # Preserve the donor's optical centre and cap compression at the ink boundary.
-        sx = min(sy, (advance - 92) / (right - left))
+        # Keep the donor's own bearings. The tail of an italic letter reaches past its advance by design, and a letter
+        # that is moved or narrowed until its tail fits stands apart from its neighbours.
+        sx = min(sy, advance / width)
+        if suffix and sx < sy * NARROWEST:
+            return None
         offset = (advance - width * sx) / 2
-        offset = max(46 - left*sx, min(offset, advance - 46 - right*sx))
         pen = TTGlyphPen(None)
         outlines.replay(TransformPen(pen, (sx, 0, 0, sy, offset, 0)))
         glyph = pen.glyph()
@@ -166,13 +202,17 @@ def extend(font, ref, style, *, layout=None, partner=None, defer=False):
             [(alt, _)] = shape(c, lang)
             if alt != mapping[ord(c)]:
                 name = add(c, alt, ".locl" + tag.strip())
-                substitutions[defaults[c]] = name
+                if name:
+                    substitutions[defaults[c]] = name
         variants[lang] = substitutions
         if not defer:
             register(layout["GSUB"].table, "cyrl", "locl", [buildSingleSubstSubtable(substitutions)], tag)
 
     font.setGlyphOrder(glyf.glyphOrder)
     font["post"].extraNames = []
+    rows = np.arange(-ref["win"][1], ref["win"][0], ROW) + 0.5
+    glyphs = font.getGlyphSet()
+    ink = {name: edges(glyphs, name, rows) for name in factors}
     for script, chars, languages in (("grek", GREEK, ("el",)), ("cyrl", CYRILLIC, ("ru", "bg", "mk", "sr"))):
         pairs = {}
         for lang in languages:
@@ -185,12 +225,12 @@ def extend(font, ref, style, *, layout=None, partner=None, defer=False):
                 if len(pair) != 2:
                     continue
                 delta = otRound((pair[0][1] - plain[a]) * min(factors[left], factors[right]))
-                # Leave ink space even at the tightest pair.
-                gap = metrics[left][0] - glyf[left].xMax + glyf[right].xMin
+                # Leave ink space even at the tightest pair, measured where both letters have ink.
+                gap = metrics[left][0] + float((ink[right][0] - ink[left][1]).min())
                 # Interpolation rounds the advance and both ink edges
                 # independently. Reserve two units across variable masters.
                 minimum = 58 if defer or partner is not None else 56
-                delta = max(minimum - gap, delta)
+                delta = max(otRound(minimum - gap) if np.isfinite(gap) else delta, delta)
                 if defer:
                     adjustments[left, right] = delta
                     continue

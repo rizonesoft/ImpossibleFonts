@@ -1,5 +1,5 @@
-<!-- guide: sources="pack/families.json#families.germanium pack/bases.json#germanium families/germanium/source/build_germanium.py families/germanium/source/build_germanium_1100.py families/germanium/source/respace.py" digest=0d0b2fc062052c4cb6afa77922e7624cbfddeee5 reviewed=2026-12-23 -->
-# Germanium 1.103
+<!-- guide: sources="pack/families.json#families.germanium pack/bases.json#germanium families/germanium/source/build_germanium.py families/germanium/source/build_germanium_1100.py families/germanium/source/respace.py" digest=445368ed62052c4cb6afa779b034527ebfddeee5 reviewed=2026-12-24 -->
+# Germanium 1.104
 
 [Current pack checks](../../../docs/quality/germanium.md) cover all installed faces. Earlier validation records below describe the builds tested at the time.
 
@@ -7,7 +7,7 @@
 
 Germanium is a serif for articles, web pages, email and e-books that ask for **Georgia**. It builds on Gelasio and Source Serif 4.
 
-- Version: 1.103 (21 December 2026). See Version history at the end.
+- Version: 1.104 (23 December 2026). See Version history at the end.
 - Base: **Gelasio** 1.008 (variable, weight 400 to 700) by Eben Sorkin / Sorkin Type, from the official
   Google Fonts repository (github.com/google/fonts, `ofl/gelasio`). Gelasio is designed to be metric compatible with Georgia; checked against Georgia itself, it was off in
   a few places, which 1.100 fixes (see Metric compatibility).
@@ -108,7 +108,7 @@ Germanium maps 1,077 characters. Alongside Latin and Vietnamese, it supports mon
 - Cyrillic includes АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ and ЂЃЄЅІЇЈЉЊЋЌЍЎЏҐ.
 - Punctuation includes U+037E, U+0384, U+0385, U+0387 and U+02BC.
 
-All four paired styles match all 69 monotonic Greek letters and 94 shared Cyrillic letters. Georgia lacks Ѝ, ѝ and the modifier letter apostrophe in those styles. Germanium spaces the accented letters like И and и and keeps its existing apostrophe. Bulgarian, Serbian and Macedonian forms depend on the language supplied to the shaping engine.
+All four paired styles match all 69 monotonic Greek letters and 94 shared Cyrillic letters. Georgia lacks Ѝ, ѝ and the modifier letter apostrophe in those styles. Germanium spaces the accented letters like И and и and keeps its existing apostrophe. Bulgarian, Serbian and Macedonian forms depend on the language supplied to the shaping engine. The letters keep the bearings of Source Serif 4, so the tail of an italic letter may reach past its own width, and the kerning floor compares ink where both letters have some. In upright Bulgarian text, т keeps its plain form. The m-shaped form would need twice the width that Georgia gives this letter.
 
 OpenType features: aalt, c2sc, case, ccmp, dnom, frac, liga, lnum, locl, numr, onum, ordn, pnum, sinf,
 smcp, subs, sups, tnum, zero, localized Cyrillic forms, plus kerning and mark positioning from Gelasio.
@@ -144,6 +144,7 @@ smcp, subs, sups, tnum, zero, localized Cyrillic forms, plus kerning and mark po
   in Regular) and overhangs its neighbours, as Georgia's does. The spacing cedilla ¸ and ogonek ˛ sit in
   Georgia's much wider spaces. ℅ is scaled down slightly.
 - **Clipping in older Windows apps.** Accented capitals and low descenders can lose edge pixels in GDI applications.
+- Upright Bulgarian т keeps its plain form, because the m-shaped form does not fit into the width.
 - Small caps cover Latin. Greek, Cyrillic and the micro sign µ keep their ordinary forms.
 
 ## Install
@@ -202,6 +203,8 @@ Changed when the ten families were checked against each other:
 The collection index is the [README](../../../README.md) at the repository root.
 
 ## Version history
+
+- 1.104 spaces Greek and Cyrillic evenly. In the italics, letters with a tail such as р, у, б and Т had been pushed aside and narrowed until the tail fitted into their own width. In upright Bulgarian text, т no longer takes a form squeezed to half its width. Advances, line metrics and the other letters are unchanged.
 
 - 1.103 adds monotonic Greek and Cyrillic from Source Serif 4.
 

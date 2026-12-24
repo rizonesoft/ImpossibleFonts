@@ -9,7 +9,7 @@ import ttfautohint
 import respace as R
 
 FAMILY = "Germanium"
-VERSION = "1.103"
+VERSION = "1.104"
 VENDOR = "RZNT"
 DESCRIPTION = ("Germanium is a modified version of Gelasio (SIL OFL 1.1) for Impossible OS. "
                "It adds Latin small capitals, Greek and Cyrillic with Source Serif 4 and hinted static fonts.")

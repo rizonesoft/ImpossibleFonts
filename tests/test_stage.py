@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import stage
 
-PUBLISHERS = ("calcium", "cesium", "display", "francium", "germanium", "iodine", "limits", "nickel", "serif", "variable")
+PUBLISHERS = ("calcium", "cesium", "display", "francium", "germanium", "iodine", "limits", "nickel", "serif", "source_serif", "variable")
 
 
 class Stage(unittest.TestCase):

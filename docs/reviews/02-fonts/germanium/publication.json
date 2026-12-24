@@ -1,35 +1,35 @@
 {
   "CHANGELOG.md": [
     "b1d84a1697ae005e526bdc685c2a91dbb923a671928f1a979e7b276264cbfbb8",
-    "f57ca5387f846b6121bf92fe21a2e543c720a31d0c5f83ded8329f893d052299"
+    "65ff7bc0ce327057c7ce7b1b432ce1f714cd4e680c690163529021694818feaa"
   ],
   "README.md": [
     "f5521473feb7f5c489332c971e6ab262e3173bf38bfe2f373e48a12239343fd0",
-    "876e59cef95a1ebacabb638e7f8f55234391ed75c80a24fdc0f3a8feb50634f6"
+    "6ee19dada410a5507b326159a784d8e284dcdd8ec177c3ce7cb652aaecca439f"
   ],
   "docs/collection/README.md": [
     "0889a6c519bf423c78edf8ebf2f7f3529b3a143590b6c8c0004291445473e790",
-    "1569a05ef0480f6363776508ed20ba854bc649b45bd61e66f37ccdf5e4966b23"
+    "c1193f05fa7a7aea02c044a4cf6b4fc2af0c53b34eb508ed8e93a8f990d716bf"
   ],
   "docs/quality/germanium.md": [
     "c9720a40ba421f8b298302203110cd0c7c1d6d90a00602acc135fbdfdb314106",
-    "071135f7300e9877d99c12cf9e86ee942930690dc041b192cbb28ad5afe67a0c"
+    "e7ae09b2b41a3fb64b59ab9cd9d7644868811bf110880ecc3ff32fc3ec9f9469"
   ],
   "docs/quality/ledger.json": [
     "79721d47daacff314135b8e4ff537b044b97745105252e23a2deda29d433593c",
-    "d7916fc1be0094b254aaf42956a1eb50ca4bec21880479fc4e12f2ae1aa6b4de"
+    "fa93da8171d6359669047c3852cc0558aa09e0be919d3cc2d66de949074f9105"
   ],
   "docs/rebuild.md": [
     "763337cd86cfaa7d76955b2b60ec8be59bcab9d1231b12b8510fc39eec37bd96",
-    "41f9a599051b84380dbb3c1e5bc1f5880d5fbdc740c0b48befc17fe518ef3ea6"
+    "d8c577a096ac6a3c87c0f021a2d27d522b57e4ad0624a2e77f7fe8a14aad6890"
   ],
   "docs/reviews/02-fonts/calcium/publication.json": [
     "c0124dd8bf132d14a8946726b40817ce9c4a93ecb57a97eec21a415e50fe7686",
-    "6580bd9da02f5ec17801e632b7fd12f5ffab72a1398813e6fb490f42b36bc123"
+    "54280218c339ffc818ff8fd91a5015604993d4ae714b9f30240033b3d647eab5"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "d89fb592527817372478b56df9b49dc603fd0f9f36195283217f0518d7e9bc35",
-    "b4e31dc64558cac56307da6271b88747166e41e8f0b97e05d7318ca616921859"
+    "b25eb2ee1920570f9910a0525e74ac84506934c0637baa4eb838344e281b683a"
   ],
   "docs/reviews/02-fonts/windows/README.md": [
     "c3b5124001cef321faa6ed6dc445c66a8f9a00666043342147c59272347d457b",
@@ -41,7 +41,7 @@
   ],
   "docs/widths.md": [
     "6252e514854e10f26fbfcf35a37a78dd118848115b5a270fea80a3c8082705eb",
-    "ae759b228a82174d4eefbb7ba4a5779d8bf21c1801732a80797e84c60d863ef5"
+    "07bda258d99d4dd975494f056bca2e891f7b3b32665040f263a73b06c2f98c57"
   ],
   "families/germanium/OFL.txt": [
     "3afdc205a8e9802aad15a70d1accae8a7c696650d577c2c99d7c73c66f2c8653",
@@ -49,91 +49,91 @@
   ],
   "families/germanium/docs/README.md": [
     "b4a62446e45768cb58325ead5518e4427899593c367bb15a04a438e508a78629",
-    "7179982591af3be0ee67bacdeaa64b371db2e4aa9b3ee7a8c0ae80f97f5ab6dd"
+    "9ff0836e39c55366e93754db975a9cbd61fa6a0f1b91f68b4f311a25e7b47eff"
   ],
   "families/germanium/fonts/ttf/Germanium-Bold.ttf": [
     "e4f75cab286fa96c1883eb440ac859c7385d62291f0ac81d6b1749b6d6d07c85",
-    "b25b96b41dc5dba2e0a01ad1c2140362b0652e9de9dc6f29ab9107c41a563319"
+    "00c80240a65954a73966ae43143ad45222cb17c3f72e01d945b370f85f002ef0"
   ],
   "families/germanium/fonts/ttf/Germanium-BoldItalic.ttf": [
     "868c533460d5591701dfd2152567d252611d46b6abac2c28a31595fbf7d0974d",
-    "f9b3de6502c8d9cce9d70aa285d9b95d1481131bc1115b52d99d662464b70780"
+    "f9d337e1acf9e1daae585f7c3115b94dbb143b90e53c66422ed191f3a6ecf505"
   ],
   "families/germanium/fonts/ttf/Germanium-Italic.ttf": [
     "59aebe7e290f9a54c9905d23559b44710f7f1629870f6a88a9ef2260a4da01f1",
-    "f2cf0bcf1787dc17a03adfa410188a7c0ef607314d345519b28c5b5070b36f0b"
+    "31db94370859f8f5de8d32d862175aef3c3e8a1b64f5ba5a1558c4fa3b898dce"
   ],
   "families/germanium/fonts/ttf/Germanium-Medium.ttf": [
     "458271367d05f9a18dbbbec5a26e0650d6922affa03fd85d51106c7e164b36de",
-    "54ace6243f0952c948d02be0823a024ffff7a0f4f768683635f5ec55a23eb9a3"
+    "0e5e35ab1a89eb990ebe8bf7ea60c98d0a814f2ce1edff63b27b250777dd4915"
   ],
   "families/germanium/fonts/ttf/Germanium-MediumItalic.ttf": [
     "0c82cf4200e00c0545c00b641b101e1830f1c90b34d2e1334dd3d17834d67a30",
-    "a11f02c343b698e1ee7b8e88eaabddb312036dfde5b53f491250a6f354b4cc8a"
+    "ec43b8b0becf7a704ee31c47f1ea5c56686ef6e9d34714f86aada77954e5d3c7"
   ],
   "families/germanium/fonts/ttf/Germanium-Regular.ttf": [
     "e9feef3fe3916b472d00404be99425815cd352297f0272b7bc380a38aef8889e",
-    "9a782aa0dbfdb203a376cc78945425fa009be785fb9c1ab62c1a448ec704d73c"
+    "908a6ff082cc73d73ab8e5a031c156be7c1909ad3ba5f70227a6995da0a065db"
   ],
   "families/germanium/fonts/ttf/Germanium-SemiBold.ttf": [
     "35cd323d53d9867d33e435222c1e2ab5c0d55c6001b6d08aae56a72e701f303d",
-    "94d80fa9865102d11e9533c053f286306e972abc04c0095d34edb2065e2a7aff"
+    "5576519ae52787486402c5d56a20dfcd107f4e7b68619217f26f2f0306e5fd2c"
   ],
   "families/germanium/fonts/ttf/Germanium-SemiBoldItalic.ttf": [
     "f7d1319eaa0a5484d5f89a1dd56a7f761c7a149359b6ae06427c47a68e8bc130",
-    "aaff89eea7b714852141319084919cebf21aca8404de481303d8d55e0bd6ca72"
+    "6f9353319965b434c3e8cac5fdd0da0ec8a47f04f8266ee9c6cc5ac4ded4d8c6"
   ],
   "families/germanium/fonts/variable/Germanium-Italic[wght].ttf": [
     "6300ebd7ed501365eee978ab604e589bd2971e189f3910d903e7d4b0e7cb85a0",
-    "d2a9aaabb6f70978fa5721b6e01713a006e3a180efa5296063a5a4875bf8e6db"
+    "8c69f33c3ac55bb2b827b8125051bc552c68f1a46f26710e1299e9b922c8d927"
   ],
   "families/germanium/fonts/variable/Germanium[wght].ttf": [
     "336e146c3a41450b4080ae7370fd05e847734a9eff7404441a80e3ba2d47f8a5",
-    "d9753a86a53246f8f9a309f50e67a927c16b5a86a22e9c6b3eda0bf2a6c61694"
+    "094139f1e3549bc86a1d7c5a885dd8a8670e511c010261509e45e727117ae010"
   ],
   "families/germanium/fonts/woff2/Germanium-Bold.woff2": [
     "f94d0978e86e4937a2972767d2c722c8519231ba70dc08e141522ca46d52b4f6",
-    "cdf01e8f930eebdf52991f08ed6b083c7ae25c940125ab7c99335c56fa861937"
+    "f8e079b4de9913c2e596f2f320acc9b5cdae10f30529c36f6d4758538a880d60"
   ],
   "families/germanium/fonts/woff2/Germanium-BoldItalic.woff2": [
     "0baa590ebcae5ecd4dfc3ca780d957cbd98cf2aa8d67e6f8366e122f439446e5",
-    "55e4b0bba30ab818d204752031c040416fa29a79c71145f31c8e54e392264420"
+    "fc057a817633cd06f15cf9fc90f3f02acd5c2b33c0032a5df9ca79f227f3293b"
   ],
   "families/germanium/fonts/woff2/Germanium-Italic.woff2": [
     "81dc6a7611a14a47e13bdc8b7cc3f94feab2a4e216fe1b3918fb15da8f5d45a4",
-    "be23db2b832be45161fc7b1b9ba5cb3d36db6596bf95fe415ab57074bf643745"
+    "80955a47c0a30e236d6df92649d2e6ff2dd5b70e28c5d4d8d0055d5a6d114add"
   ],
   "families/germanium/fonts/woff2/Germanium-Italic[wght].woff2": [
     "9553ecdba1a018435d2387a27a54d491fd2b68b16528c698003d3ede0fd09904",
-    "808ed6fafbcad83c2587f6234f52a679a8d4ba5c7e8607aa70740cc52c022571"
+    "cfcb3eff3b8742c54e152b7ab6dcd4d9ee692c6630e6d6c0dd95b5b1c2afc0d0"
   ],
   "families/germanium/fonts/woff2/Germanium-Medium.woff2": [
     "33d7199c85dc229b8ceb47271a771e3499cd58760d485478e327716c222248f8",
-    "f414717b3c9253a59500bfc654cec421203d13cffc4e7666b2fbb35789646e4d"
+    "d3eaae4878c6478f947c5b89a4bf900af0092630ddb13da49376edbea9108cde"
   ],
   "families/germanium/fonts/woff2/Germanium-MediumItalic.woff2": [
     "b0511cdddb0a7278a282a7422e2c900b2cd62f672eb4f47780851c850b58d7d9",
-    "45c7cb7f7d6f7c3d71fe1a74e43fad702c08c108bb7f616024e3617ddd5ee111"
+    "7e7b8aa1e298918766de3271d96ddc8a229357f8059739571030f81763bdbdcb"
   ],
   "families/germanium/fonts/woff2/Germanium-Regular.woff2": [
     "b36e7249a2f5a9d1aef4681211b3cc8a412a6a77a5c9622864f2796bc002868f",
-    "e4c1b5762bbd7866e9ad8e14a674b8ff8c261a5130c285f6cf5806df76802d74"
+    "1b5c636bee98c55deed391159cb708ebc0ac8d7bcc8953ac44fae864f6177abf"
   ],
   "families/germanium/fonts/woff2/Germanium-SemiBold.woff2": [
     "dec8ae2b82f0190fc02a02877319b1c12e2bf937b65208c8d7d67fbc4d0037bc",
-    "ecdc299ba362f7f73e8d9b39bc72e829e72ba5a2e8157cec8e0c40646685eae1"
+    "b364469cd9bcc496dd5cf79ed50115c5582f1db1c9115d15753fa3e2860d7456"
   ],
   "families/germanium/fonts/woff2/Germanium-SemiBoldItalic.woff2": [
     "edfc599e3a901e89528cfcd577cf4ad4df7789f51bec9a499f74bc4c790a3e7a",
-    "755d4cc6edbe88c7ca9700b637e6065f50e3ae9084c1852c5b60e02246192377"
+    "f2df18b4d7ee151596b71115816f6ea52db02c3b74008ca8067207bf33c65ce7"
   ],
   "families/germanium/fonts/woff2/Germanium[wght].woff2": [
     "f7a685f8e255491cbafb838833920433ad41bb8ccb3a08afb892c2e29962e7e5",
-    "63b50ee27c9da85800f8f94617d7b0a33c4d28238c82e3ebb04f00a378d365c6"
+    "bac80c19688027b5ebaeab97d533950e9963875e57bc28d34ee37090995e6ff6"
   ],
   "families/germanium/source/README.md": [
     "5b8140171e93a0e842c53042760923644fde628c10d958701bab4e5a96779bb8",
-    "be42f0a552134f59c3fb5a8284b86a5355dd083ade673a00dacbab9010776001"
+    "9e79f6c712f011e521ed25ce1020df48b7bbd1cc8b4244996d5e06d88485f820"
   ],
   "families/germanium/source/template.html": [
     "79cbae9127959d529b56989c668149b64cb850ae42985e5a6e561b6b138da90f",
@@ -141,15 +141,15 @@
   ],
   "families/germanium/specimen/f/Germanium-Italic-VF.woff2": [
     "9553ecdba1a018435d2387a27a54d491fd2b68b16528c698003d3ede0fd09904",
-    "808ed6fafbcad83c2587f6234f52a679a8d4ba5c7e8607aa70740cc52c022571"
+    "cfcb3eff3b8742c54e152b7ab6dcd4d9ee692c6630e6d6c0dd95b5b1c2afc0d0"
   ],
   "families/germanium/specimen/f/Germanium-VF.woff2": [
     "f7a685f8e255491cbafb838833920433ad41bb8ccb3a08afb892c2e29962e7e5",
-    "63b50ee27c9da85800f8f94617d7b0a33c4d28238c82e3ebb04f00a378d365c6"
+    "bac80c19688027b5ebaeab97d533950e9963875e57bc28d34ee37090995e6ff6"
   ],
   "families/germanium/specimen/index.html": [
     "92332a3c3384dd8f1f577ffae166b902326b7899a630c8fde1b9e42529dd89a8",
-    "7a07f7cd90a3d24f247c09e731cfd91d7dfab51fc1b819b51ea03be18b09b7ad"
+    "88f257dc8aa2f618a6085401655bf9c3251effe78585efea02a363643eaf1c52"
   ],
   "families/germanium/substitution/46-impossible-os-germanium.conf": [
     "8f3f465cd9c70ba5eda099c00521c75086242146e68ba39e55d807a7a4d6add7",
@@ -169,11 +169,11 @@
   ],
   "pack/families.json": [
     "7cc5237f1ad7da9866ea6582568c117cad2e63d3fc4692a72f6676f6731793f7",
-    "cfa3e7ad2724ddd7a5aba3054bd67507d6744f5e81c918f7806f359010127e38"
+    "247a8b06608a7e1f463fe932157a0f352ac594c799b7d8396a45b1ba18432ba9"
   ],
   "site/assets/fonts/Germanium-Regular.woff2": [
     "b36e7249a2f5a9d1aef4681211b3cc8a412a6a77a5c9622864f2796bc002868f",
-    "e4c1b5762bbd7866e9ad8e14a674b8ff8c261a5130c285f6cf5806df76802d74"
+    "1b5c636bee98c55deed391159cb708ebc0ac8d7bcc8953ac44fae864f6177abf"
   ],
   "site/assets/fonts/licences/Germanium-OFL.txt": [
     "3afdc205a8e9802aad15a70d1accae8a7c696650d577c2c99d7c73c66f2c8653",
@@ -185,63 +185,63 @@
   ],
   "site/germanium/f/Germanium-Italic-VF.woff2": [
     "9553ecdba1a018435d2387a27a54d491fd2b68b16528c698003d3ede0fd09904",
-    "808ed6fafbcad83c2587f6234f52a679a8d4ba5c7e8607aa70740cc52c022571"
+    "cfcb3eff3b8742c54e152b7ab6dcd4d9ee692c6630e6d6c0dd95b5b1c2afc0d0"
   ],
   "site/germanium/f/Germanium-VF.woff2": [
     "f7a685f8e255491cbafb838833920433ad41bb8ccb3a08afb892c2e29962e7e5",
-    "63b50ee27c9da85800f8f94617d7b0a33c4d28238c82e3ebb04f00a378d365c6"
+    "bac80c19688027b5ebaeab97d533950e9963875e57bc28d34ee37090995e6ff6"
   ],
   "site/germanium/index.html": [
     "7b4125cf4f8783a21b4c9592c4da5c337be5ddbd23bcc435baa7517d81d79efb",
-    "d5ca79dd9d772e1c4afb649c3f51df9835c427a98e200580ed33a4e968b109e0"
+    "7a765bd95605efbe625df76ce8a6c89f5b5749b19e6f94cd5bfd2e05755d4c40"
   ],
   "site/index.html": [
     "77f48f795d35223ed70f57f0483705cee28805514085450f193a38c24463104f",
-    "0cc7b723062b1b2482a55aee41afc52d638153c0fcfcb80a1bedc7747b5d9549"
+    "b8157939ce7a7bff60020aee0866c4a4fcfdbd6c607b75206bd2d2541ea907bb"
   ],
   "substitution/45-impossible-os-fonts.conf": [
     "66170bfbfb5cc91982f1cc5c5f0d3a59ffb774214b59ee3daaee6369d218446d",
-    "1895ad8432c5900397b8c9a770bc83f0ca5921e5fa00b71537382c5fce37bbf5"
+    "051ec78768adac2ce6ad35524f7e17760c86a0b0a66e1f222eef68d0eab84215"
   ],
   "substitution/impossible-os-font-substitutes.reg": [
     "4028e5431e07b5ce187995f4d2db29fea2db9116ea35c9d177211c795d18f711",
-    "788044a9214e79689ae083b3a4c477599ef6100c093707e60a8c19d741dea112"
+    "d837c3df567ba53fbadb2e798f41e8d9e4bee6ec1ecb0feae9cdf43428205abc"
   ],
   "system/Germanium-Bold.ttf": [
     "e4f75cab286fa96c1883eb440ac859c7385d62291f0ac81d6b1749b6d6d07c85",
-    "b25b96b41dc5dba2e0a01ad1c2140362b0652e9de9dc6f29ab9107c41a563319"
+    "00c80240a65954a73966ae43143ad45222cb17c3f72e01d945b370f85f002ef0"
   ],
   "system/Germanium-BoldItalic.ttf": [
     "868c533460d5591701dfd2152567d252611d46b6abac2c28a31595fbf7d0974d",
-    "f9b3de6502c8d9cce9d70aa285d9b95d1481131bc1115b52d99d662464b70780"
+    "f9d337e1acf9e1daae585f7c3115b94dbb143b90e53c66422ed191f3a6ecf505"
   ],
   "system/Germanium-Italic.ttf": [
     "59aebe7e290f9a54c9905d23559b44710f7f1629870f6a88a9ef2260a4da01f1",
-    "f2cf0bcf1787dc17a03adfa410188a7c0ef607314d345519b28c5b5070b36f0b"
+    "31db94370859f8f5de8d32d862175aef3c3e8a1b64f5ba5a1558c4fa3b898dce"
   ],
   "system/Germanium-Medium.ttf": [
     "458271367d05f9a18dbbbec5a26e0650d6922affa03fd85d51106c7e164b36de",
-    "54ace6243f0952c948d02be0823a024ffff7a0f4f768683635f5ec55a23eb9a3"
+    "0e5e35ab1a89eb990ebe8bf7ea60c98d0a814f2ce1edff63b27b250777dd4915"
   ],
   "system/Germanium-MediumItalic.ttf": [
     "0c82cf4200e00c0545c00b641b101e1830f1c90b34d2e1334dd3d17834d67a30",
-    "a11f02c343b698e1ee7b8e88eaabddb312036dfde5b53f491250a6f354b4cc8a"
+    "ec43b8b0becf7a704ee31c47f1ea5c56686ef6e9d34714f86aada77954e5d3c7"
   ],
   "system/Germanium-Regular.ttf": [
     "e9feef3fe3916b472d00404be99425815cd352297f0272b7bc380a38aef8889e",
-    "9a782aa0dbfdb203a376cc78945425fa009be785fb9c1ab62c1a448ec704d73c"
+    "908a6ff082cc73d73ab8e5a031c156be7c1909ad3ba5f70227a6995da0a065db"
   ],
   "system/Germanium-SemiBold.ttf": [
     "35cd323d53d9867d33e435222c1e2ab5c0d55c6001b6d08aae56a72e701f303d",
-    "94d80fa9865102d11e9533c053f286306e972abc04c0095d34edb2065e2a7aff"
+    "5576519ae52787486402c5d56a20dfcd107f4e7b68619217f26f2f0306e5fd2c"
   ],
   "system/Germanium-SemiBoldItalic.ttf": [
     "f7d1319eaa0a5484d5f89a1dd56a7f761c7a149359b6ae06427c47a68e8bc130",
-    "aaff89eea7b714852141319084919cebf21aca8404de481303d8d55e0bd6ca72"
+    "6f9353319965b434c3e8cac5fdd0da0ec8a47f04f8266ee9c6cc5ac4ded4d8c6"
   ],
   "system/impossible-os-font-substitutes.reg": [
     "4028e5431e07b5ce187995f4d2db29fea2db9116ea35c9d177211c795d18f711",
-    "788044a9214e79689ae083b3a4c477599ef6100c093707e60a8c19d741dea112"
+    "d837c3df567ba53fbadb2e798f41e8d9e4bee6ec1ecb0feae9cdf43428205abc"
   ],
   "system/licences/germanium/OFL.txt": [
     "3afdc205a8e9802aad15a70d1accae8a7c696650d577c2c99d7c73c66f2c8653",
@@ -249,14 +249,14 @@
   ],
   "system/manifest.json": [
     "e0a79a6c5ca1a3d3f53ced847dec195b0abb831fff13a0779b13aae9133b8472",
-    "e99bae2e7f1b53f34e8ff3ce64d72c64b46049d8cfaa1209f7e6973d0f768744"
+    "5c1fa29404730bbc137e2a3f739b78685cf0258bee4a32f451a344931f942426"
   ],
   "tests/publication_numbers.json": [
     "8fe4a5cd29f02ac56734bbe8ef1d7b845c50e92ff792073811409065bb7a1d81",
-    "5039f1fc6ced9e478beab294f9783aa2df07507abc2455452bc4b20631b888f4"
+    "9583639170d9fc5cc3649b2030727d8ed3d5410e5065f60c3ad374e059152743"
   ],
   "tests/variable_baseline.json": [
     "e8bf839363a921dc58e4680b7b3d52981c7b41f64fb22bfef82a607a342915a7",
-    "3d23c8c1ef8c66852be4eb419591c1ea3c6a45fb2c21c84975e4d528d8f3e17d"
+    "57eaa996f8d464bb10512cab98d67d246a75661f71e1b266697dacbc8557f866"
   ]
 }

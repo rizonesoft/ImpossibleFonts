@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.029 (24 December 2026)
+
+- Calcium 1.102 and Germanium 1.104 space their Greek and Cyrillic evenly. In the italics, letters with a tail such as р, у, б and Т stood too far from their neighbours and were too narrow. In upright Bulgarian text, т is no longer squeezed to half its width. Advances, line metrics and all other letters are unchanged.
+
 ## 2.028 (23 December 2026)
 
 - Iodine 1.004 fills all 1,578 documented icons. The four that were empty, DoublePortrait, DoubleLandscape, SinglePortrait and SingleLandscape, have their own drawings. Home and three other house icons are wider, with a point at the top, so that they no longer look squashed. OverwriteWordsFill and PinyinIMELogo2 have small corrections.

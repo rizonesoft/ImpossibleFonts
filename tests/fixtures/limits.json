@@ -422,6 +422,12 @@
     "e7a2d5cd746f6156"
    ],
    [
+    "**Upright Bulgarian т** keeps its plain form, because the m-shaped for",
+    "e1fdd3c62398147e",
+    "Upright Bulgarian т keeps its plain form. **Kept.** The m-shaped form ",
+    "412c8cbae136fe20"
+   ],
+   [
     "**Still missing:** Armenian, polytonic Greek, currency signs ₡ ₪ ₭ ₮ ₴",
     "161266ce3184b02a",
     "Armenian, polytonic Greek and some rare currency signs fall back to an",
@@ -650,6 +656,12 @@
     "291bff9f2e5f6ca3",
     "Old Windows apps can cut edge pixels from accented capitals and low de",
     "ed1bb47d25dd6a60"
+   ],
+   [
+    "Upright Bulgarian т keeps its plain form, because the m-shaped form do",
+    "2f1497c8065e8b3b",
+    "Upright Bulgarian т keeps its plain form. **Kept.** The m-shaped form ",
+    "25dd70370debf554"
    ],
    [
     "Small caps cover Latin. Greek, Cyrillic and the micro sign µ keep thei",

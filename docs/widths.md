@@ -1,6 +1,6 @@
 # Widths and line metrics
 
-Measured on 2026-12-22.
+Measured on 2026-12-23.
 
 11 families match every shared advance across directly compared styles. The counts cover the listed desktop and web pairs. Variable files use the default instance. A match does not guarantee the same line breaks. Kerning, shaping and fallback also affect layout.
 
@@ -60,7 +60,7 @@ Public layout SHA-256 `c3c13f4c1e76afcef17b45f03571cdee433250623d7e1cf298ae33bb5
 | Carbon-Italic | direct | 2112 | 8 | 395/2048 | !!!====== |
 | Carbon-Regular | direct | 2114 | 6 | 395/2048 | !!!====== |
 
-## Calcium 1.101 (exact)
+## Calcium 1.102 (exact)
 
 Public layout SHA-256 `ddc23fc4b6419fc541f7a3f5281c069e4f261a745a5ff62f9290d0bf3549140a`
 
@@ -87,7 +87,7 @@ Calcium-Regular matches all 69 monotonic Greek letters.
 
 Calcium-Regular matches all 96 Cyrillic letters.
 
-## Germanium 1.103 (partial)
+## Germanium 1.104 (partial)
 
 Public layout SHA-256 `0426fccdad56cceacb26f1317edfc4fcd8411b796b865c878901a806dfbe88fa`
 
