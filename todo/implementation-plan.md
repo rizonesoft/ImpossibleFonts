@@ -52,7 +52,7 @@ Sections: 30 | Checklist items: 244
 | [x]    | D02 T01 §10 | Iodine from the complete set of Impossible Symbols   | none                          | 10    |
 | [x]    | D02 T01 §11 | The next SDK drawings in Iodine                      | none                          | 8     |
 | [x]    | D02 T02 §1  | One checker run over all 35 families                 | none                          | 7     |
-| [ ]    | D02 T02 §2  | Greek and Cyrillic in Calcium                        | windows-host                  | 8     |
+| [x]    | D02 T02 §2  | Greek and Cyrillic in Calcium                        | windows-host                  | 8     |
 | [x]    | D02 T02 §3  | Symbols and equations in Word                        | windows-host, office          | 7     |
 | [-]    | D02 T02 §4  | Names checked before the first stable release        | none                          | 2     |
 | [x]    | D02 T02 §5  | Variable fonts with names of their own               | windows-host                  | 12    |
@@ -67,6 +67,6 @@ Sections: 30 | Checklist items: 244
 | [x]    | D02 T02 §14 | Cesium features reach Cyrillic text                  | windows-host, display-session | 6     |
 | [ ]    | D02 T02 §15 | Germanium Greek letters of one design                | windows-host                  | 8     |
 
-Progress: 42/47 verified sections, 1 withdrawn, 3 ready to run now.
+Progress: 43/47 verified sections, 1 withdrawn, 3 ready to run now.
 
-Checklist: 349/366 items completed (includes Commit items).
+Checklist: 350/366 items completed (includes Commit items).

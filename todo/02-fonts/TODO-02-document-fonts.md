@@ -32,7 +32,7 @@ title: "TODO-02 -- Document Fonts"
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | One checker run over all 35 families | D01 T02 §7 | [x] |
-| 2 | §2 | Greek and Cyrillic in Calcium | §1, D01 T02 §4 | [ ] |
+| 2 | §2 | Greek and Cyrillic in Calcium | §1, D01 T02 §4 | [x] |
 | 3 | §3 | Symbols and equations in Word | D01 T02 §1, D01 T02 §5 | [x] |
 | 4 | §4 | Names checked before the first stable release | -- | [-] |
 | 5 | §5 | Variable fonts with names of their own | D01 T02 §3, D01 T02 §4 | [x] |
@@ -157,9 +157,12 @@ The families were checked one by one, with different tools and versions.
 - [x] State the lack of native-reader review in `families/calcium/docs/README.md` and both specimens (collection open points). Done when: both rendered pages and guide show it, the donor licence ships, all versions, widths and reports agree and recovery tests cover failed publication. Cheaper substitute: silence.
 - [x] Fit the letters with the donor's bearings in `families/calcium/source/alphabets.py`. Done when: `tests/test_calcium.py` and `tests/test_germanium.py` compare every new letter with the donor in every language, refuse Calcium 1.101 and Germanium 1.103 and pass the new ones. Cheaper substitute: extra kerning over the gaps.
 - [x] Publish Calcium 1.103 and Germanium 1.105 together with `tools/source_serif.py`. Done when: a stage with a green Pack is installed in one transaction, a failed write restores the prior set, both families equal the isolated rebuild and the sheets are looked at again. Cheaper substitute: Calcium alone, which leaves Germanium unequal to its recipe.
-- [ ] Commit: `calcium: Greek and Cyrillic`
+- [x] Commit: `calcium: Greek and Cyrillic`
 
 **Test checkpoint:** `uv run --no-project --with-requirements tools/requirements.txt python -m unittest discover -s tests -p test_calcium.py` rejects the previous fonts on coverage and passes the new family. Verify the private width audit, isolated rebuild, OTS, quality reports, site, browser checks and full tests. Run `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` on the rebuilt pack.
+
+> **Verified:** 2026-12-24 | §2 | 36ecbfc6dbb3e40b81b66b3dffca42c9ee1eccd0
+> **Review:** `docs/reviews/d02-t02-s2.json`
 
 ## 3. Symbols and equations in Word
 
