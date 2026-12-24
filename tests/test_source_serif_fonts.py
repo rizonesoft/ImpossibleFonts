@@ -124,7 +124,7 @@ class GreekOfOneDesign(unittest.TestCase):
                 self.assertEqual(place, same)
                 self.assertEqual({pair: value for pair, value in first.items() if not letters & {*pair}},
                                  {pair: value for pair, value in second.items() if not letters & {*pair}})
-                if "[" not in path.name and path.suffix == ".ttf":
+                if path.suffix == ".ttf":  # and another test holds the web fonts to these
                     self.assertEqual(lookups(old, place), lookups(new, place))
 
     def test_the_letters_are_the_donors(self):
@@ -146,6 +146,8 @@ class GreekOfOneDesign(unittest.TestCase):
                     for c in REDRAWN + "µ∆":
                         a, b, before_ = ([(otRound(x), otRound(y)) for x, y in one[cmap[ord(c)]][0]] for one in (now, fixed, was))
                         self.assertEqual(a, b, c)
+                        self.assertEqual(now[cmap[ord(c)]][1:3], fixed[cmap[ord(c)]][1:3], c)
+                        self.assertEqual(now[cmap[ord(c)]][1:3] == was[cmap[ord(c)]][1:3], c in "µ∆", c)
                         # Between the masters a sign was rounded in two parts, and now in one: a unit of 2048 at most.
                         moved = [max(abs(x - u), abs(y - v)) for (x, y), (u, v) in zip(a, before_)]
                         self.assertEqual(len(a) == len(before_) and max(moved) <= (weight in (500, 600)), c in "µ∆", (c, max(moved)))
@@ -167,7 +169,7 @@ class GreekOfOneDesign(unittest.TestCase):
 
     def test_marks_stay_as_they_were(self):
         """No monotonic Greek word puts a mark on these letters, and no release has had a place for one."""
-        for path in (path for path in FILES if "germanium" in path.parts and path.suffix == ".ttf" and "[" not in path.name):
+        for path in (path for path in FILES if "germanium" in path.parts and path.suffix == ".ttf"):
             with self.subTest(file=path.name), TTFont(path) as font:
                 shapes = shaper(font)
                 for c in REDRAWN:

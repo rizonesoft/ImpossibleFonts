@@ -55,6 +55,20 @@ class Records(unittest.TestCase):
             run("git", "rm", "-qf", "guide.md")
             self.assertNotEqual(check().returncode, 0)
 
+            # An entry that leaves its record hides no change of its file, and neither does a record that is deleted.
+            write("guide.md", "three")
+            record(other="free")
+            self.assertIn("guide.md", check().stderr)
+            run("git", "rm", "-qf", RECORD)
+            self.assertIn("guide.md", check().stderr)
+            record(guide="two")
+            # An object that git cannot read is no file that is absent.
+            lost = run("git", "rev-parse", "HEAD:guide.md").stdout.strip()
+            stored = root / ".git/objects" / lost[:2] / lost[2:]
+            stored.rename(root / "kept")
+            self.assertNotEqual(check().returncode, 0)
+            (root / "kept").rename(stored)
+
             # The record of an older release is behind already, so it holds up no later commit.
             write("guide.md", "four")
             commit()
