@@ -1428,6 +1428,26 @@ time.sleep(8)"""
             self.assertTrue(body.closed)
             self.assertEqual(opened.call_count, 2)
 
+    def test_a_busy_server_is_asked_again(self):
+        """GitHub answers 429 when too many jobs fetch at once. A few waits are allowed, and another error ends at once."""
+        def busy(code, **headers):
+            return HTTPError(self.item["address"], code, "busy", headers, io.BytesIO())
+
+        for answers, waited in (([busy(429), busy(503), io.BytesIO(self.data)], [5, 20]),
+                                ([busy(429, **{"Retry-After": "30"}), io.BytesIO(self.data)], [30]),
+                                ([busy(429, **{"Retry-After": "99999"}), io.BytesIO(self.data)], [120]),
+                                ([busy(429, **{"Retry-After": "Thu, 24 Dec 2026"}), io.BytesIO(self.data)], [5]),
+                                ([busy(429) for _ in range(9)], [5, 20, 60]), ([busy(404)], [])):
+            with (self.subTest(waited=waited), patch.object(rb.OPENER, "open", side_effect=answers) as opened,
+                  patch.object(rb.time, "sleep") as sleep):
+                if isinstance(answers[-1], HTTPError):
+                    with self.assertRaises(HTTPError):
+                        rb.urlopen(self.item["address"], 30)
+                else:
+                    self.assertEqual(rb.urlopen(self.item["address"], 30).read(), self.data)
+                self.assertEqual([call.args[0] for call in sleep.call_args_list], waited)
+                self.assertEqual(opened.call_count, len(waited) + 1)
+
     def test_slow_stream_and_expansion(self):
         with (
             patch.object(rb.time, "monotonic", side_effect=[0, 301]),

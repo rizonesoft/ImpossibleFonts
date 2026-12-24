@@ -208,6 +208,8 @@ Bismuth verifies the converter version inside the worker before generating any P
 
 The launcher downloads the [FontForge 20251009 Linux AppImage](https://github.com/fontforge/fontforge/releases/tag/20251009) to build/tools. Its SHA-256 is bf72ec45305c663da7d2288822b7d2cfc37846716322bdca4075273c0cef8294. Each run verifies the cached bytes and the staged copy, extracts into a fresh directory without FUSE in a separate network namespace and checks the extracted tree including link text and executable bits. The recipe sees the verified runtime read-only. A previous extraction is never used.
 
+When a server says that it is busy (429 or 503), a download waits 5, 20 and 60 seconds before three more tries, or as long as the server asks, up to two minutes. The whole download still has 300 seconds. Any other refusal ends it at once.
+
 For a cache mismatch, move the affected digest file out of build/tools for inspection and retry with access to the official release. For an incomplete conversion, recover free space or the missing dependency and repeat the command. The launcher rebuilds its staging area and releases its lock even after a failed worker. No recipe writes the published folders. The open checks in tests/rebuild_fontforge.py use synthetic changes to public advances and metrics, including the useTypo flag, and exercise both recipes without licensed files.
 
 ### Comparison against v2.007

@@ -283,9 +283,12 @@ class ManualRedirect(HTTPRedirectHandler):
 
 
 OPENER = build_opener(ManualRedirect())
+# Seconds before each new try when a server is busy. The limit of a whole download holds for them too.
+WAITS = 5, 20, 60
 
 
 def urlopen(address, timeout):
+    waits = iter(WAITS)
     for _ in range(10):
         if urlsplit(address).scheme != "https":
             raise ValueError("expected HTTPS download")
@@ -293,6 +296,10 @@ def urlopen(address, timeout):
             return OPENER.open(address, timeout=timeout)
         except HTTPError as error:
             with error:
+                if error.code in {429, 503} and (seconds := next(waits, None)):
+                    asked = error.headers.get("Retry-After") or ""
+                    time.sleep(min(max(int(asked) if asked.isdecimal() else 0, seconds), 120))
+                    continue
                 if error.code not in {301, 302, 303, 307, 308} or not error.headers.get(
                     "Location"
                 ):
