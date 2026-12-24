@@ -111,6 +111,10 @@ class Siblings(unittest.TestCase):
         reply.status, reply.headers = 200, {}
         with patch.object(web, "opener", return_value=reply), self.assertRaisesRegex(siblings.Unreachable, "too large"):
             siblings.Siblings(token="").head("rizonesoft/Iodine")
+        cut = io.BytesIO(b"<a href")  # The connection ends before the length that was promised.
+        cut.status, cut.headers = 200, {"Content-Length": "900"}
+        with patch.object(web, "opener", return_value=cut), self.assertRaisesRegex(siblings.Unreachable, "incomplete answer"):
+            siblings.Siblings(token="").read("https://sdk.impossibleos.co/")
         with patch.object(web, "opener", side_effect=HTTPError("x", 302, "", Message(), None)), self.assertRaisesRegex(siblings.Unreachable, "302"):
             siblings.Siblings(token="").head("rizonesoft/Iodine")
         self.assertIsNone(web.NoRedirect().redirect_request(None, None, 302, "", {}, "https://example.org/"))

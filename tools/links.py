@@ -22,10 +22,20 @@ def pages():
     """The start page of each sibling that links to this site. Which ones do is a row, and the address is that of site/family.json."""
     known = {one["repository"].removeprefix(OWNER): one["address"] for one in facts.members(CHECKOUT)}
     try:
-        return {row["consumer"]: known[row["consumer"]] for row in facts.document(CHECKOUT, "pack/family-rows.json", list)
-                if row["kind"] == "live" and row["owner"] == OURS and row["consumer"] != OURS}
+        asked = [row["consumer"] for row in facts.document(CHECKOUT, "pack/family-rows.json", list)
+                 if row["kind"] == "live" and row["owner"] == OURS and row["consumer"] != OURS]
+        homes = {name: known[name] for name in asked}
     except (KeyError, TypeError) as error:
         raise ValueError(f"pack/family-rows.json: a row does not fit {facts.FAMILY} ({type(error).__name__}: {error})") from None
+    if len(homes) != len(asked):
+        raise ValueError("pack/family-rows.json: a sibling has two rows")
+    return homes
+
+
+def unasked(homes):
+    """The members that we link and that no row asks for a link to us. Without their rows a full answer would be a false one."""
+    return sorted(name for one in facts.members(CHECKOUT) if one["linked"]
+                  and (name := one["repository"].removeprefix(OWNER)) not in {*homes, OURS})
 
 
 class Page(HTMLParser):
@@ -72,7 +82,7 @@ class Page(HTMLParser):
             self.open = [(name, hidden, False) for name, hidden, _ in self.open]
         hidden = bool(self.open and self.open[-1][1]) or tag in self.raw or tag == "template" or "hidden" in fields or "inert" in fields \
             or (tag == "dialog" and "open" not in fields)
-        if tag == "img" and fields.get("src"):
+        if tag == "svg" or tag == "img" and (fields.get("src") or fields.get("srcset")):
             self.content(hidden)
         if tag not in self.void:
             self.open.append((tag, hidden, tag == "a" and (fields.get("href") or "").strip().lower() in (ROOT, ROOT + "/")))
@@ -194,12 +204,22 @@ def main(family=None):
         result = members(family, readers)
         try:
             homes = pages()
+            for name in unasked(homes):
+                print(f"{name}: no row in pack/family-rows.json asks for its link")
+                result = 2
         except (OSError, ValueError) as e:
             print(f"pages: refused ({e})")
             return 2
+        places = {"missing": 0, "unreadable": 0}
         for (repo, home), (wrong, silent) in zip(homes.items(), readers.map(lambda one: inspect(*one, family), homes.items())):
             print("\n".join([*wrong, *silent]) or f"{repo}: linked from its README and {home}")
             result = max(result, 2 if silent else int(bool(wrong)))
+            places["missing"] += len(wrong)
+            places["unreadable"] += len(silent)
+    if places["missing"]:
+        print(f'{places["missing"]} missing: ask that project for <a href="{ROOT}/">Impossible Fonts</a> in the place named above.')
+    if places["unreadable"]:
+        print(f'{places["unreadable"]} unreadable: run this again. Status 403 or 429 is the hourly limit of GitHub, which `gh auth login` lifts.')
     return result
 
 

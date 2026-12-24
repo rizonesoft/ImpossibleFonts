@@ -119,6 +119,10 @@ class Links(unittest.TestCase):
         # No style is read, so a link under one counts, whatever a browser makes of it.
         for page in (f'<div style="display:none">{GOOD}</div>', f"<style>a{{display:none}}</style>{GOOD}", f"<details>{GOOD}</details>"):
             self.assertTrue(links.linked(page), page)
+        for picture in ('<img srcset="a.png 2x">', "<svg><path d='M0 0'/></svg>"):
+            self.assertTrue(links.linked(GOOD.replace("Fonts", picture)), picture)
+            self.assertFalse(links.linked(GOOD.replace("Fonts", f"<b hidden>{picture}</b>")), picture)
+        self.assertFalse(links.linked(GOOD.replace("Fonts", "<img alt='Fonts'>")))
         self.assertFalse(links.linked(f'<div hidden style="display:block">{GOOD}</div>'))
         self.assertFalse(links.linked(f"<noscript>{GOOD}</noscript>"))
         self.assertFalse(links.linked(f"<iframe><template></iframe><div hidden>{GOOD}</div>"))
@@ -196,8 +200,15 @@ class Links(unittest.TestCase):
         self.assertEqual(links.pages(), HOMES)
         document, members = links.facts.document, links.facts.members
         rows = [row for row in document(links.CHECKOUT, "pack/family-rows.json", list) if row["to"] != HOMES[SDK]]
-        with patch.object(links.facts, "members", return_value=members(links.CHECKOUT)), patch.object(links.facts, "document", return_value=rows):
-            self.assertEqual(links.pages(), {name: home for name, home in HOMES.items() if name != SDK})
+        for some, unasked in ((rows, [SDK]), ([], sorted(HOMES))):
+            with patch.object(links.facts, "members", return_value=members(links.CHECKOUT)), patch.object(links.facts, "document", return_value=some):
+                self.assertEqual(links.pages(), {name: home for name, home in HOMES.items() if name not in unasked})
+                report = self.check(2)
+                for name in unasked:
+                    self.assertIn(f"{name}: no row in pack/family-rows.json asks for its link", report)
+        rows = document(links.CHECKOUT, "pack/family-rows.json", list)
+        with patch.object(links.facts, "members", return_value=members(links.CHECKOUT)), patch.object(links.facts, "document", return_value=rows * 2):
+            self.assertIn("a sibling has two rows", self.check(2))
         moved = [dict(one, address="https://other.impossibleos.co/") if one["repository"].endswith(SDK) else one for one in members(links.CHECKOUT)]
         with patch.object(links.facts, "members", return_value=moved):
             self.assertEqual(links.pages()[SDK], "https://other.impossibleos.co/")
@@ -217,7 +228,9 @@ class Links(unittest.TestCase):
             report = self.check(2)
             self.assertIn("ImpossibleSDK/README.md: unreadable", report)
             self.assertIn(HOMES[SDK] + ": missing", report)
-        self.check(0)
+            self.assertIn(f'1 missing: ask that project for <a href="{URL}">', report)
+            self.assertIn("1 unreadable: run this again.", report)
+        self.assertNotIn("run this again", self.check(0))
 
     def test_bounds(self):
         """The bounds are those of tools/siblings.py, whose tests plant each of them. The longest start page still fits."""
