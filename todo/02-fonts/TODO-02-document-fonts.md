@@ -138,6 +138,12 @@ The families were checked one by one, with different tools and versions.
 15. The kerning floor compares ink on the rows where both letters have some, in both masters of Germanium.
 16. Every advance, every kept drawing, the line metrics and the coverage stay as released.
 
+**Corrected 2026-12-24 after the third plan review:** `tests/test_source_serif_fonts.py` holds the proof of rules 13 to 16.
+
+17. Calcium 1.101 and Germanium 1.103 are read from their full commit id, and the donor check must refuse each of their files that holds a drawn weight.
+18. The donor check reads each drawn weight in desktop, web and variable files, in Greek, Russian, Bulgarian, Serbian and Macedonian, with the upright Bulgarian т as the one exception. The web fonts have the drawings, advances and layout tables of the desktop fonts.
+19. All 28 files are compared with those releases, with the way a variable font moves its points. Only the letters that come from the donor and their Bulgarian, Serbian and Macedonian forms may differ. One moved point in another drawing fails.
+
 **Build order:**
 
 1. Set an independent letter inventory and negative control. Done when: the four 1.100 fonts fail specifically on absent letters.

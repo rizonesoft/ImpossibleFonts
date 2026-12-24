@@ -232,7 +232,7 @@ class Germanium(unittest.TestCase):
             with (self.subTest(style=style), font_at(HOME / f"ttf/Germanium-{style}.ttf") as tt,
                   font_at(OLD / f"Germanium-{style}.ttf") as prior):
                 cmap, font, kept = tt.getBestCmap(), shaper(tt), prior.getBestCmap()
-                for lang, chars in (("el", GREEK), ("ru", CYRILLIC), ("bg", CYRILLIC), ("sr", CYRILLIC)):
+                for lang, chars in (("el", GREEK), *((one, CYRILLIC) for one in ("ru", "bg", "sr", "mk"))):
                     names = {c: tt.getGlyphName(shape(font, c, lang)[0][0]) for c in chars}
                     chars = [c for c in chars if ord(c) not in kept
                              and (lang in ("el", "ru") or names[c] != cmap[ord(c)])]
