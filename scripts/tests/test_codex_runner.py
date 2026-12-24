@@ -356,8 +356,10 @@ esac
     def test_writer_outside_tmux_is_named(self):
         import shutil
         writer = self.dir / "bin/claude"
-        writer.symlink_to(shutil.which("sleep"))
-        process = subprocess.Popen([writer, "30"], cwd=self.repo / "docs", start_new_session=True)
+        # A shell that waits for a line. The `sleep` of Ubuntu 26.04 is one program for many names and ends under this one.
+        writer.symlink_to(shutil.which("bash"))
+        process = subprocess.Popen([writer, "-c", "read line"], cwd=self.repo / "docs", start_new_session=True,
+                                   stdin=subprocess.PIPE)
         try:
             code, output = self.start()
             self.assertNotEqual(code, 0)
@@ -367,6 +369,7 @@ esac
             if process.poll() is None:
                 os.killpg(process.pid, signal.SIGKILL)
             process.wait()
+            process.stdin.close()
 
     def test_unreadable_session_list_is_refused(self):
         code, output = self.start("broken")
