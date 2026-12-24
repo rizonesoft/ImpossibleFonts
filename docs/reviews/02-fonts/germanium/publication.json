@@ -29,7 +29,7 @@
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "d89fb592527817372478b56df9b49dc603fd0f9f36195283217f0518d7e9bc35",
-    "7f6265f11db64b0b27642330ee8299ad904c62af881f04ed6622ac51f22fb414"
+    "5b6a6e65d81e3fbbf0edfd47c9b0d0037426afa896406eba4435df999ddfcc5a"
   ],
   "docs/reviews/02-fonts/windows/README.md": [
     "c3b5124001cef321faa6ed6dc445c66a8f9a00666043342147c59272347d457b",
@@ -49,7 +49,7 @@
   ],
   "families/germanium/docs/README.md": [
     "b4a62446e45768cb58325ead5518e4427899593c367bb15a04a438e508a78629",
-    "d048474adf5d10d39e7bde5ab5305d7650b9d1ada5f8668c567c60c9fc664aef"
+    "3e67a943e7dd7f739e3247ec7540d003c64aa3076d768709e9debd56d73a16e7"
   ],
   "families/germanium/fonts/ttf/Germanium-Bold.ttf": [
     "e4f75cab286fa96c1883eb440ac859c7385d62291f0ac81d6b1749b6d6d07c85",
@@ -253,7 +253,7 @@
   ],
   "tests/publication_numbers.json": [
     "8fe4a5cd29f02ac56734bbe8ef1d7b845c50e92ff792073811409065bb7a1d81",
-    "066a32a85c40e7a6d56ec89ba623ce6f80aa83c9b38f78349289f4a5e86bb6f1"
+    "e9899cd34d3c0638b2beb586e3c8ed38a5bc2e0c7a7b309e3845649e68cf78a3"
   ],
   "tests/variable_baseline.json": [
     "e8bf839363a921dc58e4680b7b3d52981c7b41f64fb22bfef82a607a342915a7",

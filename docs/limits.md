@@ -139,6 +139,7 @@ Every known limit of the collection, and why it stays. Each line says what you m
 5. Old Windows apps can cut edge pixels from accented capitals and low descenders. **Kept.** The GDI limits are Georgia's.
 6. Upright Bulgarian т keeps its plain form. **Kept.** The m-shaped form does not fit into the width of Georgia.
 7. Greek, Cyrillic and µ have no small capitals. **Kept.** The base has none, and nobody has reviewed drawings for them.
+8. A combining mark that has no joined letter, like the one in q̀, can break a line elsewhere than Georgia. **Kept.** Georgia gives each such mark a space of its own beside the letter. Germanium places it on the letter.
 
 ## Gold
 

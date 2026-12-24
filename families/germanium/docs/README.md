@@ -147,6 +147,7 @@ smcp, subs, sups, tnum, zero, localized Cyrillic forms, plus kerning and mark po
 - **Clipping in older Windows apps.** Accented capitals and low descenders can lose edge pixels in GDI applications.
 - Upright Bulgarian т keeps its plain form, because the m-shaped form does not fit into the width.
 - Small caps cover Latin. Greek, Cyrillic and the micro sign µ keep their ordinary forms.
+- A combining mark that has no joined letter, like the one in q̀, stands on its letter and takes no space. Georgia gives it a space of its own, so a line with one can break elsewhere.
 
 ## Install
 

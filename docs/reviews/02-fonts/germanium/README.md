@@ -1,6 +1,8 @@
 # Germanium 1.106
 
-The first run of the coverage test on v2.020 failed on each of the 20 desktop and web files. The fixtures retain those files, licence and hashes. The final resources add 150 mappings. Of the 170 required positions, 19 Greek letters and the modifier letter apostrophe already had drawings. The other positions use the upright or italic Source Serif 4 text design. All existing mapped outlines and advances in the static fonts match the previous release.
+The first run of the coverage test on v2.020 failed on each of the 20 desktop and web files. The fixtures retain those files, licence and hashes. The final resources add 150 mappings. Of the 170 required positions, 19 Greek letters and the modifier letter apostrophe already had drawings. The other positions use the upright or italic Source Serif 4 text design. All existing mapped outlines and advances in the static fonts matched the release before.
+
+Version 1.106 changed three of the 19 Greek letters that were there already. Δ, π and μ now come from Source Serif 4 as well. Their advances are the same. The micro sign and the increment sign keep their outlines, within a rounding of 1 of 2048 units in the Medium and SemiBold styles. Every other outline is that of 1.105.
 
 ## Render review
 

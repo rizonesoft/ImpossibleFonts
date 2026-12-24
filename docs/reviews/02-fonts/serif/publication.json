@@ -37,15 +37,15 @@
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "7ee96f508b4ad42b4905e02000d8a6b93790ee0cdf28998402ce95c7f3227203",
-    "7f6265f11db64b0b27642330ee8299ad904c62af881f04ed6622ac51f22fb414"
+    "5b6a6e65d81e3fbbf0edfd47c9b0d0037426afa896406eba4435df999ddfcc5a"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "b21d754be08bc7b24ee5fa0bafd7bc6094d1ae24c33631c1ab12c99bd7af1404",
-    "de16e8922dc351edce7d293c66da9476690636ebddb01e84d723811602521def"
+    "58996fdddc9d3b71063cacea2fb3d7d1cf4e86766875f91c9d1dbe7b6899e3a8"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "c89c651f18439973ec064cf0f09b2254d895eb970a8882ed626fd17dc357f966",
-    "e2c0de636e7e2812445fa0d621ecbecad123a2ca59e683d6a6abc4d5aae42368"
+    "8d63b8ce55684d59dd5ec6928c8ca9953ed2259752772f09a3c3bd0f26c1177f"
   ],
   "docs/widths.md": [
     "fe4fe27f07329634666c9260b6019863c352d3a253a34747941d351ff60dcd1b",
@@ -501,6 +501,6 @@
   ],
   "tests/publication_numbers.json": [
     "e5e05fd1a4f819b4f3a1728ff0d708028592afc55093588f1618fb268cd4a59a",
-    "066a32a85c40e7a6d56ec89ba623ce6f80aa83c9b38f78349289f4a5e86bb6f1"
+    "e9899cd34d3c0638b2beb586e3c8ed38a5bc2e0c7a7b309e3845649e68cf78a3"
   ]
 }

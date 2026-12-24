@@ -29,11 +29,11 @@
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "14edbaec36b2fbdd3d3b3869ee0e7c6f2aebdc7ef6075e2a59e025c3b8435252",
-    "7f6265f11db64b0b27642330ee8299ad904c62af881f04ed6622ac51f22fb414"
+    "5b6a6e65d81e3fbbf0edfd47c9b0d0037426afa896406eba4435df999ddfcc5a"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "ce58f76e4168cdc1a4952f22518b03657615d581b2897a316d7c395e1b161d3b",
-    "de16e8922dc351edce7d293c66da9476690636ebddb01e84d723811602521def"
+    "58996fdddc9d3b71063cacea2fb3d7d1cf4e86766875f91c9d1dbe7b6899e3a8"
   ],
   "docs/widths.md": [
     "883df95c8c939814ef39216d5f33b15b023ea91ecabec3fa46aaca9545f9611d",
@@ -357,6 +357,6 @@
   ],
   "tests/publication_numbers.json": [
     "c073dad8ebb3137b9523178021f7ef6a48a7f01bc36786c17507bf037a786e78",
-    "066a32a85c40e7a6d56ec89ba623ce6f80aa83c9b38f78349289f4a5e86bb6f1"
+    "e9899cd34d3c0638b2beb586e3c8ed38a5bc2e0c7a7b309e3845649e68cf78a3"
   ]
 }

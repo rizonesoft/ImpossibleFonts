@@ -9,7 +9,7 @@
   ],
   "docs/limits.md": [
     null,
-    "7c76dabcc4372fc6f1b73db10fbcc7ceb64d134a9b935d6a8bd26d2f551102e7"
+    "554c03361a4d7ab42c2703931ef652fd7b045b06bb24a2511bef0232167261b6"
   ],
   "docs/quality/ledger.json": [
     "44e3cdd8e3c947f86d55ddb4ec21af9fa6bac4f81e2f641f9fa26aa581a30c12",
@@ -25,27 +25,27 @@
   ],
   "docs/reviews/02-fonts/cesium/publication.json": [
     "1573e4a57d52790ec303f4cb9dd30f0c3bbea3675af4471d00c113af4c9586c5",
-    "41766ed4a24b9edd4aff891d18f17e0202118ba8a55f46ace7dd00a18149d589"
+    "2a414a89c37582da6c67d2e3d49c9c7873873bf8e16264436c6a88bb80e73d3d"
   ],
   "docs/reviews/02-fonts/display/publication.json": [
     "ff2026ffa346457c2bccffb2ed2e4e44ff2cfcb25686bc6616a6008535a32876",
-    "8f255d162747fc9fe434f481a8b512867bf0aecb5ccf1ca88cb58b22754d33af"
+    "7aa063de714949e558ae195549a8cf502144b5a5b8570675d0c29013f387dbef"
   ],
   "docs/reviews/02-fonts/francium/publication.json": [
     "714d3c67c37dd61dca0299443bf8f39e97d173fbe175990de2f32a44761219a7",
-    "7f6265f11db64b0b27642330ee8299ad904c62af881f04ed6622ac51f22fb414"
+    "5b6a6e65d81e3fbbf0edfd47c9b0d0037426afa896406eba4435df999ddfcc5a"
   ],
   "docs/reviews/02-fonts/germanium/publication.json": [
     "ce7ba55dca1914bad658c006781860df8b351908809734571f3512d77fd5ff7c",
-    "de16e8922dc351edce7d293c66da9476690636ebddb01e84d723811602521def"
+    "58996fdddc9d3b71063cacea2fb3d7d1cf4e86766875f91c9d1dbe7b6899e3a8"
   ],
   "docs/reviews/02-fonts/nickel-mono/publication.json": [
     "3f313611dc25d4d11032ca857b3ba5641330f19d5ff329cbebee12fcada990a3",
-    "e2c0de636e7e2812445fa0d621ecbecad123a2ca59e683d6a6abc4d5aae42368"
+    "8d63b8ce55684d59dd5ec6928c8ca9953ed2259752772f09a3c3bd0f26c1177f"
   ],
   "docs/reviews/02-fonts/serif/publication.json": [
     "c1d879345f60ff5b0ec74570b1b59cbe497d7fb2477958927b0495d7a2263b1c",
-    "ee8354566cbc809861d9e54fd8ff34ed4080dc561214f8485545b744251921e9"
+    "02d1a3f56c1466f3c7d8a2b9b26d774c150f66143b1f1da438ae4c1ac9c30d0a"
   ],
   "docs/widths.md": [
     "127acf7c133635cc0efc716ad450820a8fd249a674f3e689e37ca156f8406eeb",
@@ -181,6 +181,6 @@
   ],
   "tests/publication_numbers.json": [
     "b1aab046fe389b0dbbb0501478f9df676a9ebf65774affcef86b9636bd170d87",
-    "066a32a85c40e7a6d56ec89ba623ce6f80aa83c9b38f78349289f4a5e86bb6f1"
+    "e9899cd34d3c0638b2beb586e3c8ed38a5bc2e0c7a7b309e3845649e68cf78a3"
   ]
 }
