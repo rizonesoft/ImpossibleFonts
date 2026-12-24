@@ -45,6 +45,7 @@ title: "TODO-02 -- Document Fonts"
 | 12 | §12 | Every remaining open point answered | §1, §3, §5, §6, §7 | [x] |
 | 13 | §13 | Germanium line breaks at the eight width exceptions | §8 | [x] |
 | 14 | §14 | Cesium features reach Cyrillic text | §10 | [x] |
+| 15 | §15 | Germanium Greek letters of one design | §2, §8 | [ ] |
 
 ## 1. One checker run over all 35 families
 
@@ -667,6 +668,33 @@ Cesium has Cyrillic kerning, accent anchors, capital spacing, small caps and fig
 
 > **Verified:** 2026-12-23 | §14 | e4a147050bdbcde31a3d2a4bc2f334c3f5112b50
 > **Review:** `docs/reviews/d02-t02-s14.json`
+
+## 15. Germanium Greek letters of one design
+
+Seen on 2026-12-24 on the sheets of section 2: in Germanium Regular the π is much heavier than its neighbours, and the μ has a dropped tail that no other letter has. Both are Gelasio's drawings of a mathematical sign and of the micro sign. Section 8 kept them when it drew the other Greek letters from Source Serif 4. No other family mixes two designs in this way: 97 faces with Greek were compared. Gelasio also has nineteen Greek capitals and signs. The capitals that look like Latin ones rightly keep the design of the family. Δ, Σ and Ω are drawings of their own and are judged here.
+
+**Phase:** 2
+**Needs:** windows-host
+**Surface:** no
+
+**Threat model:** The one of section 8: pinned open fonts, isolated offline builds on WSL and Linux with Python 3.13, the licensed Windows reader for Georgia, and one locked publication that recovers after an interruption, a full disk or a competing edit. Nothing private is written into the repository or a log.
+
+**Build order:**
+
+1. Name every Greek letter that Gelasio already had, and write the test that says for each whose drawing it is. Done when: the released fonts fail on π and μ alone, or also on those of Δ, Σ and Ω that were judged unfit.
+2. Draw them from Source Serif 4 with the fit of the other letters. Done when: the same test passes for every weight, on desktop and web.
+3. Publish Germanium with its guides, sheets and reports. Done when: Pack is green on the stage and the fonts equal the isolated rebuild.
+
+- [ ] List the monotonic Greek letters that Gelasio 1.008 maps in `tests/test_germanium.py`. Done when: the list is derived from the pinned base and a letter that is added to or missing from it fails. Cheaper substitute: a list typed by hand.
+- [ ] Draw π and μ, and each of Δ, Σ and Ω that does not fit its neighbours, from Source Serif 4 in `families/calcium/source/alphabets.py`. Done when: `tests/test_germanium.py` compares them with the donor at 400, 500, 600 and 700 in both slopes, refuses the fonts of 1.104 and passes the new ones. Cheaper substitute: thinning the old π by hand.
+- [ ] Keep Gelasio's drawing for the micro sign U+00B5 and give U+03BC a glyph of its own in `families/calcium/source/alphabets.py`. Done when: a test finds two glyphs with two drawings, and U+00B5 is byte for byte the released one. Cheaper substitute: one glyph for both, which changes µm and µs in Latin text.
+- [ ] Kern the new letters and place their accents with the module's own rules in `families/calcium/source/alphabets.py`. Done when: at least 56 units stay between the ink of any two letters on every row, and all advances, line metrics and other drawings are the released ones. Cheaper substitute: the old pairs.
+- [ ] Look at the eight sheets in `docs/reviews/02-fonts/germanium/` at 9 to 16 px and large. Done when: the findings file says what is seen for π and μ in each style. Cheaper substitute: the Regular sheet.
+- [ ] Correct the coverage and the version history in `families/germanium/docs/README.md` and both specimens. Done when: `tools/guides.py check` and `tools/site.py check` pass. Cheaper substitute: a line in the change log.
+- [ ] Publish with `tools/germanium.py` or `tools/source_serif.py`, whichever holds all changed files. Done when: a stage with a green Pack is installed in one transaction, a failed write restores the prior set and the isolated rebuild prints `germanium: equal`. Cheaper substitute: copying the files.
+- [ ] Commit: `germanium: the Greek letters have one design`
+
+**Test checkpoint:** `uv run --no-project --with-requirements tools/requirements-build.txt python -m unittest discover -s tests -p test_germanium.py` rejects the fonts of 1.104 and passes on the new ones. `uv run --no-project --with-requirements tools/requirements.txt python tools/pack.py check` exits 0.
 
 ## Verification
 
