@@ -116,6 +116,16 @@ class Links(unittest.TestCase):
         self.assertTrue(links.linked(f'<a href="{URL}" href="/other">Fonts</a>'))
         for page in (f"<div hidden><p>old</div>{GOOD}", f"<ul hidden><li>one<li>two</ul>{GOOD}", f"<p hidden>old<p>{GOOD}"):
             self.assertTrue(links.linked(page), page)
+        hiding = ("display:none", "color:red; DISPLAY : none !important", "visibility:hidden", "opacity:0", "opacity:0.0;", "content-visibility:hidden",
+                  "/* a */display:/* b */none")
+        for style in hiding:
+            self.assertFalse(links.linked(f'<div style="{style}">{GOOD}</div>'), style)
+            self.assertFalse(links.linked(GOOD.replace("<a ", f'<a style="{style}" ')), style)
+            self.assertTrue(links.linked(f'<div style="{style}">old</div>{GOOD}'), style)
+        for style in ("display:block", "opacity:0.5", "--display:none", "opacity:01"):
+            self.assertTrue(links.linked(f'<div style="{style}">{GOOD}</div>'), style)
+        self.assertFalse(links.linked(f"<dialog>{GOOD}</dialog>"))
+        self.assertTrue(links.linked(f"<dialog open>{GOOD}</dialog>"))
         for page in (f"<div hidden><p>old{GOOD}</div>", f"<div hidden><template></div>{GOOD}</template></div>", f"<div hidden></p>{GOOD}</div>"):
             self.assertFalse(links.linked(page), page)
 
@@ -170,6 +180,9 @@ class Links(unittest.TestCase):
         self.check(0)
         self.sources[HOMES[BRAND] + "icons.html"] = "no link"
         self.assertIn(HOMES[BRAND] + ": missing", self.check(1))
+        for onward in ("y.html", "https://example.org/"):
+            self.sources[HOMES[BRAND] + "icons.html"] = f'<meta http-equiv="refresh" content="0;url={onward}">' + GOOD
+            self.assertIn(HOMES[BRAND] + ": sends the reader on twice", self.check(1))
         for content in ("0;url=https://example.org/", "0;url=../x.html", "9"):
             self.sources[HOMES[BRAND]] = f'<meta http-equiv="refresh" content="{content}">'
             self.assertIn(HOMES[BRAND] + ": sends the reader to another place", self.check(1))

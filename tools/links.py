@@ -54,6 +54,9 @@ class Page(HTMLParser):
     # A start tag of these ends an open element of the same kind, whose own end tag may be left out.
     ends_itself = frozenset(["p", "li", "option", "dt", "dd", "tr", "td", "th"])
 
+    unseen = re.compile(r"(?:^|;)\s*(?:display\s*:\s*none|(?:content-)?visibility\s*:\s*(?:hidden|collapse)|opacity\s*:\s*0*(?:\.0*)?%?)"
+                        r"\s*(?:!\s*important\s*)?(?:;|$)", re.I)
+
     def __init__(self, source):
         super().__init__()
         self.hidden = []
@@ -67,7 +70,9 @@ class Page(HTMLParser):
         fields = dict(reversed(attrs))  # As in a browser, the first of two equal attributes counts.
         if self.hidden and self.hidden[-1] == tag and tag in self.ends_itself:
             self.hidden.pop()
-        if self.hidden or tag in self.inert or "hidden" in fields or "inert" in fields:
+        # What the page itself hides. A style sheet can hide a link too, and none is read here.
+        hides = "hidden" in fields or "inert" in fields or (tag == "dialog" and "open" not in fields)
+        if self.hidden or tag in self.inert or hides or self.unseen.search(re.sub(r"/\*.*?\*/", "", fields.get("style") or "", flags=re.S)):
             if tag not in self.void:
                 self.hidden.append(tag)
             return
@@ -154,6 +159,8 @@ def start(address, get):
         if len(onward) != 1 or not beside:
             return "sends the reader to another place"
         source = get(address + beside[1])
+        if Page(source).redirects:
+            return "sends the reader on twice"
     return None if linked(source) else f"missing {ROOT}/"
 
 
