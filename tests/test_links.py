@@ -3,6 +3,7 @@
 import io
 import json
 import sys
+import threading
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -109,6 +110,60 @@ class Links(unittest.TestCase):
         ]:
             self.assertFalse(links.linked(page))
 
+    def test_what_a_browser_would_follow(self):
+        """The first of two equal attributes counts, and an end tag may be left out."""
+        self.assertFalse(links.linked(f'<a href="/other" href="{URL}">Fonts</a>'))
+        self.assertTrue(links.linked(f'<a href="{URL}" href="/other">Fonts</a>'))
+        for page in (f"<div hidden><p>old</div>{GOOD}", f"<ul hidden><li>one<li>two</ul>{GOOD}", f"<p hidden>old<p>{GOOD}"):
+            self.assertTrue(links.linked(page), page)
+        for page in (f"<div hidden><p>old{GOOD}</div>", f"<div hidden><template></div>{GOOD}</template></div>", f"<div hidden></p>{GOOD}</div>"):
+            self.assertFalse(links.linked(page), page)
+
+    def test_each_page_is_asked_for_once(self):
+        asked = []
+
+        def read(url, *rest):
+            asked.append(url)
+            return self.read(url, *rest)
+
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(links.main(links.siblings.Siblings(get=read)), 0)
+        self.assertEqual(sorted(asked), sorted({*asked}))
+        self.assertEqual({*HOMES.values()} - {*asked}, set())
+
+    def test_siblings_are_asked_side_by_side(self):
+        """One after the other took 14 seconds, and the probe of the plan has 10."""
+        together = threading.Barrier(links.READERS, timeout=5)
+
+        def read(url, *rest):
+            if url in list(HOMES.values())[:links.READERS]:
+                together.wait()
+            return self.read(url, *rest)
+
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(links.main(links.siblings.Siblings(get=read)), 0)
+
+    def test_a_row_that_fits_no_member(self):
+        rows = links.facts.document(links.CHECKOUT, "pack/family-rows.json", list)
+        [one, *_] = [row for row in rows if row["kind"] == "live" and row["consumer"] == SDK]
+        for bad in (dict(one, consumer="Unknown"), {"kind": "live"}, "text"):
+            with self.subTest(row=bad), patch.object(links.facts, "members", return_value=links.facts.members(links.CHECKOUT)), \
+                    patch.object(links.facts, "document", return_value=[bad]):
+                self.assertIn("pages: refused (pack/family-rows.json: a row does not fit", self.check(2))
+
+    def test_the_login(self):
+        """The token of the environment comes first, then that of gh. Without either the check goes on as a guest."""
+        with patch.dict(links.os.environ, {"GH_TOKEN": "one"}), patch.object(links.subprocess, "run", side_effect=AssertionError):
+            self.assertEqual(links.login(), "one")
+        with patch.dict(links.os.environ):
+            links.os.environ.pop("GH_TOKEN", None)
+            with patch.object(links.subprocess, "run") as run:
+                run.return_value.stdout = "two\n"
+                self.assertEqual(links.login(), "two")
+                for error in (FileNotFoundError(), links.subprocess.TimeoutExpired("gh", 5), links.subprocess.CalledProcessError(1, "gh")):
+                    run.side_effect = error
+                    self.assertEqual(links.login(), "")
+
     def test_a_start_page_that_sends_the_reader_on(self):
         self.sources[HOMES[BRAND]] = '<meta http-equiv="refresh" content="0;url=icons.html">'
         self.sources[HOMES[BRAND] + "icons.html"] = GOOD
@@ -150,3 +205,12 @@ class Links(unittest.TestCase):
     def test_bounds(self):
         """The bounds are those of tools/siblings.py, whose tests plant each of them. The longest start page still fits."""
         self.assertGreaterEqual(links.siblings.LIMIT, 4902447)
+        bounds = set()
+
+        def read(url, limit, seconds, *rest):
+            bounds.add((limit, seconds <= links.siblings.REQUEST))
+            return self.read(url, limit, seconds, *rest)
+
+        with redirect_stdout(io.StringIO()):
+            links.main(links.siblings.Siblings(get=read))
+        self.assertEqual(bounds, {(links.siblings.LIMIT, True)})

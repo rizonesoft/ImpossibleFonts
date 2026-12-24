@@ -1,7 +1,10 @@
 """Check the Fonts website link on each sibling's main README and start page, and that each member we link answers."""
 
+import os
 import re
+import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -12,13 +15,17 @@ import web
 ROOT = "https://fonts.impossibleos.co"
 CHECKOUT = Path(__file__).resolve().parents[1]
 OWNER, OURS = "rizonesoft/", "ImpossibleFonts"
+READERS = 6  # siblings asked at the same time
 
 
 def pages():
     """The start page of each sibling that links to this site. Which ones do is a row, and the address is that of site/family.json."""
     known = {one["repository"].removeprefix(OWNER): one["address"] for one in facts.members(CHECKOUT)}
-    return {row["consumer"]: known[row["consumer"]] for row in facts.document(CHECKOUT, "pack/family-rows.json", list)
-            if row["kind"] == "live" and row["owner"] == OURS and row["consumer"] != OURS}
+    try:
+        return {row["consumer"]: known[row["consumer"]] for row in facts.document(CHECKOUT, "pack/family-rows.json", list)
+                if row["kind"] == "live" and row["owner"] == OURS and row["consumer"] != OURS}
+    except (KeyError, TypeError) as error:
+        raise ValueError(f"pack/family-rows.json: a row does not fit {facts.FAMILY} ({type(error).__name__}: {error})") from None
 
 
 class Page(HTMLParser):
@@ -44,9 +51,11 @@ class Page(HTMLParser):
         ["script", "style", "template", "textarea", "title", "noscript", "iframe"]
     )
 
-    def __init__(self, source, project=None):
+    # A start tag of these ends an open element of the same kind, whose own end tag may be left out.
+    ends_itself = frozenset(["p", "li", "option", "dt", "dd", "tr", "td", "th"])
+
+    def __init__(self, source):
         super().__init__()
-        self.project = project or {}
         self.hidden = []
         self.anchor = False
         self.found = False
@@ -55,7 +64,9 @@ class Page(HTMLParser):
         self.close()
 
     def handle_starttag(self, tag, attrs):
-        fields = dict(attrs)
+        fields = dict(reversed(attrs))  # As in a browser, the first of two equal attributes counts.
+        if self.hidden and self.hidden[-1] == tag and tag in self.ends_itself:
+            self.hidden.pop()
         if self.hidden or tag in self.inert or "hidden" in fields or "inert" in fields:
             if tag not in self.void:
                 self.hidden.append(tag)
@@ -63,17 +74,19 @@ class Page(HTMLParser):
         if tag == "meta" and (fields.get("http-equiv") or "").lower() == "refresh":
             self.redirects.append(fields.get("content") or "")
         if tag == "a":
-            href = (fields.get("href") or "").strip()
-            if href in ("{{fonts_url}}", "{{fonts_url}}/"):
-                href = self.project.get("fonts_url", "") + href[len("{{fonts_url}}") :]
-            self.anchor = href.lower() in (ROOT, ROOT + "/")
+            self.anchor = (fields.get("href") or "").strip().lower() in (ROOT, ROOT + "/")
         if tag == "img" and self.anchor and fields.get("src"):
             self.found = True
 
     def handle_endtag(self, tag):
         if self.hidden:
-            if self.hidden[-1] == tag:
-                self.hidden.pop()
+            # An end tag also ends what stands open inside its element, but it does not reach out of a template or script.
+            for place in range(len(self.hidden) - 1, -1, -1):
+                if self.hidden[place] == tag:
+                    del self.hidden[place:]
+                    break
+                if self.hidden[place] in self.inert:
+                    break
         elif tag == "a":
             self.anchor = False
 
@@ -82,11 +95,28 @@ class Page(HTMLParser):
             self.found = True
 
 
-def linked(source, project=None):
-    return Page(source, project).found
+def linked(source):
+    return Page(source).found
 
 
-def members(family):
+class Once:
+    """A look at the family that keeps each page it was given, so the start page that answers is the one that is read."""
+
+    def __init__(self, family):
+        self.family, self.head, self.kept = family, family.head, {}
+
+    def read(self, url, accept="*/*"):
+        if url not in self.kept:
+            try:
+                self.kept[url] = self.family.read(url, accept)
+            except (siblings.Unreachable, siblings.Missing) as error:
+                self.kept[url] = error
+        if isinstance(self.kept[url], Exception):
+            raise self.kept[url]
+        return self.kept[url]
+
+
+def members(family, readers):
     """Ask each address that the README and the site link for its page."""
     result = 0
     try:
@@ -94,15 +124,23 @@ def members(family):
     except (OSError, ValueError) as e:
         print(f"{facts.FAMILY}: refused ({e})")
         return 2
+
+    def ask(one):
+        try:
+            family.read(one["address"], "text/html").decode("utf-8")
+        except (siblings.Unreachable, siblings.Missing, ValueError) as error:
+            return error
+
+    asked = readers.map(ask, [one for one in found if one["linked"]])
     for one in found:
         if not one["linked"]:
             print(f"{one['name']}: not linked yet")
             continue
-        try:
-            family.read(one["address"], "text/html").decode("utf-8")
+        error = next(asked)
+        if error is None:
             print(f"{one['name']}: answers at {one['address']}")
-        except (siblings.Unreachable, siblings.Missing, ValueError) as e:
-            print(f"{one['name']}: no page at {one['address']} ({e})")
+        else:
+            print(f"{one['name']}: no page at {one['address']} ({error})")
             result = 2
     return result
 
@@ -145,18 +183,29 @@ def look(row, family):
 
 
 def main(family=None):
-    family = family or siblings.Siblings()
-    result = members(family)
-    try:
-        homes = pages()
-    except (OSError, ValueError):
-        return 2  # members has said why.
-    for repo, home in homes.items():
-        wrong, silent = inspect(repo, home, family)
-        print("\n".join([*wrong, *silent]) or f"{repo}: linked from its README and {home}")
-        result = max(result, 2 if silent else int(bool(wrong)))
+    family = Once(family or siblings.Siblings())
+    with ThreadPoolExecutor(READERS) as readers:
+        result = members(family, readers)
+        try:
+            homes = pages()
+        except (OSError, ValueError) as e:
+            print(f"pages: refused ({e})")
+            return 2
+        for (repo, home), (wrong, silent) in zip(homes.items(), readers.map(lambda one: inspect(*one, family), homes.items())):
+            print("\n".join([*wrong, *silent]) or f"{repo}: linked from its README and {home}")
+            result = max(result, 2 if silent else int(bool(wrong)))
     return result
 
 
+def login():
+    """GH_TOKEN, or the login that `gh` has on this PC. Without one GitHub answers 60 times an hour, which is six checks."""
+    if os.environ.get("GH_TOKEN"):
+        return os.environ["GH_TOKEN"]
+    try:
+        return subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=5, check=True).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(siblings.Siblings(token=login())))
