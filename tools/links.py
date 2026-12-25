@@ -4,11 +4,12 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 import facts
 import siblings
@@ -256,7 +257,10 @@ def beside(address, content):
         before = before[scheme.end():]
     if before.startswith("//"):
         named, _, before = before.lstrip("/").partition("/")
-        if named.lower().removeprefix("@") not in (host, host + ":", host + ":443"):
+        login, _, named = named.rpartition("@")
+        name, _, port = named.partition(":")
+        # A host may be written with % and in any width or case. Its port is a number, and 443 is that of https.
+        if login not in ("", ":") or unicodedata.normalize("NFKC", unquote(name)).lower() != host or not re.fullmatch("(?:0*443)?", port):
             return None
         before = "/" + before
     steps = [] if before.startswith("/") else path.split("/")[:-1]
