@@ -258,7 +258,8 @@ class Links(unittest.TestCase):
                             ("../x.html", "x.html"), ("sub/../x.html", "x.html"), ("a/b/%2E%2e/.././x.html", "x.html"), ("x.html?a=/b", "x.html?a=/b"),
                             ("x.html#a/b", "x.html"), (home + "x.html", "x.html"), ("//brand.impossibleos.co/x.html", "x.html"), ("\\\\x.html", None),
                             ("HTTPS://Brand.impossibleos.co:443/x.html", "x.html"), ("https:x.html", "x.html"), ("/\\brand.impossibleos.co\\x.html", "x.html"),
-                            ("x\n.html", "x.html"), ("?x", "?x"), (".", ""), ("///x.html", None), ("////x.html", None), ("https:///x.html", None),
+                            ("x\n.html", "x.html"), ("?x", "?x"), (".", ""), ("///Brand.impossibleos.co/x.html", "x.html"),
+                            ("//me@brand.impossibleos.co/x.html", None), ("///x.html", None), ("////x.html", None), ("https:///x.html", None),
                             ("//example.org/x.html", None), ("a/x.html", None), ("x.html/", None), ("http://brand.impossibleos.co/x.html", None),
                             ("https://brand.impossibleos.co.example.org/x.html", None), ("https://brand.impossibleos.co@example.org/", None),
                             ("https://brand.impossibleos.co:444/x.html", None), ("javascript:x", None), ("data:text/html,x", None), ("..%5Cx/y", None)):

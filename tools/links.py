@@ -255,8 +255,8 @@ def beside(address, content):
             return None
         before = before[scheme.end():]
     if before.startswith("//"):
-        named, slash, before = before[2:].partition("/")
-        if named.lower() not in (host, host + ":", host + ":443"):
+        named, _, before = before.lstrip("/").partition("/")
+        if named.lower().removeprefix("@") not in (host, host + ":", host + ":443"):
             return None
         before = "/" + before
     steps = [] if before.startswith("/") else path.split("/")[:-1]
