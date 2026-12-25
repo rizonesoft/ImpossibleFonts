@@ -188,6 +188,11 @@ class Links(unittest.TestCase):
             links.linked(GOOD + "</div>" * 100001)
         self.sources[HOMES[SDK]] = "<b>" * 600 + GOOD
         self.assertIn(HOMES[SDK] + ": unreadable (more than 512", self.check(2))
+        for page in ("%s%s", "<html><body>%s%s"):  # With the page, its body and the link that makes 512.
+            self.assertTrue(links.linked(page % ("<div>" * 509, GOOD)))
+            with self.assertRaisesRegex(ValueError, "stand in each other"):
+                links.linked(page % ("<div>" * 510, GOOD))
+        self.assertTrue(links.linked(f"<svg>{'<path/>' * 99990}</svg>{GOOD}"))
         walks = []
 
         class Counted(list):
@@ -244,6 +249,17 @@ class Links(unittest.TestCase):
             self.sources[HOMES[BRAND]] = f'<meta http-equiv="refresh" content="{content}">'
             self.assertIn(HOMES[BRAND] + ": sends the reader to another place", self.check(1))
 
+    def test_a_page_beside(self):
+        """The expected answers are those of `new URL(given, home)` in a browser."""
+        home = "https://brand.impossibleos.co/"
+        for given, page in (("icons.html", "icons.html"), ("./Index.html", "Index.html"), ("/Start_2.htm", "Start_2.htm"), ("start", "start"),
+                            ("../x.html", "x.html"), ("x.html?a=/b", "x.html?a=/b"), (home + "x.html", "x.html"), ("//brand.impossibleos.co/x.html", "x.html")):
+            self.assertEqual(links.beside(home, "0;url=" + given), home + page, given)
+        for given in ("///icons.html", "////icons.html", "\\\\icons.html", "/\\icons.html", "https:///icons.html", "//example.org/x.html", "a/x.html",
+                      "http://brand.impossibleos.co/x.html", "https://brand.impossibleos.co.example.org/x.html", "https://brand.impossibleos.co@example.org/",
+                      "https://brand.impossibleos.co:444/x.html", "javascript:x", "https:x.html", "", "?", ".", "data:text/html,x", "mailto:x", "%2e%2E", "..%5Cx/y"):
+            self.assertIsNone(links.beside(home, "0;url=" + given), given)
+
     def test_the_pages_come_from_the_rows_and_the_family_list(self):
         """The rows say who links to us, and site/family.json alone says where they stand."""
         self.assertEqual(links.pages(), HOMES)
@@ -288,7 +304,9 @@ class Links(unittest.TestCase):
             self.assertNotIn("gh auth login", report)
         self.assertNotIn("run this again", self.check(0))
         for place, github in ((READMES[1], True), (HOMES[SDK], False)):
-            with patch.dict(self.sources, {place: HTTPError("x", 403, "", Message(), None)}):
+            refusal = HTTPError("x", 403, "", Message(), io.BytesIO())
+            self.addCleanup(refusal.close)
+            with patch.dict(self.sources, {place: refusal}):
                 self.assertEqual("gh auth login" in self.check(2), github, place)
 
     def test_an_answer_is_told_as_soon_as_it_is_known(self):

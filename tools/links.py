@@ -8,7 +8,6 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin
 
 import facts
 import siblings
@@ -68,7 +67,7 @@ class Page(HTMLParser):
                    "option": (names("option"), special), "tr": (names("tr"), names("table")),
                    "td": (names("td th"), names("table tr")), "th": (names("td th"), names("table tr"))}
     headings = names("h1 h2 h3 h4 h5 h6")
-    deepest = 512  # Browsers nest no deeper either.
+    deepest = 512 - len(names("html body"))  # Browsers nest no deeper either. Those two are around everything.
     most = 100000  # Tags in a page. It takes about two seconds to read as many.
 
     def __init__(self, source):
@@ -147,7 +146,7 @@ class Page(HTMLParser):
                 self.content()
         if tag not in self.void:
             if len(self.open) == self.deepest:
-                raise ValueError(f"more than {self.deepest} elements stand in each other")
+                raise ValueError("more than 512 elements stand in each other")
             ours = tag == "a" and (fields.get("href") or "").strip().lower() in (ROOT, ROOT + "/")
             self.open.append((tag, hides, ours))
             self.tally(tag, hides, ours, 1)
@@ -158,6 +157,7 @@ class Page(HTMLParser):
         """A slash ends no element of HTML. In a drawing it does."""
         self.handle_starttag(tag, attrs)
         if self.count["svg"] or self.count["math"]:
+            self.tags -= 1  # It is one tag.
             self.handle_endtag(tag)
 
     def handle_endtag(self, tag):
@@ -234,13 +234,26 @@ def members(family, readers):
     return result
 
 
+def beside(address, content):
+    """The address of the page in the same directory that a refresh leads to at once, or None if it leads anywhere else.
+
+    Only what surely means such a page is taken: its name, with or without the way to this directory before it. Nothing is
+    resolved, because Python and a browser read odd addresses in different ways."""
+    path = address.removeprefix("https://").split("/", 1)[1]
+    ways = [re.escape(way) for way in (address, address.removeprefix("https:"), "/" + path)]
+    steps = r"(?:\.\.?/)*" if not path else r"(?:\./)*"  # Above the root of a host stands the root again.
+    found = re.fullmatch(rf"""\s*0\s*[;,]\s*(?i:url)\s*=\s*(['"]?)(?:{"|".join(ways)})?{steps}(?P<page>[^\s'"\\/:?#]+(?:[?#][^\s'"\\]*)?)\1\s*""", content)
+    if not found or re.match(r"(?i:\.|%2e){1,2}(?:[?#]|$)", found["page"]):
+        return None
+    return address + found["page"]
+
+
 def start(address, get):
     """What is missing on a published start page, or None. One that sends the reader on to a page beside it is followed once."""
     page = Page(get(address))
     if page.redirects:
-        onward = re.fullmatch(r"\s*0\s*[;,]\s*url\s*=\s*(['\"]?)([^'\"\s]+)\1\s*", page.redirects[0], re.IGNORECASE)
-        target = urljoin(address, onward[2]) if onward else ""
-        if len(page.redirects) != 1 or page.based or not re.fullmatch(re.escape(address) + r"[a-z0-9-]+\.html", target):
+        target = beside(address, page.redirects[0])
+        if len(page.redirects) != 1 or page.based or not target:
             return "sends the reader to another place"
         page = Page(get(target))
         if page.redirects:
