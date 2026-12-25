@@ -240,7 +240,7 @@ def beside(address, content):
 
     These are the steps of a browser: "shared declarative refresh steps" of the HTML standard, then the parser of the URL
     standard for an address on https. urllib.parse follows an older standard and finds other places."""
-    found = re.fullmatch(r"\s*(?:\d+|(?=\.))[\d.]*(?=[\s;,])\s*[;,]?\s*(?:url\s*=\s*)?(.+)", content, re.IGNORECASE | re.DOTALL)
+    found = re.fullmatch(r"\s*[\d.]+(?=[\s;,])\s*[;,]?\s*(?:url\s*=\s*)?(.+)", content, re.IGNORECASE | re.DOTALL)
     if not found:
         return None
     given = found[1]
@@ -264,12 +264,13 @@ def beside(address, content):
     for place, part in enumerate(parts):
         dots, last = part.lower().replace("%2e", "."), place == len(parts) - 1
         if dots == "..":
-            steps = steps[:-1]
+            del steps[-1:]
         if dots not in (".", ".."):
             steps.append(part)
         elif last:
             steps.append("")
-    target = f"https://{host}/" + quote("/".join(steps) + question + query, safe="%/:?#[]@!$&'()*+,;=~|^`{}\\")
+    # What each part of an address may hold as it is; the rest is written with %.
+    target = f"https://{host}/" + quote("/".join(steps), safe="%/:[]@!$&'()*+,;=~|") + question + quote(query, safe="%/:?[]@!$&()*+,;=~|^`{}\\")
     return target if target.startswith(address) and "/" not in target.removeprefix(address).split("?")[0] else None
 
 

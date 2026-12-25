@@ -4,6 +4,7 @@ import io
 import json
 import sys
 import threading
+import time
 import unittest
 from contextlib import redirect_stdout
 from email.message import Message
@@ -258,7 +259,7 @@ class Links(unittest.TestCase):
                             ("../x.html", "x.html"), ("sub/../x.html", "x.html"), ("a/b/%2E%2e/.././x.html", "x.html"), ("x.html?a=/b", "x.html?a=/b"),
                             ("x.html#a/b", "x.html"), (home + "x.html", "x.html"), ("//brand.impossibleos.co/x.html", "x.html"), ("\\\\x.html", None),
                             ("HTTPS://Brand.impossibleos.co:443/x.html", "x.html"), ("https:x.html", "x.html"), ("/\\brand.impossibleos.co\\x.html", "x.html"),
-                            ("x\n.html", "x.html"), ("?x", "?x"), (".", ""), ("///Brand.impossibleos.co/x.html", "x.html"),
+                            ("x\n.html", "x.html"), ("?x", "?x"), (".", ""), ("x{a}.html?{'}", "x%7Ba%7D.html?{%27}"), ("x<\u00e9>", "x%3C%C3%A9%3E"), ("///Brand.impossibleos.co/x.html", "x.html"),
                             ("//me@brand.impossibleos.co/x.html", None), ("///x.html", None), ("////x.html", None), ("https:///x.html", None),
                             ("//example.org/x.html", None), ("a/x.html", None), ("x.html/", None), ("http://brand.impossibleos.co/x.html", None),
                             ("https://brand.impossibleos.co.example.org/x.html", None), ("https://brand.impossibleos.co@example.org/", None),
@@ -268,6 +269,10 @@ class Links(unittest.TestCase):
             self.assertEqual(links.beside(home, content), home + "x.html", content)
         for content in ("", "9", "x", "-1;url=x.html", "0url=x.html", "0;url='a/x.html'"):
             self.assertIsNone(links.beside(home, content), content)
+        for long in ("1" * 1000000 + "x", " " * 1000000 + "x", "0" + " " * 1000000, "0;url=" + "../" * 1000000 + "a/x", "0;url=" + "a/" * 500000 + "../" * 500000):
+            started = time.process_time()
+            links.beside(home, long)
+            self.assertLess(time.process_time() - started, 5)  # In step with its length it takes one second at the most.
         self.assertEqual(links.beside(home + "a/", "0;url=../a/x"), home + "a/x")
         self.assertIsNone(links.beside(home + "a/", "0;url=../x"))
 
