@@ -192,6 +192,8 @@ class Links(unittest.TestCase):
             self.assertTrue(links.linked(page % ("<div>" * 509, GOOD)))
             with self.assertRaisesRegex(ValueError, "stand in each other"):
                 links.linked(page % ("<div>" * 510, GOOD))
+            with self.assertRaisesRegex(ValueError, "stand in each other"):
+                links.linked(page % ("<div>" * 509, GOOD.replace("Fonts", "<img src=x>")))
         self.assertTrue(links.linked(f"<svg>{'<path/>' * 99990}</svg>{GOOD}"))
         walks = []
 
@@ -253,12 +255,20 @@ class Links(unittest.TestCase):
         """The expected answers are those of `new URL(given, home)` in a browser."""
         home = "https://brand.impossibleos.co/"
         for given, page in (("icons.html", "icons.html"), ("./Index.html", "Index.html"), ("/Start_2.htm", "Start_2.htm"), ("start", "start"),
-                            ("../x.html", "x.html"), ("x.html?a=/b", "x.html?a=/b"), (home + "x.html", "x.html"), ("//brand.impossibleos.co/x.html", "x.html")):
-            self.assertEqual(links.beside(home, "0;url=" + given), home + page, given)
-        for given in ("///icons.html", "////icons.html", "\\\\icons.html", "/\\icons.html", "https:///icons.html", "//example.org/x.html", "a/x.html",
-                      "http://brand.impossibleos.co/x.html", "https://brand.impossibleos.co.example.org/x.html", "https://brand.impossibleos.co@example.org/",
-                      "https://brand.impossibleos.co:444/x.html", "javascript:x", "https:x.html", "", "?", ".", "data:text/html,x", "mailto:x", "%2e%2E", "..%5Cx/y"):
-            self.assertIsNone(links.beside(home, "0;url=" + given), given)
+                            ("../x.html", "x.html"), ("sub/../x.html", "x.html"), ("a/b/%2E%2e/.././x.html", "x.html"), ("x.html?a=/b", "x.html?a=/b"),
+                            ("x.html#a/b", "x.html"), (home + "x.html", "x.html"), ("//brand.impossibleos.co/x.html", "x.html"), ("\\\\x.html", None),
+                            ("HTTPS://Brand.impossibleos.co:443/x.html", "x.html"), ("https:x.html", "x.html"), ("/\\brand.impossibleos.co\\x.html", "x.html"),
+                            ("x\n.html", "x.html"), ("?x", "?x"), (".", ""), ("///x.html", None), ("////x.html", None), ("https:///x.html", None),
+                            ("//example.org/x.html", None), ("a/x.html", None), ("x.html/", None), ("http://brand.impossibleos.co/x.html", None),
+                            ("https://brand.impossibleos.co.example.org/x.html", None), ("https://brand.impossibleos.co@example.org/", None),
+                            ("https://brand.impossibleos.co:444/x.html", None), ("javascript:x", None), ("data:text/html,x", None), ("..%5Cx/y", None)):
+            self.assertEqual(links.beside(home, "0;url=" + given), None if page is None else home + page, given)
+        for content in ("0;url=x.html", "0; URL = 'x.html' y", "0;url=\"x.html", " 3.5 , url=x.html", "0 x.html", "0;x.html", "0;url=  x.html "):
+            self.assertEqual(links.beside(home, content), home + "x.html", content)
+        for content in ("", "9", "x", "-1;url=x.html", "0url=x.html", "0;url='a/x.html'"):
+            self.assertIsNone(links.beside(home, content), content)
+        self.assertEqual(links.beside(home + "a/", "0;url=../a/x"), home + "a/x")
+        self.assertIsNone(links.beside(home + "a/", "0;url=../x"))
 
     def test_the_pages_come_from_the_rows_and_the_family_list(self):
         """The rows say who links to us, and site/family.json alone says where they stand."""

@@ -8,6 +8,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import quote
 
 import facts
 import siblings
@@ -140,13 +141,13 @@ class Page(HTMLParser):
                 if self.open[place][0] == "a":
                     self.drop(place)
                     break
+        if len(self.open) == self.deepest:
+            raise ValueError("more than 512 elements stand in each other")
         hides = tag in self.raw or tag == "template" or "hidden" in fields or "inert" in fields or (tag == "dialog" and "open" not in fields)
         if tag in self.void or tag == "svg":
             if not hides and (tag == "svg" or tag == "img" and (fields.get("src") or fields.get("srcset"))):
                 self.content()
         if tag not in self.void:
-            if len(self.open) == self.deepest:
-                raise ValueError("more than 512 elements stand in each other")
             ours = tag == "a" and (fields.get("href") or "").strip().lower() in (ROOT, ROOT + "/")
             self.open.append((tag, hides, ours))
             self.tally(tag, hides, ours, 1)
@@ -235,17 +236,41 @@ def members(family, readers):
 
 
 def beside(address, content):
-    """The address of the page in the same directory that a refresh leads to at once, or None if it leads anywhere else.
+    """The address of the page in the same directory that a refresh leads to, or None if it leads anywhere else.
 
-    Only what surely means such a page is taken: its name, with or without the way to this directory before it. Nothing is
-    resolved, because Python and a browser read odd addresses in different ways."""
-    path = address.removeprefix("https://").split("/", 1)[1]
-    ways = [re.escape(way) for way in (address, address.removeprefix("https:"), "/" + path)]
-    steps = r"(?:\.\.?/)*" if not path else r"(?:\./)*"  # Above the root of a host stands the root again.
-    found = re.fullmatch(rf"""\s*0\s*[;,]\s*(?i:url)\s*=\s*(['"]?)(?:{"|".join(ways)})?{steps}(?P<page>[^\s'"\\/:?#]+(?:[?#][^\s'"\\]*)?)\1\s*""", content)
-    if not found or re.match(r"(?i:\.|%2e){1,2}(?:[?#]|$)", found["page"]):
+    These are the steps of a browser: "shared declarative refresh steps" of the HTML standard, then the parser of the URL
+    standard for an address on https. urllib.parse follows an older standard and finds other places."""
+    found = re.fullmatch(r"\s*(?:\d+|(?=\.))[\d.]*(?=[\s;,])\s*[;,]?\s*(?:url\s*=\s*)?(.+)", content, re.IGNORECASE | re.DOTALL)
+    if not found:
         return None
-    return address + found["page"]
+    given = found[1]
+    if given[0] in "'\"":
+        given = given[1:].split(given[0])[0]
+    given = re.sub("[\t\n\r]", "", given.strip("".join(map(chr, range(33)))))
+    before, question, query = given.split("#")[0].partition("?")
+    before = before.replace("\\", "/")
+    host, path = address.removeprefix("https://").split("/", 1)
+    if scheme := re.match(r"([a-z][a-z0-9+.-]*):", before, re.IGNORECASE):
+        if scheme[1].lower() != "https":
+            return None
+        before = before[scheme.end():]
+    if before.startswith("//"):
+        named, slash, before = before[2:].partition("/")
+        if named.lower() not in (host, host + ":", host + ":443"):
+            return None
+        before = "/" + before
+    steps = [] if before.startswith("/") else path.split("/")[:-1]
+    parts = before.removeprefix("/").split("/")
+    for place, part in enumerate(parts):
+        dots, last = part.lower().replace("%2e", "."), place == len(parts) - 1
+        if dots == "..":
+            steps = steps[:-1]
+        if dots not in (".", ".."):
+            steps.append(part)
+        elif last:
+            steps.append("")
+    target = f"https://{host}/" + quote("/".join(steps) + question + query, safe="%/:?#[]@!$&'()*+,;=~|^`{}\\")
+    return target if target.startswith(address) and "/" not in target.removeprefix(address).split("?")[0] else None
 
 
 def start(address, get):
