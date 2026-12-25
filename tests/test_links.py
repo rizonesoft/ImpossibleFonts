@@ -6,8 +6,10 @@ import sys
 import threading
 import unittest
 from contextlib import redirect_stdout
+from email.message import Message
 from pathlib import Path
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import links
@@ -164,9 +166,11 @@ class Links(unittest.TestCase):
     def test_nesting_as_in_the_standard(self):
         seen = (f"<p hidden>old<div>{GOOD}</div>", f"<p hidden><span>old<ul><li>{GOOD}</ul>", f"<ul><li hidden>old<li>{GOOD}</ul>",
                 f"<dl><dt hidden>old<dd>{GOOD}</dl>", f"<table><tr hidden><td>old<tr><td>{GOOD}</table>", f"<div/>{GOOD}",
+                f"<body></body>{GOOD}", f"<html><head hidden></head><body>{GOOD}", f"<template><body hidden></template>{GOOD}",
                 f"<svg hidden><g/></svg>{GOOD}", f'<div><a href="{URL}"></div>Fonts', f"<p hidden>old<hr>{GOOD}", f"<dl><button hidden></dl>{GOOD}", f"<h2 hidden>old</h3>{GOOD}", f"<h2><p hidden>old<h2>{GOOD}</h2>", f"<tr hidden>{GOOD}",
                 f"<button hidden>x<button>{GOOD}")
-        hidden = (f"<template/>{GOOD}", f"<div hidden/>{GOOD}", f"<p><b hidden>old<div>{GOOD}</div>", f"<div><i hidden>old</div>{GOOD}",
+        hidden = (f"<body hidden></body>{GOOD}", f"<html inert></html>{GOOD}", f"{GOOD}<body hidden>", f"<body hidden></html>{GOOD}",
+                  f"<template/>{GOOD}", f"<div hidden/>{GOOD}", f"<p><b hidden>old<div>{GOOD}</div>", f"<div><i hidden>old</div>{GOOD}",
                   f"<ul><li hidden>old<ul><li>{GOOD}</ul></ul>", f"<p hidden>old<b>{GOOD}</b>", f"<table hidden><tr><td><p>old<div>{GOOD}</div></table>",
                   f"<p hidden><button><div>{GOOD}</div></button>", f"<li hidden><ul></li>{GOOD}", f"<b><p hidden>old</b>{GOOD}",
                   f"<h2><div hidden>old<h2>{GOOD}</h2></div>", f"<template><p></template><div hidden>{GOOD}</div>")
@@ -180,6 +184,8 @@ class Links(unittest.TestCase):
             links.linked("<div>" * 1000000)
         with self.assertRaisesRegex(ValueError, "more than 100000 tags"):
             links.linked("<p>" * 1700000)
+        with self.assertRaisesRegex(ValueError, "more than 100000 tags"):
+            links.linked(GOOD + "</div>" * 100001)
         self.sources[HOMES[SDK]] = "<b>" * 600 + GOOD
         self.assertIn(HOMES[SDK] + ": unreadable (more than 512", self.check(2))
         walks = []
@@ -231,7 +237,10 @@ class Links(unittest.TestCase):
         self.sources[HOMES[BRAND] + "icons.html"] = GOOD
         self.sources[HOMES[BRAND]] = '<base href="https://example.org/"><meta http-equiv="refresh" content="0;url=icons.html">'
         self.assertIn(HOMES[BRAND] + ": sends the reader to another place", self.check(1))
-        for content in ("0;url=https://example.org/", "0;url=../x.html", "9"):
+        for content in ("0; URL=./icons.html", "0;url='icons.html'", " 0 , url = " + HOMES[BRAND] + "icons.html"):
+            self.sources[HOMES[BRAND]] = f'<meta http-equiv="refresh" content="{content}">'
+            self.check(0)
+        for content in ("0;url=https://example.org/", "0;url=b/../../a/x.html", "0;url=//example.org/icons.html", "0;url=a/icons.html", "9"):
             self.sources[HOMES[BRAND]] = f'<meta http-equiv="refresh" content="{content}">'
             self.assertIn(HOMES[BRAND] + ": sends the reader to another place", self.check(1))
 
@@ -276,7 +285,29 @@ class Links(unittest.TestCase):
             self.assertIn(HOMES[SDK] + ": missing", report)
             self.assertIn(f'1 missing: ask that project for <a href="{URL}">', report)
             self.assertIn("1 unreadable: run this again.", report)
+            self.assertNotIn("gh auth login", report)
         self.assertNotIn("run this again", self.check(0))
+        for place, github in ((READMES[1], True), (HOMES[SDK], False)):
+            with patch.dict(self.sources, {place: HTTPError("x", 403, "", Message(), None)}):
+                self.assertEqual("gh auth login" in self.check(2), github, place)
+
+    def test_an_answer_is_told_as_soon_as_it_is_known(self):
+        """The first sibling answers only after the last one was told."""
+        told = threading.Event()
+
+        class Output(io.StringIO):
+            def write(self, text):
+                if "Calculator: linked" in text:
+                    told.set()
+                return super().write(text)
+
+        def read(url, *rest):
+            if url.endswith("/ImpossibleSDK/commits/main"):
+                self.assertTrue(told.wait(5))
+            return self.read(url, *rest)
+
+        with redirect_stdout(Output()):
+            self.assertEqual(links.main(links.siblings.Siblings(get=read)), 0)
 
     def test_bounds(self):
         """The bounds are those of tools/siblings.py, whose tests plant each of them. The longest start page still fits."""

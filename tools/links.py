@@ -5,9 +5,10 @@ import re
 import subprocess
 import sys
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin
 
 import facts
 import siblings
@@ -49,6 +50,7 @@ def names(text):
 
 class Page(HTMLParser):
     """The links and the refreshes of a page, nested as the HTML standard nests them (13.2, "Parsing HTML documents")."""
+    whole = names("html head body")
     void = names("area base br col embed hr img input link meta param source track wbr")
     # What stands in these is text to a browser that runs scripts. HTMLParser knows it of script and style alone.
     raw = names("script style textarea title noscript iframe noembed noframes xmp")
@@ -74,10 +76,11 @@ class Page(HTMLParser):
         self.tags = 0
         self.open = []  # (tag, whether it hides what it holds, whether it is a link to our site)
         self.count = Counter()  # of the open tags, of those that hide and of our links, so that no tag costs a walk
-        self.found = self.based = False
+        self.found = self.based = self.veiled = False
         self.redirects = []
         self.feed(source)
         self.close()
+        self.found &= not self.veiled
 
     def drop(self, place):
         self.tally(*self.open.pop(place), -1)
@@ -105,15 +108,22 @@ class Page(HTMLParser):
             if self.open[place][0] in bounds or self.open[place][0] == "template":
                 return
 
-    def handle_starttag(self, tag, attrs):
+    def another(self):
         self.tags += 1
         if self.tags > self.most:
             raise ValueError(f"more than {self.most} tags")
+
+    def handle_starttag(self, tag, attrs):
+        self.another()
         fields = dict(reversed(attrs))  # As in a browser, the first of two equal attributes counts.
         if not self.count["template"]:
             if tag == "meta" and (fields.get("http-equiv") or "").strip().lower() == "refresh":
                 self.redirects.append(fields.get("content") or "")  # It works in a hidden place too.
             self.based |= tag == "base" and "href" in fields
+        if tag in self.whole:
+            # There is one of each. A later tag adds its attributes to it, and no end tag shuts out what follows.
+            self.veiled |= tag != "head" and not self.count["template"] and ("hidden" in fields or "inert" in fields)
+            return
         if tag in ("tr", "td", "th") and not self.count["table"]:
             return  # A browser drops a cell that stands in no table.
         if tag in self.ends_paragraph:
@@ -151,6 +161,7 @@ class Page(HTMLParser):
             self.handle_endtag(tag)
 
     def handle_endtag(self, tag):
+        self.another()
         if tag == "template" or tag in self.formatting:
             self.end({tag}, names("") if tag == "template" else self.scope)
         elif tag in self.headings:
@@ -207,16 +218,18 @@ def members(family, readers):
         except (siblings.Unreachable, siblings.Missing, ValueError) as error:
             return error
 
-    asked = readers.map(ask, [one for one in found if one["linked"]])
+    asked = {}
     for one in found:
-        if not one["linked"]:
-            print(f"{one['name']}: not linked yet")
-            continue
-        error = next(asked)
-        if error is None:
-            print(f"{one['name']}: answers at {one['address']}")
+        if one["linked"]:
+            asked[readers.submit(ask, one)] = one
         else:
-            print(f"{one['name']}: no page at {one['address']} ({error})")
+            print(f"{one['name']}: not linked yet")
+    for answer in as_completed(asked):  # Each is told as soon as it is known.
+        one, error = asked[answer], answer.result()
+        if error is None:
+            print(f"{one['name']}: answers at {one['address']}", flush=True)
+        else:
+            print(f"{one['name']}: no page at {one['address']} ({error})", flush=True)
             result = 2
     return result
 
@@ -225,10 +238,11 @@ def start(address, get):
     """What is missing on a published start page, or None. One that sends the reader on to a page beside it is followed once."""
     page = Page(get(address))
     if page.redirects:
-        beside = re.fullmatch(r"0\s*;\s*(?i:url)=([a-z0-9-]+\.html)", page.redirects[0])
-        if len(page.redirects) != 1 or page.based or not beside:
+        onward = re.fullmatch(r"\s*0\s*[;,]\s*url\s*=\s*(['\"]?)([^'\"\s]+)\1\s*", page.redirects[0], re.IGNORECASE)
+        target = urljoin(address, onward[2]) if onward else ""
+        if len(page.redirects) != 1 or page.based or not re.fullmatch(re.escape(address) + r"[a-z0-9-]+\.html", target):
             return "sends the reader to another place"
-        page = Page(get(address + beside[1]))
+        page = Page(get(target))
         if page.redirects:
             return "sends the reader on twice"
     return None if page.found else f"missing {ROOT}/"
@@ -274,15 +288,21 @@ def main(family=None):
             print(f"pages: refused ({e})")
             return 2
         places = {"missing": 0, "unreadable": 0}
-        for (repo, home), (wrong, silent) in zip(homes.items(), readers.map(lambda one: inspect(*one, family), homes.items())):
-            print("\n".join([*wrong, *silent]) or f"{repo}: linked from its README and {home}")
+        asked = {readers.submit(inspect, repo, home, family): (repo, home) for repo, home in homes.items()}
+        limited = False
+        for answer in as_completed(asked):
+            (repo, home), (wrong, silent) = asked[answer], answer.result()
+            print("\n".join([*wrong, *silent]) or f"{repo}: linked from its README and {home}", flush=True)
+            limited |= any(line.startswith(f"{repo}/README.md:") and re.search(r"status (403|429)", line) for line in silent)
             result = max(result, 2 if silent else int(bool(wrong)))
             places["missing"] += len(wrong)
             places["unreadable"] += len(silent)
     if places["missing"]:
         print(f'{places["missing"]} missing: ask that project for <a href="{ROOT}/">Impossible Fonts</a> in the place named above.')
     if places["unreadable"]:
-        print(f'{places["unreadable"]} unreadable: run this again. Status 403 or 429 is the hourly limit of GitHub, which `gh auth login` lifts.')
+        print(f'{places["unreadable"]} unreadable: run this again.')
+    if limited:
+        print("Status 403 or 429 for a README is the hourly limit of GitHub, which `gh auth login` lifts.")
     return result
 
 
