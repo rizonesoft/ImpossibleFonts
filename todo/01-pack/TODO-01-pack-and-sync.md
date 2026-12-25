@@ -33,7 +33,7 @@ title: "TODO-01 -- Pack and Sync"
 | 1 | §1 | Rebuild command and pinned bases | -- | [x] |
 | 2 | §2 | First release taken by Impossible OS | -- | [ ] |
 | 3 | §3 | Registry facts in the manifest | -- | [x] |
-| 4 | §4 | Links between the four sites | -- | [ ] |
+| 4 | §4 | Links between the four sites | -- | [x] |
 | 5 | §5 | Coverage and fallback order in the manifest | §3 | [x] |
 
 ## 1. Rebuild command and pinned bases
@@ -186,6 +186,9 @@ Each file gets a unique registry value. Each face gets an independently unique v
 - [x] Commit: `site: the four sites link to each other`
 
 **Test checkpoint:** `python -m unittest discover -s tests -p test_links.py` passes on Python 3.13 and 3.14, `python3 tools/links.py` exits 0, and `python3 scripts/todo-graph.py detect` names `impossible-os-links`.
+
+> **Verified:** 2026-12-25 | §4 | 3dc756d5f825aaf9d59e5e053e8a02033785f452
+> **Review:** `docs/reviews/d01-t01-s4.json`
 
 ## 5. Coverage and fallback order in the manifest
 
