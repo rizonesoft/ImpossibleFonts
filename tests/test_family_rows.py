@@ -279,6 +279,20 @@ class States(Rows):
         net.heads["ImpossibleSDK"] = OSError("silence")
         self.assertEqual(self.look(row, net)[0], "unreachable")
 
+    def test_a_pin_that_names_its_files(self):
+        """Two of the wallpapers stand in our banner. On 26 December 2026 the daily look was red because Wallpapers had new ones."""
+        row, net = self.row("pin", "identity/impossible-fonts/inputs.json"), Net()
+        inputs = json.loads((self.root / row["to"]).read_text())["wallpapers"]
+        pin, held = inputs["commit"], dict.fromkeys(inputs["files"], OLD)
+        net.after[row["owner"], pin] = {"status": "ahead", "ahead_by": 7}
+        net.trees[row["owner"], pin] = {"wallpapers": OLD, **held}
+        net.trees[row["owner"], NEW] = {"wallpapers": TREE, "wallpapers/new.jpg": TREE, **held}
+        self.assertEqual(self.look(row, net), ("in step", ""))
+        net.trees[row["owner"], NEW]["wallpapers/silk-dark.jpg"] = TREE
+        self.assertEqual(self.look(row, net)[0], "behind")
+        del net.trees[row["owner"], NEW]["wallpapers/silk-dark.jpg"]
+        self.assertEqual(self.look(row, net)[0], "behind")
+
     def test_the_copy_in_the_system(self):
         import os_sync
         row = self.row("pin", "todo/imports.json")

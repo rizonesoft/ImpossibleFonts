@@ -255,8 +255,11 @@ class Look:
         return ("in step", "") if old == new else ("behind", f"{row['from']} changed in the {after} commits after {pin[:12]}")
 
     def taken(self, pin, tree):
-        """The files under a pin of which a row says that we hold a part, with what stands there in that tree."""
-        return {row["from"] + name.removeprefix(row["to"]): tree.get(row["from"] + name.removeprefix(row["to"])) for row in self.rows
+        """The files under a pin that we hold, with what stands there in that tree: those named beside the commit in its document, and
+        the part that a row of copies says."""
+        beside = value(facts.document(self.root, pin["to"], dict), pin["key"][:-1]).get("files") if len(pin["key"]) > 1 else None
+        named = {name: tree.get(name) for name in beside or () if name.startswith(pin["from"] + "/")}
+        return named | {row["from"] + name.removeprefix(row["to"]): tree.get(row["from"] + name.removeprefix(row["to"])) for row in self.rows
                 if row["kind"] == "copy" and row.get("part") and (row["owner"], row["consumer"]) == (pin["owner"], OURS)
                 and (row["from"] + "/").startswith(pin["from"] + "/")
                 for name in git(self.root, "ls-files", "-z", "--", row["to"]).split("\0")[:-1]}

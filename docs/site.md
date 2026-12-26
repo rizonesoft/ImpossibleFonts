@@ -68,7 +68,7 @@ The first compares every live file with the checkout, and names the family and s
 | Kind | In step means |
 | --- | --- |
 | `copy` | The bytes equal the owner's at the pinned commit, or on its main when no pin covers the path. `site/family.json` is compared with that of Impossible SDK, field by field, and the rows about us in both directions. That map holds what one repository copies or pins from another, and the pin of Impossible OS once it is registered there. Links, made files and guides stand in our list alone |
-| `pin` | The commit is on the owner's main, and the path has not changed since. Where we hold a part of a folder, that part counts |
+| `pin` | The commit is on the owner's main, and the path has not changed since. Where we hold a part of a folder, only that part counts: the files named beside the commit, or those of a `part` row |
 | `made` | The tool in `from` would write the same again. The site is compared without the outlines of the fonts that are cut from others, and the line says how many, because `tools/site.py check` makes them again in Pack. Reports about the fonts are compared by version |
 | `live` | The public page is the one of this checkout, or links to this site |
 | `docs` | Each guide in that place fits its sources |

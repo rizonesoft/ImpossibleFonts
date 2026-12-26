@@ -94,5 +94,13 @@
   "address": "https://screensavers.impossibleos.co/",
   "linked": true,
   "header": false
+ },
+ {
+  "name": "Heliograph",
+  "short": "Heliograph",
+  "repository": "rizonesoft/Heliograph",
+  "address": "https://heliograph.impossibleos.co/",
+  "linked": false,
+  "header": false
  }
 ]

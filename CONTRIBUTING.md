@@ -1,4 +1,4 @@
-<!-- guide: sources="AGENTS.md .github/workflows/pack.yml tools/requirements.txt" digest=e431e595670d417e9e6961ac reviewed=2026-12-23 -->
+<!-- guide: sources="AGENTS.md .github/workflows/pack.yml tools/requirements.txt" digest=f567552b670d417e9e6961ac reviewed=2026-12-26 -->
 # Contributing to Impossible Fonts
 
 ## Is a character wrong?
