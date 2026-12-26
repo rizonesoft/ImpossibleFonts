@@ -76,7 +76,7 @@
   "short": "Minesweeper",
   "repository": "rizonesoft/Minesweeper",
   "address": "https://minesweeper.impossibleos.co/",
-  "linked": false,
+  "linked": true,
   "header": false
  },
  {

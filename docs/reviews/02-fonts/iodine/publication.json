@@ -1,7 +1,7 @@
 {
   "CHANGELOG.md": "5e3405381b494999aef8d4d0e58a4a84d62c0f7c1a0fc4333ac8e66a0a9d476d",
   "LICENSES.md": "f9a80efc4ddc64189418307d84850a40be885afd0f0acdcb7fc15a7b0d7df35a",
-  "README.md": "5c8418e963dbbc130677bc71d55af28750aa392e0e85ddaa383e897fbb243319",
+  "README.md": "71b5b7e218f7b2b6adefba4df69ffa429a69e7daf8fe8405a66728ed7a9c8a26",
   "docs/collection/README.md": "bc19058bc02ed7786fcb780b0755574f3a1d7e75c41518151a71e3ca29cc62dd",
   "docs/rebuild.md": "3ee764ad7eabe4fff2771f25e56e9803cf1b6a3247f52f93ada507c0a66c0776",
   "families/iodine/LICENSE.txt": "1952156dcf202734b093ce7c7e6de4c63c96e30d3b4f50a4418c698c019b4f49",
@@ -23,7 +23,7 @@
   "pack/families.json": "a73bce59e53f15c942138335e8bff6aef7961c417c1247e008f244178ef37e09",
   "site/assets/fonts/Iodine-Regular.woff2": "388e0237b8bae9d9e478760faa453e89d06f2c430c3a1159624c2955574cff3c",
   "site/assets/fonts/licences/Iodine-LICENSE.txt": "1952156dcf202734b093ce7c7e6de4c63c96e30d3b4f50a4418c698c019b4f49",
-  "site/index.html": "cdb9124f9ba27bb26393ecd3b7e02dc5d4d88331b58d01685548e575466c0a20",
+  "site/index.html": "d974e739be4127f5f58dd626fd755d1df1275075f5f2deb1ca2687d9128351c3",
   "site/iodine/LICENSE.txt": "1952156dcf202734b093ce7c7e6de4c63c96e30d3b4f50a4418c698c019b4f49",
   "site/iodine/f/Iodine-Regular.woff2": "388e0237b8bae9d9e478760faa453e89d06f2c430c3a1159624c2955574cff3c",
   "site/iodine/f/LICENSE-Iodine.txt": "1952156dcf202734b093ce7c7e6de4c63c96e30d3b4f50a4418c698c019b4f49",
